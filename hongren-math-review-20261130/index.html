@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#58b91c"><title>把关系说清楚 · 数量关系与方程复习</title>
 <style>
-:root{--green:#58b91c;--dark:#338509;--ink:#243b22;--line:#dce8d3;--pale:#f2f9eb;--red:#b95851;--blue:#2d7485;--yellow:#fff4cb}*{box-sizing:border-box}body{margin:0;background:#f5faef;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:19px;line-height:1.65}button,input,textarea{font:inherit}button{cursor:pointer;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:white;color:var(--ink);padding:9px 17px;font-weight:750;touch-action:manipulation}button:hover{border-color:#9acb7c}button:active{transform:translateY(2px);border-bottom-width:3px}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2079ad;outline-offset:4px}.green{background:var(--green);color:white;border-color:var(--dark)}.small{font-size:15px;padding:6px 12px;border-radius:12px}.top{background:white;border-bottom:2px solid var(--line)}.topin{max-width:1540px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:22px;display:flex;align-items:center;gap:12px}.sprout{background:#d9f1bd;border:2px solid #70b73b;border-radius:18px;width:48px;height:48px;display:grid;place-items:center;font-size:28px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.clock{font-variant-numeric:tabular-nums;font-weight:850;white-space:nowrap}.wrap{max-width:1540px;padding:24px 28px 36px;margin:auto}.intro{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:19px}.intro h1{font-size:32px;margin:0 0 3px;letter-spacing:.02em}.intro p{margin:0;font-size:17px;color:#576d50}.tag{font-size:14px;font-weight:800;padding:5px 12px;border-radius:30px;background:#e3f3d4;display:inline-block}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tabs button[aria-pressed=true]{background:#dff3cc;border-color:#75b849;color:#286d09}.progressline{display:flex;gap:12px;align-items:center;font-size:15px;margin-bottom:16px}.track{height:13px;background:#e0eacf;border-radius:20px;flex:1;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:20px;transition:width .3s}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}.side{min-width:0;background:white;border:2px solid var(--line);border-bottom-width:5px;border-radius:24px;padding:17px;position:sticky;top:12px}.side h2{font-size:18px;margin:0 0 12px}.qnav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.qnav button{padding:7px 0;font-size:17px;position:relative}.qnav .current{border-color:var(--dark);background:#e4f5d5}.qnav .mastered:after{content:'✓';position:absolute;right:2px;top:-7px;color:var(--dark);font-size:14px;background:white;border-radius:50%}.qnav .wrong:after{content:'●';position:absolute;right:3px;top:-7px;color:var(--red);font-size:12px}.side p{font-size:14px;color:#62755a;margin:14px 0}.route{border-top:2px solid var(--line);padding-top:12px;font-size:14px}.route b{display:block}.board{min-width:0}.lessonbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.lessonbar h2{font-size:22px;margin:0}.twocol{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}.problem,.work{background:white;border:2px solid var(--line);border-bottom-width:6px;border-radius:26px;padding:24px;min-width:0}.problem{position:sticky;top:12px}.eyebrow{font-size:15px;font-weight:800;color:var(--dark);margin-bottom:12px}.problem h3{font-size:25px;line-height:1.8;margin:0 0 18px;font-weight:750;white-space:pre-line}.focus{border-left:5px solid #8fc95f;padding:9px 13px;background:var(--pale);font-size:17px;border-radius:0 12px 12px 0}.answerline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}.answerline input{border:2px solid #adc59b;padding:10px 12px;border-radius:13px;width:150px;min-width:0;background:#fcfef9}.options{display:grid;gap:10px;margin-top:18px}.options button{text-align:left;font-size:23px}.options button.selected{border-color:#669c41;background:#edf8e4}.feedback{font-size:17px;border-radius:13px;padding:11px 13px;margin-top:12px;display:none}.feedback.good{display:block;background:#e7f6dc;color:#286c0b}.feedback.bad{display:block;background:#fff0e8;color:#93483c}.statusactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.statusactions button{font-size:15px}.statusactions .chosen{background:#e5f2db;border-color:#6eaa47}details{border:2px solid var(--line);border-radius:18px;margin-bottom:15px;overflow:hidden}summary{padding:13px 16px;font-size:19px;font-weight:850;cursor:pointer;background:#f6faef}details[open] summary{border-bottom:2px solid var(--line)}.inside{padding:17px}.diagram{width:100%;height:auto;display:block}.diagram text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:19px;fill:var(--ink)}.caption{font-size:14px;color:#617456;margin:8px 0 0}.rel{padding:12px;background:#edf6e5;border-radius:12px;font-size:18px;margin:12px 0}.rel strong{color:#337919}.think{font-size:18px;margin:0 0 12px}.steps{display:grid;gap:12px}.step{border-left:4px solid #b4d991;padding:0 0 0 12px;font-size:19px;line-height:1.75;animation:appear .15s ease}.step b{font-size:15px;display:block;color:#547441}.eq{white-space:pre-line;font-family:"Cambria Math","Times New Roman","Microsoft YaHei",serif;font-size:24px;line-height:1.8}.stepactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pitfall{font-size:17px;padding:12px 14px;background:#fff5e9;border-radius:13px;margin-top:15px;color:#704e36}.noteslabel{font-size:16px;font-weight:800;display:block;margin-top:17px}textarea{width:100%;border:2px solid var(--line);border-radius:13px;margin-top:7px;min-height:93px;resize:vertical;padding:12px;font-size:17px}.pager{display:flex;justify-content:space-between;margin-top:19px;gap:10px}.muted{font-size:14px;color:#66785d}.empty{padding:28px;background:white;border:2px solid var(--line);border-radius:22px}.guide{margin:0 0 16px;border:2px solid #b6d99d;background:#eff9e7;border-radius:18px;padding:12px 17px;font-size:16px}.guide b{color:#367c15}footer{font-size:13px;color:#718068;text-align:center;padding-top:28px}.modal{border:2px solid var(--line);border-radius:22px;max-width:480px;padding:24px;color:var(--ink)}.modal::backdrop{background:#132b2670}.modal p{margin-top:0}@keyframes appear{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}@media(min-width:1650px){body{font-size:21px}.problem h3{font-size:28px}.step{font-size:21px}}@media(max-width:1150px){.layout{grid-template-columns:150px minmax(0,1fr)}.side{padding:12px}.twocol{grid-template-columns:1fr}.problem{position:static}.problem h3{font-size:25px}.work{padding:22px}.qnav{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.topin{padding:11px 14px;align-items:flex-start}.brand{font-size:17px}.sprout{width:35px;height:35px;font-size:23px;border-radius:12px}.tools{justify-content:flex-end}.tools .extra{display:none}.wrap{padding:17px 12px 24px}.intro{display:block}.intro h1{font-size:27px}.intro .tag{margin-top:10px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.side{position:static;border-radius:18px}.side h2,.side p,.route{display:none}.qnav{display:flex;overflow-x:auto;padding-bottom:3px;gap:7px}.qnav button{min-width:46px;padding:5px}.tabs{gap:6px}.tabs button{padding:7px 11px;font-size:15px}.problem,.work{padding:18px;border-radius:22px}.problem h3{font-size:23px}.intro p{font-size:15px}.lessonbar{align-items:flex-start;flex-wrap:wrap}.lessonbar h2{font-size:19px}.guide{font-size:15px}.clock{font-size:16px}.step{font-size:18px}.eq{font-size:23px}.pager button{font-size:16px;padding:9px 13px}.answerline input{width:130px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{.top,.side,.tabs,.pager,.statusactions,.answerline,.options,.noteslabel,textarea,.stepactions,.guide,.progressline{display:none}body{background:white}.layout,.twocol{display:block}.problem{position:static}.problem,.work{border:1px solid #ccc;margin-bottom:15px}details{break-inside:avoid}.wrap{padding:0}footer{display:none}}
+:root{--green:#58b91c;--dark:#338509;--ink:#243b22;--line:#dce8d3;--pale:#f2f9eb;--red:#b95851;--blue:#2d7485;--yellow:#fff4cb}*{box-sizing:border-box}body{margin:0;background:#f5faef;color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;font-size:19px;line-height:1.65}button,input,textarea{font:inherit}button{cursor:pointer;border:2px solid var(--line);border-bottom-width:5px;border-radius:16px;background:white;color:var(--ink);padding:9px 17px;font-weight:750;touch-action:manipulation}button:hover{border-color:#9acb7c}button:active{transform:translateY(2px);border-bottom-width:3px}button:disabled{opacity:.45;cursor:default}button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #2079ad;outline-offset:4px}.green{background:var(--green);color:white;border-color:var(--dark)}.small{font-size:15px;padding:6px 12px;border-radius:12px}.top{background:white;border-bottom:2px solid var(--line)}.topin{max-width:1540px;margin:auto;padding:14px 28px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:22px;display:flex;align-items:center;gap:12px}.sprout{background:#d9f1bd;border:2px solid #70b73b;border-radius:18px;width:48px;height:48px;display:grid;place-items:center;font-size:28px}.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.clock{font-variant-numeric:tabular-nums;font-weight:850;white-space:nowrap}.wrap{max-width:1540px;padding:24px 28px 36px;margin:auto}.intro{display:flex;justify-content:space-between;gap:18px;align-items:center;margin-bottom:19px}.intro h1{font-size:32px;margin:0 0 3px;letter-spacing:.02em}.intro p{margin:0;font-size:17px;color:#576d50}.tag{font-size:14px;font-weight:800;padding:5px 12px;border-radius:30px;background:#e3f3d4;display:inline-block}.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.tabs button[aria-pressed=true]{background:#dff3cc;border-color:#75b849;color:#286d09}.progressline{display:flex;gap:12px;align-items:center;font-size:15px;margin-bottom:16px}.track{height:13px;background:#e0eacf;border-radius:20px;flex:1;overflow:hidden}.fill{height:100%;background:var(--green);border-radius:20px;transition:width .3s}.layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:22px;align-items:start}.side{min-width:0;background:white;border:2px solid var(--line);border-bottom-width:5px;border-radius:24px;padding:17px;position:sticky;top:12px}.side h2{font-size:18px;margin:0 0 12px}.qnav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.qnav button{padding:7px 0;font-size:17px;position:relative}.qnav .current{border-color:var(--dark);background:#e4f5d5}.qnav .mastered:after{content:'✓';position:absolute;right:2px;top:-7px;color:var(--dark);font-size:14px;background:white;border-radius:50%}.qnav .wrong:after{content:'●';position:absolute;right:3px;top:-7px;color:var(--red);font-size:12px}.side p{font-size:14px;color:#62755a;margin:14px 0}.route{border-top:2px solid var(--line);padding-top:12px;font-size:14px}.route b{display:block}.board{min-width:0}.lessonbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}.lessonbar h2{font-size:22px;margin:0}.twocol{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px;align-items:start}.problem,.work{background:white;border:2px solid var(--line);border-bottom-width:6px;border-radius:26px;padding:24px;min-width:0}.problem{position:sticky;top:12px}.eyebrow{font-size:15px;font-weight:800;color:var(--dark);margin-bottom:12px}.problem h3{font-size:25px;line-height:1.8;margin:0 0 18px;font-weight:750;white-space:pre-line}.focus{border-left:5px solid #8fc95f;padding:9px 13px;background:var(--pale);font-size:17px;border-radius:0 12px 12px 0}.answerline{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}.answerline input{border:2px solid #adc59b;padding:10px 12px;border-radius:13px;width:150px;min-width:0;background:#fcfef9}.options{display:grid;gap:10px;margin-top:18px}.options button{text-align:left;font-size:23px}.options button.selected{border-color:#669c41;background:#edf8e4}.feedback{font-size:17px;border-radius:13px;padding:11px 13px;margin-top:12px;display:none}.feedback.good{display:block;background:#e7f6dc;color:#286c0b}.feedback.bad{display:block;background:#fff0e8;color:#93483c}.statusactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.statusactions button{font-size:15px}.statusactions .chosen{background:#e5f2db;border-color:#6eaa47}details{border:2px solid var(--line);border-radius:18px;margin-bottom:15px;overflow:hidden}summary{padding:13px 16px;font-size:19px;font-weight:850;cursor:pointer;background:#f6faef}details[open] summary{border-bottom:2px solid var(--line)}.inside{padding:17px}.diagram{width:100%;height:auto;display:block}.diagram text{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:19px;fill:var(--ink)}.caption{font-size:14px;color:#617456;margin:8px 0 0}.rel{padding:12px;background:#edf6e5;border-radius:12px;font-size:18px;margin:12px 0}.rel strong{color:#337919}.think{font-size:18px;margin:0 0 12px}.steps{display:grid;gap:12px}.step{border-left:4px solid #b4d991;padding:0 0 0 12px;font-size:19px;line-height:1.75;animation:appear .15s ease}.step b{font-size:15px;display:block;color:#547441}.eq{white-space:pre-line;font-family:"Cambria Math","Times New Roman","Microsoft YaHei",serif;font-size:24px;line-height:1.8}.stepactions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pitfall{font-size:17px;padding:12px 14px;background:#fff5e9;border-radius:13px;margin-top:15px;color:#704e36}.noteslabel{font-size:16px;font-weight:800;display:block;margin-top:17px}textarea{width:100%;border:2px solid var(--line);border-radius:13px;margin-top:7px;min-height:93px;resize:vertical;padding:12px;font-size:17px}.pager{display:flex;justify-content:space-between;margin-top:19px;gap:10px}.muted{font-size:14px;color:#66785d}.empty{padding:28px;background:white;border:2px solid var(--line);border-radius:22px}.guide{margin:0 0 16px;border:2px solid #b6d99d;background:#eff9e7;border-radius:18px;padding:12px 17px;font-size:16px}.guide b{color:#367c15}footer{font-size:13px;color:#718068;text-align:center;padding-top:28px}.modal{border:2px solid var(--line);border-radius:22px;max-width:480px;padding:24px;color:var(--ink)}.modal::backdrop{background:#132b2670}.modal p{margin-top:0}@keyframes appear{from{opacity:.2;transform:translateY(4px)}to{opacity:1;transform:none}}@media(min-width:1650px){body{font-size:21px}.problem h3{font-size:28px}.step{font-size:21px}}@media(max-width:900px){.layout{grid-template-columns:150px minmax(0,1fr)}.side{padding:12px}.twocol{grid-template-columns:1fr}.problem{position:static}.problem h3{font-size:25px}.work{padding:22px}.qnav{grid-template-columns:repeat(3,1fr)}}@media(max-width:650px){.topin{padding:11px 14px;align-items:flex-start}.brand{font-size:17px}.sprout{width:35px;height:35px;font-size:23px;border-radius:12px}.tools{justify-content:flex-end}.tools .extra{display:none}.wrap{padding:17px 12px 24px}.intro{display:block}.intro h1{font-size:27px}.intro .tag{margin-top:10px}.layout{grid-template-columns:minmax(0,1fr);gap:12px}.side{position:static;border-radius:18px}.side h2,.side p,.route{display:none}.qnav{display:flex;overflow-x:auto;padding-bottom:3px;gap:7px}.qnav button{min-width:46px;padding:5px}.tabs{gap:6px}.tabs button{padding:7px 11px;font-size:15px}.problem,.work{padding:18px;border-radius:22px}.problem h3{font-size:23px}.intro p{font-size:15px}.lessonbar{align-items:flex-start;flex-wrap:wrap}.lessonbar h2{font-size:19px}.guide{font-size:15px}.clock{font-size:16px}.step{font-size:18px}.eq{font-size:23px}.pager button{font-size:16px;padding:9px 13px}.answerline input{width:130px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media print{.top,.side,.tabs,.pager,.statusactions,.answerline,.options,.noteslabel,textarea,.stepactions,.guide,.progressline{display:none}body{background:white}.layout,.twocol{display:block}.problem{position:static}.problem,.work{border:1px solid #ccc;margin-bottom:15px}details{break-inside:avoid}.wrap{padding:0}footer{display:none}}
+
+/* 电脑授课：把屏幕留给题目和板书。 */
+.step{animation:none}.equation-line{font-family:"Cambria Math","Times New Roman",serif;font-size:28px;line-height:1.8;overflow-wrap:anywhere}.prose-line{font-family:inherit;line-height:1.8}.fraction{display:inline-flex;vertical-align:middle;flex-direction:column;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:.8em;line-height:1.15;margin:0 .16em;min-width:.8em}.fraction>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .13em .08em}.fraction>span:last-child{padding:.08em .13em 0}.translation{margin-top:12px;padding:13px;background:#f0f7e9;border-radius:13px;font-size:19px}.translation p{margin:5px 0}.translation .equation-line{font-size:25px}.diagram text{font-size:22px}.diagram .label{font-size:19px}.diagram .heading{font-size:21px;font-weight:800}.answerfields{display:grid;gap:12px;width:100%}.answerfield{display:grid;grid-template-columns:minmax(6em,1fr) 112px 3em;align-items:center;gap:9px}.answerfield input{width:112px}.answerline .green{margin-top:3px}.notesbox{margin-top:17px;margin-bottom:0}.notesbox summary{font-size:17px}.notesbox .noteslabel{margin:0}.steps .step b{font-size:17px;color:#3f6527}.stepactions{background:white}.lessonbar{flex-wrap:wrap}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(min-width:901px){.wrap{max-width:1680px;padding-left:20px;padding-right:20px}.layout{grid-template-columns:152px minmax(0,1fr);gap:16px}.side{padding:13px}.twocol{grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);gap:16px}.problem,.work{padding:20px}.problem h3{font-size:28px}.focus,.think,.rel,.step,.pitfall{font-size:21px}.caption{font-size:17px}.inside{padding:15px}.step b{font-size:18px}.eq{font-size:28px}summary{font-size:21px}.answerline{font-size:21px}.options button{font-size:25px}.translation{font-size:20px}}
+@media(min-width:1000px){body.teaching .top{position:sticky;top:0;z-index:5}body.teaching .topin{padding:7px 20px;max-width:1680px}body.teaching .sprout{width:38px;height:38px;font-size:25px;border-radius:13px}body.teaching .brand{font-size:20px}body.teaching .wrap{padding-top:10px;padding-bottom:10px}body.teaching .intro,body.teaching .guide,body.teaching .progressline,body.teaching footer,body.teaching .side p,body.teaching .route{display:none}body.teaching .tabs{margin:0 0 12px;gap:8px}body.teaching .tabs button{font-size:16px;padding:6px 13px}body.teaching .side{position:static}body.teaching .lessonbar h2{font-size:22px}body.teaching .problem,body.teaching .work{position:static;height:calc(100dvh - 255px);min-height:360px;overflow-y:auto;scrollbar-gutter:stable}body.teaching .twocol{align-items:stretch}body.teaching .pager{margin-top:12px;align-items:center}body.teaching .stepactions{position:sticky;bottom:-15px;padding:12px 0 4px;border-top:2px solid var(--line)}body.teaching .lessonbar{margin-bottom:9px}}
+@media(max-width:900px){.layout{grid-template-columns:130px minmax(0,1fr)}.twocol{grid-template-columns:1fr}.problem{position:static}}@media(max-width:650px){.layout{grid-template-columns:minmax(0,1fr)}.answerfield{grid-template-columns:minmax(5em,1fr) 100px 3em;gap:7px}.answerfield input{width:100px}.equation-line{font-size:25px}.translation .equation-line{font-size:23px}.translation{font-size:18px}.topin{gap:8px}.tools{gap:6px}.tools #classroom{display:none}.lessonbar{gap:6px}}
 </style></head><body>
-<header class="top"><div class="topin"><div class="brand"><span class="sprout" aria-hidden="true">🌱</span>数学小课堂</div><div class="tools"><span class="clock" id="clock" aria-label="课堂计时">45:00</span><button class="small" id="timer">开始计时</button><button class="small extra" id="fullscreen">全屏上课</button></div></div></header>
+<header class="top"><div class="topin"><div class="brand"><span class="sprout" aria-hidden="true">🌱</span>数学小课堂</div><div class="tools"><span class="clock" id="clock" aria-label="课堂计时">45:00</span><button class="small" id="timer">开始计时</button><button class="small" id="classroom" aria-pressed="false">授课模式</button><button class="small extra" id="fullscreen">全屏上课</button></div></div></header>
 <main class="wrap"><div class="intro"><div><h1>把关系说清楚</h1><p>数量关系与方程 · 先说关系，再列式，最后检查</p></div><span class="tag">11月30日 · 45分钟复习</span></div>
 <div class="guide"><b>今晚这样学：</b>回测①—④约8分钟 → 讲练⑤⑥⑧⑪约25分钟 → 独立检测⑫约7分钟 → 代回检查与回顾约5分钟。⑦⑨⑩⑬⑭可按情况选做。开课先确认最近做过的试卷，有错题可插入讲评。</div>
 <nav class="tabs" aria-label="练习阶段"><button data-filter="all" aria-pressed="true">全部14题</button><button data-filter="回测" aria-pressed="false">先回测 4</button><button data-filter="讲练" aria-pressed="false">再讲练 7</button><button data-filter="独立检测" aria-pressed="false">独立检测 1</button><button data-filter="备用" aria-pressed="false">备用变式 2</button><button data-filter="wrong" aria-pressed="false">待巩固 <span id="wrongCount">0</span></button></nav>
@@ -14,30 +20,1107 @@
 <script>
 'use strict';
 const Q=[
-{title:'谁比谁少',stage:'回测',core:true,text:'甲比乙少5。设乙为 x，甲用哪个式子表示？',ask:'先说：谁是较大的量？从谁里面减去5？',options:['x − 5','5 − x','x + 5'],correct:0,answer:'x − 5',diagram:{rows:[['乙',[[320,'x','g']]],['甲',[[240,'x − 5','g'],[80,'少5','r']]]],note:'乙的量 = 甲的量 + 5；虚线框表示甲比乙少的部分。'},relation:'甲的量 + 5 = 乙的量',steps:[['找比较对象','“甲比乙少5”，乙是作为比较标准的量，甲比乙小。'],['用字母表示','乙为 x，所以甲为 x − 5。'],['举数检查','假如乙为12，那么甲为12 − 5 = 7。\n7比12少5，符合题意。'],['写出答案','答：甲表示为 x − 5。']],pitfall:'不能写5 − x。“少5”是从乙的量里面减去5，不是用5减去乙。'},
-{title:'多4，还是多4倍',stage:'回测',core:true,text:'小盒里有 a 颗珠子，大盒里的珠子比小盒的3倍多4颗。大盒有多少颗珠子？',ask:'把“大盒”拆成：3份同样多的珠子，再加4颗。',options:['3(a + 4)','3a + 4','a + 12'],correct:1,answer:'3a + 4',diagram:{rows:[['小盒',[[90,'a','g']]],['大盒',[[90,'a','g'],[90,'a','g'],[90,'a','g'],[65,'4','b']]]],note:'先取3份a，再增加4颗；增加的4颗只有一份。'},relation:'大盒颗数 = 小盒颗数 × 3 + 4',steps:[['先求3倍','小盒有 a 颗，小盒的3倍就是3a颗。'],['再加多出的量','大盒比3a颗还多4颗，所以有3a + 4颗。'],['举数检查','当a = 2时，大盒有3 × 2 + 4 = 10（颗）。\n3(a + 4)会得到18颗，把4也乘了3。'],['写出答案','答：大盒有（3a + 4）颗珠子。']],pitfall:'“比3倍多4”与“多4后再取3倍”不同。先说运算顺序，再决定要不要括号。'},
-{title:'除以2以后，x还在吗',stage:'回测',core:true,text:'把一根长2.5x米的彩带平均分成2段。每段长多少米？',ask:'变化的是前面的倍数，还是把未知数变没了？',options:['1.25米','1.25x米','5x米'],correct:1,answer:'1.25x米',diagram:{rows:[['整根',[[155,'1.25x','g'],[155,'1.25x','b']]],['每段',[[155,'1.25x','g']]]],note:'两段合起来仍为2.5x米；平均分成2段，每段都是原来的一半。'},relation:'每段长度 × 2 = 整根长度',steps:[['列式','每段长度 = 2.5x ÷ 2。'],['化简','2.5x ÷ 2 = (2.5 ÷ 2)x = 1.25x。'],['乘回去检查','1.25x × 2 = 2.5x，与整根长度相同。'],['写出答案','答：每段长1.25x米。']],pitfall:'x仍表示原来的未知数。2.5x除以2，只把系数2.5除以2。'},
-{title:'先合并，再解方程',stage:'回测',core:true,text:'解方程：1.5x + x = 15。',ask:'x前面没有写数字，就表示1个x。',value:6,unit:'',answer:'x = 6',diagram:{rows:[['左边',[[160,'1.5x','g'],[110,'1x','b']]],['合并',[[270,'2.5x = 15','g']]]],note:'1.5份x加1份x，合起来是2.5份x。'},relation:'1.5个x + 1个x = 2.5个x',steps:[['合并同类项','解：1.5x + x = 15\n(1.5 + 1)x = 15\n2.5x = 15'],['方程两边同时除以2.5','2.5x ÷ 2.5 = 15 ÷ 2.5\nx = 6'],['代入原方程检验','左边 = 1.5 × 6 + 6 = 9 + 6 = 15。\n左边 = 右边，检验正确。'],['写出结果','所以，原方程的解是 x = 6。']],pitfall:'1.5x + x不是1.5x²。同类项相加，是把x的份数相加。'},
-{title:'两层书架的和与差',stage:'讲练',core:true,text:'书架上下两层一共有126本书，上层比下层多18本。上下两层各有多少本书？',ask:'设较少的下层为x，上层怎样表示？两层相加等于多少？',value:54,unit:'本（下层）',answer:'下层54本，上层72本',diagram:{rows:[['下层',[[230,'x','g']]],['上层',[[230,'x','g'],[82,'18','b']]]],note:'共同的部分都是x；上层还多18本。两行合起来是126本。'},relation:'下层本数 + 上层本数 = 126',steps:[['设未知数','解：设下层有x本书，则上层有（x + 18）本书。'],['按总数列方程','x + (x + 18) = 126'],['解方程','2x + 18 = 126\n2x + 18 − 18 = 126 − 18\n2x = 108\nx = 54'],['求另一个量','上层：54 + 18 = 72（本）。'],['代回题目检查','和：54 + 72 = 126（本）。\n差：72 − 54 = 18（本）。\n两个条件都符合。'],['完整作答','答：下层有54本书，上层有72本书。']],pitfall:'x只表示下层本数。求出x后，还要算上层；检查时同时核对“和”与“差”。'},
-{title:'每本的钱和只收一次的钱',stage:'讲练',core:true,text:'买3本同价的笔记本，另外买一个4元的文件袋，一共付了25元。每本笔记本多少元？',ask:'4元是每本都要收，还是这一单只收一次？',value:7,unit:'元/本',answer:'每本7元',diagram:{rows:[['笔记本',[[85,'x','g'],[85,'x','g'],[85,'x','g']]],['总价',[[255,'3x','g'],[70,'4','b']]]],note:'3本笔记本的总价，加1个文件袋的4元，合计25元。'},relation:'3本笔记本的钱 + 1个文件袋的钱 = 25',steps:[['设未知数','解：设每本笔记本x元。'],['按总价列方程','3x + 4 = 25'],['解方程','3x + 4 − 4 = 25 − 4\n3x = 21\n3x ÷ 3 = 21 ÷ 3\nx = 7'],['代回题目检查','3 × 7 + 4 = 21 + 4 = 25（元），符合题意。'],['完整作答','答：每本笔记本7元。']],pitfall:'不能列3(x + 4) = 25，这样相当于买了3个文件袋。'},
-{title:'两种票价，设一个未知数',stage:'讲练',text:'科技馆成人票的价格是儿童票的2倍。买2张成人票和3张儿童票，共付84元。两种票价各是多少元？',ask:'把每张成人票换成几份儿童票价，再合起来。',value:12,unit:'元（儿童票）',answer:'儿童票12元，成人票24元',diagram:{rows:[['成人票',[[150,'2x','g'],[150,'2x','g']]],['儿童票',[[100,'x','b'],[100,'x','b'],[100,'x','b']]]],note:'成人票共4份x，儿童票共3份x；两行共7份x，合计84元。'},relation:'2张成人票的钱 + 3张儿童票的钱 = 84',steps:[['设未知数','解：设儿童票每张x元，则成人票每张2x元。'],['列方程','2 × 2x + 3x = 84'],['解方程','4x + 3x = 84\n7x = 84\n7x ÷ 7 = 84 ÷ 7\nx = 12'],['求成人票价格','2 × 12 = 24（元）。'],['代回题目检查','倍数：24 ÷ 12 = 2。\n总价：2 × 24 + 3 × 12 = 48 + 36 = 84（元）。'],['完整作答','答：儿童票每张12元，成人票每张24元。']],pitfall:'成人票“每张”2x元，买2张需要4x元，不能只写2x + 3x。'},
-{title:'转移以后，两边同时变',stage:'讲练',core:true,text:'甲箱有72个球，乙箱有48个球。从甲箱拿多少个球放到乙箱后，两箱的球就一样多？',ask:'拿走x个以后，甲怎样变？乙怎样变？',value:12,unit:'个',answer:'拿12个',diagram:{rows:[['甲原来',[[240,'48','g'],[120,'多24','b']]],['乙原来',[[240,'48','g']]]],note:'甲每拿走x个，乙就增加x个。两箱的差一共缩小2x，而不是x。',extra:'甲：72 − x　　乙：48 + x'},relation:'甲箱转移后的数量 = 乙箱转移后的数量',steps:[['设未知数','解：设从甲箱拿x个球放入乙箱。\n甲箱剩（72 − x）个，乙箱变成（48 + x）个。'],['按转移后相等列方程','72 − x = 48 + x'],['解方程','72 − x + x = 48 + x + x\n72 = 48 + 2x\n24 = 2x\nx = 12'],['代回题目检查','甲箱：72 − 12 = 60（个）。\n乙箱：48 + 12 = 60（个）。\n两箱相等，总数60 + 60 = 120，等于原来72 + 48。'],['完整作答','答：从甲箱拿12个球放到乙箱，两箱就一样多。']],pitfall:'72 − 48 = 24是原来的差。转移24个会变成甲48个、乙72个，并没有一样多。'},
-{title:'两种租车方案何时同价',stage:'讲练',text:'租自行车有两种方案：A方案收18元服务费，另按每小时2.5元收费；B方案收6元服务费，另按每小时4元收费。按整小时计费，租几小时两种方案费用相同？',ask:'先分别写出两种方案的总费用，再用“相同”连接它们。',value:8,unit:'小时',answer:'8小时',diagram:{rows:[['A费用',[[85,'18','b'],[240,'2.5x','g']]],['B费用',[[60,'6','b'],[265,'4x','g']]]],note:'蓝色是固定费用，绿色是随时间增加的费用。条形只表示组成，不表示实际比例。'},relation:'A方案总费用 = B方案总费用',steps:[['设未知数','解：设租x小时两种方案费用相同。\nA方案（18 + 2.5x）元，B方案（6 + 4x）元。'],['列方程','18 + 2.5x = 6 + 4x'],['解方程','两边同时减去2.5x，得：\n18 = 6 + 1.5x\n两边同时减去6，得：\n12 = 1.5x\nx = 8'],['代回题目检查','A方案：18 + 2.5 × 8 = 38（元）。\nB方案：6 + 4 × 8 = 38（元）。\n8是整数，符合按整小时计费的要求。'],['完整作答','答：租8小时，两种方案费用相同。']],pitfall:'2.5x只是A方案按小时收的费用，还要加只收一次的18元服务费。'},
-{title:'剩下的量怎样表示',stage:'讲练',text:'一桶水用去原来的四分之一，又加入6升，现在有30升。这桶水原来有多少升？',ask:'原来分成4份，用去1份，先剩几份？再看加入的6升。',value:32,unit:'升',answer:'原来32升',diagram:{rows:[['原来',[[80,'¼x','g'],[80,'¼x','g'],[80,'¼x','g'],[80,'用去','r']]],['现在',[[240,'¾x','g'],[80,'6升','b']]]],note:'原来的x升是4份。用去1份，剩下3份，再加6升得到30升。'},relation:'原来的水量 × ¾ + 加入的6升 = 30升',steps:[['设未知数','解：设原来有x升水。\n用去原来的¼，剩下原来的1 − ¼ = ¾。'],['列方程','¾x + 6 = 30'],['解方程','¾x + 6 − 6 = 30 − 6\n¾x = 24\nx = 24 ÷ ¾\nx = 32'],['代回题目检查','用去：32 × ¼ = 8（升）。\n现在：32 − 8 + 6 = 30（升），符合题意。'],['完整作答','答：这桶水原来有32升。']],pitfall:'“用去原来的¼”是用去¼x升，不是用去¼升。剩下的是¾x。'},
-{title:'周长里藏着两个长和宽',stage:'讲练',core:true,text:'一个长方形的长比宽的2倍多3厘米，周长是54厘米。长和宽各是多少厘米？',ask:'设宽为x，长怎样表示？周长等于几组“长＋宽”？',value:8,unit:'厘米（宽）',answer:'宽8厘米，长19厘米',diagram:{type:'rect',note:'上、下两条边都是（2x + 3）厘米；左、右两条边都是x厘米。'},relation:'（长 + 宽）× 2 = 54',steps:[['设未知数','解：设宽为x厘米，则长为（2x + 3）厘米。'],['按周长列方程','2 × [(2x + 3) + x] = 54'],['解方程','两边同时除以2，得：\n3x + 3 = 27\n3x = 24\nx = 8'],['求长','2 × 8 + 3 = 19（厘米）。'],['代回题目检查','周长：(19 + 8) × 2 = 54（厘米）。\n长比宽的2倍多：19 − 2 × 8 = 3（厘米）。'],['完整作答','答：长方形的宽是8厘米，长是19厘米。']],pitfall:'(2x + 3) + x只是一条长和一条宽的和，还要乘2才是周长。'},
-{title:'独立完成：转移后的相等',stage:'独立检测',core:true,text:'上层书架的书是下层的3倍。从上层搬12本到下层，两层的书就一样多。原来上下两层各有多少本书？',ask:'先自己写：设什么、等量关系、方程、解答和检查。完成后再展开图解。',value:12,unit:'本（原下层）',answer:'原下层12本，原上层36本',diagram:{rows:[['原下层',[[100,'x','g']]],['原上层',[[100,'x','g'],[100,'x','g'],[100,'x','g']]]],note:'转移后：上层3x − 12，下层x + 12。比较的是转移后的数量。'},relation:'原上层 − 12 = 原下层 + 12',steps:[['设未知数','解：设原来下层有x本书，则上层有3x本书。'],['写出等量关系并列方程','上层搬走12本，下层增加12本。\n3x − 12 = x + 12'],['解方程','两边同时减去x，得：\n2x − 12 = 12\n两边同时加上12，得：\n2x = 24\nx = 12'],['求上层原来的本数','3 × 12 = 36（本）。'],['代回题目检查','原来倍数：36 ÷ 12 = 3。\n搬后上层：36 − 12 = 24（本）。\n搬后下层：12 + 12 = 24（本）。\n两个条件都符合。'],['完整作答','答：原来下层有12本书，上层有36本书。']],pitfall:'不能列3x − 12 = x。搬过去的12本也要加到下层。'},
-{title:'圆形花坛：用周长求半径',stage:'备用',text:'圆形花坛围一圈围栏，围栏全长37.68米，没有留入口。花坛的半径是多少米？（π取3.14）',ask:'已知的是圆的一圈长度，应该用周长公式还是面积公式？',value:6,unit:'米',answer:'半径6米',diagram:{type:'circle',note:'绿色圆周是37.68米；红色线段x是从圆心到圆周的半径。'},relation:'2 × π × 半径 = 圆的周长',steps:[['设未知数并选公式','解：设花坛的半径为x米。\n圆的周长C = 2πr。'],['列方程','2 × 3.14 × x = 37.68'],['解方程','6.28x = 37.68\n6.28x ÷ 6.28 = 37.68 ÷ 6.28\nx = 6'],['代回题目检查','2 × 3.14 × 6 = 37.68（米），等于围栏全长。'],['完整作答','答：花坛的半径是6米。']],pitfall:'周长是长度，用米。面积才用平方米；周长除以3.14得到的是直径。'},
-{title:'换一种设法，也能做对',stage:'备用',text:'两盒彩笔共有52支，甲盒比乙盒多8支。小明设甲盒有x支。请按他的设法，求甲乙两盒各有多少支。',ask:'这次x是较多的甲盒，较少的乙盒该怎样表示？',value:30,unit:'支（甲盒）',answer:'甲盒30支，乙盒22支',diagram:{rows:[['甲盒',[[240,'x − 8','g'],[80,'8','b']]],['乙盒',[[240,'x − 8','g']]]],note:'甲盒整条为x支。乙盒比甲盒少8支，所以是（x − 8）支。'},relation:'甲盒支数 + 乙盒支数 = 52',steps:[['按题目要求设未知数','解：设甲盒有x支彩笔，则乙盒有（x − 8）支。'],['列方程','x + (x − 8) = 52'],['解方程','2x − 8 = 52\n2x − 8 + 8 = 52 + 8\n2x = 60\nx = 30'],['求乙盒支数','30 − 8 = 22（支）。'],['代回题目检查','总数：30 + 22 = 52（支）。\n相差：30 − 22 = 8（支）。'],['完整作答','答：甲盒有30支彩笔，乙盒有22支彩笔。']],pitfall:'设谁为x都可以，但另一个量的式子要跟着改变，不能套用“总是x + 8”。'}
+  {
+    "title": "谁比谁少",
+    "stage": "回测",
+    "core": true,
+    "text": "甲比乙少5。设乙为 x，甲用哪个式子表示？",
+    "ask": "先说：谁是较大的量？从谁里面减去5？",
+    "options": [
+      "x − 5",
+      "5 − x",
+      "x + 5"
+    ],
+    "correct": 0,
+    "answer": "x − 5",
+    "diagram": {
+      "rows": [
+        [
+          "乙",
+          [
+            [
+              320,
+              "x",
+              "g"
+            ]
+          ]
+        ],
+        [
+          "甲",
+          [
+            [
+              240,
+              "x − 5",
+              "g"
+            ],
+            [
+              80,
+              "少5",
+              "r"
+            ]
+          ]
+        ]
+      ],
+      "note": "乙的量 = 甲的量 + 5；虚线框表示甲比乙少的部分。"
+    },
+    "relation": "甲的量 + 5 = 乙的量",
+    "steps": [
+      [
+        "找比较对象",
+        "“甲比乙少5”，乙是作为比较标准的量，甲比乙小。"
+      ],
+      [
+        "用字母表示",
+        "乙为 x，所以甲为 x − 5。"
+      ],
+      [
+        "举数检查",
+        "假如乙为12，那么甲为12 − 5 = 7。\n7比12少5，符合题意。"
+      ],
+      [
+        "写出答案",
+        "答：甲表示为 x − 5。"
+      ]
+    ],
+    "pitfall": "不能写5 − x。“少5”是从乙的量里面减去5，不是用5减去乙。"
+  },
+  {
+    "title": "多4，还是多4倍",
+    "stage": "回测",
+    "core": true,
+    "text": "小盒里有 a 颗珠子，大盒里的珠子比小盒的3倍多4颗。大盒有多少颗珠子？",
+    "ask": "把“大盒”拆成：3份同样多的珠子，再加4颗。",
+    "options": [
+      "3(a + 4)",
+      "3a + 4",
+      "a + 12"
+    ],
+    "correct": 1,
+    "answer": "3a + 4",
+    "diagram": {
+      "rows": [
+        [
+          "小盒",
+          [
+            [
+              90,
+              "a",
+              "g"
+            ]
+          ]
+        ],
+        [
+          "大盒",
+          [
+            [
+              90,
+              "a",
+              "g"
+            ],
+            [
+              90,
+              "a",
+              "g"
+            ],
+            [
+              90,
+              "a",
+              "g"
+            ],
+            [
+              65,
+              "4",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "note": "先取3份a，再增加4颗；增加的4颗只有一份。"
+    },
+    "relation": "大盒颗数 = 小盒颗数 × 3 + 4",
+    "steps": [
+      [
+        "先求3倍",
+        "小盒有 a 颗，小盒的3倍就是3a颗。"
+      ],
+      [
+        "再加多出的量",
+        "大盒比3a颗还多4颗，所以有3a + 4颗。"
+      ],
+      [
+        "举数检查",
+        "当a = 2时，大盒有3 × 2 + 4 = 10（颗）。\n3(a + 4)会得到18颗，把4也乘了3。"
+      ],
+      [
+        "写出答案",
+        "答：大盒有（3a + 4）颗珠子。"
+      ]
+    ],
+    "pitfall": "“比3倍多4”与“多4后再取3倍”不同。先说运算顺序，再决定要不要括号。"
+  },
+  {
+    "title": "除以2以后，x还在吗",
+    "stage": "回测",
+    "core": true,
+    "text": "把一根长2.5x米的彩带平均分成2段。每段长多少米？",
+    "ask": "变化的是前面的倍数，还是把未知数变没了？",
+    "options": [
+      "1.25米",
+      "1.25x米",
+      "5x米"
+    ],
+    "correct": 1,
+    "answer": "1.25x米",
+    "diagram": {
+      "rows": [
+        [
+          "整根",
+          [
+            [
+              155,
+              "1.25x",
+              "g"
+            ],
+            [
+              155,
+              "1.25x",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "每段",
+          [
+            [
+              155,
+              "1.25x",
+              "g"
+            ]
+          ]
+        ]
+      ],
+      "note": "两段合起来仍为2.5x米；平均分成2段，每段都是原来的一半。",
+      "total": "整根彩带长2.5x米，两段同样长"
+    },
+    "relation": "每段长度 × 2 = 整根长度",
+    "steps": [
+      [
+        "列式",
+        "每段长度 = 2.5x ÷ 2。"
+      ],
+      [
+        "化简",
+        "2.5x ÷ 2 = (2.5 ÷ 2)x = 1.25x。"
+      ],
+      [
+        "乘回去检查",
+        "1.25x × 2 = 2.5x，与整根长度相同。"
+      ],
+      [
+        "写出答案",
+        "答：每段长1.25x米。"
+      ]
+    ],
+    "pitfall": "x仍表示原来的未知数。2.5x除以2，只把系数2.5除以2。"
+  },
+  {
+    "title": "先合并，再解方程",
+    "stage": "回测",
+    "core": true,
+    "text": "解方程：1.5x + x = 15。",
+    "ask": "x前面没有写数字，就表示1个x。",
+    "value": 6,
+    "unit": "",
+    "answer": "x = 6",
+    "diagram": {
+      "rows": [
+        [
+          "左边",
+          [
+            [
+              150,
+              "1.5x",
+              "g"
+            ],
+            [
+              100,
+              "1x",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "合并",
+          [
+            [
+              250,
+              "2.5x = 15",
+              "g"
+            ]
+          ]
+        ]
+      ],
+      "note": "1.5份x加1份x，合起来是2.5份x。"
+    },
+    "relation": "1.5个x + 1个x = 2.5个x",
+    "steps": [
+      [
+        "先认清x的份数",
+        "解：x = 1x，1.5个x加1个x，一共是2.5个x。"
+      ],
+      [
+        "合并同类项",
+        "1.5x + x = 15\n(1.5 + 1)x = 15\n2.5x = 15"
+      ],
+      [
+        "两边同时除以2.5",
+        "2.5x ÷ 2.5 = 15 ÷ 2.5\nx = 6"
+      ],
+      [
+        "代入原方程检验",
+        "当x = 6时，左边 = 1.5 × 6 + 6 = 15；右边 = 15。\n左边 = 右边，检验正确。"
+      ],
+      [
+        "写出结果",
+        "所以，原方程的解是x = 6。"
+      ]
+    ],
+    "pitfall": "1.5x + x不是1.5x²。同类项相加，是把x的份数相加。",
+    "fields": [
+      {
+        "label": "x",
+        "value": 6,
+        "unit": ""
+      }
+    ],
+    "translation": {
+      "left": "1.5x + x",
+      "right": "15",
+      "why": "左边是2.5个x；右边是15。"
+    }
+  },
+  {
+    "title": "两层书架的和与差",
+    "stage": "讲练",
+    "core": true,
+    "text": "书架上下两层一共有126本书，上层比下层多18本。上下两层各有多少本书？",
+    "ask": "设较少的下层为x，上层怎样表示？两层相加等于多少？",
+    "value": 54,
+    "unit": "本（下层）",
+    "answer": "下层54本，上层72本",
+    "diagram": {
+      "rows": [
+        [
+          "下层",
+          [
+            [
+              230,
+              "x",
+              "g"
+            ]
+          ]
+        ],
+        [
+          "上层",
+          [
+            [
+              230,
+              "x",
+              "g"
+            ],
+            [
+              82,
+              "18",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "note": "共同的部分都是x；上层还多18本。两行合起来是126本。",
+      "total": "上下两层合起来，共126本"
+    },
+    "relation": "下层本数 + 上层本数 = 126",
+    "steps": [
+      [
+        "设未知数，表示两个量",
+        "解：设下层有x本书，则上层有（x + 18）本书。"
+      ],
+      [
+        "找等量关系，列方程",
+        "下层本数 + 上层本数 = 两层总本数。\nx + (x + 18) = 126"
+      ],
+      [
+        "合并同类项",
+        "2x + 18 = 126"
+      ],
+      [
+        "两边同时减去18",
+        "2x + 18 − 18 = 126 − 18\n2x = 108"
+      ],
+      [
+        "两边同时除以2",
+        "2x ÷ 2 = 108 ÷ 2\nx = 54"
+      ],
+      [
+        "求上层本数",
+        "54 + 18 = 72（本）。"
+      ],
+      [
+        "代回题目检查两个条件",
+        "和：54 + 72 = 126（本）。\n差：72 − 54 = 18（本）。\n两个条件都符合。"
+      ],
+      [
+        "完整作答",
+        "答：下层有54本书，上层有72本书。"
+      ]
+    ],
+    "pitfall": "x只表示下层本数。求出x后，还要算上层；检查时同时核对“和”与“差”。",
+    "fields": [
+      {
+        "label": "下层",
+        "value": 54,
+        "unit": "本"
+      },
+      {
+        "label": "上层",
+        "value": 72,
+        "unit": "本"
+      }
+    ],
+    "translation": {
+      "left": "x + (x + 18)",
+      "right": "126",
+      "why": "先把下层和上层分别表示出来，再合起来。"
+    }
+  },
+  {
+    "title": "每本的钱和只收一次的钱",
+    "stage": "讲练",
+    "core": true,
+    "text": "买3本同价的笔记本，另外买一个4元的文件袋，一共付了25元。每本笔记本多少元？",
+    "ask": "4元是每本都要收，还是这一单只收一次？",
+    "value": 7,
+    "unit": "元/本",
+    "answer": "每本7元",
+    "diagram": {
+      "rows": [
+        [
+          "笔记本",
+          [
+            [
+              85,
+              "x",
+              "g"
+            ],
+            [
+              85,
+              "x",
+              "g"
+            ],
+            [
+              85,
+              "x",
+              "g"
+            ]
+          ]
+        ],
+        [
+          "总价",
+          [
+            [
+              255,
+              "3x",
+              "g"
+            ],
+            [
+              70,
+              "4",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "note": "3本笔记本的总价，加1个文件袋的4元，合计25元。",
+      "total": "一共25元；4元只加一次"
+    },
+    "relation": "3本笔记本的钱 + 1个文件袋的钱 = 25",
+    "steps": [
+      [
+        "设未知数",
+        "解：设每本笔记本x元，3本笔记本就是3x元。"
+      ],
+      [
+        "找等量关系，列方程",
+        "3本笔记本的钱 + 1个文件袋的钱 = 25元。\n3x + 4 = 25"
+      ],
+      [
+        "两边同时减去4",
+        "3x + 4 − 4 = 25 − 4\n3x = 21"
+      ],
+      [
+        "两边同时除以3",
+        "3x ÷ 3 = 21 ÷ 3\nx = 7"
+      ],
+      [
+        "代回题目检查",
+        "3 × 7 + 4 = 21 + 4 = 25（元），符合题意。"
+      ],
+      [
+        "完整作答",
+        "答：每本笔记本7元。"
+      ]
+    ],
+    "pitfall": "不能列3(x + 4) = 25，这样相当于买了3个文件袋。",
+    "fields": [
+      {
+        "label": "每本笔记本",
+        "value": 7,
+        "unit": "元"
+      }
+    ],
+    "translation": {
+      "left": "3x + 4",
+      "right": "25",
+      "why": "3x是3本的钱；4是一个文件袋的钱。"
+    }
+  },
+  {
+    "title": "两种票价，设一个未知数",
+    "stage": "讲练",
+    "text": "科技馆成人票的价格是儿童票的2倍。买2张成人票和3张儿童票，共付84元。两种票价各是多少元？",
+    "ask": "把每张成人票换成几份儿童票价，再合起来。",
+    "value": 12,
+    "unit": "元（儿童票）",
+    "answer": "儿童票12元，成人票24元",
+    "diagram": {
+      "rows": [
+        [
+          "2张成人票",
+          [
+            [
+              120,
+              "2x",
+              "g"
+            ],
+            [
+              120,
+              "2x",
+              "g"
+            ]
+          ]
+        ],
+        [
+          "3张儿童票",
+          [
+            [
+              60,
+              "x",
+              "b"
+            ],
+            [
+              60,
+              "x",
+              "b"
+            ],
+            [
+              60,
+              "x",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "note": "成人票每张是2份x，两张一共4份；儿童票每张是1份x，三张一共3份。两行合起来7份x。",
+      "total": "每一份x同样长；一共7份x，84元"
+    },
+    "relation": "2张成人票的钱 + 3张儿童票的钱 = 84",
+    "steps": [
+      [
+        "设未知数，表示两种票价",
+        "解：设儿童票每张x元，则成人票每张2x元。"
+      ],
+      [
+        "找等量关系，列方程",
+        "2张成人票的钱 + 3张儿童票的钱 = 84元。\n2 × (2x) + 3x = 84"
+      ],
+      [
+        "先乘后加，合并同类项",
+        "4x + 3x = 84\n7x = 84"
+      ],
+      [
+        "两边同时除以7",
+        "7x ÷ 7 = 84 ÷ 7\nx = 12"
+      ],
+      [
+        "求成人票价",
+        "2 × 12 = 24（元）。"
+      ],
+      [
+        "代回题目检查两个条件",
+        "倍数：24 ÷ 12 = 2。\n总价：2 × 24 + 3 × 12 = 84（元）。"
+      ],
+      [
+        "完整作答",
+        "答：儿童票每张12元，成人票每张24元。"
+      ]
+    ],
+    "pitfall": "成人票“每张”2x元，买2张需要4x元，不能只写2x + 3x。",
+    "fields": [
+      {
+        "label": "儿童票每张",
+        "value": 12,
+        "unit": "元"
+      },
+      {
+        "label": "成人票每张",
+        "value": 24,
+        "unit": "元"
+      }
+    ],
+    "translation": {
+      "left": "2 × (2x) + 3x",
+      "right": "84",
+      "why": "成人票2张，每张2x元；儿童票3张，每张x元。"
+    }
+  },
+  {
+    "title": "转移以后，两边同时变",
+    "stage": "讲练",
+    "core": true,
+    "text": "甲箱有72个球，乙箱有48个球。从甲箱拿多少个球放到乙箱后，两箱的球就一样多？",
+    "ask": "拿走x个以后，甲怎样变？乙怎样变？",
+    "value": 12,
+    "unit": "个",
+    "answer": "拿12个",
+    "diagram": {
+      "type": "transfer",
+      "left": "甲箱",
+      "right": "乙箱",
+      "before": [
+        "72",
+        "48"
+      ],
+      "change": [
+        "− x",
+        "+ x"
+      ],
+      "after": [
+        "72 − x",
+        "48 + x"
+      ],
+      "move": "转移x个球",
+      "unit": "个",
+      "note": "同一批x个球从甲箱搬到乙箱：甲箱减少x个，乙箱增加x个。比较的是搬完后的数量。"
+    },
+    "relation": "甲箱转移后的数量 = 乙箱转移后的数量",
+    "steps": [
+      [
+        "设未知数，写出变化后的数量",
+        "解：设从甲箱拿x个球放入乙箱。\n甲箱剩（72 − x）个，乙箱有（48 + x）个。"
+      ],
+      [
+        "按转移后相等列方程",
+        "甲箱搬完后的数量 = 乙箱搬完后的数量。\n72 − x = 48 + x"
+      ],
+      [
+        "两边同时加上x",
+        "72 − x + x = 48 + x + x\n72 = 48 + 2x"
+      ],
+      [
+        "两边同时减去48",
+        "72 − 48 = 48 + 2x − 48\n24 = 2x"
+      ],
+      [
+        "两边同时除以2",
+        "24 ÷ 2 = 2x ÷ 2\n12 = x\n所以，x = 12。"
+      ],
+      [
+        "代回题目检查",
+        "甲箱：72 − 12 = 60（个）。\n乙箱：48 + 12 = 60（个）。\n两箱相等，总数60 + 60 = 120，等于原来72 + 48。"
+      ],
+      [
+        "完整作答",
+        "答：从甲箱拿12个球放到乙箱，两箱就一样多。"
+      ]
+    ],
+    "pitfall": "72 − 48 = 24是原来的差。转移24个会变成甲48个、乙72个，并没有一样多。",
+    "fields": [
+      {
+        "label": "转移",
+        "value": 12,
+        "unit": "个"
+      }
+    ],
+    "translation": {
+      "left": "72 − x",
+      "right": "48 + x",
+      "why": "左右两边都表示转移之后的球数。"
+    }
+  },
+  {
+    "title": "两种租车方案何时同价",
+    "stage": "讲练",
+    "text": "租自行车有两种方案：A方案收18元服务费，另按每小时2.5元收费；B方案收6元服务费，另按每小时4元收费。按整小时计费，租几小时两种方案费用相同？",
+    "ask": "先分别写出两种方案的总费用，再用“相同”连接它们。",
+    "value": 8,
+    "unit": "小时",
+    "answer": "8小时",
+    "diagram": {
+      "type": "fees",
+      "note": "每个色块是一项费用，不表示数值大小。租x小时，先算按小时收的钱，再加只收一次的服务费。"
+    },
+    "relation": "A方案总费用 = B方案总费用",
+    "steps": [
+      [
+        "设未知数，表示两种费用",
+        "解：设租x小时两种方案费用相同。\nA方案是（18 + 2.5x）元，B方案是（6 + 4x）元。"
+      ],
+      [
+        "按总费用相同列方程",
+        "A方案总费用 = B方案总费用。\n18 + 2.5x = 6 + 4x"
+      ],
+      [
+        "两边同时减去2.5x",
+        "18 + 2.5x − 2.5x = 6 + 4x − 2.5x\n18 = 6 + 1.5x"
+      ],
+      [
+        "两边同时减去6",
+        "18 − 6 = 6 + 1.5x − 6\n12 = 1.5x"
+      ],
+      [
+        "两边同时除以1.5",
+        "12 ÷ 1.5 = 1.5x ÷ 1.5\n8 = x\n所以，x = 8。"
+      ],
+      [
+        "代回题目检查",
+        "A方案：18 + 2.5 × 8 = 38（元）。\nB方案：6 + 4 × 8 = 38（元）。\n费用相等，8是整数，也符合按整小时计费的要求。"
+      ],
+      [
+        "完整作答",
+        "答：租8小时，两种方案费用相同。"
+      ]
+    ],
+    "pitfall": "2.5x只是A方案按小时收的费用，还要加只收一次的18元服务费。",
+    "fields": [
+      {
+        "label": "租车时间",
+        "value": 8,
+        "unit": "小时"
+      }
+    ],
+    "translation": {
+      "left": "18 + 2.5x",
+      "right": "6 + 4x",
+      "why": "左右两边都表示租x小时的总费用。"
+    }
+  },
+  {
+    "title": "剩下的量怎样表示",
+    "stage": "讲练",
+    "text": "一桶水用去原来的四分之一，又加入6升，现在有30升。这桶水原来有多少升？",
+    "ask": "原来分成4份，用去1份，先剩几份？再看加入的6升。",
+    "value": 32,
+    "unit": "升",
+    "answer": "原来32升",
+    "diagram": {
+      "rows": [
+        [
+          "原来",
+          [
+            [
+              80,
+              "¼x",
+              "g"
+            ],
+            [
+              80,
+              "¼x",
+              "g"
+            ],
+            [
+              80,
+              "¼x",
+              "g"
+            ],
+            [
+              80,
+              "用去",
+              "r"
+            ]
+          ]
+        ],
+        [
+          "现在",
+          [
+            [
+              240,
+              "¾x",
+              "g"
+            ],
+            [
+              60,
+              "6升",
+              "b"
+            ]
+          ]
+        ]
+      ],
+      "note": "原来的x升是4份。用去1份，剩下3份，再加6升得到30升。",
+      "total": "原来4份；用去1份；剩3份后再加6升"
+    },
+    "relation": "原来的水量 × ¾ + 加入的6升 = 30升",
+    "steps": [
+      [
+        "设未知数，找剩下的份数",
+        "解：设原来有x升水。\n把原来的水看成4份，用去1份，剩下3份。\n1 − ¼ = ¾"
+      ],
+      [
+        "找等量关系，列方程",
+        "剩下的水 + 加入的水 = 现在的水。\n¾x + 6 = 30"
+      ],
+      [
+        "两边同时减去6",
+        "¾x + 6 − 6 = 30 − 6\n¾x = 24"
+      ],
+      [
+        "两边同时除以¾，除以分数等于乘它的倒数",
+        "¾x ÷ ¾ = 24 ÷ ¾\nx = 24 × ⁴⁄₃\nx = 32"
+      ],
+      [
+        "代回题目检查",
+        "用去：32 × ¼ = 8（升）。\n现在：32 − 8 + 6 = 30（升），符合题意。"
+      ],
+      [
+        "完整作答",
+        "答：这桶水原来有32升。"
+      ]
+    ],
+    "pitfall": "“用去原来的¼”是用去¼x升，不是用去¼升。剩下的是¾x。",
+    "fields": [
+      {
+        "label": "原来",
+        "value": 32,
+        "unit": "升"
+      }
+    ],
+    "translation": {
+      "left": "¾x + 6",
+      "right": "30",
+      "why": "¾x是用水后剩下的量；加6升得到现在的量。"
+    }
+  },
+  {
+    "title": "周长里藏着两个长和宽",
+    "stage": "讲练",
+    "core": true,
+    "text": "一个长方形的长比宽的2倍多3厘米，周长是54厘米。长和宽各是多少厘米？",
+    "ask": "设宽为x，长怎样表示？周长等于几组“长＋宽”？",
+    "value": 8,
+    "unit": "厘米（宽）",
+    "answer": "宽8厘米，长19厘米",
+    "diagram": {
+      "type": "rect",
+      "note": "上、下两条边都是（2x + 3）厘米；左、右两条边都是x厘米。"
+    },
+    "relation": "（长 + 宽）× 2 = 54",
+    "steps": [
+      [
+        "设未知数，表示长和宽",
+        "解：设宽为x厘米，则长为（2x + 3）厘米。"
+      ],
+      [
+        "按周长列方程",
+        "（长 + 宽）× 2 = 周长。\n[(2x + 3) + x] × 2 = 54"
+      ],
+      [
+        "两边同时除以2",
+        "[(2x + 3) + x] × 2 ÷ 2 = 54 ÷ 2\n(2x + 3) + x = 27"
+      ],
+      [
+        "合并，再同时减去3",
+        "3x + 3 = 27\n3x + 3 − 3 = 27 − 3\n3x = 24"
+      ],
+      [
+        "两边同时除以3",
+        "3x ÷ 3 = 24 ÷ 3\nx = 8"
+      ],
+      [
+        "求长",
+        "2 × 8 + 3 = 19（厘米）。"
+      ],
+      [
+        "代回题目检查两个条件",
+        "周长：(19 + 8) × 2 = 54（厘米）。\n长比宽的2倍多：19 − 2 × 8 = 3（厘米）。"
+      ],
+      [
+        "完整作答",
+        "答：长方形的宽是8厘米，长是19厘米。"
+      ]
+    ],
+    "pitfall": "(2x + 3) + x只是一条长和一条宽的和，还要乘2才是周长。",
+    "fields": [
+      {
+        "label": "宽",
+        "value": 8,
+        "unit": "厘米"
+      },
+      {
+        "label": "长",
+        "value": 19,
+        "unit": "厘米"
+      }
+    ],
+    "translation": {
+      "left": "[(2x + 3) + x] × 2",
+      "right": "54",
+      "why": "括号里是一条长与一条宽的和，乘2才是周长。"
+    }
+  },
+  {
+    "title": "独立完成：转移后的相等",
+    "stage": "独立检测",
+    "core": true,
+    "text": "上层书架的书是下层的3倍。从上层搬12本到下层，两层的书就一样多。原来上下两层各有多少本书？",
+    "ask": "先自己写：设什么、等量关系、方程、解答和检查。完成后再展开图解。",
+    "value": 12,
+    "unit": "本（原下层）",
+    "answer": "原下层12本，原上层36本",
+    "diagram": {
+      "type": "transfer",
+      "left": "上层",
+      "right": "下层",
+      "before": [
+        "3x",
+        "x"
+      ],
+      "change": [
+        "− 12",
+        "+ 12"
+      ],
+      "after": [
+        "3x − 12",
+        "x + 12"
+      ],
+      "move": "搬12本书",
+      "unit": "本",
+      "note": "上层原有3x本，下层原有x本。同一次搬书，上层减12，下层加12，搬完后两层相等。"
+    },
+    "relation": "原上层 − 12 = 原下层 + 12",
+    "steps": [
+      [
+        "设未知数，表示原来的数量",
+        "解：设原来下层有x本书，则上层有3x本书。"
+      ],
+      [
+        "表示搬完后的数量，再列方程",
+        "上层剩（3x − 12）本，下层变成（x + 12）本。\n搬完后两层一样多，所以：\n3x − 12 = x + 12"
+      ],
+      [
+        "两边同时减去x",
+        "3x − 12 − x = x + 12 − x\n2x − 12 = 12"
+      ],
+      [
+        "两边同时加上12",
+        "2x − 12 + 12 = 12 + 12\n2x = 24"
+      ],
+      [
+        "两边同时除以2",
+        "2x ÷ 2 = 24 ÷ 2\nx = 12"
+      ],
+      [
+        "求上层原来的本数",
+        "3 × 12 = 36（本）。"
+      ],
+      [
+        "代回题目检查两个条件",
+        "原来倍数：36 ÷ 12 = 3。\n搬后上层：36 − 12 = 24（本）。\n搬后下层：12 + 12 = 24（本）。\n两个条件都符合。"
+      ],
+      [
+        "完整作答",
+        "答：原来下层有12本书，上层有36本书。"
+      ]
+    ],
+    "pitfall": "不能列3x − 12 = x。搬过去的12本也要加到下层。",
+    "fields": [
+      {
+        "label": "原下层",
+        "value": 12,
+        "unit": "本"
+      },
+      {
+        "label": "原上层",
+        "value": 36,
+        "unit": "本"
+      }
+    ],
+    "translation": {
+      "left": "3x − 12",
+      "right": "x + 12",
+      "why": "左右两边都表示搬完后的书本数。"
+    }
+  },
+  {
+    "title": "圆形花坛：用周长求半径",
+    "stage": "备用",
+    "text": "圆形花坛围一圈围栏，围栏全长37.68米，没有留入口。花坛的半径是多少米？（π取3.14）",
+    "ask": "已知的是圆的一圈长度，应该用周长公式还是面积公式？",
+    "value": 6,
+    "unit": "米",
+    "answer": "半径6米",
+    "diagram": {
+      "type": "circle",
+      "note": "绿色圆周是37.68米；红色线段x是从圆心到圆周的半径。"
+    },
+    "relation": "2 × π × 半径 = 圆的周长",
+    "steps": [
+      [
+        "设未知数并选公式",
+        "解：设花坛的半径为x米。\n圆的周长C = 2πr。"
+      ],
+      [
+        "列方程",
+        "2 × 3.14 × x = 37.68"
+      ],
+      [
+        "解方程",
+        "6.28x = 37.68\n6.28x ÷ 6.28 = 37.68 ÷ 6.28\nx = 6"
+      ],
+      [
+        "代回题目检查",
+        "2 × 3.14 × 6 = 37.68（米），等于围栏全长。"
+      ],
+      [
+        "完整作答",
+        "答：花坛的半径是6米。"
+      ]
+    ],
+    "pitfall": "周长是长度，用米。面积才用平方米；周长除以3.14得到的是直径。",
+    "fields": [
+      {
+        "label": "半径",
+        "value": 6,
+        "unit": "米"
+      }
+    ],
+    "translation": {
+      "left": "2 × 3.14 × x",
+      "right": "37.68",
+      "why": "半径乘2得到直径，再乘π得到周长。"
+    }
+  },
+  {
+    "title": "换一种设法，也能做对",
+    "stage": "备用",
+    "text": "两盒彩笔共有52支，甲盒比乙盒多8支。小明设甲盒有x支。请按他的设法，求甲乙两盒各有多少支。",
+    "ask": "这次x是较多的甲盒，较少的乙盒该怎样表示？",
+    "value": 30,
+    "unit": "支（甲盒）",
+    "answer": "甲盒30支，乙盒22支",
+    "diagram": {
+      "rows": [
+        [
+          "甲盒",
+          [
+            [
+              240,
+              "x − 8",
+              "g"
+            ],
+            [
+              80,
+              "8",
+              "b"
+            ]
+          ]
+        ],
+        [
+          "乙盒",
+          [
+            [
+              240,
+              "x − 8",
+              "g"
+            ]
+          ]
+        ]
+      ],
+      "note": "甲盒整条为x支。乙盒比甲盒少8支，所以是（x − 8）支。",
+      "total": "甲盒整条是x支；两盒合计52支"
+    },
+    "relation": "甲盒支数 + 乙盒支数 = 52",
+    "steps": [
+      [
+        "按题目要求设未知数",
+        "解：设甲盒有x支彩笔，则乙盒有（x − 8）支。"
+      ],
+      [
+        "按总数列方程",
+        "甲盒支数 + 乙盒支数 = 52支。\nx + (x − 8) = 52"
+      ],
+      [
+        "合并同类项",
+        "2x − 8 = 52"
+      ],
+      [
+        "两边同时加上8",
+        "2x − 8 + 8 = 52 + 8\n2x = 60"
+      ],
+      [
+        "两边同时除以2",
+        "2x ÷ 2 = 60 ÷ 2\nx = 30"
+      ],
+      [
+        "求乙盒支数",
+        "30 − 8 = 22（支）。"
+      ],
+      [
+        "代回题目检查两个条件",
+        "总数：30 + 22 = 52（支）。\n相差：30 − 22 = 8（支）。"
+      ],
+      [
+        "完整作答",
+        "答：甲盒有30支彩笔，乙盒有22支彩笔。"
+      ]
+    ],
+    "pitfall": "设谁为x都可以，但另一个量的式子要跟着改变，不能套用“总是x + 8”。",
+    "fields": [
+      {
+        "label": "甲盒",
+        "value": 30,
+        "unit": "支"
+      },
+      {
+        "label": "乙盒",
+        "value": 22,
+        "unit": "支"
+      }
+    ],
+    "translation": {
+      "left": "x + (x − 8)",
+      "right": "52",
+      "why": "设较多的甲盒为x，较少的乙盒就是x − 8。"
+    }
+  }
 ];
-const KEY='math-relations-20261130-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}let state=Array.isArray(saved.items)&&saved.items.length===Q.length?saved.items:Q.map(()=>({}));state=state.map(s=>s&&typeof s==='object'?s:{});let active=0,filter='all';let remaining=2700,ticking=null;const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem(KEY,JSON.stringify({items:state}))}catch{}}
+const KEY='math-relations-20261130-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}let state=Array.isArray(saved.items)&&saved.items.length===Q.length?saved.items:Q.map(()=>({}));state=state.map(s=>s&&typeof s==='object'?s:{});let active=Number.isInteger(saved.active)&&saved.active>=0&&saved.active<Q.length?saved.active:0,filter=['all','回测','讲练','独立检测','备用','wrong'].includes(saved.filter)?saved.filter:'all';let remaining=2700,ticking=null;const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function save(){try{localStorage.setItem(KEY,JSON.stringify({items:state,active,filter}))}catch{}}
 function subset(){return Q.map((q,i)=>i).filter(i=>filter==='all'||filter==='wrong'&&state[i].status==='wrong'||Q[i].stage===filter)}
-function svg(q){const d=q.diagram;if(d.type==='rect')return `<svg class="diagram" viewBox="0 0 480 240" role="img" aria-label="长方形长2x加3厘米，宽x厘米"><rect x="95" y="65" width="285" height="135" rx="8" fill="#e3f3d4" stroke="#569d28" stroke-width="4"/><text x="235" y="40" text-anchor="middle">长：（2x + 3）厘米</text><text x="235" y="227" text-anchor="middle">周长54厘米</text><text x="75" y="120" text-anchor="end">宽</text><text x="75" y="152" text-anchor="end">x厘米</text></svg>`;if(d.type==='circle')return `<svg class="diagram" viewBox="0 0 480 270" role="img" aria-label="圆的半径x米，周长37.68米"><circle cx="235" cy="136" r="94" fill="#edf8e4" stroke="#5ba232" stroke-width="5"/><circle cx="235" cy="136" r="4" fill="#243b22"/><line x1="235" y1="136" x2="329" y2="136" stroke="#b95851" stroke-width="4"/><text x="280" y="121" text-anchor="middle">x米</text><text x="222" y="161">O</text><text x="235" y="261" text-anchor="middle">圆周长37.68米</text></svg>`;let out='';d.rows.forEach((r,i)=>{const y=35+i*77;out+=`<text x="80" y="${y+29}" text-anchor="end">${esc(r[0])}</text>`;let x=98;r[1].forEach(([w,label,c])=>{const fill={g:'#e1f3cf',b:'#dceff1',r:'#fff3e9'}[c];out+=`<rect x="${x}" y="${y}" width="${w}" height="44" rx="7" fill="${fill}" stroke="${c==='r'?'#b95851':'#86ad6a'}" stroke-width="2" ${c==='r'?'stroke-dasharray="6 4"':''}/><text x="${x+w/2}" y="${y+29}" text-anchor="middle">${esc(label)}</text>`;x+=w;})});return `<svg class="diagram" viewBox="0 0 480 ${d.extra?240:200}" role="img" aria-label="${esc(d.note)}">${out}${d.extra?`<text x="240" y="228" text-anchor="middle">${esc(d.extra)}</text>`:''}</svg>`}
+function svg(q){
+ const d=q.diagram;const begin=(h,label)=>`<svg class="diagram" viewBox="0 0 520 ${h}" role="img" aria-label="${esc(label)}">`;const end='</svg>';
+ if(d.type==='transfer')return begin(360,d.note)+`<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#679c3e" stroke-width="1.6"/></marker></defs><text class="heading" x="130" y="28" text-anchor="middle">${esc(d.left)}</text><text class="heading" x="390" y="28" text-anchor="middle">${esc(d.right)}</text><rect x="25" y="45" width="210" height="63" rx="14" fill="#e3f3d4" stroke="#6f9c4e" stroke-width="2"/><rect x="285" y="45" width="210" height="63" rx="14" fill="#e3f3d4" stroke="#6f9c4e" stroke-width="2"/><text x="130" y="86" text-anchor="middle">原有 ${esc(d.before[0])}${d.unit}</text><text x="390" y="86" text-anchor="middle">原有 ${esc(d.before[1])}${d.unit}</text><path d="M130,116 V220 M390,116 V220" stroke="#679c3e" stroke-width="3" fill="none" marker-end="url(#arrow)"/><path d="M160,158 H355" stroke="#679c3e" stroke-width="3" fill="none" marker-end="url(#arrow)"/><text class="label" x="260" y="144" text-anchor="middle">${esc(d.move)}</text><rect x="89" y="174" width="82" height="34" rx="8" fill="#fff0e9"/><text x="130" y="199" text-anchor="middle">${esc(d.change[0])}</text><rect x="349" y="174" width="82" height="34" rx="8" fill="#e0f0f4"/><text x="390" y="199" text-anchor="middle">${esc(d.change[1])}</text><rect x="25" y="235" width="210" height="65" rx="14" fill="#f0f8e7" stroke="#6f9c4e" stroke-width="2"/><rect x="285" y="235" width="210" height="65" rx="14" fill="#f0f8e7" stroke="#6f9c4e" stroke-width="2"/><text x="130" y="276" text-anchor="middle">${esc(d.after[0])}</text><text x="390" y="276" text-anchor="middle">${esc(d.after[1])}</text><text x="260" y="276" text-anchor="middle">=</text><text class="heading" x="260" y="340" text-anchor="middle">搬完以后，两边一样多</text>`+end;
+ if(d.type==='fees')return begin(260,d.note)+`<text class="label" x="260" y="28" text-anchor="middle">总费用 = 固定费用 + 按小时收的钱</text><text x="48" y="90" text-anchor="middle">A</text><rect x="90" y="55" width="120" height="54" rx="12" fill="#deedf1" stroke="#82a5ad" stroke-width="2"/><text x="150" y="90" text-anchor="middle">18元</text><text x="237" y="90" text-anchor="middle">+</text><rect x="265" y="55" width="215" height="54" rx="12" fill="#e3f3d4" stroke="#83ae65" stroke-width="2"/><text x="372" y="90" text-anchor="middle">2.5 × x 元</text><text x="48" y="177" text-anchor="middle">B</text><rect x="90" y="142" width="120" height="54" rx="12" fill="#deedf1" stroke="#82a5ad" stroke-width="2"/><text x="150" y="177" text-anchor="middle">6元</text><text x="237" y="177" text-anchor="middle">+</text><rect x="265" y="142" width="215" height="54" rx="12" fill="#e3f3d4" stroke="#83ae65" stroke-width="2"/><text x="372" y="177" text-anchor="middle">4 × x 元</text><text class="label" x="260" y="240" text-anchor="middle">蓝色只收一次；绿色按租用时间计算</text>`+end;
+ if(d.type==='rect')return begin(290,d.note)+`<rect x="116" y="69" width="290" height="135" rx="7" fill="#e3f3d4" stroke="#569d28" stroke-width="4"/><text x="261" y="38" text-anchor="middle">长：（2x + 3）厘米</text><text x="261" y="238" text-anchor="middle">长：（2x + 3）厘米</text><text x="105" y="127" text-anchor="end">宽</text><text x="105" y="159" text-anchor="end">x厘米</text><text x="419" y="127">宽</text><text x="419" y="159">x厘米</text><text class="heading" x="260" y="281" text-anchor="middle">两条长 + 两条宽 = 54厘米</text>`+end;
+ if(d.type==='circle')return begin(280,d.note)+`<circle cx="260" cy="133" r="92" fill="#edf8e4" stroke="#5ba232" stroke-width="5"/><circle cx="260" cy="133" r="4" fill="#243b22"/><line x1="260" y1="133" x2="352" y2="133" stroke="#b95851" stroke-width="4"/><text x="307" y="118" text-anchor="middle">x米</text><text x="245" y="160">O</text><text x="260" y="263" text-anchor="middle">一圈37.68米，半径是x米</text>`+end;
+ let out='';d.rows.forEach((r,i)=>{const y=28+i*78;out+=`<text class="label" x="124" y="${y+31}" text-anchor="end">${esc(r[0])}</text>`;let x=140;r[1].forEach(([w,label,c])=>{out+=`<rect x="${x}" y="${y}" width="${w}" height="47" rx="7" fill="${{g:'#e1f3cf',b:'#dceff1',r:'#fff3e9'}[c]}" stroke="${c==='r'?'#b95851':'#86ad6a'}" stroke-width="2" ${c==='r'?'stroke-dasharray="6 4"':''}/><text x="${x+w/2}" y="${y+31}" text-anchor="middle">${esc(label)}</text>`;x+=w;})});if(d.total)out+=`<text class="label" x="260" y="214" text-anchor="middle">${esc(d.total)}</text>`;return begin(d.total?232:198,d.note)+out+end;
+}
+function fmt(value){return esc(value).replace(/⁴⁄₃|¼|¾/g,c=>{const pair={'¼':[1,4],'¾':[3,4],'⁴⁄₃':[4,3]}[c];return `<span class="fraction" role="math" aria-label="${pair[1]}分之${pair[0]}"><span>${pair[0]}</span><span>${pair[1]}</span></span>`})}
+function renderAnswer(q,s){if(q.options)return `<div class="options">${q.options.map((a,i)=>`<button data-choice="${i}" class="${s.choice===i?'selected':''}" aria-pressed="${s.choice===i}">${String.fromCharCode(65+i)}. ${fmt(a)}</button>`).join('')}</div><button class="green" id="check" style="margin-top:14px">确认答案</button>`;return `<form class="answerline" id="answerForm"><div class="answerfields">${q.fields.map((f,j)=>`<div class="answerfield"><label for="answer${j}">${esc(f.label)}</label><input id="answer${j}" data-answer="${j}" type="text" inputmode="decimal" autocomplete="off" value="${esc(s.values?.[j]??(j===0?s.value:'')??'')}" aria-label="${esc(f.label)}的数值"><span>${esc(f.unit)}</span></div>`).join('')}</div><button class="green" type="submit">${q.fields.length>1?'核对两个答案':'核对数值'}</button></form><div class="muted">先写完整过程；题目问几个量，就答几个量。</div>`}
+function translation(q){return q.translation?`<div class="translation"><b>从图到方程</b><p>${fmt(q.translation.why)}</p><div class="equation-line">${fmt(q.translation.left)} = ${fmt(q.translation.right)}</div></div>`:''}
 function drawNav(){const ids=subset();$('qnav').innerHTML=ids.map(i=>`<button class="${active===i?'current ':''}${state[i].status||''}" data-q="${i}" ${active===i?'aria-current="step"':''} aria-label="第${i+1}题，${Q[i].title}${state[i].status==='wrong'?'，待巩固':state[i].status==='mastered'?'，已掌握':''}">${String(i+1).padStart(2,'0')}</button>`).join('');const n=state.filter(s=>s.status==='mastered').length;$('progressText').textContent=`已掌握 ${n} / ${Q.length}`;$('fill').style.width=`${n/Q.length*100}%`;$('wrongCount').textContent=state.filter(s=>s.status==='wrong').length;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)))}
-function render(){drawNav();const ids=subset();if(!ids.length){$('board').innerHTML='<div class="empty"><h2>这里暂时没有题目</h2><p>遇到需要再练的题，点击“还需巩固”，就能集中回练。</p><button class="green" id="backAll">查看全部题目</button></div>';$('backAll').onclick=()=>{filter='all';active=0;render()};return}if(!ids.includes(active)){active=ids[0];drawNav()}const q=Q[active],s=state[active],pos=ids.indexOf(active);$('board').innerHTML=`<div class="lessonbar"><h2>第${String(active+1).padStart(2,'0')}题 · ${esc(q.title)}</h2><span class="tag">${q.stage}${q.core?' · 今晚必练':' · 按需选做'}</span></div><div class="twocol"><article class="problem"><div class="eyebrow">先读题，把关系说给老师听</div><h3>${esc(q.text)}</h3><div class="focus">${esc(q.ask)}</div>${q.options?`<div class="options">${q.options.map((a,i)=>`<button data-choice="${i}" class="${s.choice===i?'selected':''}" aria-pressed="${s.choice===i}">${String.fromCharCode(65+i)}. ${esc(a)}</button>`).join('')}</div><button class="green" id="check" style="margin-top:14px">确认答案</button>`:`<form class="answerline" id="answerForm"><label for="answer">${active===4?'下层':active===6?'儿童票价':active===10?'宽':active===11?'原下层':active===13?'甲盒':'答案'}</label><input id="answer" type="text" inputmode="decimal" autocomplete="off" value="${esc(s.value||'')}" aria-label="填写数值答案"><span>${esc(q.unit)}</span><button class="green" type="submit">核对数值</button></form><div class="muted">先在纸上或笔记区写完整过程，再核对数值。</div>`}<div class="feedback ${esc(s.feedbackType||'')}" id="feedback" role="status">${esc(s.feedback||'')}</div><div class="statusactions"><button id="master" class="${s.status==='mastered'?'chosen':''}">✓ 已能独立讲清</button><button id="wrong" class="${s.status==='wrong'?'chosen':''}">↻ 还需巩固</button></div><label class="noteslabel" for="notes">我的列式 / 课堂笔记</label><textarea id="notes" placeholder="设谁为x？等量关系是什么？为什么这样列？">${esc(s.note||'')}</textarea></article><article class="work"><details id="diagramDetails" ${s.diagramOpen?'open':''}><summary>看图解 · 把数量关系画出来</summary><div class="inside">${svg(q)}<p class="caption">${esc(q.diagram.note)}</p><p class="caption">关系示意图，不按实际比例绘制。</p><div class="rel"><strong>等量关系</strong><br>${esc(q.relation)}</div></div></details><details id="solutionDetails" ${s.solutionOpen?'open':''}><summary>规范解答 · 一步一步写</summary><div class="inside"><p class="think">每点一次显示一步，先自己说，再看解答。</p><div class="steps" id="steps"></div><div class="stepactions"><button class="green" id="nextStep">显示下一步</button><button id="allSteps">展开全部</button><button class="small" id="hideSteps">收起步骤</button></div><div class="pitfall"><b>容易错在哪里</b><br>${esc(q.pitfall)}</div></div></details><div class="focus" style="margin-top:18px">${q.stage==='独立检测'?'独立检测：先做完再看提示。请同时写出两层原来的本数。':'老师追问：方程左边表示什么？右边表示什么？这个结果符合题目里的每一个条件吗？'}</div></article></div><div class="pager"><button id="prev" ${pos===0?'disabled':''}>上一题</button><span class="muted">${pos+1} / ${ids.length}</span><button class="green" id="next" ${pos===ids.length-1?'disabled':''}>下一题</button></div>`;
-paintSteps();$('notes').oninput=e=>{s.note=e.target.value;save()};$('diagramDetails').ontoggle=e=>{s.diagramOpen=e.target.open;save()};$('solutionDetails').ontoggle=e=>{s.solutionOpen=e.target.open;save()};document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{s.choice=Number(b.dataset.choice);s.feedback='';s.feedbackType='';save();render()});if(q.options)$('check').onclick=check;else{$('answer').oninput=e=>{s.value=e.target.value;save()};$('answerForm').onsubmit=e=>{e.preventDefault();check()}}$('master').onclick=()=>{s.status=s.status==='mastered'?null:'mastered';save();render()};$('wrong').onclick=()=>{s.status=s.status==='wrong'?null:'wrong';save();render()};$('nextStep').onclick=()=>{s.steps=Math.min((s.steps||0)+1,q.steps.length);save();paintSteps()};$('allSteps').onclick=()=>{s.steps=q.steps.length;save();paintSteps()};$('hideSteps').onclick=()=>{s.steps=0;save();paintSteps()};$('prev').onclick=()=>go(ids[pos-1]);$('next').onclick=()=>go(ids[pos+1]);}
-function paintSteps(){const q=Q[active],n=Math.min(state[active].steps||0,q.steps.length);$('steps').innerHTML=n?q.steps.slice(0,n).map((a,i)=>`<div class="step"><b>${i+1}. ${esc(a[0])}</b><div class="${/[=÷×]|x =/.test(a[1])?'eq':''}">${esc(a[1]).replace(/\n/g,'<br>')}</div></div>`).join(''):'<p class="muted">先尝试写“解：设……”，再显示第一步。</p>';$('nextStep').disabled=n>=q.steps.length;$('nextStep').textContent=n>=q.steps.length?'已显示全部步骤':`显示第${n+1}步`;}
-function check(){const q=Q[active],s=state[active];let ok;if(q.options){if(s.choice===undefined){$('feedback').className='feedback bad';$('feedback').textContent='先选择一个答案，再确认。';return}ok=s.choice===q.correct}else{const raw=String(s.value||'').trim();if(!raw||!/^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(raw)){s.feedback='请只填写数值，单位已标在输入框旁。';s.feedbackType='bad';save();render();return}ok=Math.abs(Number(raw)-q.value)<1e-8}s.attempted=true;s.feedbackType=ok?'good':'bad';s.feedback=ok?(q.options?'选择正确！再说一说，为什么另外的式子不对。':'数值正确！请对照规范解答检查：设未知数、列方程、检验和答句是否完整。'):'再想一想：先展开图解，找到每一部分表示的数量，再试一次。';if(!ok)s.status='wrong';save();render()}
-function go(i){if(i===undefined)return;active=i;render();$('board').scrollIntoView({behavior:'instant',block:'start'})}
-$('qnav').onclick=e=>{const b=e.target.closest('[data-q]');if(b)go(Number(b.dataset.q))};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;const ids=subset();if(!ids.includes(active))active=ids[0]??0;render()});$('reset').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{state=state.map(s=>({note:s.note||''}));active=0;filter='all';save();$('resetDialog').close();render()};$('export').onclick=()=>{const wrong=Q.map((q,i)=>({q,i})).filter(({i})=>state[i].status==='wrong');let out='数量关系与方程｜待巩固记录\n导出时间：'+new Date().toLocaleString('zh-CN')+'\n记录仅来自当前浏览器。\n\n';out+=wrong.length?wrong.map(({q,i})=>`第${i+1}题 ${q.title}\n题目：${q.text}\n我的作答：${q.options?(state[i].choice===undefined?'未作答':q.options[state[i].choice]):(state[i].value||'未作答')}\n笔记：${state[i].note||'无'}\n等量关系：${q.relation}\n规范解答：\n${q.steps.map(a=>a[0]+'：'+a[1]).join('\n')}\n易错提醒：${q.pitfall}\n`).join('\n'):'当前没有标记为待巩固的题目。';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/plain;charset=utf-8'}));a.download='数量关系与方程-待巩固记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
-$('timer').onclick=()=>{if(ticking){clearInterval(ticking);ticking=null;$('timer').textContent='继续计时'}else{if(remaining<=0)remaining=2700;$('timer').textContent='暂停计时';ticking=setInterval(()=>{remaining--;$('clock').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;if(remaining<=0){clearInterval(ticking);ticking=null;$('timer').textContent='重新计时';$('clock').textContent='课堂时间到'}},1000)}};$('fullscreen').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{$('fullscreen').textContent='可按F11全屏'}};render();
+function render(){drawNav();const ids=subset();if(!ids.length){$('board').innerHTML='<div class="empty"><h2>这里暂时没有题目</h2><p>遇到需要再练的题，点击“还需巩固”，就能集中回练。</p><button class="green" id="backAll">查看全部题目</button></div>';$('backAll').onclick=()=>{filter='all';active=0;render()};return}if(!ids.includes(active)){active=ids[0];drawNav()}const q=Q[active],s=state[active],pos=ids.indexOf(active);$('board').innerHTML=`<div class="lessonbar"><h2>第${String(active+1).padStart(2,'0')}题 · ${esc(q.title)}</h2><span class="tag">${q.stage}${q.core?' · 今晚必练':' · 按需选做'}</span></div><div class="twocol"><article class="problem"><div class="eyebrow">先读题，把关系说给老师听</div><h3>${esc(q.text)}</h3><div class="focus">${esc(q.ask)}</div>${renderAnswer(q,s)}<div class="feedback ${esc(s.feedbackType||'')}" id="feedback" role="status">${esc(s.feedback||'')}</div><div class="statusactions"><button id="master" class="${s.status==='mastered'?'chosen':''}">✓ 已能独立讲清</button><button id="wrong" class="${s.status==='wrong'?'chosen':''}">↻ 还需巩固</button></div><details class="notesbox" id="notesDetails" ${s.notesOpen?'open':''}><summary>我的列式 / 课堂笔记</summary><div class="inside"><label class="sr-only" for="notes">我的列式 / 课堂笔记</label><textarea id="notes" placeholder="设谁为x？等量关系是什么？为什么这样列？">${esc(s.note||'')}</textarea></div></details></article><article class="work"><details id="diagramDetails" ${s.diagramOpen?'open':''}><summary>看图解 · 把数量关系画出来</summary><div class="inside">${svg(q)}<p class="caption">${esc(q.diagram.note)}</p><p class="caption">关系示意图，不按实际比例绘制。</p><div class="rel"><strong>等量关系</strong><br>${fmt(q.relation)}</div>${translation(q)}</div></details><details id="solutionDetails" ${s.solutionOpen?'open':''}><summary>规范解答 · 一步一步写</summary><div class="inside"><p class="think">每点一次显示一步，先自己说，再看解答。</p><div class="steps" id="steps"></div><div class="stepactions"><button class="green" id="nextStep">显示下一步</button><button id="allSteps">展开全部</button><button class="small" id="hideSteps">收起步骤</button></div><div class="pitfall"><b>容易错在哪里</b><br>${fmt(q.pitfall)}</div></div></details><div class="focus" style="margin-top:18px">${q.stage==='独立检测'?'独立检测：先做完再看提示。请同时写出两层原来的本数。':'老师追问：方程左边表示什么？右边表示什么？这个结果符合题目里的每一个条件吗？'}</div></article></div><div class="pager"><button id="prev" ${pos===0?'disabled':''}>上一题</button><span class="muted">${pos+1} / ${ids.length}</span><button class="green" id="next" ${pos===ids.length-1?'disabled':''}>下一题</button></div>`;
+paintSteps();$('notes').oninput=e=>{s.note=e.target.value;save()};$('notesDetails').ontoggle=e=>{s.notesOpen=e.target.open;save()};$('diagramDetails').ontoggle=e=>{s.diagramOpen=e.target.open;save()};$('solutionDetails').ontoggle=e=>{s.solutionOpen=e.target.open;save()};document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{s.choice=Number(b.dataset.choice);s.feedback='';s.feedbackType='';save();render()});if(q.options)$('check').onclick=check;else{document.querySelectorAll('[data-answer]').forEach(input=>input.oninput=e=>{s.values=Array.from(document.querySelectorAll('[data-answer]')).map(el=>el.value);s.value=s.values[0];save()});$('answerForm').onsubmit=e=>{e.preventDefault();check()}}$('master').onclick=()=>{s.status=s.status==='mastered'?null:'mastered';save();render()};$('wrong').onclick=()=>{s.status=s.status==='wrong'?null:'wrong';save();render()};$('nextStep').onclick=()=>{s.steps=Math.min((s.steps||0)+1,q.steps.length);save();paintSteps();$('steps').lastElementChild?.scrollIntoView({block:'nearest'})};$('allSteps').onclick=()=>{s.steps=q.steps.length;save();paintSteps()};$('hideSteps').onclick=()=>{s.steps=0;save();paintSteps()};$('prev').onclick=()=>go(ids[pos-1]);$('next').onclick=()=>go(ids[pos+1]);}
+function paintSteps(){const q=Q[active],n=Math.min(state[active].steps||0,q.steps.length);$('steps').innerHTML=n?q.steps.slice(0,n).map((a,i)=>`<div class="step"><b>${i+1}. ${fmt(a[0])}</b>${a[1].split('\n').map(line=>`<div class="${/[=÷×]/.test(line)&&!/[\u4e00-\u9fff]/.test(line)?'equation-line':'prose-line'}">${fmt(line)}</div>`).join('')}</div>`).join(''):'<p class="muted">先自己说思路，再显示第一步。</p>';$('nextStep').disabled=n>=q.steps.length;$('nextStep').textContent=n>=q.steps.length?'已显示全部步骤':`显示第${n+1}步`;}
+function check(){const q=Q[active],s=state[active];let ok;if(q.options){if(s.choice===undefined){$('feedback').className='feedback bad';$('feedback').textContent='先选择一个答案，再确认。';return}ok=s.choice===q.correct}else{const values=Array.from(document.querySelectorAll('[data-answer]')).map(el=>el.value.trim());s.values=values;s.value=values[0];const missing=values.findIndex(v=>!v);if(missing>=0){s.feedback=`还没有填写“${q.fields[missing].label}”，请把题目问的量都答完整。`;s.feedbackType='bad';save();render();return}if(values.some(v=>!/^[-+]?(\d+(\.\d*)?|\.\d+)$/.test(v))){s.feedback='请只填写数值，单位已经标在输入框旁。';s.feedbackType='bad';save();render();return}ok=values.every((v,j)=>Math.abs(Number(v)-q.fields[j].value)<1e-8);if(!ok){const incorrect=values.map((v,j)=>Math.abs(Number(v)-q.fields[j].value)>=1e-8?q.fields[j].label:null).filter(Boolean);s.feedback=`再检查“${incorrect.join('、')}”：先看图中的数量关系，再把结果代回题目。`}}s.attempted=true;s.feedbackType=ok?'good':'bad';if(ok)s.feedback=q.options?'选择正确！请解释每一部分表示什么。':active===3?'数值正确！请对照检查合并同类项、等式两边的运算，以及代入检验。':q.fields.length>1?'两个数值都正确！再检查方程的依据和代回题目的过程。':'数值正确！再检查设未知数、列方程、检验和答句。';else if(q.options)s.feedback='再想一想：展开图解，找到每一部分表示的量，再试一次。';if(!ok)s.status='wrong';save();render()}
+function go(i){if(i===undefined)return;active=i;save();render();if(document.body.classList.contains('teaching')&&matchMedia('(min-width:1000px)').matches)window.scrollTo({top:0});else $('board').scrollIntoView({behavior:'instant',block:'start'})}
+$('qnav').onclick=e=>{const b=e.target.closest('[data-q]');if(b)go(Number(b.dataset.q))};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;const ids=subset();if(!ids.includes(active))active=ids[0]??0;save();render()});$('reset').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{state=state.map(s=>({note:s.note||''}));active=0;filter='all';save();$('resetDialog').close();render()};$('export').onclick=()=>{const wrong=Q.map((q,i)=>({q,i})).filter(({i})=>state[i].status==='wrong');let out='数量关系与方程｜待巩固记录\n导出时间：'+new Date().toLocaleString('zh-CN')+'\n记录仅来自当前浏览器。\n\n';out+=wrong.length?wrong.map(({q,i})=>`第${i+1}题 ${q.title}\n题目：${q.text}\n我的作答：${q.options?(state[i].choice===undefined?'未作答':q.options[state[i].choice]):q.fields.map((f,j)=>f.label+'：'+(state[i].values?.[j]??(j===0?state[i].value:'')??'未作答')+f.unit).join('；')}\n笔记：${state[i].note||'无'}\n等量关系：${q.relation}\n规范解答：\n${q.steps.map(a=>a[0]+'：'+a[1]).join('\n')}\n易错提醒：${q.pitfall}\n`).join('\n'):'当前没有标记为待巩固的题目。';const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/plain;charset=utf-8'}));a.download='数量关系与方程-待巩固记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+$('timer').onclick=()=>{if(ticking){clearInterval(ticking);ticking=null;$('timer').textContent='继续计时'}else{if(remaining<=0)remaining=2700;$('timer').textContent='暂停计时';ticking=setInterval(()=>{remaining--;$('clock').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;if(remaining<=0){clearInterval(ticking);ticking=null;$('timer').textContent='重新计时';$('clock').textContent='课堂时间到'}},1000)}};$('fullscreen').onclick=async()=>{try{if(!document.fullscreenElement)await document.documentElement.requestFullscreen();else await document.exitFullscreen()}catch{$('fullscreen').textContent='可按F11全屏'}};try{document.body.classList.toggle('teaching',matchMedia('(min-width:1000px)').matches&&sessionStorage.getItem('math-review-layout')!=='normal')}catch{}function syncClassroom(){$('classroom').setAttribute('aria-pressed',String(document.body.classList.contains('teaching')));$('classroom').textContent=document.body.classList.contains('teaching')?'显示课程安排':'进入授课模式'}$('classroom').onclick=()=>{document.body.classList.toggle('teaching');try{sessionStorage.setItem('math-review-layout',document.body.classList.contains('teaching')?'teaching':'normal')}catch{}syncClassroom()};syncClassroom();render();window.addEventListener('load',()=>{if(document.body.classList.contains('teaching')&&matchMedia('(min-width:1000px)').matches)window.scrollTo({top:0})});
 </script></body></html>
