@@ -1,0 +1,209 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#24bcdf"><meta name="description" content="在甜品小店听订单、拼单词、制作冰淇淋，支持导入词表、宝石兑换和错词复习。"><title>单词冰淇淋店 · 听订单，拼单词，做冰淇淋</title><style>
+:root{--ink:#643514;--green:#66d600;--cyan:#08b6e7;--cream:#fff9e8;--yellow:#ffd13f;--pink:#ff637d}*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:'Arial Rounded MT Bold','PingFang SC','Microsoft YaHei',sans-serif;background:#41ccf5 url('assets/shop.webp') left center/cover fixed no-repeat;min-height:100svh}button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid #087ccb;outline-offset:4px}button:disabled{cursor:default;filter:grayscale(.3);opacity:.65}.top{max-width:1400px;margin:auto;padding:24px 32px;display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{margin:0;font-size:clamp(28px,4vw,48px);font-weight:1000;letter-spacing:1px;color:#f57508;-webkit-text-stroke:1px #fff;text-shadow:0 3px #fff,0 6px #b85a12,0 8px 10px #5e9e7180}.wallet,.day{display:flex;align-items:center;gap:9px;background:#fff8e7;border:3px solid #fff;border-radius:24px;padding:10px 20px;box-shadow:0 5px #bd8a50;font-size:23px;font-weight:900}.gem{width:31px;height:29px;vertical-align:middle;display:inline-block}.layout{max-width:1300px;padding:5px 32px 20px;margin:auto;display:grid;grid-template-columns:1fr minmax(430px,600px);gap:40px;align-items:center}.welcome{align-self:end;margin-bottom:58px;pointer-events:none}.speech{display:inline-block;background:#ffffffed;padding:19px 24px;border-radius:25px 25px 25px 4px;border:3px solid white;box-shadow:0 5px #c4d1b4;max-width:340px;font-weight:800;font-size:23px;line-height:1.5}.welcome p{background:#f4fff5e8;display:table;padding:8px 15px;border-radius:20px;font-weight:700}.panel{background:linear-gradient(135deg,#fffef4,#fff0d7);border:6px solid #fffef5;border-radius:40px;box-shadow:0 9px #dbb877,0 16px 30px #0a6a7638;padding:23px 30px;min-height:540px}.panel h1{font-size:29px;text-align:center;margin:0 0 6px}.sub{text-align:center;color:#886646;margin:0 0 18px;font-size:15px}.progress{height:15px;background:#eadfc9;border:3px solid #fff;border-radius:20px;overflow:hidden;margin:12px 0}.progress i{display:block;background:linear-gradient(#9feb25,#61c500);height:100%;border-radius:15px;transition:width .3s}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.tag{font-weight:800;font-size:15px}.select{border:2px solid #dfc99e;background:#fff;border-radius:12px;padding:7px;color:#67421f;font-size:14px;max-width:180px}.listen{border:3px solid white;border-radius:22px;background:linear-gradient(#48dcfc,#00b6e6);box-shadow:0 5px #008db6;padding:12px 18px;font-weight:900;color:#fff;font-size:18px;display:inline-flex;align-items:center;gap:9px}.listen svg{width:26px;height:26px}.clue{text-align:center;padding:13px 0 7px}.picture{height:94px;display:flex;align-items:center;justify-content:center;font-size:70px}.meaning{font-size:28px;font-weight:900;margin:5px}.sentence{font-size:14px;margin:7px;color:#886646}.slots{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:16px 0 22px}.slot{border:2px solid #efdec3;background:#fffef8;box-shadow:0 4px #d5c2a1;border-radius:12px;min-width:36px;height:51px;font-size:27px;font-weight:900;display:grid;place-items:center;padding:0 6px}.slot.editable{background:#fff5b9;border-color:#ffd548;cursor:pointer}.slot.active{outline:3px solid #ffba1d;transform:translateY(-2px)}.slot.space{min-width:13px;background:none;border:0;box-shadow:none}.letters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;min-height:66px}.letter{border:3px solid #ffffff9c;border-radius:18px;background:linear-gradient(#ff92a5,#ff526f);color:#fff;text-shadow:0 2px #b5435099;box-shadow:0 6px #ce3b58;min-width:57px;height:59px;font-size:30px;font-weight:1000}.letter:nth-child(4n+2){background:linear-gradient(#ffdf51,#ffba06);box-shadow:0 6px #d19100}.letter:nth-child(4n+3){background:linear-gradient(#61dffb,#05afe1);box-shadow:0 6px #008eb4}.letter:nth-child(4n){background:linear-gradient(#cb9aff,#a765e9);box-shadow:0 6px #7e40bb}.letter.used{visibility:hidden}.primary{display:block;width:100%;background:linear-gradient(#92ec26,#58cb00);border:3px solid #fff;border-radius:23px;box-shadow:0 6px #399500,0 8px 0 #fff;padding:13px 18px;font-size:23px;font-weight:1000;color:white;text-shadow:0 2px #399500;margin-top:18px;min-height:60px}.primary:active,.letter:active,.listen:active{transform:translateY(3px);box-shadow:0 2px #729139}.feedback{text-align:center;min-height:26px;margin:16px 0 2px;font-weight:800;font-size:16px}.feedback.error{color:#b82e37}.feedback.good{color:#308205}.helpers{display:flex;justify-content:center;gap:20px;margin-top:12px}.textbtn{border:0;background:none;text-decoration:underline;text-underline-offset:4px;color:#87623d;font-size:14px;padding:8px}.nav{max-width:600px;margin:24px auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.nav button{border:3px solid #fff;border-radius:22px;background:#fff8e7;box-shadow:0 5px #c29c64;padding:12px 5px;font-weight:900;font-size:17px;min-height:61px}.nav button[aria-selected=true]{background:#ffdc43;box-shadow:0 5px #c58e17}.nav span{display:block;font-size:22px;margin-bottom:3px}.footer{text-align:center;font-size:13px;padding:14px;color:#225859;font-weight:700;background:#ffffffb0;border-radius:20px;width:fit-content;margin:16px auto}.hidden{display:none!important}.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);padding:15px 22px;background:#fff;border:3px solid #ffd754;border-radius:20px;box-shadow:0 6px 20px #40644b44;z-index:20;font-weight:800;text-align:center;max-width:90vw;min-width:240px}.reward{position:fixed;inset:0;pointer-events:none;display:grid;place-items:center;z-index:30}.reward b{font-size:48px;color:#fff;text-shadow:0 4px #008eba,0 0 20px #03b6f2;animation:reward 1.1s both}.particle{position:fixed;font-size:27px;z-index:29;pointer-events:none;animation:fall 1.1s ease-out forwards;left:50%;top:45%}@keyframes reward{0%{opacity:0;transform:scale(.5)}25%{opacity:1;transform:scale(1.2)}75%{opacity:1;transform:translateY(-40px)}100%{opacity:0;transform:translateY(-90px)}}@keyframes fall{to{transform:translate(var(--x),var(--y)) rotate(180deg);opacity:0}}.homeview{height:230px;background:linear-gradient(#b0efff 70%,#a6e55b 70%);border-radius:25px;overflow:hidden;position:relative;margin:15px 0}.homeview svg{width:100%;height:100%}.shop{display:grid;grid-template-columns:1fr 1fr;gap:12px}.shopitem{background:white;border:2px solid #ebd5a8;border-radius:19px;padding:12px;display:flex;gap:9px;align-items:center}.shopitem .itemart{font-size:35px}.shopitem strong{display:block;font-size:16px}.shopitem button{margin-top:7px;background:#fff0a8;border:0;box-shadow:0 3px #dbbe51;border-radius:9px;padding:6px 10px;font-size:14px;font-weight:800}.field{display:block;width:100%;padding:12px;border:2px solid #e1c698;border-radius:14px;background:#fff;margin:9px 0;font-size:16px;color:#553619}textarea.field{min-height:150px;resize:vertical;line-height:1.6}.small{font-size:14px;line-height:1.6;color:#805e37}.secondary{background:#fff;border:2px solid #e8cfa5;border-radius:14px;padding:10px 15px;font-weight:800;min-height:44px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}.wordlist{max-height:150px;overflow:auto;font-size:15px;margin:12px 0;padding:0;list-style:none}.wordlist li{display:flex;justify-content:space-between;gap:15px;padding:8px;border-bottom:1px solid #eeddbd}.done{text-align:center;padding:28px 0}.done .big{font-size:65px}.done h2{font-size:30px}.done p{line-height:1.8}.source{font-size:13px;opacity:.8}.flash{animation:bounce .5s}@keyframes bounce{50%{transform:scale(1.04)}}
+@media(min-width:1500px){.layout{padding-top:3vh}.panel{min-height:570px}}@media(max-width:800px){body{background:#69d9f8}.top{padding:16px;position:relative;z-index:1}.brand{font-size:32px}.wallet{padding:7px 12px;font-size:21px}.layout{display:block;padding:0 12px 12px}.welcome{height:195px;margin:-77px -12px -6px;background:url('assets/shop.webp') 0 16%/100% auto no-repeat;position:relative;pointer-events:none}.speech{font-size:15px;padding:9px 12px;border-radius:17px;position:absolute;right:13px;bottom:24px;max-width:160px}.welcome p{display:none}.panel{position:relative;padding:21px 18px;min-height:510px;border-width:5px;border-radius:30px}.panel h1{font-size:25px}.nav{margin-top:20px;gap:7px}.nav button{font-size:15px;padding:10px 3px}.footer{font-size:12px;margin-top:14px}.slot{min-width:30px;height:46px;font-size:24px;padding:0 4px}.slots{gap:5px}.picture{height:80px;font-size:63px}.letter{min-width:53px;height:55px}.shop{gap:8px}.shopitem{padding:10px 7px;gap:5px}.shopitem .itemart{font-size:27px}.top .brand{max-width:70%}.select{max-width:150px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+.clue{display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:5px 20px}.picture{grid-column:1;grid-row:1;height:72px;font-size:60px}.meaning{grid-column:1;grid-row:2;margin:0;font-size:25px}.listen{grid-column:2;grid-row:1 / span 2;justify-self:center}.slots{margin:13px 0 17px}.helpers{margin-top:4px}.feedback{margin-top:12px}.top{padding-top:17px;padding-bottom:17px}.panel{padding-top:20px;padding-bottom:20px}.speech{font-size:20px}.welcome{margin-bottom:115px}
+@media(max-width:800px){.welcome{margin-bottom:-6px}.speech{font-size:15px}.clue{padding:5px 0}.picture{height:65px;font-size:55px}.meaning{font-size:24px}.listen{font-size:16px;padding:12px}.panel{min-height:470px}.top{padding:16px}.slots{margin:14px 0 20px}}
+
+/* Keep complete words together; balance exceptionally long words into tidy rows. */
+.layout>div,.panel,#play{min-width:0}
+.slots{gap:14px 19px;align-items:center;padding:4px;min-height:58px;max-width:100%}
+.word-group{display:flex;flex-direction:column;align-items:center;gap:9px;max-width:100%}
+.letter-line{display:flex;justify-content:center;gap:4px;flex-wrap:nowrap}
+.word-group .slot{flex:0 0 var(--tile-size);width:var(--tile-size);min-width:0;padding:0;height:49px;font-size:clamp(18px,calc(var(--tile-size)*.75),27px);border-radius:11px}
+.word-group .slot.active{outline-width:2px;outline-offset:1px}
+.letters{gap:9px;max-width:460px;margin-inline:auto}
+.letter{flex:0 0 53px;min-width:0;max-width:53px}
+.homeview{height:auto;aspect-ratio:3/2;background:#64d9f9;isolation:isolate;border-radius:25px;border:3px solid #fff;box-shadow:0 5px 0 #e6ce9f;overflow:hidden}
+.home-base{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.decor{display:block;background-image:url('assets/decorations.png');background-size:200% 200%;background-repeat:no-repeat;aspect-ratio:1;pointer-events:none}
+.decor-rainbow{background-position:0 0}.decor-flowers{background-position:100% 0}.decor-fence{background-position:0 100%}.decor-flag{background-position:100% 100%}
+.homeview .decor{position:absolute;filter:drop-shadow(0 3px 2px #4e7b3d22);z-index:3;animation:decor-arrive .45s ease-out}
+.homeview .decor-rainbow{width:43%;left:25%;top:-4%;z-index:2}
+.homeview .decor-flowers{width:25%;left:9%;top:51%}
+.homeview .decor-fence{width:24%;left:53%;top:52%}
+.homeview .decor-flag{width:16%;left:63%;top:6%}
+.home-note{text-align:center;margin:12px 0 16px;font-weight:700;font-size:14px;color:#587b2b}
+.shop{gap:12px}.shopitem{display:grid;grid-template-columns:70px 1fr;gap:10px;border:3px solid #fff;border-radius:20px;background:linear-gradient(#fffef7,#fff0ce);box-shadow:0 4px #dec499;padding:10px}
+.shopitem .itemart{width:70px;height:70px;background-color:#edf7dc;border-radius:15px;box-shadow:inset 0 0 0 2px #fff}
+.shopitem strong{font-size:16px}.shopitem button{padding:9px 10px;border:2px solid #fff;min-height:40px;background:linear-gradient(#a6ed45,#76d116);color:#325c09;box-shadow:0 3px #589d19}
+.shopitem.owned button{background:#e8f7d3;box-shadow:none;color:#4b7e24;opacity:1;filter:none}
+.shopitem.owned{border-color:#c3e58b}
+@keyframes decor-arrive{from{opacity:0;transform:translateY(7px) scale(.9)}to{opacity:1;transform:none}}
+@media(max-width:800px){.slots{gap:13px 16px;margin:17px 0 22px}.word-group .slot{height:46px}.homeview{margin-inline:-7px;border-radius:21px}.shopitem{grid-template-columns:49px 1fr;gap:6px;padding:8px}.shopitem .itemart{width:49px;height:59px}.shopitem strong{font-size:14px}.shopitem button{font-size:13px;padding:7px 6px}.shop{gap:10px}.home-note{font-size:13px}}
+@media(max-width:360px){.letter{flex-basis:46px;max-width:46px}.letters{gap:7px}.shopitem{grid-template-columns:1fr;text-align:center}.shopitem .itemart{justify-self:center;width:65px;height:65px}}
+@media(prefers-reduced-motion:reduce){.homeview .decor{animation:none}}
+
+:root{--pink:#ff5c8c}body{background-color:#ffdaca}.brand{color:#ed4c7d;-webkit-text-stroke:1px #fff}.primary{background:linear-gradient(#ff92b0,#f34779);box-shadow:0 6px #c82d5a,0 8px #fff;text-shadow:0 2px #bb3157}.panel{background:linear-gradient(135deg,#fffef5,#fff1df)}.nav button[aria-selected=true]{background:#ffb1c8;box-shadow:0 5px #d96d8e}.homeview{aspect-ratio:3/2}.home-base{object-position:left center}.counter-dessert{position:absolute;z-index:3;width:33%;bottom:4%;left:49%;filter:drop-shadow(0 5px 3px #8c6d4c33)}.counter-dessert svg{display:block;width:100%}.star-sign{position:absolute;right:4%;top:10%;padding:8px 12px;background:#ffdf83;color:#93452f;border:3px solid white;border-radius:12px;z-index:4;font-size:14px;font-weight:900;transform:rotate(3deg)}.shopitem .ice-item{display:grid;place-items:center;font-size:38px;background:linear-gradient(#fff,#ffd4df);box-shadow:inset 0 0 0 2px #fff}.making-dialog{width:min(430px,calc(100vw - 28px));border:6px solid #fff;border-radius:34px;background:linear-gradient(#fffcef,#ffe6db);padding:20px 24px 28px;color:#643514;text-align:center;box-shadow:0 14px 0 #d6ac7d;overflow:hidden}.making-dialog::backdrop{background:#58394388;backdrop-filter:blur(6px)}.making-dialog h2{font-size:25px;margin:5px 0}.dessert-stage{max-width:300px;margin:0 auto}.dessert-stage svg{display:block;width:100%;height:auto}.making-dialog p{min-height:26px;font-weight:800}.making-dialog .scoop,.making-dialog .topping{transform-origin:center;transform-box:fill-box;transition:transform .45s cubic-bezier(.2,1.5,.4,1),opacity .3s}.phase-one .scoop{transform:translateY(-35px);opacity:0}.phase-one .scoop-one{transform:none;opacity:1}.phase-one .topping,.phase-two .topping{transform:translateY(-70px);opacity:0}.phase-two .scoop{transform:none;opacity:1}.phase-three .scoop,.ready .scoop{transform:none;opacity:1}.phase-three .topping,.ready .topping{transform:none;opacity:1}.ready .dessert-stage{animation:dessert-pop .45s ease-out}@keyframes dessert-pop{50%{transform:scale(1.06)}}@media(max-width:800px){body{background:#ffd5d9}.welcome{height:215px;background-position:0 54%;margin-top:-77px}.speech{right:10px;bottom:15px;max-width:162px;background:#fff9e5ef}.star-sign{font-size:11px;padding:4px 6px}.brand{font-size:28px}.shopitem .ice-item{font-size:29px}}@media(prefers-reduced-motion:reduce){.making-dialog *{transition:none!important;animation:none!important}}
+
+.making-dialog{max-height:calc(100dvh - 24px);overflow-y:auto;margin:auto}.making-dialog h2{font-size:24px}.making-dialog .making-word{color:#b83b68;font-size:20px;line-height:1.4;overflow-wrap:anywhere;margin:7px 0 0}.making-dialog .making-reward{color:#487b0b;margin:7px 0;font-size:16px}.making-dialog .primary{margin-top:10px}.making-dialog #replayOrder{display:block;margin:12px auto 0}.dessert-stage{max-width:255px}.phase-one .scoop-two,.phase-one .scoop-three,.phase-two .scoop-three{transform:translateY(-60px);opacity:0}.phase-two .scoop-one,.phase-two .scoop-two,.phase-stack .scoop{transform:none;opacity:1}.phase-stack .topping{transform:translateY(-70px);opacity:0}.helpers{gap:8px;flex-wrap:wrap}.making-dialog .primary:disabled{filter:none;opacity:.6}
+@media(max-width:800px){.welcome{height:166px}.speech{font-size:13px;max-width:160px;padding:8px 10px}.panel{padding:18px 14px}.panel h1{font-size:23px}.sub{font-size:14px;margin-bottom:10px}.clue{padding:0}.slots{margin:13px 0 18px}.feedback{font-size:14px}.nav{margin-top:17px}.making-dialog{padding:17px 18px 19px}.dessert-stage{width:min(55vw,230px)}.making-dialog h2{font-size:22px}.making-dialog p{font-size:14px}.making-dialog .making-word{font-size:18px}.making-dialog .primary{font-size:21px;min-height:51px;padding:9px 12px}}
+@media(max-height:650px){.dessert-stage{max-width:155px}.making-dialog h2{font-size:20px}.making-dialog .making-word{font-size:16px}.making-dialog{padding:12px 15px}.making-dialog #replayOrder{margin-top:8px}.making-dialog p{min-height:20px;margin:5px 0}}
+
+.shopitem button{white-space:nowrap;font-size:12px;padding:7px 4px}.toast{pointer-events:none;bottom:calc(18px + env(safe-area-inset-bottom));padding:10px 16px;font-size:14px}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gem" viewBox="0 0 40 34"><path d="M2 11 10 2h20l8 9-18 21Z" fill="#04aaf2" stroke="#fff" stroke-width="2"/><path d="M2 11h36M10 2l4 9 6 21 6-21 4-9M14 11l6-9 6 9" fill="none" stroke="#98edff" stroke-width="2"/></symbol></defs></svg>
+<header class="top"><p class="brand">单词冰淇淋店</p><div class="wallet" aria-label="宝石余额"><svg class="gem"><use href="#gem"/></svg><span id="balance">20</span></div></header>
+<main class="layout"><aside class="welcome"><div class="speech" id="mascotTalk">小店开门啦！<br>一起为顾客做冰淇淋吧！</div><p>听订单 · 拼单词 · 做冰淇淋</p></aside><div><section id="game" class="panel" aria-label="接订单"><h1>拼出单词，开始制作</h1><p class="sub">听懂订单，拼出单词，做一杯甜甜的奖励</p><div id="play"><div class="row"><span class="tag" id="progressText">第 1 / 8 题</span><select id="difficulty" class="select" aria-label="练习难度"><option value="easy">入门 · 补字母</option><option value="full">进阶 · 完整拼写</option><option value="listen">挑战 · 听音默写</option></select></div><div class="progress" role="progressbar" aria-label="本轮进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="progressFill"></i></div><div class="clue"><div id="picture" class="picture" aria-hidden="true"></div><p class="meaning" id="meaning"></p><button class="listen" id="listen" aria-label="播放单词发音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5 5 9H2v6h3l5 4ZM14 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>听订单</button></div><div id="slots" class="slots" aria-label="单词拼写"></div><div id="letters" class="letters" aria-label="可选字母"></div><p id="feedback" class="feedback" role="status" aria-live="polite">选字母，也可以用键盘输入</p><button id="confirm" class="primary">制作冰淇淋</button><div class="helpers"><button id="undo" class="textbtn">撤回字母</button><button id="hint" class="textbtn">给我一个提示</button><button id="soundToggle" class="textbtn" aria-pressed="true">音效：开</button></div><p class="small" style="text-align:center;margin:7px 0 0" id="rewardNote">首次独立答对 +10 宝石</p></div><div id="summary" class="done hidden"></div></section>
+<section id="home" class="panel hidden" aria-label="小店装修"><h1>小店装修</h1><p class="sub">用拼词赚到的宝石，装扮自己的甜品小店</p><div class="homeview" id="homeArt" role="img" aria-label="我的萌兽小岛"></div><p class="home-note" id="homeNote">认真练单词，慢慢建起自己的小岛</p><div class="shop" id="shop"></div></section>
+<section id="words" class="panel hidden" aria-label="我的词表"><h1>我的词表</h1><p class="sub">把课本里的单词，变成小店的新订单</p><label class="tag" for="wordText">每行一个：英文,中文</label><textarea id="wordText" class="field" placeholder="apple,苹果&#10;school,学校&#10;play football,踢足球" spellcheck="false"></textarea><p class="small">支持英文单词和空格短语，每行用逗号、Tab 或中文逗号分隔。最多 200 条；导入后使用新词表练习。</p><div class="actions"><button id="import" class="secondary">使用这份词表</button><button id="filePick" class="secondary">导入 TXT / CSV</button><input type="file" id="file" accept=".csv,.txt,text/plain,text/csv" hidden></div><div class="row"><strong id="wordCount"></strong><button id="defaultWords" class="textbtn">恢复内置词表</button></div><ul id="wordList" class="wordlist"></ul><div class="actions"><button id="review" class="secondary">练习错词 <span id="wrongCount">0</span></button><button id="export" class="secondary">导出错词记录</button></div><p class="small" id="importStatus" role="status" aria-live="polite">首次送你 20 宝石。学习进度自动保存在当前浏览器。</p></section>
+<nav class="nav" role="tablist" aria-label="游戏页面"><button id="tab-game" role="tab" aria-controls="game" aria-selected="true" data-page="game"><span aria-hidden="true">🍦</span>接订单</button><button id="tab-home" role="tab" aria-controls="home" aria-selected="false" data-page="home"><span aria-hidden="true">🏪</span>小店装修</button><button id="tab-words" role="tab" aria-controls="words" aria-selected="false" data-page="words"><span aria-hidden="true">📖</span>我的词表</button></nav><p class="footer">单词冰淇淋店 · 拼出单词，做一杯甜甜的奖励</p></div></main><div id="toast" class="toast hidden" role="status"></div>
+<dialog id="makingDialog" class="making-dialog" aria-labelledby="makingTitle"><h2 id="makingTitle">你的冰淇淋制作中</h2><p id="makingWord" class="making-word"></p><div id="dessertStage" class="dessert-stage"></div><p id="makingStep" aria-live="polite"></p><p id="makingReward" class="making-reward"></p><button id="serve" class="primary" disabled>交给顾客</button><button id="replayOrder" class="textbtn">再听一遍单词</button></dialog><script>
+'use strict';
+const $=id=>document.getElementById(id), KEY='word-icecream-shop-v1';
+const DEFAULT=[['apple','苹果','🍎'],['banana','香蕉','🍌'],['strawberry','草莓','🍓'],['orange','橙子','🍊'],['grape','葡萄','🍇'],['mango','芒果','🥭'],['chocolate','巧克力','🍫'],['vanilla','香草','🌼'],['milk','牛奶','🥛'],['peach','桃子','🍑'],['lemon','柠檬','🍋'],['cherry','樱桃','🍒']].map(([en,zh,pic])=>({en,zh,pic}));
+const ITEMS=[{id:'cup',name:'草莓纸杯',price:30,pic:'🍓'},{id:'spoon',name:'金色小勺',price:40,pic:'🥄'},{id:'sprinkles',name:'彩虹糖针',price:50,pic:'🌈'},{id:'sign',name:'星星招牌',price:60,pic:'⭐'}];
+let storageOK=true,saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch{storageOK=false}
+let state={gems:20,owned:[],words:DEFAULT,wrongs:{},earned:{},difficulty:'easy',sound:true,...saved};
+if(!Array.isArray(state.words)||!state.words.length)state.words=DEFAULT;
+let session=[],index=0,letters=[],fills=[],targets=[],active=0,solved=false,assisted=false,hadWrong=false,totalEarned=0,firstCorrect=0,page='game',toastTimer;
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{storageOK=false;toast('当前浏览器无法保存进度，请先导出错词记录。')}}
+function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function word(){return session[index]}
+function start(list=state.words){session=shuffle(list).slice(0,5);index=0;totalEarned=0;firstCorrect=0;$('summary').classList.add('hidden');$('play').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){const w=word();solved=false;assisted=false;hadWrong=false;fills=Array(w.en.length).fill(null);const possible=[...w.en].map((c,i)=>c!==' '?i:-1).filter(i=>i>=0);targets=state.difficulty==='easy'?[possible[Math.floor(Math.random()*possible.length)]]:possible;active=0;letters=shuffle([...targets.map(i=>w.en[i]),...shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!targets.some(i=>w.en[i]===c))).slice(0,state.difficulty==='easy'?3:2)]).map((char,id)=>({char,id,used:false}));$('difficulty').value=state.difficulty;$('progressText').textContent=`订单 ${index+1} / ${session.length}`;$('progressFill').style.width=`${index/session.length*100}%`;$('progressFill').parentElement.setAttribute('aria-valuenow',index);$('progressFill').parentElement.setAttribute('aria-valuemax',session.length);$('picture').textContent=state.difficulty==='listen'?'':w.pic||'✦';$('meaning').textContent=state.difficulty==='listen'?'听发音，试着拼出来':w.zh;$('confirm').textContent='制作冰淇淋';$('confirm').disabled=false;$('hint').disabled=false;$('undo').disabled=false;$('rewardNote').textContent='首次独立答对 +10 宝石';feedback('选字母，也可以用键盘输入');renderLetters()}
+function feedback(t,type=''){const el=$('feedback');el.textContent=t;el.className='feedback '+type}
+function wordRowLayout(length,available){
+  const width=Math.max(30,available),gap=4,minSize=26;
+  const capacity=Math.max(1,Math.floor((width+gap)/(minSize+gap)));
+  const rows=Math.ceil(length/capacity),base=Math.floor(length/rows),extra=length%rows;
+  const counts=Array.from({length:rows},(_,i)=>base+(i<extra?1:0));
+  const maxCount=Math.max(...counts);
+  const tileSize=Math.min(available<380?32:36,Math.floor((width-(maxCount-1)*gap)/maxCount));
+  return {counts,tileSize};
+}
+function renderSlotGroups(){
+  const w=word();if(!w)return;
+  const container=$('slots'),available=(container.clientWidth||308)-12;
+  container.replaceChildren();
+  [...w.en.matchAll(/\S+/g)].forEach((match,wordIndex)=>{
+    const group=document.createElement('div');group.className='word-group';
+    group.setAttribute('role','group');group.setAttribute('aria-label',`第 ${wordIndex+1} 个单词，${match[0].length} 个字母`);
+    const layout=wordRowLayout(match[0].length,available);
+    group.style.setProperty('--tile-size',layout.tileSize+'px');
+    let offset=0;
+    layout.counts.forEach(count=>{
+      const line=document.createElement('div');line.className='letter-line';
+      for(let j=0;j<count;j++){
+        const i=match.index+offset++,c=w.en[i],editable=targets.includes(i);
+        const el=document.createElement(editable?'button':'span');
+        el.className='slot'+(editable?' editable':'')+(editable&&targets[active]===i&&!solved?' active':'');
+        el.textContent=editable?(fills[i]?.char||''):c.toLowerCase();
+        if(editable){
+          el.setAttribute('aria-label',`第 ${i+1} 个字母${fills[i]?' '+fills[i].char:''}`);el.disabled=solved;
+          el.onclick=()=>{active=targets.indexOf(i);if(fills[i]){letters[fills[i].id].used=false;fills[i]=null}renderLetters()};
+        }
+        line.append(el);
+      }
+      group.append(line);
+    });
+    container.append(group);
+  });
+}
+function renderLetters(){
+  renderSlotGroups();$('letters').replaceChildren();
+  letters.forEach(l=>{const b=document.createElement('button');b.className='letter'+(l.used?' used':'');b.textContent=l.char.toLowerCase();b.disabled=solved||l.used;b.onclick=()=>choose(l.id);$('letters').append(b)});
+}
+if('ResizeObserver'in window){new ResizeObserver(()=>{if(page==='game')renderSlotGroups()}).observe($('slots'))}
+function choose(id){if(solved)return;let pos=targets[active];if(fills[pos]){const free=targets.findIndex(p=>!fills[p]);if(free<0)return;active=free;pos=targets[active]}fills[pos]=letters[id];letters[id].used=true;const next=targets.findIndex(p=>!fills[p]);if(next>=0)active=next;renderLetters()}
+function undo(){if(solved)return;let pos=targets[active];if(!fills[pos])pos=[...targets].reverse().find(p=>fills[p]);if(pos===undefined)return;letters[fills[pos].id].used=false;fills[pos]=null;active=targets.indexOf(pos);renderLetters()}
+function recordWrong(){const w=word(),old=state.wrongs[w.en];state.wrongs[w.en]={en:w.en,zh:w.zh,pic:w.pic||'',count:(old?.count||0)+1,last:new Date().toISOString()};persist();updateCounts()}
+function celebrate(n){const r=document.createElement('div');r.className='reward';const b=document.createElement('b');b.textContent=`💎 +${n}`;r.append(b);document.body.append(r);setTimeout(()=>r.remove(),1200);for(let i=0;i<16;i++){const p=document.createElement('span');p.className='particle';p.textContent=i%2?'✦':'◆';p.style.color=['#ffcf1b','#00bbee','#ff6a94','#90da20'][i%4];p.style.setProperty('--x',`${(Math.random()-.5)*600}px`);p.style.setProperty('--y',`${(Math.random()-.5)*450}px`);document.body.append(p);setTimeout(()=>p.remove(),1200)}}
+// A short reward chime, independent of device speech voices.
+let rewardAudioContext;
+function playCorrectSound(){
+  if(!state.sound)return;
+  const AudioContext=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContext)return;
+  try{
+    rewardAudioContext=rewardAudioContext||new AudioContext();
+    const ctx=rewardAudioContext;
+    const play=()=>{
+      const now=ctx.currentTime;
+      [523.25,659.25,783.99,1046.5].forEach((frequency,i)=>{
+        const start=now+i*.105,osc=ctx.createOscillator(),gain=ctx.createGain();
+        osc.type='sine';osc.frequency.setValueAtTime(frequency,start);
+        gain.gain.setValueAtTime(.0001,start);
+        gain.gain.exponentialRampToValueAtTime(.085,start+.012);
+        gain.gain.exponentialRampToValueAtTime(.0001,start+.28);
+        osc.connect(gain);gain.connect(ctx.destination);
+        osc.onended=()=>{osc.disconnect();gain.disconnect()};
+        osc.start(start);osc.stop(start+.3);
+      });
+    };
+    if(ctx.state==='suspended')ctx.resume().then(play).catch(()=>{});
+    else if(ctx.state==='running')play();
+  }catch{}
+}
+function checkSpelling(){
+ if(solved){index++;if(index===session.length)finish();else renderQuestion();return}
+ if(targets.some(p=>!fills[p])){feedback('还有空位，先把字母填完整哦。','error');return}
+ if(!targets.every(p=>fills[p].char===word().en[p])){if(!hadWrong)recordWrong();hadWrong=true;feedback('差一点点！点一下不合适的字母，再选一次。','error');return}
+ solved=true;if(!hadWrong&&!assisted)firstCorrect++;
+ feedback(`${word().en} · ${word().zh}，拼对啦！`,'good');
+ $('hint').disabled=true;$('undo').disabled=true;renderLetters();
+}
+function hint(){if(solved)return;assisted=true;recordWrong();$('meaning').textContent=word().zh;const p=targets[active];feedback(`提示：第 ${p+1} 个字母是 ${word().en[p].toLowerCase()}。提示后答对 +4 宝石。`);$('rewardNote').textContent='用过提示，本题首次完成 +4 宝石'}
+function speak(){if(!('speechSynthesis'in window)){toast('这个浏览器暂不支持发音，可以先看中文拼词。');return}const utter=new SpeechSynthesisUtterance(word()?.en||'Hello');utter.lang='en-US';utter.rate=.75;const voices=speechSynthesis.getVoices(),v=voices.find(v=>v.lang==='en-US')||voices.find(v=>v.lang.startsWith('en'));if(v)utter.voice=v;utter.onerror=e=>{if(e.error!=='canceled'&&e.error!=='interrupted')toast('发音暂时不可用，请检查设备英语语音和音量。')};speechSynthesis.cancel();speechSynthesis.speak(utter)}
+function finish(){$('play').classList.add('hidden');const s=$('summary');s.classList.remove('hidden');s.replaceChildren();const icon=document.createElement('div');icon.className='big';icon.textContent='🏆';const h=document.createElement('h2');h.textContent='今天的小店任务完成！';const p=document.createElement('p');p.textContent=`完成 ${session.length} 个单词 · 独立一次答对 ${firstCorrect} 个`;const earn=document.createElement('p');earn.textContent=`本轮获得 ${totalEarned} 宝石`;const home=document.createElement('button');home.className='primary';home.textContent='去装扮我的小店';home.onclick=()=>switchPage('home');const replay=document.createElement('button');replay.className='textbtn';replay.textContent='再练一轮';replay.onclick=()=>start();s.append(icon,h,p,earn,home,replay);$('mascotTalk').textContent='顾客们都很开心，你的小店越来越棒啦！'}
+function updateBalance(){$('balance').textContent=state.gems}
+function switchPage(next){page=next;['game','home','words'].forEach(id=>{$(id).classList.toggle('hidden',id!==next);$('tab-'+id).setAttribute('aria-selected',String(id===next))});if(next==='home')renderHome();if(next==='words')renderWords()}
+function renderHome(){
+ const own=id=>state.owned.includes(id),scene=$('homeArt');scene.replaceChildren();
+ const image=document.createElement('img');image.src='assets/shop.webp';image.className='home-base';image.alt='水豚顾客与兔子店员的冰淇淋小店';scene.append(image);
+ const preview=document.createElement('div');preview.className='counter-dessert';preview.innerHTML=dessertSVG('shop');scene.append(preview);
+ if(own('sign')){const sign=document.createElement('div');sign.className='star-sign';sign.textContent='★ 甜甜冰淇淋 ★';scene.append(sign)}
+ scene.setAttribute('aria-label','我的冰淇淋小店，已解锁'+state.owned.length+'件装饰');
+ $('homeNote').textContent=`已解锁 ${state.owned.length} / 4 件，制作的冰淇淋也会用上新装饰！`;
+ $('shop').replaceChildren();
+ ITEMS.forEach(item=>{
+ const div=document.createElement('div');div.className='shopitem'+(own(item.id)?' owned':'');const art=document.createElement('span');art.className='itemart ice-item '+item.id;art.textContent=item.pic;
+ const copy=document.createElement('div'),title=document.createElement('strong'),button=document.createElement('button');title.textContent=item.name;button.textContent=own(item.id)?'已使用':`💎 ${item.price} 兑换`;button.disabled=own(item.id);
+ button.onclick=()=>{if(state.gems<item.price){toast(`还差 ${item.price-state.gems} 宝石，去完成几份订单吧！`);return}state.gems-=item.price;state.owned.push(item.id);persist();updateBalance();renderHome();toast(item.name+'已解锁，下一杯就能用上啦！')};copy.append(title,button);div.append(art,copy);$('shop').append(div);
+ });
+}
+function updateCounts(){$('wordCount').textContent=`当前词表 ${state.words.length} 条`;$('wrongCount').textContent=Object.keys(state.wrongs).length}
+function renderWords(){updateCounts();$('wordList').replaceChildren();state.words.forEach(w=>{const li=document.createElement('li'),en=document.createElement('strong'),zh=document.createElement('span');en.textContent=w.en;zh.textContent=w.zh;li.append(en,zh);$('wordList').append(li)})}
+function parseWords(text){const result=[],seen=new Set;let skipped=0;for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){if(!raw.trim())continue;let cols=raw.trim().split(/[,，\t]/).map(x=>x.trim().replace(/^"|"$/g,''));if(cols.length<2){skipped++;continue}let en=cols.shift().toLowerCase().replace(/\s+/g,' '),zh=cols.join(',').trim();if(['word','english','英文','单词'].includes(en)&&['meaning','中文','释义','中文释义'].includes(zh.toLowerCase()))continue;if(!/^[a-z]+(?: [a-z]+)*$/.test(en)||en.length>28||!zh||zh.length>60||seen.has(en)){skipped++;continue}seen.add(en);result.push({en,zh,pic:DEFAULT.find(x=>x.en===en)?.pic||''});if(result.length===200)break}return {result,skipped}}
+function importWords(){const {result,skipped}=parseWords($('wordText').value);if(!result.length){$('importStatus').textContent='没有读到有效词条，请按“apple,苹果”的格式填写。';return}state.words=result;persist();start();renderWords();$('importStatus').textContent=`已使用 ${result.length} 个词条${skipped?`，跳过 ${skipped} 行无效或重复内容`:''}。新一轮已准备好，点击“接订单”开始。`;toast('词表已更新，新一轮已准备好！')}
+function exportWrongs(){const rows=Object.values(state.wrongs);if(!rows.length){toast('还没有错词记录，先去挑战一下吧！');return}const safe=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv='\uFEFF'+[['word','meaning','mistakes','last_practiced'],...rows.map(w=>[w.en,w.zh,w.count,w.last])].map(r=>r.map(safe).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='单词冰淇淋店-错词记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+
+function dessertSVG(id){
+ const color={apple:'#c0e97b',banana:'#ffe28b',strawberry:'#ff9fb9',orange:'#ffbe74',grape:'#c4a1ef',mango:'#ffd665',chocolate:'#bc896e',vanilla:'#fff0c9',milk:'#fff8e6',peach:'#ffc2a6',lemon:'#ffef83',cherry:'#f18caa'}[word()?.en]||'#f5add1';
+ const own=x=>state.owned.includes(x),cup=own('cup')?'#ff74a3':'#76d8d0';
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="为顾客制作的冰淇淋"><defs><radialGradient id="ball-${id}" cx="30%" cy="22%" r="78%"><stop stop-color="#fffdf2"/><stop offset=".38" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".82"/></radialGradient><linearGradient id="cup-${id}" x2="1" y2=".3"><stop stop-color="#fff7ed"/><stop offset=".18" stop-color="${cup}"/><stop offset=".65" stop-color="#fff7ed"/><stop offset="1" stop-color="${cup}"/></linearGradient></defs><ellipse cx="150" cy="274" rx="99" ry="13" fill="#b1895d" opacity=".18"/>${own('spoon')?'<path d="m218 171 35-94" stroke="#d3a132" stroke-width="8" stroke-linecap="round"/><ellipse cx="258" cy="65" rx="15" ry="24" fill="#ffd86c" stroke="#cda43e" stroke-width="3"/>':''}<path d="m85 112 10-75 34 4 2 72" fill="#e9b878" stroke="#c48d4e" stroke-width="3"/><path d="m96 45 29 45m-31-24 32 44m-30-10 26-46" stroke="#c38a4a" stroke-width="2" opacity=".6"/><g class="scoop scoop-one"><circle cx="105" cy="153" r="48" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/></g><g class="scoop scoop-two"><circle cx="191" cy="153" r="48" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/></g><g class="scoop scoop-three"><circle cx="150" cy="99" r="52" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/><path d="m125 71 5-3m37 10 6 3m-30 36 5 2m-39 16 5-2m65-15 5-1" stroke="#fff8e6" stroke-width="4" stroke-linecap="round"/></g><path d="M67 183h166l-18 73q-65 25-130 0Z" fill="url(#cup-${id})" stroke="${cup}" stroke-width="3"/><ellipse cx="150" cy="182" rx="85" ry="11" fill="#fff8ec" stroke="${cup}" stroke-width="4"/><circle cx="150" cy="225" r="24" fill="#fff8df"/><text x="150" y="234" text-anchor="middle" font-size="27">${own('cup')?'🍓':'♥'}</text><g class="topping"><circle cx="155" cy="46" r="13" fill="#f45a78"/><path d="M155 35q-1-19 17-19" stroke="#62963c" stroke-width="4" fill="none"/>${own('sprinkles')?'<path d="m121 90 9 5m23-22 6 9m19 17 7-6m-20 40 9 2m-80 12 6 5m90 9 8-6" stroke="#ff5b98" stroke-width="5" stroke-linecap="round"/><path d="m132 107 5-7m32 9 8 4m-68 17 5-7m80 14 5 6" stroke="#28b9d2" stroke-width="5" stroke-linecap="round"/>':''}</g></svg>`;
+}
+let making=false,pendingOrder=null;
+function rewardForOrder(w){const d=new Date();const key=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}:${w.en}`;return {key,reward:state.earned[key]?0:(assisted||hadWrong?4:10)}}
+function confirmAnswer(){
+ if(making)return;
+ if(solved){checkSpelling();return}
+ checkSpelling();if(!solved)return;
+ making=true;pendingOrder={...rewardForOrder(word()),word:word().en};
+ const dialog=$('makingDialog');$('dessertStage').innerHTML=dessertSVG('order');
+ $('makingWord').textContent=word().en+' · '+word().zh;
+ $('makingReward').textContent=pendingOrder.reward?`交付订单 +${pendingOrder.reward} 宝石`:'今天已领奖，这次继续巩固单词';
+ $('makingTitle').textContent='开始制作冰淇淋';dialog.className='making-dialog phase-one';$('makingStep').textContent='第 1 步：挖出第一个冰淇淋球';$('serve').disabled=true;dialog.showModal();
+ playCorrectSound();
+ const phase=(cls,text)=>{if(!making)return;dialog.className='making-dialog '+cls;$('makingStep').textContent=text};
+ setTimeout(()=>phase('phase-two','第 2 步：叠上第二个冰淇淋球'),450);
+ setTimeout(()=>phase('phase-stack','第 3 步：再放一个，叠成小山'),900);
+ setTimeout(()=>phase('phase-three','第 4 步：加上甜甜的小装饰'),1350);
+ setTimeout(()=>{phase('ready','做好啦！交给等候的顾客吧。');$('makingTitle').textContent='你的订单做好啦！';$('serve').disabled=false;$('serve').focus()},2000);
+}
+$('serve').onclick=()=>{
+ if(!making||$('serve').disabled||!pendingOrder)return;
+ const reward=state.earned[pendingOrder.key]?0:pendingOrder.reward;
+ state.earned[pendingOrder.key]=true;state.gems+=reward;totalEarned+=reward;persist();updateBalance();
+ $('makingDialog').close();making=false;pendingOrder=null;
+ if(reward)celebrate(reward);playCorrectSound();
+ toast(reward?`顾客：真好吃！送你 ${reward} 宝石。`:'顾客：谢谢你，又练熟了一个单词！');checkSpelling();
+};
+$('makingDialog').addEventListener('cancel',e=>{if(making)e.preventDefault()});
+$('replayOrder').onclick=speak;
+function updateSound(){ $('soundToggle').textContent=state.sound?'音效：开':'音效：关';$('soundToggle').setAttribute('aria-pressed',String(state.sound)) }
+$('soundToggle').onclick=()=>{state.sound=!state.sound;persist();updateSound();if(state.sound)playCorrectSound()};updateSound();
+
+$('confirm').onclick=confirmAnswer;$('listen').onclick=speak;$('undo').onclick=undo;$('hint').onclick=hint;$('difficulty').onchange=e=>{state.difficulty=e.target.value;persist();renderQuestion();toast('已切换难度，本题重新开始')};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));$('import').onclick=importWords;$('filePick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024){toast('词表文件请小于 1 MB。');return}$('wordText').value=await f.text();$('importStatus').textContent='文件已读入，检查后点击“使用这份词表”。';e.target.value=''};$('defaultWords').onclick=()=>{state.words=DEFAULT;persist();start();renderWords();toast('已恢复内置词表，保留宝石和装饰。')};$('review').onclick=()=>{const list=Object.values(state.wrongs);if(!list.length){toast('还没有错词，先去闯关吧！');return}start(list);switchPage('game');toast('现在练习之前答错或用过提示的单词。')};$('export').onclick=exportWrongs;document.addEventListener('keydown',e=>{if(page!=='game'||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey||$('play').classList.contains('hidden'))return;if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();confirmAnswer()}else if(e.key==='Backspace'){e.preventDefault();undo()}else if(/^[a-z]$/i.test(e.key)){const match=letters.find(l=>!l.used&&l.char===e.key.toLowerCase());if(match)choose(match.id)}});updateBalance();updateCounts();start();if(!storageOK)toast('当前浏览器无法保留进度，请使用普通浏览模式。');
+</script></body></html>
