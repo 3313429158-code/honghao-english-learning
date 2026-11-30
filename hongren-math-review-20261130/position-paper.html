@@ -11,6 +11,16 @@
 a.chapter-link{display:inline-flex;align-items:center;text-decoration:none;color:white;background:#58b91c;border:2px solid #338509;border-bottom-width:5px;border-radius:15px;padding:6px 13px;font-size:16px;font-weight:800}a.chapter-link:hover{background:#4ca815}
 .lesson-link{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;color:#286d09;background:#e3f3d4;border:2px solid #75b849;border-bottom-width:5px;border-radius:15px;padding:7px 14px;font-size:16px;font-weight:800}.lesson-link:focus-visible{outline:3px solid #2079ad;outline-offset:3px}.paper-links{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}.figure-button{display:block;margin:auto;padding:8px;width:100%;border-radius:15px}.figure-button span{display:block;font-size:16px;color:#337919;margin-top:6px}.original-figure img{max-height:330px}.manual{border:2px dashed #9abe80;border-radius:15px;padding:12px;font-size:18px}.answerfield{grid-template-columns:minmax(6em,1fr) 164px 3em}.answerfield input{width:164px;font-size:18px}.answerfield input::placeholder{font-size:15px}.figure-modal{width:min(1100px,96vw);height:min(900px,94dvh);border:2px solid #8cb76d;border-radius:22px;padding:16px;color:var(--ink)}.figure-modal::backdrop{background:#173c2abd}.figure-head{display:flex;justify-content:space-between;gap:10px;align-items:center}.figure-head h2{font-size:20px;margin:0}.figure-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:10px 0;font-size:16px}.figure-tools input{width:125px}.figure-scroll{height:calc(100% - 145px);overflow:auto;background:#edf3e6;border-radius:12px;padding:12px}.image-stage{position:relative;min-width:100%;margin:auto;background:white;line-height:0}.image-stage img{width:100%;height:auto;display:block}.image-stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}.figure-hint{font-size:14px;margin:6px 0}.topin{gap:10px}body.teaching .progressline{display:flex;gap:10px;margin:0 0 10px}body.teaching .paper-links{display:none}body.teaching .problem,body.teaching .work{height:calc(100dvh - 290px)}.tabs a{padding:6px 11px;font-size:15px}.diagram text{paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}.qnav{gap:6px}.qnav button{font-size:16px}
 @media(max-width:650px){.answerfield{grid-template-columns:minmax(5em,1fr) 144px 3em;gap:5px}.answerfield input{width:144px}.tools .clock{display:none}.figure-head h2{font-size:17px}.figure-modal{padding:12px}.figure-tools{gap:6px}.figure-tools button{padding:6px 9px;font-size:15px}.figure-tools label{font-size:14px}.figure-scroll{padding:5px}.paper-links a{font-size:15px}.progressline{flex-wrap:wrap}.progressline .track{min-width:80px}.tabs a{font-size:15px}.tools .lesson-link{padding:5px 9px;font-size:14px}}
+
+/* Student review: keep the reading and explanation areas inside the screen. */
+.problem h3{font-size:25px;line-height:1.7;font-weight:700}.problem-tools{display:flex;gap:7px;flex-wrap:wrap;position:sticky;top:-20px;z-index:2;background:white;padding:8px 0 12px;margin:-8px 0 12px;border-bottom:2px solid var(--line)}.problem-tools button{font-size:16px;padding:6px 11px}.question-background{margin-bottom:12px}.question-background summary{font-size:17px;padding:8px 12px}.question-background .inside{font-size:18px}.problem #questionText,.problem #originalFigure,.problem #responseArea{scroll-margin-top:70px}.route-controls{margin:10px 0 16px}.route-choices,.route-actions{display:flex;gap:7px;flex-wrap:wrap}.route-choices{margin-bottom:12px}.route-reading{background:#edf7e5;border:2px solid #c0dbaa;border-radius:16px;padding:13px;margin:10px 0;font-size:21px}.route-reading p{margin:8px 0}.route-reading strong{color:#a44a42}.route-actions button{font-size:17px}.route-diagram{max-height:380px}.route-writing{margin:22px 0 12px;padding-top:15px;border-top:2px solid var(--line)}.route-writing b{display:block;font-size:19px}.route-writing label{display:block;font-size:18px;font-weight:750;margin-top:14px}.route-writing textarea{min-height:110px;font-size:20px}.draw-checks{padding:15px;border:2px solid #b7d49f;background:#f4faee;border-radius:15px;margin-top:16px;font-size:19px}.draw-checks>label{display:flex;align-items:flex-start;gap:10px;margin-top:12px}.draw-checks input{width:22px;height:22px;flex-shrink:0;accent-color:var(--green);margin-top:5px}.lesson-table{border-collapse:collapse;width:100%;font-size:18px;margin:18px 0}.lesson-table caption{text-align:left;font-size:19px;font-weight:750;margin-bottom:10px}.lesson-table th,.lesson-table td{text-align:left;padding:9px 7px;border:1px solid #bbcea9}.lesson-table th{background:#edf6e5}.figure-modal[open]{display:flex;flex-direction:column;gap:8px;overflow:hidden}.figure-head,.figure-tools,.figure-hint,.figure-task{flex-shrink:0}.figure-tools{padding:0}.figure-task{margin:0}.figure-task summary{font-size:17px;padding:8px 12px}.figure-task #figureTaskText{font-size:18px;line-height:1.7;padding:10px 12px;max-height:125px;overflow:auto}.figure-scroll{height:auto;flex:1;min-height:0}.figure-hint{margin:0}.figure-modal{max-height:94dvh}.original-figure figcaption{font-size:15px}
+@media(min-width:1000px){body.teaching .wrap{height:calc(100dvh - var(--top-height,62px));display:flex;flex-direction:column;overflow:hidden;padding-top:8px;padding-bottom:8px}body.teaching .tabs{flex-shrink:0;margin:0 0 8px}body.teaching .progressline{flex-shrink:0;margin:0 0 8px}body.teaching .layout{flex:1;min-height:0}body.teaching .board{min-height:0;height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:8px}body.teaching .lessonbar,body.teaching .pager{margin:0}body.teaching .twocol{min-height:0;height:100%;align-items:stretch}body.teaching .problem,body.teaching .work{height:100%;min-height:0;overflow:auto}body.teaching .side{max-height:100%;overflow:auto}body.teaching .side h2{font-size:17px}.problem .eyebrow{font-size:16px}.stepactions{z-index:1}.lessonbar h2{line-height:1.4}}
+@media(max-width:650px){.problem h3{font-size:23px}.problem-tools{top:-18px;gap:5px}.problem-tools button{font-size:15px;padding:5px 9px}.route-reading{font-size:19px}.route-writing textarea{font-size:18px}.route-diagram{max-height:none}.draw-checks{font-size:18px;padding:12px}.lesson-table{font-size:15px}.lesson-table td{padding:8px 4px}.figure-task #figureTaskText{font-size:16px;max-height:115px}.figure-task summary{font-size:16px}.figure-tools{gap:5px}.figure-head h2{max-width:65%;line-height:1.4}.figure-tools input{width:95px}.figure-hint{font-size:13px}}
+
+.route-toolbar{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:-15px;background:white;z-index:3;padding:8px 0;border-bottom:1px solid var(--line)}.route-toolbar .route-choices,.route-toolbar .route-actions{margin:0;gap:5px}.route-toolbar button{font-size:15px;padding:5px 8px;border-radius:11px}.route-reading{font-size:20px;padding:10px;margin:7px 0}.route-reading p{margin:4px 0}.route-reading .muted{font-size:14px}.route-diagram{max-height:280px}.route-reading b{font-size:18px}.route-controls .caption{font-size:16px}@media(min-width:1000px) and (max-height:800px){.route-reading{font-size:18px}.route-diagram{max-height:225px}.route-reading .muted{font-size:13px}}
+
+.route-task #diagramDetails>summary{padding:7px 12px;font-size:19px}.route-task #diagramDetails>.inside{padding:10px}.route-task .route-controls{margin:0}.route-task .route-toolbar{top:-10px;padding:5px 0}.route-task .route-reading{margin:5px 0;padding:8px;line-height:1.5}.route-task .route-reading p{margin:2px 0}.route-task .route-reading b{font-size:17px}
+.image-stage{min-width:0}.figure-scroll{overscroll-behavior:contain}.figure-hint{line-height:1.5}
 </style></head><body>
 <header class="top"><div class="topin"><div class="brand"><span class="sprout" aria-hidden="true">🌱</span>位置小课堂</div><div class="tools"><a class="lesson-link" href="index.html">返回复习</a><span class="clock" id="clock">45:00</span><button class="small" id="timer">开始计时</button><button class="small" id="classroom" aria-pressed="false">授课模式</button><button class="small extra" id="fullscreen">全屏上课</button></div></div></header>
 <main class="wrap"><div class="intro"><div><h1>位置 · 整卷讲练</h1><p>荣德基《好卷》第六单元 素养培优 · 书内第21—22页</p></div><span class="tag">17道大题 · 保留全部小问</span></div>
@@ -20,8 +30,8 @@ a.chapter-link{display:inline-flex;align-items:center;text-decoration:none;color
 <div class="progressline"><span id="progressText">已掌握 0 / 17</span><div class="track"><div class="fill" id="fill"></div></div><button class="small" id="export">导出待巩固</button><button class="small" id="reset">整卷重练</button></div>
 <div class="layout"><aside class="side"><h2>选一道题</h2><nav class="qnav" id="qnav" aria-label="题目导航"></nav><p>填：填空　选：选择<br>操：操作　解：解决问题<br>挑：挑战</p><div class="route"><b>说清一个位置</b>站在哪个点看？<br>从哪个方向偏？<br>偏多少度？<br>距观测点多远？</div><p>笔记、答案与标画保存在当前浏览器。</p></aside><section class="board" id="board" aria-label="课堂题目"></section></div>
 <footer>原题来自荣德基《好卷》六上数学BS版第六单元（第21—22页）；彩色图解为辅助讲解，测量以原卷为准。</footer></main>
-<dialog class="modal" id="resetDialog"><p><b>重新练习位置整卷17题？</b></p><p>将清除作答、掌握标记和解答展开进度；保留笔记与原图标画。</p><div class="tools"><button id="cancelReset">取消</button><button class="green" id="confirmReset">确认重练</button></div></dialog>
-<dialog class="figure-modal" id="figureDialog"><div class="figure-head"><h2 id="imageTitle">原卷题图</h2><button class="small green" id="closeFigure">完成并关闭</button></div><div class="figure-tools"><label>缩放 <input id="zoom" type="range" min="100" max="250" step="25" value="100"></label><button class="small" id="undoDraw">撤回一笔</button><button class="small" id="clearDraw">清空标画</button></div><p class="figure-hint">在图上拖动可画线；放大后可滚动查看。标画自动保存。屏幕显示长度不等于原卷厘米长度。</p><div class="figure-scroll"><div class="image-stage" id="imageStage"><img id="largeImage" alt="可标画的原卷题图"><canvas id="penCanvas" aria-label="原图标画区域"></canvas></div></div></dialog>
+<dialog class="modal" id="resetDialog"><p><b>重新练习位置整卷17题？</b></p><p>将清除作答、掌握标记和解答展开进度；保留笔记、路线文字与原图标画。</p><div class="tools"><button id="cancelReset">取消</button><button class="green" id="confirmReset">确认重练</button></div></dialog>
+<dialog class="figure-modal" id="figureDialog"><div class="figure-head"><h2 id="imageTitle">原卷题图</h2><button class="small green" id="closeFigure">完成并关闭</button></div><div class="figure-tools"><label>缩放 <input id="zoom" type="range" min="100" max="250" step="25" value="100"></label><button class="small green" id="lineTool" aria-pressed="true">直线</button><button class="small" id="penTool" aria-pressed="false">画笔</button><button class="small" id="undoDraw">撤回一笔</button><button class="small" id="clearDraw">清空标画</button></div><details class="figure-task" id="figureTask"><summary>本题作图要求</summary><div id="figureTaskText"></div></details><p class="figure-hint">直线：按住起点拖到终点；画笔：自由标注。四周留白可继续作图；标画自动保存，缩放后图上厘米长度会改变。</p><div class="figure-scroll"><div class="image-stage" id="imageStage"><img id="largeImage" alt="可标画的原卷题图"><canvas id="penCanvas" aria-label="原图标画区域"></canvas></div></div></dialog>
 <script>'use strict';
 const Q=[
   {
@@ -96,7 +106,9 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第21页｜填空1",
     "answer": "北偏西30°；34km；东偏北27°；61km；西偏南15°；16km",
     "originalFigure": "assets/position/moon.jpg",
-    "figureAlt": "月球上的位置原卷题图"
+    "figureAlt": "月球上的位置原卷题图",
+    "background": "下图是嫦娥五号着陆点及其附近部分环形坑的位置示意图。这些环形坑以我国古代名人的名字命名，不只是为了方便定位，还承载着历史文化记忆。",
+    "readText": "请按照图上所示的位置填空。（点A表示天船基地）\n（1）“裴秀”在天船基地的（ ）偏（ ）（ ）°方向上，距离是（ ）km。\n（2）“沈括”在天船基地的（ ）偏（ ）（ ）°方向上，距离是（ ）km。\n（3）“刘徽”在天船基地的（ ）偏（ ）（ ）°方向上，距离是（ ）km。"
   },
   {
     "code": "F2",
@@ -114,22 +126,22 @@ const Q=[
     ],
     "steps": [
       [
-        "明确去向",
-        "以上海为观测点，朝北偏西30°可以看见北京。"
+        "站在上海看北京",
+        "以“上北下南、左西右东”的方向图表示，北京在上海的左上方。从上海正北方向向西偏30°，连到北京。"
       ],
       [
-        "交换观测点",
-        "改以北京为观测点看上海，沿同一直线向相反方向看：北换南，西换东，角度不变。"
+        "改站在北京看上海",
+        "沿同一条连线反向看，上海在北京的右下方。先画北京的正南方向线，再向东量30°。"
       ],
       [
-        "规范作答",
-        "答：上海在北京的南偏东30°方向上。（也可说东偏南60°。）"
+        "规范作答并自查",
+        "答：上海在北京的南偏东30°方向上。（也可说东偏南60°。）\n两个方向字同时换成相反方向：北换南，西换东，原来的30°不变。"
       ]
     ],
     "pitfall": "反方向不是只换一个方向字，也不是把30°随意改成60°。",
     "diagram": {
       "type": "reverse",
-      "note": "相反方向：两个方向字同时换成相反方向，角度不变。"
+      "note": "北京在上海的左上方；上海在北京的右下方。两个观测点的南北方向线互相平行。"
     },
     "relation": "相反方向：两个方向字同时换成相反方向，角度不变。",
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第21页｜填空2",
@@ -194,7 +206,29 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第21页｜填空3",
     "answer": "C；D；B；A",
     "originalFigure": "assets/position/delivery.jpg",
-    "figureAlt": "快递配送：描述与点配对原卷题图"
+    "figureAlt": "快递配送：描述与点配对原卷题图",
+    "directionPairs": [
+      [
+        "A",
+        "西偏北52°",
+        "北偏西38°"
+      ],
+      [
+        "B",
+        "北偏东45°",
+        "东偏北45°"
+      ],
+      [
+        "C",
+        "东偏北25°",
+        "北偏东65°"
+      ],
+      [
+        "D",
+        "南偏西38°",
+        "西偏南52°"
+      ]
+    ]
   },
   {
     "code": "F4",
@@ -317,7 +351,9 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第21页｜填空5",
     "answer": "(1,3)；将；北偏东45°；6cm；(1,1)",
     "originalFigure": "assets/position/chess.jpg",
-    "figureAlt": "象棋：数对与对角线距离原卷题图"
+    "figureAlt": "象棋：数对与对角线距离原卷题图",
+    "background": "中国象棋是中华民族的文化瑰宝，其具有简单、趣味性强而成为广泛流行的棋艺活动。",
+    "readText": "“车”的位置是（ ， ），在它南偏东45°方向9cm处的棋子是“（ ）”；“炮”的位置在“将”的（ ）偏（ ）（ ）°方向（ ）cm处；“卒”的西偏南45°方向9cm处是（ ， ）。\n每个小正方形的对角线长3cm。"
   },
   {
     "code": "C1",
@@ -567,20 +603,24 @@ const Q=[
     ],
     "steps": [
       [
-        "确定图上距离",
-        "250 ÷ 100 = 2.5（cm）\n150 ÷ 100 = 1.5（cm）\n200 ÷ 100 = 2（cm）"
+        "先换算图上距离",
+        "图上1cm表示100m。\n250 ÷ 100 = 2.5（cm）\n150 ÷ 100 = 1.5（cm）\n200 ÷ 100 = 2（cm）"
       ],
       [
-        "按方向标出三点",
-        "以小华家为观测点：从东向南量30°，沿射线取2.5cm，标甲；从西向北量30°，取1.5cm，标乙；从南向东量30°，取2cm，标丙。"
+        "先定观测点和角的起始边",
+        "三处都以小华家为观测点。把量角器中心对准小华家，0°线贴在所说的第一条方向线上：甲从东起，乙从西起，丙从南起。"
       ],
       [
-        "比较学校与丙的方向",
-        "学校在东偏北30°；丙在南偏东30°，也就是东偏南60°。\n30 + 60 = 90（度）\n小华家到学校与到丙的两条线互相垂直。"
+        "逐个画射线、量距离、标名称",
+        "甲：从东向南量30°画射线，沿射线量2.5cm，标“甲”。\n乙：从西向北量30°画射线，沿射线量1.5cm，标“乙”。\n丙：从南向东量30°画射线，沿射线量2cm，标“丙”。"
+      ],
+      [
+        "判断哪一个是书店",
+        "学校在东偏北30°；丙在南偏东30°，也就是东偏南60°。在小华家这个顶点，两条线的夹角为：\n30 + 60 = 90（度）\n因此小华家、学校和丙连接成直角三角形。"
       ],
       [
         "规范作答",
-        "作图见彩色对照图；答：丙建筑物是书店。"
+        "作图见彩色对照图。答：丙建筑物是书店。\n检查：方向、图上长度、点的名称都要齐全。"
       ]
     ],
     "pitfall": "浏览器放大后的厘米长度会改变，不能拿屏幕上的1厘米直接当原卷的1厘米。",
@@ -592,7 +632,14 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第22页｜操作1",
     "answer": "丙",
     "originalFigure": "assets/position/buildings.jpg",
-    "figureAlt": "给三个建筑定位原卷题图"
+    "figureAlt": "给三个建筑定位原卷题图",
+    "drawTask": "以小华家为观测点：甲在东偏南30°方向250m处；乙在西偏北30°方向150m处；丙在南偏东30°方向200m处。图上1cm表示100m。请画射线、标出三个点及名称。",
+    "drawChecks": [
+      "甲从东向南量30°，图上距离2.5cm。",
+      "乙从西向北量30°，图上距离1.5cm。",
+      "丙从南向东量30°，图上距离2cm。",
+      "三个点都有名称；学校和丙的两条连线在小华家处形成直角。"
+    ]
   },
   {
     "code": "O2",
@@ -604,11 +651,11 @@ const Q=[
     "steps": [
       [
         "从科技馆出发画第一条射线",
-        "以科技馆为观测点，画正北方向线，再向东偏50°画射线。图书馆应在这条射线上。"
+        "以科技馆为观测点。过科技馆画与题图北向一致的方向线，把量角器中心对准科技馆，0°线贴正北，向东量50°画射线。"
       ],
       [
         "从体育馆出发画第二条射线",
-        "以体育馆为观测点，画正西方向线，再向北偏40°画射线。图书馆也应在这条射线上。"
+        "换到体育馆作观测点。过体育馆画正西方向线，从正西向北量40°画第二条射线；必要时继续向前延长，两条射线相交。"
       ],
       [
         "找交点并作答",
@@ -628,7 +675,13 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第22页｜操作2",
     "answer": "",
     "originalFigure": "assets/position/library.jpg",
-    "figureAlt": "两条方向线确定图书馆原卷题图"
+    "figureAlt": "两条方向线确定图书馆原卷题图",
+    "drawTask": "从科技馆画北偏东50°方向射线；从体育馆画西偏北40°方向射线。能同时满足这两个条件的点在哪里？",
+    "drawChecks": [
+      "第一条方向线从科技馆出发，以正北为角的起始边。",
+      "第二条方向线从体育馆出发，以正西为角的起始边。",
+      "两条射线向指定方向延长，交点标“图书馆”。"
+    ]
   },
   {
     "code": "W1",
@@ -690,12 +743,20 @@ const Q=[
         "960 ÷ 24 = 40（米/分）\n答：华华从家到学校的平均速度是40米/分。"
       ],
       [
-        "写返程路线",
-        "从学校出发，向西偏北30°走360米到医院；再向正西走400米到超市；最后向西偏南60°走200米回到家。"
+        "返程第一段：学校到医院",
+        "先站在学校看医院。去程是医院到学校东偏南30°；反过来是西偏北30°。\n从学校向西偏北30°走360米到医院。"
       ],
       [
-        "检查",
-        "返程路段与去程一一对应，距离不变、方向相反、顺序相反。"
+        "返程第二段：医院到超市",
+        "现在以医院为观测点。\n从医院向正西走400米到超市。"
+      ],
+      [
+        "返程第三段：超市到家",
+        "再以超市为观测点。去程家到超市是东偏北60°，反向为西偏南60°。\n从超市向西偏南60°走200米回到家。"
+      ],
+      [
+        "完整作答并检查",
+        "答：从学校出发，向西偏北30°走360米到医院，再向正西走400米到超市，最后向西偏南60°走200米回到家。\n三段顺序倒转、方向相反、距离不变；返程全长仍为960米。"
       ]
     ],
     "pitfall": "平均速度是总路程÷总时间；返程不能只把“家”和“学校”调换，保留原来的方向与顺序。",
@@ -707,7 +768,115 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第22页｜解决问题1",
     "answer": "东偏北60°；200米；正东；400米；东偏南30°；360米；40米/分",
     "originalFigure": "assets/position/route.jpg",
-    "figureAlt": "上学路线、平均速度与返程原卷题图"
+    "figureAlt": "上学路线、平均速度与返程原卷题图",
+    "routePrompts": [
+      "（2）华华从学校回到家的路线"
+    ],
+    "routes": [
+      {
+        "id": "out",
+        "name": "家到学校",
+        "legs": [
+          {
+            "from": "家",
+            "to": "超市",
+            "direction": "东偏北60°",
+            "distance": 200
+          },
+          {
+            "from": "超市",
+            "to": "医院",
+            "direction": "正东",
+            "distance": 400
+          },
+          {
+            "from": "医院",
+            "to": "学校",
+            "direction": "东偏南30°",
+            "distance": 360
+          }
+        ],
+        "conclusion": "200+400+360=960（米）；5+10+9=24（分）；平均速度为960÷24=40（米/分）。"
+      },
+      {
+        "id": "back",
+        "name": "学校回家",
+        "legs": [
+          {
+            "from": "学校",
+            "to": "医院",
+            "direction": "西偏北30°",
+            "distance": 360
+          },
+          {
+            "from": "医院",
+            "to": "超市",
+            "direction": "正西",
+            "distance": 400
+          },
+          {
+            "from": "超市",
+            "to": "家",
+            "direction": "西偏南60°",
+            "distance": 200
+          }
+        ],
+        "conclusion": "返程总距离仍为960米。对照去程：路段顺序倒过来，每段方向相反，距离不变。"
+      }
+    ],
+    "routeMap": {
+      "height": 360,
+      "nodes": {
+        "家": [
+          55,
+          240
+        ],
+        "超市": [
+          135,
+          102
+        ],
+        "医院": [
+          310,
+          102
+        ],
+        "学校": [
+          465,
+          192
+        ]
+      },
+      "edges": [
+        [
+          "家",
+          "超市"
+        ],
+        [
+          "超市",
+          "医院"
+        ],
+        [
+          "医院",
+          "学校"
+        ]
+      ],
+      "labels": {
+        "家": [
+          55,
+          277
+        ],
+        "超市": [
+          135,
+          75
+        ],
+        "医院": [
+          310,
+          75
+        ],
+        "学校": [
+          465,
+          231
+        ]
+      }
+    }
   },
   {
     "code": "W2",
@@ -763,7 +932,13 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第22页｜解决问题2",
     "answer": "4千米；2千米；3千米",
     "originalFigure": "assets/position/animals.jpg",
-    "figureAlt": "北斗定位：两分钟后在哪里原卷题图"
+    "figureAlt": "北斗定位：两分钟后在哪里原卷题图",
+    "drawTask": "以O为观测点，标出2分钟后三只动物的位置：猎豹北偏东30°，每分2千米；狮子南偏西60°，每分1千米；老虎南偏东45°，速度是猎豹的3/4。图上1厘米表示1千米。",
+    "drawChecks": [
+      "三条射线都从O出发，角分别从北、南、南开始量。",
+      "猎豹、狮子、老虎的图上距离分别为4cm、2cm、3cm。",
+      "三个点分别标出动物名称；距离单位写清楚。"
+    ]
   },
   {
     "code": "W3",
@@ -834,7 +1009,212 @@ const Q=[
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第22页｜解决问题3",
     "answer": "西；380m；南偏东25°；260m",
     "originalFigure": "assets/position/campus.jpg",
-    "figureAlt": "校园地图：标位置、说路线原卷题图"
+    "figureAlt": "校园地图：标位置、说路线原卷题图",
+    "drawTask": "实验室：从南门向正北200m，用△标出。器材室：从操场向北偏西10°100m，用★标出。描述三人去操场的最近路线时，只能沿原图道路行走。",
+    "drawChecks": [
+      "实验室标在南门正北200m处，也就是广场以南200m处。",
+      "器材室以操场为观测点，位于北偏西10°100m处。",
+      "说路线时每换一段，都写清新的起点、方向、距离和到达地点。"
+    ],
+    "routePrompts": [
+      "（5）蓝蓝：从食堂去操场",
+      "（5）梦梦：从图书馆去操场",
+      "（5）天天：从教学楼去操场"
+    ],
+    "routes": [
+      {
+        "id": "lan",
+        "name": "蓝蓝",
+        "legs": [
+          {
+            "from": "食堂",
+            "to": "广场",
+            "direction": "东偏南27°",
+            "distance": 200
+          },
+          {
+            "from": "广场",
+            "to": "操场",
+            "direction": "正北",
+            "distance": 330
+          }
+        ],
+        "conclusion": "200+330=530（米）。食堂只有通向广场的道路，到广场后直接向北去操场。"
+      },
+      {
+        "id": "meng",
+        "name": "梦梦",
+        "legs": [
+          {
+            "from": "图书馆",
+            "to": "实验室",
+            "direction": "北偏西45°",
+            "distance": 300
+          },
+          {
+            "from": "实验室",
+            "to": "广场",
+            "direction": "正北",
+            "distance": 200
+          },
+          {
+            "from": "广场",
+            "to": "操场",
+            "direction": "正北",
+            "distance": 330
+          }
+        ],
+        "conclusion": "300+200+330=830（米）。从实验室到操场，共向北走200+330=530米。"
+      },
+      {
+        "id": "tian",
+        "name": "天天",
+        "legs": [
+          {
+            "from": "教学楼",
+            "to": "文艺楼",
+            "direction": "北偏西25°",
+            "distance": 260
+          },
+          {
+            "from": "文艺楼",
+            "to": "操场",
+            "direction": "南偏西60°",
+            "distance": 230
+          }
+        ],
+        "conclusion": "260+230=490（米）。若经湖、广场，要走300+100+330=730米，490米更近。"
+      }
+    ],
+    "routeMap": {
+      "height": 560,
+      "nodes": {
+        "广场": [
+          255,
+          260
+        ],
+        "湖": [
+          330,
+          260
+        ],
+        "西门": [
+          60,
+          260
+        ],
+        "操场": [
+          255,
+          120
+        ],
+        "文艺楼": [
+          375,
+          60
+        ],
+        "教学楼": [
+          455,
+          190
+        ],
+        "实验室": [
+          255,
+          365
+        ],
+        "南门": [
+          255,
+          475
+        ],
+        "图书馆": [
+          400,
+          495
+        ],
+        "食堂": [
+          120,
+          203
+        ]
+      },
+      "edges": [
+        [
+          "西门",
+          "广场"
+        ],
+        [
+          "广场",
+          "湖"
+        ],
+        [
+          "广场",
+          "操场"
+        ],
+        [
+          "操场",
+          "文艺楼"
+        ],
+        [
+          "文艺楼",
+          "教学楼"
+        ],
+        [
+          "教学楼",
+          "湖"
+        ],
+        [
+          "广场",
+          "实验室"
+        ],
+        [
+          "实验室",
+          "南门"
+        ],
+        [
+          "实验室",
+          "图书馆"
+        ],
+        [
+          "食堂",
+          "广场"
+        ]
+      ],
+      "labels": {
+        "广场": [
+          235,
+          291
+        ],
+        "湖": [
+          337,
+          291
+        ],
+        "西门": [
+          60,
+          239
+        ],
+        "操场": [
+          221,
+          135
+        ],
+        "文艺楼": [
+          375,
+          37
+        ],
+        "教学楼": [
+          466,
+          222
+        ],
+        "实验室": [
+          217,
+          383
+        ],
+        "南门": [
+          230,
+          510
+        ],
+        "图书馆": [
+          408,
+          532
+        ],
+        "食堂": [
+          110,
+          180
+        ]
+      }
+    }
   },
   {
     "code": "T1",
@@ -860,7 +1240,7 @@ const Q=[
       ],
       [
         "求离家的直线距离",
-        "平行四边形的对边相等，所以OC = AB = 400m。\n也可以看到OA与AB夹角为90°，OABC还是一个长方形。"
+        "平行四边形的对边相等，所以OC = AB = 400m。\n这里用的是“对边相等”，不是把三段路程相加。"
       ],
       [
         "规范作答并检查",
@@ -874,7 +1254,12 @@ const Q=[
     },
     "relation": "第一段与第三段等长、平行且方向相反；连接首尾，家到C等于AB的400m。",
     "source": "荣德基《好卷》6年级数学上（BS版）｜第六单元 素养培优｜第22页｜挑战1",
-    "answer": "400m"
+    "answer": "400m",
+    "drawChecks": [
+      "图上1cm表示200m，三段依次画3cm、2cm、3cm。",
+      "第一段与第三段等长、平行，方向相反。",
+      "连接家O与C，求的是OC，不是三段路程的和。"
+    ]
   }
 ];
 const ink='#294025',green='#4b9825',red='#b95851',blue='#2d7485';
@@ -887,23 +1272,35 @@ function ray(x,y,b,r,label,color=green,offset=24){const [a,c]=point(x,y,b,r);ret
 function arc(x,y,a,b,r,label,color=red){const p=point(x,y,a,r),q=point(x,y,b,r),m=point(x,y,(a+b)/2,r+21);return `<path d="M${p} A${r},${r} 0 ${Math.abs(b-a)>180?1:0} ${b>a?1:0} ${q}" fill="none" stroke="${color}" stroke-width="2"/>`+text(m[0],m[1]+6,label,19,color)}
 function svg(q){const type=q.diagram.type;let h=420,out='';
 if(type==='moon'){out=axes(270,210,155)+ray(270,210,330,122,'裴秀 34km')+ray(270,210,63,190,'沈括 61km',blue)+ray(270,210,255,130,'刘徽 16km',red)+arc(270,210,330,360,55,'30°')+arc(270,210,63,90,78,'27°',blue)+arc(270,210,255,270,64,'15°')+text(293,238,'A',20);}
-if(type==='reverse'){out=axes(155,280,75)+dot(360,70,blue)+line(155,280,276,70)+line(276,70,360,70,blue,'5 5')+text(140,327,'上海')+text(360,42,'北京')+line(360,70,360,215,'#a0af93')+line(360,70,481,280,blue)+text(425,312,'朝上海看')+text(280,386,'北偏西30° ↔ 南偏东30°',25);out=axes(165,280,75)+line(165,280,286,70)+dot(286,70)+text(300,43,'北京')+text(143,331,'上海')+line(286,70,286,235,'#a0af93')+arc(165,280,0,30,50,'30°')+arc(286,70,150,180,60,'30°',blue)+text(280,395,'从北京沿同一条线反向看上海',22);}
+if(type==='reverse'){h=460;const sh=[350,310],bj=point(...sh,330,240);out=axes(...sh,80)+arrowLine(...sh,...bj,green)+line(bj[0],bj[1]-32,bj[0],bj[1]+145,'#91a682','6 5')+dot(...bj,blue)+text(bj[0]-38,bj[1]-17,'北京',24,blue)+text(385,350,'上海',24)+text(bj[0],bj[1]+171,'南',20,blue)+arc(...sh,330,360,57,'30°')+arc(...bj,150,180,64,'30°',blue)+text(280,416,'上海看北京：北偏西30°',23,green)+text(280,451,'北京看上海：南偏东30°',23,blue);}
 if(type==='delivery'){out=axes(270,210,145)+ray(270,210,308,164,'A · 绿源')+ray(270,210,45,160,'B · 枣林',blue)+ray(270,210,65,178,'C · 颐和馆',red,18)+ray(270,210,218,147,'D · 和睦',blue)+text(280,415,'A：90° − 52° = 38°',23);h=435;}
 if(type==='robot'){out=line(95,300,195,127)+line(195,127,356,318,blue)+dot(95,300)+dot(195,127)+dot(356,318,blue)+text(80,338,'出发站')+text(192,91,'A站 · 停6秒')+text(394,352,'B站')+text(130,188,'16米')+text(324,199,'20米',22,blue)+text(280,400,'走36米需18秒，再加停留6秒',23);}
 if(type==='chess'){h=390;for(let i=0;i<9;i++)out+=line(80+i*50,70,80+i*50,270,'#c3d4b6')+text(80+i*50,300,String(i));for(let j=0;j<5;j++)out+=line(80,270-j*50,480,270-j*50,'#c3d4b6')+text(51,278-j*50,String(j));for(const [x,y,s] of [[1,3,'车'],[4,4,'卒'],[6,2,'炮'],[4,0,'将']])out+=dot(80+x*50,270-y*50,green,16)+text(80+x*50,277-y*50,s,19,'white');out+=line(130,120,280,270,red)+line(280,270,380,170,blue)+line(280,70,130,220,red,'6 5')+dot(130,220,red,7)+text(155,249,'(1,1)',19,red)+text(280,358,'每条小对角线3cm：9cm走3格，6cm走2格',20);}
 if(type==='observer'){out=`<rect x="165" y="165" width="230" height="75" rx="18" fill="#e4f4d5" stroke="${green}" stroke-width="3"/>`+text(280,211,'观测点：典典家',25)+line(280,165,280,68,blue)+text(280,40,'④ 图书馆：正北3000m',22,blue)+line(165,240,112,305)+text(170,348,'② 同同家：南偏西45°，1500m',21)+text(280,402,'①看华华家；③看梦梦家，均不符合',20);}
-if(type==='opposite'){h=320;out=line(75,260,465,100)+dot(245,190,red)+dot(75,260)+dot(465,100)+text(60,300,'C')+text(245,229,'A')+text(480,76,'B')+text(143,204,'30m',24)+text(359,170,'40m',24)+text(280,38,'C — A — B：A在中间',25)+text(280,315,'BC = 30 + 40 = 70（m）',25);}
+if(type==='opposite'){h=400;const A=[270,210],B=point(...A,60,180),C=point(...A,240,135);out=axes(...A,95)+arrowLine(...A,...B)+arrowLine(...A,...C,blue)+dot(...A,red)+text(A[0]+20,A[1]+28,'A',22)+text(B[0]+22,B[1]-14,'B',24)+text(C[0]-22,C[1]+29,'C',24)+text(355,140,'40m',23)+text(179,241,'30m',23,blue)+arc(...A,0,60,46,'60°')+arc(...A,240,270,62,'30°',blue)+text(280,362,'C、A、B共线，A在中间',22)+text(280,395,'BC = 30 + 40 = 70（m）',24);}
 if(type==='typhoon'){h=400;out=line(470,330,335,330)+line(335,330,140,217,blue)+line(140,217,80,113)+line(80,113,36,113)+text(456,366,'生成地')+text(405,313,'540km',19)+text(255,241,'600km',20,blue)+text(164,206,'A市')+text(99,90,'B市')+text(127,156,'200km',19)+text(60,58,'100km',18)+line(335,330,218,330,'#a0af93','6 5')+arc(335,330,270,300,70,'30°',blue)+text(280,398,'到A市：西偏北30°，不是北偏西30°',22);}
 if(type==='turn'){out=axes(280,220,135)+ray(280,220,40,164,'原来：北偏东40°',green)+ray(280,220,130,158,'转后：南偏东50°',blue)+arc(280,220,40,130,70,'右转90°')+arc(280,220,130,180,52,'50°',blue);}
 if(type==='radar'){out=axes(280,215,155);for(let r=28;r<=140;r+=28)out+=`<circle cx="280" cy="215" r="${r}" fill="none" stroke="#b6cba5" stroke-width="1.5"/>`;for(const [b,r,name] of [[150,112,'A 20km'],[240,56,'B 10km'],[300,140,'C 25km'],[30,84,'D 15km'],[60,112,'E 20km']]){const p=point(280,215,b,r);out+=line(280,215,...p,name.startsWith('D')?red:blue)+dot(...p,name.startsWith('D')?red:blue)+text(p[0]+(b===30?-18:b===60?32:0),p[1]+(b===30?-24:b===60?0:b===240?27:b===300?-18:27),name,19,name.startsWith('D')?red:blue);}out+=arc(280,215,0,30,45,'30°')+text(280,415,'每圈5km；D从北向东只偏30°',22);h=435;}
 if(type==='gomoku'){h=440;for(let i=0;i<8;i++){out+=line(100+i*43,55,100+i*43,356,'#b4c7a2')+text(100+i*43,389,'ABCDEFGH'[i]);out+=line(100,356-i*43,401,356-i*43,'#b4c7a2')+text(70,364-i*43,String(i+1));}out+=line(186,184,315,184,red)+line(229,313,229,184,blue);for(const [c,r] of [[2,7],[2,5],[3,4],[3,3],[3,2],[4,5],[5,5]])out+=dot(100+c*43,356-(r-1)*43,ink,11);out+=dot(229,184,red,12)+text(458,190,'D5',25,red)+text(280,435,'横向C5—F5；纵向D2—D5',22);}
 if(type==='buildings'){out=axes(250,205,125)+ray(250,205,60,174,'学校')+ray(250,205,120,145,'甲 2.5cm',blue)+ray(250,205,300,87,'乙 1.5cm',blue)+ray(250,205,150,116,'丙 2cm',red)+line(401,118,308,305,'#8ba875','5 5')+arc(250,205,60,150,48,'90°')+text(280,417,'学校与丙在家处形成直角',23);h=435;}
-if(type==='library'){const tech=[105,310],lib=[315,134],gym=[441,240];out=line(...tech,...lib)+line(...gym,...lib,blue)+line(105,310,105,175,'#9daf93','5 5')+line(441,240,315,240,'#9daf93','5 5')+dot(...tech)+dot(...gym,blue)+dot(...lib,red,7)+text(95,350,'科技馆')+text(448,280,'体育馆')+text(315,94,'图书馆',25,red)+arc(...tech,0,50,55,'50°')+arc(...gym,270,310,53,'40°',blue)+text(280,410,'两条指定方向射线的交点',23);}
+if(type==='library'){const tech=[105,310],lib=[315,134],gym=[441,240];out=arrowLine(...tech,357,99)+arrowLine(...gym,278,103,blue)+line(105,310,105,165,'#9daf93','5 5')+line(441,240,297,240,'#9daf93','5 5')+dot(...tech)+dot(...gym,blue)+dot(...lib,red,7)+text(95,350,'科技馆')+text(448,280,'体育馆')+text(315,84,'图书馆',25,red)+text(105,147,'北',21)+text(280,247,'西',21,blue)+arc(...tech,0,50,55,'50°')+arc(...gym,270,310,53,'40°',blue)+text(280,410,'换观测点，重新画方向线，再找交点',22);}
 if(type==='route'){h=415;out=line(55,255,137,113)+line(137,113,310,113)+line(310,113,466,203)+dot(55,255)+dot(137,113)+dot(310,113)+dot(466,203)+text(55,294,'家')+text(137,80,'超市')+text(310,80,'医院')+text(466,242,'学校')+text(62,159,'200m',19)+text(222,103,'400m',20)+text(407,135,'360m',20)+text(280,353,'总路程960米，总时间24分',24)+text(280,403,'返程：学校 → 医院 → 超市 → 家',23,blue);}
-if(type==='animals'){h=510;out=axes(250,265,155)+ray(250,265,30,200,'猎豹 4km')+ray(250,265,240,100,'狮子 2km',blue)+ray(250,265,135,150,'老虎 3km',red)+text(280,485,'以O为观测点，图上1cm表示1km',22);}
+if(type==='animals'){h=520;out=axes(250,265,155)+ray(250,265,30,200,'猎豹 4km')+ray(250,265,240,100,'狮子 2km',blue)+ray(250,265,135,150,'老虎 3km',red)+arc(250,265,0,30,68,'30°')+arc(250,265,180,240,45,'60°',blue)+arc(250,265,135,180,90,'45°',red)+text(280,493,'同从O出发；图上距离分别为4、2、3cm',21);}
 if(type==='campus'){h=610;const n={广场:[260,290],湖:[330,290],西门:[60,290],操场:[260,130],文艺楼:[392,72],教学楼:[470,205],实验室:[260,392],南门:[260,500],图书馆:[405,527],食堂:[130,233],器材室:[240,48]};const e=(a,b,c=green)=>line(...n[a],...n[b],c);out=e('西门','广场')+e('广场','湖')+e('广场','操场')+e('操场','文艺楼',blue)+e('文艺楼','教学楼',blue)+e('教学楼','湖')+e('广场','实验室')+e('实验室','南门')+e('实验室','图书馆')+e('食堂','广场')+e('操场','器材室',red);for(const [s,p]of Object.entries(n)){out+=dot(...p,s==='实验室'||s==='器材室'?red:green)+text(p[0]+(s==='教学楼'?15:0),p[1]+(s==='广场'||s==='湖'?30:s==='西门'?-18:s==='器材室'?-18:s==='文艺楼'?-25:30),(s==='实验室'?'△ ':s==='器材室'?'★ ':'')+s,20,ink,s==='教学楼'?'end':'middle');}out+=text(145,282,'280m',18)+text(305,275,'100m',17)+text(218,212,'330m',19)+text(206,351,'200m',18)+text(206,458,'200m',18)+text(363,448,'300m',18)+text(148,195,'200m',18)+text(334,89,'230m',18)+text(482,129,'260m',18)+text(453,272,'300m',18)+text(183,77,'100m',18,red)+text(280,594,'路线示意：长度、角度以原卷标注为准',20);}
 if(type==='challenge'){h=390;const O=[122,325],A=point(...O,60,220),B=point(...A,330,146.6667),C=point(...B,240,220);out=line(...O,...A)+line(...A,...B,blue)+line(...B,...C)+line(...C,...O,red,'7 5');for(const [p,s]of [[O,'家O'],[A,'A'],[B,'B'],[C,'C']])out+=dot(...p)+text(p[0],p[1]+(s==='家O'?29:-18),s,23);out+=text(250,296,'600m',21)+text(349,147,'400m',21,blue)+text(158,134,'600m',21)+text(95,242,'400m',21,red)+text(280,388,'OA与BC等长反向，OC = AB = 400m',22);}
 return `<svg class="diagram" viewBox="0 0 560 ${h}" role="img" aria-label="${esc(q.diagram.note)}">${out}</svg>`;}
+
+function arrowLine(x,y,a,b,c=green){const t=Math.atan2(b-y,a-x),len=12;return line(x,y,a,b,c)+`<path d="M${a-len*Math.cos(t-.4)},${b-len*Math.sin(t-.4)} L${a},${b} L${a-len*Math.cos(t+.4)},${b-len*Math.sin(t+.4)}" fill="none" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>`;}
+function routeState(q,s){const route=q.routes.find(r=>r.id===s.routeKey)||q.routes[0];return {route,n:Math.min(Math.max(Number(s.routeStep)||0,0),route.legs.length)}}
+function routeSvg(q,s){const {route,n}=routeState(q,s);let nodes;if(q.code==='W1')nodes=q.routeMap.nodes;else if(route.id==='lan')nodes={'食堂':[100,150],'广场':[280,242],'操场':[280,60]};else if(route.id==='meng')nodes={'图书馆':[420,280],'实验室':[300,160],'广场':[300,105],'操场':[300,45]};else nodes={'教学楼':[420,265],'文艺楼':[325,61],'操场':[205,130]};let out='';for(const l of route.legs)out+=line(...nodes[l.from],...nodes[l.to],'#ccd8c1');for(let j=0;j<n;j++){const l=route.legs[j];out+=arrowLine(...nodes[l.from],...nodes[l.to],j===n-1?red:green)}const current=n?route.legs[n-1].to:route.legs[0].from;for(const [label,p]of Object.entries(nodes)){out+=dot(...p,label===current?red:'#64824e',label===current?9:5);let loc=q.code==='W1'?q.routeMap.labels?.[label]:null;if(!loc)loc=label==='实验室'||label==='广场'||label==='操场'?[p[0]-22,p[1]+8,'end']:[p[0],p[1]+30,'middle'];out+=text(loc[0],loc[1],label,27,label===current?red:ink,loc[2]||'middle');}out+=line(485,75,485,35,blue)+line(485,75,525,75,blue)+text(485,23,'北',21,blue)+text(542,82,'东',21,blue);return `<svg class="diagram route-diagram" viewBox="0 0 560 330" role="img" aria-label="${esc(route.name)}，当前在${esc(current)}，已走${n}段">${out}</svg>`;}
+function diagramMarkup(q,s){let out=q.routes?'':svg(q);if(q.routes){const {route,n}=routeState(q,s),total=route.legs.slice(0,n).reduce((sum,x)=>sum+x.distance,0),leg=route.legs[n-1];out+=`<div class="route-controls" aria-label="路线分步演示"><div class="route-toolbar"><div class="route-choices">${q.routes.map(r=>`<button class="small ${r.id===route.id?'green':''}" data-route="${r.id}" aria-pressed="${r.id===route.id}">${esc(r.name)}</button>`).join('')}</div><div class="route-actions"><button class="green" id="routeNext" ${n===route.legs.length?'disabled':''}>${n===route.legs.length?'已到达终点':'走下一段'}</button><button class="small" id="routeBack" ${n===0?'disabled':''}>退回一段</button><button class="small" id="routeRestart">重新走</button></div></div><div class="route-reading" role="status">${n?`<b>第${n}段：观测点是${esc(leg.from)}</b><p>从${esc(leg.from)}出发，向<strong>${esc(leg.direction)}</strong>走<strong>${leg.distance}米</strong>，到达${esc(leg.to)}。</p>`:`<b>现在站在${esc(route.legs[0].from)}</b><p>先自己说第一段的方向和距离，再点“走下一段”。</p>`}<span class="muted">已走${n} / ${route.legs.length}段，累计${total}米。图中红点是现在的位置。</span></div>${routeSvg(q,s)}${n===route.legs.length?`<div class="rel"><strong>全程${total}米</strong><br>${esc(route.conclusion)}</div>`:''}<p class="caption">${q.code==='W3'?'这是道路连接示意，角度与距离读原卷标注；沿现有道路走，不穿过空白处。':'每到一个地点，都以这个地点为下一段的观测点。返程时顺序倒转、方向相反、距离不变。'}</p></div>`;}
+if(q.directionPairs)out+=`<table class="lesson-table"><caption>角从哪条方向线量起</caption><thead><tr><th>位置</th><th>图中给法</th><th>等价说法</th></tr></thead><tbody>${q.directionPairs.map(row=>`<tr>${row.map(t=>`<td>${fmt(t)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+if(q.drawChecks)out+=`<div class="draw-checks"><b>作图后自己检查</b>${q.drawChecks.map((t,i)=>`<label><input type="checkbox" data-drawcheck="${i}" ${s.drawChecks?.[i]?'checked':''}><span>${esc(t)}</span></label>`).join('')}<p class="muted">这些是自查标记，网页不会自动判定图画得准不准。</p></div>`;return out;}
+function bindDiagramControls(){const q=Q[active],s=state[active];document.querySelectorAll('[data-route]').forEach(b=>b.onclick=()=>{s.routeKey=b.dataset.route;s.routeStep=0;save();refreshDiagram()});if(q.routes){const {route,n}=routeState(q,s);$('routeNext').onclick=()=>{s.routeStep=Math.min(n+1,route.legs.length);save();refreshDiagram()};$('routeBack').onclick=()=>{s.routeStep=Math.max(n-1,0);save();refreshDiagram()};$('routeRestart').onclick=()=>{s.routeStep=0;save();refreshDiagram()};}document.querySelectorAll('[data-drawcheck]').forEach(el=>el.onchange=()=>{(s.drawChecks??=[])[Number(el.dataset.drawcheck)]=el.checked;save()});}
+function refreshDiagram(){$('teachingDiagram').innerHTML=diagramMarkup(Q[active],state[active]);bindDiagramControls();}
+function questionMarkup(q){return `${q.background?`<details class="question-background"><summary>题目背景原文</summary><div class="inside">${fmt(q.background)}</div></details>`:''}<h3 id="questionText">${fmt(q.readText||q.text)}</h3>`;}
+function writingMarkup(q,s){if(!q.routePrompts)return '';return `<div class="route-writing"><b>先自己写路线，再展开图解核对</b>${q.routePrompts.map((p,i)=>`<label for="routeWrite${i}">${esc(p)}</label><textarea id="routeWrite${i}" data-routewrite="${i}" placeholder="从……出发，向……走……米到……；再……">${esc(s.routeResponses?.[i]||'')}</textarea>`).join('')}<p class="muted">路线文字自动保存，请按“起点、方向、距离、到达地点”逐段自查。</p></div>`;}
+function bindReadingTools(){const q=Q[active],s=state[active];document.querySelectorAll('[data-jump]').forEach(b=>b.onclick=()=>{const panel=document.querySelector('.problem'),target=$(b.dataset.jump);if(!target)return;const box=panel.getBoundingClientRect(),r=target.getBoundingClientRect(),offset=document.querySelector('.problem-tools').getBoundingClientRect().height+12;if(getComputedStyle(panel).overflowY==='auto')panel.scrollTo({top:panel.scrollTop+r.top-box.top-offset,behavior:'instant'});else target.scrollIntoView({block:'start'});});if($('quickFigure'))$('quickFigure').onclick=openFigure;document.querySelectorAll('[data-routewrite]').forEach(el=>el.oninput=()=>{(s.routeResponses??=[])[Number(el.dataset.routewrite)]=el.value;save()});bindDiagramControls();}
 
 const KEY='hongren-position-original-paper-v1';const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch{}let state=Q.map((q,i)=>saved.items?.[i]&&typeof saved.items[i]==='object'?saved.items[i]:{}),active=Number.isInteger(saved.active)&&Q[saved.active]?saved.active:0,filter=['all','填空','选择','操作','解决问题','挑战','wrong'].includes(saved.filter)?saved.filter:'all';
@@ -912,8 +1309,8 @@ function fmt(s){return esc(s).replace(/(\d+)\/(\d+)/g,(_,a,b)=>`<span class="fra
 function subset(){return Q.map((q,i)=>i).filter(i=>filter==='all'||filter==='wrong'&&state[i].status==='wrong'||Q[i].stage===filter)}
 function nav(){const ids=subset();$('qnav').innerHTML=ids.map(i=>`<button data-q="${i}" class="${i===active?'current ':''}${state[i].status||''}" ${i===active?'aria-current="step"':''} aria-label="${esc(Q[i].stage+Q[i].code.slice(1)+'：'+Q[i].title)}">${{F:'填',C:'选',O:'操',W:'解',T:'挑'}[Q[i].code[0]]}${Q[i].code.slice(1)}</button>`).join('');const n=state.filter(s=>s.status==='mastered').length;$('progressText').textContent=`已掌握 ${n} / 17`;$('fill').style.width=`${n/17*100}%`;$('wrongCount').textContent=state.filter(s=>s.status==='wrong').length;document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(filter===b.dataset.filter)))}
 function answers(q,s){if(q.options)return `<div class="options">${q.options.map((a,j)=>`<button data-choice="${j}" class="${s.choice===j?'selected':''}" aria-pressed="${s.choice===j}">${'ABCD'[j]}. ${fmt(a)}</button>`).join('')}</div><button class="green" id="check" style="margin-top:16px">确认答案</button>`;if(!q.fields.length)return '<p class="manual">本题作图请自行对照图解核查；完成后可标记“已能独立讲清”。</p>';return `<form class="answerline" id="answerForm"><div class="answerfields">${q.fields.map((f,j)=>`<div class="answerfield"><label for="answer${j}">${esc(f.label)}</label><input id="answer${j}" data-answer="${j}" type="text" inputmode="${f.kind?'text':'decimal'}" autocomplete="off" value="${esc(s.values?.[j]||'')}" placeholder="${f.kind==='direction'?'如北偏东30°':f.kind==='coord'?'如(1,3)':''}"><span>${esc(f.unit)}</span></div>`).join('')}</div><button class="green" type="submit">核对填写的答案</button></form><p class="muted">方向可填写完整表述，等价方向也可核对。${q.code[0]==='O'||q.code[0]==='W'?'作图与路线文字请对照详解自查。':''}</p>`}
-function render(){const ids=subset();if(!ids.includes(active))active=ids[0]??0;nav();if(!ids.length){$('board').innerHTML='<div class="empty"><h2>目前没有待巩固题目</h2><p>点击“全卷”继续练习；遇到难题可标记“还需巩固”。</p></div>';return}const q=Q[active],s=state[active],pos=ids.indexOf(active);$('board').innerHTML=`<div class="lessonbar"><h2>${esc(q.stage)}${q.code.slice(1)} · ${esc(q.title)}</h2><span class="tag">好卷 · 第六单元原卷</span></div><div class="twocol"><article class="problem"><div class="eyebrow">先找观测点，再说方向和距离</div><h3>${fmt(q.text)}</h3>${q.originalFigure?`<figure class="original-figure"><button class="figure-button" id="viewFigure" aria-label="放大和标画${esc(q.title)}原图"><img src="${q.originalFigure}" alt="${esc(q.figureAlt)}"><span>放大 / 标画原图</span></button></figure>`:''}<p class="source">${esc(q.source)}</p><div class="focus">${esc(q.ask)}</div>${answers(q,s)}<div class="feedback ${s.feedbackType||''}" id="feedback" role="status">${esc(s.feedback||'')}</div><div class="statusactions"><button id="master" class="${s.status==='mastered'?'chosen':''}">✓ 已能独立讲清</button><button id="wrong" class="${s.status==='wrong'?'chosen':''}">↻ 还需巩固</button></div><details class="notesbox" id="notesDetails" ${s.notesOpen?'open':''}><summary>我的作图说明 / 路线 / 笔记</summary><div class="inside"><label for="notes" class="sr-only">课堂笔记</label><textarea id="notes" placeholder="观测点是谁？从哪个方向量角？按什么顺序走？">${esc(s.note||'')}</textarea></div></details></article><article class="work"><details id="diagramDetails" ${s.diagramOpen?'open':''}><summary>看图解 · 方向和路线</summary><div class="inside">${svg(q)}<p class="caption">${esc(q.diagram.note)}</p><p class="caption">彩色图为讲解示意；量角、量长以原卷题图为准。</p><div class="rel"><strong>这道题的关系</strong><br>${fmt(q.relation)}</div></div></details><details id="solutionDetails" ${s.solutionOpen?'open':''}><summary>规范解答 · 分步显示</summary><div class="inside"><p class="think">先自己说思路，再点开下一步。</p><div id="steps" class="steps"></div><div class="stepactions"><button id="nextStep" class="green">显示下一步</button><button id="allSteps">展开全部</button><button id="hideSteps" class="small">收起步骤</button></div><div class="pitfall"><b>容易错在哪里</b><br>${fmt(q.pitfall)}</div></div></details><div class="focus">老师追问：现在站在哪个点看？角从哪条方向线量起？每一段路程对应哪一条线？</div></article></div><div class="pager"><button id="prev" ${pos===0?'disabled':''}>上一题</button><span class="muted">${pos+1} / ${ids.length}</span><button id="next" class="green" ${pos===ids.length-1?'disabled':''}>下一题</button></div>`;
-paintSteps();if(q.originalFigure)$('viewFigure').onclick=()=>openFigure();for(const [id,k]of [['notesDetails','notesOpen'],['diagramDetails','diagramOpen'],['solutionDetails','solutionOpen']])$(id).ontoggle=e=>{s[k]=e.target.open;save()};$('notes').oninput=e=>{s.note=e.target.value;save()};document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{s.choice=Number(b.dataset.choice);s.feedback='';s.feedbackType='';save();render()});if(q.options)$('check').onclick=check;else if(q.fields.length){document.querySelectorAll('[data-answer]').forEach(el=>el.oninput=()=>{s.values=Array.from(document.querySelectorAll('[data-answer]')).map(e=>e.value);s.feedback='';s.feedbackType='';save()});$('answerForm').onsubmit=e=>{e.preventDefault();check()}}for(const id of ['master','wrong'])$(id).onclick=()=>{const status=id==='master'?'mastered':'wrong';s.status=s.status===status?null:status;save();render()};$('nextStep').onclick=()=>{s.steps=Math.min((s.steps||0)+1,q.steps.length);save();paintSteps();$('steps').lastElementChild?.scrollIntoView({block:'nearest'})};$('allSteps').onclick=()=>{s.steps=q.steps.length;save();paintSteps()};$('hideSteps').onclick=()=>{s.steps=0;save();paintSteps()};$('prev').onclick=()=>go(ids[pos-1]);$('next').onclick=()=>go(ids[pos+1]);}
+function render(){const ids=subset();if(!ids.includes(active))active=ids[0]??0;nav();if(!ids.length){$('board').innerHTML='<div class="empty"><h2>目前没有待巩固题目</h2><p>点击“全卷”继续练习；遇到难题可标记“还需巩固”。</p></div>';return}const q=Q[active],s=state[active],pos=ids.indexOf(active);$('board').innerHTML=`<div class="lessonbar"><h2>${esc(q.stage)}${q.code.slice(1)} · ${esc(q.title)}</h2><span class="tag">好卷 · 第六单元原卷</span></div><div class="twocol"><article class="problem"><div class="problem-tools" aria-label="题目快速定位"><button class="small" data-jump="questionText">题干</button>${q.originalFigure?'<button class="small" data-jump="originalFigure">原图</button><button class="small" id="quickFigure">放大标画</button>':''}<button class="small" data-jump="responseArea">作答</button></div><div class="eyebrow">先找观测点，再说方向和距离</div>${questionMarkup(q)}${q.originalFigure?`<figure class="original-figure" id="originalFigure"><button class="figure-button" id="viewFigure" aria-label="放大和标画${esc(q.title)}原图"><img src="${q.originalFigure}" alt="${esc(q.figureAlt)}"><span>放大 / 标画原图</span></button></figure>`:''}<p class="source">${esc(q.source)}</p><div class="focus">${esc(q.ask)}</div><div id="responseArea">${answers(q,s)}${writingMarkup(q,s)}</div><div class="feedback ${s.feedbackType||''}" id="feedback" role="status">${esc(s.feedback||'')}</div><div class="statusactions"><button id="master" class="${s.status==='mastered'?'chosen':''}">✓ 已能独立讲清</button><button id="wrong" class="${s.status==='wrong'?'chosen':''}">↻ 还需巩固</button></div><details class="notesbox" id="notesDetails" ${s.notesOpen?'open':''}><summary>我的作图说明 / 路线 / 笔记</summary><div class="inside"><label for="notes" class="sr-only">课堂笔记</label><textarea id="notes" placeholder="观测点是谁？从哪个方向量角？按什么顺序走？">${esc(s.note||'')}</textarea></div></details></article><article class="work ${q.routes?'route-task':''}"><details id="diagramDetails" ${s.diagramOpen?'open':''}><summary>看图解 · 方向和路线</summary><div class="inside"><div id="teachingDiagram">${diagramMarkup(q,s)}</div><p class="caption">${esc(q.diagram.note)}</p><p class="caption">彩色图为讲解示意；量角、量长以原卷题图为准。</p><div class="rel"><strong>这道题的关系</strong><br>${fmt(q.relation)}</div></div></details><details id="solutionDetails" ${s.solutionOpen?'open':''}><summary>规范解答 · 分步显示</summary><div class="inside"><p class="think">先自己说思路，再点开下一步。</p><div id="steps" class="steps"></div><div class="stepactions"><button id="nextStep" class="green">显示下一步</button><button id="allSteps">展开全部</button><button id="hideSteps" class="small">收起步骤</button></div><div class="pitfall"><b>容易错在哪里</b><br>${fmt(q.pitfall)}</div></div></details><div class="focus">老师追问：现在站在哪个点看？角从哪条方向线量起？每一段路程对应哪一条线？</div></article></div><div class="pager"><button id="prev" ${pos===0?'disabled':''}>上一题</button><span class="muted">${pos+1} / ${ids.length}</span><button id="next" class="green" ${pos===ids.length-1?'disabled':''}>下一题</button></div>`;
+paintSteps();bindReadingTools();if(q.originalFigure)$('viewFigure').onclick=()=>openFigure();for(const [id,k]of [['notesDetails','notesOpen'],['diagramDetails','diagramOpen'],['solutionDetails','solutionOpen']])$(id).ontoggle=e=>{s[k]=e.target.open;save()};$('notes').oninput=e=>{s.note=e.target.value;save()};document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{s.choice=Number(b.dataset.choice);s.feedback='';s.feedbackType='';save();render()});if(q.options)$('check').onclick=check;else if(q.fields.length){document.querySelectorAll('[data-answer]').forEach(el=>el.oninput=()=>{s.values=Array.from(document.querySelectorAll('[data-answer]')).map(e=>e.value);s.feedback='';s.feedbackType='';save()});$('answerForm').onsubmit=e=>{e.preventDefault();check()}}for(const id of ['master','wrong'])$(id).onclick=()=>{const status=id==='master'?'mastered':'wrong';s.status=s.status===status?null:status;save();render()};$('nextStep').onclick=()=>{s.steps=Math.min((s.steps||0)+1,q.steps.length);save();paintSteps();$('steps').lastElementChild?.scrollIntoView({block:'nearest'})};$('allSteps').onclick=()=>{s.steps=q.steps.length;save();paintSteps()};$('hideSteps').onclick=()=>{s.steps=0;save();paintSteps()};$('prev').onclick=()=>go(ids[pos-1]);$('next').onclick=()=>go(ids[pos+1]);}
 function paintSteps(){const q=Q[active],s=state[active],n=Math.min(s.steps||0,q.steps.length);$('steps').innerHTML=n?q.steps.slice(0,n).map((a,i)=>`<div class="step"><b>${i+1}. ${fmt(a[0])}</b>${a[1].split('\n').map(t=>`<div class="${/[=×÷]/.test(t)&&!/[\u4e00-\u9fff]/.test(t)?'equation-line':'prose-line'}">${fmt(t)}</div>`).join('')}</div>`).join(''):'<p class="muted">先想一想，再显示第一步。</p>';$('nextStep').disabled=n===q.steps.length;$('nextStep').textContent=n===q.steps.length?'已显示全部步骤':`显示第${n+1}步`;}
 function direction(v){v=v.replace(/\s|方向|正|[°º度]/g,'');if(['北','东','南','西'].includes(v))return {北:0,东:90,南:180,西:270}[v];const m=v.match(/^([北南东西])偏([北南东西])(\d+(?:\.\d+)?)$/);if(!m||+m[3]>90)return NaN;const b={'北东':0,'东北':90,'东南':90,'南东':180,'南西':180,'西南':270,'西北':270,'北西':360}[m[1]+m[2]],sign=['东北','南东','西南','北西'].includes(m[1]+m[2])?-1:1;return b===undefined?NaN:(b+sign*Number(m[3])+360)%360;}
 function norm(v){return v.trim().replace(/[（）]/g,c=>c==='（'?'(':')').replace(/，/g,',').replace(/\s|[“”"']/g,'').toUpperCase();}
@@ -921,15 +1318,16 @@ function fieldCorrect(v,f){if(f.kind==='direction')return Number.isFinite(direct
 function check(){const q=Q[active],s=state[active];let ok=false;if(q.options){if(s.choice===undefined){s.feedback='先选择一个答案，再确认。';s.feedbackType='bad';save();render();return}ok=s.choice===q.correct;}else{const vals=Array.from(document.querySelectorAll('[data-answer]')).map(e=>e.value.trim());s.values=vals;const missing=vals.findIndex(v=>!v);if(missing!==-1){s.feedback=`请先填写“${q.fields[missing].label}”。`;s.feedbackType='bad';save();render();return}const wrong=q.fields.filter((f,i)=>!fieldCorrect(vals[i],f));ok=!wrong.length;s.feedback=ok?'填写的答案正确！再检查作图、路线文字与分步过程。':`再检查：${wrong.map(f=>f.label).join('、')}。先找观测点，再核对角的基准和距离。`;}if(q.options)s.feedback=ok?'选择正确！请说出理由，再对照规范解答。':'再想一想，展开图解，检查方向、数对和题目的问法。';s.feedbackType=ok?'good':'bad';if(!ok)s.status='wrong';save();render();}
 function go(i){if(i===undefined)return;active=i;save();render();if(matchMedia('(min-width:1000px)').matches&&document.body.classList.contains('teaching'))window.scrollTo(0,0);else $('board').scrollIntoView({block:'start'});}
 $('qnav').onclick=e=>{const b=e.target.closest('[data-q]');if(b)go(+b.dataset.q)};document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{filter=b.dataset.filter;const ids=subset();if(!ids.includes(active))active=ids[0]??0;save();render()});
-$('reset').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{state=state.map(s=>({note:s.note||'',draw:s.draw||[]}));active=0;filter='all';save();$('resetDialog').close();render()};
-$('export').onclick=()=>{const wrong=Q.map((q,i)=>({q,i})).filter(({i})=>state[i].status==='wrong');const out='好卷第六单元·位置｜待巩固记录\n'+new Date().toLocaleString('zh-CN')+'\n\n'+(wrong.length?wrong.map(({q,i})=>`${q.stage}${q.code.slice(1)} ${q.title}\n${q.source}\n题目：${q.text}\n我的作答：${q.options?(state[i].choice===undefined?'未作答':'ABCD'[state[i].choice]+'. '+q.options[state[i].choice]):q.fields.map((f,j)=>f.label+'：'+(state[i].values?.[j]||'未作答')+f.unit).join('；')}\n笔记：${state[i].note||'无'}\n规范解答：\n${q.steps.map(a=>a[0]+'：'+a[1]).join('\n')}\n易错提醒：${q.pitfall}\n`).join('\n'):'当前没有待巩固题目。');const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='好卷位置单元-待巩固记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('reset').onclick=()=>$('resetDialog').showModal();$('cancelReset').onclick=()=>$('resetDialog').close();$('confirmReset').onclick=()=>{state=state.map(s=>({note:s.note||'',draw:s.draw||[],drawFrame:s.drawFrame,routeResponses:s.routeResponses||[]}));active=0;filter='all';save();$('resetDialog').close();render()};
+$('export').onclick=()=>{const wrong=Q.map((q,i)=>({q,i})).filter(({i})=>state[i].status==='wrong');const out='好卷第六单元·位置｜待巩固记录\n'+new Date().toLocaleString('zh-CN')+'\n\n'+(wrong.length?wrong.map(({q,i})=>`${q.stage}${q.code.slice(1)} ${q.title}\n${q.source}\n题目：${q.text}\n我的作答：${q.options?(state[i].choice===undefined?'未作答':'ABCD'[state[i].choice]+'. '+q.options[state[i].choice]):q.fields.map((f,j)=>f.label+'：'+(state[i].values?.[j]||'未作答')+f.unit).join('；')}\n笔记：${state[i].note||'无'}\n路线描述：${(state[i].routeResponses||[]).join('；')||'未填写'}\n规范解答：\n${q.steps.map(a=>a[0]+'：'+a[1]).join('\n')}\n易错提醒：${q.pitfall}\n`).join('\n'):'当前没有待巩固题目。');const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff'+out],{type:'text/plain;charset=utf-8'}));a.href=url;a.download='好卷位置单元-待巩固记录.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 let remaining=2700,ticking=null;$('timer').onclick=()=>{if(ticking){clearInterval(ticking);ticking=null;$('timer').textContent='继续计时';return}if(remaining<=0)remaining=2700;$('timer').textContent='暂停计时';ticking=setInterval(()=>{remaining--;$('clock').textContent=`${String(Math.floor(remaining/60)).padStart(2,'0')}:${String(remaining%60).padStart(2,'0')}`;if(remaining===0){clearInterval(ticking);ticking=null;$('timer').textContent='重新计时';$('clock').textContent='课堂时间到'}},1000)};
 $('fullscreen').onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{$('fullscreen').textContent='可按F11全屏'}};
-try{document.body.classList.toggle('teaching',matchMedia('(min-width:1000px)').matches&&sessionStorage.getItem('position-paper-layout')!=='normal')}catch{}function syncLayout(){$('classroom').textContent=document.body.classList.contains('teaching')?'显示课程安排':'进入授课模式';$('classroom').setAttribute('aria-pressed',document.body.classList.contains('teaching'))}$('classroom').onclick=()=>{document.body.classList.toggle('teaching');try{sessionStorage.setItem('position-paper-layout',document.body.classList.contains('teaching')?'teaching':'normal')}catch{}syncLayout()};syncLayout();
-let figureIndex=0,stroke=null;const canvas=$('penCanvas'),ctx=canvas.getContext('2d'),picture=$('largeImage');
+try{document.body.classList.toggle('teaching',matchMedia('(min-width:1000px)').matches&&sessionStorage.getItem('position-paper-layout')!=='normal')}catch{}function syncLayout(){$('classroom').textContent=document.body.classList.contains('teaching')?'显示课程安排':'进入授课模式';$('classroom').setAttribute('aria-pressed',document.body.classList.contains('teaching'))}$('classroom').onclick=()=>{document.body.classList.toggle('teaching');try{sessionStorage.setItem('position-paper-layout',document.body.classList.contains('teaching')?'teaching':'normal')}catch{}syncLayout()};syncLayout();function measureTop(){document.documentElement.style.setProperty('--top-height',document.querySelector('.top').getBoundingClientRect().height+'px')}window.addEventListener('resize',measureTop);window.addEventListener('load',measureTop);measureTop();
+let figureIndex=0,stroke=null,drawTool='line',baseFigureWidth=600;const canvas=$('penCanvas'),ctx=canvas.getContext('2d'),picture=$('largeImage');
 function redraw(){ctx.clearRect(0,0,canvas.width,canvas.height);for(const pts of state[figureIndex].draw||[]){if(!pts.length)continue;ctx.beginPath();ctx.strokeStyle=red;ctx.fillStyle=red;ctx.lineWidth=3;ctx.lineCap='round';ctx.lineJoin='round';ctx.moveTo(pts[0][0]*canvas.width,pts[0][1]*canvas.height);for(const p of pts)ctx.lineTo(p[0]*canvas.width,p[1]*canvas.height);if(pts.length===1){ctx.arc(pts[0][0]*canvas.width,pts[0][1]*canvas.height,2,0,Math.PI*2);ctx.fill()}else ctx.stroke()}}
-function openFigure(){figureIndex=active;stroke=null;$('imageTitle').textContent=Q[active].title+' · 原卷题图';$('zoom').value='100';$('imageStage').style.width='100%';picture.onload=()=>{canvas.width=1000;canvas.height=Math.round(1000*picture.naturalHeight/picture.naturalWidth);redraw()};picture.src=Q[active].originalFigure;$('figureDialog').showModal();}
+function openFigure(){figureIndex=active;stroke=null;$('imageTitle').textContent=Q[active].title+' · 原卷题图';$('figureTaskText').textContent=Q[active].drawTask||Q[active].text;$('figureTask').open=Boolean(Q[active].drawTask);$('zoom').value='100';$('imageStage').style.width='100%';picture.onload=()=>{canvas.width=1000;const originalRatio=picture.naturalHeight/picture.naturalWidth,paddedRatio=.8*originalRatio+.2;canvas.height=Math.round(1000*paddedRatio);const item=state[figureIndex];if(item.drawFrame!=='padded-v2'){item.draw=(item.draw||[]).map(stroke=>stroke.map(([x,y])=>[.1+.8*x,(.1+.8*originalRatio*y)/paddedRatio]));item.drawFrame='padded-v2';save()}fitFigure();redraw()};picture.src=Q[active].originalFigure;$('figureDialog').showModal();}
 function xy(e){const r=canvas.getBoundingClientRect();return [Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]}
-canvas.onpointerdown=e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);stroke=[xy(e)];(state[figureIndex].draw??=[]).push(stroke);redraw()};canvas.onpointermove=e=>{if(!stroke)return;stroke.push(xy(e));redraw()};function finishStroke(){if(stroke){save();stroke=null}}canvas.onpointerup=finishStroke;canvas.onpointercancel=finishStroke;$('figureDialog').onclose=finishStroke;
-$('zoom').oninput=e=>{$('imageStage').style.width=e.target.value+'%'};$('undoDraw').onclick=()=>{(state[figureIndex].draw||[]).pop();save();redraw()};$('clearDraw').onclick=()=>{state[figureIndex].draw=[];save();redraw()};$('closeFigure').onclick=()=>$('figureDialog').close();render();
+canvas.onpointerdown=e=>{if(e.button!==0&&e.pointerType==='mouse')return;e.preventDefault();canvas.setPointerCapture(e.pointerId);stroke=drawTool==='line'?[xy(e),xy(e)]:[xy(e)];(state[figureIndex].draw??=[]).push(stroke);redraw()};canvas.onpointermove=e=>{if(!stroke)return;if(drawTool==='line')stroke[1]=xy(e);else stroke.push(xy(e));redraw()};function finishStroke(){if(stroke){save();stroke=null}}canvas.onpointerup=finishStroke;canvas.onpointercancel=finishStroke;$('figureDialog').onclose=finishStroke;
+for(const [id,tool]of [['lineTool','line'],['penTool','pen']])$(id).onclick=()=>{drawTool=tool;for(const b of ['lineTool','penTool']){$(b).classList.toggle('green',b===id);$(b).setAttribute('aria-pressed',String(b===id))}};
+function setFigureWidth(w){$('imageStage').style.width=w+'px';$('imageStage').style.padding=(w*.1)+'px'}function fitFigure(){if(!picture.naturalWidth||!$('figureDialog').open)return;const box=document.querySelector('.figure-scroll');baseFigureWidth=Math.max(120,Math.min(box.clientWidth-24,(box.clientHeight-24)/(.8*picture.naturalHeight/picture.naturalWidth+.2)));setFigureWidth(baseFigureWidth*Number($('zoom').value)/100)}$('figureTask').ontoggle=fitFigure;window.addEventListener('resize',fitFigure);$('zoom').oninput=()=>{setFigureWidth(baseFigureWidth*Number($('zoom').value)/100)};$('undoDraw').onclick=()=>{(state[figureIndex].draw||[]).pop();save();redraw()};$('clearDraw').onclick=()=>{state[figureIndex].draw=[];save();redraw()};$('closeFigure').onclick=()=>$('figureDialog').close();render();
 </script></body></html>
