@@ -2958,6 +2958,6 @@ function initializeV2(){state.oralRounds??={};sprintTicker=setInterval(tickSprin
 
 window.addEventListener('learning-cat-change',()=>{updateGemBar();if(!$('#shop').hidden)renderShop();if(!$('#report').hidden)buildReport()});
 window.addEventListener('learning-cat-notice',e=>toast(e.detail));
-</script><script src="word-clear.js?v=2"></script><script>initializeV2();syncGems();const initialView=state.view;dashboard();if(initialView?.mode==='review'&&(!new URLSearchParams(location.hash.slice(1)).get('q')||initialView.questionId===new URLSearchParams(location.hash.slice(1)).get('q'))){session=initialView;showPractice()}else if(new URLSearchParams(location.hash.slice(1)).get('q'))openHash();else if(initialView){session=initialView;showPractice()}booting=false;
+</script><script src="word-clear.js?v=3"></script><script>initializeV2();syncGems();const initialView=state.view;dashboard();if(initialView?.mode==='review'&&(!new URLSearchParams(location.hash.slice(1)).get('q')||initialView.questionId===new URLSearchParams(location.hash.slice(1)).get('q'))){session=initialView;showPractice()}else if(new URLSearchParams(location.hash.slice(1)).get('q'))openHash();else if(initialView){session=initialView;showPractice()}booting=false;
 
 </script></body></html>
