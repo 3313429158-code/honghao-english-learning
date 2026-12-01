@@ -18,13 +18,18 @@ export const count = groups.length;
 
 export function questionFor({ id, attempt }, seed) {
   const [word, answer, ...distractors] = groups[id][attempt % 2];
-  const options = [answer, ...distractors];
+  const options = shuffleOptions([answer, ...distractors], { id, attempt }, seed);
+  const ending = word.match(/[aeiou].*$/)[0];
+  return { word, answer, options, ending };
+}
+
+export function shuffleOptions(choices, { id, attempt }, seed) {
+  const options = [...choices];
   let random = (seed ^ Math.imul(id + 1, 0x9e3779b9) ^ Math.imul(attempt + 1, 0x85ebca6b)) >>> 0;
   for (let tail = options.length - 1; tail > 0; tail--) {
     random = Math.imul(random ^ random >>> 16, 0x45d9f3b) >>> 0;
     const other = random % (tail + 1);
     [options[tail], options[other]] = [options[other], options[tail]];
   }
-  const ending = word.match(/[aeiou].*$/)[0];
-  return { word, answer, options, ending };
+  return options;
 }

@@ -146,3 +146,53 @@ h1 { margin: 0; font: 850 clamp(1.8rem, 4vw, 3.3rem)/1.1 "Songti SC", "Noto Seri
 @media (prefers-reduced-motion: reduce) {
   .stone[data-splash]::after { animation-duration: 1ms; }
 }
+.trails {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 0 12px;
+  max-width: 700px;
+}
+.trails button {
+  min-height: 50px;
+  padding: 6px 10px;
+  border: 1px solid #a7b8a7;
+  border-radius: 11px;
+  background: #f7f6e9;
+  color: var(--green);
+  font-weight: 800;
+}
+.trails button[aria-pressed="true"] { background: #315c4d; color: #fff8e9; border-color: #315c4d; }
+.trails button:not([aria-pressed="true"]):hover { background: #e4ebdb; }
+.trails small { display: block; margin-top: 2px; font-size: .75rem; font-weight: 550; }
+.brook[data-trail="listen"] { background-image: linear-gradient(135deg, #7ea3bc18, #72a4bc5e), url(assets/brook.webp); }
+.brook[data-trail="spell"] { background-image: linear-gradient(120deg, #f4d5a416, #e8be703b), url(assets/brook.webp); }
+.brook[data-trail="listen"] .stone[data-active]:disabled:not([data-wrong]) { opacity: .72; }
+.builder { margin-top: 14px; }
+.build-word {
+  margin: 0 0 7px;
+  font: 800 clamp(1.8rem, 3.5vw, 2.6rem)/1.15 Georgia, serif;
+  letter-spacing: .06em;
+  color: #275145;
+}
+.build-line { display: grid; grid-template-columns: 2.3em minmax(0, 1fr); gap: 7px; align-items: center; margin: 6px 0; }
+.build-line > span { color: var(--muted); font-size: .88rem; font-weight: 700; }
+.build-line > div { display: grid; grid-template-columns: repeat(3, minmax(44px, 1fr)); gap: 6px; }
+.build-line button {
+  min-height: 44px;
+  padding: 2px 5px;
+  border-radius: 8px;
+  border: 1px solid #c8ad80;
+  background: #f5e9cf;
+  font: 800 1.3rem Georgia, serif;
+}
+.build-line button[aria-pressed="true"] { border-color: #315c4d; background: #315c4d; color: #fff8e9; }
+.builder .primary { margin-top: 5px; }
+.builder .primary:disabled { background: #e0e7da; color: #435b50; }
+@media (max-width: 830px) {
+  .board:has(.brook[data-trail="spell"]) { grid-template-areas: "prompt" "response" "brook"; }
+}
+@media (max-width: 480px) {
+  .trails { gap: 5px; margin-bottom: 8px; }
+  .trails button { min-height: 48px; font-size: .9rem; padding-inline: 3px; }
+}

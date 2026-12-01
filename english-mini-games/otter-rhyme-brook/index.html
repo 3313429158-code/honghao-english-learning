@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f9f5e9">
-  <meta name="description" content="听英语单词，找出押韵的踏脚石，帮小水獭跳过溪流。">
-  <title>小獭过溪 · 英语押韵小游戏</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="game.mjs"></script>
+  <meta name="description" content="跟小水獭走三条水彩溪流，练英语押韵、听音辨词和拼词尾。">
+  <title>小獭过溪 · 英语自然拼读小游戏</title>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script type="module" src="game.mjs?v=2"></script>
 </head>
 <body>
   <main class="game">
@@ -15,8 +15,13 @@
       <div><p lang="en">Otter at the Brook</p><h1>小獭过溪</h1></div>
       <a href="../">英语小游戏合集</a>
     </header>
+    <nav class="trails" aria-label="选择溪流">
+      <button type="button" data-trail="rhyme">押韵石滩</button>
+      <button type="button" data-trail="listen">回声溪湾</button>
+      <button type="button" data-trail="spell">拼词浅滩</button>
+    </nav>
     <div class="board">
-      <section class="prompt" aria-label="押韵任务">
+      <section class="prompt" aria-label="过溪任务">
         <div class="progress">
           <span id="crossing"></span><span id="mastery"></span>
         </div>
@@ -28,6 +33,12 @@
           <button id="hint" type="button" aria-controls="tip" aria-expanded="false">词尾提示</button>
         </div>
         <p class="tip" id="tip" hidden></p>
+        <section id="builder" class="builder" aria-label="拼词台" hidden>
+          <p class="build-word" id="build-word" lang="en"></p>
+          <div class="build-line"><span>元音</span><div id="vowels" role="group" aria-label="选元音"></div></div>
+          <div class="build-line"><span>结尾</span><div id="tails" role="group" aria-label="选结尾"></div></div>
+          <button id="build-submit" class="primary" type="button" disabled>拼好，跳过去</button>
+        </section>
       </section>
 
       <div class="brook" aria-label="过溪踏脚石">
