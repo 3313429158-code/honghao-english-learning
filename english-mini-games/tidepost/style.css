@@ -67,7 +67,12 @@ h2 { font-size: 1.22rem; font-weight: 850; }
   min-width: 25px; height: 25px; padding-inline: 4px; border: 1px solid #fff7de; border-radius: 50%;
   background: #19594d; color: #fff5d2; font-size: .79rem; font-weight: 850; pointer-events: none;
 }
-.sprite { display: block; aspect-ratio: 1; background-image: url("assets/island-atlas.webp"); background-size: 300% 300%; background-repeat: no-repeat; }
+.sprite {
+  display: block; aspect-ratio: 1; background: url("assets/island-atlas.webp") 0 0 / 300% 300% no-repeat;
+  mask-image: linear-gradient(90deg, transparent, #000 11%, #000 89%, transparent),
+    linear-gradient(transparent, #000 11%, #000 89%, transparent);
+  mask-composite: intersect;
+}
 .sprite-0 { background-position: 0 0; }.sprite-1 { background-position: 50% 0; }.sprite-2 { background-position: 100% 0; }
 .sprite-3 { background-position: 0 50%; }.sprite-4 { background-position: 50% 50%; }.sprite-5 { background-position: 100% 50%; }
 .sprite-6 { background-position: 0 100%; }.sprite-7 { background-position: 50% 100%; }.sprite-8 { background-position: 100% 100%; }
