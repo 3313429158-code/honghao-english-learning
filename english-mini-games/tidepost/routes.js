@@ -26,8 +26,13 @@ const zh = id => landmarks[id].zh;
 export function mission(chapter, index, variant = 0) {
   const number = chapter * 4 + index;
   const base = maps[number];
-  const layout = variant ? base.map((_, i) => base[(i + 1 + ((variant - 1) % 5)) % 6]) : base;
-  const [a, b, c, d, e, f] = layout;
+  const reviewShifts = chapter < 2 ? [1, 2, 3, 4, 5] : [1, 2, 4, 5];
+  const shift = variant ? reviewShifts[(variant - 1) % reviewShifts.length] : 0;
+  const shifted = base.map((_, i) => base[(i + shift) % 6]);
+  const layout = variant && chapter < 2 ? [...shifted.slice(3), ...shifted.slice(0, 3)] : shifted;
+  const [a, b, c, d, e, f] = shifted;
+  const [topLeft, topMiddle, topRight, bottomLeft, bottomMiddle, bottomRight] =
+    variant ? [d, e, f, a, b, c] : shifted;
   const pass = id => step("pass", id);
   const stop = id => step("stop", id);
   let letter;
@@ -70,21 +75,21 @@ export function mission(chapter, index, variant = 0) {
     }
   } else {
     if (index === 0) {
-      letter = `Sail past the place just left of ${en(b)}. Then stop at ${en(f)}.`;
-      hint = `经过${zh(b)}紧挨着的左边地点，然后在${zh(f)}停靠。`;
-      route = [pass(a), stop(f)];
+      letter = `Sail past the place just left of ${en(topMiddle)}. Then stop at ${en(bottomRight)}.`;
+      hint = `经过${zh(topMiddle)}紧挨着的左边地点，然后在${zh(bottomRight)}停靠。`;
+      route = [pass(topLeft), stop(bottomRight)];
     } else if (index === 1) {
-      letter = `Sail past ${en(d)}. Then stop at the place just right of ${en(b)}.`;
-      hint = `先经过${zh(d)}，然后在${zh(b)}紧挨着的右边地点停靠。`;
-      route = [pass(d), stop(c)];
+      letter = `Sail past ${en(bottomLeft)}. Then stop at the place just right of ${en(topMiddle)}.`;
+      hint = `先经过${zh(bottomLeft)}，然后在${zh(topMiddle)}紧挨着的右边地点停靠。`;
+      route = [pass(bottomLeft), stop(topRight)];
     } else if (index === 2) {
-      letter = `Sail past the place between ${en(d)} and ${en(f)}. Then stop at ${en(a)}.`;
-      hint = `先经过${zh(d)}与${zh(f)}中间的地点，然后在${zh(a)}停靠。`;
-      route = [pass(e), stop(a)];
+      letter = `Sail past the place between ${en(bottomLeft)} and ${en(bottomRight)}. Then stop at ${en(topLeft)}.`;
+      hint = `先经过${zh(bottomLeft)}与${zh(bottomRight)}中间的地点，然后在${zh(topLeft)}停靠。`;
+      route = [pass(bottomMiddle), stop(topLeft)];
     } else {
-      letter = `Before you stop at the place just left of ${en(e)}, sail past the place just right of ${en(b)}.`;
-      hint = `在${zh(e)}紧挨着的左边地点停靠之前，先经过${zh(b)}紧挨着的右边地点。`;
-      route = [pass(c), stop(d)];
+      letter = `Before you stop at the place just left of ${en(bottomMiddle)}, sail past the place just right of ${en(topMiddle)}.`;
+      hint = `在${zh(bottomMiddle)}紧挨着的左边地点停靠之前，先经过${zh(topMiddle)}紧挨着的右边地点。`;
+      route = [pass(topRight), stop(bottomLeft)];
     }
   }
   return { number, layout, route, letter, hint };

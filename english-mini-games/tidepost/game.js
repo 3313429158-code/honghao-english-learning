@@ -1,4 +1,4 @@
-import { actionNames, chapters, landmarks, mission, positions, stampNames } from "./routes.js";
+import { actionNames, chapters, landmarks, mission, positions, stampNames } from "./routes.js?v=2";
 
 const byId = id => document.getElementById(id);
 const ui = Object.fromEntries([
@@ -370,7 +370,7 @@ function sail() {
   const finishMessage = game.review ? independent ? "独立完成，这封信已移出回练。" : "路线完成，下次再独立练一遍。" :
     previouslyStamped ? "路线完成，这枚邮票已收藏。" :
       independent ? "投递成功！新邮票已收入集邮册。" : "投递成功！这封信已加入待回练。";
-  game.stamps[plan.number] = true;
+  if (!previouslyStamped) game.stamps[plan.number] = { variant: game.review?.variant ?? 0 };
   if (game.review && independent) delete game.due[plan.number];
   run.delivered = true;
   mode = "";
@@ -499,7 +499,7 @@ function showGuide() {
 function showJournal() {
   const stamps = Object.keys(game.stamps).map(Number);
   const cards = stamps.map(n => {
-    const route = mission(Math.floor(n / 4), n % 4);
+    const route = mission(Math.floor(n / 4), n % 4, game.stamps[n]?.variant);
     const card = dialogCard(n < 6 ? n : 7 + n % 2, stampNames[n]);
     const listen = document.createElement("button");
     const status = document.createElement("small");
