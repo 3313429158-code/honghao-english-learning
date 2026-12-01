@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f9f5e9">
+  <meta name="description" content="听英语单词，找出押韵的踏脚石，帮小水獭跳过溪流。">
+  <title>小獭过溪 · 英语押韵小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.mjs"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <div><p lang="en">Otter at the Brook</p><h1>小獭过溪</h1></div>
+      <a href="../">英语小游戏合集</a>
+    </header>
+    <div class="board">
+      <section class="prompt" aria-label="押韵任务">
+        <div class="progress">
+          <span id="crossing"></span><span id="mastery"></span>
+        </div>
+        <p id="instruction">哪块石头上的词，和它押韵？</p>
+        <h2 id="word" tabindex="-1" lang="en"></h2>
+        <div class="tools" id="tools">
+          <button id="listen" type="button">听题</button>
+          <button id="listen-all" type="button">听题和选项</button>
+          <button id="hint" type="button" aria-controls="tip" aria-expanded="false">词尾提示</button>
+        </div>
+        <p class="tip" id="tip" hidden></p>
+      </section>
+
+      <div class="brook" aria-label="过溪踏脚石">
+        <div class="bank-label">对岸</div>
+        <div class="stones" id="stones"></div>
+        <div class="otter" aria-hidden="true" id="otter">
+          <img src="assets/otter.webp" alt="">
+        </div>
+      </div>
+
+      <section class="response" aria-label="过溪进度">
+        <div class="feedback" id="feedback" role="status" aria-atomic="true"></div>
+        <button class="primary" id="next" type="button" hidden>继续过溪</button>
+        <button class="primary" id="restart" type="button" hidden>再玩一轮</button>
+      </section>
+    </div>
+    <details class="guide">
+      <summary>什么是押韵？</summary>
+      <p>从词里最后一个重读元音开始，后面的声音都相同，就叫押韵。比如 <span lang="en">cat</span> 和 <span lang="en">hat</span> 都以 <span lang="en">-at</span> 的读音结尾。读一遍，再点石头。</p>
+    </details>
+  </main>
+</body>
+</html>
