@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244832">
+  <meta name="description" content="逛手绘小镇，读英文线索，找回六件失物。">
+  <title>风铃镇小侦探 · 英语阅读小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.mjs"></script>
+</head>
+<body>
+  <main class="game">
+    <header class="masthead">
+      <div><div class="english-name" lang="en">Windbell Town</div><h1>风铃镇小侦探</h1></div>
+      <a href="../">英语小游戏合集</a>
+    </header>
+
+    <section class="board" aria-label="风铃镇探案">
+      <div class="brief">
+        <div class="case-heading">
+          <h2 id="case-title" tabindex="-1">失物委托</h2>
+          <span id="progress">独立结案 0 / 6</span>
+        </div>
+        <p id="request" lang="en"></p>
+        <div class="assist" id="assist">
+          <button type="button" id="listen">听委托</button>
+          <button type="button" id="slow">慢速听</button>
+          <button type="button" id="hint" aria-controls="translation" aria-expanded="false">看中文</button>
+        </div>
+        <p id="translation" hidden></p>
+      </div>
+
+      <figure class="map" aria-label="点击四家店铺查看线索">
+        <div class="pin-layer" id="pins"></div>
+        <img class="detective" src="assets/detective.webp" alt="" width="405" height="500">
+        <figcaption>点店铺查看线索</figcaption>
+        <div class="seal" id="seal" aria-hidden="true" hidden>结案</div>
+      </figure>
+
+      <section class="notes" aria-labelledby="notes-title">
+        <div class="notes-heading"><h2 id="notes-title">线索簿</h2><span id="visited"></span></div>
+        <div class="report" id="report" aria-live="polite"></div>
+        <div class="feedback" id="feedback" role="status"></div>
+        <div class="actions">
+          <button class="primary" id="submit" type="button" disabled>确认这家</button>
+          <button class="primary" id="next" type="button" hidden>下一件委托</button>
+          <button class="primary" id="restart" type="button" hidden>再玩一轮</button>
+        </div>
+      </section>
+    </section>
+  </main>
+</body>
+</html>
