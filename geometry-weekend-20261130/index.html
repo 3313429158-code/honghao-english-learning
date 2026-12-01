@@ -22,8 +22,49 @@
 @media print{.algebra-open .print-content .step{break-inside:avoid}.algebra-open .print-content .step-body{font-size:15px}.algebra-open .print-content .reason{font-size:13px}.algebra-open .print-content .frac{display:inline-flex}}
 
 .algebra-problem{display:block}
+.hh-problem{grid-template-columns:minmax(245px,.73fr) minmax(415px,1.27fr);align-items:start;gap:22px}
+.hh-original{margin-top:15px;color:var(--green)}
+.hh-original>summary{font-weight:700;font-size:16px;cursor:pointer}
+.hh-original .diagrams{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:9px}
+.hh-original .diagram+.diagram{margin:0}
+.hh-original .diagram figcaption{font-size:12px;line-height:1.45;padding:0 4px 6px}
+.hh-original .diagram-actions{grid-column:1/-1}
+.hh-lab{min-width:0;scroll-margin-top:85px;border:1px solid #c4d8cd;border-radius:15px;padding:15px;background:#f6faf7;font-size:15px;line-height:1.55;color:#263d34}
+.hh-lab h3{margin:0;font-size:23px;line-height:1.3;letter-spacing:.03em}
+.hh-lab h4{font-size:16px;margin:0 0 4px}
+.hh-lab .hh-shapes,.hh-lab .hh-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:11px 0}
+.hh-lab button{min-height:38px;padding:5px 8px;line-height:1.3;font-weight:600;font-size:14px;box-shadow:none}
+.hh-shapes button{border-radius:9px;border:1px solid #c7d8ce;background:white}
+.hh-shapes [aria-pressed=true]{background:#245446;color:white;border-color:#245446}
+.hh-shapes small{display:block;font-weight:500;font-size:11px;color:inherit}
+.hh-stage{background:#fff;border:1px solid #ccdbd2;border-radius:12px;overflow:hidden}
+.hh-diagram{display:block;width:100%;height:auto;max-height:338px;color:#33483d;user-select:none;-webkit-user-select:none}
+.hh-diagram [data-handle]{cursor:grab;touch-action:none}
+.hh-diagram:has([data-handle]:active){cursor:grabbing}
+.hh-stage figcaption,.hh-measures{border-top:1px solid #e0e9e3}
+.hh-measures{display:flex;justify-content:space-evenly;gap:5px;flex-wrap:wrap;padding:6px 4px;background:#fff;font-variant-numeric:tabular-nums;font-weight:650;font-size:14px}
+.hh-length-b{color:#235c92}.hh-length-c{color:#984c21}
+.hh-slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin:12px 0 2px;font-size:14px}
+.hh-slider input{width:100%;min-width:0;accent-color:#245446;height:28px;cursor:pointer}
+.hh-slider output{min-width:3ch;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.hh-lab .hh-stages{border:0;border-bottom:1px solid #cbdcd1;gap:0;margin:7px 0 10px}
+.hh-stages button{border:0;border-radius:0;background:transparent;color:#5a6b63;font-size:13px;position:relative;padding:7px 1px}
+.hh-stages [aria-pressed=true]{box-shadow:inset 0 -3px #38745b;color:#194c37}
+.hh-copy{margin:3px 0 10px;min-height:3.1em;font-size:15px}
+.hh-controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hh-controls .hh-play{background:#245446;color:white;border-color:#245446}
+.hh-controls [hidden]{display:none}
+.hh-lab .hh-more{margin:12px 0 0;padding-top:8px;border-top:1px solid #dae5dd}
+.hh-more summary{cursor:pointer;color:#285743;font-weight:650;font-size:14px}
+.hh-more p{font-size:15px;margin:7px 0}
+.hh-access{display:inline-flex;align-items:center;padding:6px 12px;font-size:15px;color:var(--green);font-weight:700}
+@media(max-width:1180px){.hh-problem{grid-template-columns:minmax(215px,.65fr) minmax(350px,1.35fr);gap:14px;padding:16px}.hh-lab{padding:11px}}
+@media(max-width:950px){.hh-problem{grid-template-columns:1fr}.hh-original .diagrams{max-width:490px}.hh-lab{padding:14px}.hh-diagram{max-height:365px}}
+@media(max-width:600px){.hh-problem{padding:13px}.hh-lab{padding:9px}.hh-shapes button{font-size:13px;padding:5px 2px}.hh-lab h3{font-size:21px}.hh-measures{font-size:13px}.hh-copy{min-height:0}.hh-slider{gap:6px}.hh-lab .hh-stages button{font-size:13px}}
+@media print{.hh-lab,.hh-access{display:none}}
+
 </style></head><body>
-<header><div><h1>数学复习与作业讲评</h1><p>11月30日数学课堂 · 10道几何作业 · 27道完全平方题</p><p class="version-stamp">完整推导版 · 含分步图解与定理推导</p></div><div class="header-actions"><button id="font">放大字号</button><button id="export">导出错题与笔记</button><button id="print">打印作业解答</button></div></header><nav class="mode-tabs" aria-label="课堂阶段"><button id="overviewMode" aria-pressed="true">知识总览</button><button id="warmupMode" aria-pressed="true">选择判断</button><button id="homeworkMode" aria-pressed="false">作业讲评</button><button id="algebraMode" aria-pressed="false">完全平方专题</button></nav>
+<header><div><h1>数学复习与作业讲评</h1><p>11月30日数学课堂 · 10道几何作业 · 27道完全平方题</p><p class="version-stamp">完整推导版 · 含分步图解与定理推导</p></div><div class="header-actions"><button id="handShortcut">第10题 · 手拉手动画</button><button id="font">放大字号</button><button id="export">导出错题与笔记</button><button id="print">打印作业解答</button></div></header><nav class="mode-tabs" aria-label="课堂阶段"><button id="overviewMode" aria-pressed="true">知识总览</button><button id="warmupMode" aria-pressed="true">选择判断</button><button id="homeworkMode" aria-pressed="false">作业讲评</button><button id="algebraMode" aria-pressed="false">完全平方专题</button></nav>
 <div class="layout"><aside><h2>原作业题号</h2><nav class="nav" id="nav" aria-label="题目目录"></nav><p class="mini">题干和图形常显。<br>先独立口述思路，再展开证明。</p><p class="mini" id="progress"></p></aside><main class="work" id="main"></main><div class="print-content" id="printContent"></div></div>
 <dialog id="diagramModal"><div class="modal-head"><h3>图形放大</h3><button id="closeModal">关闭</button></div><div class="modal-diagram" id="modalBody"></div></dialog>
 <script>
@@ -150,5 +191,273 @@ $('#algebraMode').onclick=()=>{state.mode='algebra';save();render();scrollTo(0,0
 const printBeforeAlgebra=$('#print').onclick;$('#print').onclick=()=>{if(state.mode!=='algebra')return printBeforeAlgebra();let pool=algebraPool();$('#printContent').innerHTML=pool.map(q=>`<article class="print-q"><h2>专题${q.topic} 第${q.num}题 · ${q.title}</h2><p>${q.stem}</p>${q.options.length?`<p>${q.options.join('　')}</p>`:''}<p class="source">${q.source}</p>${algebraStepHTML(q,q.steps.length)}<div class="answer">${q.answer}</div></article>`).join('');window.print()};
 const exportBeforeAlgebra=$('#export').onclick;$('#export').onclick=()=>{let a=state.algebra,selected=algebraQuestions.filter(q=>a.wrong[q.id]||a.notes[q.id]);if(!selected.length)return exportBeforeAlgebra();let lines=['11月30日 · 数学错题与课堂笔记','【课前回顾待巩固】'];let quizWrong=reviewQuestions.filter(q=>state.review.records[q.id]?.everWrong&&!state.review.records[q.id]?.mastered);lines.push(quizWrong.map(q=>'回顾'+q.id+' '+q.title+'（'+q.group+'）').join('\n')||'暂无');let quizFixed=reviewQuestions.filter(q=>state.review.records[q.id]?.everWrong&&state.review.records[q.id]?.mastered);lines.push('已订正：'+(quizFixed.map(q=>q.id).join('、')||'暂无'),'','【几何作业】');questions.filter(q=>state.wrong[q.id]||state.notes[q.id]).forEach(q=>lines.push('第'+q.id+'题 '+q.title,state.wrong[q.id]?'待巩固':'课堂笔记',state.notes[q.id]||''));lines.push('','【完全平方专题】');selected.forEach(q=>lines.push('专题'+q.topic+' 第'+q.num+'题 '+q.title,a.wrong[q.id]?'待巩固':'课堂笔记',a.notes[q.id]||'',''));let u=URL.createObjectURL(new Blob(['\uFEFF'+lines.join('\n')],{type:'text/plain;charset=utf-8'})),el=document.createElement('a');el.href=u;el.download='11月30日-数学错题与笔记.txt';el.click();setTimeout(()=>URL.revokeObjectURL(u),10000)};
 
-setFont();render();
+const handShapes = {
+  right:{name:'等腰直角',angle:90,ratio:1},
+  scalene:{name:'一般三角形',angle:70,ratio:1.4},
+  isosceles:{name:'等腰三角形',angle:75,ratio:1},
+  equilateral:{name:'等边三角形',angle:60,ratio:1}
+};
+const handStageNames=['转动小三角','对应点连线','看夹角','回到中点'];
+const handState={shape:'right', stage:0, turn:65, transfer:0};
+let stopHandLab=()=>{};
+
+function mountHandLab(panel){
+  const textColumn=panel.firstElementChild;
+  const original=document.createElement('details');
+  original.className='hh-original';
+  original.open=window.innerWidth>950;
+  original.innerHTML='<summary>对照原题图①、图②</summary>';
+  original.append(panel.querySelector('.diagrams'));
+  textColumn.append(original);
+  panel.classList.add('hh-problem');
+  const box=document.createElement('section');
+  box.id='hand-in-hand';
+  box.className='hh-lab';
+  box.setAttribute('aria-label','手拉手模型互动实验');
+  panel.append(box);
+  box.innerHTML=`<h3>手拉手模型</h3>
+    <div class="hh-shapes" role="group" aria-label="两个原三角形的形状">${Object.entries(handShapes).map(([id,m])=>`<button data-shape="${id}">${m.name}<small>${id==='right'?'原题 · ':''}顶角 ${m.angle}°</small></button>`).join('')}</div>
+    <div class="hh-stage"><svg class="hh-diagram" viewBox="0 0 460 305" role="img" aria-label="绕 A 旋转的手拉手模型"></svg><div class="hh-measures"></div></div>
+    <label class="hh-slider"><span>小三角顺时针转角</span><input type="range" min="0" max="150" step="1" aria-label="小三角形顺时针旋转角度"><output></output></label>
+    <div role="group" aria-label="观察步骤" class="hh-stages">${handStageNames.map((name,i)=>`<button data-stage="${i}">${name}</button>`).join('')}</div>
+    <h4 class="hh-title"></h4><p class="hh-copy"></p>
+    <div class="hh-controls"><button class="hh-play"></button><button class="hh-next"></button><button class="hh-reset">回到图①</button></div>
+    <details class="hh-more"><summary></summary><div></div></details>`;
+  const node=sel=>box.querySelector(sel);
+  const svg=node('svg'), slider=node('input'), play=node('.hh-play');
+  const h=handState, rad=Math.PI/180;
+  const color={ink:'#394b43',soft:'#91a49a',blue:'#28689d',orange:'#aa571f',green:'#367755',violet:'#795394',grid:'#dde7df'};
+  const add=(p,q)=>[p[0]+q[0],p[1]+q[1]];
+  const sub=(p,q)=>[p[0]-q[0],p[1]-q[1]];
+  const scale=(p,k)=>[p[0]*k,p[1]*k];
+  const rotate=(p,a)=>[p[0]*Math.cos(a)-p[1]*Math.sin(a),p[0]*Math.sin(a)+p[1]*Math.cos(a)];
+  const size=p=>Math.hypot(...p);
+  const mid=(p,q)=>scale(add(p,q),.5);
+  const cross=(p,q)=>p[0]*q[1]-p[1]*q[0];
+  const interp=(p,q,t)=>add(p,scale(sub(q,p),t));
+  const viewPoint=(p,f)=>[f.x+p[0]*f.s,f.y-p[1]*f.s];
+  let frame=0,drag=null,geometry=null,lastDetail='';
+  function model(){
+    const {angle,ratio}=handShapes[h.shape];
+    const base=(-90-angle/2)*rad;
+    const A=[0,0],B=rotate([4,0],base),C=scale(rotate(B,angle*rad),ratio);
+    const D=scale(rotate(B,-h.turn*rad),.45),E=scale(rotate(D,angle*rad),ratio);
+    const M=mid(D,E),N=mid(B,E),P=mid(B,C);
+    const bd=sub(D,B),ce=sub(E,C);
+    const Q=add(B,scale(bd,cross(sub(C,B),ce)/cross(bd,ce)));
+    const radius=1.8*Math.max(1,ratio);
+    const loX=Math.min(B[0],-radius,Q[0])-.6,hiX=Math.max(C[0],radius,Q[0])+.6;
+    const arcFloor=h.stage===1?Math.min(...Array.from({length:33},(_,i)=>scale(rotate(B,angle*rad*i/32),1+(ratio-1)*i/32)[1])):B[1];
+    const loY=Math.min(B[1],C[1],-radius,Q[1],arcFloor)-.55,hiY=Math.max(radius,Q[1])+.45;
+    const s=Math.min(438/(hiX-loX),289/(hiY-loY));
+    const f={s,x:230-(hiX+loX)*s/2,y:152.5+(hiY+loY)*s/2};
+    return {A,B,C,D,E,M,N,P,Q,f,angle,ratio,base};
+  }
+  function draw(){
+    const g=model();geometry=g;
+    const {A,B,C,D,E,M,N,P,Q,angle,ratio,f}=g, pos=p=>viewPoint(p,f), xy=p=>pos(p).map(n=>n.toFixed(2)).join(',');
+    const line=(p,q,stroke,width=2,dash='')=>`<path d="M${xy(p)} L${xy(q)}" fill="none" stroke="${stroke}" stroke-width="${width}" ${dash?'stroke-dasharray="'+dash+'"':''} stroke-linecap="round"/>`;
+    const poly=(pts,fill,stroke,width=1.8,opacity=.09)=>`<polygon points="${pts.map(xy).join(' ')}" fill="${fill}" fill-opacity="${opacity}" stroke="${stroke}" stroke-width="${width}" stroke-linejoin="round"/>`;
+    const dot=(p,r,fill)=>`<circle cx="${pos(p)[0]}" cy="${pos(p)[1]}" r="${r}" fill="${fill}" stroke="white" stroke-width="1.25"/>`;
+    function angleMark(o,p,q,col,r=13,right=false){
+      const u=scale(sub(p,o),r/f.s/size(sub(p,o))),v=scale(sub(q,o),r/f.s/size(sub(q,o)));
+      const a=add(o,u),b=add(o,v);
+      if(right)return `<path d="M${xy(a)} L${xy(add(a,v))} L${xy(b)}" fill="none" stroke="${col}" stroke-width="2.1"/>`;
+      return `<path d="M${xy(a)} A${r} ${r} 0 0 ${cross(u,v)<0?1:0} ${xy(b)}" stroke="${col}" stroke-width="2" fill="none"/>`;
+    }
+    const bg=`<defs><pattern id="hhDots" width="17" height="17" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="${color.grid}"/></pattern></defs><rect width="460" height="305" fill="url(#hhDots)"/>`;
+    let forms=poly([A,B,C],color.soft,color.soft,1.9,.055)+poly([A,D,E],color.green,color.green,2.3,.115);
+    let moving='',details='',traffic=[];
+    if(h.stage===0 && h.turn>0){
+      forms+=line(scale(B,.45),scale(C,.45),'#9daaa3',1.4,'4 5');
+      const start=scale(B,.45),s=1.8*f.s;
+      forms+=`<path d="M${xy(start)} A${s} ${s} 0 0 1 ${xy(D)}" fill="none" stroke="#729f82" stroke-width="1.6" stroke-dasharray="3 5"/>`;
+    }
+    if(h.stage===1){
+      forms+=poly([A,B,D],color.blue,color.blue,1.65,.10)+poly([A,C,E],color.orange,color.orange,1.65,.10);
+      if(h.transfer>0){
+        const moved=(p,t)=>scale(rotate(p,t*angle*rad),1+(ratio-1)*t);
+        for(const p of [B,D]){
+          const pts=Array.from({length:29},(_,i)=>xy(moved(p,h.transfer*i/28)));
+          moving+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#846b90" stroke-width="1.6" stroke-dasharray="4 5"/>`;
+        }
+        const ends=[moved(B,h.transfer),moved(D,h.transfer)];
+        moving+=line(...ends,color.violet,4.5,'7 4')+ends.map(p=>dot(p,4,color.violet)).join('');
+      }
+    }
+    if(h.stage===0){forms+=line(B,D,color.blue,2.5)+line(C,E,color.orange,2.5);traffic.push([B,D],[C,E])}
+    if(h.stage>0){
+      forms+=line(B,D,color.blue,3.4)+line(C,E,color.orange,3.4);
+      traffic.push([B,D],[C,E]);
+    }
+    if(h.stage===2){
+      forms+=line(D,Q,color.blue,1.5,'5 4')+line(E,Q,color.orange,1.5,'5 4');
+      if(h.turn>0 && h.shape==='right'){
+        details+=angleMark(B,A,D,color.blue,21)+angleMark(C,A,E,color.orange,21);
+      }
+      // Reverse both vectors to mark the angle between the same directed lines at Q.
+      const qb=add(Q,sub(B,D)),qc=add(Q,sub(C,E));
+      details+=angleMark(Q,qb,qc,color.violet,13,angle===90);
+      if(angle!==90){
+        // Short rays at Q also show the angle when the corresponding endpoints lie on an extension.
+        for(const [u,col] of [[sub(B,D),color.blue],[sub(C,E),color.orange]])forms+=line(Q,add(Q,scale(u,29/f.s/size(u))),col,1.6);
+      }
+    }
+    if(h.stage===3){
+      forms+=line(B,E,color.soft,1.8,'5 4')+poly([M,N,P],color.green,color.green,2.8,.14);
+      forms+=line(M,N,color.blue,3.4)+line(N,P,color.orange,3.4);
+      details+=angleMark(N,M,P,color.violet,11,angle===90);
+      traffic.push([M,N],[N,P],[P,M],[B,E]);
+    }
+    const entities=[['A',A,color.ink],['B',B,color.ink],['C',C,color.ink],['D',D,color.green],['E',E,color.green]];
+    if(h.stage===2)entities.push(['Q',Q,color.violet]);
+    if(h.stage===3)entities.push(['M',M,color.blue],['N',N,color.green],['P',P,color.orange]);
+    const grouped=[];
+    for(const [key,p,col] of entities){
+      const match=grouped.find(o=>size(sub(o.p,p))*f.s<4);
+      if(match)match.label+='·'+key;else grouped.push({label:key,p,col});
+    }
+    const boxes=[];
+    if(h.stage===2 || h.stage===3){
+      const o=h.stage===2?Q:N;
+      const u=h.stage===2?sub(B,D):sub(M,N),v=h.stage===2?sub(C,E):sub(P,N);
+      const bis=add(scale(u,1/size(u)),scale(v,1/size(v)));
+      const labelAt=pos(add(o,scale(bis,29/(f.s*size(bis)))));
+      const [x,y]=labelAt;
+      details+=`<text x="${x}" y="${y}" dy=".34em" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="700" fill="${color.violet}" stroke="white" stroke-width="3.4" paint-order="stroke">${h.stage===2?angle:180-angle}°</text>`;
+      boxes.push({x,y,w:26});
+    }
+    traffic.push([A,B],[B,C],[C,A],[A,D],[D,E],[E,A]);
+    function labelPoint(obj){
+      const v=pos(obj.p),width=10*obj.label.length+5;
+      const rays=[[-1,-1],[1,-1],[-1,1],[1,1],[0,-1],[0,1],[-1,0],[1,0]];
+      const distToLine=(p,a,b)=>{const d=sub(b,a),t=Math.max(0,Math.min(1,((p[0]-a[0])*d[0]+(p[1]-a[1])*d[1])/(size(d)**2||1)));return size(sub(p,interp(a,b,t)))};
+      const scored=rays.map(([dx,dy],i)=>{
+        const p=[v[0]+dx*(8+width/2),v[1]+dy*15];
+        let score=0;
+        for(const [a,b] of traffic)score+=Math.max(0,10-distToLine(p,pos(a),pos(b)))*2;
+        for(const other of grouped)score+=Math.max(0,18-size(sub(p,pos(other.p))))*4;
+        for(const old of boxes)if(Math.abs(p[0]-old.x)<(old.w+width)/2+2&&Math.abs(p[1]-old.y)<19)score+=120;
+        if(p[0]-width/2<2||p[0]+width/2>458||p[1]<11||p[1]>295)score+=500;
+        return {p,score:score+i*.02};
+      }).sort((a,b)=>a.score-b.score);
+      const [x,y]=scored[0].p;boxes.push({x,y,w:width});
+      return `<text x="${x}" y="${y}" dy=".34em" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-style="italic" font-weight="bold" fill="${obj.col}" stroke="white" stroke-width="4" paint-order="stroke">${obj.label}</text>`;
+    }
+    const labels=grouped.map(o=>dot(o.p,3.6,o.col)+labelPoint(o)).join('');
+    const handles=[['D',D],['E',E]].map(([key,p])=>`<circle data-handle="${key}" cx="${pos(p)[0]}" cy="${pos(p)[1]}" r="14" fill="#ffffff" fill-opacity="0" pointer-events="all" stroke="${h.stage===0?color.green:'none'}" stroke-opacity=".22" stroke-width="1.5"/>`).join('');
+    svg.innerHTML=bg+forms+details+moving+labels+handles;
+    svg.setAttribute('aria-label',`${handShapes[h.shape].name}，小三角顺时针旋转 ${h.turn} 度。${handStageNames[h.stage]}。`);
+    const d=size(sub(B,D)),c=size(sub(C,E));
+    const metric=(s,cls='')=>`<span class="${cls}">${s}</span>`;
+    node('.hh-measures').innerHTML=h.stage===3?
+      metric('MN '+(d/2).toFixed(2),'hh-length-b')+metric('NP '+(c/2).toFixed(2),'hh-length-c')+metric('∠MNP '+(180-angle)+'°'):
+      metric('BD '+d.toFixed(2),'hh-length-b')+metric('CE '+c.toFixed(2),'hh-length-c')+metric('CE / BD = '+ratio.toFixed(1));
+    slider.value=h.turn;node('output').textContent=h.turn+'°';
+    const regular=ratio===1,right=angle===90;
+    const titles=['让 D、E 一起绕 A 转','把 B 移到 C，D 会落在哪里？',right?'两条线为什么垂直？':'两条连线的夹角由谁决定？','用中位线判断 △MNP'];
+    const copies=[
+      '拖动绿色点 D、E 中的任意一点，或移动滑块。观察小三角形转动时，哪些边长会变，哪个比值始终相同。',
+      `看蓝色 BD 的两个端点。绕 A 逆时针转 ${angle}°${regular?'':'，并把到 A 的距离放大 1.4 倍'}，B 落到 C，D 落到 E，整段 BD 与橙色 CE 重合。`,
+      right?'让直线 BD、CE 相交于 Q。把 BD 逆时针转 90° 就得到 CE，所以两线垂直。图中的直角标在交点 Q。':`从 B 指向 D 的方向，逆时针转 ${angle}°，就是从 C 指向 E 的方向。小三角形转过的 ${h.turn}° 可以改变，连线间的这个角始终是 ${angle}°。`,
+      `M、N、P 分别是 DE、BE、BC 的中点。MN ∥ BD，NP ∥ CE，两条中位线各是对应边的一半。${right?'所以 MN＝NP，∠MNP＝90°，直角在 N。':`从 N 出发，NM 与 BD 同向，NP 与 CE 反向，所以 ∠MNP＝180°－${angle}°＝${180-angle}°。`}`
+    ];
+    node('.hh-title').textContent=titles[h.stage];node('.hh-copy').textContent=copies[h.stage];
+    const degenerate=h.turn===0;
+    const detailsKey=[h.shape,h.stage,degenerate].join('-');
+    if(lastDetail!==detailsKey){
+      lastDetail=detailsKey;
+      const more=node('.hh-more'),summary=more.querySelector('summary'),body=more.querySelector('div');
+      let title,paragraphs;
+      if(h.stage===0){title='这组图的已知条件';paragraphs=[`两原三角形 △ABC、△ADE 同向相似，∠BAC＝∠DAE＝${angle}°。演示取 AB＝4、AD＝1.8，AC＝${regular?'4':'5.6'}、AE＝${regular?'1.8':'2.52'}。`,`B 与 D 是一对对应点，C 与 E 是另一对。分别连 BD、CE，就得到“手拉手”的两条连线。`];}
+      if(h.stage===1){title='新构造的两个三角形全等还是相似？';paragraphs=[degenerate?'在图①，A、B、D 共线，A、C、E 也共线。先把小三角形转开一点，就能看到新构造的两个三角形。':`在 △ABD 和 △ACE 中，A ↔ A，B ↔ C，D ↔ E。∠BAD＝∠CAE，因为 AB、AD 同向各转 ${angle}° 就分别对准 AC、AE。`,regular?'AB＝AC，AD＝AE。转开后，由边角边得 △ABD ≌ △ACE，所以 BD＝CE。':'AC/AB＝AE/AD＝1.4。转开后，两组对应边成比例且夹角相等，所以 △ABD ∽ △ACE，CE＝1.4BD。'];}
+      if(h.stage===2){title=right?'用图中的 45° 再证一次':'为什么转动后夹角保持不变？';paragraphs=right?[degenerate?'在图①，BD、CE 分别在 AB、AC 上，直接由 ∠BAC＝90° 得 BD ⊥ CE。转开一点，还可以用两个 45° 来证明。':'由 △ABD ≌ △ACE，记 ∠ABD＝∠ACE＝α。原题 ∠ABC＝∠BCA＝45°。在 △BQC 中，∠QBC＝45°＋α，∠BCQ＝45°－α，两角之和是 90°，于是 ∠BQC＝90°。']: [`AB 到 AC、AD 到 AE 都是绕 A 逆时针转 ${angle}°${regular?'':'再放大 1.4 倍'}。同一个变换把整条 BD 送到 CE，方向转过 ${angle}°。`,regular?'两原三角形的两腰各自相等，因此 BD 和 CE 也等长。':'按同一比例放大只改变长度，连线的方向仍由这个旋转角决定。'];}
+      if(h.stage===3){title='分别在哪个三角形里用中位线？';paragraphs=['看 △EDB。M、N 是 ED、EB 的中点，所以 MN ∥ DB，MN＝BD/2。','再看 △BEC。N、P 是 BE、BC 的中点，所以 NP ∥ EC，NP＝CE/2。',right?'BD＝CE 且 BD ⊥ CE，所以 MN＝NP 且 MN ⊥ NP。△MNP 是等腰直角三角形。':`NP/MN＝CE/BD＝${ratio}，∠MNP＝${180-angle}°。${regular?'△MNP 是以 N 为顶角的等腰三角形。':'这组图中两条中位线长度不同。'}`];}
+      summary.textContent=title;body.innerHTML=paragraphs.map(t=>'<p>'+t+'</p>').join('');
+    }
+  }
+  function controls(){
+    box.querySelectorAll('[data-shape]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.shape===h.shape)));
+    box.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.stage)===h.stage)));
+    play.hidden=h.stage>1;play.textContent=frame?'暂停':h.stage===1?'▶ 演示 BD → CE':'▶ 播放小三角形旋转';
+    node('.hh-next').textContent=h.stage===3?'重新观察':'下一步';
+    node('.hh-reset').textContent=h.turn===0?'回到图②':'回到图①';
+  }
+  function stop(){cancelAnimationFrame(frame);frame=0;controls()}
+  function refresh(){draw();controls()}
+  function animate(){
+    if(frame){stop();return}
+    const mapping=h.stage===1;
+    if(mapping && h.transfer>=.999)h.transfer=0;
+    if(!mapping && h.turn>=150)h.turn=0;
+    const start=mapping?h.transfer:h.turn,end=mapping?1:150;
+    const duration=(end-start)/(mapping?1:150)*(mapping?2700:8000);
+    let time=null;
+    function tick(now){
+      if(!box.isConnected){stop();return}
+      if(time===null)time=now;
+      const t=Math.min(1,(now-time)/Math.max(1,duration));
+      if(mapping)h.transfer=start+(end-start)*t;else h.turn=Math.round(start+(end-start)*t);
+      draw();
+      if(t<1)frame=requestAnimationFrame(tick);else stop();
+    }
+    frame=requestAnimationFrame(tick);controls();
+  }
+  function selectStep(i){
+    stop();h.stage=i;h.transfer=0;node('.hh-more').open=false;refresh();
+  }
+  box.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>selectStep(Number(b.dataset.stage)));
+  box.querySelectorAll('[data-shape]').forEach(b=>b.onclick=()=>{
+    stop();h.shape=b.dataset.shape;h.transfer=0;refresh();
+  });
+  node('.hh-next').onclick=()=>selectStep((h.stage+1)%4);play.onclick=animate;
+  node('.hh-reset').onclick=()=>{stop();h.turn=h.turn===0?65:0;h.transfer=0;refresh()};
+  slider.oninput=()=>{stop();h.turn=Number(slider.value);h.transfer=0;refresh()};
+  function pointerAngle(e){
+    const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+    return Math.atan2(geometry.f.y-p.y,p.x-geometry.f.x)/rad;
+  }
+  svg.addEventListener('pointerdown',e=>{
+    const key=e.target.dataset.handle;
+    if(!key||drag)return;
+    e.preventDefault();stop();drag={id:e.pointerId,last:pointerAngle(e),angle:h.turn};
+    svg.setPointerCapture(e.pointerId);
+  });
+  svg.addEventListener('pointermove',e=>{
+    if(!drag||drag.id!==e.pointerId)return;
+    const a=pointerAngle(e),delta=((a-drag.last+540)%360)-180;
+    drag.last=a;drag.angle=Math.max(0,Math.min(150,drag.angle-delta));
+    h.turn=Math.round(drag.angle);h.transfer=0;refresh();
+  });
+  function release(e){if(drag?.id===e.pointerId)drag=null}
+  svg.addEventListener('lostpointercapture',release);
+  svg.addEventListener('pointercancel',release);
+  svg.addEventListener('pointerup',release);
+  stopHandLab=stop;refresh();
+}
+
+const renderWithHandModel=render;
+render=function(){
+  stopHandLab();stopHandLab=()=>{};
+  renderWithHandModel();
+  if(state.mode==='homework' && state.current===9){
+    mountHandLab(document.querySelector('.panel.problem'));
+
+  }
+};
+function openHandQuestion(){
+  if(location.hash!=='#hand-in-hand')return;
+  go(9);
+  requestAnimationFrame(()=>{
+    const target=window.innerWidth>950?document.querySelector('.hh-problem'):document.getElementById('hand-in-hand');
+    if(target)target.scrollIntoView({block:'start'});
+  });
+}
+document.getElementById('handShortcut').onclick=()=>{
+  if(location.hash!=='#hand-in-hand')location.hash='hand-in-hand';else openHandQuestion();
+};
+window.addEventListener('hashchange',openHandQuestion);
+setFont();
+if(location.hash==='#hand-in-hand')openHandQuestion();else render();
+
 </script></body></html>
