@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#191412">
+  <meta name="description" content="在漆画幻想里修好金鸟留下的英文句子，点亮十二根羽片。">
+  <title>金羽记事 · Golden Feather Chronicle</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div class="identity">
+      <span class="seal motif art-3" aria-hidden="true"></span>
+      <div><p class="en-title" lang="en">Golden Feather Chronicle</p><h1>金羽记事</h1></div>
+    </div>
+    <div class="top-actions">
+      <button id="sound" type="button" aria-pressed="true">音效开</button>
+      <button id="album" type="button">图卷 <span id="count">0</span></button>
+    </div>
+  </header>
+  <nav class="sections" id="sections" aria-label="章节"></nav>
+  <div class="workbench">
+    <section class="painting" aria-labelledby="painting-title">
+      <div class="painting-head"><h2 id="painting-title">金鸟漆画</h2><span id="chapter-count"></span></div>
+      <div class="stage">
+        <ol id="feathers" class="feathers" aria-label="本章羽片"></ol>
+      </div>
+    </section>
+
+    <section class="paper" aria-labelledby="paper-title">
+      <header class="paper-head">
+        <div><p id="progress"></p><h2 id="paper-title">修补英文句子</h2></div>
+        <span class="motif vignette" id="vignette" aria-hidden="true"></span>
+      </header>
+      <p id="sentence" class="sentence" lang="en"></p>
+      <div id="choices" class="choices"></div>
+      <div class="helpers">
+        <button type="button" id="read">读句子</button>
+        <button type="button" id="meaning" aria-expanded="false" aria-controls="translation">看句意</button>
+        <button type="button" id="hint" aria-expanded="false" aria-controls="rule">规则提示</button>
+      </div>
+      <p id="translation" class="help" hidden></p>
+      <p id="rule" class="help" hidden></p>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <div class="footer-actions">
+        <button type="button" id="reset" class="reset">清空</button>
+        <button type="button" id="submit" class="submit">点亮羽片</button>
+      </div>
+      <button type="button" id="review" class="review" hidden></button>
+    </section>
+  </div>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <header class="dialog-head"><h2 id="dialog-title">金羽图卷</h2><form method="dialog"><button type="submit">关闭</button></form></header>
+  <p id="album-status"></p><div id="album-cards"></div>
+</dialog>
+</body>
+</html>
