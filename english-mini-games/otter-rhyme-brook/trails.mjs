@@ -1,4 +1,4 @@
-import { count, questionFor, shuffleOptions } from './words.mjs';
+import { count, questionFor, shuffleOptions } from './words.mjs?v=2.1';
 
 const listening = [
   [['cap', 'cup', 'cut'], ['map', 'mop', 'mat']],

@@ -1,4 +1,4 @@
-import { trails, lessonFor } from './trails.mjs';
+import { trails, lessonFor } from './trails.mjs?v=2.1';
 import { playWords, stopWords } from './audio.mjs';
 
 const byId = id => document.getElementById(id);
