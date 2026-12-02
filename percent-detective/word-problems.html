@@ -8,8 +8,11 @@
   <title>应用题练习 · 百分数侦探社</title>
   <link rel="stylesheet" href="./game.css?v=student">
   <link rel="stylesheet" href="./word-problems.css?v=1">
+  <link rel="stylesheet" href="./word-diagrams.css?v=1">
   <script src="./word-bank.js?v=2" defer></script>
-  <script src="./word-problems.js?v=2" defer></script>
+  <script src="./word-diagrams.js?v=1" defer></script>
+  <script src="./word-diagram-view.js?v=1" defer></script>
+  <script src="./word-problems.js?v=3" defer></script>
 </head>
 <body class="wp-page">
   <main class="game">
@@ -43,6 +46,22 @@
           <div class="wp-chart-bars" id="wp-chart-bars" aria-hidden="true"></div>
           <ul class="wp-chart-key" id="wp-chart-key"></ul>
         </figure>
+
+        <details class="wpd" id="wp-diagram" hidden>
+          <summary>看分步图解</summary>
+          <div class="wpd-panel">
+            <div class="wpd-controls">
+              <button class="outline" type="button" id="wp-diagram-prev">上一步</button>
+              <span id="wp-diagram-count"></span>
+              <button class="primary" type="button" id="wp-diagram-next">下一步</button>
+            </div>
+            <div class="wpd-figure" id="wp-diagram-figure"></div>
+            <div class="wpd-explanation" role="status">
+              <h3 id="wp-diagram-title"></h3>
+              <p id="wp-diagram-note"></p>
+            </div>
+          </div>
+        </details>
 
         <ol class="wp-steps" id="wp-steps" aria-label="解题步骤"></ol>
         <section id="wp-work" aria-labelledby="wp-prompt">

@@ -221,6 +221,7 @@ function render() {
   element("title").textContent = problem.title;
   element("story").textContent = problem.story;
   renderChart(problem.data);
+  diagramUI.show(problem.id);
   renderSteps(problem, attempt.position);
   renderMenu();
 
@@ -264,6 +265,7 @@ element("hint").addEventListener("click", () => {
 
 element("replay").addEventListener("click", () => {
   progress.attempts[progress.active] = emptyAttempt();
+  diagramUI.reset();
   saveProgress();
   render();
   element("title").focus();
@@ -279,6 +281,14 @@ document.addEventListener("keydown", event => {
   if (!["1", "2", "3"].includes(event.key)) return;
   event.preventDefault();
   choose(Number(event.key) - 1);
+});
+
+const diagramUI = createDiagramView(() => {
+  const attempt = currentAttempt();
+  if (!completed(activeProblem()) && !attempt.assisted) {
+    attempt.assisted = true;
+    saveProgress();
+  }
 });
 
 buildMenu();
