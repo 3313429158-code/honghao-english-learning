@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c172a">
+  <meta name="description" content="扫描星舰货舱，数清补给后自己写英文报告。四段任务练 There is、There are 和否定式。">
+  <title>星舰清点站 · 英语写句子游戏</title>
+  <link rel="stylesheet" href="starship.css">
+  <script src="missions.js" defer></script>
+  <script src="cargo-art.js" defer></script>
+  <script src="starship.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-line">
+      <a href="../" class="back" aria-label="返回小游戏合集"><span class="insignia" aria-hidden="true">✦</span> 英语小游戏</a>
+      <nav aria-label="任务导航">
+        <button type="button" class="outline" id="review">回练 <span id="review-count">0</span></button>
+        <button type="button" class="outline" id="chapters">航段目录</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="bridge">
+      <img id="bridge-art" width="1200" height="800" src="assets/orbit-cargo.webp" alt="" fetchpriority="high">
+      <div class="bridge-copy">
+        <h1>星舰清点站</h1>
+        <p>扫描货舱，写英文报告。</p>
+      </div>
+      <div class="flight-progress" aria-label="航段通过进度">
+        <span id="flight-label">已通过 0/4 个航段</span>
+        <div id="flight-bars"></div>
+      </div>
+    </header>
+
+    <section class="cargo-deck" aria-labelledby="flight-title">
+      <header class="deck-head">
+        <div><p class="lesson" id="lesson"></p><h2 id="flight-title"></h2></div>
+        <span class="mission-number" id="mission-number"></span>
+      </header>
+      <p class="lead" id="mission-lead"></p>
+      <div class="bays" id="bays"></div>
+      <p class="visually-hidden" id="scan-announcement" role="status"></p>
+    </section>
+
+    <section class="terminal" aria-labelledby="report-title">
+      <header class="terminal-head">
+        <div><h2 id="report-title">提交货舱报告</h2><p id="report-instruction">每个目标货位写一句英文。</p></div>
+        <button type="button" class="outline hint-button" id="hint" aria-expanded="false" aria-controls="hint-text">句型提示</button>
+      </header>
+      <p class="hint-text" id="hint-text" hidden></p>
+      <form id="report-form">
+        <div id="report-fields"></div>
+        <div class="terminal-actions">
+          <p id="result" class="result" role="status">先扫描带黄线的目标货位。</p>
+          <button type="submit" id="send" class="primary">发送报告 <span aria-hidden="true">↗</span></button>
+          <button type="button" id="next" class="primary" hidden>下一单 <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <dialog id="directory" aria-labelledby="directory-title">
+    <div class="dialog-head">
+      <div><h2 id="directory-title">航段目录</h2><p id="directory-caption"></p></div>
+      <button class="outline dialog-close" type="button" id="close-directory" aria-label="关闭目录">×</button>
+    </div>
+    <div id="directory-items"></div>
+  </dialog>
+  <noscript>开启浏览器的 JavaScript 后即可扫描货舱并写报告。</noscript>
+</body>
+</html>
