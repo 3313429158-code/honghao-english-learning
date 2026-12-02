@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#e9f6dd">
-<meta name="description" content="读小故事，选结尾和英文连词，帮小旅人搭桥拾起星石。">
+<meta name="description" content="五章 60 道连词练习，读故事、补对话、修错句、连双空，还有 60 道换情境回练。">
 <title>星石河连桥 · 英语连词游戏</title>
 <style>
 :root{--ink:#352940;--green:#245c4f;--mint:#d9efcf;--ivory:#fff9e3;--paper:#fbf3e8;--pink:#f0bdd5;--violet:#624179;--purple:#a97ec1;--muted:#5d4e63;color:var(--ink);background:#edf4de;font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -25,6 +25,8 @@ header{background:#e4f0d7;border-bottom:1.5px solid #6f8180}
 .primary{border-color:#503367;background:var(--violet);color:white;box-shadow:0 3px #422c57;padding-inline:17px}
 .primary:hover:not(:disabled){background:#543264}
 .title{padding-block:22px 14px}
+.title-row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.title-row .btn{flex:none}
 .title p{color:#6c4a78;font:900 13px/1.2 Georgia,serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:4px}
 h1{font-size:clamp(36px,5vw,64px);line-height:1.1;letter-spacing:.025em;font-weight:950}
 h2{font-size:20px;line-height:1.2;font-weight:880}
@@ -56,7 +58,7 @@ h2{font-size:20px;line-height:1.2;font-weight:880}
 .ticks{display:grid;grid-template-columns:repeat(var(--length,12),minmax(0,1fr));gap:3px;margin:7px 0 5px}
 .ticks span{height:4px;border-radius:4px;background:#ded0dd}
 .ticks .lit{background:#80639d}
-.scene{font:800 clamp(20px,2.1vw,26px)/1.22 Georgia,serif;margin:7px 0 5px;overflow-wrap:anywhere}
+.scene{font:800 clamp(20px,2.1vw,26px)/1.22 Georgia,serif;margin:7px 0 5px;overflow-wrap:anywhere;white-space:pre-line}
 .scene[lang="zh-CN"]{font:800 19px/1.37 system-ui,sans-serif}
 .goal{font-size:14px;font-weight:780;color:var(--green);line-height:1.28;padding:5px 7px;border-left:3px solid #78a387;background:#e9f2de;margin:4px 0}
 .toolbar .btn{background:none;border-color:transparent;color:#5f3b73;font-size:14px;padding-inline:6px}
@@ -68,7 +70,10 @@ h2{font-size:20px;line-height:1.2;font-weight:880}
 .line .blank{color:#735687}
 .group{border:0;min-width:0;margin:0;padding:0}
 .group legend{font-size:14px;font-weight:850;color:#553b62;margin-bottom:4px}
-.words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-bottom:9px}
+.words{display:grid;grid-template-columns:repeat(var(--word-count,4),minmax(0,1fr));gap:5px;margin-bottom:9px}
+.slots{display:flex;gap:6px;margin:0 0 8px}
+.slots .btn{flex:1;min-width:0;font-size:14px}
+.slots [aria-pressed="true"]{background:#e2efd7;border-color:#57866a}
 .choice{min-height:44px;background:#fff8df;border:1.25px solid #997daf;border-radius:8px;padding:5px 8px;text-align:left;font:800 16px/1.16 Georgia,serif;overflow-wrap:anywhere}
 .choice:disabled{opacity:.78}
 .choice:hover:not(:disabled){background:#f0e4cf}
@@ -86,6 +91,11 @@ h2{font-size:20px;line-height:1.2;font-weight:880}
 dialog{width:min(540px,calc(100% - 26px));max-height:calc(100% - 26px);padding:16px;border:1.5px solid #836399;border-radius:15px;background:var(--paper);color:var(--ink);box-shadow:5px 5px #71508270}
 dialog::backdrop{background:#30273ca6}
 .album-head{margin-bottom:8px}
+.album-control{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;color:var(--muted);font-size:14px;font-weight:780}
+.album-control select{min-height:44px;padding:5px 10px;border:1px solid #9c83aa;border-radius:7px;background:var(--ivory);font:inherit;color:var(--ink)}
+.routes{display:grid;gap:6px;margin:9px 0}
+.routes .btn{justify-content:space-between;gap:10px;text-align:left}
+.routes .btn span:last-child{font-size:13px;color:var(--muted);white-space:nowrap}
 .stones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}
 .stone{min-height:54px;border:1px solid #a07c9a;border-radius:11px;padding:4px;background:#f4e4e9;font-size:14px;font-weight:850}
 .stone[aria-pressed="true"]{background:#f6e2aa}
@@ -111,9 +121,9 @@ dialog::backdrop{background:#30273ca6}
 </style>
 </head>
 <body>
-<header><div class="shell nav"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span>星石河探险</div><div><button class="btn" id="sound" type="button" aria-pressed="true">音效开</button> <button class="btn" id="album-open" type="button">星石册 <span id="album-count">0/12</span></button></div></div></header>
+<header><div class="shell nav"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span>星石河探险</div><div><button class="btn" id="sound" type="button" aria-pressed="true">音效开</button> <button class="btn" id="album-open" type="button">星石册 <span id="album-count">0/60</span></button></div></div></header>
 <main class="shell">
-  <div class="title"><p lang="en">Bridge Over Star River</p><h1>星石河连桥</h1></div>
+  <div class="title"><p lang="en">Bridge Over Star River</p><div class="title-row"><h1>星石河连桥</h1><button class="btn" id="routes-open" type="button">选章节</button></div></div>
   <div class="game">
     <section class="stage-wrap" aria-label="星石河">
       <div class="stage" id="stage">
@@ -139,14 +149,15 @@ dialog::backdrop{background:#30273ca6}
       <div id="play">
         <h2>把句子连起来</h2>
         <p class="line" id="line" lang="en"></p>
+        <div class="slots" id="slots" aria-label="选择要填的空" hidden><button class="btn" id="slot-one" type="button" aria-pressed="true">第一空</button><button class="btn" id="slot-two" type="button" aria-pressed="false">第二空</button></div>
         <fieldset class="group"><legend>选连词</legend><div class="words" id="words"></div></fieldset>
-        <fieldset class="group"><legend>选后半句</legend><div class="endings" id="endings"></div></fieldset>
+        <fieldset class="group" id="ending-group"><legend>选后半句</legend><div class="endings" id="endings"></div></fieldset>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
         <div class="submit"><button class="btn" id="clear" type="button">重选</button><button class="btn primary" id="check" type="button">试着过桥</button></div>
       </div>
       <div class="finish" id="finish" hidden>
         <h2 id="finish-title">星石都收齐啦！</h2><div class="stats" id="stats"></div>
-        <div class="end-actions"><button class="btn" id="restart" type="button">再走一轮</button><button class="btn primary" id="review" type="button">回练待巩固</button></div>
+        <div class="end-actions"><button class="btn" id="restart" type="button">从第一章开始</button><button class="btn" id="finish-routes" type="button">选下一章</button><button class="btn primary" id="review" type="button">回练待巩固</button></div>
       </div>
       <p class="note" id="save-note" role="status" hidden>当前浏览器无法保存进度，可以继续玩。</p>
     </section>
@@ -154,7 +165,13 @@ dialog::backdrop{background:#30273ca6}
 </main>
 <dialog id="album" aria-labelledby="album-title">
   <div class="album-head"><h2 id="album-title">星石册</h2><button class="btn" id="album-close" type="button">关闭</button></div>
-  <p class="note" id="album-copy"></p><div class="stones" id="stones"></div><p class="saved" id="saved" lang="en" hidden></p>
+  <p class="note" id="album-copy"></p><label class="album-control">查看章节 <select id="album-chapter"></select></label><div class="stones" id="stones"></div><p class="saved" id="saved" lang="en" hidden></p>
+</dialog>
+<dialog id="routes-dialog" aria-labelledby="routes-title">
+  <div class="album-head"><h2 id="routes-title">选章节</h2><button class="btn" id="routes-close" type="button">关闭</button></div>
+  <p class="note">每章 12 关。再进未完成的章节，会从还没过的第一关练起。</p>
+  <div class="routes" id="routes"></div>
+  <button class="btn primary" id="routes-review" type="button">回练待巩固</button>
 </dialog>
 <script>
 'use strict';
@@ -165,7 +182,7 @@ const relations={
   and:{goal:'补上一件同一幕发生的事',note:'and 可以把两件并列的事连起来。'}
 };
 const kinds=Object.keys(relations);
-const chapters=['原因和结果','转折与补充','混合连桥'];
+const chapters=['故事接句','连词辨析','短对话','错句修复','双空剧情'];
 const main=[
  ['because','Rain tapped on the leaves. Fern opened her little umbrella.','雨点打在树叶上。小蕨撑开了小伞。','Fern opened her umbrella','it was raining','the wind had stopped','the sky was clear'],
  ['so','A yellow stone lit up the path. Now Moss could see the next step.','黄星石照亮了小路，小苔终于看清下一步踩哪儿。','The stone lit up the path','Moss could see the next step','Moss could not see the path','the stone went dark'],
@@ -194,45 +211,229 @@ const alternate=[
  ['but','Moss thought the basket was empty. A tiny frog jumped out.','小苔以为篮子是空的，一只小青蛙却跳了出来。','Moss thought the basket was empty','a tiny frog jumped out','there really was nothing in it','he was right about the empty basket'],
  ['and','Fern put a green bead in a box. Moss added a red bead.','小蕨把绿珠子放进盒子，小苔接着放了红珠子。','Fern put a green bead in the box','Moss added a red bead','Moss emptied the box at once','Fern never touched a bead']
 ];
+const pickGoals={
+  because:'用连词说明原因。',
+  so:'用连词接出结果。',
+  but:'用连词说清反差或阻碍。',
+  and:'用连词补上一件并列的事。'
+};
+
+const reasonPairs=[
+  ['The path was slippery','Fern walked more slowly','小路很滑，小蕨放慢了脚步。','The steps were icy','Moss held the rail','台阶结冰了，小苔扶住了栏杆。'],
+  ['The wind was strong','Moss held his hat with both hands','风很大，小苔用双手按住帽子。','It started to rain','Fern put her notebook in her bag','开始下雨了，小蕨把笔记本放进包里。'],
+  ['The library was closing','we borrowed our books quickly','图书馆快关门了，我们赶紧借好了书。','The bus was about to leave','we hurried to the stop','公交车快开了，我们赶紧朝车站走。']
+];
+
+const detailPairs=[
+  ['The bag looked small','it looked light too','it held six big books','包看起来很小，也很轻。','包看起来很小，却装了六本大书。',
+   'The box looked light','it looked small too','it was too heavy to lift','盒子看起来很轻，也很小。','盒子看起来很轻，实际上重得搬不动。'],
+  ['I wanted to play outside','I wanted my friends to join me','rain was pouring down','我想去外面玩，也想请朋友一起。','我想去外面玩，可外面在下大雨。',
+   'I wanted to go to the park','I wanted to take my kite','the park was closed','我想去公园，也想带上风筝。','我想去公园，可是公园关门了。'],
+  ['The soup smelled good','it tasted good too','it was much too salty','汤闻起来香，喝起来也好喝。','汤闻起来香，可喝起来太咸。',
+   'The cake looked lovely','it smelled wonderful too','it was still raw in the middle','蛋糕看起来漂亮，闻起来也香。','蛋糕看起来漂亮，可中间还是生的。']
+];
+
+const dialogues=[
+ {word:'because',
+  primary:['Moss: Why did you close the window?\nFern: The rain was coming in.','小苔问为什么关窗。小蕨说雨飘进来了。','Fern closed the window','the rain was coming in','she wanted more rain to come in','the snow had melted'],
+  review:['Pip: Why did you move the chair?\nNina: It was blocking the door.','皮普问为什么搬椅子。妮娜说它挡住了门。','Nina moved the chair','it was blocking the door','it was behind the sofa','the door was already clear']},
+ {word:'so',
+  primary:['Leo: Our water bottle is empty.\nNina: I’ll fill it at the fountain.','水瓶空了，妮娜要去饮水处装水。','The bottle was empty','Nina decided to fill it','they left it at home','Leo asked for less water'],
+  review:['Fern: I can’t read this sign in the dark.\nMoss: I’ll turn on my light.','天黑看不清路牌，小苔要开灯。','Fern could not read the sign','Moss offered to turn on his light','Moss turned off the only light','Fern did not need any help']},
+ {word:'but',
+  primary:['Moss: Can we take the short path?\nFern: I hoped so. A tree has fallen across it.','小苔想走近路，小蕨说有棵树倒在路上。','They wanted to take the short path','a fallen tree blocked it','the path was clear','they took it without any trouble'],
+  review:['Nina: Can we borrow the boat?\nLeo: I asked, but its owner is using it.','妮娜想借船，利奥说船主正在用。','They wanted to borrow the boat','its owner was using it','the owner lent it to them at once','nobody was using it']},
+ {word:'and',
+  primary:['Fern: I’ll carry the map.\nMoss: I’ll carry the water.','小蕨带地图，小苔带水。','Fern will carry the map','Moss will carry the water','they will leave the water behind','Moss will carry nothing'],
+  review:['Nina: I can make the signs.\nLeo: I can put them up.','妮娜做标牌，利奥挂起来。','Nina will make the signs','Leo will put them up','Leo will take the signs down','no one will help with the signs']},
+ {word:'because',
+  primary:['Fern: Why did you take your shoes off?\nMoss: I didn’t want to get them wet.','小蕨问为什么脱鞋。小苔不想把鞋弄湿。','Moss took off his shoes','he wanted to keep them dry','the shoes were already lost','he wanted to get them wet'],
+  review:['Nina: Why did you bring a second bag?\nLeo: The first one had a hole.','妮娜问为什么带第二个包。利奥说第一个包有洞。','Leo brought a second bag','the first one had a hole','the first one was brand new','he had lost both bags']},
+ {word:'so',
+  primary:['Nina: This box is too heavy for me.\nLeo: Let’s carry it together.','盒子太重，利奥提议两个人一起抬。','The box was too heavy for Nina','they decided to carry it together','Nina carried it alone easily','Leo put more books in it'],
+  review:['Moss: The shelf is too high for me.\nFern: I’ll get the step stool.','架子太高，小蕨要去拿小凳子。','Moss could not reach the shelf','Fern offered to get a step stool','Moss put the shelf even higher','Fern said he did not need help']},
+ {word:'but',
+  primary:['Leo: I brought the picture for the wall.\nNina: Oh! The frame is too small.','利奥带了画来挂，妮娜发现画框太小。','Leo brought the picture','the frame was too small for it','the frame was just the right size','they hung it up immediately'],
+  review:['Fern: I thought the berries would be sweet.\nMoss: Try one. They’re quite sour.','小蕨以为浆果是甜的，小苔说其实很酸。','Fern expected sweet berries','they were quite sour','they were as sweet as she expected','they tasted just like honey']},
+ {word:'and',
+  primary:['Moss: I saw a heron by the river.\nFern: I saw a frog on a rock.','小苔看见一只鹭鸟，小蕨看见一只青蛙。','Moss saw a heron','Fern saw a frog','Fern did not see any animals','both travelers stayed indoors'],
+  review:['Nina: I found a shell by the lake.\nLeo: I found a feather near the reeds.','妮娜在湖边找到贝壳，利奥在芦苇边找到羽毛。','Nina found a shell','Leo found a feather','Leo found nothing','Nina never went to the lake']},
+ {word:'because',
+  primary:['Moss: Why are you walking so slowly?\nFern: There are tiny frogs on the path.','小蕨走得很慢，因为路上有小青蛙。','Fern walked slowly','there were tiny frogs on the path','she wanted to finish first','the path was empty'],
+  review:['Leo: Why did you speak so quietly?\nNina: The baby was sleeping.','妮娜说话很轻，因为宝宝正在睡觉。','Nina spoke quietly','the baby was sleeping','the music was too loud','the baby was playing outside']},
+ {word:'so',
+  primary:['Fern: We’ve run out of paper.\nMoss: Let’s use the backs of these old sheets.','纸用完了，小苔提议用旧纸背面。','They had run out of paper','they decided to use the backs of old sheets','they threw away every old sheet','they bought a new notebook immediately'],
+  review:['Nina: We forgot the picnic blanket.\nLeo: We can sit on that bench.','忘带野餐垫了，利奥提议坐长凳。','They forgot the blanket','they decided to sit on a bench','they sat on the blanket','they went to buy a big rug']},
+ {word:'but',
+  primary:['Nina: I wrote my name on the bottle.\nLeo: The rain washed it off.','妮娜写了名字，但雨把字淋掉了。','Nina wrote her name on the bottle','the rain washed it off','her name was still easy to read','the label stayed dry'],
+  review:['Fern: I set an alarm for six.\nMoss: It didn’t go off this morning.','小蕨定了六点的闹钟，可早上没响。','Fern set an alarm for six','it did not go off','it rang at exactly six','everyone heard it ring']},
+ {word:'and',
+  primary:['Fern: The bridge is finally ready.\nMoss: I put a flag on each side.','桥搭好了，小苔在两边各放了一面旗。','The bridge was ready','Moss put a flag on each side','there was no bridge to cross','Moss took away both flags'],
+  review:['Nina: The team has washed the picnic table.\nLeo: I’ve put out the cups.','大家洗好了野餐桌，利奥把杯子摆了出来。','The team washed the picnic table','Leo put out the cups','the table was still dirty','Leo forgot the cups']}
+];
+
+const repairs=[
+ ['because','so','I wore my boots','the ground was wet','湿地面是我穿靴子的原因。','Moss wore a scarf','the wind was cold','冷风是小苔戴围巾的原因。'],
+ ['so','because','The bus was late','we waited ten more minutes','公交车晚点在先，我们多等十分钟在后。','The path was muddy','we took a different route','小路泥泞在先，我们改道在后。'],
+ ['but','and','I tried to open the jar','the lid would not move','我想开罐子，但遇到了阻碍。','I turned the key','the door stayed shut','转动钥匙后，门却没打开。'],
+ ['and','but','Nina brought some apples','Leo brought some pears','两个人分别带了水果，没有意外或阻碍。','Fern packed the cups','Moss packed the plates','两个人各带一件野餐用具，补充同一件事。'],
+ ['because','so','We sat under the tree','it was hot in the sun','太阳底下很热，解释了我们为什么坐在树下。','We stayed inside','it was raining hard','外面下大雨，解释了我们为什么待在屋里。'],
+ ['so','because','The lamp went out','Moss got a fresh battery','灯灭在先，小苔去拿电池在后。','Nina found a hole in the bag','she fetched a new one','先发现袋子破了，才去拿新的。'],
+ ['but','and','We followed the signs','we still got lost','看了路标却迷路，结果出乎意料。','I put the cup on the table','it still fell off','放在桌上本以为稳了，却还是掉下去。'],
+ ['and','but','Fern swept the floor','Moss wiped the table','同一次打扫中的两件事，并列补充。','Nina wrote the cards','Leo drew the pictures','同一次制作中的分工，并列补充。'],
+ ['because','so','Fern put down her book','her friend needed help','朋友需要帮忙，是放下书的原因。','Leo lent Nina his pencil','she had lost hers','妮娜丢了自己的铅笔，是利奥借给她的原因。'],
+ ['so','because','The gate was open','the goats ran out','大门打开在先，山羊跑出去在后。','The boat was untied','it drifted down the river','船没系好在先，顺河漂走在后。'],
+ ['but','and','The mountain looked close','the walk took two hours','山看着近，走过去却花了两小时。','The math problem looked simple','it took a long time to solve','题目看起来简单，可解起来很费时间。'],
+ ['and','but','Moss collected leaves','Fern collected seeds','两个人做了两件并列的采集工作。','Leo checked the list','Nina counted the cups','两个人并列补充准备野餐的分工。']
+];
+
+const doubles=[
+ {words:['because','but'],goal:'先交代原因，再写出意外。',
+  primary:['Moss took a light into the dark cave. He found out it did not work.','小苔因为洞里暗带了灯进去，可灯没亮。','Moss took a light','the cave was dark','the light did not work'],
+  review:['Fern brought an umbrella for the rain. On the way, it broke.','小蕨因为下雨带了伞，可伞半路坏了。','Fern brought an umbrella','it was raining','the umbrella broke on the way']},
+ {words:['so','and'],goal:'先接上结果，再补一件并列的行动。',
+  primary:['The path was muddy. Fern put on boots. Moss rolled up his trousers.','路很泥泞，小蕨穿上靴子，小苔也卷起裤腿。','The path was muddy','Fern put on her boots','Moss rolled up his trousers'],
+  review:['It began to snow. Nina put on gloves. Leo put on a warm hat.','开始下雪，妮娜戴了手套，利奥也戴上暖帽。','It began to snow','Nina put on her gloves','Leo put on a warm hat']},
+ {words:['but','so'],goal:'先写遇到的阻碍，再写因此采取的办法。',
+  primary:['A fallen branch blocked the short path. The travelers hoped to take it. They had to take a different path.','想走近路，可树枝挡住了路，于是选择改道。','They wanted to take the short path','a branch blocked it','they took a different path'],
+  review:['The lift was broken. Nina planned to use it. She took the stairs instead.','妮娜想坐电梯，可电梯坏了，只好走楼梯。','Nina planned to use the lift','it was broken','she took the stairs']},
+ {words:['and','because'],goal:'先补充同一场景里的另一件事，再写原因。',
+  primary:['Everyone was hungry. Fern made soup. Moss cut the bread.','大家都饿了，小蕨煮汤，小苔切面包。','Fern made soup','Moss cut the bread','everyone was hungry'],
+  review:['The town needed more signs. Nina made a sign. Leo painted one too.','小镇需要更多标牌，妮娜做了一块，利奥也画了一块。','Nina made a sign','Leo painted one too','the town needed more signs']},
+ {words:['because','and'],goal:'先解释原因，再补充同时发生的一件事。',
+  primary:['The wind felt cold. Nina buttoned her coat. Leo pulled up his hood.','因为风冷，妮娜扣好外套，利奥也拉起帽子。','Nina buttoned her coat','the wind felt cold','Leo pulled up his hood'],
+  review:['The sun felt hot. Fern opened her umbrella. Moss put on his cap.','因为太阳晒，小蕨打伞，小苔也戴了帽子。','Fern opened her umbrella','the sun felt hot','Moss put on his cap']},
+ {words:['so','but'],goal:'先接上结果，再说明结果里的意外。',
+  primary:['The doorbell rang. Moss opened the door. There was no one outside.','门铃响了，小苔开门，门外却没有人。','The doorbell rang','Moss opened the door','there was nobody outside'],
+  review:['Nina heard a splash. She looked into the water. She could not see anything.','妮娜听见水响，朝水里看，却什么也没看到。','Nina heard a splash','she looked into the water','she could not see anything']},
+ {words:['and','but'],goal:'先补充一件并列的事，再写意外。',
+  primary:['Fern brought a map. Moss brought water. They forgot the key.','小蕨带了地图，小苔带了水，可两人忘了钥匙。','Fern brought a map','Moss brought water','they forgot the key'],
+  review:['Leo packed the plates. Nina packed the cups. They left the spoons at home.','利奥装好盘子，妮娜装好杯子，可勺子落在家里。','Leo packed the plates','Nina packed the cups','they left the spoons at home']},
+ {words:['but','because'],goal:'先交代阻碍，再解释它为什么发生。',
+  primary:['The track was wet. Fern wanted to light a fire. The twigs were soaked by rain.','小蕨想生火，可树枝是湿的，因为下过雨。','Fern wanted to light a fire','the twigs were wet','it had rained'],
+  review:['Moss wanted to read a notice. The letters were hard to see after the rain washed away the ink.','小苔想读通知，可字很难看清，因为墨水被雨冲走了。','Moss tried to read the notice','the letters were hard to see','the rain had washed away the ink']},
+ {words:['because','but'],goal:'先解释为什么，再写转折。',
+  primary:['It was getting dark. Leo switched the lamp on. The bulb did not light up.','天黑了，利奥开灯，可灯泡不亮。','Leo switched on the lamp','it was getting dark','the bulb did not light up'],
+  review:['It was getting hot. Nina started the fan. The fan made no breeze.','天热了，妮娜开风扇，可风扇没吹出风。','Nina switched on the fan','it was getting hot','the fan made no breeze']},
+ {words:['and','so'],goal:'先补充第二条线索，再说因此做了什么。',
+  primary:['The sky grew dark. The wind got stronger. Fern took shelter under a roof.','天色暗了，风也变大，于是小蕨去屋檐下避风。','The sky grew dark','the wind got stronger','Fern took shelter under a roof'],
+  review:['The floor was wet. The mat moved when Leo touched it. He put up a warning sign.','地滑，脚垫也会动，于是利奥放了提示牌。','The floor was wet','the mat was loose','Leo put up a warning sign']},
+ {words:['so','but'],goal:'先写因此做的尝试，再写尝试遇到的阻碍。',
+  primary:['Moss needed a cup. He looked in the bag. The bag only held a spoon.','小苔需要杯子，于是去包里找，可包里只有勺子。','Moss needed a cup','he looked in his bag','he found only a spoon'],
+  review:['Fern needed a piece of paper. She opened the drawer. The drawer was empty.','小蕨需要纸，就打开抽屉，可里面是空的。','Fern needed a piece of paper','she opened the drawer','it was empty']},
+ {words:['but','so'],goal:'先写计划遇到的阻碍，再交代解决办法。',
+  primary:['The wind was too weak. Nina wanted to fly her kite. She chose to play a ball game instead.','妮娜想放风筝，可风不够大，于是改玩球。','Nina wanted to fly her kite','the wind was too weak','she chose to play a ball game instead'],
+  review:['The river path was closed. Leo wanted to walk along it. He followed the street instead.','利奥想走河边小路，可小路关闭了，于是沿街走。','Leo wanted to walk by the river','the river path was closed','he followed the street instead']}
+];
+
+const lowerStart=value=>value.replace(/^[A-Z](?=[a-z])/,letter=>letter.toLowerCase());
+function capitalize(value){return value.charAt(0).toUpperCase()+value.slice(1);}
+function clause(value){return /^(?:Fern|Moss|Nina|Leo|I)\b/.test(value)?value:lowerStart(value);}
+function storyLesson([word,story,hint,stem,...choices]){
+  return {type:'join',words:[word],story,hint,stem,choices,goal:pickGoals[word]};
+}
+function contrastLesson(mode,args){
+  let stem,ending,word,hint;
+  if(mode==='because'||mode==='so'){
+    const [cause,effect,zh]=args;
+    [stem,ending]=mode==='because'?[effect,clause(cause)]:[cause,clause(effect)];
+    word=mode;hint=zh;
+  }else{
+    [stem,ending,word,hint]=args;
+  }
+  return {type:'link',words:[word],pool:word==='and'||word==='but'?['and','but']:['because','so'],
+    story:'Read both ideas and choose the best link.',hint,stem:capitalize(stem),tail:ending,
+    goal:word==='and'?'让后半句补充另一件事。':word==='but'?'让后半句说出反差。':'想一想，前后哪一件是原因，哪一件是结果？'};
+}
+function repairLesson(word,wrong,args){
+  const [stem,tail,hint]=args;
+  const goal=word==='but'?'换一个能点出意外或阻碍的连词。':word==='and'?'换一个能补充同一场景另一件事的连词。':'换一个能说清前后因果方向的连词。';
+  return {type:'fix',words:[word],story:combine(stem,wrong,tail)+'.',hint,stem,tail,goal};
+}
+function doubleLesson(words,goal,args){
+  const [story,hint,stem,middle,tail]=args;
+  return {type:'double',words,story,hint,stem,middle,tail,goal};
+}
+function contrastBank(offset){
+  return [
+    ...reasonPairs.flatMap(pair=>['because','so'].map(mode=>contrastLesson(mode,pair.slice(offset?3:0,offset?6:3)))),
+    ...detailPairs.flatMap(pair=>{
+      const [stem,along,unexpected,zhAlong,zhUnexpected]=pair.slice(offset?5:0,offset?10:5);
+      return [contrastLesson('and',[stem,along,'and',zhAlong]),contrastLesson('but',[stem,unexpected,'but',zhUnexpected])];
+    })
+  ];
+}
+function curriculum(isReview){
+  const era=isReview?'review':'primary';
+  return [
+    ...(isReview?alternate:main).map(storyLesson),
+    ...contrastBank(isReview),
+    ...dialogues.map(item=>storyLesson([item.word,...item[era]])),
+    ...repairs.map(([word,wrong,...items])=>repairLesson(word,wrong,items.slice(isReview?3:0,isReview?6:3))),
+    ...doubles.map(item=>doubleLesson(item.words,item.goal,item[era]))
+  ];
+}
+
+
+const courses={main:curriculum(false),review:curriculum(true)};
+const count=courses.main.length;
+const chapterSize=12;
 const key='star-river-bridges-v1';
-const validId=id=>Number.isInteger(id)&&id>=0&&id<main.length;
-const endings=[0,1,2];
+const validId=id=>Number.isInteger(id)&&id>=0&&id<count;
+const chapterOf=id=>Math.floor(id/chapterSize);
+const allEndings=[0,1,2];
 const byId=id=>document.getElementById(id);
-const ids='stage bridge bridge-stone walker chapter progress ticks story-title scene goal toolbar read slow hint-toggle hint voice-note play line words endings feedback clear check finish finish-title stats restart review save-note sound album-open album-count album album-close album-copy stones saved';
+const ids='stage bridge bridge-stone walker chapter progress ticks story-title scene goal toolbar read slow hint-toggle hint voice-note play line words slots slot-one slot-two ending-group endings feedback clear check finish finish-title stats restart review save-note sound album-open album-count album album-close album-copy album-chapter stones saved routes-open routes-dialog routes routes-close routes-review finish-routes';
 const ui=Object.fromEntries(ids.split(' ').map(id=>[id,byId(id)]));
 const wordButtons={};
 const endingButtons=[];
 
-function task(turn) {
-  const [word,story,hint,stem,...choices]=(turn.review?alternate:main)[turn.id];
-  return {word,story,hint,stem,choices};
-}
+function task(turn) {return courses[turn.review?'review':'main'][turn.id];}
 function randomOrder() {
-  const remaining=[...endings],order=[];
+  const remaining=[...allEndings],order=[];
   while(remaining.length)order.push(...remaining.splice(Math.floor(Math.random()*remaining.length),1));
   return order;
 }
 function turnFor(id,review=false) {
-  return {id,review,order:randomOrder(),word:'',ending:null,assisted:false,solved:false};
+  return {id,review,order:randomOrder(),word:'',word2:'',slot:0,ending:null,assisted:false,solved:false};
 }
-function sentence(t,word,end) {
-  return t.stem+(word==='because'?' ':', ')+word+' '+t.choices[end]+'.';
+function combine(stem,word,ending) {
+  return stem+(word==='because'?' ':', ')+word+' '+ending;
+}
+function sentence(lesson) {
+  const end=lesson.type==='join'?lesson.choices[0]:lesson.type==='double'?lesson.middle:lesson.tail;
+  const first=combine(lesson.stem,lesson.words[0],end);
+  return (lesson.type==='double'?combine(first,lesson.words[1],lesson.tail):first)+'.';
 }
 function unique(list) {return Array.isArray(list)?[...new Set(list.filter(validId))]:[];}
+function ready(turn,lesson) {
+  return Boolean(turn.word&&(lesson.type!=='double'||turn.word2)&&(lesson.type!=='join'||turn.ending!==null));
+}
+function correct(turn,lesson) {
+  return turn.word===lesson.words[0]&&(lesson.type!=='double'||turn.word2===lesson.words[1])&&
+    (lesson.type!=='join'||turn.ending===0);
+}
+function permitted(lesson,word) {
+  return !word||(lesson.pool||kinds).includes(word);
+}
 
 function load() {
-  const base={mode:'main',index:0,deck:[],turn:turnFor(0),completed:[],pending:[],mastered:[],sound:true};
+  const base={version:2,mode:'main',index:0,deck:[],turn:turnFor(0),completed:[],pending:[],mastered:[],sound:true};
   try {
     const found=JSON.parse(localStorage.getItem(key));
-    if(!found||!['main','review'].includes(found.mode)||!Array.isArray(found.deck)||!found.deck.every(validId)||
-       !Number.isInteger(found.index)||found.index<0||found.index>(found.mode==='main'?main.length:found.deck.length))return base;
+    if(!found||!['main','chapter','review'].includes(found.mode)||!Array.isArray(found.deck)||!found.deck.every(validId)||
+       !Number.isInteger(found.index)||found.index<0||found.index>(found.mode==='main'?count:found.deck.length))return base;
+    // In the original release, position 12 meant the 12-story trail had ended.
+    if(!found.version&&found.mode==='main'&&found.index===12&&found.turn?.solved)found.turn=turnFor(12);
     const t=found.turn;
     const expected=found.mode==='main'?found.index:found.deck[found.index];
     if(!validId(t?.id)||(validId(expected)&&expected!==t.id)||t.review!==(found.mode==='review')||
-       !Array.isArray(t.order)||t.order.length!==3||new Set(t.order).size!==3||!t.order.every(value=>endings.includes(value))||
-       (t.word!==''&&!kinds.includes(t.word))||(t.ending!==null&&!endings.includes(t.ending))||
-       (t.solved&&(t.word!==task(t).word||t.ending!==0)))return base;
-    return {...base,...found,completed:unique(found.completed),pending:unique(found.pending),mastered:unique(found.mastered)};
+       !Array.isArray(t.order)||t.order.length!==3||new Set(t.order).size!==3||!t.order.every(value=>allEndings.includes(value))||
+       (t.ending!==null&&!allEndings.includes(t.ending)))return base;
+    const lesson=task(t);
+    t.word2??='';t.slot=t.slot===1?1:0;
+    if(!permitted(lesson,t.word)||!permitted(lesson,t.word2)||(t.solved&&!correct(t,lesson)))return base;
+    return {...base,...found,version:2,completed:unique(found.completed),pending:unique(found.pending),mastered:unique(found.mastered)};
   }catch{return base;}
 }
 
@@ -242,7 +443,7 @@ function save() {
   try{localStorage.setItem(key,JSON.stringify(state));}
   catch{ui['save-note'].hidden=false;}
 }
-function total() {return state.mode==='main'?main.length:state.deck.length;}
+function total() {return state.mode==='main'?count:state.deck.length;}
 function ended() {return state.index>=total();}
 function next() {return state.mode==='main'?state.index+1:state.deck[state.index+1];}
 function reduced() {return matchMedia('(prefers-reduced-motion: reduce)').matches;}
@@ -252,14 +453,19 @@ function feedback(text,active=false) {
 function header() {
   ui.sound.textContent=state.sound?'音效开':'音效关';
   ui.sound.setAttribute('aria-pressed',state.sound);
-  ui['album-count'].textContent=state.completed.length+'/12';ui['album-open'].disabled=busy;
+  ui['album-count'].textContent=state.completed.length+'/'+count;
+  ui['album-open'].disabled=ui['routes-open'].disabled=busy;
 }
 function progress() {
-  ui.progress.textContent=Math.min(state.index+1,total())+' / '+total();
-  ui.ticks.style.setProperty('--length',total());
-  ui.ticks.replaceChildren(...Array.from({length:total()},(_,i)=>{
+  const position=Math.min(state.index+1,total());
+  ui.progress.textContent=position+' / '+total();
+  const windowSize=Math.min(total(),chapterSize);
+  const start=state.mode==='main'?chapterOf(state.turn.id)*chapterSize:Math.floor(Math.max(0,position-1)/chapterSize)*chapterSize;
+  const maxMarks=Math.min(windowSize,total()-start);
+  ui.ticks.style.setProperty('--length',Math.max(maxMarks,1));
+  ui.ticks.replaceChildren(...Array.from({length:maxMarks},(_,i)=>{
     const dot=document.createElement('span');
-    if(i<state.index+Number(state.turn.solved))dot.className='lit';
+    if(start+i<state.index+Number(state.turn.solved))dot.className='lit';
     return dot;
   }));
 }
@@ -267,60 +473,99 @@ function chip(text,selected) {
   const part=document.createElement('span');
   part.textContent=text;part.className=selected?'selected':'blank';return part;
 }
+function sentenceParts(turn,lesson) {
+  const head=document.createTextNode(lesson.stem+(turn.word&&turn.word!=='because'?', ':' '));
+  const first=chip(turn.word||'…',Boolean(turn.word));
+  const space=()=>document.createTextNode(' ');
+  if(lesson.type==='join')return [head,first,space(),chip(turn.ending!==null?lesson.choices[turn.ending]+'.':'…',turn.ending!==null)];
+  if(lesson.type!=='double')return [head,first,document.createTextNode(' '+lesson.tail+'.')];
+  return [head,first,document.createTextNode(' '+lesson.middle+(turn.word2&&turn.word2!=='because'?', ':' ')),
+    chip(turn.word2||'…',Boolean(turn.word2)),document.createTextNode(' '+lesson.tail+'.')];
+}
 function paint() {
-  const t=state.turn,lesson=task(t),locked=busy||t.solved||ended();
-  const hasEnding=t.ending!==null,hasWord=Boolean(t.word);
+  const turn=state.turn,lesson=task(turn),locked=busy||turn.solved||ended();
+  const join=lesson.type==='join',double=lesson.type==='double';
+  const hasEnding=!join||turn.ending!==null,hasWord=Boolean(turn.word||turn.word2);
   ui.bridge.classList.toggle('has-end',hasEnding);
   ui.bridge.classList.toggle('has-word',hasWord);
-  ui.bridge.classList.toggle('complete',hasEnding&&hasWord);
-  ui.bridge.classList.toggle('done',t.solved);
-  ui['bridge-stone'].textContent=t.word;
-  ui.stage.classList.toggle('collected',t.solved&&!busy);
-  ui.line.replaceChildren(document.createTextNode(lesson.stem+(hasWord&&t.word!=='because'?', ':' ')),
-    chip(t.word||'…',hasWord),document.createTextNode(' '),
-    chip(hasEnding?lesson.choices[t.ending]+'.':'…',hasEnding));
+  ui.bridge.classList.toggle('complete',ready(turn,lesson));
+  ui.bridge.classList.toggle('done',turn.solved);
+  ui['bridge-stone'].textContent=double?[turn.word||'…',turn.word2||'…'].join(' · '):turn.word;
+  ui.stage.classList.toggle('collected',turn.solved&&!busy);
+  ui.line.replaceChildren(...sentenceParts(turn,lesson));
+  ui.words.style.setProperty('--word-count',(lesson.pool||kinds).length);
   for(const word of kinds){
-    wordButtons[word].disabled=locked;
-    wordButtons[word].setAttribute('aria-pressed',word===t.word);
+    wordButtons[word].disabled=locked;wordButtons[word].hidden=!permitted(lesson,word);
+    wordButtons[word].setAttribute('aria-pressed',word===(double&&turn.slot===1?turn.word2:turn.word));
   }
-  endingButtons.forEach((button,i)=>{
-    const id=t.order[i];
+  ui.slots.hidden=!double;
+  for(const [index,button] of [ui['slot-one'],ui['slot-two']].entries()){
+    const label=index===0?'第一空':'第二空';
+    const value=index===0?turn.word:turn.word2;
+    button.disabled=locked;
+    button.textContent=value?label+' · '+value:label;
+    button.setAttribute('aria-pressed',turn.slot===index);
+  }
+  ui['ending-group'].hidden=!join;
+  if(join)endingButtons.forEach((button,i)=>{
+    const id=turn.order[i];
     button.textContent=lesson.choices[id];
-    button.disabled=locked;button.setAttribute('aria-pressed',t.ending===id);
+    button.disabled=locked;button.setAttribute('aria-pressed',turn.ending===id);
   });
-  ui.clear.disabled=locked||(!hasEnding&&!hasWord);
+  ui.clear.disabled=locked||(!hasWord&&(!join||turn.ending===null));
   ui['hint-toggle'].disabled=locked;ui.read.disabled=ui.slow.disabled=busy;
-  ui.check.disabled=busy||!hasWord||!hasEnding;
-  ui.check.textContent=busy?'正在过桥…':t.solved?(validId(next())?'下一座桥':'看探险结果'):'试着过桥';
+  ui.check.disabled=busy||!ready(turn,lesson);
+  ui.check.textContent=busy?'正在过桥…':turn.solved?(validId(next())?'下一座桥':'看探险结果'):'试着过桥';
+}
+function instructions(lesson) {
+  if(lesson.type==='join')return '选好连词和后半句，就能试着过桥。';
+  if(lesson.type==='double')return '给第一空和第二空各选一个连词。';
+  return lesson.type==='fix'?'用一个更合适的连词修好原句。':'先看清前后关系，再选连词。';
 }
 function render() {
-  const t=state.turn,lesson=task(t),done=ended();
+  const turn=state.turn,lesson=task(turn),done=ended();
   header();progress();paint();
-  ui.chapter.textContent=done?'探险结束':state.mode==='review'?'换个故事再练':chapters[Math.floor(t.id/4)];
-  ui['story-title'].textContent=done?'探险结果':'读河边小故事';
+  ui.chapter.textContent=done?'探险结束':state.mode==='review'?'换个故事再练':chapters[chapterOf(turn.id)];
+  const sectionTitle={join:chapterOf(turn.id)===2?'读短对话':'读河边小故事',link:'辨一辨前后关系',fix:'给原句找出正确的连词',double:'读完整情境'};
+  ui['story-title'].textContent=done?'探险结果':sectionTitle[lesson.type];
   ui.play.hidden=done;ui.finish.hidden=!done;ui.toolbar.hidden=done;ui.goal.hidden=done;
   ui.hint.hidden=done||!hintOpen;ui['hint-toggle'].setAttribute('aria-expanded',hintOpen);
   ui['voice-note'].hidden=true;
   if(done){
     ui.scene.lang='zh-CN';
-    ui.scene.textContent=state.pending.length?'还有几座桥，可以换个故事再走一次。':'打开星石册，就能回看你连成的句子。';
-    ui['finish-title'].textContent=state.mode==='main'?'星石都收齐啦！':'这一轮回练完成';
+    ui.scene.textContent=state.pending.length?'可以用新的情境，把还不熟的连词再练一遍。':'打开星石册，就能回看你连成的句子。';
+    ui['finish-title'].textContent=state.mode==='review'?'这一轮回练完成':state.mode==='chapter'?'这一章过桥啦！':'星石都收齐啦！';
     ui.review.disabled=!state.pending.length;
-    ui.stats.replaceChildren(...[[state.completed.length,'已过桥'],[state.mastered.length,'独立完成'],[state.pending.length,'待巩固']].map(([value,label])=>{
+    ui['finish-routes'].textContent=state.completed.length===count?'选章节重练':'选下一章';
+    ui.stats.replaceChildren(...[[state.completed.length,'已过桥'],[state.mastered.length,'曾独立完成'],[state.pending.length,'待巩固']].map(([value,label])=>{
       const tile=document.createElement('div'),num=document.createElement('b'),caption=document.createElement('span');
       num.textContent=value;caption.textContent=label;tile.append(num,caption);return tile;
     }));
     return;
   }
   ui.scene.lang='en';ui.scene.textContent=lesson.story;
-  ui.goal.textContent=relations[lesson.word].goal;ui.hint.textContent=lesson.hint;
-  feedback(t.solved?'过桥成功！':'选好连词和后半句，就能试着过桥。',t.solved);
+  ui.goal.textContent=lesson.goal;ui.hint.textContent=lesson.hint;
+  feedback(turn.solved?'过桥成功！':instructions(lesson),turn.solved);
 }
-function choose(field,value) {
-  const t=state.turn;
-  if(ended()||t.solved||busy)return;
-  t[field]=value;save();paint();
-  feedback(t.word&&t.ending!==null?'读一遍拼好的句子，再试着过桥。':'还差一部分，继续连句子。');
+function chooseWord(word) {
+  if(ended()||state.turn.solved||busy)return;
+  const t=state.turn,lesson=task(t);
+  if(!permitted(lesson,word))return;
+  if(lesson.type==='double'&&t.slot===1)t.word2=word;
+  else {
+    t.word=word;
+    if(lesson.type==='double'&&!t.word2)t.slot=1;
+  }
+  save();paint();feedback(ready(t,lesson)?'读一遍拼好的句子，再试着过桥。':instructions(lesson));
+}
+function chooseEnding(ending) {
+  if(ended()||state.turn.solved||busy||task(state.turn).type!=='join')return;
+  state.turn.ending=ending;save();paint();
+  feedback(ready(state.turn,task(state.turn))?'读一遍拼好的句子，再试着过桥。':instructions(task(state.turn)));
+}
+function pickSlot(slot) {
+  if(ended()||state.turn.solved||busy||task(state.turn).type!=='double')return;
+  state.turn.slot=slot;save();paint();
 }
 function stopVoice() {
   voiceEpoch++;
@@ -338,6 +583,12 @@ function speak(text,rate) {
   if(voice)speech.voice=voice;
   speech.onerror=()=>{if(epoch===voiceEpoch)unsupported();};
   speechSynthesis.speak(speech);
+}
+function readText() {
+  const lesson=task(state.turn);
+  if(lesson.type==='link')return lesson.stem+'. '+capitalize(lesson.tail)+'.';
+  if(state.turn.solved)return sentence(lesson);
+  return lesson.story;
 }
 function chime() {
   if(!state.sound)return;
@@ -361,70 +612,97 @@ async function cross() {
   })),{duration:880,easing:'ease-in-out',fill:'forwards'});
   await walk.finished.catch(()=>{});
 }
+function diagnose(turn,lesson) {
+  if(turn.word!==lesson.words[0])return (lesson.type==='double'?'再看第一空。':'再想想前后关系。')+relations[lesson.words[0]].note;
+  if(lesson.type==='double'&&turn.word2!==lesson.words[1])return '第一空对了，再看第二空。'+relations[lesson.words[1]].note;
+  return '连词选对了。再读小故事，找出贴合原文的后半句。';
+}
 async function check() {
-  const t=state.turn;
-  if(busy||ended()||!t.word||t.ending===null)return;
-  if(t.solved){
+  const turn=state.turn,lesson=task(turn);
+  if(busy||ended()||!ready(turn,lesson))return;
+  if(turn.solved){
     const id=next();state.index++;
     if(validId(id))state.turn=turnFor(id,state.mode==='review');
     hintOpen=false;stopVoice();save();render();ui['story-title'].focus({preventScroll:true});return;
   }
-  const lesson=task(t);
-  if(t.word!==lesson.word||t.ending!==0){
-    t.assisted=true;save();
-    feedback(t.word!==lesson.word?'再看看要表达什么。'+relations[lesson.word].note:'连词选对了。再读小故事，找出贴合原文的后半句。',true);
-    return;
+  if(!correct(turn,lesson)){
+    turn.assisted=true;save();feedback(diagnose(turn,lesson),true);return;
   }
-  t.solved=true;
-  if(state.mode==='main'&&!state.completed.includes(t.id))state.completed.push(t.id);
-  if(t.assisted){if(!state.pending.includes(t.id))state.pending.push(t.id);}
+  turn.solved=true;
+  if(state.mode!=='review'&&!state.completed.includes(turn.id))state.completed.push(turn.id);
+  if(turn.assisted){if(!state.pending.includes(turn.id))state.pending.push(turn.id);}
   else{
-    state.pending=state.pending.filter(id=>id!==t.id);
-    if(!state.mastered.includes(t.id))state.mastered.push(t.id);
+    state.pending=state.pending.filter(id=>id!==turn.id);
+    if(!state.mastered.includes(turn.id))state.mastered.push(turn.id);
   }
   busy=true;stopVoice();save();header();progress();paint();chime();
-  feedback('句子接对了！'+(t.assisted?'稍后会换一个故事再练。':'独立完成。'),true);
+  feedback('句子接对了！'+(turn.assisted?'稍后用另一个情境再练。':'独立完成。'),true);
   await cross();
   busy=false;paint();walk?.cancel();walk=null;header();ui.check.focus({preventScroll:true});
 }
-function restart(mode) {
-  const deck=mode==='review'?[...state.pending]:[];
-  if(mode==='review'&&!deck.length)return;
-  state.mode=mode;state.index=0;state.deck=deck;state.turn=turnFor(deck[0]??0,mode==='review');
+
+function chapterIds(index) {return Array.from({length:chapterSize},(_,i)=>index*chapterSize+i);}
+function start(mode,deck=[],turn=null) {
+  if(busy||(mode!=='main'&&!deck.length))return;
+  state.mode=mode;state.index=0;state.deck=deck;state.turn=turn??turnFor(deck[0]??0,mode==='review');
   hintOpen=false;stopVoice();save();render();ui['story-title'].focus({preventScroll:true});
+}
+function startChapter(index) {
+  const ids=chapterIds(index),unfinished=ids.filter(id=>!state.completed.includes(id)),deck=unfinished.length?unfinished:ids;
+  const current=state.turn.id===deck[0]&&!state.turn.review&&!state.turn.solved?state.turn:null;
+  ui['routes-dialog'].close();start('chapter',deck,current);
+}
+function showRoutes() {
+  if(busy)return;
+  stopVoice();
+  ui.routes.replaceChildren(...chapters.map((name,index)=>{
+    const button=document.createElement('button'),caption=document.createElement('span'),done=document.createElement('span');
+    button.type='button';button.className='btn';
+    caption.textContent='第 '+(index+1)+' 章 · '+name;
+    done.textContent=chapterIds(index).filter(id=>state.completed.includes(id)).length+' / '+chapterSize;
+    button.append(caption,done);button.addEventListener('click',()=>startChapter(index));return button;
+  }));
+  ui['routes-review'].disabled=!state.pending.length;ui['routes-review'].textContent='回练待巩固 · '+state.pending.length+' 题';
+  ui['routes-dialog'].showModal();
+}
+function paintAlbum(index) {
+  const ids=chapterIds(index).filter(id=>state.completed.includes(id));
+  ui['album-copy'].textContent=ids.length?'点一枚星石，回看它对应的句子。':'这一章的星石会在过桥后收进来。';
+  ui.saved.hidden=true;
+  ui.stones.replaceChildren(...ids.map(id=>{
+    const button=document.createElement('button'),icon=document.createElement('b');
+    button.type='button';button.className='stone';button.setAttribute('aria-pressed',false);
+    icon.textContent='✦';icon.setAttribute('aria-hidden','true');button.append(icon,document.createTextNode('星石 '+(id+1)));
+    button.addEventListener('click',()=>{
+      if(!ended()&&!state.turn.review&&!state.turn.solved&&state.turn.id===id){state.turn.assisted=true;save();}
+      for(const node of ui.stones.children)node.setAttribute('aria-pressed',node===button);
+      ui.saved.textContent=sentence(courses.main[id]);ui.saved.hidden=false;
+    });
+    return button;
+  }));
 }
 function showAlbum() {
   if(busy)return;
   stopVoice();
-  if(state.mode==='main'&&!ended()&&!state.turn.solved&&state.completed.includes(state.turn.id)){
-    state.turn.assisted=true;save();
-  }
-  ui['album-copy'].textContent=state.completed.length?'点一枚星石，回看它对应的句子。':'每搭成一座正式的桥，就能收下一枚星石。';
-  ui.saved.hidden=true;
-  ui.stones.replaceChildren(...[...state.completed].sort((a,b)=>a-b).map(id=>{
-    const button=document.createElement('button'),icon=document.createElement('b'),lesson=task({id,review:false});
-    button.type='button';button.className='stone';button.setAttribute('aria-pressed',false);
-    icon.textContent='✦';icon.setAttribute('aria-hidden','true');button.append(icon,document.createTextNode('星石 '+(id+1)));
-    button.addEventListener('click',()=>{
-      for(const node of ui.stones.children)node.setAttribute('aria-pressed',node===button);
-      ui.saved.textContent=sentence(lesson,lesson.word,0);ui.saved.hidden=false;
-    });
-    return button;
-  }));
-  ui.album.showModal();
+  const index=chapterOf(state.turn.id);
+  ui['album-chapter'].value=String(index);paintAlbum(index);ui.album.showModal();
 }
+
 for(const word of kinds){
   const button=document.createElement('button');button.type='button';button.className='choice';button.lang='en';
-  button.textContent=word;button.addEventListener('click',()=>choose('word',word));
+  button.textContent=word;button.addEventListener('click',()=>chooseWord(word));
   wordButtons[word]=button;ui.words.append(button);
 }
-for(let i=0;i<endings.length;i++){
+for(let i=0;i<allEndings.length;i++){
   const button=document.createElement('button');button.type='button';button.className='choice';button.lang='en';
-  button.addEventListener('click',()=>choose('ending',state.turn.order[i]));
+  button.addEventListener('click',()=>chooseEnding(state.turn.order[i]));
   endingButtons.push(button);ui.endings.append(button);
 }
-ui.read.addEventListener('click',()=>speak(task(state.turn).story,.94));
-ui.slow.addEventListener('click',()=>speak(task(state.turn).story,.74));
+chapters.forEach((name,index)=>{
+  const option=document.createElement('option');option.value=String(index);option.textContent=name;ui['album-chapter'].append(option);
+});
+ui.read.addEventListener('click',()=>speak(readText(),.94));
+ui.slow.addEventListener('click',()=>speak(readText(),.74));
 ui['hint-toggle'].addEventListener('click',()=>{
   if(busy||state.turn.solved)return;
   hintOpen=!hintOpen;if(hintOpen)state.turn.assisted=true;
@@ -432,17 +710,25 @@ ui['hint-toggle'].addEventListener('click',()=>{
 });
 ui.clear.addEventListener('click',()=>{
   if(busy||state.turn.solved)return;
-  state.turn.word='';state.turn.ending=null;save();paint();feedback('已收回桥板，可以重新配句子。');
+  state.turn.word='';state.turn.word2='';state.turn.slot=0;state.turn.ending=null;
+  save();paint();feedback('已收回桥板，可以重新配句子。');
 });
 ui.check.addEventListener('click',()=>{void check();});
-ui.restart.addEventListener('click',()=>restart('main'));
-ui.review.addEventListener('click',()=>restart('review'));
+ui['slot-one'].addEventListener('click',()=>pickSlot(0));
+ui['slot-two'].addEventListener('click',()=>pickSlot(1));
+ui.restart.addEventListener('click',()=>start('main'));
+ui.review.addEventListener('click',()=>start('review',[...state.pending]));
 ui.sound.addEventListener('click',()=>{
-  state.sound=!state.sound;if(!state.sound&&audio?.state==='running')audio.suspend().catch(()=>{});
+  state.sound=!state.sound;if(!state.sound&&audio?.state==='running') audio.suspend().catch(()=>{});
   save();header();
 });
+ui['routes-open'].addEventListener('click',showRoutes);
+ui['finish-routes'].addEventListener('click',showRoutes);
+ui['routes-close'].addEventListener('click',()=>ui['routes-dialog'].close());
+ui['routes-review'].addEventListener('click',()=>{ui['routes-dialog'].close();start('review',[...state.pending]);});
 ui['album-open'].addEventListener('click',showAlbum);
 ui['album-close'].addEventListener('click',()=>ui.album.close());
+ui['album-chapter'].addEventListener('change',()=>paintAlbum(Number(ui['album-chapter'].value)));
 render();
 </script>
 </body>
