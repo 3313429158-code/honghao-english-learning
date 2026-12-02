@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#133c8a">
+  <meta name="description" content="读英文印刷订单，选择颜色和印章，叠色套印、重复排列，印出波普唱片封套。">
+  <title>波普封套印刷厂 · 英语印刷小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="orders.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="back" href="../"><span aria-hidden="true">‹</span> 英语小游戏</a>
+      <button id="album-button" type="button">印刷记录 <strong id="completed">0 / 48</strong></button>
+    </div>
+  </header>
+  <main>
+    <header class="title-row">
+      <div><h1>波普封套印刷厂</h1><p>照着英文订单盖章、叠色，把唱片封套印出来。</p></div>
+      <button id="review" type="button">错题回练 <strong id="pending">0</strong></button>
+    </header>
+    <nav id="rooms" aria-label="选择工位"></nav>
+
+    <div class="workspace">
+      <figure id="scene" data-done="false">
+        <img id="backdrop" src="assets/paper.webp" alt="黄色纸卷、珊瑚红地面和蓝色切纸工作台。">
+        <div class="shade" aria-hidden="true"></div>
+        <p class="scene-status" id="scene-status">等待印刷</p>
+        <div id="product" aria-hidden="true" hidden>
+          <span class="record"></span>
+          <canvas id="sleeve" width="384" height="384"></canvas>
+        </div>
+        <figcaption>
+          <div><span id="room-en" lang="en"></span><strong id="room-cn"></strong></div>
+          <button type="button" id="scene-next" hidden>下一张 →</button>
+        </figcaption>
+      </figure>
+
+      <section class="console" aria-labelledby="paper-title">
+        <div class="order-head"><h2 id="paper-title" tabindex="-1">英文订单</h2><span id="question-count"></span></div>
+        <p id="phrase" lang="en"></p>
+        <div class="helpers">
+          <button type="button" id="speak">▶ 朗读</button>
+          <button type="button" id="tip" aria-expanded="false" aria-controls="tip-text">词句提示</button>
+        </div>
+        <p id="speech-note" role="status" hidden></p>
+        <p id="tip-text" hidden></p>
+        <fieldset>
+          <legend>选油墨 <span>Ink</span></legend>
+          <div id="inks"></div>
+        </fieldset>
+        <fieldset>
+          <legend>选印章 <span>Stamp</span></legend>
+          <div id="marks"></div>
+        </fieldset>
+        <fieldset class="proof">
+          <legend>试印版 <span id="tool-note">点格子盖章，每格可叠两层</span></legend>
+          <div id="board"></div>
+          <div class="edit-tools">
+            <button type="button" id="undo">↶ 撤销</button>
+            <button type="button" id="erase" aria-pressed="false">橡皮</button>
+            <button type="button" id="clear">清空</button>
+          </div>
+        </fieldset>
+        <p id="feedback" role="status"></p>
+        <button class="primary" type="button" id="print">印出封套 <span aria-hidden="true">→</span></button>
+        <button class="primary" type="button" id="next" hidden>下一张 <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </main>
+  <dialog id="album" aria-labelledby="album-title">
+    <div class="album-head"><h2 id="album-title">印刷记录</h2><form method="dialog"><button type="submit">关闭</button></form></div>
+    <p id="summary"></p>
+    <div id="album-rows"></div>
+    <button class="primary" type="button" id="album-review">开始回练</button>
+  </dialog>
+</body>
+</html>
