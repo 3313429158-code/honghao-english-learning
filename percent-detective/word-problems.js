@@ -1,5 +1,6 @@
 const stepNames = ["找关系", "选算式", "算结果"];
 const storageKey = "percent-detective-word-problems-v1";
+const choiceRevision = 2;
 const byId = Object.fromEntries(problems.map(problem => [problem.id, problem]));
 const chartColors = ["#30845e", "#d19940", "#8aa3b4"];
 const element = id => document.getElementById("wp-" + id);
@@ -11,26 +12,27 @@ function emptyAttempt() {
 }
 
 function restoreProgress() {
-  const fallback = { active: problems[0].id, attempts: {} };
+  const fallback = { active: problems[0].id, attempts: {}, choiceRevision };
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
     if (!saved || typeof saved !== "object") return fallback;
     const attempts = {};
+    const sameChoices = saved.choiceRevision === choiceRevision;
     for (const problem of problems) {
       const attempt = saved.attempts?.[problem.id];
       if (!Number.isInteger(attempt?.position) || attempt.position < 0 || attempt.position > problem.steps.length) continue;
       const current = problem.steps[attempt.position];
-      const wrong = current && Array.isArray(attempt.wrong)
+      const wrong = current && sameChoices && Array.isArray(attempt.wrong)
         ? attempt.wrong.filter(index => Number.isInteger(index) && index >= 0 && index < current.choices.length && index !== current.correct)
         : [];
       attempts[problem.id] = {
         position: attempt.position,
         wrong,
-        hintOpen: Boolean(current && attempt.hintOpen),
+        hintOpen: Boolean(current && sameChoices && attempt.hintOpen),
         assisted: Boolean(attempt.assisted)
       };
     }
-    return { active: Object.hasOwn(byId, saved.active) ? saved.active : fallback.active, attempts };
+    return { active: Object.hasOwn(byId, saved.active) ? saved.active : fallback.active, attempts, choiceRevision };
   } catch {
     return fallback;
   }
@@ -170,9 +172,10 @@ function renderSteps(problem, position) {
 }
 
 function renderFeedback(question, attempt) {
-  element("status").textContent = attempt.wrong.length
-    ? "再看一下题目条件，换一个选项试试。"
-    : "";
+  const wrong = attempt.wrong.at(-1);
+  element("status").textContent = wrong === undefined
+    ? ""
+    : question.feedback[wrong] ?? "用上面选好的算式再算一遍，看看题目问的是哪一个量。";
   element("hint-text").textContent = attempt.hintOpen ? question.hint : "";
   element("hint").textContent = attempt.hintOpen ? "收起提示" : "看提示";
   element("hint").setAttribute("aria-expanded", String(attempt.hintOpen));
