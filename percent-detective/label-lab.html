@@ -6,9 +6,9 @@
   <meta name="theme-color" content="#e7f3ed">
   <title>贴 100% · 百分数侦探社</title>
   <link rel="stylesheet" href="./game.css?v=student">
-  <link rel="stylesheet" href="./label-lab.css?v=lab">
-  <script src="./label-cases.js?v=lab" defer></script>
-  <script src="./label-lab.js?v=lab" defer></script>
+  <link rel="stylesheet" href="./label-lab.css?v=practice">
+  <script src="./label-cases.js?v=practice" defer></script>
+  <script src="./label-lab.js?v=practice" defer></script>
 </head>
 <body>
 <main class="game lab">
@@ -35,7 +35,12 @@
         <span class="dock-message" id="dock-message"></span>
       </div>
       <div class="lab-lines" id="lines" role="group" aria-label="可选择的数量"></div>
+      <div class="equation-check" id="equation-check" role="group" aria-labelledby="equation-title" hidden>
+        <p id="equation-title" tabindex="-1">选出这问的算式</p>
+        <div class="equation-choices" id="equation-choices"></div>
+      </div>
       <p class="lab-feedback" id="lab-feedback" role="status"></p>
+      <div class="question-compare" id="question-compare" aria-label="前后两问对照" hidden></div>
       <div class="actions">
         <button type="button" class="outline" id="lab-hint">看提示</button>
         <button type="button" class="primary" id="lab-next" disabled>下一问</button>
@@ -48,7 +53,8 @@
       <p id="lab-summary-result"></p>
       <dl class="lab-record" id="lab-record"></dl>
       <div class="summary-buttons">
-        <button type="button" id="again" class="primary">再玩一轮</button>
+        <button type="button" id="retry" class="primary" hidden></button>
+        <button type="button" id="again" class="outline">重玩全部 10 问</button>
         <a class="outline back" href="./">回到侦探社</a>
       </div>
     </section>

@@ -22,7 +22,11 @@ const cases = [
         explanation: "整个甲的 20 本对应乙的 80%。上一问比较的是两人相差的 5 本。"
       },
       {
-        prompt: "乙比甲多百分之几？", base: "a", compare: "diff",
+        prompt: "乙比甲多百分之几？", base: "a", compare: "diff", compareTo: 0,
+        check: {
+          choices: ["5 ÷ 25", "5 ÷ 20", "20 ÷ 5"], correct: 1,
+          hint: "相差的 5 本拿来比。这一问贴 100% 的是甲的 20 本。"
+        },
         basisHint: "把“乙比甲多”再读一遍。这次题目拿谁来比？",
         amountHint: "先找乙比甲多出来的那一段。",
         explanation: "相差还是 5 本。这一问改用甲的 20 本来比，所以算出 25%。"
@@ -47,6 +51,10 @@ const cases = [
       },
       {
         prompt: "小杰没踢进的次数占百分之几？", base: "all", compare: "out",
+        check: {
+          choices: ["2 ÷ 20", "18 ÷ 20", "2 ÷ 18"], correct: 0,
+          hint: "没踢进的是 2 次，和罚球的总次数 20 次比较。"
+        },
         basisHint: "想想踢丢的球从全部哪一些球里数出来。",
         amountHint: "题目问“没踢进”，找这部分的次数。",
         explanation: "两问都以总次数为 100%。这一问挑的是另一部分，踢丢了 2 次。"
@@ -71,6 +79,10 @@ const cases = [
       },
       {
         prompt: "现价是原价的百分之几？", base: "original", compare: "current",
+        check: {
+          choices: ["20 ÷ 100", "100 ÷ 120", "120 ÷ 100"], correct: 2,
+          hint: "题目问现价，所以用现价作被除数，以贴了 100% 的原价作除数。"
+        },
         basisHint: "题目说“原价的百分之几”。",
         amountHint: "现价已经把原价和涨的部分合在一起了。",
         explanation: "现价 120 元对应原价的 120%。如果只给现价和涨幅，可以列 原价 × 120% = 120 元。"
@@ -107,6 +119,10 @@ const cases = [
       },
       {
         prompt: "最后的价格是最初价格的百分之几？", base: "start", compare: "final",
+        check: {
+          choices: ["576 ÷ 720", "576 ÷ 600", "600 ÷ 576"], correct: 1,
+          hint: "题目最后又把比较标准换回了 600 元，所以要除以 600。"
+        },
         visible: ["start", "mid", "final"],
         basisHint: "读“最初价格的百分之几”，想想现在拿哪一个价格来比。",
         amountHint: "从两次改价之后留下的那个价格找。",
