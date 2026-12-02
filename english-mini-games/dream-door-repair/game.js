@@ -157,6 +157,12 @@ function render() {
   const task = taskForCurrent();
   const entry = activeEntry();
   chapterButtons.forEach((button, key) => button.setAttribute('aria-current', String(!review && chapter === key)));
+  const art = $('scene-art');
+  const backdrop = 'assets/' + place.backdrop;
+  if (art.getAttribute('src') !== backdrop) {
+    art.src = backdrop;
+    art.alt = place.imageAlt;
+  }
   $('scene-en').textContent = place.english;
   $('scene-cn').textContent = place.name;
   $('task-title').textContent = review ? '换条线索再练' : '修理线索';
