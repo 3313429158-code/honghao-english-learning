@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#23332e">
+  <meta name="description" content="读英文采药手记，把代词沿着一根线系回它指的人或物。">
+  <title>山谷药签局 · 英语小游戏</title>
+  <link rel="stylesheet" href="trail.css">
+  <script type="module" src="trail.mjs"></script>
+</head>
+<body>
+  <header class="wrap nav">
+    <a href="../">‹ 英语小游戏合集</a>
+    <button id="review" type="button" aria-pressed="false">回练 <span id="due">0</span></button>
+  </header>
+  <main class="wrap">
+    <header class="hero">
+      <h1>山谷药签局</h1>
+      <p>把英文代词系回它指的人或物。</p>
+    </header>
+    <nav id="zones" class="zones" aria-label="选择手记章节"></nav>
+    <section class="book" id="board" aria-labelledby="chapter">
+      <canvas id="cord" aria-hidden="true"></canvas>
+      <header class="book-head">
+        <div><h2 id="chapter">采药手记</h2><p id="question"></p></div>
+        <div class="counts">已过 <strong id="progress">0 / 24</strong></div>
+      </header>
+      <div class="entry" id="entry" lang="en"></div>
+      <div class="options" id="options" aria-label="选择对应药签"></div>
+      <footer class="actions">
+        <div class="tools">
+          <button id="read" type="button">朗读</button>
+          <button id="slow" type="button">慢读</button>
+          <button id="hint" type="button" aria-expanded="false" aria-controls="translation">中文提示</button>
+        </div>
+        <p class="translation" id="translation" hidden></p>
+        <p class="translation" id="audio-status" role="status" hidden></p>
+        <div class="result">
+          <p id="message" role="status">拖动手记里的代词到对应药签，或依次点代词和药签。</p>
+          <button id="next" class="primary" type="button" hidden>下一页手记 →</button>
+        </div>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
