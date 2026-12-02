@@ -7,7 +7,7 @@ const ingredients = {
   chip: { name: "Chocolate chips", single: "chocolate chip", plural: "chocolate chips", unit: "piece", color: "#ac6d57", light: "#d7987b", icon: "chip" },
   milk: { name: "Milk", food: "milk", unit: "cup", color: "#fff1d3", light: "#fff9eb", icon: "milk" },
   juice: { name: "Grape juice", food: "grape juice", unit: "cup", color: "#a87ae9", light: "#d1aafb", icon: "juice" },
-  cream: { name: "Cream", food: "cream", unit: "spoonful", color: "#f4badd", light: "#f9dfed", icon: "cream" },
+  cream: { name: "Cream", food: "cream", unit: "spoonful", color: "#fffaf0", light: "#fffef8", icon: "cream" },
   honey: { name: "Honey", food: "honey", unit: "spoonful", color: "#ffb33d", light: "#fed484", icon: "honey" }
 };
 
