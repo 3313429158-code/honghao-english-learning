@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#4d2f23">
+  <meta name="description" content="读英文线索，擦掉一个字母，换出下一个单词。沿着流沙脚印陪小沙狐走过 32 条主线和 32 条新路线。">
+  <title>沙狐换字路 · 英语词路小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="trails.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="../">‹ 游戏合集</a>
+    <nav aria-label="词路工具">
+      <button id="help-open" type="button">玩法</button>
+      <button id="album-open" type="button">足迹册 <b id="count">0/32</b></button>
+    </nav>
+  </header>
+  <main>
+    <div class="cover">
+      <img src="oasis.webp" alt="" width="1080" height="360" fetchpriority="high">
+      <div><h1>沙狐换字路</h1><p>读线索，擦掉一个字母，铺出下一个单词。</p></div>
+    </div>
+    <nav class="regions" id="regions" aria-label="切换词路"></nav>
+    <section class="arena" aria-labelledby="request">
+      <div class="arena-head">
+        <div><p id="edition" class="edition"></p><h2 id="request" tabindex="-1"></h2></div>
+        <button id="hint" type="button" aria-expanded="false" aria-controls="hint-text">看提示</button>
+      </div>
+      <div class="pebbles" id="pebbles" aria-label="沙狐走过的词路"></div>
+      <p id="word-note" class="word-note"></p>
+      <div class="plate" id="plate">
+        <div class="card">
+          <h3>下一个词的线索</h3>
+          <p class="clue" id="clue" lang="en"></p>
+          <p id="hint-text" class="hint-text" hidden></p>
+        </div>
+        <div class="edit-deck" id="deck">
+          <div id="editable" class="editable" aria-label="点一个字母擦掉"></div>
+          <canvas id="dust" aria-hidden="true"></canvas>
+        </div>
+        <p class="step-note" id="step-note"></p>
+        <div class="bank" id="bank" aria-label="选一个新字母"></div>
+      </div>
+      <div class="bar">
+        <p id="status" class="status" role="status"></p>
+        <div class="controls">
+          <button id="undo" type="button" disabled>还原字母</button>
+          <button id="check" class="primary" type="button" disabled>踏上新词</button>
+          <button id="next" class="primary" type="button" hidden>走下一条</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <dialog id="help">
+    <div class="dialog-head"><h2>怎么走词路</h2><button type="button" data-close="help">关闭</button></div>
+    <ol>
+      <li>读英文线索，说出你想到的词。</li>
+      <li>点原词里的一个字母，把它擦掉，再点一个新字母填进去。</li>
+      <li>按「踏上新词」。每次只换一格，沙狐就能继续走。</li>
+    </ol>
+    <p>答错或看过释义提示的路线会进回练。再走完两条，就能到足迹册里换条新路线练。</p>
+  </dialog>
+  <dialog id="album">
+    <div class="dialog-head"><h2>足迹册</h2><button type="button" data-close="album">关闭</button></div>
+    <p id="summary"></p>
+    <button id="review" class="primary" type="button" hidden></button>
+    <div id="routes"></div>
+  </dialog>
+</body>
+</html>
