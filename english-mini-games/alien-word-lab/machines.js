@@ -193,8 +193,121 @@ function thermal(t) {
   }
 }
 
-function drawMachine(id,value,motion=0) {
-  pen.setTransform(2,0,0,2,0,0);
+function crewMember(x,color,head) {
+  oval(x,206,45,12,"#231534a0",0);
+  box(x-33,156,66,39,15,color);
+  oval(x,133,33,33,head);
+  oval(x-10,132,4,6,ink,0);
+  oval(x+10,132,4,6,ink,0);
+  line([[x-6,144],[x,148],[x+7,144]],ink,2.4);
+  box(x-27,182,15,13,5,light,2);
+  box(x+12,182,15,13,5,light,2);
+}
+
+function exchange(t,loan) {
+  panelFoot();
+  crewMember(136,cyan,"#d2eb9f");
+  crewMember(464,purple,"#efb5c8");
+  box(190,172,221,38,13,"#776b99");
+  line([[205,182],[393,182]],light,3);
+  for (let point=218; point<385; point+=28) oval(point,193,3.8,3.8,green,1.4);
+  const x = 137+t*326;
+  const y = 169 - Math.sin(t*Math.PI)*31;
+  if (loan) {
+    polygon([[x-31,y+1],[x-14,y-10],[x-4,y-6],[x+10,y+3],[x+20,y-9],[x+28,y-7],[x+31,y+1],[x+25,y+11],[x+12,y+11],[x+1,y+5],[x-16,y+14],[x-29,y+11]],light);
+    oval(x-20,y+5,4,4,orange,1.8);
+  } else {
+    box(x-31,y-12,62,40,7,orange);
+    box(x-8,y-23,16,11,4,light,2);
+    line([[x-30,y+4],[x+30,y+4]],ink,2);
+    box(x-7,y+3,14,10,2,green,2.4);
+  }
+}
+
+function grip(t) {
+  panelFoot();
+  box(187,39,227,29,9,metal);
+  for (const x of [207,227,373,393]) oval(x,54,4,4,light,1.5);
+  box(186,200,228,22,8,purple);
+  box(209,195,182,11,6,light,2.5);
+  const clawY = 145 - Math.max(0,t-.5)*89;
+  const spread = 17 + Math.max(0,.5-t)*37;
+  const sampleY = t < .5 ? 193 - t*70 : clawY+12;
+  box(285,66,30,clawY-60,7,cyan);
+  box(272,clawY-17,56,18,6,pink);
+  line([[285,clawY],[300-spread,clawY+10],[300-spread,clawY+21]],ink,7);
+  line([[315,clawY],[300+spread,clawY+10],[300+spread,clawY+21]],ink,7);
+  box(285,sampleY-12,30,24,6,orange);
+  line([[292,sampleY-5],[308,sampleY-5]],light,2.6);
+}
+
+function visor(t) {
+  panelFoot();
+  box(99,160,130,42,13,metal);
+  box(120,152,88,14,6,cyan,2.5);
+  box(320,163,110,57,19,purple);
+  oval(375,123,47,50,"#dae7a2");
+  line([[365,77],[366,63],[378,54]],ink,3);
+  oval(378,54,6,6,orange,2.4);
+  oval(359,123,5,8,ink,0);
+  oval(391,123,5,8,ink,0);
+  line([[366,143],[376,147],[387,143]],ink,3);
+  const x = 165+t*210;
+  const y = 125 + (1-t)*12;
+  box(x-46,y-16,92,34,13,cyan);
+  box(x-35,y-10,29,20,8,"#c9f6eb",2);
+  box(x+6,y-10,29,20,8,"#c9f6eb",2);
+  line([[x-24,y+5],[x-12,y-5]],"#639c9d",2.3);
+  line([[x+15,y+5],[x+27,y-5]],"#639c9d",2.3);
+}
+
+function fan(t) {
+  panelFoot();
+  box(188,62,224,150,18,metal);
+  oval(300,135,71,67,"#403956",3);
+  oval(300,135,63,59,"#625978",2.6);
+  pen.save();
+  pen.translate(300,135);
+  pen.rotate(t*15);
+  for (let blade=0;blade<3;blade++) {
+    pen.rotate(Math.PI*2/3);
+    polygon([[-7,-5],[-24,-31],[-12,-48],[7,-51],[21,-41],[21,-25],[9,-7]],cyan,2.8);
+  }
+  pen.restore();
+  oval(300,135,13,13,purple,3);
+  box(197,81,28,25,7,"#51445f");
+  oval(211,93,8,7,t>.9?green:orange,2.4);
+  if (t>.88) {
+    line([[252,181],[273,192],[296,196]],"#c9ecd0",3);
+    line([[349,89],[327,78],[303,75]],"#c9ecd0",3);
+  }
+}
+
+function bolt(t) {
+  panelFoot();
+  box(387,52,49,154,10,metal);
+  box(409,79,31,103,5,purple,2.6);
+  oval(411,68,5,5,light,2);
+  oval(411,195,5,5,light,2);
+  box(125,124,264,28,8,light);
+  for (let x=145;x<386;x+=14) line([[x-6,150],[x+3,126]],"#8f82ac",2.4);
+  const x = 178+t*166;
+  pen.save();
+  pen.translate(x,139);
+  pen.rotate(t*8);
+  const hex = Array.from({length:6},(_,i)=>{
+    const angle = Math.PI*i/3;
+    return [48*Math.cos(angle),48*Math.sin(angle)];
+  });
+  polygon(hex,orange);
+  oval(0,0,22,22,"#705984",3);
+  oval(0,0,13,13,light,2);
+  line([[8,-32],[23,-25]],"#ffe6b8",4);
+  pen.restore();
+}
+
+function drawMachine(id,value,motion=0,flipped=false) {
+  pen.setTransform(flipped ? -2 : 2,0,0,2,flipped ? 1200 : 0,0);
   pen.clearRect(0,0,600,270);
   pen.lineJoin = "round";
   pen.lineCap = "round";
@@ -205,5 +318,11 @@ function drawMachine(id,value,motion=0) {
     case "tank": tank(value,motion); break;
     case "plug": plug(value); break;
     case "thermal": thermal(value); break;
+    case "delivery": exchange(value,false); break;
+    case "loan": exchange(value,true); break;
+    case "grip": grip(value); break;
+    case "visor": visor(value); break;
+    case "fan": fan(value); break;
+    case "bolt": bolt(value); break;
   }
 }

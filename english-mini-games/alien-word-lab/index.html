@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#211935">
   <title>异星词控实验室 · 英语动作单词游戏</title>
-  <meta name="description" content="输入英文动词，亲自操控六台异星设备。练 push、pull、open、close 等 12 个动作单词。">
-  <link rel="stylesheet" href="lab.css">
-  <script src="words.js" defer></script>
-  <script src="machines.js" defer></script>
-  <script src="lab.js" defer></script>
+  <meta name="description" content="输入英文单词和短语，操控十二台异星设备。练 push / pull、bring / take、borrow / lend 等 24 个易混动作表达。">
+  <link rel="stylesheet" href="lab.css?v=20261202-words24">
+  <script src="words.js?v=20261202-words24" defer></script>
+  <script src="machines.js?v=20261202-words24" defer></script>
+  <script src="lab.js?v=20261202-words24" defer></script>
 </head>
 <body>
   <header class="mast">
@@ -51,8 +51,8 @@
       </div>
       <div id="hint-text" class="tips" hidden></div>
       <form id="command-form">
-        <label class="sr-only" for="command">英文动词</label>
-        <input id="command" lang="en" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" maxlength="20" enterkeyhint="go" placeholder="输入一个英文单词">
+        <label class="sr-only" for="command">英文动作指令</label>
+        <input id="command" lang="en" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" maxlength="20" enterkeyhint="go" placeholder="输入英文动作指令">
         <button type="submit" class="primary" id="run">执行 <span aria-hidden="true">↗</span></button>
         <button type="button" class="primary" id="next" hidden>下一单 <span aria-hidden="true">→</span></button>
       </form>

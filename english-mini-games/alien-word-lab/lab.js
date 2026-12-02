@@ -14,6 +14,7 @@ let mission;
 let apparatus;
 let draft;
 let movement = null;
+let flipped = false;
 
 function restore() {
   try {
@@ -92,7 +93,12 @@ function render({focus=false}={}) {
   apparatus = stations[mission.station];
   const key = review ? "review:"+mission.id : mission.id;
   draft = state.drafts[key] ??= {level:.5, input:"", hint:false, showHint:false, wrong:false, verdict:"", command:""};
-  const [title,clue] = mission.pair[review?.alt ?? 0];
+  const alt = review?.alt ?? 0;
+  const [title,clue] = mission.pair[alt];
+  flipped = Boolean(apparatus.perspective && (mission.n+alt)%2);
+  $("control-guide").textContent = apparatus.words.some(word => word.en.includes(" "))
+    ? "写出英文动作词或短语。词组中间留空格。"
+    : "写一个英文动词原形，按下执行。";
   $("station-name").textContent = apparatus.name + (review ? " · 回练" : "");
   $("mission-index").textContent = review
     ? (state.review.at+1)+" / "+state.review.items.length
@@ -100,7 +106,9 @@ function render({focus=false}={}) {
   $("mission-title").textContent = title;
   $("clue").textContent = clue;
   $("machine-name").textContent = apparatus.subject;
-  [$("cue-left").textContent,$("cue-right").textContent] = apparatus.captions;
+  const [left,right] = apparatus.captions;
+  $("cue-left").textContent = flipped ? right : left;
+  $("cue-right").textContent = flipped ? left : right;
   input.value = draft.input;
   updateHint();
   showResult();
@@ -138,7 +146,7 @@ function showResult() {
   $("next").hidden = !passed;
   actionLabel($("run"),"执行","↗");
   $("machine-state").textContent = apparatus.ends[draft.level] ?? apparatus.neutral;
-  drawMachine(apparatus.id,draft.level);
+  drawMachine(apparatus.id,draft.level,0,flipped);
 
   if (passed) {
     const fromReview = state.mode === "review";
@@ -151,7 +159,7 @@ function showResult() {
     const word = apparatus.words[draft.level];
     report(word.en+" 的效果是「"+word.cn+"」。和任务目标再比一比，换一个单词试试。","wrong");
   } else if (draft.verdict === "unknown") {
-    report("这条指令没有执行。检查拼写，或换一个适合这台设备的动词原形。","wrong");
+    report("这条指令没有执行。检查拼写，或换一个适合这台设备的动作词或词组。","wrong");
   } else {
     report("设备会按你输入的单词行动。");
   }
@@ -193,7 +201,7 @@ function execute(from,end) {
     if (movement !== run) return;
     const time = Math.max(0,Math.min(1,(now-run.start)/520));
     const eased = time*time*(3-2*time);
-    drawMachine(apparatus.id,from+(end-from)*eased,Math.sign(end-from));
+    drawMachine(apparatus.id,from+(end-from)*eased,Math.sign(end-from),flipped);
     if (time >= 1) {
       movement = null;
       showResult();
@@ -210,7 +218,7 @@ $("command-form").addEventListener("submit",event=>{
   if (movement || draft.verdict === "correct") return;
   const word = parseCommand(input.value);
   if (!word) {
-    report("先输入一个英文动词，再执行。","wrong");
+    report("先输入英文动作词或词组，再执行。","wrong");
     input.focus();
     return;
   }
@@ -328,6 +336,7 @@ function openCatalog(kind) {
     }
   }
   if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
 }
 
 function chooseStation(i) {
