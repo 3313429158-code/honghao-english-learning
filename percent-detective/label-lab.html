@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e7f3ed">
+  <title>贴 100% · 百分数侦探社</title>
+  <link rel="stylesheet" href="./game.css?v=student">
+  <link rel="stylesheet" href="./label-lab.css?v=lab">
+  <script src="./label-cases.js?v=lab" defer></script>
+  <script src="./label-lab.js?v=lab" defer></script>
+</head>
+<body>
+<main class="game lab">
+  <header class="masthead">
+    <div class="identity">
+      <div class="lens" aria-hidden="true"><span>%</span></div>
+      <div>
+        <h1>贴 100%</h1>
+        <p>百分数侦探社</p>
+      </div>
+    </div>
+    <a class="outline back" href="./">回到侦探社</a>
+  </header>
+
+  <ol class="lab-stops" id="stops" aria-label="练习进度"></ol>
+
+  <div class="board">
+    <section class="question lab-task" id="task" aria-labelledby="prompt">
+      <div class="question-meta"><span class="scene" id="chapter-name"></span><span class="count" id="challenge-count"></span></div>
+      <p class="scenario" id="scenario"></p>
+      <h2 id="prompt" tabindex="-1"></h2>
+      <div class="tag-dock" id="tag-dock">
+        <span class="token" draggable="true" id="token" aria-hidden="true">100%</span>
+        <span class="dock-message" id="dock-message"></span>
+      </div>
+      <div class="lab-lines" id="lines" role="group" aria-label="可选择的数量"></div>
+      <p class="lab-feedback" id="lab-feedback" role="status"></p>
+      <div class="actions">
+        <button type="button" class="outline" id="lab-hint">看提示</button>
+        <button type="button" class="primary" id="lab-next" disabled>下一问</button>
+      </div>
+    </section>
+
+    <section class="question summary lab-summary" id="lab-summary" aria-labelledby="lab-summary-title" hidden>
+      <div class="summary-mark" aria-hidden="true">✦</div>
+      <h2 id="lab-summary-title" tabindex="-1">这一关完成了！</h2>
+      <p id="lab-summary-result"></p>
+      <dl class="lab-record" id="lab-record"></dl>
+      <div class="summary-buttons">
+        <button type="button" id="again" class="primary">再玩一轮</button>
+        <a class="outline back" href="./">回到侦探社</a>
+      </div>
+    </section>
+
+    <aside class="side lab-side" aria-label="侦探提示">
+      <div class="picture"><img src="./detective.webp" alt="温室里的小猫侦探" width="900" height="600"></div>
+      <div class="side-bottom">
+        <p class="side-label" id="field-title">两步找关系</p>
+        <p class="guide-main" id="field-main">先找谁是 100%，再选用来比较的量。</p>
+        <p class="guide-sub" id="field-detail">问法一换，重新看题目拿谁作标准。</p>
+      </div>
+    </aside>
+  </div>
+</main>
+</body>
+</html>
