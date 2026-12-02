@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#211935">
+  <title>异星词控实验室 · 英语动作单词游戏</title>
+  <meta name="description" content="输入英文动词，亲自操控六台异星设备。练 push、pull、open、close 等 12 个动作单词。">
+  <link rel="stylesheet" href="lab.css">
+  <script src="words.js" defer></script>
+  <script src="machines.js" defer></script>
+  <script src="lab.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap nav">
+      <a class="back" href="../"><span aria-hidden="true">←</span> 小游戏合集</a>
+      <nav aria-label="实验室导航">
+        <button type="button" class="nav-button" id="open-stations">实验舱</button>
+        <button type="button" class="nav-button" id="open-words">单词记录</button>
+        <button type="button" class="nav-button" id="open-review">回练 <b id="review-count">0</b></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="title"><h1>异星词控实验室</h1><span id="progress"></span></div>
+
+    <section class="mission" aria-label="当前实验任务">
+      <div class="mission-meta"><span id="station-name"></span><span id="mission-index"></span></div>
+      <h2 id="mission-title"></h2>
+      <p id="clue"></p>
+    </section>
+
+    <section class="bay" aria-label="设备模拟器">
+      <div class="stage">
+        <img alt="" class="backdrop" src="assets/lab.webp" fetchpriority="high">
+        <canvas width="1200" height="540" id="machine" aria-hidden="true"></canvas>
+        <div id="machine-name"></div>
+      </div>
+      <div class="readouts">
+        <span id="cue-left"></span>
+        <b id="machine-state" role="status"></b>
+        <span id="cue-right"></span>
+      </div>
+    </section>
+
+    <section class="terminal" aria-labelledby="control-title">
+      <div class="terminal-head">
+        <div><h2 id="control-title">输入英文指令</h2><p id="control-guide">写一个英文动词原形，按下执行。</p></div>
+        <button type="button" class="ghost" id="hint" aria-expanded="false" aria-controls="hint-text">词义提示</button>
+      </div>
+      <div id="hint-text" class="tips" hidden></div>
+      <form id="command-form">
+        <label class="sr-only" for="command">英文动词</label>
+        <input id="command" lang="en" type="text" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="none" maxlength="20" enterkeyhint="go" placeholder="输入一个英文单词">
+        <button type="submit" class="primary" id="run">执行 <span aria-hidden="true">↗</span></button>
+        <button type="button" class="primary" id="next" hidden>下一单 <span aria-hidden="true">→</span></button>
+      </form>
+      <p id="result" class="result" role="status"></p>
+    </section>
+  </main>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <header><div><h2 id="catalog-title"></h2><p id="catalog-note"></p></div><button type="button" class="ghost close" id="close" aria-label="关闭">×</button></header>
+    <div id="catalog-content"></div>
+  </dialog>
+</body>
+</html>
