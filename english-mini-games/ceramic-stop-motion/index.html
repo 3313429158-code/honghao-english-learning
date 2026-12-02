@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f3e5d2">
+  <meta name="description" content="读英文分镜，亲手操作小瓷龙拍定格动画。四组主练和变式回练，练方向、快慢、转身与动作。">
+  <title>瓷偶一格一拍 · 英语定格动画游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="scenes.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="../">‹ 游戏合集</a>
+    <nav aria-label="片场工具">
+      <button id="help-open" type="button">怎么玩</button>
+      <button id="album-open" type="button">场记册 <b id="count">0/32</b></button>
+    </nav>
+  </header>
+  <main>
+    <div class="heading"><h1>瓷偶一格一拍</h1><p>读英文分镜，亲手拍一段小瓷龙的定格动画。</p></div>
+    <nav id="chapters" class="chapters" aria-label="切换拍摄组"></nav>
+    <div class="workbench">
+      <section class="stage-work" aria-label="定格动画拍摄台">
+        <div id="stage" class="stage" tabindex="-1">
+          <img class="scenery" src="garden.webp" alt="" width="1080" height="360" fetchpriority="high">
+          <div class="stage-label"><span>舞台左侧</span><b id="face">朝右 →</b><span>舞台右侧</span></div>
+          <div class="rail" id="rail">
+            <div class="tile" data-tile="0"><span>1</span></div>
+            <div class="tile green" data-tile="1"><span>青</span></div>
+            <div class="tile" data-tile="2"><span>3</span></div>
+            <div class="tile yellow" data-tile="3"><span>黄</span></div>
+            <div class="tile" data-tile="4"><span>5</span></div>
+            <div class="tile blue" data-tile="5"><span>蓝</span></div>
+            <div class="tile" data-tile="6"><span>7</span></div>
+          </div>
+          <div class="puppet-position" id="puppet">
+            <div class="puppet-motion" id="motion">
+              <img class="dragon" src="dragon.webp" alt="玉青釉小瓷龙" width="234" height="330">
+            </div>
+          </div>
+        </div>
+        <div class="dock">
+          <div class="pace" aria-label="步速">
+            <b>步速</b>
+            <button type="button" data-speed="slow" aria-pressed="false">慢走</button>
+            <button type="button" data-speed="normal" aria-pressed="true">常速</button>
+            <button type="button" data-speed="quick" aria-pressed="false">快走</button>
+          </div>
+          <div class="actions" aria-label="小瓷龙动作">
+            <button type="button" data-action="left"><i aria-hidden="true">←</i>左移</button>
+            <button type="button" data-action="right"><i aria-hidden="true">→</i>右移</button>
+            <button type="button" data-action="jump"><i aria-hidden="true">↑</i>跳跃</button>
+            <button type="button" data-action="turn"><i aria-hidden="true">↻</i>转身</button>
+            <button type="button" data-action="wait"><i aria-hidden="true">Ⅱ</i>等一拍</button>
+            <button type="button" data-action="bow"><i aria-hidden="true">⌄</i>鞠躬</button>
+          </div>
+          <div class="film-head">
+            <h3>胶片</h3>
+            <div><button type="button" id="undo" disabled>撤销一格</button><button type="button" id="play" disabled>▶ 回放</button></div>
+          </div>
+          <div id="film" class="film" aria-label="已拍摄的镜头"></div>
+          <p id="film-status" class="film-status" role="status">每拍一个动作，胶片就多一格。</p>
+        </div>
+      </section>
+
+      <section class="script" aria-labelledby="scene-name">
+        <div class="script-head">
+          <div><p id="number" class="number"></p><h2 id="scene-name" tabindex="-1"></h2></div>
+          <button id="hint" type="button" aria-expanded="false">提示</button>
+        </div>
+        <ol id="notes" class="notes"></ol>
+        <p id="guide" class="guide" hidden></p>
+        <p id="feedback" class="feedback" role="status"></p>
+        <div class="script-buttons">
+          <button id="back-to-stage" type="button" hidden>回舞台补拍 ↓</button>
+          <button id="check" type="button" class="primary">核对分镜</button>
+          <button id="next" type="button" class="primary" hidden>拍下一段</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="help">
+    <div class="dialog-head"><h2>怎么拍定格动画</h2><button data-close="help" type="button">关闭</button></div>
+    <ol>
+      <li>读英文分镜，先看舞台上小龙的位置和朝向。</li>
+      <li>每按一个动作就拍一格。走得快慢由步速控制，调步速本身不拍照。</li>
+      <li>点胶片可查看任意一格，回放能从头看整段。拍错了可撤销一格再拍。</li>
+    </ol>
+    <p>用过提示或需要修改的片段，会在你拍完另外两段后出现在回练里。</p>
+  </dialog>
+  <dialog id="album">
+    <div class="dialog-head"><h2>场记册</h2><button data-close="album" type="button">关闭</button></div>
+    <p id="summary"></p>
+    <button id="review" type="button" class="primary" hidden></button>
+    <div id="clips"></div>
+  </dialog>
+</body>
+</html>
