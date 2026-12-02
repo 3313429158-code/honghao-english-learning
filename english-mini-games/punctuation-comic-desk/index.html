@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#143833">
+  <meta name="description" content="给山城漫画的英文台词补标点。五篇连载，练问号、感叹号、缩写撇号、所属撇号和逗号。">
+  <title>山城漫画编辑部 · 英语标点游戏</title>
+  <link rel="stylesheet" href="desk.css">
+  <script src="copy.js" defer></script>
+  <script src="desk.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="mast-inner">
+      <a class="brand" href="../" aria-label="返回英语小游戏合集">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>山城漫画编辑部</span>
+      </a>
+      <div class="mast-actions">
+        <button type="button" class="mast-button" id="open-editions">连载目录</button>
+        <button type="button" class="mast-button" id="open-review">回练 <span id="review-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="desk">
+    <section class="page" aria-label="漫画校样">
+      <header class="page-header">
+        <div>
+          <p class="page-label" id="edition-number"></p>
+          <h1 id="edition-title"></h1>
+        </div>
+        <div class="pagination" id="pagination"></div>
+      </header>
+
+      <figure class="panel" aria-label="米娅和利奥在山城河边做漫画采访">
+        <img src="assets/canal-reporters.webp" width="1280" height="853" alt="">
+      </figure>
+
+      <section class="lettering" aria-label="编辑英文台词">
+        <div class="lettering-bar">
+          <span id="direction">英文台词</span>
+          <button class="text-button" type="button" id="translation" aria-controls="translation-text" aria-expanded="false">看中文</button>
+        </div>
+        <div class="bubble" id="speech" lang="en"></div>
+        <p class="translation-text" id="translation-text" hidden></p>
+        <p class="page-help" id="slot-help">选一个空位，再点标点章。</p>
+      </section>
+    </section>
+
+    <section class="tools" aria-labelledby="tool-title">
+      <header class="tools-header">
+        <span class="tools-mark" aria-hidden="true">✎</span>
+        <div>
+          <h2 id="tool-title">校对工具</h2>
+          <p id="edition-lead"></p>
+        </div>
+      </header>
+
+      <div class="palette" id="palette" aria-label="标点章"></div>
+      <div class="correction-actions">
+        <button class="text-button" id="undo" type="button">撤回</button>
+        <button class="text-button" id="erase" type="button">擦掉该格</button>
+        <button class="text-button" id="rule" type="button">规则提示</button>
+      </div>
+
+      <div class="feedback" id="feedback" role="status" aria-live="polite">
+        <strong id="feedback-title"></strong>
+        <p id="feedback-text"></p>
+      </div>
+
+      <button class="primary" type="button" id="check">检查台词 <span aria-hidden="true">↗</span></button>
+      <button class="primary" type="button" id="next" hidden>下一格 <span aria-hidden="true">→</span></button>
+
+      <div class="progress">
+        <span id="progress-label">已出刊</span>
+        <div id="press-marks" class="press-marks" aria-hidden="true"></div>
+        <strong id="press-count"></strong>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="shelf" aria-labelledby="shelf-title">
+    <div class="shelf-head">
+      <div><h2 id="shelf-title">连载目录</h2><p id="shelf-status"></p></div>
+      <button class="text-button close" id="close-shelf" aria-label="关闭目录" type="button">×</button>
+    </div>
+    <div id="shelf-content" class="shelf-content"></div>
+  </dialog>
+  <noscript>开启浏览器的 JavaScript 后即可编辑漫画台词。</noscript>
+</body>
+</html>
