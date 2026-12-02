@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#302721">
+  <meta name="description" content="读英文游记的中心句，折起离题的整句，把留下的句子装成手卷。">
+  <title>长安折卷铺 · 英语小游戏</title>
+  <link rel="stylesheet" href="./fold.css">
+  <script type="module" src="./fold.mjs"></script>
+</head>
+<body>
+  <header class="wrap nav">
+    <a href="../">‹ 英语小游戏合集</a>
+    <button type="button" id="review" aria-pressed="false">回练 <span id="due">0</span></button>
+  </header>
+  <main class="wrap">
+    <header class="banner">
+      <div><h1>长安折卷铺</h1><p>读懂段落在写什么，折起跑题的句条。</p></div>
+      <div class="progress">已装卷 <strong id="progress">0 / 24</strong></div>
+    </header>
+    <nav class="chapters" id="chapters" aria-label="选择游记章节"></nav>
+    <div class="desk">
+      <section class="scroll" aria-labelledby="topic-title">
+        <div class="paper">
+          <header class="focus">
+            <div class="page-title"><h2 id="topic-title">中心句</h2><span id="page-number"></span></div>
+            <p id="topic" lang="en"></p>
+          </header>
+          <div id="draft">
+            <p id="instructions">点按或横划句条，再点可展开。</p>
+            <ol id="sheets" class="sheets"></ol>
+          </div>
+          <section id="finished" class="finished" aria-labelledby="finished-title" hidden>
+            <h2 id="finished-title" tabindex="-1">游记已成卷</h2>
+            <p id="paragraph" lang="en"></p>
+            <button id="show-draft" type="button" aria-pressed="false">查看折过的草稿</button>
+          </section>
+        </div>
+      </section>
+      <aside class="ink-desk" aria-labelledby="proof-title">
+        <h2 id="proof-title">校阅</h2>
+        <p id="fold-count"></p>
+        <div class="proof-controls">
+          <button id="hint" type="button" aria-expanded="false" aria-controls="clue">中文提示</button>
+          <button id="reset" type="button" disabled>全部展开</button>
+        </div>
+        <p id="clue" class="clue" hidden></p>
+        <p class="feedback" id="feedback" role="status"></p>
+        <button class="primary" type="button" id="check">校对并装卷 →</button>
+        <button class="primary" type="button" id="next" hidden>下一页游记 →</button>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
