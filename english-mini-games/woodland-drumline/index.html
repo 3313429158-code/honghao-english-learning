@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1e7cf">
+  <meta name="description" content="听 60 个英语单词，把音节和重音敲成鼓点，跟着木刻版画里的鼓队过桥。">
+  <title>山谷鼓队 · Woodland Drumline</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+<main class="shell">
+  <header class="mast">
+    <div><p class="english-name" lang="en">Woodland Drumline</p><h1>山谷鼓队</h1></div>
+    <div class="utility">
+      <button type="button" id="effect" aria-pressed="true">按键音开</button>
+      <button type="button" id="album">谱册 <span id="score">0</span></button>
+    </div>
+  </header>
+  <nav id="sections" aria-label="训练章节"></nav>
+
+  <div class="content">
+    <section class="scene" aria-labelledby="scene-title">
+      <header class="scene-head"><h2 id="scene-title">林间鼓道</h2><span id="scene-score"></span></header>
+      <div class="stage">
+        <img id="badger" alt="" src="assets/badger.webp" draggable="false">
+      </div>
+      <ol id="track" class="track" aria-label="本章鼓谱"></ol>
+    </section>
+
+    <section class="paper" aria-labelledby="paper-title">
+      <header class="paper-head">
+        <div><p id="round"></p><h2 id="paper-title"></h2></div>
+        <button id="hear" type="button" class="listen">听单词</button>
+      </header>
+      <p class="word" id="word" lang="en"></p>
+      <p id="meaning" class="meaning"></p>
+      <p id="guide" class="guide"></p>
+
+      <div id="beats" class="beats" aria-label="节拍格"></div>
+      <div class="pads" id="pads">
+        <button type="button" id="soft" class="pad">普通一拍</button>
+        <button type="button" id="strong" class="pad heavy">加重一拍</button>
+      </div>
+      <div class="helpers">
+        <button type="button" id="play">播放鼓点</button>
+        <button type="button" id="clear">清空</button>
+        <button type="button" id="hint" aria-expanded="false" aria-controls="tip">提示</button>
+      </div>
+      <p id="tip" class="tip" hidden></p>
+      <p id="status" role="status" aria-live="polite" class="status"></p>
+      <button type="button" id="check" class="cta">核对节拍</button>
+      <button type="button" id="review" class="review" hidden></button>
+    </section>
+  </div>
+</main>
+
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-head"><h2 id="dialog-title">山谷谱册</h2><form method="dialog"><button>关闭</button></form></div>
+  <p id="album-lead"></p><div id="cards"></div>
+</dialog>
+</body>
+</html>
