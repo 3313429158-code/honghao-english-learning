@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff1f7">
+  <title>糖果魔法配方机 · 英语小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="recipes.js" defer></script>
+  <script src="ingredients.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">✦</span><div><strong>糖果魔法配方机</strong><small lang="en">CANDY MIX STUDIO</small></div></div>
+      <button class="shell-button" type="button" id="album-open">配方册 <span id="medals">0</span></button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <div><h1>配方试做台</h1><p>读配方，调整材料用量，再启动配方机。</p></div>
+      <button class="shell-button" id="review-toggle" type="button" aria-pressed="false"><b aria-hidden="true">↻</b> 换配方回练 <span id="pending">0</span></button>
+    </div>
+    <nav class="chapters" id="chapters" aria-label="五章配方"></nav>
+    <div class="play">
+      <section class="recipes" aria-labelledby="turn-title">
+        <div class="recipe-head">
+          <div><p id="turn-label"></p><h2 id="turn-title" tabindex="-1">英文配方</h2></div>
+          <div class="audio" id="audio"><button class="subtle" type="button" id="read">听读</button><button class="subtle" type="button" id="slow">慢速</button></div>
+        </div>
+        <p class="recipe-line" id="recipe-line" lang="en"></p>
+        <div class="hint-row" id="recipe-tools"><span id="baseline"></span><button class="subtle" id="hint" type="button" aria-expanded="false" aria-controls="hint-text">中文提示</button></div>
+        <p class="hint-text" id="hint-text" hidden></p>
+        <p class="voice-message" id="voice" hidden role="status"></p>
+        <div id="end-panel" hidden></div>
+      </section>
+
+      <section class="supplies" id="supplies" aria-labelledby="supplies-title">
+        <div class="supply-head"><h2 id="supplies-title">材料架</h2><p>只用配方指定的材料，每种最多 6 份</p></div>
+        <div class="rack" id="rack"></div>
+        <div class="feedback" id="feedback" role="status" hidden></div>
+        <div class="mix-actions">
+          <button class="subtle" type="button" id="reset">恢复初始用量</button>
+          <button class="mix-button" type="button" id="mix"><span id="mix-label">启动配方机</span><span aria-hidden="true">✦</span></button>
+        </div>
+      </section>
+
+      <section class="stage" aria-label="糖果魔法配方机">
+        <div class="art" id="art">
+          <img class="backdrop" id="backdrop" src="shop.webp" alt="" fetchpriority="high">
+          <span class="site-label" id="location">草莓工坊</span>
+          <img class="mascot" src="mascot.webp" alt="" aria-hidden="true">
+          <div class="machine">
+            <div class="machine-arm"></div>
+            <div class="lid"><i></i><i></i><i></i></div>
+            <div class="vessel">
+              <div class="fill" id="fill" aria-hidden="true"></div>
+              <div class="shine" aria-hidden="true"></div>
+              <div class="dashes" aria-hidden="true"></div>
+              <div class="mix-sparkles" aria-hidden="true"><i>✧</i><i>✦</i><i>✧</i></div>
+              <div class="result-candy" id="candy" aria-hidden="true"><span></span></div>
+            </div>
+            <div class="machine-base"><i aria-hidden="true"></i><span id="machine-count" aria-label="杯中合计份数">0 份</span><i aria-hidden="true"></i></div>
+          </div>
+        </div>
+        <div class="stage-footer">
+          <div><strong id="chapter-name"></strong><p id="chapter-focus"></p></div>
+          <div class="counter"><label id="progress-text" for="progress"></label><progress id="progress" value="0" max="12"></progress></div>
+        </div>
+      </section>
+    </div>
+    <footer class="footer">进度和配方徽章保存在当前浏览器。</footer>
+  </main>
+
+  <dialog class="album" id="album" aria-labelledby="album-title">
+    <div class="album-head"><div><h2 id="album-title">我的配方册</h2><p>完成一章，解锁一枚配方徽章和一句英文例句。</p></div><button id="album-close" type="button" class="subtle" aria-label="关闭配方册">×</button></div>
+    <div id="album-entries"></div>
+  </dialog>
+</body>
+</html>
