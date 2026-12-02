@@ -80,7 +80,7 @@ function taskForCurrent() {
 }
 
 function newEntry(chapter, index, round = 0) {
-  const preset = (chapter * 19 + index * 13 + round * 7 + 3) % 8;
+  const preset = (chapter * 19 + index * 13 + round * 7) % 8;
   const bits = [preset & 1, (preset >> 1) & 1, (preset >> 2) & 1];
   return { bits, usedHint: false, missed: false, done: false, wrong: [], round };
 }
@@ -163,6 +163,7 @@ function render() {
   $('task-count').textContent = review ? place.name + ' · 待巩固'
     : '第 ' + (index + 1) + ' / ' + place.orders.length + ' 扇门';
   $('clue').textContent = task.clue;
+  $('scene').dataset.weather = task.weather ?? '';
   $('weather').hidden = !task.weather;
   $('weather').textContent = task.weather === 'rainy' ? 'Weather · Rainy' : 'Weather · Clear';
   $('chapter-guide').textContent = place.guide;

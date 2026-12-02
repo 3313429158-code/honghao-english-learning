@@ -47,6 +47,8 @@ h1 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-size: cl
 .scene[data-repaired="true"] .terrace { filter: saturate(1.16) brightness(1.07); }
 .door-light { pointer-events: none; background: radial-gradient(ellipse at 54% 55%, #ffeea9a8 0, #f9ce6f41 30%, transparent 68%); mix-blend-mode: screen; opacity: 0; transition: opacity .6s; }
 .scene[data-repaired="true"] .door-light { opacity: 1; }
+.scene[data-weather="rainy"]::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(116deg, transparent 0 19px, #e1eff449 20px, transparent 21px 35px), linear-gradient(#506f8e57, #57788d18); }
+.scene .door-status, .scene .mechanic, .scene figcaption { z-index: 1; }
 .door-status { position: absolute; left: 18px; top: 18px; padding: 6px 10px; color: #fffaf0; font-weight: 700; font-size: .8rem; border: 1px solid #fff9d480; background: #112f47e8; border-radius: 4px; }
 .scene[data-repaired="true"] .door-status { color: #17384c; background: var(--ochre); }
 .mechanic { position: absolute; left: 7%; bottom: 10%; height: 45%; width: auto; object-fit: contain; filter: drop-shadow(5px 8px 7px #2533425e); transform-origin: bottom center; }
