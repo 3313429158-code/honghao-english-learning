@@ -150,8 +150,8 @@ function makeReport(group, index, variant = false) {
     hint = ["读 he / she 前面的两个人名，找出代词指的是谁。", "him / her 指收到东西的人。回前面找对应的人名。", "it 指前文的一件东西。看看哪一项是单数。", "them 指多件东西。回前一句找复数。", "they 可以指前文提到的一组人。", "先找 he / she 指谁，再找 it 指哪件东西。"][mode];
   } else {
     const notes = [
-      [`${b.name} searched ${q}. ${a.name} found ${item} ${p}.`, `“I searched ${q}, but I didn't find it,” said ${b.name}. ${capitalize(item)} was found by ${a.name} ${p}.`, [name, ` found ${item} `, where, "."], "先确定找到东西的是谁，再查找到它的地点。"],
-      [`${a.name} was ${q} ${u}. Later in the account, the report says the bell rang ${p} ${t}.`, `The bell rang ${p} ${t}. The nearby note about ${q} and ${u} was about a different event.`, ["The bell rang ", where, " ", when, "."], "公告讲的是钟响。地点和时间都要和钟响这件事对应。"],
+      [`${b.name} searched ${q}. ${a.name} found ${item} ${p}.`, `“I searched ${q}, but I didn't find it,” said ${b.name}. ${a.name} was the one who found ${item} ${p}.`, [name, ` found ${item} `, where, "."], "先确定找到东西的是谁，再查找到它的地点。"],
+      [`${a.name} was ${q} ${u}. The parade ended ${p} ${t}.`, `The parade ended ${p} ${t}. Another note mentions a meeting ${q} ${u}.`, ["The parade ended ", where, " ", when, "."], "公告讲的是游行结束。地点和时间都要和这件事对应。"],
       [`${a.name} returned ${item} ${t}. ${b.name} still had ${box} ${u}.`, `The desk log records ${a.name} returning ${item} ${t}. ${capitalize(box)} was not returned then.`, [`${a.name} returned `, object, " ", when, "."], "先对物品，再查归还的时间。"],
       [answerPositive ? `${b.name} watched. ${a.name} ${act.past} ${act.thing}.` : `${b.name} watched. ${a.name} tried, but didn't ${act.verb} ${act.thing}.`, answerPositive ? `“Who did the job?” asked ${b.name}. ${a.name} said, “I did. I ${act.past} ${act.thing}.”` : `${b.name} was only a witness. It was ${a.name} who tried, but ${a.pronoun} did not ${act.verb} ${act.thing}.`, [name, " ", chosen, ` ${act.thing}.`], "核对做事的人，再确认动作到底完成了没有。"],
       [`${a.name} left ${box} ${q}. ${b.name} picked up ${item} ${p}.`, `${b.name} found ${item} ${p} and picked it up. ${capitalize(box)} stayed ${q}.`, [`${b.name} picked up `, object, " ", where, "."], "两件东西出现在不同地方。只选真正被拿起来的那件。"],
