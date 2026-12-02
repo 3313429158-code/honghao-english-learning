@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8efe3">
+  <meta name="description" content="读懂英文寻物单，在微缩房间里打开柜门和收纳盒，找到指定物品。">
+  <title>英语寻物屋 · 微缩房间小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="rooms.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <a href="../" class="back"><span aria-hidden="true">‹</span> 英语小游戏</a>
+    <div class="header-actions">
+      <button type="button" id="review" hidden>错词回练 <strong id="pending">0</strong></button>
+      <button type="button" id="rooms-button">换房间 <strong id="total">0 / 32</strong></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="ticket" aria-labelledby="game-title">
+      <div class="ticket-heading">
+        <div><h1 id="game-title">英语寻物屋</h1><p id="room-state">晨光厨房 · 第 1 / 8 张</p></div>
+        <span id="kind" class="ticket-kind">看词寻物</span>
+      </div>
+      <p lang="en" id="clue"></p>
+      <div class="helpers">
+        <button type="button" id="listen">▶ 朗读</button>
+        <button type="button" id="hint" aria-expanded="false" aria-controls="hint-card">词义提示</button>
+      </div>
+      <p id="hint-card" class="hint-card" hidden></p>
+      <p id="audio-status" role="status" hidden></p>
+    </section>
+
+    <div class="room-board">
+      <figure id="room" class="room">
+        <img id="scene" src="assets/kitchen.webp" alt="晨光厨房的微缩房间">
+        <div id="hotspots" class="hotspots" aria-label="房间里可以打开的地方"></div>
+      </figure>
+      <section id="drawer" class="drawer" aria-labelledby="drawer-name" hidden>
+        <div class="drawer-head">
+          <h2 id="drawer-name"></h2>
+          <button type="button" id="close">合上</button>
+        </div>
+        <div class="objects" id="object-tray"></div>
+        <div id="empty" class="empty" hidden>这个地方已经空了。</div>
+      </section>
+    </div>
+
+    <section class="basket" aria-labelledby="basket-title">
+      <div class="basket-head">
+        <h2 id="basket-title">寻物篮 <span id="found-count">0 / 1</span></h2>
+        <div id="finds" class="finds"></div>
+      </div>
+      <p id="feedback" role="status">先点房间里的一个柜门或盒子。</p>
+      <button type="button" id="advance" class="primary" hidden>下一张寻物单 <span aria-hidden="true">→</span></button>
+    </section>
+  </main>
+
+  <dialog id="room-dialog" aria-labelledby="room-dialog-title">
+    <div class="modal-head"><h2 id="room-dialog-title">选一间房</h2><form method="dialog"><button type="submit">关闭</button></form></div>
+    <div id="room-list" class="room-list"></div>
+  </dialog>
+</body>
+</html>
