@@ -1,11 +1,12 @@
-import { sections, ornaments, lesson, sentence } from "./lessons.js";
+import { sections, ornaments, lesson, sentence, sectionFor, questionCount } from "./lessons.js?v=2";
 
 const ui = Object.fromEntries([
   "sound", "album", "count", "sections", "chapter-count", "feathers", "progress", "vignette", "sentence",
   "choices", "read", "meaning", "hint", "translation", "rule", "status", "reset", "submit", "review",
   "dialog", "album-status", "album-cards"
 ].map(id => [id, document.getElementById(id)]));
-const storeKey = "golden-feather-chronicle:v1";
+const storeKey = "golden-feather-chronicle:v2";
+const legacyKey = "golden-feather-chronicle:v1";
 let message = "";
 let kind = "";
 let pulse = null;
@@ -20,13 +21,31 @@ function makeRound(id, variant = 0) {
     mistakes: 0, assisted: false, showMeaning: false, showHint: false, wrong: null
   };
 }
+function continuedRound(section, album) {
+  const id = section.ids.find(n => !album[n]) ?? section.ids.at(-1);
+  const round = makeRound(id);
+  if (album[id]) {
+    round.solved = true;
+    round.picked = lesson(id).keys;
+  }
+  return round;
+}
+function migrate(saved) {
+  const rounds = sections.map(section => continuedRound(section, saved.album));
+  saved.rounds.forEach(round => { rounds[sectionFor(round.id)] = round; });
+  const priorChapter = saved.review?.returnTo ?? saved.active;
+  const returnTo = sectionFor(saved.rounds[priorChapter].id);
+  const review = saved.review ? { ...saved.review, returnTo } : null;
+  return { ...saved, version: 2, rounds, review, active: review ? sectionFor(review.round.id) : returnTo };
+}
 function load() {
   try {
-    const saved = JSON.parse(localStorage.getItem(storeKey));
-    if (saved?.version === 1 && saved.rounds?.length === 3) return saved;
+    const saved = JSON.parse(localStorage.getItem(storeKey) ?? localStorage.getItem(legacyKey));
+    if (saved?.version === 2 && saved.rounds?.length === sections.length) return saved;
+    if (saved?.version === 1 && saved.rounds?.length === 3) return migrate(saved);
   } catch {}
   return {
-    version: 1, active: 0, rounds: [0, 4, 8].map(id => makeRound(id)), album: {},
+    version: 2, active: 0, rounds: sections.map(({ ids }) => makeRound(ids[0])), album: {},
     due: {}, serial: 0, review: null, sound: true
   };
 }
@@ -56,9 +75,9 @@ function motif(id) {
   return icon;
 }
 function countChapter(chapter) {
-  return [0, 1, 2, 3].filter(i => game.album[chapter * 4 + i]).length;
+  return sections[chapter].ids.filter(id => game.album[id]).length;
 }
-sections.forEach((title, index) => {
+sections.forEach(({ title }, index) => {
   const tab = button("tab");
   const count = element("span");
   tab.append(element("strong", "", title), count);
@@ -86,14 +105,16 @@ function announce(text = "", style = "") {
 function render() {
   const r = current();
   const q = scene();
+  const ids = sections[game.active].ids;
+  const position = ids.indexOf(r.id);
   const focus = document.activeElement?.dataset.focusId;
   tabs.forEach(({ tab, count }, index) => {
     tab.setAttribute("aria-pressed", String(index === game.active));
-    count.textContent = `${countChapter(index)}/4`;
+    count.textContent = `${countChapter(index)}/${sections[index].ids.length}`;
   });
   ui.count.textContent = Object.keys(game.album).length;
-  ui["chapter-count"].textContent = `已点亮 ${countChapter(game.active)} / 4`;
-  ui.progress.textContent = game.review ? "变式回练" : `第 ${r.id % 4 + 1} 句 · 共 4 句`;
+  ui["chapter-count"].textContent = `本章已点亮 ${countChapter(game.active)} / ${ids.length}`;
+  ui.progress.textContent = game.review ? "变式回练" : `第 ${position + 1} 句 · 共 ${ids.length} 句`;
   ui.vignette.className = `motif vignette art-${q.motif}`;
   ui.sound.textContent = game.sound ? "音效开" : "音效关";
   ui.sound.setAttribute("aria-pressed", String(game.sound));
@@ -111,16 +132,17 @@ function render() {
   ui.review.hidden = !game.review && !remaining;
   ui.review.textContent = game.review ? "退出回练" : `待回练（${remaining}）`;
   ui.submit.textContent = !r.solved ? "点亮羽片" : game.review ?
-    (remaining ? "继续回练" : "返回章节") : r.id % 4 < 3 ? "下一句" : game.active < 2 ? "去下一章" : "重玩本章";
-  renderFeathers();
+    (remaining ? "继续回练" : "返回章节") : position < ids.length - 1 ? "下一句" : game.active < sections.length - 1 ? "去下一章" : "重玩本章";
+  renderFeathers(ids, position);
   renderSentence(r, q);
   renderChoice(r, q);
   if (focus) document.querySelector(`[data-focus-id="${focus}"]`)?.focus({ preventScroll: true });
   feedback();
 }
-function renderFeathers() {
-  ui.feathers.replaceChildren(...ornaments.map((name, index) => {
-    const id = game.active * 4 + index;
+function renderFeathers(ids, position) {
+  const start = Math.floor(position / ornaments.length) * ornaments.length;
+  ui.feathers.replaceChildren(...ids.slice(start, start + ornaments.length).map((id, index) => {
+    const name = ornaments[index];
     const has = Boolean(game.album[id]);
     const feather = element("li", "feather" + (has ? " lit" : "") + (id === pulse ? " new" : ""));
     feather.setAttribute("aria-label", name + (has ? "已点亮" : "待点亮"));
@@ -281,7 +303,7 @@ function beginReview() {
   const id = pending.find(n => n > (game.review?.round.id ?? -1)) ?? pending[0];
   const returnTo = game.review?.returnTo ?? game.active;
   game.review = { returnTo, round: makeRound(id, ++game.serial) };
-  game.active = Math.floor(id / 4);
+  game.active = sectionFor(id);
   resetView();
 }
 function exitReview() {
@@ -296,16 +318,18 @@ function next() {
     else exitReview();
     return;
   }
-  if (r.id % 4 < 3) game.rounds[game.active] = makeRound(r.id + 1);
-  else if (game.active < 2) game.active++;
-  else game.rounds[game.active] = makeRound(8);
+  const ids = sections[game.active].ids;
+  const position = ids.indexOf(r.id);
+  if (position < ids.length - 1) game.rounds[game.active] = makeRound(ids[position + 1]);
+  else if (game.active < sections.length - 1) game.active++;
+  else game.rounds[game.active] = makeRound(ids[0]);
   resetView();
 }
 function showAlbum() {
   const r = current();
   if (!r.solved && game.album[r.id]?.variant === r.variant) flag(r);
-  const ids = Object.keys(game.album).map(Number);
-  ui["album-status"].textContent = ids.length ? `已收录 ${ids.length} / 12 句，可以回看、跟读。` :
+  const ids = sections.flatMap(section => section.ids).filter(id => game.album[id]);
+  ui["album-status"].textContent = ids.length ? `已收录 ${ids.length} / ${questionCount} 句，可以回看、跟读。` :
     "点亮一根羽片，就会在图卷里留下修好的句子。";
   ui["album-cards"].replaceChildren(...ids.map(id => {
     const q = lesson(id, game.album[id].variant);
@@ -317,7 +341,8 @@ function showAlbum() {
     text.append(line, element("p", "", q.meaning));
     const listen = button("", "跟读");
     listen.addEventListener("click", () => speak(en, () => { listen.textContent = "暂不可播"; }));
-    card.append(motif(id % 4), text, listen);
+    const index = sections[sectionFor(id)].ids.indexOf(id);
+    card.append(motif(index % ornaments.length), text, listen);
     return card;
   }));
   ui.dialog.showModal();
@@ -350,4 +375,5 @@ ui.submit.addEventListener("click", submit);
 ui.album.addEventListener("click", showAlbum);
 ui.review.addEventListener("click", () => game.review ? exitReview() : beginReview());
 ui.dialog.addEventListener("close", stopSpeech);
+save();
 render();

@@ -23,7 +23,7 @@ h1 { font: 830 clamp(1.8rem,3.28vw,2.66rem)/1.13 "STSong","Songti SC","Noto Seri
 .top-actions button { min-height: 44px; padding: 0 11px; border: 1px solid #a58455; border-radius: 6px; background: #382720; color: #f6ddb0; font-size: .84rem; font-weight: 740; white-space: nowrap; }
 .top-actions button:hover { background: #544031; }
 #count { color: #ffd892; margin-inline-start: 3px; }
-.sections { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 11px; }
+.sections { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; margin-bottom: 11px; }
 .tab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; min-height: 45px; padding: 4px 12px; border: 1px solid #967446; border-radius: 6px; color: #f5deae; background: #39281f; font-size: .91rem; font-weight: 770; }
 .tab[aria-pressed="true"] { background: #326052; color: #fff1cc; border-color: #c6ad73; }
 .tab:hover:not([aria-pressed="true"]) { background: #52392a; }
@@ -96,7 +96,8 @@ dialog::backdrop { background: #1b100cd1; }
   .top { margin-bottom: 8px; }.identity { gap: 6px; }.seal { width: 34px; }
   .en-title { font-size: .74rem; }h1 { font-size: 1.45rem; }
   .top-actions { gap: 4px; }.top-actions button { padding-inline: 6px; font-size: .76rem; }
-  .sections { gap: 5px; margin-bottom: 7px; }
+  .sections { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; margin-bottom: 7px; }
+  .sections .tab:last-child { grid-column: 1 / -1; }
   .tab { min-height: 44px; padding: 3px 4px; font-size: .77rem; }.tab span { font-size: .72rem; }
   .workbench { grid-template-columns: minmax(0,1fr); gap: 7px; }
   .painting-head { min-height: 30px; padding: 3px 8px; }.painting-head h2 { font-size: .91rem; }.painting-head span { font-size: .75rem; }
