@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5effe">
+  <meta name="description" content="六年级百分数、分数和小数互化练习。看百格图，按考点练，答完看逐步解析。">
+  <title>百格转换站 · 百分数、分数和小数</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #2e1a43;
+  --muted: #5e4c70;
+  --paper: #fff;
+  --purple: #5b22a1;
+  --outline: #947cb3;
+  --line: #dccbeb;
+  --soft: #f7f2fd;
+  --lavender: #efe4ff;
+  --lime: #b2fc06;
+  font: 16px/1.55 "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; color: var(--ink); background: radial-gradient(#d7c5ee 1px, transparent 1px) 0 0 / 18px 18px, #faf7ff; }
+main { width: min(1080px, calc(100% - 36px)); margin: 24px auto; }
+nav, .mast, .meta, .actions, .fill { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+nav a { color: var(--purple); text-underline-offset: 4px; font-weight: 750; }
+.mast { justify-content: space-between; margin: 12px 0 17px; align-items: baseline; }
+h1 { font-size: clamp(1.8rem, 4.5vw, 3rem); margin: 0; line-height: 1.2; letter-spacing: -.03em; }
+h1 span { display: inline-grid; place-items: center; width: 1.24em; aspect-ratio: 1; background: var(--purple); color: var(--lime); border-radius: 14px; box-shadow: 0 4px #421975; }
+.mast p { margin: 0; background: var(--lime); border: 1px solid #58701e; border-radius: 9px; padding: 5px 9px; font-weight: 780; }
+.layout { display: grid; grid-template-columns: minmax(0, 2.05fr) minmax(240px, 1fr); gap: 16px; align-items: start; }
+.sheet, .settings, .demo { background: var(--paper); border: 1px solid var(--line); border-radius: 15px; padding: clamp(12px, 2.5vw, 24px); box-shadow: 0 4px #e0d2ef; min-width: 0; }
+.meta { justify-content: space-between; font-weight: 750; color: var(--muted); font-size: .9rem; }
+#topic { background: var(--lavender); color: var(--purple); border-radius: 7px; padding: 2px 8px; }
+h2 { margin: 13px 0 14px; font-size: clamp(1.25rem, 2.5vw, 1.75rem); line-height: 1.55; overflow-wrap: anywhere; }
+button, input, select { font: inherit; }
+button, select { touch-action: manipulation; }
+button, select, input {
+  color: var(--ink); background: var(--paper); border: 1px solid var(--outline); border-radius: 9px;
+  min-height: 44px; padding: 6px 11px;
+}
+button { cursor: pointer; font-weight: 740; }
+button:not(:disabled):hover { background: var(--lavender); }
+button:disabled { cursor: default; }
+:focus-visible { outline: 3px solid var(--purple); outline-offset: 3px; }
+h2:focus:not(:focus-visible) { outline: none; }
+button.primary { color: #fff; background: var(--purple); border-color: var(--purple); box-shadow: 0 2px #421975; }
+button.primary:not(:disabled):hover { background: #421975; }
+.choices { display: grid; gap: 8px; }
+.choice { width: 100%; min-height: 51px; text-align: left; background: var(--soft); box-shadow: 0 2px #ded0ee; font-size: 1.13rem; overflow-wrap: anywhere; }
+.choice span:first-child { display: inline-block; min-width: 1.75em; margin-right: 7px; text-align: center; border-radius: 6px; background: #e7d7fa; color: var(--purple); font-size: .85em; }
+.choice[data-result="wrong"] { background: #fff0ee; border-color: #a74847; color: #802829; }
+.choice[data-result="right"] { background: #eff8db; border-color: #607b34; color: #35521d; }
+.choice[data-result="wrong"] span:first-child { background: #f8dbd7; color: #802829; }
+.choice[data-result="right"] span:first-child { background: #dcebbd; color: #35521d; }
+.fill { gap: 7px; }
+.fill input { width: 7.5rem; font-size: 1.15rem; }
+.feedback { margin: 9px 0 0; font-weight: 720; color: #31521f; }
+.feedback[data-tone="wrong"] { color: #842a37; }
+.feedback:empty { display: none; }
+.actions { gap: 8px; margin-top: 13px; }
+.actions button { min-width: 75px; }
+#next { margin-left: auto; }
+.note, .solution { margin: 11px 0 0; border-radius: 8px; border-left: 4px solid var(--purple); padding: 8px 11px; background: var(--soft); }
+.note { border-color: #a47629; background: #fff4d7; color: #604216; }
+.solution h3, .solution ol { margin: 0; }
+.solution ol { padding-left: 1.45em; }
+.solution li+li { margin-top: 4px; }
+aside { display: grid; gap: 13px; }
+.settings { display: grid; gap: 8px; padding: 12px; }
+.settings label { font-weight: 830; }
+.settings select { min-width: 0; width: 100%; }
+.settings button[aria-pressed="true"] { background: var(--lavender); border-color: var(--purple); color: var(--purple); }
+.settings button:disabled { color: var(--muted); background: var(--soft); }
+.demo { padding: 0; }
+.demo summary { padding: 10px 12px; cursor: pointer; color: var(--purple); font-weight: 820; }
+.demo-body { padding: 1px 12px 13px; }
+.demo-body p { margin: 7px 0; }
+.grid { width: min(100%, 160px); display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; margin: 0 auto 9px; }
+.quarter { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: #a997c2; padding: 1px; }
+.quarter i { background: #fff; aspect-ratio: 1; }
+.quarter:first-child i { background: #9bc43f; }
+.grid[data-group="true"] { gap: 6px; }
+.grid[data-group="true"] .quarter { outline: 1px solid var(--purple); }
+.tip { color: var(--muted); font-size: .89rem; }
+[hidden] { display: none !important; }
+@media (max-width: 720px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+  .mast { gap: 9px; }
+  aside { grid-row: 1; }
+  .settings { grid-template-columns: minmax(0,1fr) auto; align-items: center; }
+  .settings label { grid-column: 1/-1; }
+}
+@media (max-width: 390px) {
+  main { width: calc(100% - 24px); margin-top: 13px; }
+  .actions button { min-width: 65px; padding-inline: 8px; }
+}
+</style>
+</head>
+<body>
+  <main>
+    <nav aria-label="学习导航">
+      <a href="./line-balance.html">← 线段天平</a>
+      <a href="./word-problems.html">百分数应用题</a>
+    </nav>
+    <header class="mast">
+      <h1><span aria-hidden="true">↔</span> 百格转换站</h1>
+      <p id="total"></p>
+    </header>
+    <div class="layout">
+      <section class="sheet" aria-labelledby="prompt">
+        <div class="meta"><span id="topic"></span><span id="position"></span></div>
+        <h2 id="prompt" tabindex="-1"></h2>
+        <div id="answers"></div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <div class="actions">
+          <button type="button" id="hint-button" aria-controls="hint" aria-expanded="false">看提示</button>
+          <button type="button" id="solution-button" aria-controls="solution" aria-expanded="false">看解析</button>
+          <button type="button" id="next" class="primary" hidden>下一题 →</button>
+        </div>
+        <p id="hint" class="note" hidden></p>
+        <section id="solution" class="solution" aria-labelledby="solution-title" hidden>
+          <h3 id="solution-title">这题怎么转</h3>
+          <ol id="steps"></ol>
+        </section>
+      </section>
+      <aside aria-label="练习设置和示范">
+        <section class="settings">
+          <label for="topics">按考点选练</label>
+          <select id="topics"></select>
+          <button type="button" id="review" aria-pressed="false">重练错题</button>
+        </section>
+        <details class="demo" open>
+          <summary>百格图怎么读？</summary>
+          <div class="demo-body">
+            <div id="grid" class="grid" aria-label="一百格，涂色二十五格" role="img"></div>
+            <p id="demo-caption" aria-live="polite">整个方格是 100%。涂了 100 格里的 25 格，就占 25%，也就是 25/100。</p>
+            <button id="demo-button" type="button" aria-pressed="false">把百格图分成 4 大块</button>
+            <p class="tip">分数转百分数时，可以把分母变成 100，也可以先用分子除以分母。</p>
+          </div>
+        </details>
+      </aside>
+    </div>
+    <noscript>请启用 JavaScript 后开始练习。</noscript>
+  </main>
+  <script>
+  "use strict";
+  const data = {"topics":[["pf","百分数化分数"],["fp","分数化百分数"],["dec","小数、分数与百分数"],["big","100% 和大于 100%"],["round","除不尽与取近似值"],["compare","比较大小和排序"],["fill","等值填空"],["fix","易错辨析"],["use","生活里的互化"]],"bank":[{"id":"pf-1","topic":"pf","prompt":"1% 化成最简分数或整数是多少？","answer":"1/100","options":["1/10","1/100","1/101"],"steps":["1% 表示 1 除以 100。","先写成分母是 100 的分数 1/100。","分子和分母已经互质，1/100 就是最简分数。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-2","topic":"pf","prompt":"5% 化成最简分数或整数是多少？","answer":"1/20","options":["5/100","5/10","1/20"],"steps":["5% 表示 5 除以 100。","先写成分母是 100 的分数 5/100。","分子、分母同时除以 5，得到 1/20。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-3","topic":"pf","prompt":"20% 化成最简分数或整数是多少？","answer":"1/5","options":["1/5","20/100","20/10"],"steps":["20% 表示 20 除以 100。","先写成分母是 100 的分数 20/100。","分子、分母同时除以 20，得到 1/5。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-4","topic":"pf","prompt":"25% 化成最简分数或整数是多少？","answer":"1/4","options":["25/100","1/4","25/10"],"steps":["25% 表示 25 除以 100。","先写成分母是 100 的分数 25/100。","分子、分母同时除以 25，得到 1/4。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-5","topic":"pf","prompt":"35% 化成最简分数或整数是多少？","answer":"7/20","options":["35/100","35/10","7/20"],"steps":["35% 表示 35 除以 100。","先写成分母是 100 的分数 35/100。","分子、分母同时除以 5，得到 7/20。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-6","topic":"pf","prompt":"48% 化成最简分数或整数是多少？","answer":"12/25","options":["12/25","48/100","48/10"],"steps":["48% 表示 48 除以 100。","先写成分母是 100 的分数 48/100。","分子、分母同时除以 4，得到 12/25。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-7","topic":"pf","prompt":"60% 化成最简分数或整数是多少？","answer":"3/5","options":["60/100","3/5","60/10"],"steps":["60% 表示 60 除以 100。","先写成分母是 100 的分数 60/100。","分子、分母同时除以 20，得到 3/5。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-8","topic":"pf","prompt":"75% 化成最简分数或整数是多少？","answer":"3/4","options":["75/100","75/10","3/4"],"steps":["75% 表示 75 除以 100。","先写成分母是 100 的分数 75/100。","分子、分母同时除以 25，得到 3/4。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-9","topic":"pf","prompt":"80% 化成最简分数或整数是多少？","answer":"4/5","options":["4/5","80/100","80/10"],"steps":["80% 表示 80 除以 100。","先写成分母是 100 的分数 80/100。","分子、分母同时除以 20，得到 4/5。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-10","topic":"pf","prompt":"0.5% 化成最简分数或整数是多少？","answer":"1/200","options":["5/1000","1/200","5/100"],"steps":["0.5% 表示 0.5 除以 100。","分子、分母同时乘 10，写成 5/1000。","分子、分母同时除以 5，得到 1/200。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-11","topic":"pf","prompt":"2.5% 化成最简分数或整数是多少？","answer":"1/40","options":["25/1000","25/100","1/40"],"steps":["2.5% 表示 2.5 除以 100。","分子、分母同时乘 10，写成 25/1000。","分子、分母同时除以 25，得到 1/40。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"pf-12","topic":"pf","prompt":"12.5% 化成最简分数或整数是多少？","answer":"1/8","options":["1/8","125/1000","125/100"],"steps":["12.5% 表示 12.5 除以 100。","分子、分母同时乘 10，写成 125/1000。","分子、分母同时除以 125，得到 1/8。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"fp-1","topic":"fp","prompt":"1/2 化成百分数是多少？","answer":"50%","options":["50%","5%","500%"],"steps":["先看原分数 1/2。","分母乘 50 变成 100，分子也乘 50，得到 50/100 = 50%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-2","topic":"fp","prompt":"1/4 化成百分数是多少？","answer":"25%","options":["2.5%","25%","250%"],"steps":["先看原分数 1/4。","分母乘 25 变成 100，分子也乘 25，得到 25/100 = 25%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-3","topic":"fp","prompt":"3/5 化成百分数是多少？","answer":"60%","options":["6%","600%","60%"],"steps":["先看原分数 3/5。","分母乘 20 变成 100，分子也乘 20，得到 60/100 = 60%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-4","topic":"fp","prompt":"3/20 化成百分数是多少？","answer":"15%","options":["15%","1.5%","150%"],"steps":["先看原分数 3/20。","分母乘 5 变成 100，分子也乘 5，得到 15/100 = 15%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-5","topic":"fp","prompt":"11/25 化成百分数是多少？","answer":"44%","options":["4.4%","44%","440%"],"steps":["先看原分数 11/25。","分母乘 4 变成 100，分子也乘 4，得到 44/100 = 44%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-6","topic":"fp","prompt":"7/50 化成百分数是多少？","answer":"14%","options":["1.4%","140%","14%"],"steps":["先看原分数 7/50。","分母乘 2 变成 100，分子也乘 2，得到 14/100 = 14%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-7","topic":"fp","prompt":"3/4 化成百分数是多少？","answer":"75%","options":["75%","7.5%","750%"],"steps":["先看原分数 3/4。","分母乘 25 变成 100，分子也乘 25，得到 75/100 = 75%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-8","topic":"fp","prompt":"1/8 化成百分数是多少？","answer":"12.5%","options":["1.25%","12.5%","125%"],"steps":["先看原分数 1/8。","用分子除以分母，1 ÷ 8 = 0.125。小数点向右移动两位，再加百分号，得到 12.5%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-9","topic":"fp","prompt":"3/8 化成百分数是多少？","answer":"37.5%","options":["3.75%","375%","37.5%"],"steps":["先看原分数 3/8。","用分子除以分母，3 ÷ 8 = 0.375。小数点向右移动两位，再加百分号，得到 37.5%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-10","topic":"fp","prompt":"7/16 化成百分数是多少？","answer":"43.75%","options":["43.75%","4.375%","437.5%"],"steps":["先看原分数 7/16。","用分子除以分母，7 ÷ 16 = 0.4375。小数点向右移动两位，再加百分号，得到 43.75%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-11","topic":"fp","prompt":"5/8 化成百分数是多少？","answer":"62.5%","options":["6.25%","62.5%","625%"],"steps":["先看原分数 5/8。","用分子除以分母，5 ÷ 8 = 0.625。小数点向右移动两位，再加百分号，得到 62.5%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"fp-12","topic":"fp","prompt":"9/40 化成百分数是多少？","answer":"22.5%","options":["2.25%","225%","22.5%"],"steps":["先看原分数 9/40。","用分子除以分母，9 ÷ 40 = 0.225。小数点向右移动两位，再加百分号，得到 22.5%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"dec-1","topic":"dec","prompt":"0.03 化成百分数是多少？","answer":"3%","options":["0.3%","3%","0.0003%"],"steps":["小数 1 对应 100%。","把 0.03 的小数点向右移动两位，再加百分号，得到 3%。"],"hint":"小数化百分数，小数点向右移动两位，再加百分号。"},{"id":"dec-2","topic":"dec","prompt":"0.3 化成百分数是多少？","answer":"30%","options":["3%","0.003%","30%"],"steps":["小数 1 对应 100%。","把 0.3 的小数点向右移动两位，再加百分号，得到 30%。"],"hint":"小数化百分数，小数点向右移动两位，再加百分号。"},{"id":"dec-3","topic":"dec","prompt":"0.625 化成百分数是多少？","answer":"62.5%","options":["62.5%","6.25%","0.00625%"],"steps":["小数 1 对应 100%。","把 0.625 的小数点向右移动两位，再加百分号，得到 62.5%。"],"hint":"小数化百分数，小数点向右移动两位，再加百分号。"},{"id":"dec-4","topic":"dec","prompt":"0.006 化成百分数是多少？","answer":"0.6%","options":["0.06%","0.6%","0.00006%"],"steps":["小数 1 对应 100%。","把 0.006 的小数点向右移动两位，再加百分号，得到 0.6%。"],"hint":"小数化百分数，小数点向右移动两位，再加百分号。"},{"id":"dec-5","topic":"dec","prompt":"0.0725 化成百分数是多少？","answer":"7.25%","options":["0.725%","0.000725%","7.25%"],"steps":["小数 1 对应 100%。","把 0.0725 的小数点向右移动两位，再加百分号，得到 7.25%。"],"hint":"小数化百分数，小数点向右移动两位，再加百分号。"},{"id":"dec-6","topic":"dec","prompt":"0.905 化成百分数是多少？","answer":"90.5%","options":["90.5%","9.05%","0.00905%"],"steps":["小数 1 对应 100%。","把 0.905 的小数点向右移动两位，再加百分号，得到 90.5%。"],"hint":"小数化百分数，小数点向右移动两位，再加百分号。"},{"id":"dec-7","topic":"dec","prompt":"4% 化成小数是多少？","answer":"0.04","options":["0.4","0.04","400"],"steps":["4% 就是 4 除以 100。","去掉百分号，小数点向左移动两位，得到 0.04。"],"hint":"百分数化小数，把百分号前的数除以 100。"},{"id":"dec-8","topic":"dec","prompt":"40% 化成小数是多少？","answer":"0.4","options":["4","4000","0.4"],"steps":["40% 就是 40 除以 100。","去掉百分号，小数点向左移动两位，得到 0.4。"],"hint":"百分数化小数，把百分号前的数除以 100。"},{"id":"dec-9","topic":"dec","prompt":"0.4% 化成小数是多少？","answer":"0.004","options":["0.004","0.04","40"],"steps":["0.4% 就是 0.4 除以 100。","去掉百分号，小数点向左移动两位，得到 0.004。"],"hint":"百分数化小数，把百分号前的数除以 100。"},{"id":"dec-10","topic":"dec","prompt":"6.25% 化成小数是多少？","answer":"0.0625","options":["0.625","0.0625","625"],"steps":["6.25% 就是 6.25 除以 100。","去掉百分号，小数点向左移动两位，得到 0.0625。"],"hint":"百分数化小数，把百分号前的数除以 100。"},{"id":"dec-11","topic":"dec","prompt":"12.5% 化成小数是多少？","answer":"0.125","options":["1.25","1250","0.125"],"steps":["12.5% 就是 12.5 除以 100。","去掉百分号，小数点向左移动两位，得到 0.125。"],"hint":"百分数化小数，把百分号前的数除以 100。"},{"id":"dec-12","topic":"dec","prompt":"98.6% 化成小数是多少？","answer":"0.986","options":["0.986","9.86","9860"],"steps":["98.6% 就是 98.6 除以 100。","去掉百分号，小数点向左移动两位，得到 0.986。"],"hint":"百分数化小数，把百分号前的数除以 100。"},{"id":"dec-13","topic":"dec","prompt":"0.125 化成最简分数是多少？","answer":"1/8","options":["1/80","1/8","5/8"],"steps":["0.125 有三位小数，写成 125/1000。","分子、分母同时除以 125，得到 1/8。"],"hint":"先看有几位小数，再决定写成十分之几、百分之几或千分之几。"},{"id":"dec-14","topic":"dec","prompt":"0.04 化成最简分数是多少？","answer":"1/25","options":["2/5","4/25","1/25"],"steps":["0.04 有两位小数，写成 4/100。","分子、分母同时除以 4，得到 1/25。"],"hint":"两位小数可以先写成分母是 100 的分数。"},{"id":"dec-15","topic":"dec","prompt":"3/20 化成小数是多少？","answer":"0.15","options":["0.15","1.5","0.015"],"steps":["分子、分母同乘 5，3/20 = 15/100。","百分之十五写成小数是 0.15。"],"hint":"试一试把分母化成 100。"},{"id":"dec-16","topic":"dec","prompt":"7/8 化成小数是多少？","answer":"0.875","options":["8.75","0.875","0.0875"],"steps":["分数线表示除法，7/8 = 7 ÷ 8 = 0.875。"],"hint":"用分子除以分母，结果比 1 小。"},{"id":"dec-17","topic":"dec","prompt":"哪一组的三个数相等？","answer":"3/5、0.6、60%","options":["3/5、0.6、6%","3/5、0.06、60%","3/5、0.6、60%"],"steps":["3 ÷ 5 = 0.6。","0.6 的小数点向右移动两位再加百分号，得到 60%。"],"hint":"把三种写法都换成小数，逐个对比。"},{"id":"dec-18","topic":"dec","prompt":"哪一组的三个数相等？","answer":"5/4、1.25、125%","options":["5/4、1.25、125%","5/4、1.25、12.5%","5/4、0.125、125%"],"steps":["5 ÷ 4 = 1.25。","1.25 = 125/100 = 125%，三种写法都表示同一个数。"],"hint":"比 1 大的分数，化成百分数也要比 100% 大。"},{"id":"big-1","topic":"big","prompt":"100% 化成最简分数或整数是多少？","answer":"1","options":["100/100","100/10","1"],"steps":["100% 表示 100 除以 100。","先写成分母是 100 的分数 100/100。","分子、分母同时除以 100，得到 1。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"big-2","topic":"big","prompt":"120% 化成最简分数或整数是多少？","answer":"6/5","options":["6/5","120/100","120/10"],"steps":["120% 表示 120 除以 100。","先写成分母是 100 的分数 120/100。","分子、分母同时除以 20，得到 6/5。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"big-3","topic":"big","prompt":"125% 化成最简分数或整数是多少？","answer":"5/4","options":["125/100","5/4","125/10"],"steps":["125% 表示 125 除以 100。","先写成分母是 100 的分数 125/100。","分子、分母同时除以 25，得到 5/4。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"big-4","topic":"big","prompt":"150% 化成最简分数或整数是多少？","answer":"3/2","options":["150/100","150/10","3/2"],"steps":["150% 表示 150 除以 100。","先写成分母是 100 的分数 150/100。","分子、分母同时除以 50，得到 3/2。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"big-5","topic":"big","prompt":"175% 化成最简分数或整数是多少？","answer":"7/4","options":["7/4","175/100","175/10"],"steps":["175% 表示 175 除以 100。","先写成分母是 100 的分数 175/100。","分子、分母同时除以 25，得到 7/4。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"big-6","topic":"big","prompt":"200% 化成最简分数或整数是多少？","answer":"2","options":["200/100","2","200/10"],"steps":["200% 表示 200 除以 100。","先写成分母是 100 的分数 200/100。","分子、分母同时除以 100，得到 2。"],"hint":"把百分号读成「除以 100」，再把分数约到最简。"},{"id":"big-7","topic":"big","prompt":"5/4 化成百分数是多少？","answer":"125%","options":["12.5%","1250%","125%"],"steps":["先看原分数 5/4。","分母乘 25 变成 100，分子也乘 25，得到 125/100 = 125%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"big-8","topic":"big","prompt":"9/8 化成百分数是多少？","answer":"112.5%","options":["112.5%","11.25%","1125%"],"steps":["先看原分数 9/8。","用分子除以分母，9 ÷ 8 = 1.125。小数点向右移动两位，再加百分号，得到 112.5%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"big-9","topic":"big","prompt":"12/5 化成百分数是多少？","answer":"240%","options":["24%","240%","2400%"],"steps":["先看原分数 12/5。","分母乘 20 变成 100，分子也乘 20，得到 240/100 = 240%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"big-10","topic":"big","prompt":"1 又 3/8 化成百分数是多少？","answer":"137.5%","options":["13.75%","1375%","137.5%"],"steps":["把带分数化成假分数，1 × 8 + 3 = 11，所以是 11/8。","用分子除以分母，11 ÷ 8 = 1.375。小数点向右移动两位，再加百分号，得到 137.5%。"],"hint":"可以试着把分母变成 100，也可以用分子除以分母。"},{"id":"round-1","topic":"round","prompt":"1/3 化成百分数，百分号前保留 1 位小数。","answer":"33.3%","options":["33.4%","33.3%","33.5%"],"steps":["1 ÷ 3 = 0.3333333…，先写出足够多的小数位。","换成百分数后是 33.333…%。看百分号前第 2 位小数，四舍五入约等于 33.3%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-2","topic":"round","prompt":"2/3 化成百分数，百分号前保留 1 位小数。","answer":"66.7%","options":["66.6%","66.8%","66.7%"],"steps":["2 ÷ 3 = 0.6666666…，先写出足够多的小数位。","换成百分数后是 66.666…%。看百分号前第 2 位小数，四舍五入约等于 66.7%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-3","topic":"round","prompt":"1/6 化成百分数，百分号前保留 2 位小数。","answer":"16.67%","options":["16.67%","16.66%","16.68%"],"steps":["1 ÷ 6 = 0.1666666…，先写出足够多的小数位。","换成百分数后是 16.6666…%。看百分号前第 3 位小数，四舍五入约等于 16.67%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-4","topic":"round","prompt":"5/6 化成百分数，百分号前保留 2 位小数。","answer":"83.33%","options":["83.34%","83.33%","83.35%"],"steps":["5 ÷ 6 = 0.8333333…，先写出足够多的小数位。","换成百分数后是 83.3333…%。看百分号前第 3 位小数，四舍五入约等于 83.33%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-5","topic":"round","prompt":"2/7 化成百分数，百分号前保留 1 位小数。","answer":"28.6%","options":["28.5%","28.7%","28.6%"],"steps":["2 ÷ 7 = 0.2857142…，先写出足够多的小数位。","换成百分数后是 28.571…%。看百分号前第 2 位小数，四舍五入约等于 28.6%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-6","topic":"round","prompt":"3/7 化成百分数，百分号前保留 2 位小数。","answer":"42.86%","options":["42.86%","42.85%","42.87%"],"steps":["3 ÷ 7 = 0.4285714…，先写出足够多的小数位。","换成百分数后是 42.8571…%。看百分号前第 3 位小数，四舍五入约等于 42.86%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-7","topic":"round","prompt":"4/9 化成百分数，百分号前保留 1 位小数。","answer":"44.4%","options":["44.5%","44.4%","44.6%"],"steps":["4 ÷ 9 = 0.4444444…，先写出足够多的小数位。","换成百分数后是 44.444…%。看百分号前第 2 位小数，四舍五入约等于 44.4%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-8","topic":"round","prompt":"7/9 化成百分数，百分号前保留 2 位小数。","answer":"77.78%","options":["77.77%","77.79%","77.78%"],"steps":["7 ÷ 9 = 0.7777777…，先写出足够多的小数位。","换成百分数后是 77.7777…%。看百分号前第 3 位小数，四舍五入约等于 77.78%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-9","topic":"round","prompt":"5/11 化成百分数，百分号前保留 2 位小数。","answer":"45.45%","options":["45.45%","45.46%","45.47%"],"steps":["5 ÷ 11 = 0.4545454…，先写出足够多的小数位。","换成百分数后是 45.4545…%。看百分号前第 3 位小数，四舍五入约等于 45.45%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"round-10","topic":"round","prompt":"8/11 化成百分数，百分号前保留 1 位小数。","answer":"72.7%","options":["72.8%","72.7%","72.9%"],"steps":["8 ÷ 11 = 0.7272727…，先写出足够多的小数位。","换成百分数后是 72.727…%。看百分号前第 2 位小数，四舍五入约等于 72.7%。"],"hint":"先化成百分数，再按题目要求看百分号前的下一位。"},{"id":"compare-1","topic":"compare","prompt":"75% ○ 3/4，圈里填什么？","answer":"=","options":["\u003c",">","="],"steps":["先换成分数，75% = 75/100，3/4 = 3/4。","通分到共同分母 400。两个分子分别是 300 和 300，所以 75% = 3/4。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-2","topic":"compare","prompt":"0.08 ○ 8%，圈里填什么？","answer":"=","options":["=","\u003c",">"],"steps":["先换成分数，0.08 = 8/100，8% = 8/100。","通分到共同分母 10000。两个分子分别是 800 和 800，所以 0.08 = 8%。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-3","topic":"compare","prompt":"3/8 ○ 35%，圈里填什么？","answer":">","options":["\u003c",">","="],"steps":["先换成分数，3/8 = 3/8，35% = 35/100。","通分到共同分母 800。两个分子分别是 300 和 280，所以 3/8 > 35%。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-4","topic":"compare","prompt":"4/5 ○ 85%，圈里填什么？","answer":"\u003c","options":["=",">","\u003c"],"steps":["先换成分数，4/5 = 4/5，85% = 85/100。","通分到共同分母 500。两个分子分别是 400 和 425，所以 4/5 \u003c 85%。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-5","topic":"compare","prompt":"1/8 ○ 0.13，圈里填什么？","answer":"\u003c","options":["\u003c","=",">"],"steps":["先换成分数，1/8 = 1/8，0.13 = 13/100。","通分到共同分母 800。两个分子分别是 100 和 104，所以 1/8 \u003c 0.13。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-6","topic":"compare","prompt":"7/5 ○ 135%，圈里填什么？","answer":">","options":["\u003c",">","="],"steps":["先换成分数，7/5 = 7/5，135% = 135/100。","通分到共同分母 500。两个分子分别是 700 和 675，所以 7/5 > 135%。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-7","topic":"compare","prompt":"0.6% ○ 0.06，圈里填什么？","answer":"\u003c","options":["=",">","\u003c"],"steps":["先换成分数，0.6% = 6/1000，0.06 = 6/100。","通分到共同分母 100000。两个分子分别是 600 和 6000，所以 0.6% \u003c 0.06。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-8","topic":"compare","prompt":"5/12 ○ 42%，圈里填什么？","answer":"\u003c","options":["\u003c","=",">"],"steps":["先换成分数，5/12 = 5/12，42% = 42/100。","通分到共同分母 1200。两个分子分别是 500 和 504，所以 5/12 \u003c 42%。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-9","topic":"compare","prompt":"33.3% ○ 1/3，圈里填什么？","answer":"\u003c","options":["=","\u003c",">"],"steps":["先换成分数，33.3% = 333/1000，1/3 = 1/3。","通分到共同分母 3000。两个分子分别是 999 和 1000，所以 33.3% \u003c 1/3。"],"hint":"先统一形式。遇到除不尽的分数，用通分可以准确比较。"},{"id":"compare-10","topic":"compare","prompt":"把 45%、1/2、0.405 从小到大排一排。","answer":"0.405 \u003c 45% \u003c 1/2","options":["45% \u003c 0.405 \u003c 1/2","0.405 \u003c 1/2 \u003c 45%","0.405 \u003c 45% \u003c 1/2"],"steps":["45% = 0.45，1/2 = 0.5，0.405 = 0.405。","按小数从小到大排列，0.405 \u003c 45% \u003c 1/2。"],"hint":"都化成小数，再从高位到低位比较。"},{"id":"compare-11","topic":"compare","prompt":"把 7/8、90%、0.79 从小到大排一排。","answer":"0.79 \u003c 7/8 \u003c 90%","options":["0.79 \u003c 7/8 \u003c 90%","7/8 \u003c 0.79 \u003c 90%","0.79 \u003c 90% \u003c 7/8"],"steps":["7/8 = 0.875，90% = 0.9，0.79 = 0.79。","按小数从小到大排列，0.79 \u003c 7/8 \u003c 90%。"],"hint":"都化成小数，再从高位到低位比较。"},{"id":"compare-12","topic":"compare","prompt":"把 1.05、11/10、99% 从小到大排一排。","answer":"99% \u003c 1.05 \u003c 11/10","options":["1.05 \u003c 99% \u003c 11/10","99% \u003c 1.05 \u003c 11/10","99% \u003c 11/10 \u003c 1.05"],"steps":["1.05 = 1.05，11/10 = 1.1，99% = 0.99。","按小数从小到大排列，99% \u003c 1.05 \u003c 11/10。"],"hint":"都化成小数，再从高位到低位比较。"},{"id":"fill-1","topic":"fill","prompt":"32% = □/25，填方框里的数。","answer":"8","options":null,"steps":["把 32% 写成 32/100，分子、分母同除以 4，得到 8/25。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-2","topic":"fill","prompt":"36% = 9/□，填方框里的数。","answer":"25","options":null,"steps":["36/100 的分子 36 除以 4 得 9，分母 100 也要除以 4。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-3","topic":"fill","prompt":"□/20 = 45%，填方框里的数。","answer":"9","options":null,"steps":["45% = 45/100 = 9/20，分子、分母同除以 5。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-4","topic":"fill","prompt":"7/25 = □%，填方框里的数。","answer":"28","options":null,"steps":["分子、分母同乘 4，7/25 = 28/100 = 28%。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-5","topic":"fill","prompt":"0.045 = □%，填方框里的数。","answer":"4.5","options":null,"steps":["0.045 的小数点向右移动两位得到 4.5，加百分号是 4.5%。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-6","topic":"fill","prompt":"12.5% = 1/□，填方框里的数。","answer":"8","options":null,"steps":["12.5% = 0.125 = 125/1000 = 1/8。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-7","topic":"fill","prompt":"150% = □/2，填方框里的数。","answer":"3","options":null,"steps":["150% = 150/100 = 3/2，分子、分母同除以 50。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-8","topic":"fill","prompt":"0% = □/100，填方框里的数。","answer":"0","options":null,"steps":["0% 表示每一百份里取 0 份，写成 0/100。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-9","topic":"fill","prompt":"100% = □/8，填方框里的数。","answer":"8","options":null,"steps":["100% = 1，分子和分母相同的非零分数也等于 1，所以填 8。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fill-10","topic":"fill","prompt":"3/8 = □%，填方框里的数。","answer":"37.5","options":null,"steps":["3 ÷ 8 = 0.375，转换成百分数是 37.5%。"],"hint":"把等号两边写成同一种形式，再检查方框的位置。"},{"id":"fix-1","topic":"fix","prompt":"「18% = 18/10」怎么改？","answer":"9/50","options":["9/50","9/5","18/1"],"steps":["18% = 18/100，分子、分母同除以 2 得 9/50。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-2","topic":"fix","prompt":"有人把 0.07% 写成 7%。原来的 0.07% 化成小数是多少？","answer":"0.0007","options":["0.07","0.0007","0.007"],"steps":["0.07% 表示 0.07 ÷ 100，小数点向左移动两位。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-3","topic":"fix","prompt":"「3/5 = 3%」里的百分数应该改成多少？","answer":"60%","options":["3%","6%","60%"],"steps":["分子、分母都乘 20，3/5 = 60/100 = 60%。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-4","topic":"fix","prompt":"「125% 要小于 1」这句话怎样改才对？","answer":"125% 大于 1","options":["125% 大于 1","125% 等于 1","125% 小于 1"],"steps":["125% = 125/100 = 5/4，所以比 1 大。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-5","topic":"fix","prompt":"把 40% 写成 40/100。题目要求最简分数，还要怎么写？","answer":"2/5","options":["20/50","2/5","4/10"],"steps":["三个分数都相等。40 和 100 的最大公因数是 20，同除以 20 得 2/5。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-6","topic":"fix","prompt":"有人把 2/3 直接写成「2/3 = 66.7%」。保留一位小数时怎样写？","answer":"2/3 ≈ 66.7%","options":["2/3 = 66.7%","2/3 ≈ 66.6%","2/3 ≈ 66.7%"],"steps":["2/3 = 0.666…，换成百分数是 66.666…%。保留一位小数，要进位，并用约等号。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-7","topic":"fix","prompt":"「0.6 等于 6%」里正确的百分数是多少？","answer":"60%","options":["60%","6%","0.6%"],"steps":["0.6 = 60/100 = 60%。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-8","topic":"fix","prompt":"「8/100 = 0.8%」里的百分数应该改成多少？","answer":"8%","options":["0.8%","8%","80%"],"steps":["分母是 100，分子 8 直接写在百分号前。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-9","topic":"fix","prompt":"「3 ÷ 8 = 0.375，所以 3/8 = 0.375%」应改成多少？","answer":"37.5%","options":["0.375%","375%","37.5%"],"steps":["0.375 是小数，化成百分数要先将小数点向右移动两位。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"fix-10","topic":"fix","prompt":"「1 又 1/5 = 21%」应改成多少？","answer":"120%","options":["120%","21%","20%"],"steps":["1 对应 100%，1/5 对应 20%，合起来是 120%。"],"hint":"找找出错的那一步，再按转换规则重算。"},{"id":"use-1","topic":"use","prompt":"美术小组借到一叠彩纸，用掉了 35%。用掉的张数是原有张数的几分之几？","answer":"7/20","options":["7/10","7/20","3/5"],"steps":["原有张数是 100%。35% = 35/100 = 7/20。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-2","topic":"use","prompt":"球队罚球 20 次，投中 17 次。命中率是多少？","answer":"85%","options":["17%","80%","85%"],"steps":["以罚球总次数为 100%。17/20 = 85/100 = 85%。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-3","topic":"use","prompt":"水箱还剩原来水量的 3/8。剩余水量占原来水量的百分之几？","answer":"37.5%","options":["37.5%","62.5%","3.8%"],"steps":["3 ÷ 8 = 0.375，换成百分数是 37.5%。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-4","topic":"use","prompt":"一件雨衣打七五折。现价是原价的几分之几？","answer":"3/4","options":["1/4","3/4","7/5"],"steps":["原价是 100%，现价是原价的 75%。75/100 约分为 3/4。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-5","topic":"use","prompt":"班级计划捐 40 本书，实际收到 50 本。实际捐书量是计划的百分之几？","answer":"125%","options":["25%","80%","125%"],"steps":["计划的 40 本是 100%。50/40 = 5/4 = 1.25 = 125%。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-6","topic":"use","prompt":"一台机器把平均用时缩短到原来的 0.8。现在的用时是原来的百分之几？","answer":"80%","options":["80%","20%","8%"],"steps":["「缩短到」说的是现在的用时，占原来的 0.8 = 80%。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-7","topic":"use","prompt":"志愿者报名表中，每 16 人里有 7 人选择做讲解。选讲解的占百分之几？","answer":"43.75%","options":["7%","43.75%","0.4375%"],"steps":["分数是 7/16。7 ÷ 16 = 0.4375 = 43.75%。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-8","topic":"use","prompt":"试种 30 粒种子，20 粒发芽。发芽率约是多少？百分号前保留一位小数。","answer":"66.7%","options":["66.6%","20.0%","66.7%"],"steps":["20/30 = 2/3。化成百分数是 66.666…%，百分号前保留一位小数是 66.7%。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-9","topic":"use","prompt":"两支队伍进度不同，甲走了全程的 63%，乙走了全程的 5/8。走过比例较大的是谁？","answer":"甲队","options":["甲队","乙队","两队一样"],"steps":["5/8 = 62.5%。63% > 62.5%，所以甲队走过的比例较大。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"},{"id":"use-10","topic":"use","prompt":"手工室用掉了彩纸的 40%，剩下的张数是原有张数的几分之几？","answer":"3/5","options":["2/5","3/5","1/4"],"steps":["以原有张数为 100%。剩下 100% − 40% = 60%，60/100 = 3/5。"],"hint":"先说清哪个量是 100%，再按问题要求转换。"}]};
+  (function mountConversionGame(doc, win, data) {
+  const el = id => doc.getElementById(id);
+  const storageKey = "percent-detective-conversion-v1";
+  const names = new Map(data.topics);
+  const valid = new Set(data.bank.map(item=>item.id));
+  const solved = new Set();
+  const mistakes = new Set();
+  let selected = "all";
+  let reviewQueue = null;
+  let queue = data.bank;
+  let index = 0;
+  let question;
+  let complete;
+  let tried;
+  let revealed;
+
+  try {
+    const prior = JSON.parse(win.localStorage.getItem(storageKey));
+    for (const [target,values] of [[solved,prior?.solved],[mistakes,prior?.mistakes]]) {
+      if (Array.isArray(values)) values.filter(id=>valid.has(id)).forEach(id=>target.add(id));
+    }
+    if (prior?.topic === "all" || names.has(prior?.topic)) selected = prior.topic;
+  } catch {
+    // Practice does not require browser storage.
+  }
+
+  function persist() {
+    try { win.localStorage.setItem(storageKey,JSON.stringify({topic:selected,solved:[...solved],mistakes:[...mistakes]})); } catch { /* Optional storage. */ }
+  }
+  function make(tag, text="", className="") {
+    const item=doc.createElement(tag);
+    item.textContent=text;
+    item.className=className;
+    return item;
+  }
+  function toggle(buttonId, targetId, open, label) {
+    el(targetId).hidden = !open;
+    el(buttonId).setAttribute("aria-expanded",String(open));
+    el(buttonId).textContent=(open ? "收起" : "看")+label;
+  }
+  function progress() {
+    el("total").textContent="已答对 "+solved.size+" / "+data.bank.length+" 题";
+    el("review").textContent=(reviewQueue ? "退出错题重练" : "重练错题")+"（"+mistakes.size+"）";
+    el("review").disabled=!reviewQueue && !mistakes.size;
+    el("review").setAttribute("aria-pressed",String(Boolean(reviewQueue)));
+  }
+  function announce(message,tone="") {
+    el("feedback").textContent=message;
+    el("feedback").dataset.tone=tone;
+  }
+  function expectedInput(value, answer) {
+    const text = value.normalize("NFKC").trim();
+    return /^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text) && Number(text)===Number(answer);
+  }
+  function submit(answer, control) {
+    if (complete) return;
+    const correct = question.options ? answer===question.answer : expectedInput(answer,question.answer);
+    if (!correct) {
+      if (!question.options && !/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(answer.normalize("NFKC").trim())) {
+        announce("在方框里填数字。题目已经写出的符号可以留在框外。","wrong");
+        control.focus();
+        return;
+      }
+      tried = true;
+      mistakes.add(question.id);
+      if (question.options) control.dataset.result="wrong";
+      announce("再试一次。"+question.hint,"wrong");
+      if (!question.options) control.focus();
+      persist();
+      progress();
+      return;
+    }
+    complete=true;
+    solved.add(question.id);
+    if (revealed) mistakes.add(question.id);
+    else if (!tried) mistakes.delete(question.id);
+    if (question.options) {
+      control.dataset.result="right";
+      [...el("answers").querySelectorAll("button")].forEach(button=>{ button.disabled=true; });
+    } else {
+      control.readOnly = true;
+      control.form.querySelector("button").disabled = true;
+    }
+    announce("答对了。答案是 "+question.answer+"。");
+    toggle("hint-button","hint",false,"提示");
+    toggle("solution-button","solution",true,"解析");
+    el("next").hidden=false;
+    el("next").focus({preventScroll:true});
+    persist();
+    progress();
+  }
+  function optionsFor(item) {
+    if (item.options) {
+      const group=make("div","","choices");
+      group.setAttribute("role","group");
+      group.setAttribute("aria-labelledby","prompt");
+      item.options.forEach((value,i)=>{
+        const button=make("button","","choice");
+        button.type="button";
+        const key=make("span",String(i+1));
+        key.setAttribute("aria-hidden","true");
+        button.append(key,doc.createTextNode(value));
+        button.addEventListener("click",()=>submit(value,button));
+        group.append(button);
+      });
+      return group;
+    }
+    const form=make("form","","fill");
+    const input=make("input");
+    input.type="text";
+    input.inputMode="decimal";
+    input.autocomplete="off";
+    input.placeholder="填入数字";
+    input.maxLength=12;
+    input.setAttribute("aria-label","方框里的数");
+    const confirm=make("button","确认","primary");
+    confirm.type="submit";
+    form.append(input,confirm);
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      submit(input.value,input);
+    });
+    return form;
+  }
+  function render(focus=false) {
+    question=queue[index];
+    complete=false;
+    tried=false;
+    revealed=false;
+    el("topic").textContent=names.get(question.topic);
+    el("position").textContent=(reviewQueue ? "错题 " : "第 ")+(index+1)+" / "+queue.length+" 题";
+    el("prompt").textContent=question.prompt;
+    el("answers").replaceChildren(optionsFor(question));
+    el("hint").textContent=question.hint;
+    el("steps").replaceChildren(...question.steps.map(step=>make("li",step)));
+    toggle("hint-button","hint",false,"提示");
+    toggle("solution-button","solution",false,"解析");
+    el("next").hidden=true;
+    el("next").textContent=index+1<queue.length ? "下一题 →" : reviewQueue ? "结束本轮重练" : selected==="all" ? "回到第一题" : "下一考点 →";
+    announce("");
+    progress();
+    if (focus) el("prompt").focus();
+  }
+  function startTopic(topic,focus=true,firstUnfinished=true) {
+    reviewQueue=null;
+    selected=topic;
+    queue=topic==="all" ? data.bank : data.bank.filter(item=>item.topic===topic);
+    const first=firstUnfinished ? queue.findIndex(item=>!solved.has(item.id)) : 0;
+    index=Math.max(0,first);
+    el("topics").value=selected;
+    persist();
+    render(focus);
+  }
+
+  el("topics").append(make("option","全部考点（"+data.bank.length+" 题）"));
+  el("topics").firstElementChild.value="all";
+  for (const [id,name] of data.topics) {
+    const option=make("option",name+"（"+data.bank.filter(item=>item.topic===id).length+" 题）");
+    option.value=id;
+    el("topics").append(option);
+  }
+  el("topics").addEventListener("change",event=>startTopic(event.target.value));
+  el("review").addEventListener("click",()=>{
+    if (reviewQueue) { startTopic(selected); return; }
+    const due=data.bank.filter(item=>mistakes.has(item.id));
+    if (!due.length) return;
+    reviewQueue=due;
+    queue=reviewQueue;
+    index=0;
+    render(true);
+  });
+  el("hint-button").addEventListener("click",()=>{
+    const open=el("hint").hidden;
+    if (open && !complete && mistakes.has(question.id)) tried=true;
+    toggle("hint-button","hint",open,"提示");
+  });
+  el("solution-button").addEventListener("click",()=>{
+    const open=el("solution").hidden;
+    if (open && !complete) {
+      revealed=true;
+      mistakes.add(question.id);
+      el("next").hidden=false;
+      persist();
+      progress();
+    }
+    toggle("solution-button","solution",open,"解析");
+  });
+  el("next").addEventListener("click",()=>{
+    if (index+1<queue.length) { index+=1; render(true); return; }
+    if (reviewQueue) {
+      startTopic(selected);
+      announce(mistakes.size ? "本轮重练结束，还剩 "+mistakes.size+" 道错题。" : "本轮错题已清空。");
+      return;
+    }
+    const topicIndex=data.topics.findIndex(([id])=>id===selected);
+    if (selected==="all") startTopic("all",true,false);
+    else startTopic(data.topics[(topicIndex+1)%data.topics.length][0]);
+  });
+
+  const grid=el("grid");
+  for (let q=0;q<4;q+=1) {
+    const block=make("div","","quarter");
+    block.setAttribute("aria-hidden","true");
+    for(let cell=0;cell<25;cell+=1) block.append(make("i"));
+    grid.append(block);
+  }
+  if (win.matchMedia("(max-width: 720px)").matches) grid.closest("details").open=false;
+  el("demo-button").addEventListener("click",()=>{
+    const split=grid.dataset.group!=="true";
+    grid.dataset.group=String(split);
+    el("demo-button").setAttribute("aria-pressed",String(split));
+    el("demo-button").textContent=split ? "回到一整张百格图" : "把百格图分成 4 大块";
+    grid.setAttribute("aria-label",split ? "四大块，每块二十五格，其中一大块涂色" : "一百格，涂色二十五格");
+    el("demo-caption").textContent=split ?
+      "100 格平均分成 4 大块，每块 25 格。涂色占 1 大块，所以 25/100 = 1/4。分子和分母同时除以 25。" :
+      "整个方格是 100%。涂了 100 格里的 25 格，就占 25%，也就是 25/100。";
+  });
+  startTopic(selected,false);
+})(document, window, data);
+  </script>
+</body>
+</html>
