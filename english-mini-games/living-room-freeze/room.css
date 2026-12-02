@@ -122,7 +122,7 @@ dialog header p { color:#645043; font-size:.85rem; margin-top:4px; }
   .script { padding:5px 8px 9px; border-left-width:5px; }
   .production { margin-top:9px; gap:9px; grid-template-columns:minmax(0,1fr); }
   .tv { padding:5px; border-radius:9px; }
-  .screen { min-height:175px; border-radius:5px; }
+  .screen { min-height:199px; border-radius:5px; }
   .actor { bottom:5px; }
   .event-bubble { top:5px; right:5px; left:auto; translate:none; max-width:68%; min-height:35px; font-size:.68rem; }
   .event-bubble canvas { width:34px; height:34px; }

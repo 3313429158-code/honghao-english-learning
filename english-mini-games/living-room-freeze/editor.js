@@ -131,6 +131,9 @@ function render({focus=false} = {}) {
   take = state.drafts[review ? "review:" + job.id : job.id] ??= {marker:null, wrong:false, hint:false, hintVisible:false, verdict:""};
   const episode = episodes[job.chapter];
   const [english, chinese] = scriptFor(shot);
+  const image = document.querySelector(".scenery");
+  const scene = "assets/" + episode.scene + ".webp";
+  if (image.getAttribute("src") !== scene) image.setAttribute("src",scene);
   $("episode").textContent = episode.title + (review ? " · 回练" : "");
   $("shot-count").textContent = review
     ? (state.review.at + 1) + " / " + state.review.items.length
