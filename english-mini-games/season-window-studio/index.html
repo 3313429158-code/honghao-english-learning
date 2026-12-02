@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#344e43">
+  <meta name="description" content="读懂英文图纸，把彩玻璃转到正确方向，修好四季花窗。">
+  <title>四季花窗工坊 · 英语图纸小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="puzzles.js" defer></script>
+  <script src="glass.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <a class="back" href="../"><span aria-hidden="true">‹</span> 英语小游戏</a>
+      <button id="album-button" type="button">花窗记录 <strong id="completed">0 / 48</strong></button>
+    </div>
+  </header>
+  <main>
+    <header class="title-row">
+      <div><h1>四季花窗工坊</h1><p>读懂英文图纸，转动彩玻璃，修好四季花窗。</p></div>
+      <button id="review" type="button">错题回练 <strong id="pending">0</strong></button>
+    </header>
+    <nav id="seasons" aria-label="选择季节"></nav>
+    <div class="workspace">
+      <figure id="scene" data-season="0" data-done="false">
+        <img id="backdrop" src="assets/spring.webp" alt="鸢尾花和垂柳围着浅绿色弧形花窗。">
+        <div class="shade" aria-hidden="true"></div>
+        <p class="scene-status" id="scene-status">花窗待修</p>
+        <canvas id="installed-piece" width="200" height="200" aria-hidden="true" hidden></canvas>
+        <figcaption>
+          <div><span id="season-name" lang="en"></span><strong id="season-cn"></strong></div>
+          <button id="scene-next" type="button" hidden>下一幅 →</button>
+        </figcaption>
+      </figure>
+      <section class="instructions" aria-labelledby="paper-title">
+        <div class="paper-head"><h2 id="paper-title" tabindex="-1">英文图纸</h2><span id="question-count"></span></div>
+        <p id="phrase" lang="en"></p>
+        <div class="help">
+          <button type="button" id="speak">▶ 朗读</button>
+          <button type="button" id="tip" aria-expanded="false" aria-controls="tip-text">词句提示</button>
+        </div>
+        <p id="speech-note" role="status" hidden></p>
+        <p id="tip-text" hidden></p>
+
+        <fieldset>
+          <legend>选一片玻璃</legend>
+          <div id="tray"></div>
+        </fieldset>
+        <div class="worktop">
+          <fieldset class="frame">
+            <legend>镶嵌位置</legend>
+            <div id="board" data-mode="single" aria-label="花窗格子"></div>
+          </fieldset>
+          <fieldset class="adjust">
+            <legend>调整朝向</legend>
+            <div id="preview-wrap">
+              <canvas id="preview" width="148" height="148" hidden aria-hidden="true"></canvas>
+              <p id="preview-label">先选玻璃</p>
+            </div>
+            <div class="turns">
+              <button type="button" id="left" aria-label="逆时针旋转九十度" title="逆时针旋转 90°"><span aria-hidden="true">↶</span> 逆转</button>
+              <button type="button" id="right" aria-label="顺时针旋转九十度" title="顺时针旋转 90°"><span aria-hidden="true">↷</span> 顺转</button>
+              <button type="button" id="flip" hidden aria-pressed="false">左右翻面</button>
+            </div>
+          </fieldset>
+        </div>
+        <p id="feedback" role="status"></p>
+        <button class="primary" type="button" id="fit">镶入花窗 <span aria-hidden="true">→</span></button>
+        <button class="primary" type="button" id="next" hidden>下一幅 <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </main>
+  <dialog id="album" aria-labelledby="album-title">
+    <div class="album-head"><h2 id="album-title">花窗记录</h2><form method="dialog"><button type="submit">关闭</button></form></div>
+    <p id="summary"></p>
+    <div id="season-summary"></div>
+    <button class="primary" type="button" id="album-review">开始回练</button>
+  </dialog>
+</body>
+</html>
