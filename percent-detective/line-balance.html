@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#e7eee3">
   <meta name="description" content="六年级数学小游戏。找出单位「1」，跟着线段图算百分数应用题。">
   <title>线段天平 · 百分数侦探社</title>
-  <link rel="stylesheet" href="./line-balance.css?v=3">
-  <script src="./line-balance.js?v=3" defer></script>
+  <link rel="stylesheet" href="./line-balance.css?v=4">
+  <script src="./line-balance-bank.js?v=1" defer></script>
+  <script src="./line-balance.js?v=4" defer></script>
 </head>
 <body>
   <main class="workshop">
@@ -18,10 +19,31 @@
     </nav>
     <header class="mast">
       <h1>线段天平</h1>
-      <nav id="cases" class="cases" aria-label="选一题"></nav>
+      <div class="case-picker">
+        <label for="cases">按题型选练</label>
+        <select id="cases"></select>
+      </div>
     </header>
 
+    <details class="lesson" id="lesson">
+      <summary>先学怎么找 100% <span>5 个读题例子</span></summary>
+      <div class="lesson-body">
+        <p class="lesson-rule">把题读成「拿谁跟谁比」。<strong>用来作标准的那个量，就是单位「1」，在这道题里看成 100%。</strong></p>
+        <div class="lesson-example" aria-live="polite">
+          <p id="lesson-caption" class="lesson-caption"></p>
+          <p id="lesson-sentence"></p>
+          <p id="lesson-reason"></p>
+        </div>
+        <div class="lesson-actions">
+          <button type="button" class="control" data-action="lesson-prev" id="lesson-prev">上一例</button>
+          <button type="button" class="control" data-action="lesson-next" id="lesson-next">下一例</button>
+          <button type="button" class="control primary" data-action="lesson-start">开始做题</button>
+        </div>
+      </div>
+    </details>
+
     <article class="bench" aria-labelledby="story">
+      <p class="case-position" id="case-position"></p>
       <p id="story" tabindex="-1"></p>
       <ol id="stages" class="stages" aria-label="解题步骤">
         <li>1 找 100%</li>
@@ -30,6 +52,7 @@
 
       <section class="activity" aria-labelledby="prompt">
         <h2 id="prompt" tabindex="-1"></h2>
+        <p id="basis-note" class="basis-note" role="status"></p>
         <figure class="ruler" id="ruler" hidden>
           <div id="rails" class="rails"></div>
           <figcaption id="relation"></figcaption>

@@ -1,45 +1,21 @@
-const puzzles = [
-  {
-    id: "books", name: "借阅小组", labels: ["甲组", "乙组"], amounts: ["甲组本数", "乙组本数"],
-    base: 1, blocks: 5, change: -1, each: 10, unit: "本", compareByDifference: true,
-    relationship: "甲组借的书比乙组少 20%。",
-    questions: ["甲组借了 40 本，乙组借了多少本？", "乙组借了 50 本，甲组借了多少本？"],
-    referenceClue: "读「甲组比乙组少」。把甲组的本数和谁的本数比？"
-  },
-  {
-    id: "cranes", name: "纸鹤展台", labels: ["一班", "二班"], amounts: ["一班的纸鹤数", "二班的纸鹤数"],
-    base: 0, blocks: 4, change: 1, each: 6, unit: "只", compareByDifference: true,
-    relationship: "二班折的纸鹤比一班多 25%。",
-    questions: ["二班折了 30 只，一班折了多少只？", "一班折了 24 只，二班折了多少只？"],
-    referenceClue: "读「二班比一班多」。把二班的只数和哪个班的只数比？"
-  },
-  {
-    id: "museum", name: "博物馆讲解", labels: ["听讲解人数", "入馆总人数"], amounts: ["听讲解人数", "入馆总人数"],
-    base: 1, blocks: 5, change: -2, each: 7, unit: "人",
-    relationship: "听讲解的同学占入馆同学的 60%。",
-    questions: ["有 21 人听讲解，一共有多少人入馆？", "一共有 35 人入馆，多少人听讲解？"],
-    referenceClue: "有人听讲解，也有人没听。题里的 60% 是按哪一整群人算的？"
-  },
-  {
-    id: "sale", name: "文具打折", labels: ["原价", "现价"], amounts: ["原价", "现价"],
-    base: 0, blocks: 4, change: -1, each: 8, unit: "元",
-    relationship: "文具店的彩笔打七五折。",
-    questions: ["彩笔现在卖 24 元，原价是多少元？", "彩笔原价 32 元，打折后卖多少元？"],
-    referenceClue: "七五折相当于 75%。要拿哪个价钱的 75%？"
-  }
-];
-
 const element = id => document.getElementById(id);
 const storageKey = "percent-detective-line-balance-v1";
+const lessonKey = "percent-detective-line-balance-lesson-seen";
 const scoreId = ({ id }, direction) => id + "-" + direction;
-const validScores = puzzles.flatMap(puzzle => [scoreId(puzzle, 0), scoreId(puzzle, 1)]);
+const questionCount = puzzle => puzzle.questions.length + Number(Boolean(puzzle.differenceQuestion));
+const queue = groups.flatMap(([group]) => puzzles.flatMap((puzzle, index) => {
+  if (puzzle.group !== group) return [];
+  return Array.from({ length: questionCount(puzzle) }, (_, direction) => ({ index, direction, id: scoreId(puzzle, direction) }));
+}));
+const validScores = new Set(queue.map(entry => entry.id));
 const sessions = puzzles.map(() => newAttempt());
 let selected = 0;
 let passed = new Set();
+let exampleIndex = 0;
 
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (Array.isArray(saved)) passed = new Set(saved.filter(key => validScores.includes(key)));
+  if (Array.isArray(saved)) passed = new Set(saved.filter(key => validScores.has(key)));
 } catch {
   // Practice still works if storage is blocked.
 }
@@ -51,12 +27,17 @@ function newAttempt(direction = 0) {
 function model(puzzle, direction) {
   const other = 1 - puzzle.base;
   const counts = puzzle.labels.map((_, row) => puzzle.blocks + (row === other ? puzzle.change : 0));
-  const rates = counts.map(count => count * (100 / puzzle.blocks));
+  const rates = counts.map(count => count * 100 / puzzle.blocks);
   const amounts = counts.map(count => count * puzzle.each);
-  const known = direction === 0 ? other : puzzle.base;
-  const wanted = 1 - known;
-  const operation = direction === 0 ? "÷" : "×";
-  return { other, counts, rates, amounts, known, wanted, operation, unit: puzzle.unit };
+  const byDifference = direction === puzzle.questions.length;
+  const known = byDifference ? null : direction === 0 ? other : puzzle.base;
+  const wanted = direction === 1 ? other : puzzle.base;
+  const knownCount = byDifference ? Math.abs(puzzle.change) : counts[known];
+  const knownLabel = byDifference ? "相差的数量" : puzzle.amounts[known];
+  const operation = direction === 1 ? "×" : "÷";
+  const rate = byDifference ? Math.abs(rates[other] - 100) : rates[other];
+  return { other, counts, rates, amounts, known, wanted, knownCount, knownLabel,
+    knownAmount: knownCount * puzzle.each, rate, operation, byDifference, unit: puzzle.unit };
 }
 
 function node(tag, className, text) {
@@ -81,21 +62,60 @@ function status(text = "", tone = "") {
 }
 
 function buildNav() {
-  for (const [index, puzzle] of puzzles.entries()) {
-    const option = button(puzzle.name, "case", index, "case");
-    option.append(node("span", "case-count"));
-    element("cases").append(option);
+  for (const [id, name] of groups) {
+    const group = node("optgroup");
+    group.label = name;
+    for (const [index, puzzle] of puzzles.entries()) {
+      if (puzzle.group !== id) continue;
+      const option = node("option", "", puzzle.name);
+      option.value = String(index);
+      group.append(option);
+    }
+    element("cases").append(group);
   }
 }
 
 function renderProgress() {
-  element("progress").textContent = "已解 " + passed.size + " / " + validScores.length + " 问";
-  for (const [index, control] of Array.from(element("cases").children).entries()) {
-    if (index === selected) control.setAttribute("aria-current", "true");
-    else control.removeAttribute("aria-current");
-    const count = Number(passed.has(scoreId(puzzles[index], 0))) + Number(passed.has(scoreId(puzzles[index], 1)));
-    control.querySelector(".case-count").textContent = count ? " · " + count + "/2" : "";
+  element("progress").textContent = "已解 " + passed.size + " / " + validScores.size + " 问";
+  const menu = element("cases");
+  menu.value = String(selected);
+  for (const option of menu.options) {
+    const puzzle = puzzles[Number(option.value)];
+    const total = questionCount(puzzle);
+    let count = 0;
+    for (let direction = 0; direction < total; direction += 1) {
+      if (passed.has(scoreId(puzzle, direction))) count += 1;
+    }
+    option.textContent = puzzle.name + " · " + count + "/" + total;
   }
+}
+
+function nextQuestion() {
+  const current = queue.findIndex(entry => entry.index === selected && entry.direction === sessions[selected].direction);
+  const upcoming = queue.slice(current + 1).concat(queue.slice(0, current));
+  return upcoming.find(entry => !passed.has(entry.id));
+}
+
+function showLesson() {
+  const { caption, sentence, reasoning } = lessonExamples[exampleIndex];
+  element("lesson-caption").textContent = caption;
+  element("lesson-sentence").replaceChildren(sentence[0], node("mark", "", sentence[1]), sentence[2]);
+  element("lesson-reason").textContent = reasoning;
+  element("lesson-prev").disabled = exampleIndex === 0;
+  element("lesson-next").disabled = exampleIndex === lessonExamples.length - 1;
+}
+
+function basisExplanation(puzzle, quantities) {
+  const base = "「" + puzzle.amounts[puzzle.base] + "」";
+  const other = "「" + puzzle.amounts[quantities.other] + "」";
+  const introduction = {
+    compare: "题目拿" + other + "跟" + base + "比。多出或少掉的部分，也要跟同一个标准比。",
+    part: other + "是从" + base + "里分出来的一部分。",
+    price: "这一次的价格变化，是按" + base + "来算的。",
+    rate: "这里把" + other + "和" + base + "比。",
+    remain: "用掉或已完成的部分和剩下的部分，加起来是" + base + "。"
+  }[puzzle.group];
+  return introduction + base + "是单位「1」，也就是 100%。";
 }
 
 function markStage(phase) {
@@ -118,22 +138,32 @@ function trackFor(puzzle, quantities, row) {
   track.style.setProperty("--columns", columns);
   for (let index = 0; index < columns; index += 1) {
     const isExtra = puzzle.compareByDifference && row === other && index >= puzzle.blocks;
-    const isMissing = puzzle.compareByDifference && row === other && index >= counts[row];
+    const isMissing = (puzzle.compareByDifference || puzzle.remain) && row === other && index >= counts[row];
     let cellClass = "rest";
     if (isExtra) cellClass = "added";
     else if (isMissing) cellClass = "gap";
     else if (index < counts[row]) cellClass = row === puzzle.base ? "base" : "part";
-    const caption = isMissing ? "少 " + difference + "%" : isExtra ? "多 " + difference + "%" : "";
-    track.append(node("span", "cell " + cellClass, caption));
+    const cell = node("span", "cell " + cellClass);
+    cell.style.gridColumn = String(index + 1);
+    track.append(cell);
+  }
+  if (columns <= 6 && row === other && (puzzle.compareByDifference || puzzle.remain)) {
+    const prefix = puzzle.remain ? "其余 " : puzzle.change < 0 ? "少 " : "多 ";
+    const first = Math.min(counts[row], puzzle.blocks) + 1;
+    const marker = node("span", "difference-tag", prefix + difference + "%");
+    marker.style.gridColumn = first + " / span " + Math.abs(puzzle.change);
+    track.append(marker);
   }
   return track;
 }
 
 function relationText(puzzle, quantities) {
-  const { other, rates } = quantities;
-  if (puzzle.compareByDifference) {
+  const { other, rates, byDifference, knownAmount, unit } = quantities;
+  if (puzzle.compareByDifference || puzzle.remain) {
     const operator = puzzle.change > 0 ? "＋" : "−";
-    return puzzle.amounts[other] + "对应的百分数是 100% " + operator + " " + Math.abs(rates[other] - 100) + "% = " + rates[other] + "%。";
+    const difference = Math.abs(rates[other] - 100) + "%";
+    if (byDifference) return "相差的 " + knownAmount + " " + unit + "对应 " + difference + "，用这段反推 100%。";
+    return puzzle.amounts[other] + "对应的百分数是 100% " + operator + " " + difference + " = " + rates[other] + "%。";
   }
   return puzzle.amounts[other] + "是" + puzzle.amounts[puzzle.base] + "的 " + rates[other] + "%。";
 }
@@ -158,19 +188,21 @@ function renderRails(puzzle, quantities, isDone) {
 }
 
 function renderScale(puzzle, quantities, split = false) {
-  const { counts, amounts, known, unit } = quantities;
-  const parts = counts[known];
-  const total = amounts[known];
+  const { knownCount: parts, knownAmount: total, knownLabel, unit } = quantities;
   element("scale-note").textContent = "左盘的 " + parts + " 格和右盘的 " + total + " " + unit
-    + "都表示" + puzzle.amounts[known] + "。";
+    + "都表示" + knownLabel + "。";
   const left = element("left-load");
   const right = element("right-load");
   const result = element("scale-equation");
   left.replaceChildren(node("span", "weight tile", parts + " 格"));
   right.replaceChildren();
   if (split) {
-    for (let index = 0; index < parts; index += 1) {
-      right.append(node("span", "weight share", String(puzzle.each)));
+    if (parts > 5) {
+      right.append(node("span", "weight share", parts + " × " + puzzle.each));
+    } else {
+      for (let index = 0; index < parts; index += 1) {
+        right.append(node("span", "weight share", String(puzzle.each)));
+      }
     }
     result.textContent = total + " ÷ " + parts + " = " + puzzle.each + "，每格是 " + puzzle.each + " " + unit + "。";
   } else {
@@ -197,14 +229,14 @@ function numericForm(label, unit) {
   return form;
 }
 
-function explanation(quantities, puzzle) {
-  const { rates, amounts, known, other, operation, wanted, unit } = quantities;
-  const rate = rates[other] + "%";
+function explanation(quantities) {
+  const { rate, amounts, knownAmount, knownLabel, operation, wanted, unit } = quantities;
+  const percent = rate + "%";
   const proof = node("div", "proof");
-  const result = amounts[known] + " " + operation + " " + rate + " = " + amounts[wanted] + "（" + unit + "）";
+  const result = knownAmount + " " + operation + " " + percent + " = " + amounts[wanted] + "（" + unit + "）";
   const inverse = operation === "÷" ? "×" : "÷";
-  const check = amounts[wanted] + " " + inverse + " " + rate + " = " + amounts[known] + "（" + unit + "）";
-  proof.append(node("strong", "", result), node("p", "", "验一验：" + check + "，和题目给的" + puzzle.amounts[known] + "相同。"));
+  const check = amounts[wanted] + " " + inverse + " " + percent + " = " + knownAmount + "（" + unit + "）";
+  proof.append(node("strong", "", result), node("p", "", "验一验：" + check + "，和题目给的" + knownLabel + "相同。"));
   return proof;
 }
 
@@ -215,6 +247,9 @@ function renderPractice(puzzle, attempt, quantities) {
   const actions = element("actions");
   const group = node("div", "reference-choices");
   const prompt = element("prompt");
+  const note = element("basis-note");
+  note.textContent = isReference ? "先找这句话拿哪个量作比较标准。" : basisExplanation(puzzle, quantities);
+  note.dataset.revealed = String(!isReference);
   actions.replaceChildren();
   if (isReference) {
     prompt.textContent = "把哪个量看成 100%？";
@@ -223,13 +258,17 @@ function renderPractice(puzzle, attempt, quantities) {
     for (const [row, amount] of puzzle.amounts.entries()) {
       group.append(button(amount, "reference", row, "control choice"));
     }
+    const distractor = puzzle.distractor ?? (puzzle.compareByDifference ? "两者相差的数量" : "");
+    if (distractor) group.append(button(distractor, "reference", 2, "control choice"));
     actions.append(group);
   } else if (!isDone) {
     prompt.textContent = "算出" + puzzle.amounts[wanted] + "。";
     actions.append(numericForm(puzzle.amounts[wanted], unit));
   } else {
     prompt.textContent = puzzle.amounts[wanted] + "是 " + amounts[wanted] + " " + unit + "。";
-    actions.append(explanation(quantities, puzzle), button("换个问法", "flip", undefined, "control primary"), button("重做本题", "restart"));
+    actions.append(explanation(quantities));
+    if (nextQuestion()) actions.append(button("下一问", "next-question", undefined, "control primary"));
+    actions.append(button("同题换问法", "flip"), button("重做本题", "restart"));
   }
   element("hint-button").hidden = isDone;
 }
@@ -240,7 +279,9 @@ function render({ resetScale = true } = {}) {
   const quantities = model(puzzle, attempt.direction);
   const hasModel = attempt.phase !== "reference";
   const scale = element("scale");
-  element("story").textContent = puzzle.relationship + puzzle.questions[attempt.direction];
+  const question = puzzle.questions[attempt.direction] ?? puzzle.differenceQuestion;
+  element("story").textContent = puzzle.relationship + question;
+  element("case-position").textContent = puzzle.name + " · 第 " + (attempt.direction + 1) + " / " + questionCount(puzzle) + " 问";
   element("ruler").hidden = !hasModel;
   scale.hidden = !hasModel;
 
@@ -265,31 +306,49 @@ function setHint(open, text = "") {
   control.textContent = open ? "收起提示" : "看提示";
 }
 
+function goTo(index, direction = sessions[index].direction, restart = false) {
+  if (restart || direction !== sessions[index].direction) sessions[index] = newAttempt(direction);
+  selected = index;
+  render();
+  element("story").focus();
+}
+
+element("cases").addEventListener("change", event => goTo(Number(event.target.value)));
+
 document.addEventListener("click", event => {
   const control = event.target.closest("button[data-action]");
   if (!control) return;
   const puzzle = puzzles[selected];
   const attempt = sessions[selected];
   const quantities = model(puzzle, attempt.direction);
-  const { known, wanted, counts, amounts, unit } = quantities;
+  const { known, wanted, counts, knownCount, knownAmount, knownLabel, unit } = quantities;
   switch (control.dataset.action) {
-    case "case":
-      selected = Number(control.dataset.value);
-      render();
+    case "lesson-prev":
+    case "lesson-next":
+      exampleIndex += control.dataset.action === "lesson-prev" ? -1 : 1;
+      showLesson();
+      break;
+    case "lesson-start":
+      element("lesson").open = false;
       element("story").focus();
       break;
-    case "reference":
-      if (Number(control.dataset.value) !== puzzle.base) {
-        status(puzzle.referenceClue, "wrong");
+    case "reference": {
+      const picked = Number(control.dataset.value);
+      if (picked !== puzzle.base) {
+        let lead = "";
+        if (picked === 2 && puzzle.compareByDifference) lead = "差量表示多出或少掉的那一截。先找拿它跟谁比。";
+        else if (picked === known) lead = "题里给了这个数。再想想，它是拿来比的量，还是比较标准？";
+        status([lead, puzzle.referenceClue].filter(Boolean).join(" "), "wrong");
         break;
       }
       attempt.phase = "answer";
       render();
       element("prompt").focus();
       break;
+    }
     case "hint": {
       const clue = attempt.phase === "reference" ? puzzle.referenceClue :
-        puzzle.amounts[known] + "有 " + counts[known] + " 格，共 " + amounts[known] + " " + unit + "。先算 1 格，再算要找的 " + counts[wanted] + " 格。";
+        knownLabel + "对应 " + knownCount + " 格，共 " + knownAmount + " " + unit + "。先算 1 格，再算要找的 " + counts[wanted] + " 格。";
       setHint(element("hint").hidden, clue);
       break;
     }
@@ -297,10 +356,13 @@ document.addEventListener("click", event => {
       renderScale(puzzle, quantities, control.dataset.split === "false");
       break;
     case "flip":
-      sessions[selected] = newAttempt(1 - attempt.direction);
-      render();
-      element("story").focus();
+      goTo(selected, (attempt.direction + 1) % questionCount(puzzle), true);
       break;
+    case "next-question": {
+      const next = nextQuestion();
+      if (next) goTo(next.index, next.direction);
+      break;
+    }
     case "restart":
       sessions[selected] = newAttempt(attempt.direction);
       render();
@@ -342,4 +404,16 @@ document.addEventListener("submit", event => {
 });
 
 buildNav();
+showLesson();
+const lesson = element("lesson");
+try {
+  lesson.open = localStorage.getItem(lessonKey) !== "true";
+} catch {
+  lesson.open = true;
+}
+lesson.addEventListener("toggle", () => {
+  if (!lesson.open) {
+    try { localStorage.setItem(lessonKey, "true"); } catch { /* Optional preference. */ }
+  }
+});
 render();
