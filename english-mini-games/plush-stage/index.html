@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202e29">
+  <title>绒绒换位剧场 · 英语小游戏</title>
+  <link rel="stylesheet" href="stage.css">
+</head>
+<body>
+  <div class="top"><div class="wrap toolbar">
+    <a class="back" href="../">‹ 小游戏合集</a>
+    <button type="button" class="subtle" id="review">回练 <span id="reviewCount">0</span></button>
+  </div></div>
+  <main class="wrap">
+    <header class="title">
+      <div><h1>绒绒换位剧场</h1><p>给小熊猫排站位，让它指对道具、说对台词。</p></div>
+      <div class="progress"><strong id="total">0 / 32</strong><span>已演完</span></div>
+    </header>
+    <nav class="chapters" id="chapters" aria-label="剧场分幕"></nav>
+    <div class="rehearsal">
+      <section class="script paper" aria-label="剧本">
+        <header class="script-cap"><span id="actName">排演剧本</span><span id="itemNumber"></span></header>
+        <div class="script-inner">
+          <h2 id="sceneTitle" tabindex="-1"></h2>
+          <p class="instruction" id="instruction"></p>
+          <p id="line" lang="en"></p>
+          <div class="tools">
+            <button type="button" class="quiet" id="speak">听台词</button>
+            <button type="button" class="quiet" id="hint" aria-expanded="false" aria-controls="hintContent">看提示</button>
+          </div>
+          <p class="note" id="hintContent" hidden></p>
+          <p class="note" id="audioStatus" role="status"></p>
+        </div>
+      </section>
+      <section class="stage" id="stage" aria-label="互动舞台">
+        <img src="stage.webp" class="stage-bg" alt="" fetchpriority="high">
+        <div class="shelf" id="shelf" role="group" aria-label="舞台道具"></div>
+        <div class="actor" id="actor" aria-hidden="true"><img src="panda.webp" alt=""></div>
+        <div class="stands" role="group" aria-label="小熊猫站位">
+          <button class="stand" data-side="left" type="button">左侧站位</button>
+          <button class="stand" data-side="right" type="button">右侧站位</button>
+        </div>
+        <div id="doneSeal" class="seal" aria-hidden="true" hidden>演出完成</div>
+      </section>
+      <div id="stageStatus" class="stage-status" role="status"></div>
+      <section class="actions paper" aria-label="试演">
+        <div id="cards" class="cards" role="group" aria-label="指示词卡" hidden></div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <button type="button" id="check" class="primary">试演这句</button>
+        <button type="button" id="next" class="primary" hidden>下一场 ›</button>
+      </section>
+    </div>
+  </main>
+  <dialog id="summary" aria-labelledby="summaryTitle" aria-describedby="summaryText"><div class="summary">
+    <h2 id="summaryTitle"></h2>
+    <p id="summaryText"></p>
+    <div class="summary-buttons">
+      <button class="quiet" type="button" id="summaryClose">返回舞台</button>
+      <button class="primary" type="button" id="summaryAction" hidden></button>
+    </div>
+  </div></dialog>
+  <script type="module" src="stage.js"></script>
+</body>
+</html>
