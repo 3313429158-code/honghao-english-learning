@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#295a53">
+  <title>客厅定格秀 · 英语时间线小游戏</title>
+  <meta name="description" content="读英文台词，拖动短镜头，再回放。练 while、just as、before 和 after。">
+  <link rel="stylesheet" href="room.css">
+  <script src="shots.js" defer></script>
+  <script src="stage.js" defer></script>
+  <script src="editor.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <div class="wrap nav">
+      <a class="back" href="../"><span aria-hidden="true">←</span> 小游戏合集</a>
+      <nav aria-label="片集菜单">
+        <button class="nav-btn" type="button" id="review">回练 <b id="review-count">0</b></button>
+        <button class="nav-btn" type="button" id="episodes">片集目录</button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <header class="title">
+      <h1>客厅定格秀</h1>
+      <span id="progress"></span>
+    </header>
+    <section class="script" aria-label="本场英文台词">
+      <div class="script-head">
+        <p><strong id="episode"></strong><span id="shot-count"></span></p>
+        <button type="button" id="hint" class="subtle" aria-expanded="false" aria-controls="chinese">看中文</button>
+      </div>
+      <p id="clue" lang="en"></p>
+      <p id="chinese" hidden></p>
+    </section>
+    <section class="production" aria-label="客厅录像与时间轴">
+      <div class="tv">
+        <div class="screen">
+          <img class="scenery" src="assets/sitcom-room.webp" alt="" fetchpriority="high">
+          <div class="frame-chip" id="frame-chip">待放映</div>
+          <div id="actors"></div>
+          <div class="event-bubble" id="event-bubble" hidden>
+            <canvas id="event-icon" width="100" height="100" aria-hidden="true"></canvas>
+            <span id="event-caption" lang="en"></span>
+          </div>
+        </div>
+      </div>
+      <div class="console">
+        <div class="console-head"><h2>剪辑时间轴</h2><span id="marker-time">还没选镜头</span></div>
+        <div id="tracks"></div>
+        <div class="marker-label" lang="en" id="marker-label"></div>
+        <div id="locator" role="slider" tabindex="0" aria-label="短镜头位置" aria-valuemin="1" aria-valuemax="9" aria-valuenow="1" aria-describedby="how">
+          <div class="ruler" aria-hidden="true"></div>
+          <div class="thumb" aria-hidden="true"></div>
+        </div>
+        <p id="how">彩色格表示动作正在进行。点下方编号或拖动标记来放置短镜头。</p>
+      </div>
+    </section>
+    <div class="response">
+      <p id="result" role="status">把短镜头放到合适的位置，再试播检查。</p>
+      <div class="actions">
+        <button type="button" class="primary" id="play">试播检查 <span aria-hidden="true">▶</span></button>
+        <button type="button" class="subtle" id="replay" hidden>再看一遍</button>
+        <button type="button" class="primary" id="next" hidden>下一镜 <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </main>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <header><div><h2 id="catalog-title"></h2><p id="catalog-note"></p></div><button type="button" class="subtle close" id="close" aria-label="关闭目录">×</button></header>
+    <div id="catalog-list"></div>
+  </dialog>
+</body>
+</html>
