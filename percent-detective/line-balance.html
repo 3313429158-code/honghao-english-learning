@@ -6,8 +6,8 @@
   <meta name="theme-color" content="#e7eee3">
   <meta name="description" content="六年级数学小游戏。贴 100%、拼线段、摆天平，同一张关系图换个问法。">
   <title>线段天平 · 百分数侦探社</title>
-  <link rel="stylesheet" href="./line-balance.css?v=1">
-  <script src="./line-balance.js?v=1" defer></script>
+  <link rel="stylesheet" href="./line-balance.css?v=2">
+  <script src="./line-balance.js?v=2" defer></script>
 </head>
 <body>
   <main class="workshop">
@@ -30,8 +30,21 @@
           <li>贴 100%</li>
           <li>拼关系</li>
           <li>摆天平</li>
+          <li>列算式</li>
         </ol>
       </div>
+
+      <section class="activity" aria-labelledby="prompt">
+        <h2 id="prompt" tabindex="-1"></h2>
+        <div class="work-controls">
+          <div id="actions" class="actions"></div>
+          <button class="control hint-button" id="hint-button" type="button" data-action="hint"
+            aria-controls="hint" aria-expanded="false">看提示</button>
+          <button class="control reset-button" id="reset-button" type="button" data-action="restart" hidden>重搭</button>
+        </div>
+        <p id="feedback" class="feedback" role="status"></p>
+        <p id="hint" class="hint" hidden></p>
+      </section>
 
       <div class="instruments">
         <section class="ruler" aria-labelledby="ruler-title">
@@ -40,24 +53,21 @@
         </section>
         <section class="scale" id="scale" aria-labelledby="scale-title" data-live="false">
           <h2 id="scale-title">等量天平</h2>
-          <div class="scale-art" id="scale-art" aria-hidden="true">
-            <div class="scale-foot"></div>
-            <div class="scale-stand"></div>
-            <div class="beam" id="beam" data-tilt="0">
-              <div class="hanger left"><div class="plate"><div id="left-load" class="load"></div></div></div>
-              <div class="hanger right"><div class="plate"><div id="right-load" class="load"></div></div></div>
+          <div class="scale-art" id="scale-art">
+            <div class="scale-machine" aria-hidden="true">
+              <div class="scale-foot"></div>
+              <div class="scale-stand"></div>
+              <div class="beam" id="beam" data-tilt="0">
+                <div class="hanger left"><div class="plate"><div id="left-load" class="load"></div></div></div>
+                <div class="hanger right"><div class="plate"><div id="right-load" class="load"></div></div></div>
+              </div>
+              <div class="pivot"></div>
             </div>
-            <div class="pivot"></div>
           </div>
           <p id="scale-note">线段拼好后，把同一个量的格数和数字放在两边。</p>
         </section>
       </div>
 
-      <section class="activity" aria-labelledby="prompt">
-        <h2 id="prompt" tabindex="-1"></h2>
-        <div id="actions" class="actions"></div>
-        <p id="feedback" class="feedback" role="status"></p>
-      </section>
     </article>
     <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
   </main>

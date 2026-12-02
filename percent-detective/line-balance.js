@@ -17,12 +17,20 @@ const puzzles = [
     questions: ["有 21 人听讲解，一共有多少人入馆？", "一共有 35 人入馆，多少人听讲解？"],
     referenceClue: "入馆的人里，有人听讲解，也有人没听。题里的百分数是按哪一整群人算的？",
     subset: true
+  },
+  {
+    id: "sale", name: "文具打折", labels: ["原价", "现价"], base: 0, blocks: 4, change: -1, each: 8, unit: "元",
+    relationship: "文具店的彩笔打七五折。",
+    questions: ["彩笔现在卖 24 元，原价是多少元？", "彩笔原价 32 元，打折后卖多少元？"],
+    referenceClue: "先想想七五折是 75%。折扣要按哪个价格算？",
+    subset: true,
+    sameAmount: "现价是原价的 75%。"
   }
 ];
 
 const element = id => document.getElementById(id);
 const storageKey = "percent-detective-line-balance-v1";
-const steps = { reference: 0, build: 1, mark: 1, known: 1, pan: 2, divide: 2, answer: 2, done: 3 };
+const steps = { reference: 0, build: 1, mark: 1, known: 1, pan: 2, divide: 2, answer: 2, formula: 3, done: 4 };
 const validScores = new Set(puzzles.flatMap(puzzle => [puzzle.id + "-0", puzzle.id + "-1"]));
 let passed;
 try {
@@ -35,6 +43,7 @@ try {
 let state;
 let drag;
 let draggedToken;
+const sessions = new Map();
 const activePuzzle = () => puzzles[state.index];
 const relativeRow = puzzle => 1 - puzzle.base;
 const countFor = (puzzle, row) => row === puzzle.base ? puzzle.blocks : puzzle.blocks + puzzle.change;
@@ -46,6 +55,7 @@ const cellValue = puzzle => 100 / puzzle.blocks;
 const percentText = (puzzle, row) => countFor(puzzle, row) * cellValue(puzzle) + "%";
 const difference = puzzle => Math.abs(puzzle.change) * cellValue(puzzle) + "%";
 const phaseAtLeast = phase => steps[state.phase] >= steps[phase];
+const singleTags = { reference: "reference", mark: "mark", known: "known" };
 
 function node(tag, className, text) {
   const result = document.createElement(tag);
@@ -75,17 +85,23 @@ function status(text = "", tone = "") {
   feedback.dataset.tone = tone;
 }
 
-function start(index) {
-  state = {
-    index, direction: 0, phase: "reference", build: puzzles[index].blocks,
-    picked: "", pan: null, feedback: { text: "拖动木牌，或先点木牌，再点线段。", tone: "" }
+function newAttempt(index, direction = 0) {
+  return {
+    index, direction, phase: "reference", build: puzzles[index].blocks, picked: "", pan: null, hintOpen: false,
+    sign: "", rate: "", feedback: { text: "点线段就能贴上木牌，也能把木牌拖过去。", tone: "" }
   };
+}
+
+function start(index) {
+  if (!sessions.has(index)) sessions.set(index, newAttempt(index));
+  state = sessions.get(index);
   render();
 }
 
 function advance(phase, text = "") {
   state.phase = phase;
   state.picked = "";
+  state.hintOpen = false;
   status(text, text ? "good" : "");
   render();
   element("prompt").focus({ preventScroll: true });
@@ -93,7 +109,9 @@ function advance(phase, text = "") {
 
 function buildNav() {
   for (const [index, puzzle] of puzzles.entries()) {
-    element("cases").append(button(puzzle.name, "case", index, "case"));
+    const option = button(puzzle.name, "case", index, "case");
+    option.append(node("span", "case-count"));
+    element("cases").append(option);
   }
 }
 
@@ -162,7 +180,7 @@ function renderRails(puzzle) {
     }
     if (showKnown) {
       const known = row === knownRow(puzzle);
-      const resolved = known || state.phase === "done";
+      const resolved = known || phaseAtLeast("formula");
       heading.append(node("span", "placed " + (known ? "known" : "unknown"), resolved ? amountText(puzzle, row) : "？"));
     }
     rail.append(heading);
@@ -193,7 +211,7 @@ function renderRails(puzzle) {
   if (phaseAtLeast("pan") || state.phase === "known") {
     const part = relativeRow(puzzle);
     const label = puzzle.subset ? puzzle.labels[part] + "占整份的 " + percentText(puzzle, part) : "两条线段的差占整份的 " + difference(puzzle);
-    rails.append(node("p", "model-note", label + "。"));
+    rails.append(node("p", "model-note", puzzle.sameAmount ?? label + "。"));
   }
 }
 
@@ -202,7 +220,7 @@ function renderScale(puzzle) {
   const known = knownRow(puzzle);
   const knownCount = countFor(puzzle, known);
   const placedCount = state.pan === null ? 0 : countFor(puzzle, state.pan);
-  const split = ["answer", "done"].includes(state.phase);
+  const split = phaseAtLeast("formula") || state.phase === "answer";
   element("scale").dataset.live = String(live);
   element("beam").dataset.tilt = String(live ? Math.sign(knownCount - placedCount) : 0);
 
@@ -222,17 +240,16 @@ function renderScale(puzzle) {
       right.append(node("span", "weight", amountText(puzzle, known)));
     }
   }
-  const tray = element("scale").querySelector(".pan-target");
-  tray?.remove();
+  element("scale-art").querySelector(".pan-target")?.remove();
   if (state.phase === "pan") {
     const plate = railTarget("放到左盘", "pan");
     plate.classList.add("pan-target");
-    element("scale-art").after(plate);
+    element("scale-art").append(plate);
   }
 
   let note = "线段拼好后，把同一个量的格数和数字放在两边。";
   if (state.phase === "pan") {
-    note = state.pan === null ? "右盘是 " + amountText(puzzle, known) + "。左盘要放代表同一个量的线段。" : "左盘是 " + puzzle.labels[state.pan] + "的格数，右盘是" + puzzle.labels[known] + "的数量。";
+    note = state.pan === null ? "右盘放了 " + amountText(puzzle, known) + "。给左盘找对应的线段。" : "左盘放的是" + puzzle.labels[state.pan] + "的格数，右盘放的是" + puzzle.labels[known] + "的数。";
   } else if (split) {
     note = knownCount + " 格共 " + amountText(puzzle, known) + "，每格 " + puzzle.each + " " + puzzle.unit + "。";
   } else if (state.phase === "divide") {
@@ -253,6 +270,56 @@ function numericForm(label, suffix, kind) {
   submit.type = "submit";
   form.append(input, node("span", "", suffix), submit);
   return form;
+}
+
+function rateForFormula(puzzle) {
+  return percentText(puzzle, relativeRow(puzzle));
+}
+
+function formulaBoard(puzzle) {
+  const board = node("div", "formula-board");
+  const known = amountFor(puzzle, knownRow(puzzle));
+  const line = node("p", "formula-line");
+  line.append(node("strong", "", String(known)), node("span", "formula-slot"), node("span", "formula-slot"),
+    node("span", "", "="), node("strong", "", String(amountFor(puzzle, wantedRow(puzzle)))));
+  const tryButtons = node("div", "formula-choices");
+  const operators = node("div", "choice-group");
+  operators.setAttribute("role", "group");
+  operators.setAttribute("aria-label", "选运算符");
+  for (const sign of ["×", "÷"]) operators.append(button(sign, "sign", sign, "control formula-chip"));
+  const rates = node("div", "choice-group");
+  rates.setAttribute("role", "group");
+  rates.setAttribute("aria-label", "选百分数");
+  const options = [rateForFormula(puzzle), difference(puzzle)].sort((a, b) => parseInt(a, 10) - parseInt(b, 10));
+  for (const rate of options) rates.append(button(rate, "rate", rate, "control formula-chip"));
+  tryButtons.append(operators, rates, button("核对算式", "verify-formula", undefined, "control primary"));
+  board.append(line, tryButtons);
+  return board;
+}
+
+function paintFormula() {
+  const slots = element("actions").querySelectorAll(".formula-slot");
+  slots[0].textContent = state.sign || "□";
+  slots[1].textContent = state.rate || "□";
+  for (const key of ["sign", "rate"]) {
+    for (const chip of element("actions").querySelectorAll('[data-action="' + key + '"]')) {
+      chip.setAttribute("aria-pressed", String(chip.dataset.value === state[key]));
+    }
+  }
+}
+
+function proof(puzzle) {
+  const card = node("div", "proof");
+  const rate = rateForFormula(puzzle);
+  const known = amountFor(puzzle, knownRow(puzzle));
+  const wanted = amountFor(puzzle, wantedRow(puzzle));
+  const base = amountFor(puzzle, puzzle.base);
+  const part = amountFor(puzzle, relativeRow(puzzle));
+  card.append(
+    node("strong", "", known + " " + state.sign + " " + rate + " = " + wanted),
+    node("p", "", "验一验。整份的 " + rate + " 是 " + part + " " + puzzle.unit + "，因为 " + base + " × " + rate + " = " + part + "。")
+  );
+  return card;
 }
 
 function renderActions(puzzle) {
@@ -283,7 +350,7 @@ function renderActions(puzzle) {
       break;
     }
     case "known":
-      question = "这次题目把 " + amountText(puzzle, known) + " 给了谁？把数字贴上去。";
+      question = "题里的 " + amountText(puzzle, known) + " 是谁的？把它贴到那一条。";
       actions.append(token(amountText(puzzle, known), "known"));
       break;
     case "pan":
@@ -293,19 +360,48 @@ function renderActions(puzzle) {
       }
       break;
     case "divide":
-      question = "把 " + amountText(puzzle, known) + " 平分成几份，就能算出一格是多少？";
+      question = amountText(puzzle, known) + " 平分成几份，才能知道一格是多少？";
       actions.append(numericForm("平分成几份", "份", "divide"));
       break;
     case "answer":
       question = "每格 " + puzzle.each + " " + puzzle.unit + "。数一数" + puzzle.labels[wanted] + "占几格，再算它的数量。";
       actions.append(numericForm("求出的数量", puzzle.unit, "answer"));
       break;
+    case "formula":
+      question = "刚才是数格算出来的。现在用百分数直接列个算式。";
+      actions.append(formulaBoard(puzzle));
+      paintFormula();
+      break;
     case "done":
       question = puzzle.labels[wanted] + "是 " + amountText(puzzle, wanted) + "。";
-      actions.append(button("换个问法", "flip", undefined, "control primary"), button("重搭本题", "case", state.index));
+      actions.append(proof(puzzle), button("换个问法", "flip", undefined, "control primary"), button("重搭本题", "restart"));
       break;
   }
   element("prompt").textContent = question;
+}
+
+function renderHint(puzzle) {
+  const part = relativeRow(puzzle);
+  const hints = {
+    reference: puzzle.referenceClue,
+    build: puzzle.subset ? "数一数，要留几格才凑得出 " + rateForFormula(puzzle) + "？" : "看「多」还是「少」。每格是 " + cellValue(puzzle) + "%，要加减几格？",
+    mark: puzzle.subset ? "题里的百分数说明另一条整段占多少，沿着那条线段找。" : "把两条线段左端对齐，找出多出来或少掉的那一截。",
+    known: "读题里有数字的那句话，看看这个数字说的是谁。",
+    pan: "右盘的数字已经贴到一条线段上了。左盘就摆这条线段的格子。",
+    divide: "数数左盘有几格，右盘就分成几份。",
+    answer: "找到还要算的那条线段，用它的格数乘每格的数量。",
+    formula: state.direction === 0
+      ? "题里给的是" + puzzle.labels[part] + "。用它的数量和对应的百分数，倒推表示 100% 的那个量。"
+      : "题里已经给了" + puzzle.labels[puzzle.base] + "。所求的那条线段占整份的百分之几？"
+  };
+  const control = element("hint-button");
+  const card = element("hint");
+  control.hidden = state.phase === "done";
+  control.textContent = state.hintOpen ? "收起提示" : "看提示";
+  control.setAttribute("aria-expanded", String(state.hintOpen));
+  card.hidden = !state.hintOpen;
+  card.textContent = hints[state.phase] ?? "";
+  element("reset-button").hidden = state.phase === "reference" || state.phase === "done";
 }
 
 function render() {
@@ -315,11 +411,15 @@ function render() {
   Array.from(element("cases").children).forEach((control, index) => {
     if (index === state.index) control.setAttribute("aria-current", "true");
     else control.removeAttribute("aria-current");
+    const id = puzzles[index].id;
+    const count = Number(passed.has(id + "-0")) + Number(passed.has(id + "-1"));
+    control.querySelector(".case-count").textContent = count ? count + "/2" : "";
   });
   markStage();
   renderRails(puzzle);
   renderScale(puzzle);
   renderActions(puzzle);
+  renderHint(puzzle);
   status(state.feedback.text, state.feedback.tone);
   reflectPick();
 }
@@ -348,7 +448,7 @@ function placement(tokenKey, target) {
     const targetSlot = puzzle.subset ? String(relativeRow(puzzle)) : "gap";
     if (target === targetSlot) advance("known", "关系图拼好了。找找题目已经给了哪个量。");
     else {
-      const message = puzzle.subset ? "这道题说的是听讲解的占多少。看图里哪一条是这些同学。" : "这道题在说多了或少了多少。两条线段哪一截能看出这个变化？";
+      const message = puzzle.subset ? "把百分数贴到被拿来描述的那条线段上。看看题里说谁占整份的 " + rateForFormula(puzzle) + "。" : "这道题在说多了或少了多少。两条线段哪一截能看出这个变化？";
       status(message, "wrong");
     }
   } else if (state.phase === "known" && tokenKey === "known") {
@@ -387,16 +487,30 @@ function submitNumber(form) {
     status("你要找的是" + puzzle.labels[wanted] + "。回到它的线段上数格子，再乘每格的数量。", "wrong");
     return;
   }
+  advance("formula", "每格都算对了。接着把刚才的数量关系写成算式。");
+}
+
+function verifyFormula(puzzle) {
+  if (!state.sign || !state.rate) {
+    status("先选运算符，再选百分数。", "wrong");
+    return;
+  }
+  if (state.rate !== rateForFormula(puzzle)) {
+    status("看" + puzzle.labels[relativeRow(puzzle)] + "的整条线段，它占 100% 的线段多少？你选的百分数对应两条的差。", "wrong");
+    return;
+  }
+  const forward = state.direction === 1;
+  if (state.sign !== (forward ? "×" : "÷")) {
+    status(forward ? "已知的是整份，求它的 " + state.rate + "。想想求一个数的几分之几用什么运算。" : "已知的是另一条线段的量。把它当成几格，再想怎样倒推整份。", "wrong");
+    return;
+  }
   passed.add(puzzle.id + "-" + state.direction);
   try {
     localStorage.setItem(storageKey, JSON.stringify([...passed]));
   } catch {
     // The game remains playable with storage turned off.
   }
-  const forward = state.direction === 1;
-  const operator = forward ? " × " : " ÷ ";
-  const rate = percentText(puzzle, relativeRow(puzzle));
-  advance("done", "用百分数写就是 " + amountFor(puzzle, known) + operator + rate + " = " + number + "。换个问法，看看同一张图怎么用。");
+  advance("done");
 }
 
 document.addEventListener("click", event => {
@@ -411,6 +525,13 @@ document.addEventListener("click", event => {
   if (action === "case") {
     start(Number(value));
     element("story").focus({ preventScroll: true });
+  } else if (action === "restart") {
+    sessions.set(state.index, newAttempt(state.index, state.direction));
+    start(state.index);
+    element("story").focus({ preventScroll: true });
+  } else if (action === "hint") {
+    state.hintOpen = !state.hintOpen;
+    renderHint(puzzle);
   } else if (action === "pick") {
     state.picked = state.picked === value ? "" : value;
     reflectPick();
@@ -418,7 +539,7 @@ document.addEventListener("click", event => {
       status(state.phase === "pan" ? "已拿起这条线段。点「放到左盘」。" : "已拿起这张木牌。点图上要贴的位置。");
     } else status();
   } else if (action === "place") {
-    placement(state.picked, value);
+    placement(state.picked || singleTags[state.phase], value);
   } else if (action === "size") {
     state.build += Number(value);
     status(puzzle.labels[relativeRow(puzzle)] + "现在有 " + state.build + " 格。");
@@ -429,12 +550,19 @@ document.addEventListener("click", event => {
     const count = countFor(puzzle, relativeRow(puzzle));
     if (state.build === count) advance("mark", "两条的长短对上了。还有一张百分数木牌要贴。");
     else {
-      const hint = puzzle.subset ? "每格是 " + cellValue(puzzle) + "%。听讲解的那条，留下的格数要凑到 60%。" : "每格是 " + cellValue(puzzle) + "%。再看题目，是往整条上添，还是从整条上拿掉？";
+      const hint = puzzle.subset ? "每格是 " + cellValue(puzzle) + "%。看" + puzzle.labels[relativeRow(puzzle)] + "的线段，留下的格数要凑到 " + rateForFormula(puzzle) + "。" : "每格是 " + cellValue(puzzle) + "%。再看题目，是往整条上添，还是从整条上拿掉？";
       status(hint, "wrong");
     }
+  } else if (action === "sign" || action === "rate") {
+    state[action] = value;
+    paintFormula();
+  } else if (action === "verify-formula") {
+    verifyFormula(puzzle);
   } else if (action === "flip") {
     state.direction = 1 - state.direction;
     state.pan = null;
+    state.sign = "";
+    state.rate = "";
     advance("known", "两条线段还是刚才那样。这回换了已知的量，让数字找到新位置。");
     element("story").focus({ preventScroll: true });
   }
