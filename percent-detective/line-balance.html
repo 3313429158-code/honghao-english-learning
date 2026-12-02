@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e7eee3">
+  <meta name="description" content="六年级数学小游戏。贴 100%、拼线段、摆天平，同一张关系图换个问法。">
+  <title>线段天平 · 百分数侦探社</title>
+  <link rel="stylesheet" href="./line-balance.css?v=1">
+  <script src="./line-balance.js?v=1" defer></script>
+</head>
+<body>
+  <main class="workshop">
+    <nav class="topbar" aria-label="练习导航">
+      <a href="./word-problems.html">← 百分数应用题</a>
+      <span id="progress"></span>
+    </nav>
+    <header class="mast">
+      <div>
+        <h1>线段天平</h1>
+        <p>贴出 100%，拼出关系，再用天平算一格。</p>
+      </div>
+      <nav id="cases" class="cases" aria-label="选一题"></nav>
+    </header>
+
+    <article class="bench" aria-labelledby="story">
+      <div class="brief">
+        <p id="story" tabindex="-1"></p>
+        <ol id="stages" class="stages" aria-label="操作步骤">
+          <li>贴 100%</li>
+          <li>拼关系</li>
+          <li>摆天平</li>
+        </ol>
+      </div>
+
+      <div class="instruments">
+        <section class="ruler" aria-labelledby="ruler-title">
+          <h2 id="ruler-title">线段尺</h2>
+          <div id="rails" class="rails"></div>
+        </section>
+        <section class="scale" id="scale" aria-labelledby="scale-title" data-live="false">
+          <h2 id="scale-title">等量天平</h2>
+          <div class="scale-art" id="scale-art" aria-hidden="true">
+            <div class="scale-foot"></div>
+            <div class="scale-stand"></div>
+            <div class="beam" id="beam" data-tilt="0">
+              <div class="hanger left"><div class="plate"><div id="left-load" class="load"></div></div></div>
+              <div class="hanger right"><div class="plate"><div id="right-load" class="load"></div></div></div>
+            </div>
+            <div class="pivot"></div>
+          </div>
+          <p id="scale-note">线段拼好后，把同一个量的格数和数字放在两边。</p>
+        </section>
+      </div>
+
+      <section class="activity" aria-labelledby="prompt">
+        <h2 id="prompt" tabindex="-1"></h2>
+        <div id="actions" class="actions"></div>
+        <p id="feedback" class="feedback" role="status"></p>
+      </section>
+    </article>
+    <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
+  </main>
+</body>
+</html>
