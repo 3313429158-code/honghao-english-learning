@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeeafa">
+  <meta name="description" content="读懂比较、否定与位置线索，排好浮岛风晶。40 道主练与 40 道换情境回练。">
+  <title>浮岛风晶序 · 英语推理小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="puzzles.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="../">‹ 游戏合集</a>
+    <nav aria-label="游戏工具">
+      <button id="help-open" type="button">玩法</button>
+      <button id="atlas-open" type="button">巡岛图 <span id="total">0/40</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <div class="cover">
+      <img src="islands.webp" width="1060" height="353" alt="" fetchpriority="high">
+      <div class="cover-shadow"></div>
+      <div class="cover-copy">
+        <h1>浮岛风晶序</h1>
+        <p>读线索，排晶石，唤醒风塔。</p>
+      </div>
+      <div class="tower-light" aria-hidden="true"></div>
+    </div>
+
+    <section class="table" aria-labelledby="goal-cn">
+      <div class="task">
+        <div>
+          <div class="task-meta" id="task-meta">晨雾台 · 第 1 关</div>
+          <h2 id="goal-cn" tabindex="-1">从轻到重</h2>
+        </div>
+        <div class="tools">
+          <button id="undo" type="button" disabled>撤销</button>
+          <button id="clear" type="button" disabled>取下全部</button>
+        </div>
+      </div>
+
+      <div class="track" id="track" aria-label="放置风晶的石座"></div>
+      <div class="rank" aria-hidden="true">
+        <span id="left-word"></span><i></i><span id="right-word"></span>
+      </div>
+      <div class="tray-row">
+        <p class="move" id="move-note"></p>
+        <div class="tray" id="tray" aria-label="待放置的风晶"></div>
+        <button class="primary test" id="test" type="button" disabled>检查排列</button>
+        <button class="primary test" id="next" type="button" hidden>前往下一关</button>
+      </div>
+      <div class="feedback-row"><p class="feedback" id="feedback" role="status"></p><button id="clue-jump" type="button" hidden>看这条线索 ↓</button></div>
+    </section>
+
+    <section class="scroll" aria-labelledby="clue-title">
+      <div class="scroll-head">
+        <h2 id="clue-title">英文线索</h2>
+        <button id="hint-toggle" type="button" aria-pressed="false">词句提示</button>
+      </div>
+      <ol id="clues" class="clues"></ol>
+    </section>
+  </main>
+
+  <dialog id="atlas">
+    <div class="dialog-head"><h2>巡岛图</h2><button type="button" data-close="atlas">关闭</button></div>
+    <p id="atlas-note"></p>
+    <button id="review" class="primary" type="button" hidden></button>
+    <div id="islands"></div>
+  </dialog>
+
+  <dialog id="help">
+    <div class="dialog-head"><h2>怎么唤醒风塔</h2><button type="button" data-close="help">关闭</button></div>
+    <ol class="help-list">
+      <li>看这一关要求的顺序，再读英文线索。</li>
+      <li>点一颗风晶，再点石座放上去。要换位置，选中石座上的风晶，再点另一个石座。电脑也可以拖放。</li>
+      <li>全部摆好后点「检查排列」。如果有线索对不上，翻回那句话再读一遍。</li>
+    </ol>
+    <p>答错或用过词句提示的关卡会进入巡岛图。再完成两关，就可以用新的风晶和线索回练。</p>
+  </dialog>
+</body>
+</html>
