@@ -1,0 +1,60 @@
+.sem-page .masthead { margin-bottom: 18px; }
+.sem-page .lens span { border: none; width: auto; transform: none; }
+.sem-page .lens span::after { content: none; }
+.sem-unit-tasks { margin: 0; padding: 4px; list-style: none; }
+.sem-unit-tasks > li + li { border-top: 1px solid #e2ebe5; }
+.sem-page .wp-type { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; min-height: 48px; }
+.sem-task-title { display: grid; gap: 2px; }
+.sem-task-title small { color: #496556; font-size: .74rem; font-weight: 650; }
+.sem-page .scene { max-width: 100%; }
+.sem-page .wp-card h2 { scroll-margin-top: 14px; }
+.sem-page .wp-menu summary span { white-space: nowrap; }
+@media (min-width: 761px) {
+  .sem-page .wp-menu { position: sticky; top: 12px; max-height: calc(100svh - 24px); overflow: auto; }
+}
+.sem-visual {
+  margin: 13px 0 0;
+  padding: 9px 12px 12px;
+  border: 1px solid #c9dcd2;
+  background: #f4faf3;
+  border-radius: 11px;
+}
+.sem-visual figcaption { margin-bottom: 8px; font-weight: 800; }
+.sem-table { width: 100%; border-collapse: collapse; text-align: center; font-weight: 720; }
+.sem-table :is(td, th) { border: 1px solid #c4dacd; padding: 5px 6px; }
+.sem-table thead { background: #e0efe2; }
+.sem-table tbody th { color: #335642; background: #edf6ec; }
+.sem-table td { background: #fffdfa; }
+.sem-grid { max-width: 29rem; margin-inline: auto; table-layout: fixed; }
+.sem-grid td { height: 41px; background: #dceddb; font-size: 1.02rem; font-weight: 850; }
+.sem-grid td[data-empty="true"] { background: #fffdfa; color: #688475; }
+.sem-trend {
+  position: relative;
+  width: min(100%, 510px);
+  margin-inline: auto;
+  aspect-ratio: 3;
+  border: 1px solid #c4dacd;
+  border-radius: 8px;
+  background: repeating-linear-gradient(to bottom, #fffdfa 0 calc(25% - 1px), #dfece2 calc(25% - 1px) 25%);
+}
+.sem-unit { position: absolute; inset: 3px auto auto 5px; color: #375b46; font-size: .75rem; }
+.sem-tick { position: absolute; bottom: 0; transform: translateX(-50%); white-space: nowrap; color: #355642; font-size: .73rem; }
+.sem-line { position: absolute; height: 2px; background: #3c8b67; transform-origin: left center; }
+.sem-point { position: absolute; z-index: 1; width: 8px; height: 8px; background: #247552; border-radius: 50%; transform: translate(-50%, -50%); }
+.sem-point strong { position: absolute; left: 50%; bottom: 5px; transform: translateX(-50%); color: #1f523d; font-size: .83rem; }
+.sem-pie-wrap, .sem-shape-wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 26px; }
+.sem-pie { flex: none; width: min(38vw, 123px); aspect-ratio: 1; border-radius: 50%; border: 2px solid #fffdfa; outline: 1px solid #afcbbd; }
+.sem-pie-key, .sem-shape-key { list-style: none; padding: 0; margin: 0; font-weight: 750; }
+.sem-pie-key li { display: flex; gap: 8px; align-items: center; }
+.sem-pie-key li::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--sem-key-color); }
+.sem-shape { position: relative; flex: none; width: 120px; }
+.sem-shape.half { height: 60px; border: 3px solid #437b5b; border-bottom-color: #b47739; border-radius: 61px 61px 0 0; background: #deeedf; }
+.sem-shape.ring { aspect-ratio: 1; border-radius: 50%; background: #eac184; border: 1px solid #a7773e; }
+.sem-shape.ring::after { content: ""; position: absolute; inset: 12.5%; border-radius: 50%; background: #a9cba4; border: 1px solid #658963; }
+.sem-shape.inscribed { aspect-ratio: 1; box-shadow: inset 0 0 0 2px #a87940; background: #f2dba9; }
+.sem-shape.inscribed::after { content: ""; position: absolute; inset: 0; border: 2px solid #608b67; border-radius: 50%; background: #d6e8d3; }
+@media (max-width: 430px) {
+  .sem-table { font-size: .89rem; }
+  .sem-table :is(td, th) { padding-inline: 3px; }
+  .sem-visual { padding-inline: 9px; }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#e8f4ed">
+  <meta name="description" content="北师大版六年级上册全册应用题闯关，按九个单元和两项综合实践选练。">
+  <title>六上全册应用题 · 数学解题本</title>
+  <link rel="stylesheet" href="./game.css?v=student">
+  <link rel="stylesheet" href="./word-problems.css?v=1">
+  <link rel="stylesheet" href="./semester-problems.css?v=1">
+  <script src="./semester-bank.js?v=1" defer></script>
+  <script src="./semester-visuals.js?v=1" defer></script>
+  <script src="./word-problems.js?v=4" defer></script>
+</head>
+<body class="wp-page sem-page">
+  <main class="game">
+    <nav class="wp-links" aria-label="侦探社">
+      <a href="./word-problems.html">← 百分数专项</a>
+      <a href="./line-balance.html">线段天平小游戏</a>
+    </nav>
+
+    <header class="masthead wp-header">
+      <div class="identity">
+        <div class="lens" aria-hidden="true"><span>题</span></div>
+        <div>
+          <h1>六上全册应用题</h1>
+          <p>北师大版 · 按单元选题</p>
+        </div>
+      </div>
+      <span class="marks" id="wp-total">已完成 0 题</span>
+      <a class="outline wp-jump" href="#wp-menu-title">选单元 ↓</a>
+    </header>
+
+    <div class="wp-layout">
+      <article class="question wp-card" aria-labelledby="wp-title">
+        <div class="question-meta">
+          <span class="scene" id="wp-topic"></span>
+          <span class="count" id="wp-count"></span>
+        </div>
+        <h2 id="wp-title" tabindex="-1"></h2>
+        <p class="wp-story" id="wp-story"></p>
+        <figure class="sem-visual" id="wp-visual" hidden></figure>
+
+        <ol class="wp-steps" id="wp-steps" aria-label="解题步骤"></ol>
+        <section id="wp-work" aria-labelledby="wp-prompt">
+          <h3 class="wp-prompt" id="wp-prompt" tabindex="-1"></h3>
+          <div class="wp-options" id="wp-options" role="group" aria-labelledby="wp-prompt"></div>
+          <div class="wp-feedback">
+            <p id="wp-status" role="status"></p>
+            <p id="wp-hint-text" role="status"></p>
+          </div>
+          <button class="outline" type="button" id="wp-hint" aria-controls="wp-hint-text" aria-expanded="false">看提示</button>
+        </section>
+
+        <section class="wp-result" id="wp-result" aria-labelledby="wp-result-title" hidden>
+          <div class="wp-result-body">
+            <p class="wp-result-badge" id="wp-result-badge"></p>
+            <h3 id="wp-result-title" tabindex="-1"></h3>
+            <h4>为什么这样做</h4>
+            <p id="wp-why"></p>
+            <h4>怎么核对</h4>
+            <p id="wp-check"></p>
+            <p class="wp-source" id="wp-source"></p>
+          </div>
+          <div class="actions wp-result-actions">
+            <button class="outline" type="button" id="wp-replay">重练本题</button>
+            <button class="primary" type="button" id="wp-next">下一题</button>
+          </div>
+        </section>
+      </article>
+
+      <nav class="wp-menu" aria-labelledby="wp-menu-title">
+        <div class="wp-menu-header">
+          <div>
+            <h2 id="wp-menu-title" tabindex="-1">按单元练</h2>
+            <p id="wp-menu-count"></p>
+          </div>
+          <img src="./detective.webp" alt="" width="76" height="64">
+        </div>
+        <div id="wp-groups"></div>
+        <p class="wp-menu-note">每道题的进度会保存在这台设备上。</p>
+      </nav>
+    </div>
+
+    <footer class="footer"><span>北师大版六年级上册 · 全册应用题</span><span class="keyboard">键盘 <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> 选答案</span></footer>
+    <noscript><p>请启用 JavaScript 后开始练习。</p></noscript>
+  </main>
+</body>
+</html>

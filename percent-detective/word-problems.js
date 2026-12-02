@@ -1,5 +1,6 @@
-const stepNames = ["找关系", "选算式", "算结果"];
-const storageKey = "percent-detective-word-problems-v1";
+const isSemester = typeof semesterMode !== "undefined" && semesterMode;
+const stepNames = isSemester ? ["找条件", "想办法", "得结果"] : ["找关系", "选算式", "算结果"];
+const storageKey = isSemester ? "six-up-semester-practice-v1" : "percent-detective-word-problems-v1";
 const choiceRevision = 2;
 const byId = Object.fromEntries(problems.map(problem => [problem.id, problem]));
 const chartColors = ["#30845e", "#d19940", "#8aa3b4"];
@@ -71,7 +72,11 @@ function selectProblem(id) {
   progress.active = id;
   saveProgress();
   render();
-  element("title").focus();
+  const title = element("title");
+  if (isSemester) {
+    title.focus({ preventScroll: true });
+    title.scrollIntoView({ block: "nearest" });
+  } else title.focus();
 }
 
 function makeTypeButton(problem, showTopicNumber) {
@@ -80,7 +85,13 @@ function makeTypeButton(problem, showTopicNumber) {
   if (showTopicNumber) {
     button.append(make("span", "wp-type-no", String(problem.topic).padStart(2, "0")));
   }
-  button.append(make("span", "", showTopicNumber ? topicNames[problem.topic - 1] : problem.title));
+  if (isSemester) {
+    const title = make("span", "sem-task-title");
+    title.append(make("strong", "", problem.title), make("small", "", problem.skill));
+    button.append(title);
+  } else {
+    button.append(make("span", "", showTopicNumber ? topicNames[problem.topic - 1] : problem.title));
+  }
   const status = make("span", "wp-type-state");
   button.append(status);
   button.addEventListener("click", () => selectProblem(problem.id));
@@ -91,35 +102,47 @@ function makeTypeButton(problem, showTopicNumber) {
 function buildMenu() {
   for (const group of topicGroups) {
     const details = make("details", "");
+    if (isSemester) details.setAttribute("name", "semester-units");
     const summary = make("summary", "", group.name);
     const count = make("span", "");
     summary.append(count);
     const list = make("ul", "wp-group-list");
 
-    for (let topic = group.from; topic <= group.to; topic += 1) {
-      const choices = problems.filter(problem => problem.topic === topic);
-      const item = make("li", "");
-      if (choices.length === 1) {
-        item.append(makeTypeButton(choices[0], true));
-      } else {
-        const label = make("div", "wp-type-label");
-        label.append(make("span", "wp-type-no", String(topic)), make("span", "", topicNames[topic - 1]));
-        const variants = make("ul", "wp-variants");
-        for (const problem of choices) {
-          const entry = make("li", "");
-          entry.append(makeTypeButton(problem, false));
-          variants.append(entry);
-        }
-        item.append(label, variants);
+    if (isSemester) {
+      list.className = "sem-unit-tasks";
+      for (const problem of problems.filter(item => item.topic === group.from)) {
+        const item = make("li", "");
+        item.append(makeTypeButton(problem, false));
+        list.append(item);
       }
-      list.append(item);
+    } else {
+      for (let topic = group.from; topic <= group.to; topic += 1) {
+        const choices = problems.filter(problem => problem.topic === topic);
+        const item = make("li", "");
+        if (choices.length === 1) {
+          item.append(makeTypeButton(choices[0], true));
+        } else {
+          const label = make("div", "wp-type-label");
+          label.append(make("span", "wp-type-no", String(topic)), make("span", "", topicNames[topic - 1]));
+          const variants = make("ul", "wp-variants");
+          for (const problem of choices) {
+            const entry = make("li", "");
+            entry.append(makeTypeButton(problem, false));
+            variants.append(entry);
+          }
+          item.append(label, variants);
+        }
+        list.append(item);
+      }
     }
 
     details.append(summary, list);
     element("groups").append(details);
     groupEntries.push({ group, details, count });
   }
-  element("menu-count").textContent = topicNames.length + " 类 · " + problems.length + " 道题";
+  element("menu-count").textContent = isSemester
+    ? "9 个单元 · 2 项实践 · " + problems.length + " 道题"
+    : topicNames.length + " 类 · " + problems.length + " 道题";
 }
 
 function renderMenu() {
@@ -175,7 +198,7 @@ function renderFeedback(question, attempt) {
   const wrong = attempt.wrong.at(-1);
   element("status").textContent = wrong === undefined
     ? ""
-    : question.feedback[wrong] ?? "用上面选好的算式再算一遍，看看题目问的是哪一个量。";
+    : question.feedback[wrong] ?? (isSemester ? "回到题干再核对一下条件。" + question.hint : "用上面选好的算式再算一遍，看看题目问的是哪一个量。");
   element("hint-text").textContent = attempt.hintOpen ? question.hint : "";
   element("hint").textContent = attempt.hintOpen ? "收起提示" : "看提示";
   element("hint").setAttribute("aria-expanded", String(attempt.hintOpen));
@@ -216,12 +239,17 @@ function showResult(problem, attempt) {
 function render() {
   const problem = activeProblem();
   const attempt = currentAttempt();
-  element("topic").textContent = "题型 " + String(problem.topic).padStart(2, "0") + " · " + topicNames[problem.topic - 1];
+  element("topic").textContent = isSemester
+    ? topicGroups[problem.topic - 1].name + " · " + problem.skill
+    : "题型 " + String(problem.topic).padStart(2, "0") + " · " + topicNames[problem.topic - 1];
   element("count").textContent = "第 " + (problems.indexOf(problem) + 1) + "/" + problems.length + " 题";
   element("title").textContent = problem.title;
   element("story").textContent = problem.story;
-  renderChart(problem.data);
-  diagramUI.show(problem.id);
+  if (isSemester) renderSemesterVisual(problem.visual);
+  else {
+    renderChart(problem.data);
+    diagramUI.show(problem.id);
+  }
   renderSteps(problem, attempt.position);
   renderMenu();
 
@@ -265,7 +293,7 @@ element("hint").addEventListener("click", () => {
 
 element("replay").addEventListener("click", () => {
   progress.attempts[progress.active] = emptyAttempt();
-  diagramUI.reset();
+  diagramUI?.reset();
   saveProgress();
   render();
   element("title").focus();
@@ -283,7 +311,7 @@ document.addEventListener("keydown", event => {
   choose(Number(event.key) - 1);
 });
 
-const diagramUI = createDiagramView(() => {
+const diagramUI = isSemester ? null : createDiagramView(() => {
   const attempt = currentAttempt();
   if (!completed(activeProblem()) && !attempt.assisted) {
     attempt.assisted = true;
