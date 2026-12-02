@@ -1,8 +1,6 @@
 "use strict";
 
 const $ = (id) => document.getElementById(id);
-const token = $("token");
-const dock = $("tag-dock");
 const lines = $("lines");
 const storageKey = "percent-detective-label-lab-v1";
 const tasks = cases.flatMap((chapter, chapterIndex) =>
@@ -49,7 +47,6 @@ function readProgress() {
 }
 
 let state = readProgress();
-let dragging = false;
 
 function activeId() {
   return state.review ? state.review.ids[state.review.index] : state.position;
@@ -96,52 +93,46 @@ function displayRate(compare, base) {
 function showRows(task) {
   const { chapter, question, number } = task;
   const { phase, wrong } = state.attempt;
-  const rows = visibleRows(task);
   const solved = phase === "done";
   const hasBase = phase !== "base";
-  const hasCompare = solved || phase === "equation";
+  const rows = visibleRows(task).filter(row => !solved || [question.base, question.compare].includes(row.id));
   const revealLevel = number + Number(solved);
-  const largest = Math.max(...rows.filter((row) => (row.showFrom ?? 0) <= revealLevel).map((row) => row.amount));
-  const base = rows.find((row) => row.id === question.base);
+  const largest = Math.max(...rows.filter(row => (row.showFrom ?? 0) <= revealLevel).map(row => row.amount));
+  const base = rows.find(row => row.id === question.base);
 
-  $("dock-message").textContent = {
-    base: "拖动标签，或点一下要贴的线段。",
-    compare: "100% 已贴好。现在点要拿来比较的量。",
-    equation: "两个量都找到了。试试用它们列式。",
-    done: "已找出这问的数量关系。下一问重新贴一次。"
-  }[phase];
-  token.draggable = !hasBase;
-  if (!hasBase) dock.prepend(token);
-
-  lines.replaceChildren(...rows.map((row) => {
+  lines.replaceChildren(...rows.map(row => {
     const baseChosen = hasBase && row.id === question.base;
-    const compareChosen = hasCompare && row.id === question.compare;
+    const compareChosen = solved && row.id === question.compare;
     const known = (row.showFrom ?? 0) <= revealLevel;
-    const button = make("button", "", "lab-line");
-    button.type = "button";
-    button.dataset.row = row.id;
-    button.disabled = hasCompare;
-    button.classList.toggle("has-base", baseChosen);
-    button.classList.toggle("has-compare", compareChosen);
-    button.classList.toggle("needs-check", row.id === wrong);
-    const value = known ? row.amount + " " + chapter.unit : "？" + chapter.unit;
-    button.setAttribute("aria-label", row.name + " " + value +
-      (baseChosen ? "，单位一，100%" : compareChosen ? solved ? "，" + displayRate(row, base) : "，比较量" : ""));
+    const locked = solved || baseChosen;
+    const item = make(locked ? "div" : "button", "", "lab-line");
+    if (!locked) {
+      item.type = "button";
+      item.dataset.row = row.id;
+    }
+    item.classList.toggle("has-base", baseChosen);
+    item.classList.toggle("has-compare", compareChosen);
+    item.classList.toggle("needs-check", row.id === wrong);
 
+    const value = known ? row.amount + " " + chapter.unit : "？" + chapter.unit;
+    if (!locked) item.setAttribute("aria-label", row.name + "，" + value);
     const lineTop = make("span", "", "line-top");
     const desc = make("span", row.name, "line-desc");
     desc.append(make("span", value, "line-amount"));
-    const badges = make("span", "", "line-badges");
-    if (baseChosen) badges.append(token);
-    if (compareChosen) badges.append(make("span", solved ? displayRate(row, base) : "比较量", "relative"));
-    lineTop.append(desc, badges);
-    const track = make("span", "", "line-track");
-    track.setAttribute("aria-hidden", "true");
-    const fill = make("span", "", known ? "line-fill" : "line-fill unknown");
-    if (known) fill.style.width = row.amount / largest * 100 + "%";
-    track.append(fill);
-    button.append(lineTop, track);
-    return button;
+    lineTop.append(desc);
+    if (baseChosen) lineTop.append(make("span", "100%", "token"));
+    if (compareChosen) lineTop.append(make("span", displayRate(row, base), "relative"));
+    item.append(lineTop);
+
+    if (solved && known) {
+      const track = make("span", "", "line-track");
+      track.setAttribute("aria-hidden", "true");
+      const fill = make("span", "", "line-fill");
+      fill.style.width = row.amount / largest * 100 + "%";
+      track.append(fill);
+      item.append(track);
+    }
+    return item;
   }));
 }
 
@@ -165,33 +156,18 @@ function showFeedback(task) {
     switched: "这个量是上一问的标准。换个问法，重新找一次。",
     basis: wrong === question.compare ? "这个量要拿来比较。先找题目拿谁作标准。" : question.basisHint,
     compare: wrong === question.base ? "这条线段已经贴了 100%。" + question.amountHint : question.amountHint,
-    equation: question.check?.hint,
-    hint: phase === "base" ? question.basisHint : phase === "equation" ? question.check.hint : question.amountHint
+    hint: phase === "base" ? question.basisHint : question.amountHint
   };
-  panel.textContent = wrongMessages[feedback] ?? (phase === "compare" ? "这一问把「" + base.name + "」当作 100%。" : "");
+  panel.textContent = wrongMessages[feedback] ?? "";
   if (feedback && feedback !== "hint") panel.classList.add("warning");
-}
-
-function showEquation(question) {
-  const { phase, wrong } = state.attempt;
-  const check = question.check;
-  const visible = check && phase === "equation";
-  $("equation-check").hidden = !visible;
-  if (!visible) return;
-
-  $("equation-choices").replaceChildren(...check.choices.map((expression, index) => {
-    const button = make("button", expression);
-    button.type = "button";
-    button.classList.toggle("needs-check", wrong === index);
-    button.addEventListener("click", () => chooseEquation(index));
-    return button;
-  }));
 }
 
 function showComparison({ chapter, question, number }) {
   const comparison = $("question-compare");
-  comparison.hidden = state.attempt.phase !== "done" || number === 0;
-  if (comparison.hidden) return;
+  const panel = $("lab-compare");
+  panel.hidden = state.attempt.phase !== "done" || number === 0;
+  panel.open = false;
+  if (panel.hidden) return;
 
   const rowFor = (id) => chapter.rows.find((row) => row.id === id);
   const prior = question.compareTo ?? number - 1;
@@ -208,26 +184,28 @@ function showComparison({ chapter, question, number }) {
 }
 
 function showTask(task) {
-  const { chapter, question, number } = task;
+  const { chapter, question } = task;
   const { phase, feedback } = state.attempt;
-  $("chapter-name").textContent = chapter.name;
+  const solved = phase === "done";
   const review = state.review;
+  $("chapter-name").textContent = chapter.name;
   $("challenge-count").textContent = (review ? "回练 " : "第 ") +
     ((review?.index ?? state.position) + 1) + " / " + (review?.ids.length ?? tasks.length) + " 问";
   $("scenario").textContent = chapter.story;
   $("prompt").textContent = question.prompt;
-  $("field-title").textContent = number === 0 ? "两步找关系" : "同一个情境，换个问法";
-  $("field-main").textContent = phase === "equation" ? "先看哪条线段贴了 100%。" :
-    phase === "compare" ? "把题目问到的那个量再点出来。" : "先找谁是 100%，再选用来比较的量。";
-  $("field-detail").textContent = phase === "equation" ? "算“是它的百分之几”时，就除以贴了 100% 的量。" : phase === "compare" ? "找整个数量、两者相差的量，还是某一部分？" : "拿来作比较标准的量叫单位“1”，在图上贴 100%。";
-  $("lab-hint").disabled = phase === "done";
-  $("lab-hint").textContent = feedback && phase !== "done" ? "收起提示" : "看提示";
-  $("lab-next").disabled = phase !== "done";
+  const base = chapter.rows.find(row => row.id === question.base);
+  $("lab-instruction").textContent = {
+    base: "第 1 步　点一下，哪个量是 100%？",
+    compare: question.calculation ? "第 2 步　点题目要求的那一项。" : "第 2 步　点要和「" + base.name + "」比较的那一项。",
+    done: "✓ 这一问答对了"
+  }[phase];
+  $("lab-instruction").dataset.phase = phase;
+  $("lab-hint").hidden = solved;
+  $("lab-hint").textContent = feedback === "hint" ? "收起提示" : "看提示";
   const last = review ? review.index + 1 === review.ids.length : state.position + 1 === tasks.length;
-  $("lab-next").textContent = last ? "查看结果" : review ? "下一道回练" :
-    tasks[state.position + 1]?.chapterIndex === task.chapterIndex ? "换一个问法" : "下一组";
+  $("lab-next").hidden = !solved;
+  $("lab-next").textContent = last ? "查看结果" : "下一问";
   showRows(task);
-  showEquation(question);
   showFeedback(task);
   showComparison(task);
 }
@@ -279,35 +257,17 @@ function markWrong(attempt, difference, chosen) {
   attempt.assisted = true;
 }
 
-function chooseEquation(index) {
-  const attempt = state.attempt;
-  if (attempt.phase !== "equation") return;
-  const check = tasks[activeId()].question.check;
-  if (index === check.correct) {
-    attempt.feedback = "";
-    attempt.wrong = "";
-    finishAttempt(attempt);
-  } else {
-    markWrong(attempt, "equation", index);
-  }
-  save();
-  render();
-  if (attempt.phase === "done") $("lab-next").focus({ preventScroll: true });
-  else $("equation-choices").children[index].focus({ preventScroll: true });
-}
-
-function choose(id, fromDrag = false) {
+function choose(id) {
   const task = tasks[activeId()];
   if (!task) return;
   const { phase } = state.attempt;
-  if (!["base", "compare"].includes(phase) || (fromDrag && phase !== "base") || !visibleRows(task).some((row) => row.id === id)) return;
+  if (!["base", "compare"].includes(phase) || !visibleRows(task).some((row) => row.id === id)) return;
   const expected = phase === "base" ? task.question.base : task.question.compare;
   const attempt = state.attempt;
   if (id === expected) {
     attempt.wrong = "";
     attempt.feedback = "";
     if (phase === "base") attempt.phase = "compare";
-    else if (task.question.check) attempt.phase = "equation";
     else finishAttempt(attempt);
   } else {
     const previous = tasks[activeId() - 1];
@@ -318,64 +278,23 @@ function choose(id, fromDrag = false) {
   save();
   render();
   if (attempt.phase === "done") {
-    $("lab-next").focus({ preventScroll: true });
-  } else if (attempt.phase === "equation") {
-    $("equation-title").focus();
+    $("lab-next").focus();
   } else if (id !== expected) {
     lines.querySelector('[data-row="' + id + '"]').focus({ preventScroll: true });
   } else {
-    lines.querySelector(".lab-line:not(.has-base)")?.focus({ preventScroll: true });
+    $("lab-instruction").focus();
   }
 }
 
 lines.addEventListener("click", (event) => {
-  const row = event.target.closest(".lab-line");
+  const row = event.target.closest("button[data-row]");
   if (row) choose(row.dataset.row);
-});
-
-token.addEventListener("dragstart", (event) => {
-  if (state.attempt.phase !== "base") {
-    event.preventDefault();
-    return;
-  }
-  dragging = true;
-  event.dataTransfer.effectAllowed = "move";
-  event.dataTransfer.setData("text/plain", "100%");
-  token.classList.add("active-drag");
-});
-token.addEventListener("dragend", () => {
-  dragging = false;
-  token.classList.remove("active-drag");
-  lines.querySelector(".drag-target")?.classList.remove("drag-target");
-});
-lines.addEventListener("dragover", (event) => {
-  if (!dragging) return;
-  const row = event.target.closest(".lab-line");
-  if (!row) return;
-  event.preventDefault();
-  event.dataTransfer.dropEffect = "move";
-  if (!row.classList.contains("drag-target")) {
-    lines.querySelector(".drag-target")?.classList.remove("drag-target");
-    row.classList.add("drag-target");
-  }
-});
-lines.addEventListener("dragleave", (event) => {
-  const row = event.target.closest(".lab-line");
-  if (row && !row.contains(event.relatedTarget)) row.classList.remove("drag-target");
-});
-lines.addEventListener("drop", (event) => {
-  const row = event.target.closest(".lab-line");
-  if (!dragging || !row) return;
-  event.preventDefault();
-  dragging = false;
-  token.classList.remove("active-drag");
-  choose(row.dataset.row, true);
 });
 
 $("lab-hint").addEventListener("click", () => {
   const attempt = state.attempt;
   if (attempt.phase === "done") return;
-  attempt.feedback = attempt.feedback ? "" : "hint";
+  attempt.feedback = attempt.feedback === "hint" ? "" : "hint";
   if (attempt.feedback) attempt.assisted = true;
   save();
   showTask(tasks[activeId()]);
@@ -402,4 +321,9 @@ $("again").addEventListener("click", () => {
   render(true);
 });
 
+// The former calculation phase was reached after both quantities were found.
+if (state.attempt.phase === "equation" && tasks[activeId()]) {
+  finishAttempt(state.attempt);
+  save();
+}
 render();

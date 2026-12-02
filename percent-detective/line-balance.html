@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#e7eee3">
-  <meta name="description" content="六年级数学小游戏。贴 100%、拼线段、摆天平，同一张关系图换个问法。">
+  <meta name="description" content="六年级数学小游戏。找出单位「1」，跟着线段图算百分数应用题。">
   <title>线段天平 · 百分数侦探社</title>
-  <link rel="stylesheet" href="./line-balance.css?v=2">
-  <script src="./line-balance.js?v=2" defer></script>
+  <link rel="stylesheet" href="./line-balance.css?v=3">
+  <script src="./line-balance.js?v=3" defer></script>
 </head>
 <body>
   <main class="workshop">
@@ -17,58 +17,52 @@
       <span id="progress"></span>
     </nav>
     <header class="mast">
-      <div>
-        <h1>线段天平</h1>
-        <p>贴出 100%，拼出关系，再用天平算一格。</p>
-      </div>
+      <h1>线段天平</h1>
       <nav id="cases" class="cases" aria-label="选一题"></nav>
     </header>
 
     <article class="bench" aria-labelledby="story">
-      <div class="brief">
-        <p id="story" tabindex="-1"></p>
-        <ol id="stages" class="stages" aria-label="操作步骤">
-          <li>贴 100%</li>
-          <li>拼关系</li>
-          <li>摆天平</li>
-          <li>列算式</li>
-        </ol>
-      </div>
+      <p id="story" tabindex="-1"></p>
+      <ol id="stages" class="stages" aria-label="解题步骤">
+        <li>1 找 100%</li>
+        <li>2 看图求数量</li>
+      </ol>
 
       <section class="activity" aria-labelledby="prompt">
         <h2 id="prompt" tabindex="-1"></h2>
+        <figure class="ruler" id="ruler" hidden>
+          <div id="rails" class="rails"></div>
+          <figcaption id="relation"></figcaption>
+        </figure>
+
         <div class="work-controls">
           <div id="actions" class="actions"></div>
           <button class="control hint-button" id="hint-button" type="button" data-action="hint"
             aria-controls="hint" aria-expanded="false">看提示</button>
-          <button class="control reset-button" id="reset-button" type="button" data-action="restart" hidden>重搭</button>
         </div>
         <p id="feedback" class="feedback" role="status"></p>
         <p id="hint" class="hint" hidden></p>
       </section>
 
-      <div class="instruments">
-        <section class="ruler" aria-labelledby="ruler-title">
-          <h2 id="ruler-title">线段尺</h2>
-          <div id="rails" class="rails"></div>
-        </section>
-        <section class="scale" id="scale" aria-labelledby="scale-title" data-live="false">
-          <h2 id="scale-title">等量天平</h2>
-          <div class="scale-art" id="scale-art">
-            <div class="scale-machine" aria-hidden="true">
+      <details class="scale" id="scale" hidden>
+        <summary>看天平图解</summary>
+        <div class="scale-content">
+          <p id="scale-note"></p>
+          <div class="scale-art" aria-hidden="true">
+            <div class="scale-machine">
               <div class="scale-foot"></div>
               <div class="scale-stand"></div>
-              <div class="beam" id="beam" data-tilt="0">
+              <div class="beam">
                 <div class="hanger left"><div class="plate"><div id="left-load" class="load"></div></div></div>
                 <div class="hanger right"><div class="plate"><div id="right-load" class="load"></div></div></div>
               </div>
               <div class="pivot"></div>
             </div>
           </div>
-          <p id="scale-note">线段拼好后，把同一个量的格数和数字放在两边。</p>
-        </section>
-      </div>
-
+          <button class="control" id="scale-split" type="button" data-action="split" aria-controls="scale-equation"></button>
+          <p id="scale-equation" aria-live="polite"></p>
+        </div>
+      </details>
     </article>
     <noscript><p>请启用 JavaScript 后开始游戏。</p></noscript>
   </main>
