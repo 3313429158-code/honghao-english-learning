@@ -6,9 +6,10 @@
   <meta name="description" content="六年级数学闯关，找出百分数应用题里谁是 100%。">
   <meta name="theme-color" content="#e7f3ed">
   <title>百分数侦探社</title>
-  <link rel="stylesheet" href="./game.css">
+  <link rel="stylesheet" href="./game.css?v=student">
   <script src="./questions.js" defer></script>
-  <script src="./game.js" defer></script>
+  <script src="./practice.js?v=student" defer></script>
+  <script src="./game.js?v=student" defer></script>
 </head>
 <body>
   <main class="game">
@@ -21,7 +22,10 @@
         </div>
       </div>
       <div class="tools">
-        <span class="marks" id="marks" aria-live="polite"><span aria-hidden="true">✦</span> 0 / 24</span>
+        <div class="score">
+          <span class="marks" id="marks" aria-live="polite"></span>
+          <span id="independent"></span>
+        </div>
         <button class="outline review" id="review">错题回练 <span id="review-count">0</span></button>
       </div>
     </header>
@@ -38,6 +42,10 @@
           <div id="meter-fill"></div>
         </div>
         <h2 id="stem" tabindex="-1"></h2>
+        <div id="step" class="step" hidden>
+          <p class="step-note" id="step-note"></p>
+          <p class="followup" id="followup" tabindex="-1" hidden></p>
+        </div>
         <div id="options" class="options" role="group" aria-label="选择比较标准"></div>
         <p id="feedback" class="feedback" role="status"></p>
         <div class="actions">

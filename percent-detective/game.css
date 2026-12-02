@@ -91,6 +91,8 @@ button:disabled { cursor: default; }
   white-space: nowrap;
 }
 .marks { background: #ffedc5; color: #744617; border: 1px solid #e5ca8e; font-variant-numeric: tabular-nums; }
+.score { display: grid; justify-items: center; gap: 2px; }
+.score > span:last-child { color: var(--green-dark); font-size: .84rem; font-weight: 760; white-space: nowrap; }
 .marks span { font-size: 1.18rem; color: var(--gold); line-height: 1; }
 .outline { background: var(--cream); color: var(--green-dark); border: 1px solid #a9c6b8; box-shadow: 0 2px 0 #bdd3c8; }
 .outline:hover:not(:disabled) { background: #effaf3; border-color: #659a80; }
@@ -144,6 +146,10 @@ button:disabled { cursor: default; }
 .meter > div { height: 100%; width: 0; border-radius: 30px; background: #64a98a; transition: width .25s ease; }
 h2:focus { outline: none; }
 .question h2 { font-size: clamp(1.24rem, 2.42vw, 1.9rem); letter-spacing: -.015em; line-height: 1.48; margin: 18px 0; overflow-wrap: anywhere; }
+.step { margin: -7px 0 12px; }
+.step-note { color: #24654c; font-size: .92rem; font-weight: 800; margin: 0; }
+.followup { margin: 6px 0 0; padding: 9px 12px; border-radius: 8px; background: #e8f4ec; color: #144b37; font-size: clamp(1rem, 1.7vw, 1.24rem); font-weight: 820; }
+.followup:focus:not(:focus-visible) { outline: none; }
 .options { display: grid; gap: 8px; }
 .option {
   min-height: 55px;

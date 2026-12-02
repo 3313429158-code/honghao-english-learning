@@ -5,13 +5,23 @@ const storageKey = "percent-detective-v1";
 const $ = (id) => document.getElementById(id);
 const percent = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 2 });
 
+function blankAttempt() {
+  return { baseFound: false, lastWrong: -1, assisted: false, hintOpen: false };
+}
+
+function readPractice(saved) {
+  if (!saved || !["review", "replay"].includes(saved.kind) || !Array.isArray(saved.ids)) return null;
+  const ids = [...new Set(saved.ids.filter((id) => Number.isInteger(id) && id >= 0 && id < questions.length))];
+  if (!ids.length || !Number.isInteger(saved.position) || saved.position < 0 || saved.position > ids.length) return null;
+  return { kind: saved.kind, ids, position: saved.position, solved: saved.solved === true };
+}
+
 function loadProgress() {
-  const empty = { round: 0, cursor: [0, 0, 0], records: {} };
+  const empty = { round: 0, cursor: rounds.map(() => 0), records: {}, practice: null, attempt: blankAttempt() };
   try {
     const raw = JSON.parse(localStorage.getItem(storageKey));
-    if (!raw || !Array.isArray(raw.cursor) || typeof raw.records !== "object" || !raw.records) {
-      return empty;
-    }
+    if (!raw || !Array.isArray(raw.cursor) || typeof raw.records !== "object" || !raw.records) return empty;
+
     const round = Number.isInteger(raw.round) && raw.round >= 0 && raw.round < rounds.length ? raw.round : 0;
     const cursor = rounds.map((_, index) => {
       const value = raw.cursor[index];
@@ -22,23 +32,26 @@ function loadProgress() {
       const record = raw.records[index];
       if (record) records[index] = { solved: record.solved === true, revisit: record.revisit === true };
     });
-    return { round, cursor, records };
+    const saved = raw.attempt;
+    const attempt = saved && typeof saved === "object" ? {
+      baseFound: saved.baseFound === true,
+      lastWrong: [0, 1, 2].includes(saved.lastWrong) ? saved.lastWrong : -1,
+      assisted: saved.assisted === true,
+      hintOpen: saved.hintOpen === true
+    } : blankAttempt();
+    return { round, cursor, records, practice: readPractice(raw.practice), attempt };
   } catch {
     return empty;
   }
 }
 
 const progress = loadProgress();
-let practice = null;
-let lastWrong = -1;
-let assisted = false;
-let hintOpen = false;
 
 function save() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(progress));
   } catch {
-    // The current session still works when the browser blocks storage.
+    // Keep the round playable when the browser blocks storage.
   }
 }
 
@@ -52,61 +65,68 @@ function missed() {
 }
 
 function currentId() {
-  return practice ? practice.ids[practice.position] : idsFor(progress.round)[progress.cursor[progress.round]];
+  const { practice, round, cursor } = progress;
+  return practice ? practice.ids[practice.position] : idsFor(round)[cursor[round]];
+}
+
+function questionFor(id) {
+  const variant = progress.practice?.kind === "review";
+  const question = variant ? variants[id] : questions[id];
+  const followup = followups[id]?.[variant ? 1 : 0];
+
+  return { question, followup };
 }
 
 function isSolved(id) {
-  return practice ? practice.solved : progress.records[id]?.solved === true;
-}
-
-function clearAttempt() {
-  lastWrong = -1;
-  assisted = false;
-  hintOpen = false;
+  const { practice, records } = progress;
+  return practice ? practice.solved : records[id]?.solved === true;
 }
 
 function openRound(round, focus) {
-  practice = null;
+  if (!progress.practice && round === progress.round) return;
+  progress.practice = null;
   progress.round = round;
-  clearAttempt();
+  progress.attempt = blankAttempt();
   save();
   render(focus);
 }
 
 function openPractice(kind, ids) {
   if (ids.length === 0) return;
-  practice = { kind, ids, position: 0, solved: false };
-  clearAttempt();
+  progress.practice = { kind, ids, position: 0, solved: false };
+  progress.attempt = blankAttempt();
+  save();
   render(true);
 }
 
 function recordAttempt(id, solved, needsPractice) {
   const before = progress.records[id] ?? { solved: false, revisit: false };
-  const cleanPractice = Boolean(practice) && solved && !assisted;
+  const cleanPractice = Boolean(progress.practice) && solved && !progress.attempt.assisted;
+  const mainCompleted = solved && progress.practice?.kind !== "review";
 
   progress.records[id] = {
-    solved: before.solved || solved,
+    solved: before.solved || mainCompleted,
     revisit: needsPractice || (before.revisit && !cleanPractice)
   };
-  save();
 }
 
 function updateRoute() {
-  const solvedCount = Object.values(progress.records).filter((record) => record.solved).length;
-  $("marks").replaceChildren();
+  const records = Object.values(progress.records);
+  const totalSolved = records.filter((record) => record.solved).length;
+  const independent = records.filter((record) => record.solved && !record.revisit).length;
   const reward = document.createElement("span");
   reward.textContent = "✦";
   reward.setAttribute("aria-hidden", "true");
-  $("marks").append(reward, " " + solvedCount + " / " + questions.length);
-  $("marks").setAttribute("aria-label", "已找对 " + solvedCount + " 道题，共 " + questions.length + " 道");
+  $("marks").replaceChildren(reward, totalSolved + " / " + questions.length + " 已完成");
+  $("independent").textContent = "独立过关 " + independent + " 题";
 
   const reviewCount = missed().length;
   $("review-count").textContent = reviewCount;
-  $("review").disabled = reviewCount === 0 || (practice?.kind === "review" && currentId() !== undefined);
+  $("review").disabled = reviewCount === 0 || (progress.practice?.kind === "review" && currentId() !== undefined);
 
   const buttons = rounds.map((round, index) => {
     const total = idsFor(index).filter((id) => progress.records[id]?.solved).length;
-    const active = !practice && index === progress.round;
+    const active = !progress.practice && index === progress.round;
     const button = document.createElement("button");
     button.className = active ? "round active" : "round";
     if (active) button.setAttribute("aria-current", "step");
@@ -133,13 +153,13 @@ function updateRoute() {
   $("route").replaceChildren(...buttons);
 }
 
-function updateGuide(question, showDiagram = false) {
+function updateGuide(question, showDiagram = false, secondStep = false) {
   $("guide").hidden = showDiagram;
   $("diagram").hidden = !showDiagram;
 
   if (!showDiagram) {
-    $("guide-text").textContent = "先问自己：题目拿谁作比较标准？";
-    $("guide-sub").textContent = "把它当作 100%，再找哪个量和百分数对应。";
+    $("guide-text").textContent = secondStep ? "把题里给出的数量和对应的百分率配起来。" : "先问自己。题目拿谁作比较标准？";
+    $("guide-sub").textContent = secondStep ? "看清问的是增加的部分、变化后的量，还是剩下的部分。" : "把它当作 100%，再找哪个量和百分数对应。";
     return;
   }
 
@@ -156,14 +176,13 @@ function updateGuide(question, showDiagram = false) {
 }
 
 function choiceOrder() {
-  return practice ? [1, 2, 0] : [0, 1, 2];
+  return progress.practice?.kind === "replay" ? [1, 2, 0] : [0, 1, 2];
 }
 
-function showOptions(question, solved) {
+function showOptions(options, correctIndex, solved) {
   $("options").replaceChildren(...choiceOrder().map((optionIndex, position) => {
-    const option = question.options[optionIndex];
-    const correct = solved && optionIndex === question.correct;
-    const wrong = !solved && position === lastWrong;
+    const correct = solved && optionIndex === correctIndex;
+    const wrong = !solved && position === progress.attempt.lastWrong;
     const button = document.createElement("button");
     button.className = "option" + (correct ? " correct" : wrong ? " incorrect" : "");
     button.disabled = solved;
@@ -174,7 +193,7 @@ function showOptions(question, solved) {
     key.setAttribute("aria-hidden", "true");
 
     const label = document.createElement("span");
-    label.textContent = option;
+    label.textContent = options[optionIndex];
     button.append(key, label);
 
     if (correct || wrong) {
@@ -191,11 +210,13 @@ function showOptions(question, solved) {
 }
 
 function updateQuestion(id) {
-  const question = questions[id];
+  const { question, followup } = questionFor(id);
+  const { practice, attempt } = progress;
   const solved = isSolved(id);
   const total = practice ? practice.ids.length : perRound;
   const position = practice ? practice.position : progress.cursor[progress.round];
   const completed = position + Number(solved);
+  const secondStep = Boolean(followup && (attempt.baseFound || solved));
 
   $("scene").textContent = question.scene;
   $("count").textContent = (practice?.kind === "review" ? "回练 " : "第 ") + (position + 1) + " / " + total + " 题";
@@ -203,24 +224,30 @@ function updateQuestion(id) {
   $("meter").setAttribute("aria-valuenow", completed);
   $("meter-fill").style.width = completed / total * 100 + "%";
   $("stem").textContent = question.stem;
+  $("step").hidden = !followup;
+  $("step-note").textContent = secondStep ? "第 2 步 · 上一问的 100% 是" + question.labels[0] : "第 1 步 · 找到 100%";
+  $("followup").hidden = !secondStep;
+  $("followup").textContent = followup?.[0] ?? "";
 
-  showOptions(question, solved);
+  const options = secondStep ? followup[1] : question.options;
+  const correct = secondStep ? followup[2] : question.correct;
+  $("options").setAttribute("aria-label", secondStep ? "选择对应百分率" : "选择比较标准");
+  showOptions(options, correct, solved);
+
   const feedback = $("feedback");
-  feedback.className = "feedback" + (solved ? " good" : lastWrong !== -1 ? " try" : "");
+  feedback.className = "feedback" + (solved ? " good" : attempt.lastWrong !== -1 ? " try" : "");
   if (solved) {
-    feedback.textContent = "找到了！" + question.labels[0] + "是 100%。";
-  } else if (hintOpen) {
-    feedback.textContent = (lastWrong !== -1 ? "再想想。" : "") + question.clue;
-  } else if (lastWrong !== -1) {
-    feedback.textContent = "再选一次。";
+    feedback.textContent = followup ? (attempt.baseFound ? "两步都找对了！" + followup[4] : "这题已完成。") : "找到了！" + question.labels[0] + "是 100%。";
+  } else if (attempt.hintOpen) {
+    feedback.textContent = (attempt.lastWrong !== -1 ? "再试一次。" : "") + (secondStep ? followup[3] : question.clue);
   } else {
-    feedback.textContent = "";
+    feedback.textContent = attempt.lastWrong !== -1 ? "再选一次。" : "";
   }
 
-  $("hint").textContent = solved ? "看线段图" : hintOpen ? "收起提示" : "看提示";
+  $("hint").textContent = solved ? "看线段图" : attempt.hintOpen ? "收起提示" : "看提示";
   $("next").disabled = !solved;
   $("next").textContent = position + 1 === total ? "查看结果" : "下一题";
-  updateGuide(question, solved);
+  updateGuide(question, solved, secondStep);
 }
 
 function addSummaryButton(label, action, primary = false) {
@@ -234,13 +261,13 @@ function addSummaryButton(label, action, primary = false) {
 function finishScreen() {
   const reviewCount = missed().length;
   const completedAll = rounds.every((_, index) => progress.cursor[index] === perRound);
-  const round = progress.round;
+  const { round, practice } = progress;
   const review = practice?.kind === "review";
 
   $("summary-tag").textContent = practice ? review ? "错题回练" : "再玩一轮" : rounds[round].name;
   $("summary-title").textContent = practice ? "这一轮练完了！" : completedAll ? "三关全部完成！" : "这一关破案了！";
   $("summary-text").textContent = reviewCount
-    ? "还有 " + reviewCount + " 道题可以回练。先说出谁是 100%，再自己选一次。"
+    ? "还有 " + reviewCount + " 道题可以回练。试试新情境里的 100% 是谁。"
     : "这一轮的数量关系都找出来了。";
   $("summary-buttons").replaceChildren();
 
@@ -254,6 +281,14 @@ function finishScreen() {
   updateGuide();
 }
 
+function focusQuestion() {
+  if ($("followup").hidden) {
+    $("stem").focus();
+  } else {
+    $("followup").focus();
+  }
+}
+
 function render(focus = false) {
   updateRoute();
   const id = currentId();
@@ -265,7 +300,7 @@ function render(focus = false) {
     if (focus) $("summary-title").focus();
   } else {
     updateQuestion(id);
-    if (focus) $("stem").focus();
+    if (focus) focusQuestion();
   }
 }
 
@@ -273,34 +308,48 @@ function choose(position) {
   const id = currentId();
   if (id === undefined || isSolved(id)) return;
 
-  const correct = choiceOrder()[position] === questions[id].correct;
-  if (correct) {
-    if (practice) practice.solved = true;
-    recordAttempt(id, true, assisted);
-  } else {
-    assisted = true;
-    lastWrong = position;
-    hintOpen = true;
+  const { question, followup } = questionFor(id);
+  const { attempt, practice } = progress;
+  const secondStep = Boolean(followup && attempt.baseFound);
+  const correct = choiceOrder()[position] === (secondStep ? followup[2] : question.correct);
+
+  if (!correct) {
+    attempt.assisted = true;
+    attempt.lastWrong = position;
+    attempt.hintOpen = true;
     recordAttempt(id, false, true);
+  } else if (followup && !secondStep) {
+    attempt.baseFound = true;
+    attempt.lastWrong = -1;
+    attempt.hintOpen = false;
+  } else {
+    if (practice) practice.solved = true;
+    recordAttempt(id, true, attempt.assisted);
   }
 
+  save();
   updateRoute();
   updateQuestion(id);
-  if (!correct) $("options").children[position].focus({ preventScroll: true });
+  if (!correct) {
+    $("options").children[position].focus({ preventScroll: true });
+  } else if (followup && !secondStep) {
+    focusQuestion();
+  }
 }
 
 function advance() {
   const id = currentId();
   if (id === undefined || !isSolved(id)) return;
 
+  const { practice } = progress;
   if (practice) {
     practice.position += 1;
     practice.solved = false;
   } else {
     progress.cursor[progress.round] += 1;
-    save();
   }
-  clearAttempt();
+  progress.attempt = blankAttempt();
+  save();
   render(true);
 }
 
@@ -313,11 +362,13 @@ $("hint").addEventListener("click", () => {
     return;
   }
 
-  hintOpen = !hintOpen;
-  if (hintOpen) {
-    assisted = true;
+  const { attempt } = progress;
+  attempt.hintOpen = !attempt.hintOpen;
+  if (attempt.hintOpen) {
+    attempt.assisted = true;
     recordAttempt(id, false, true);
   }
+  save();
   updateRoute();
   updateQuestion(id);
 });
