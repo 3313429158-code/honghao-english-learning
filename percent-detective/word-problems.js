@@ -141,7 +141,7 @@ function buildMenu() {
     groupEntries.push({ group, details, count });
   }
   element("menu-count").textContent = isSemester
-    ? "9 个单元 · 2 项实践 · " + problems.length + " 道题"
+    ? "9 个单元 · 2 项实践 · 含总复习 · " + problems.length + " 道题"
     : topicNames.length + " 类 · " + problems.length + " 道题";
 }
 

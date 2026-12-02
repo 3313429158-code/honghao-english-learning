@@ -4,14 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#e8f4ed">
-  <meta name="description" content="北师大版六年级上册全册应用题闯关，按九个单元和两项综合实践选练。">
+  <meta name="description" content="北师大版六年级上册全册应用题闯关，按九个单元、两项综合实践和总复习选练。">
   <title>六上全册应用题 · 数学解题本</title>
   <link rel="stylesheet" href="./game.css?v=student">
   <link rel="stylesheet" href="./word-problems.css?v=1">
-  <link rel="stylesheet" href="./semester-problems.css?v=1">
-  <script src="./semester-bank.js?v=1" defer></script>
-  <script src="./semester-visuals.js?v=1" defer></script>
-  <script src="./word-problems.js?v=4" defer></script>
+  <link rel="stylesheet" href="./semester-problems.css?v=2">
+  <script src="./semester-bank.js?v=2" defer></script>
+  <script src="./semester-supplement.js?v=1" defer></script>
+  <script src="./semester-visuals.js?v=2" defer></script>
+  <script src="./word-problems.js?v=5" defer></script>
+  <script src="./semester-coverage.js?v=1" defer></script>
 </head>
 <body class="wp-page sem-page">
   <main class="game">
@@ -31,6 +33,11 @@
       <span class="marks" id="wp-total">已完成 0 题</span>
       <a class="outline wp-jump" href="#wp-menu-title">选单元 ↓</a>
     </header>
+
+    <details class="sem-coverage" id="semester-coverage">
+      <summary>按教材课次查题</summary>
+      <div id="sem-coverage-list" class="sem-coverage-list"></div>
+    </details>
 
     <div class="wp-layout">
       <article class="question wp-card" aria-labelledby="wp-title">
