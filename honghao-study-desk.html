@@ -364,6 +364,7 @@ dialog::backdrop { background: #142a21a6; }
 }
 
 .mastery-foot { margin: 9px 0 0; padding-top: 6px; border-top: 1px solid var(--line); }
+.mastery-foot { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
 </style>
 </head>
 <body>
@@ -677,7 +678,7 @@ function makeSamples() {
   return sampleQuestions.map((question, index) => ({
     ...question, source: '内置试用题', sample: true, note: '', photo: '', photoOnly: false,
     level: 0, due: plusDays(dayKey(), index < 4 ? 0 : 1 + index % 2),
-    created: now, updated: now, history: []
+    created: now, updated: now, history: [], masterySince:dayKey(), masteryLog:[]
   }));
 }
 
@@ -694,7 +695,19 @@ function validQuestion(q) {
   return reasons.includes(q.reason) && isDay(q.due)
     && Number.isInteger(q.level) && q.level >= 0 && q.level <= intervals.length
     && Array.isArray(q.history) && q.history.every(event => event && isDay(event.day)
-      && typeof event.correct === 'boolean' && typeof event.variant === 'boolean');
+      && typeof event.correct === 'boolean' && typeof event.variant === 'boolean')
+    && (q.masteryLog === undefined || (isDay(q.masterySince) && Array.isArray(q.masteryLog)
+      && q.masteryLog.every(entry => entry && isDay(entry.day) && typeof entry.mastered === 'boolean')));
+}
+function withMasteryHistory(q) {
+  if (q.masteryLog) return q;
+  const today = dayKey();
+  const alreadyPracticed = q.history.length > 0 || mastered(q);
+  return {
+    ...q,
+    masterySince:alreadyPracticed ? today : dayKey(new Date(q.created)),
+    masteryLog:mastered(q) ? [{day:today, mastered:true}] : []
+  };
 }
 
 
@@ -709,7 +722,7 @@ function readLocal() {
       || new Set(records.map(q => q.id)).size !== records.length) {
       throw new Error('Invalid local records');
     }
-    return {questions:records, preferences:{...prefs}, error:'', raw};
+    return {questions:records.map(withMasteryHistory), preferences:{...prefs}, error:'', raw};
   } catch {
     return {questions:[], preferences:{...defaultPreferences}, error:'打开浏览器保存的记录失败。你可以导入之前的备份。', raw:undefined};
   }
@@ -767,7 +780,14 @@ function persist(next, {recover = false, prefs = preferences} = {}) {
   return true;
 }
 function updateQuestion(id, fields) {
-  return persist(questions.map(q => q.id === id ? {...q, ...fields, updated:new Date().toISOString()} : q));
+  return persist(questions.map(q => {
+    if (q.id !== id) return q;
+    const changed = {...q, ...fields, updated:new Date().toISOString()};
+    if (mastered(q) !== mastered(changed)) {
+      changed.masteryLog = [...q.masteryLog, {day:dayKey(), mastered:mastered(changed)}];
+    }
+    return changed;
+  }));
 }
 
 function statusTag(q) {
@@ -882,15 +902,22 @@ function comparison(current, previous, unit) {
   const delta = current - previous;
   return delta === 0 ? '与上周持平' : '较上周 ' + (delta > 0 ? '+' : '−') + Math.abs(delta) + ' ' + unit;
 }
+function masteryAt(day) {
+  const existed = questions.filter(q => dayKey(new Date(q.created)) <= day);
+  if (existed.some(q => q.masterySince > day)) return null;
+  const complete = existed.filter(q => q.masteryLog.filter(entry => entry.day <= day).at(-1)?.mastered).length;
+  return {complete, rate:existed.length ? percent(complete,existed.length) : null};
+}
 function statsMarkup() {
   const tally = counts(questions);
-  const {thisWeek} = weeks();
+  const {thisWeek,lastWeek,start} = weeks();
+  const previousMastery = masteryAt(plusDays(start, -1));
   const hasHistory = daysPracticed().size;
   return '<div class="stat-grid">' + [
-    ['layers','累计错题',tally.total,'题', '本周新增 ' + thisWeek.newCount + ' 题'],
-    ['check','已掌握',tally.complete,'题','到期通过 3 次或手动标记'],
+    ['layers','累计错题',tally.total,'题', '本周新增 ' + thisWeek.newCount + ' 题 · ' + comparison(thisWeek.newCount,lastWeek.newCount,'题')],
+    ['check','已掌握',tally.complete,'题',previousMastery ? comparison(tally.complete,previousMastery.complete,'题') : '上周掌握记录尚未建立'],
     ['flame','连续复习',streak(),'天','累计练习 ' + hasHistory + ' 天'],
-    ['target','整体掌握率',tally.total ? percent(tally.complete,tally.total) : '—',tally.total ? '%' : '', '已掌握题数 ÷ 全部错题']
+    ['target','整体掌握率',tally.total ? percent(tally.complete,tally.total) : '—',tally.total ? '%' : '', comparison(tally.total ? percent(tally.complete,tally.total) : null,previousMastery?.rate ?? null,'个百分点')]
   ].map(([symbol,title,value,unit,sub]) => '<article class="stat"><div class="stat-top">' + icon(symbol) + title + '</div><div class="stat-value">' + value + '<small>' + unit + '</small></div><p>' + sub + '</p></article>').join('') + '</div>';
 }
 function weeklyProgress() {
@@ -912,11 +939,13 @@ function weeklyProgress() {
 function masteryPanel(list) {
   const {total,complete,due,strengthen} = counts(list);
   const rate = percent(complete,total);
+  const {thisWeek} = weeks();
   return '<section class="panel mastery-panel">' + heading('掌握进度', 'target')
     + '<div class="mastery-body"><div class="donut" style="--rate:' + rate + '%" role="img" aria-label="' + (total ? '掌握率 ' + rate + '%' : '暂无错题') + '"><div aria-hidden="true"><strong>' + (total ? rate + '%' : '—') + '</strong><small>掌握率</small></div></div>'
     + '<dl><div><dt>全部错题</dt><dd>' + total + ' 题</dd></div><div><dt>已掌握</dt><dd>' + complete + ' 题</dd></div>'
     + '<div><dt>待复习</dt><dd>' + due + ' 题</dd></div><div><dt>需强化</dt><dd>' + strengthen + ' 题</dd></div></dl></div>'
-    + '<div class="panel-subtitle mastery-foot">' + href('本周复习进度与上周对比', 'plan') + '</div></section>';
+    + '<div class="panel-subtitle mastery-foot"><span>本周目标 ' + thisWeek.completed + ' / ' + preferences.weeklyGoal + ' 题</span>'
+    + href('本周进度与上周对比', 'plan') + '</div></section>';
 }
 function advicePanel(list, subject = 'all', showStart = true) {
   const due = sortForReview(list.filter(dueNow));
@@ -1365,7 +1394,7 @@ async function saveEditor(event) {
     const now = new Date().toISOString();
     const saved = current.id ? updateQuestion(current.id, fields) : persist([{
       ...fields, id:globalThis.crypto?.randomUUID?.() || 'q-' + Date.now() + '-' + Math.random().toString(36).slice(2),
-      sample:false, level:0, created:now, updated:now, history:[]
+      sample:false, level:0, created:now, updated:now, history:[], masterySince:dayKey(), masteryLog:[]
     }, ...questions]);
     if (!saved) {
       error.textContent = toast.textContent;
@@ -1423,7 +1452,7 @@ async function importBackup(file) {
     for (const q of data.questions) {
       const existing = merged.get(q.id);
       if (!existing || Date.parse(q.updated) > Date.parse(existing.updated)) {
-        merged.set(q.id, q);
+        merged.set(q.id, withMasteryHistory(q));
         changed++;
       }
     }
