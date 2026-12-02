@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <title>午夜证据档案 · 英语阅读小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="cases.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="mast-inner wrap">
+      <div class="brand"><span class="mark" aria-hidden="true"></span><div><strong>午夜证据档案</strong><small>MIDNIGHT CASE FILES</small></div></div>
+      <div class="header-tools">
+        <button type="button" class="ghost" id="review">待回练 <span id="review-count">0</span></button>
+        <button type="button" class="file-button" id="files">档案柜 <span id="case-count">0/8</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="file" aria-labelledby="file-title">
+      <div class="file-art">
+        <img src="station.webp" alt="" id="scene">
+        <div class="file-heading">
+          <p class="case-code" id="case-code"></p>
+          <h1 id="file-title" tabindex="-1"></h1>
+        </div>
+      </div>
+      <section class="paper" id="paper" aria-label="当前待证结论">
+        <div class="claim-row">
+          <div><p class="label" id="claim-label"></p><h2 class="claim" id="claim" lang="en"></h2></div>
+          <button type="button" class="outline" id="hint" aria-expanded="false" aria-controls="clue">查证提示</button>
+        </div>
+        <p class="clue" id="clue" hidden></p>
+        <div id="result-screen" hidden></div>
+        <div id="reading">
+          <div class="sources-bar"><h2>原始记录</h2><p id="direction"></p></div>
+          <ol id="sources" class="sources" aria-label="可夹起的原文线索"></ol>
+        </div>
+      </section>
+    </section>
+
+    <aside id="dock" class="dock" aria-labelledby="rack-title">
+      <div class="rack">
+        <div><h2 id="rack-title">证据夹</h2><p id="rack-count"></p></div>
+        <div class="clips" id="clips"></div>
+        <button type="button" class="submit" id="submit" disabled>递交证据</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" hidden></p>
+    </aside>
+    <p class="footer" id="storage">办案进度保存在当前浏览器。</p>
+  </main>
+
+  <dialog id="cabinet" class="cabinet" aria-labelledby="cabinet-title">
+    <div class="cabinet-head"><div><h2 id="cabinet-title">档案柜</h2><p>选择一份档案，核实它的三个结论。</p></div><button type="button" class="outline close" id="cabinet-close" aria-label="关闭档案柜">×</button></div>
+    <div class="case-list" id="case-list"></div>
+  </dialog>
+</body>
+</html>
