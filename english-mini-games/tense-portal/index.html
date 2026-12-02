@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071328">
+  <meta name="description" content="拨动时间线，把同一件事改写成过去、现在进行或将来，再接通时态传送门。">
+  <title>时态传送门 · 英语时间线小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="lessons.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="home" href="../"><span aria-hidden="true">‹</span> 英语小游戏</a>
+    <button id="library-button" type="button">任务册 <strong id="progress">0 / 36</strong></button>
+  </header>
+  <main>
+    <section id="chamber" class="chamber" data-point="past" data-solved="no" aria-labelledby="title">
+      <img id="chamber-art" class="chamber-art" src="assets/past.webp" alt="">
+      <div class="veil" aria-hidden="true"></div>
+      <header class="hero">
+        <div>
+          <h1 id="title">时态传送门</h1>
+          <p id="scene-name">足球训练</p>
+        </div>
+        <div class="signal" id="signal"><span aria-hidden="true"></span><strong id="signal-text">待接通</strong></div>
+      </header>
+      <div class="view-caption" aria-live="polite">
+        <span id="phase-en" lang="en">Past</span>
+        <strong id="phase-cn">过去回放</strong>
+      </div>
+      <div class="timeline">
+        <div class="timeline-label">
+          <label for="dial">拨动时间线</label>
+          <span id="time-help">拖动手柄，也可以点下方的时间站。</span>
+        </div>
+        <input type="range" min="0" max="2" step="1" value="0" id="dial" aria-describedby="time-help">
+        <div id="stops" class="stops" aria-label="三座时间站"></div>
+      </div>
+    </section>
+
+    <article class="editor" aria-labelledby="mission-title">
+      <div class="editor-head">
+        <h2 id="mission-title" tabindex="-1">按指令改写</h2>
+        <div class="mission-controls">
+          <span id="counter">1 / 12</span>
+          <button type="button" id="review" hidden>错题回练 <strong id="pending">0</strong></button>
+        </div>
+      </div>
+      <p id="instruction"></p>
+      <p id="context" class="evidence" lang="en" hidden></p>
+      <div id="stamps" class="stamps" aria-label="三个时刻的校准记录" hidden></div>
+      <p class="source"><span id="source-label">原句</span><strong lang="en" id="source"></strong></p>
+
+      <form id="console" autocomplete="off">
+        <div id="response" class="response">
+          <span lang="en" id="subject"></span>
+          <input id="answer" type="text" maxlength="180" aria-label="输入改写后的英文" lang="en" spellcheck="false" autocapitalize="off" autocomplete="off">
+          <span lang="en" id="object"></span>
+        </div>
+        <div class="control-bar">
+          <button id="hint" class="secondary" type="button" aria-expanded="false" aria-controls="hint-card">提示</button>
+          <button id="check" class="primary" type="submit">接通传送门 <span aria-hidden="true">→</span></button>
+          <button id="next" class="primary" type="button" hidden>下一次跳跃 <span aria-hidden="true">→</span></button>
+        </div>
+      </form>
+      <p id="hint-card" class="hint" hidden></p>
+      <p id="feedback" class="feedback" role="status"></p>
+      <p id="verified" class="verified" hidden><strong>已接通</strong> <span id="verified-en" lang="en"></span></p>
+    </article>
+  </main>
+
+  <dialog id="library" aria-labelledby="library-title">
+    <div class="modal-head"><h2 id="library-title">任务册</h2><form method="dialog"><button type="submit">关闭</button></form></div>
+    <p id="library-summary"></p>
+    <div id="level-select"></div>
+    <button type="button" class="secondary" id="library-review">错题回练</button>
+  </dialog>
+</body>
+</html>
