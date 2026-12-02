@@ -1,0 +1,64 @@
+.wp-page {
+  /* 荧光绿 × 绮量紫 */
+  --study-ink: #2e1a43;
+  --study-muted: #564768;
+  --study-canvas: #faf7ff;
+  --study-paper: #fff;
+  --study-subtle: #f7f2fd;
+  --study-lavender: #efe4ff;
+  --study-lavender-strong: #e5d4fc;
+  --study-line: #d9c9ed;
+  --study-control-line: #8a71ac;
+  --study-shadow: #ddd0ee;
+  --study-purple: #5b22a1;
+  --study-purple-dark: #421975;
+  --study-lime: #b2fc06;
+  --study-success-bg: #eff8dc;
+  --study-success: #36531f;
+  --study-success-line: #6a853e;
+  --study-error-bg: #fff0ef;
+  --study-error-chip: #f8dddd;
+  --study-error: #8a2437;
+  --study-error-line: #b86772;
+  --study-hint-bg: #fff3d6;
+  --study-hint: #634316;
+  --study-hint-line: #a37429;
+  --study-series-1: #8a3bec;
+  --study-series-2: #597617;
+  --study-series-3: #156e92;
+  --study-series-1-text: #5b22a1;
+  --study-series-2-text: #3f5513;
+  --study-series-3-text: #145272;
+
+  /* Shared primitives from game.css. */
+  --forest: var(--study-ink);
+  --soft-ink: var(--study-muted);
+  --cream: var(--study-paper);
+  --mist: var(--study-canvas);
+  --light-line: var(--study-line);
+  --green: var(--study-purple);
+  --green-dark: var(--study-purple-dark);
+
+  background-image: radial-gradient(ellipse at 94% 4%, var(--study-lavender), transparent 52%), radial-gradient(#ddceee 1px, transparent 1px);
+}
+
+.wp-page .lens {
+  color: var(--study-lime);
+  background: var(--study-purple);
+  box-shadow: 0 5px 0 var(--study-purple-dark);
+}
+
+.wp-page .marks {
+  color: var(--study-ink);
+  background: var(--study-lime);
+  border-color: var(--study-purple-dark);
+  box-shadow: 0 3px 0 var(--study-purple-dark);
+}
+
+.wp-page .question { box-shadow: 0 5px 0 var(--study-shadow); }
+.wp-page .scene { color: var(--study-purple-dark); background: var(--study-lavender); }
+.wp-page .outline:not([aria-disabled="true"]) { border-color: var(--study-control-line); box-shadow: 0 2px 0 var(--study-shadow); }
+.wp-page .outline:hover:not(:disabled, [aria-disabled="true"]) { background: var(--study-lavender); border-color: var(--study-purple); }
+.wp-page :is(a, button, summary):focus-visible { outline-color: var(--study-purple); }
+.wp-page .footer { color: var(--study-muted); }
+.wp-page kbd { border-color: var(--study-line); background: var(--study-paper); }

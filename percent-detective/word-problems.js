@@ -3,7 +3,7 @@ const stepNames = isSemester ? ["找条件", "想办法", "得结果"] : ["找�
 const storageKey = isSemester ? "six-up-semester-practice-v1" : "percent-detective-word-problems-v1";
 const choiceRevision = 2;
 const byId = Object.fromEntries(problems.map(problem => [problem.id, problem]));
-const chartColors = ["#30845e", "#d19940", "#8aa3b4"];
+const chartColors = ["var(--study-series-1)", "var(--study-series-2)", "var(--study-series-3)"];
 const element = id => document.getElementById("wp-" + id);
 const buttonEntries = new Map();
 const groupEntries = [];

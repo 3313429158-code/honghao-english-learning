@@ -1,4 +1,5 @@
-const seriesColors = ["#36785b", "#bb752d", "#52739a"];
+const seriesColors = ["var(--study-series-1)", "var(--study-series-2)", "var(--study-series-3)"];
+const seriesTextColors = ["var(--study-series-1-text)", "var(--study-series-2-text)", "var(--study-series-3-text)"];
 
 function visualTable(visual) {
   const table = make("table", "sem-table" + (visual.kind === "grid" ? " sem-grid" : ""));
@@ -129,7 +130,7 @@ function visualDualTrend(visual) {
   for (const [seriesIndex, [, measurements]] of visual.series.entries()) {
     const layer = make("div", "");
     layer.style.setProperty("--series", seriesColors[seriesIndex]);
-    layer.style.setProperty("--series-text", ["#215b43", "#834b16", "#34547a"][seriesIndex]);
+    layer.style.setProperty("--series-text", seriesTextColors[seriesIndex]);
     layer.dataset.series = seriesIndex;
     const points = measurements.map((value, index) => [locations[index], 0.69 - 0.51 * (value - min) / (max - min || 1)]);
     for (const [index, [x, y]] of points.entries()) {
