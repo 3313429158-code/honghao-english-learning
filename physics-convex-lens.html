@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>凸透镜成像实验</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f1e6;color:#173f37;font:16px/1.55 "Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:24px}header,nav,.controls,.read{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small{color:#60746a}h1{font-size:clamp(24px,4vw,40px);margin:4px 0}h2{font-size:17px;margin:0}button{border:1px solid #97a99b;background:#fffdf3;color:#23483e;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}button:hover{background:#dfecda}.board{background:#133d38;border-radius:18px;color:#f7efd9;margin-top:14px;overflow:hidden}.board canvas{display:block;width:100%;height:clamp(240px,33vw,365px);touch-action:none}.band{padding:8px 16px;background:#204b44;font-size:14px}.panel{background:#fffdf5;padding:16px;border:1px solid #d9dbcb;border-radius:12px;margin-top:12px}.read{align-items:stretch}.read canvas{width:124px;height:100px;background:#152e2b;border-radius:8px}.read div{align-self:center}.controls{align-items:stretch}.controls fieldset{flex:1 1 185px;margin:0;border:1px solid #d3d7c7;border-radius:9px}.controls label{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:14px}input[type=range]{width:100%;min-width:45px;accent-color:#367463}output{min-width:32px;text-align:right}nav{margin-top:10px}#msg{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}th,td{padding:5px;border-bottom:1px solid #ddd}p{margin:6px 0}@media(max-width:600px){main{padding:12px}.panel{padding:10px}.controls fieldset{flex-basis:45%}}
+</style><main><header><div><small>人教版物理 · 八上第五章 · 第122–123页</small><h1>探究凸透镜成像的规律</h1></div><button id="reset">复位器材</button></header><p>先让三个中心等高，再移动光屏，寻找最清晰的发光字母。</p><section class="board"><canvas id="lab" aria-label="光具座侧视图，可拖动三个器材。也可使用下方滑块。"></canvas><div class="band">拖动器材可调位置和高度 · 刻度单位 cm · 虚线表示反向延长线</div></section>
+<section class="panel read"><canvas id="view" width="248" height="200"></canvas><div><h2 id="mode"></h2><p id="msg"></p><small id="values"></small></div></section>
+<section class="panel"><div class="controls" id="controls"></div><nav><label><input type="checkbox" id="ray"> 显示光路</label><button id="remove"></button><button id="save">记下本次观察</button></nav></section>
+<section class="panel"><h2>试一试不同物距</h2><nav id="presets"></nav></section><section class="panel" id="records" hidden><h2>本次实验记录</h2><table><thead><tr><th>焦距 f</th><th>物距 u</th><th>像距 |v|</th><th>观察结果</th></tr></thead><tbody id="rows"></tbody></table><small>距离单位 cm</small></section></main>
+<script>
+const el=id=>document.getElementById(id),lab=el('lab'),ctx=lab.getContext('2d'),view=el('view').getContext('2d');
+const defaults={a:15,b:50,c:75,ha:0,hb:0,hc:0,f:10};
+let s={...defaults},off=false,drag=null,geo={},snapshot;
+const names={a:'LED 字母 F',b:'凸透镜',c:'白色光屏'},fields={};
+for(const [key,name] of Object.entries(names)){
+ let box=document.createElement('fieldset');box.innerHTML='<legend>'+name+'</legend>';el('controls').append(box);
+ for(const [k,title,min,max] of [[key,'位置',0,100],['h'+key,'高度差',-5,5],...(key==='b'?[['f','焦距',5,15]]:[])]){
+ let label=document.createElement('label');label.innerHTML=title+'<input aria-label="'+name+title+'" type="range" min="'+min+'" max="'+max+'" step="0.5"><output></output>';box.append(label);fields[k]=label.querySelector('input');fields[k].oninput=e=>{s[k]=+e.target.value;draw()};
+ }}
+function optics(){let u=s.b-s.a,v=u===s.f?Infinity:s.f*u/(u-s.f),m=-v/u,d=s.c-s.b;
+ let offset=Number.isFinite(m)?s.hb+m*(s.ha-s.hb)-s.hc:0;
+ let clear=v>0&&Number.isFinite(v)&&Math.abs(d-v)<=0.55, virtual=v<0;
+ let kind=(virtual?'正立':'倒立')+'、'+(Math.abs(m)>1.001?'放大':Math.abs(m)<.999?'缩小':'等大')+'的'+(virtual?'虚像':'实像');
+ return {u,v,m,d,offset,clear,virtual,kind}}
+function draw(){
+ let {width:w,height:h}=lab.getBoundingClientRect(),r=devicePixelRatio||1;
+ lab.width=Math.round(w*r);lab.height=Math.round(h*r);ctx.setTransform(r,0,0,r,0,0);
+ let pad=w<600?22:42,scale=(w-2*pad)/100,axis=h*.46,rail=h*.79,ys=h/34;
+ let X=n=>pad+n*scale,Y=n=>axis-n*ys;geo={X,Y,pad,scale,axis,ys,rail};
+ fields.a.max=s.b-1;fields.b.min=s.a+1;fields.b.max=s.c-1;fields.c.min=s.b+1;
+ for(let k in fields){fields[k].value=s[k];fields[k].nextElementSibling.value=s[k]}
+ fields.c.disabled=fields.hc.disabled=off;
+ let o=optics();snapshot=o;
+ function line(x,y,xx,yy,col,width=1,dash=[]){ctx.beginPath();ctx.strokeStyle=col;ctx.lineWidth=width;ctx.setLineDash(dash);ctx.moveTo(x,y);ctx.lineTo(xx,yy);ctx.stroke();ctx.setLineDash([])}
+ function label(txt,x,y,col='#fbefd0',size=13){ctx.fillStyle=col;ctx.font=size+'px sans-serif';ctx.textAlign='center';ctx.fillText(txt,x,y)}
+ for(let n=0;n<=100;n+=5)line(X(n),20,X(n),rail,'#2c514a');
+ line(pad,Y(s.hb),w-pad,Y(s.hb),'#89aca2',1,[5,5]);
+ for(let n=-2;n<=2;n++)if(n&&s.b+n*s.f>=0&&s.b+n*s.f<=100){let x=X(s.b+n*s.f);ctx.fillStyle='#f4cf83';ctx.fillRect(x-2,Y(s.hb)-2,4,4);label(Math.abs(n)===2?'2F':'F',x,Y(s.hb)+17)}
+ if(el('ray').checked){let tip=s.ha+1.5,mid=s.hb,sl=(mid-tip)/o.u;
+ for(let [y,k] of [[tip,-(tip-mid)/s.f],[mid,sl]]){line(X(s.a),Y(tip),X(s.b),Y(y),'#e8bd62',2);let end=off?100:s.c;line(X(s.b),Y(y),X(end),Y(y+k*(end-s.b)),'#e8bd62',2);
+ if(o.virtual){let end=Math.max(0,s.b+o.v);line(X(s.b),Y(y),X(end),Y(y+k*(end-s.b)),'#98d6d0',1,[4,4])}}}
+ ctx.fillStyle='#bbcbc0';ctx.fillRect(pad,rail,w-2*pad,5);
+ for(let n=0;n<=100;n++){let x=X(n);line(x,rail+5,x,rail+(n%10===0?16:9),'#acc1ae');if(n%10===0)label(n,x,rail+31,'#cbd8be',11)}
+ for(let k of ['a','b','c']){if(k==='c'&&off)continue;let x=X(s[k]),y=Y(s['h'+k]);line(x,y+8,x,rail,'#849b91',4);ctx.fillStyle='#92a89c';ctx.fillRect(x-9,rail-4,18,6);
+ if(k==='b'){ctx.beginPath();ctx.moveTo(x,y-36);ctx.bezierCurveTo(x-17,y-13,x-17,y+13,x,y+36);ctx.bezierCurveTo(x+17,y+13,x+17,y-13,x,y-36);ctx.fillStyle='#a6e0ddbb';ctx.fill();ctx.strokeStyle='#d2ffff';ctx.stroke()}
+ else if(k==='a'){ctx.fillStyle='#f3bb65';ctx.fillRect(x-6,y-14,12,28);label('F',x,y+6,'#613817',16)}
+ else{ctx.fillStyle='#fff7d9';ctx.fillRect(x-4,y-36,8,72)}
+ label(names[k],Math.min(w-35,Math.max(35,x)),Math.max(15,y-45),'#e9ecda',w<600?11:14)}
+ let {v,m,clear,virtual,kind,offset}=o;
+ el('mode').textContent=off?'撤屏观察 · 从光屏一侧看向透镜':'白纸光屏 · 正面观察';
+ let message='';
+ view.clearRect(0,0,248,200);view.fillStyle=off?'#18352f':'#e8e4d0';view.fillRect(0,0,248,200);view.save();
+ if(off&&virtual||!off&&Number.isFinite(v)&&v>0){
+ let factor=off?Math.abs(m):o.d/o.u,delta=off?0:s.hb+(s.hb-s.ha)*o.d/o.u-s.hc;
+ let blur=off?0:Math.min(25,Math.abs(o.d-v)/Math.max(v,1)*40);
+ view.translate(124,100-delta*14);view.scale(off?1:-1,off?1:-1);view.filter='blur('+blur+'px)';view.globalAlpha=off?1:Math.max(.14,1-blur/30);
+ view.fillStyle=off?'#ffd884':'#c07625';view.font='bold '+Math.min(450,Math.max(5,44*factor))+'px sans-serif';view.textAlign='center';view.textBaseline='middle';view.fillText('F',0,0)}
+ view.restore();
+ if(virtual)message=off?kind+'，像与物体在透镜同侧。':'光屏接不到像。撤去光屏，从右侧透过透镜观察。';
+ else if(!Number.isFinite(v))message='物体在焦点上，出射光平行，移动光屏也接不到清晰的像。';
+ else if(off)message='当前可以成实像。放回光屏，移动它来寻找清晰的像。';
+ else if(clear&&Math.abs(offset)>5)message='已接近成像位置，像偏离屏心。试着调节器材高度。';
+ else if(clear)message='光屏上出现清晰的像：'+kind+'。';
+ else message=v+s.b>100?'清晰像的位置超出导轨。试着移动发光体或换镜。':'像还没对清楚，沿导轨移动白色光屏。';
+ el('msg').textContent=message;el('remove').textContent=off?'放回光屏':'撤屏看虚像';
+ el('values').textContent='焦距 '+s.f+' cm　·　物距 '+o.u+' cm'+(off?'':'　·　镜屏距离 '+o.d+' cm');
+ el('save').disabled=!(off&&virtual||!Number.isFinite(v)||!off&&clear&&Math.abs(offset)<=5);
+}
+function point(e){let b=lab.getBoundingClientRect();return [e.clientX-b.left,e.clientY-b.top]}
+lab.onpointerdown=e=>{let [x,y]=point(e);let keys=['a','b',...(off?[]:['c'])].sort((a,b)=>Math.abs(x-geo.X(s[a]))-Math.abs(x-geo.X(s[b])));let k=keys[0];if(Math.abs(x-geo.X(s[k]))>25||y>geo.rail+10)return;drag={k,x,y,start:s[k],height:s['h'+k]};lab.setPointerCapture(e.pointerId)};
+const bound=(v,a,b)=>Math.min(b,Math.max(a,Math.round(v*2)/2));
+lab.onpointermove=e=>{if(!drag)return;let [x,y]=point(e),{k,start,height}=drag;s[k]=bound(start+(x-drag.x)/geo.scale,+fields[k].min,+fields[k].max);s['h'+k]=bound(height+(drag.y-y)/geo.ys,-5,5);draw()};lab.onpointerup=lab.onpointercancel=()=>drag=null;
+el('ray').onchange=draw;el('remove').onclick=()=>{off=!off;draw()};el('reset').onclick=()=>{s={...defaults};off=false;el('ray').checked=false;draw()};
+for(const [name,ratio] of [['物距大于 2f',3],['物距等于 2f',2],['物距在 f 与 2f 之间',1.5],['物体在焦点',1],['物距小于 f',.65]]){let btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{s={...defaults,f:s.f,a:50-Math.round(s.f*ratio*2)/2};off=false;draw()};el('presets').append(btn)}
+el('save').onclick=()=>{let o=snapshot,row=el('rows').insertRow();for(let v of [s.f,o.u,Number.isFinite(o.v)?Math.abs(o.v).toFixed(1):'∞',Number.isFinite(o.v)?o.kind:'出射光平行'])row.insertCell().textContent=v;el('records').hidden=false};
+new ResizeObserver(draw).observe(lab);draw()
+</script></html>
