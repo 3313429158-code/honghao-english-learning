@@ -1,6 +1,6 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#09182c"><title>凸透镜成像 · 宏浩的物理实验室</title><style>
 *{box-sizing:border-box}body{margin:0;background:#eef1f3;color:#182d42;font:16px/1.55 "Microsoft YaHei",Arial,sans-serif}main{max-width:1250px;margin:auto;padding:26px clamp(12px,3vw,38px)}h1{font-size:clamp(25px,3.2vw,39px);margin:3px 0 14px;letter-spacing:-.055em}small{color:#546579}.lab{border-radius:18px;overflow:hidden;background:#0a192f;box-shadow:0 12px 34px #13234925}.labhead,.bar,header,.reading,.tools{display:flex;align-items:center;gap:14px;justify-content:space-between}.labhead{padding:13px 22px;color:#cbd8e8;font-size:14px;border-bottom:1px solid #ffffff19}.gold,.cyan{display:inline-block;width:18px;height:3px;vertical-align:middle;margin:0 5px 2px 10px;border-radius:2px;background:#ffc24d}.cyan{background:#69e5ef}.stage{background:radial-gradient(ellipse at 53% 50%,#233e60 0,#102641 46%,#09172c 82%)}canvas#lab{width:100%;aspect-ratio:1500/495;display:block;touch-action:none}.bar{padding:15px 22px;color:#e5ecf1;background:#102238;border-top:1px solid #ffffff22}.bar p{margin:0;font-size:15px}.bar div{flex:1}.bar strong{font-size:16px}.bar small{display:block;color:#b8c7d6}.bar button{flex-shrink:0}button,select{font:inherit;border-radius:9px;padding:8px 13px;border:1px solid #c8d3db;background:#fff;color:#203950;cursor:pointer}.primary{background:#ffe0a1;color:#32240b;border:1px solid #ffcc69;font-weight:700;padding:10px 18px}.primary:disabled{opacity:.75}.reading{justify-content:flex-start;margin:15px 0;background:#fff;border:1px solid #d6dfe4;border-radius:12px;padding:10px 16px}.reading canvas{width:74px;height:60px;border-radius:4px}.reading p{margin:1px 0;font-size:14px}.reading strong{font-size:14px}.values{font-size:13px;color:#546579}.drawer{background:white;border:1px solid #d6dfe4;border-radius:12px;padding:0 16px}summary{padding:12px 0;cursor:pointer;font-weight:650}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0}fieldset{margin:0;padding:8px 10px;border:1px solid #dae3e7;border-radius:8px;min-width:0}legend{font-weight:600}fieldset label{display:grid;grid-template-columns:45px 1fr 34px;align-items:center;gap:5px;font-size:14px}input[type=range]{width:100%;accent-color:#356e90}output{text-align:right}.tools{justify-content:flex-start;flex-wrap:wrap;margin:8px 0 14px}.tools label{font-size:14px}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible{outline:3px solid #59baca}table{width:100%;border-collapse:collapse;text-align:center;margin:6px 0 14px}th,td{padding:6px;border-bottom:1px solid #d6dfe4}#records{overflow:auto}h3{font-size:15px}.labhead span{white-space:nowrap}@media(max-width:650px){main{padding:16px 8px}.lab{border-radius:12px}.labhead,.bar{padding:9px 12px;gap:6px}.labhead{font-size:11px}.bar strong{font-size:14px}.bar small{font-size:12px}.primary{padding:9px;font-size:13px}.controls{grid-template-columns:1fr}.reading{margin:10px 0}.labhead span:first-child{display:none}.gold,.cyan{margin-left:2px}.stage{padding:12px 0}}
-</style><main><header><div><small>人教版物理　八年级上册 · 第五章</small><h1>探究凸透镜成像的规律</h1></div></header><section class="lab"><div class="labhead"><span>光具座实验</span><div><i class="gold"></i>平行主轴的光线　<i class="cyan"></i>经过光心的光线</div></div><div class="stage"><canvas id="lab" aria-label="可拖动发光体、透镜和光屏，也可展开器材设置用滑块微调"></canvas></div><div class="bar"><div aria-live="polite"><strong id="caption">从发光字母的一点出发</strong><small id="hint">拖动器材自由观察，或分步跟随光线。</small></div><button class="primary" id="step">分步看光路　→</button></div></section>
+</style><main><header><div><small>人教版物理　八年级上册 · 第五章</small><h1>探究凸透镜成像的规律</h1></div></header><section class="lab"><div class="labhead"><span>光具座实验</span><div><i class="gold"></i>上端　<i class="cyan"></i>中横　<span style="color:#ffa5c2">●</span> 下端</div></div><div class="stage"><canvas id="lab" aria-label="可拖动发光体、透镜和光屏，也可展开器材设置用滑块微调"></canvas></div><div class="bar"><div aria-live="polite"><strong id="caption">观察字母 F 怎样成像</strong><small id="hint">主光轴两侧标出了 F 和 2F。点一下，逐点看成像。</small></div><button class="primary" id="step">分步看成像　→</button></div></section>
 <section class="reading"><canvas id="view" width="248" height="200"></canvas><div><strong id="mode"></strong><p id="msg"></p><span id="values" class="values"></span></div></section>
 <details class="drawer"><summary>器材设置与实验记录</summary><div class="tools"><label>物距情形　<select id="preset"><option value="">自由调节</option><option value="3">物距大于 2f</option><option value="2">物距等于 2f</option><option value="1.5">物距在 f 与 2f 之间</option><option value="1">物体在焦点</option><option value=".65">物距小于 f</option></select></label><label><input type="checkbox" id="ray" checked> 显示光路</label></div><div class="controls" id="controls"></div><div class="tools"><button id="remove"></button><button id="save">记下本次观察</button><button id="reset">复位器材</button></div><div id="records" hidden><h3>本次实验记录</h3><table><thead><tr><th>焦距 f</th><th>物距 u</th><th>像距 |v|</th><th>观察结果</th></tr></thead><tbody id="rows"></tbody></table><small>距离单位 cm</small></div></details></main>
 <script>
@@ -27,13 +27,9 @@ function arrow(p,q,t,color){const dx=q[0]-p[0],dy=q[1]-p[1],len=Math.hypot(dx,dy
 function sprite(k,dx=0,dy=0){let a=assets[k];ctx.drawImage(images[k],a.left+dx,a.top+dy)}
 function letter(c,x,y,m,blur=0){c.save();c.translate(x,y);c.scale(m,m);c.filter='blur('+blur+'px)';c.fillStyle='#ffb830';c.beginPath();c.rect(-22,-35,9,70);c.rect(-22,-35,44,9);c.rect(-22,-7,37,9);c.fill();c.restore()}
 function frame(now){scheduled=0;if(!ready)return;const w=Math.round(lab.clientWidth*Math.min(devicePixelRatio||1,2)),h=Math.round(w*495/1500);if(lab.width!==w||lab.height!==h){lab.width=w;lab.height=h}ctx.setTransform(w/1500,0,0,h/495,0,0);ctx.clearRect(0,0,1500,495);
- let {u,v,d,m,focus}=optics(),progress=phase===1||phase===2?Math.min(1,(now-start)/1450):1;
- const z=Y(s.hb),source=[X(s.a),Y(s.ha)-35],lensX=X(s.b),screenX=X(s.c),endX=off?1485:screenX;
- // Place image point on the corresponding corner of the inverted F.
- const realX=lensX+v*13.235,realY=z+m*(source[1]-z),firstLensY=source[1],focalX=lensX+s.f*13.235;
- const cyanSlope=(z-source[1])/(lensX-source[0]),goldSlope=(z-firstLensY)/(focalX-lensX);
- const intersectX=(z-firstLensY)/(goldSlope-cyanSlope)+lensX;
- const screenY=z+(screenX-lensX)*cyanSlope,delta=s.hb+(s.hb-s.ha)*d/u-s.hc;
+ const {u,v,d,m,focus}=optics(),elapsed=Math.max(0,now-start);
+ const progress=phase===0?1:Math.min(1,elapsed/(phase===4?1000:1700));
+ const z=Y(s.hb),lensX=X(s.b),screenX=X(s.c),delta=s.hb+(s.hb-s.ha)*d/u-s.hc;
  const floor=ctx.createLinearGradient(0,403,0,495);floor.addColorStop(0,'#10243d00');floor.addColorStop(1,'#030d19bb');ctx.fillStyle=floor;ctx.fillRect(0,403,1500,92);
  ctx.save();ctx.shadowColor='#000';ctx.shadowBlur=18;ctx.fillStyle='#091222';ctx.fillRect(66,461,1368,6);ctx.restore();sprite('room');
  for(let n=0;n<=100;n++){const x=X(n);path([[x,416],[x,n%10===0?428:n%5===0?423:420]],'#364554',1.2);if(n%10===0){ctx.fillStyle='#24313e';ctx.font='13px Arial';ctx.textAlign='center';ctx.fillText(n,x,439)}}
@@ -41,26 +37,63 @@ function frame(now){scheduled=0;if(!ready)return;const w=Math.round(lab.clientWi
  // A polished glass surface over the rendered lens mount.
  ctx.save();const cx=X(s.b),cy=Y(s.hb);ctx.beginPath();ctx.ellipse(cx,cy,17,68,0,0,2*Math.PI);ctx.clip();
  const optic=ctx.createLinearGradient(cx-18,cy,cx+18,cy);optic.addColorStop(0,'#9be3ff');optic.addColorStop(.14,'#335779');optic.addColorStop(.39,'#183552');optic.addColorStop(.65,'#234669');optic.addColorStop(.82,'#5f95b1');optic.addColorStop(.94,'#aacbd5');optic.addColorStop(1,'#254762');ctx.fillStyle=optic;ctx.fillRect(cx-20,cy-69,40,138);ctx.restore();
- const reveal=phase===0||phase===3;
- ctx.save();ctx.beginPath();ctx.rect(screenX-73,Y(s.hc)-77,146,153);ctx.clip();
- if(!off&&v>0&&isFinite(v)&&reveal){const blur=Math.min(19,Math.abs(d-v)/v*36);const factor=d/u;letter(ctx,screenX,Y(s.hc)-delta*11.5,-factor,blur)}ctx.restore();
- view.fillStyle=off?'#1b304a':'#e1e0d7';view.fillRect(0,0,248,200);
- if(reveal){if(off&&v<0)letter(view,124,100,Math.min(12,m));else if(!off&&v>0&&isFinite(v))letter(view,124,100-delta*14,-d/u,Math.min(25,Math.abs(d-v)/v*36))}
- if($('ray').checked){path([[34,z],[1468,z]],'#bdcee17a',1.4,[8,9]);ctx.font='italic 21px Georgia';ctx.textAlign='center';ctx.fillStyle='#ecf3fb';
- for(const [xx,name] of [[lensX,'O'],[focalX,'F']]){dot(xx,z,3,'#f1f7ff');ctx.fillText(name,xx,z+24)}
- for(let i=0;i<2;i++){let fraction=phase===0||phase===3?1:phase===1?(i===0?progress:0):(i===0?1:progress);if(!fraction)continue;
- const y=i?z:firstLensY,slope=i?cyanSlope:goldSlope,color=i?'#61e4ef':'#ffbf45',mid=[lensX,y],end=[endX,y+(endX-lensX)*slope],segments=[[source,mid],[mid,end]],len=segments.map(([p,q])=>Math.hypot(q[0]-p[0],q[1]-p[1]));let rest=fraction*(len[0]+len[1]);
- for(let j=0;j<2;j++){const [p,q]=segments[j],t=Math.min(1,Math.max(0,rest/len[j]));if(t<=0)break;const cut=[p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t];ctx.save();ctx.shadowColor=color;ctx.shadowBlur=5;path([p,cut],color,3.5);ctx.restore();let at=j===0?(i?.69:.42):(i?.67:.40);if(t>at)arrow(p,q,at,color);if(t<1)dot(...cut,5,color);rest-=len[j]}
- if(v<0&&fraction===1&&Number.isFinite(intersectX)){const ex=Math.max(12,Math.min(lensX,intersectX));path([mid,[ex,y+(ex-lensX)*slope]],color+'99',1.8,[6,7])}}
- dot(...source,4,'#fff1a5');if(reveal&&focus&&!off)dot(screenX,Y(s.hc)-delta*11.5+35*d/u,5,'#ffc34e');
+ const marks=[{x:12,y:-32,color:'#ffc34e'},{x:6,y:-3,color:'#55e3ee'},{x:-18,y:30,color:'#ff9bbd'}];
+ const full=phase===0?1:phase===4?progress:0;
+ function screenLayer(c,ox,oy,scale,halfW,halfH){
+  c.save();c.beginPath();c.rect(ox-halfW,oy-halfH,halfW*2,halfH*2);c.clip();
+  if(!off&&v>0&&isFinite(v)&&full){c.save();c.globalAlpha=full;letter(c,ox,oy-delta*11.5*scale,-d/u*scale,Math.min(24,Math.abs(d-v)/v*38));c.restore()}
+  if(off&&v<0&&full&&c===view){c.save();c.globalAlpha=full;letter(c,ox,oy,Math.min(12,m));c.restore()}
+  if(!off&&focus&&$('ray').checked)marks.forEach((pt,i)=>{
+   if(phase!==0&&phase!==4&&(i+1>phase||i+1===phase&&progress<.99))return;
+   c.beginPath();c.fillStyle=pt.color;c.strokeStyle='#583b45';c.lineWidth=1.5;
+   c.arc(ox-pt.x*d/u*scale,oy-delta*11.5*scale-pt.y*d/u*scale,4.8*scale,0,2*Math.PI);c.fill();c.stroke()});
+  c.restore()
+ }
+ view.fillStyle=off?'#1b304a':'#eee9dc';view.fillRect(0,0,248,200);
+ screenLayer(view,124,100,1.25,124,100);
+ if(!off)screenLayer(ctx,screenX,Y(s.hc),1,73,77);
+ {
+  path([[12,z],[1488,z]],'#cedae292',1.5,[8,8]);
+  // Show all four reference positions even when a physical mark is beyond the rail.
+  const fpx=s.f*13.235, labels=[];
+  for(const [n,name] of [[-2,'2F'],[-1,'F'],[0,'O'],[1,'F'],[2,'2F']]){
+   const physical=lensX+n*fpx,clipped=physical<22||physical>1478,x=Math.max(22,Math.min(1478,physical));
+   if(!clipped){path([[x,z-5],[x,z+8]],'#f4f7fd',2);dot(x,z,2.7,'#fff')}
+   labels.push({x,name:clipped?(physical<22?'← '+name:name+' →'):name,clipped});
+  }
+  if($('ray').checked)marks.forEach((pt,i)=>{
+   if(phase>0&&phase<4&&i>=phase)return;
+   const active=phase===0||phase===4||phase===i+1;
+   const startY=Y(s.ha)+pt.y,source=[X(s.a)+pt.x,startY];
+   const endD=off?(100-s.b):d;
+   // Sample three transmitted rays through different heights of the finite lens.
+   const apertures=[-46,0,46];
+   ctx.save();ctx.globalAlpha=active?(phase===0||phase===4?.78:1):.25;
+   apertures.forEach((ap,j)=>{
+    const frac=phase===i+1?Math.max(0,Math.min(1,(progress-.13*j)/.74)):1;if(!frac)return;
+    const incoming=(z+ap-startY)/u,outgoing=incoming-ap/s.f;
+    const at=dist=>[lensX+dist*13.235-pt.x*dist/u,z+ap+outgoing*dist];
+    const mid=[lensX,z+ap],end=at(endD),segs=[[source,mid],[mid,end]],lens=segs.map(([a,b])=>Math.hypot(b[0]-a[0],b[1]-a[1]));
+    let left=frac*(lens[0]+lens[1]);segs.forEach(([a,b],j2)=>{if(left<=0)return;
+     const t=Math.min(1,left/lens[j2]),stop=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];path([a,stop],pt.color,active?2.6:1.5);
+     const where=.28+.16*((j+i+j2)%3);if(t>where&&active)arrow(a,b,where,pt.color);if(t<1)dot(...stop,3,pt.color);left-=lens[j2]});
+    if(v<0&&frac===1){const ext=Math.max(v,-s.b);path([mid,at(ext)],pt.color+'88',1.4,[5,6])}
+   });dot(...source,5,pt.color);ctx.restore();
+  });
+  // Stagger badges when more than one reference point falls beyond the viewport.
+  const placed=[];for(const label of labels){let row=0;while(placed.some(q=>q.row===row&&Math.abs(q.x-label.x)<52))row++;
+   placed.push({x:label.x,row});const lx=Math.max(29,Math.min(1471,label.x)),ly=33+row*22;
+   if(!label.clipped)path([[lx,ly+7],[lx,z-8]],'#b1c1d64d',1,[3,6]);
+   ctx.font='bold 24px Georgia';ctx.textAlign='center';ctx.lineWidth=4;ctx.strokeStyle='#12263c';ctx.strokeText(label.name,lx,ly);ctx.fillStyle='#f5f8fb';ctx.fillText(label.name,lx,ly)}
  }
  if(progress<1)render();else $('step').disabled=false;
 }
 function guide(next){phase=next;start=performance.now();$('ray').checked=true;
- $('caption').textContent=['从发光字母的一点出发','第一条光线 · 平行主轴入射','第二条光线 · 经过光心','观察两条光线与像的位置'][phase];
- $('hint').textContent=['拖动器材自由观察，或分步跟随光线。','经过凸透镜后，折射光线通过另一侧焦点。','这条光线穿过光心，传播方向保持不变。','移动光屏，比较不同位置的成像效果。'][phase];
- $('step').textContent=['分步看光路　→','看第二条光线　→','观察成像　→','重新演示　↺'][phase];$('step').disabled=phase===1||phase===2;render()}
-$('step').onclick=()=>guide(phase===3?1:phase+1);
+ $('caption').textContent=['观察字母 F 怎样成像','上端发光点 → 第一个像点','中横发光点 → 第二个像点','下端发光点 → 第三个像点','每个发光点都有对应的像点'][phase];
+ const focused=optics().focus&&!off;
+ $('hint').textContent=phase===0?'主光轴两侧标出了 F 和 2F。点一下，逐点看成像。':phase===4?(focused?'白纸上的三个像点与倒 F 重合。整幅像由所有像点组成。':'移动器材，观察光线与光屏的位置关系。'):(focused?'跟随同色箭头，看三条光线怎样在白纸上会聚。':'跟随同色箭头，观察光屏是否处在会聚位置。');
+ $('step').textContent=['分步看成像　→','看中横的光线　→','看下端的光线　→','合成完整倒像　→','重新演示　↺'][phase];$('step').disabled=phase!==0;render()}
+$('step').onclick=()=>guide(phase===4?1:phase+1);
 function point(e){let r=lab.getBoundingClientRect();return [(e.clientX-r.left)/r.width*1500,(e.clientY-r.top)/r.height*495]}
 lab.onpointerdown=e=>{const [x,y]=point(e);const k=['a','b','c'].filter(k=>(k!=='c'||!off)&&y>Y(s['h'+k])-95&&y<413).sort((a,b)=>Math.abs(X(s[a])-x)-Math.abs(X(s[b])-x))[0];if(!k||Math.abs(x-X(s[k]))>(k==='c'?88:58))return;drag={x,y,k,pos:s[k],height:s['h'+k]};lab.setPointerCapture(e.pointerId);lab.style.cursor='grabbing'};
 lab.onpointermove=e=>{if(!drag)return;const [x,y]=point(e),{k}=drag,clamp=(n,min,max)=>Math.min(max,Math.max(min,Math.round(n*2)/2));s[k]=clamp(drag.pos+(x-drag.x)/13.235,+fields[k].min,+fields[k].max);s['h'+k]=clamp(drag.height+(drag.y-y)/11.5,-5,5);$('preset').value='';sync()};lab.onpointerup=lab.onpointercancel=()=>{drag=null;lab.style.cursor='grab'};
