@@ -28,6 +28,11 @@ try {
 
 // Per-volume records from the national textbook catalog, selected for common
 // Shenzhen editions. A login on that platform is required for online reading.
+// The new ninth-grade editions were checked against their covers and contents.
+const revisedMathUpper = {"id": "4f797247-0ec5-4a00-9ad5-9942d4ff32c6", "edition": "北师大版 · 2024审定 · 2026秋", "reader": "https://textbook.synaiv.com/book/4f797247-0ec5-4a00-9ad5-9942d4ff32c6/", "totalPages": 190, "chapter": {"id": "math-9a-quadratic", "title": "第五章 二次函数", "page": 136, "keywords": "抛物线 二次函数的图象 二次函数的应用"}};
+const revisedMathLower = {"id": "math-9b-2027", "previousId": "fafe7c85-616a-4932-94d3-d6287b346e6b", "edition": "北师大版 · 2027春新版", "reader": "https://pan.quark.cn/s/e8b504206da1#/share/docpdf/5b64d3fcf6aa4691acc2981ca725ec3d", "share": "https://pan.quark.cn/s/e8b504206da1", "totalPages": 97, "chapter": {"id": "math-9b-inverse", "title": "第二章 反比例函数", "page": 32, "keywords": "双曲线 反比例函数的图象 反比例函数的应用"}};
+const revisedMathBooks = new Map([revisedMathUpper, revisedMathLower]
+  .map(book => ['textbook-' + book.id, book]));
 const textbookCatalog = [
   ["8376191d-2d32-4c68-aba9-2f6c9dbfdf4a", "math", "数学七年级上册", "七年级", "上册", "北师大版 · 2022课标修订"],
   ["547e13ff-e4c3-4542-b793-2c43dedb77c5", "math", "数学七年级下册", "七年级", "下册", "北师大版 · 2022课标修订"],
@@ -56,6 +61,7 @@ const textbookCatalog = [
   ["8149a882-4108-4888-892a-e1d0ce64d770", "geography", "地理八年级上册", "八年级", "上册", "湘教版 · 2022课标修订"],
   ["661e0653-99ef-4673-b512-a6625fed5ea6", "geography", "地理八年级下册", "八年级", "下册", "湘教版 · 2022课标修订"],
   ["4f797247-0ec5-4a00-9ad5-9942d4ff32c6", "math", "数学九年级上册", "九年级", "上册", "北师大版 · 2022课标修订"],
+  [revisedMathLower.id, "math", "数学九年级下册", "九年级", "下册", revisedMathLower.edition],
   ["fafe7c85-616a-4932-94d3-d6287b346e6b", "math", "数学九年级下册", "九年级", "下册", "北师大版 · 上一版供回查"],
   ["b1a19b7a-5a7f-4d0e-9f9d-b5e59dafc979", "english", "英语九年级上册", "九年级", "上册", "沪教版 · 2022课标修订"],
   ["8a9962e7-f8e6-4f5f-8e2a-df9bf874bf0c", "english", "英语九年级下册", "九年级", "下册", "沪教版 · 上一版供回查"],
@@ -77,25 +83,136 @@ const presetBooks = new Map(textbookCatalog.map(entry => {
     subCatalog: 'tchMaterial',
   }).toString();
   const id = 'textbook-' + resourceId;
+  const revision = revisedMathBooks.get(id);
   return [id, {
-    id, subject, title, grade, term, edition, url: url.href,
-    kind: 'link', pageMode: 'none', page: 1, totalPages: 1000,
-    bookmarks: [], toc: [], updated: '2026-12-03T00:00:00Z',
+    id, subject, title, grade, term, edition: revision?.edition ?? edition,
+    url: revision === revisedMathLower ? revision.reader : url.href,
+    kind: 'link', pageMode: 'none', page: 1, totalPages: revision?.totalPages ?? 1000,
+    bookmarks: [], toc: revision ? [revision.chapter] : [], updated: '2026-12-03T00:00:00Z',
   }];
 }));
 
+const previousMathLower = presetBooks.get('textbook-' + revisedMathLower.previousId);
+presetBooks.delete(previousMathLower.id);
+
+function defaultTextbook(id) {
+  return id === previousMathLower.id ? previousMathLower : presetBooks.get(id);
+}
+
+function currentBookDetails(book) {
+  const id = 'textbook-' + revisedMathUpper.id;
+  if (book?.id !== id || book.edition !== '北师大版 · 2022课标修订') return book;
+  const current = presetBooks.get(id);
+  if (book.url !== current.url) return book;
+  const totalPages = book.totalPages === 1000
+    ? Math.max(current.totalPages, book.page, ...book.bookmarks, ...book.toc.map(chapter => chapter.page))
+    : book.totalPages;
+  const toc = book.toc.length ? book.toc : current.toc.filter(chapter => chapter.page <= totalPages);
+  return {...book, edition: current.edition, totalPages, toc};
+}
+
 function shelfBooks() {
   const books = new Map(presetBooks);
-  for (const book of library) books.set(book.id, book);
+  for (const book of library) books.set(book.id, currentBookDetails(book));
   return [...books.values()];
 }
 
 function findBook(id) {
-  return library.find(book => book.id === id) ?? presetBooks.get(id);
+  return currentBookDetails(library.find(book => book.id === id)) ?? defaultTextbook(id);
 }
 
 function isOfficialTextbook(book) {
-  return book?.kind === 'link' && presetBooks.get(book.id)?.url === book.url;
+  return book?.kind === 'link' && book.id !== 'textbook-' + revisedMathLower.id
+    && defaultTextbook(book.id)?.url === book.url;
+}
+
+// Archived files are matched against the official textbook content IDs.
+const textbookArchiveBase = "https://raw.githubusercontent.com/NBrangerF/China-Textbook-New/e657c463345d8bf7f944059cc09e097addab9dc4/";
+const textbookArchiveFiles = new Map([
+  ["8b9c7052-add4-4744-ab04-69d6c180d5d9", "初中/语文/统编版/语文七年级上册·统编版.pdf"],
+  ["6b3ec445-9f7b-430c-a246-fc1903ca38b2", "初中/语文/统编版/语文七年级下册·统编版.pdf"],
+  ["4f64356a-8df7-4579-9400-e32c9a7f6718", "初中/语文/统编版/语文八年级上册·统编版.pdf"],
+  ["8f907d12-14b5-44ba-b042-0ffbc46e085b", "初中/语文/统编版/语文八年级下册·统编版.pdf"],
+  ["a8b13ab7-7eef-4dc7-a3c7-8009ba65ce11", "初中/语文/统编版/语文九年级上册·统编版.pdf"],
+  ["a45516ee-78ed-46f0-b88b-671174f2a2fe", "初中/语文/统编版/语文九年级下册·统编版.pdf"],
+  ["8fc851b4-28df-4eaa-8e55-08d63dc1fe38", "初中/历史/统编版/历史七年级上册·统编版.pdf"],
+  ["d5b610a4-f7ff-4212-9749-6bebac05ee0f", "初中/历史/统编版/历史七年级下册·统编版.pdf"],
+  ["c1becbb7-300c-4ded-9310-f4444788b998", "初中/历史/统编版/历史八年级上册·统编版.pdf"],
+  ["c91cf483-b7ca-4ab5-a9c8-7e64a90158ac", "初中/历史/统编版/历史八年级下册·统编版.pdf"],
+  ["61a4f9ac-8bc0-437b-bbc2-f2f86d0ae65c", "初中/历史/统编版/历史九年级上册·统编版.pdf"],
+  ["b21d337a-5bd5-4753-a515-013eb789656c", "初中/历史/统编版/历史九年级下册·统编版.pdf"],
+  ["e5618f17-c06e-4c4c-944e-0ee8ced25391", "初中/物理/人教版/物理八年级上册·人教版.pdf"],
+  ["aec6de38-33d2-417a-bbdb-e39154a046a9", "初中/物理/人教版/物理八年级下册·人教版.pdf"],
+  ["ed5f6a59-0cc5-47e9-adc3-0033711700ea", "初中/物理/人教版/物理九年级全一册·人教版.pdf"],
+  ["8c419b19-b3a9-4dbf-a8b4-546b7d337528", "初中/化学/人教版/化学九年级上册·人教版.pdf"],
+  ["1998204c-f017-4f49-9000-0ba0b93d2a4d", "初中/化学/人教版/化学九年级下册·人教版.pdf"],
+  ["405270eb-9f00-4bba-b0f6-da863340625f", "初中/生物学/人教版/生物学七年级上册·人教版.pdf"],
+  ["75de4cf4-9cd3-4e70-8844-cb40ad7c318e", "初中/生物学/人教版/生物学七年级下册·人教版.pdf"],
+  ["5a29010d-b2f0-4bf0-9e05-e311168cd929", "初中/生物学/人教版/生物学八年级上册·人教版.pdf"],
+  ["f4e7eb1c-2a75-4bc5-8fb9-404a108e1b84", "初中/生物学/人教版/生物学八年级下册·人教版.pdf"],
+]);
+const textbookShareFolders = {"math": "https://pan.quark.cn/s/3fdebac28f0a#/list/share/48c794e07f2c41bdaace210722e7519d", "english": "https://pan.quark.cn/s/2c5c77775fa0#/list/share/3905e6548273430898f7bcab43beea50", "geography": "https://pan.quark.cn/s/8f987f516e84#/list/share/9427c0c5d84443698185f98a38f32b5f"};
+const textbookShareFiles = new Map([
+  ["8376191d-2d32-4c68-aba9-2f6c9dbfdf4a", "math", "【北师大版】七年级上册(2024秋版)数学电子课本.pdf"],
+  ["547e13ff-e4c3-4542-b793-2c43dedb77c5", "math", "【北师大版】七年级下册(2025春版)数学电子课本.pdf"],
+  ["85ac3198-7050-441c-a614-493ea53e8d4a", "math", "【北师大版】八年级上册(2025秋版)数学电子课本.pdf"],
+  ["146b5d39-425a-46ee-a645-f62f4a61e1c1", "math", "【北师大版】八年级下册数学电子课本.pdf"],
+  ["13f39e27-05a6-4f55-aa35-09b29500b015", "english", "【沪教版】七年级下册(2025春版)英语电子课本-社学整理.pdf"],
+  ["01fb75fc-776a-43cc-a974-b03d61679125", "english", "【沪教版】八年级上册(2025秋版)英语电子课本.pdf"],
+  ["d9587713-66bd-4f85-806f-cc2fa5619cd3", "english", "【沪教版】八年级下册英语电子课本.pdf"],
+  ["b1a19b7a-5a7f-4d0e-9f9d-b5e59dafc979", "english", "【沪教版】九年级上册英语电子课本.pdf"],
+  ["8a9962e7-f8e6-4f5f-8e2a-df9bf874bf0c", "english", "【沪教版】九年级下册英语电子课本.pdf"],
+  ["454dfc04-1259-20fe-cfa2-108408618de7", "english", "【沪教版】七年级上册(2024秋版)英语电子课本.pdf"],
+  ["d12dd595-2e94-4f79-a0f3-443bef0285fc", "geography", "【湘教版】七年级上册(2024秋版)地理电子课本(1).pdf"],
+  ["1b4deb32-19c1-4b39-b132-caaf343710e5", "geography", "【湘教版】七年级下册(2025春版)地理电子课本.pdf"],
+  ["8149a882-4108-4888-892a-e1d0ce64d770", "geography", "【湘教版】八年级上册(2025秋版)地理电子课本.pdf"],
+  ["661e0653-99ef-4673-b512-a6625fed5ea6", "geography", "【湘教版】八年级下册地理电子课本(1).pdf"],
+].map(([id, subject, filename]) => [id, {url: textbookShareFolders[subject], filename}]));
+
+function textbookSource(book) {
+  if (book.kind !== 'link' || presetBooks.get(book.id)?.url !== book.url) return null;
+  const revision = revisedMathBooks.get(book.id);
+  if (revision === revisedMathUpper) return {
+    reader: revision.reader,
+    label: '在线阅读新版',
+    hint: '第五章 二次函数 · 教材第 129 页。打开后选「图片」翻页，右上角提供 PDF 下载。',
+  };
+  if (revision === revisedMathLower) return {
+    reader: revision.reader,
+    label: '预览新版 PDF',
+    download: revision.share,
+    downloadLabel: '网盘下载 PDF',
+    hint: '第二章 反比例函数 · 教材第 29 页。PDF 共 97 页，下载需按网盘提示操作。',
+  };
+  const resourceId = book.id.slice('textbook-'.length);
+  const archived = textbookArchiveFiles.get(resourceId);
+  if (archived) {
+    const url = textbookArchiveBase + archived.split('/').map(encodeURIComponent).join('/');
+    return {download: url, downloadLabel: '下载 PDF'};
+  }
+  const shared = textbookShareFiles.get(resourceId);
+  return shared ? {
+    download: shared.url,
+    downloadLabel: '网盘下载 PDF',
+    hint: '网盘文件 ' + shared.filename,
+  } : null;
+}
+
+function textbookExternalLink(url, label, primary, download = false) {
+  return '<a class="button ' + (primary ? 'primary' : 'secondary')
+    + '" target="_blank" rel="noopener noreferrer"' + (download ? ' data-pdf-download' : '')
+    + ' href="' + esc(url) + '">' + esc(label) + '</a>';
+}
+
+function textbookLinks(book, source, official) {
+  const online = source?.reader ? textbookExternalLink(source.reader, source.label, true) : '';
+  const pdf = source?.download ? textbookExternalLink(source.download, source.downloadLabel, !online, true) : '';
+  const platform = official ? textbookExternalLink(book.url, '官方阅读', !online && !pdf) : '';
+  return online + pdf + platform;
+}
+
+function textbookSourceHint(source) {
+  return source?.hint ? '<p class="muted">' + esc(source.hint) + '</p>' : '';
 }
 
 const newId = prefix => prefix+crypto.randomUUID().replaceAll('-','');
@@ -188,7 +305,7 @@ function renderBooks() {
   const books = shelfBooks();
   const grades=[...new Set(['七年级','八年级','九年级',...books.map(b=>b.grade)])];
   const list=books.filter(b=>matchesSubject(b,shelfFilter.subject)&&(shelfFilter.grade==='all'||b.grade===shelfFilter.grade));
-  return '<section class="panel">'+heading('按年级查找课本','book')+'<p>已按深圳常用版本预置 '+presetBooks.size+' 册教材。点「官方阅读」打开对应册次，在国家智慧教育平台登录查看。自行导入的 PDF 保存在当前设备。</p><div class="action-row">'+action('批量导入 PDF','add-pdfs','','button primary')+action('添加教材阅读链接','add-book')+'</div><input id="pdf-files" type="file" accept=".pdf,application/pdf" multiple hidden>'
+  return '<section class="panel">'+heading('按年级查找课本','book')+'<p>已按深圳常用版本预置 '+presetBooks.size+' 册教材，可从各册卡片打开 PDF 或阅读页。网盘文件按卡片上的文件名查找。自行导入的 PDF 保存在当前设备。</p><div class="action-row">'+action('批量导入 PDF','add-pdfs','','button primary')+action('添加教材阅读链接','add-book')+'</div><input id="pdf-files" type="file" accept=".pdf,application/pdf" multiple hidden>'
     +'<form id="shelf-search" class="shelf-search"><label>学科<select name="subject">'+options(subjectChoices,shelfFilter.subject)+'</select></label><label>书架年级<select name="grade">'+options([['all','全部年级'],...grades.map(g=>[g,g])],shelfFilter.grade)+'</select></label><label>跨年级查知识点<input name="query" value="'+esc(shelfFilter.query)+'" placeholder="如：三角形中位线"></label><button class="button primary">搜索课本</button></form>'+(shelfFilter.query?'<h3>跨年级章节搜索</h3>'+chapterResults(shelfFilter.query,shelfFilter.subject):'')+'</section>'
     +grades.filter(g=>shelfFilter.grade==='all'||shelfFilter.grade===g).map(g=>'<section class="panel"><h2>'+esc(g)+'书架</h2><div class="book-grid">'+(list.filter(b=>b.grade===g).map(bookCard).join('')||'<p class="empty">待添加教材。可导入 PDF，或添加对应版本的阅读链接。</p>')+'</div></section>').join('')
     +'<section class="panel"><h2>教材来源</h2><div class="action-row"><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://basic.smartedu.cn/tchMaterial">国家中小学智慧教育平台</a><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://jc.pep.com.cn/">人教社电子教材目录</a></div></section>';
@@ -196,13 +313,15 @@ function renderBooks() {
 function bookCard(b) {
   const official = isOfficialTextbook(b);
   const kind = b.kind === 'pdf' ? '本机 PDF' : '阅读链接';
-  const description = official ? '国家智慧教育平台' : kind + ' · 上次第 ' + b.page + ' 页';
-  const button = official
-    ? '<a class="button primary" target="_blank" rel="noopener noreferrer" href="'+esc(b.url)+'">官方阅读</a>'
+  const source = textbookSource(b);
+  const preset = official || source;
+  const description = preset ? textbookSourceHint(source) : '<p class="muted">'+esc(kind+' · 上次第 '+b.page+' 页')+'</p>';
+  const button = preset
+    ? textbookLinks(b, source, official)
     : action('继续阅读','read-book',b.id,'button primary');
-  const details = official ? action('目录与书签','read-book',b.id) : action('编辑资料','edit-book',b.id);
+  const details = preset ? action('目录与书签','read-book',b.id) : action('编辑资料','edit-book',b.id);
   return '<article class="book-card">'+subjectTag(b.subject)+'<h3>'+esc(b.title)+'</h3>'
-    +'<p>'+esc(b.term)+' · '+esc(b.edition)+'</p><p class="muted">'+esc(description)+'</p>'
+    +'<p>'+esc(b.term)+' · '+esc(b.edition)+'</p>'+description
     +'<div class="action-row">'+button+details+'</div></article>';
 }
 function openBookEditor(id='',pending=null) {
@@ -294,13 +413,15 @@ async function showReaderBook(id,p) {
   if(old!==pageNo&&!updateBook(id,{page:pageNo}))return;
   b=findBook(id);readerBook=id;const epoch=++readerEpoch;pdfTask?.cancel();
   const official = isOfficialTextbook(b);
-  const pageTotal = official ? '' : '<span> / '+b.totalPages+'</span>';
-  const linkLabel = official ? '在国家平台阅读' : '打开教材第 '+b.page+' 页';
-  const linkHelp = official
-    ? '进入国家智慧教育平台后登录阅读。上方页码用于在工作台记录位置。'
+  const source = textbookSource(b);
+  const pageTotal = official && !source?.reader ? '' : '<span> / '+b.totalPages+'</span>';
+  const links = source || official ? textbookLinks(b, source, official)
+    : textbookExternalLink(readingURL(b), '打开教材第 '+b.page+' 页', true);
+  const linkHelp = source?.reader ? '在外部阅读器中翻到文件第 '+b.page+' 页。'
+    : official ? '官方阅读需要登录。上方页码可记录阅读位置。'
     : '若原平台需要手动翻页，可在上方记录页码。';
   reader.innerHTML=readerHeader(b.title)+'<p class="muted">'+esc(b.grade+' '+b.term+' · '+b.edition)+' · '+(b.kind==='pdf'?'当前设备 PDF':'阅读链接')+'</p><div class="reader-controls"><button class="button secondary" data-action="turn-book" data-value="-1" '+(b.page===1?'disabled':'')+'>上一页</button><form id="reader-page"><label>文件页码 <input aria-label="文件页码" name="page" type="number" min="1" max="'+b.totalPages+'" value="'+b.page+'"></label>'+pageTotal+'<button class="button secondary">跳页</button></form><button class="button secondary" data-action="turn-book" data-value="1" '+(b.page===b.totalPages?'disabled':'')+'>下一页</button>'+action(b.bookmarks.includes(b.page)?'取消此页书签':'加书签','bookmark',id)+action('放大','zoom-book','1')+action('缩小','zoom-book','-1')+'</div>'
-    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+(b.kind==='pdf'?'<p>正在读取第 '+b.page+' 页…</p>':'<p>点击下方在原平台阅读；关闭外部窗口后，原题仍保留在这里。</p><a class="button primary" target="_blank" rel="noopener noreferrer" href="'+esc(readingURL(b))+'">'+esc(linkLabel)+'</a><p class="muted">'+esc(linkHelp)+'</p>')+'</section></div>'+linkedQuestions(b,b.page);
+    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+(b.kind==='pdf'?'<p>正在读取第 '+b.page+' 页…</p>':textbookSourceHint(source)+'<div class="action-row">'+links+'</div><p class="muted">'+esc(linkHelp)+'</p>')+'</section></div>'+linkedQuestions(b,b.page);
   if(!reader.open)reader.showModal();
   if(b.kind!=='pdf')return;
   try {
