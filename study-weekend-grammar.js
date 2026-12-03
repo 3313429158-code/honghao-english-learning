@@ -149,6 +149,39 @@ function weekendTabs() {
     + esc(t.label) + (t.done ? '<small>已批改</small>' : '') + '</a>').join('') + '</nav>';
 }
 
+function weekendNotebookReview() {
+  const groups = [
+    ['固定搭配', [
+      ['I stayed home ___ of going out. 换成两句怎么说？', 'instead。instead of 后接名词、代词或动词的 -ing 形式，表示“代替……”。instead 单独作副词：I didn’t go out. I stayed home instead.'],
+      ['She can not only sing ___ also dance.', 'but。not only … but also … 意为“不仅……而且……”。前后接同类成分，这里 sing 和 dance 都是动词。'],
+      ['He chose not tea ___ water.', 'but。not A but B 意为“不是 A，而是 B”。注意第一个词写 not。'],
+      ['Can you help me ___ my homework?', 'with。help sb. with sth. 意为“在某事上帮助某人”。也可以说 help with the homework。'],
+      ['They come ___ Shenzhen. 这句话是什么意思？', 'from。come from + 地方，表示“来自……”。主语换成 she，要说 She comes from Shenzhen.'],
+      ['She plays ___ piano and her brother plays ___ football.', 'the；第二空不填。piano 是“钢琴”，play the piano 是“弹钢琴”。常见球类搭配直接说 play football。']
+    ]],
+    ['冠词和时间介词', [
+      ['I saw ___ bird in ___ old tree. ___ bird was singing.', 'a；an；The。第一次提到“一个”用 a 或 an，看后一个词的开头音素。bird 以辅音音素开头，old 以元音音素开头。再提到同一只鸟，用 the 特指。'],
+      ['___ Monday；___ June；___ 2026；___ Monday morning', 'on Monday，in June，in 2026，on Monday morning。具体某一天或某一天的早晨用 on，月份、年份前用 in。'],
+      ['We stayed there ___ two days. 这里说的是哪一天，还是多久？', 'for two days，表示“持续两天”。for 后面接一段时间。']
+    ]],
+    ['连词和句子关系', [
+      ['Tea ___ coffee? / She sings ___ dances. / It was cold, ___ he went out. / It rained, ___ we stayed in.', '依次填 or（选择）、and（并列）、but 或 yet（转折）、so（结果）。先看前后两部分是什么关系。'],
+      ['___ it was cold, he still went out. 换成用 but 的句子怎么说？', 'Although 或 Though，表示“虽然”。也可以说 It was cold, but he still went out. 这两种句式选一种，although / though 引出的让步从句不用再配 but。']
+    ]],
+    ['基数词变序数词', [
+      ['说出 1、2、3 的序数词，再拼出“第三首曲子”。', 'one → first，two → second，three → third。第三首曲子是 the third piece。'],
+      ['把 five、eight、nine、eleven、twelve 变成序数词。', 'five → fifth，twelve → twelfth，注意 ve 变 f 再加 th。eight → eighth，只加 h。nine → ninth，去 e 加 th。eleven → eleventh，直接加 th。'],
+      ['“在她十一岁生日那天”怎么说？her 后面还要加 the 吗？', 'on her eleventh birthday。已有 her 表示“她的”，后面直接接 eleventh birthday。']
+    ]]
+  ];
+  return '<details class="panel wk-passage"' + (weekendTab === 'A' && !weekendRecord(weekendPassages[0]).submitted ? ' open' : '') + '><summary><strong>课前复习 · 宏浩的手写笔记</strong></summary>'
+    + '<p class="wk-word-help">先口答，再点例句核对。复习完往下做 A 篇。</p>'
+    + groups.map(([title, items]) => '<section><h3>' + esc(title) + '</h3>'
+      + items.map(([prompt, answer]) => '<details class="wk-analysis"><summary style="padding:.55rem 0;cursor:pointer">' + esc(prompt)
+        + '</summary><p class="wk-note" style="padding:.35rem 1rem .7rem">' + esc(answer) + '</p></details>').join('') + '</section>').join('')
+    + '</details>';
+}
+
 const weekendTokens = /([A-Za-z]+(?:['’-][A-Za-z]+)*)/g;
 
 function weekendSentences(paragraph) {
@@ -345,7 +378,7 @@ function renderWeekendGrammar() {
       ? '<p role="alert">作业暂时没有加载成功。</p>' + action('重新加载作业','weekend-load')
       : '<p role="status">正在打开周末作业…</p>') + '</section>';
   }
-  const tabs = weekendTabs();
+  const tabs = (weekendTab === 'ERRORS' ? '' : weekendNotebookReview()) + weekendTabs();
   if (weekendTab === 'ERRORS') {
     const completed = weekendPassages.filter(p => weekendRecord(p).submitted);
     const rows = completed.flatMap(p => weekendResults(p));
