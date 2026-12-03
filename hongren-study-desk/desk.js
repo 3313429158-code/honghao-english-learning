@@ -382,6 +382,16 @@ function lessonPanel(title, items, showSubject = false) {
     + '</div></section>';
 }
 
+function textbookPanel(subject) {
+  const items = Object.entries(classroomBooks).filter(([id]) => !subject || id === subject);
+  if (!items.length) return '';
+  return '<section class="panel">' + heading('电子课本', 'book') + '<div class="textbook-list">'
+    + items.map(([id, book]) => '<a class="textbook-entry" href="books/?book=' + id + '">'
+      + '<img src="books/' + id + '-cover.webp" width="50" height="66" alt="">'
+      + '<span><strong>' + esc(book.name) + '</strong><small>' + esc(book.edition) + ' · ' + book.sheets + ' 页</small></span>'
+      + '<span class="read-book">在线阅读 ›</span></a>').join('') + '</div></section>';
+}
+
 function renderHome() {
   const allDue = questions.filter(dueNow);
   const focusDue = sortForReview(allDue.filter(q => matchesSubject(q, homeSubject)));
@@ -397,6 +407,7 @@ function renderHome() {
     + '<div class="action-row hero-actions">' + start + href('查看复习计划', 'plan', 'button secondary') + '</div>'
     + '</div><div class="sketch" aria-hidden="true"><div class="sketch-back"></div><div class="sketch-paper"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="sketch-pencil"></div></div></section>'
     + '<section class="panel">' + heading('学科入口', 'book') + courseEntries() + '</section>'
+    + textbookPanel()
     + lessonPanel('最近在学', recentLessons, true)
     + (sampleCount ? '<p class="sample-caption">当前统计含 ' + sampleCount + ' 道试练题。' + href('管理试练题', 'backup') + '</p>' : '')
     + statsMarkup()
@@ -447,7 +458,8 @@ function renderSubject(subject) {
     + (topicCards.length > 4 ? '<details class="note-box"><summary>更多公式和知识点</summary><div class="knowledge-grid">'
       + topicCards.slice(4).join('') + '</div></details>' : '') + '</section>';
   const subjectLessons = Object.values(lessons).filter(lesson => lesson.subject === subject);
-  return (subjectLessons.length ? lessonPanel('课堂与练习', subjectLessons) : '')
+  return textbookPanel(subject)
+    + (subjectLessons.length ? lessonPanel('课堂与练习', subjectLessons) : '')
     + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
     ['已掌握',count.complete + ' 题'], ['掌握率',count.total ? percent(count.complete,count.total) + '%' : '—']

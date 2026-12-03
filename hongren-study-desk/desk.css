@@ -368,6 +368,14 @@ dialog::backdrop { background: #142a21a6; }
 .lesson-entry:hover { background: #edf4e7; border-color: #abc1a8; }
 .lesson-entry:hover strong { text-decoration: underline; text-underline-offset: 3px; }
 .lesson-entry .muted { font-size: .875rem; }
+.textbook-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(265px,100%), 1fr)); gap: 12px; }
+.textbook-entry { display: flex; align-items: center; gap: 14px; padding: 12px 15px; border: 1px solid var(--line); background: #f7f9f3; border-radius: 10px; }
+.textbook-entry:hover { background: #edf4e7; border-color: #abc1a8; }
+.textbook-entry img { width: 48px; height: 64px; object-fit: contain; flex: none; }
+.textbook-entry strong, .textbook-entry small { display: block; }
+.textbook-entry strong { color: var(--forest); }
+.textbook-entry small { margin-top: 3px; color: var(--muted); font-size: .82rem; }
+.read-book { margin-left: auto; color: var(--green); white-space: nowrap; font-size: .875rem; font-weight: 700; }
 .sample-caption { padding-top: 9px; color: var(--muted); font-size: .875rem; }
 @media (max-width: 960px) and (min-width: 831px) {
   .lesson-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
