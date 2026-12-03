@@ -149,38 +149,72 @@ function weekendTabs() {
     + esc(t.label) + (t.done ? '<small>已批改</small>' : '') + '</a>').join('') + '</nav>';
 }
 
-function weekendNotebookReview() {
-  const groups = [
-    ['固定搭配', [
-      ['I stayed home ___ of going out. 换成两句怎么说？', 'instead。instead of 后接名词、代词或动词的 -ing 形式，表示“代替……”。instead 单独作副词：I didn’t go out. I stayed home instead.'],
-      ['She can not only sing ___ also dance.', 'but。not only … but also … 意为“不仅……而且……”。前后接同类成分，这里 sing 和 dance 都是动词。'],
-      ['He chose not tea ___ water.', 'but。not A but B 意为“不是 A，而是 B”。注意第一个词写 not。'],
-      ['Can you help me ___ my homework?', 'with。help sb. with sth. 意为“在某事上帮助某人”。也可以说 help with the homework。'],
-      ['They come ___ Shenzhen. 这句话是什么意思？', 'from。come from + 地方，表示“来自……”。主语换成 she，要说 She comes from Shenzhen.'],
-      ['She plays ___ piano and her brother plays ___ football.', 'the；第二空不填。piano 是“钢琴”，play the piano 是“弹钢琴”。常见球类搭配直接说 play football。']
-    ]],
-    ['冠词和时间介词', [
-      ['I saw ___ bird in ___ old tree. ___ bird was singing.', 'a；an；The。第一次提到“一个”用 a 或 an，看后一个词的开头音素。bird 以辅音音素开头，old 以元音音素开头。再提到同一只鸟，用 the 特指。'],
-      ['___ Monday；___ June；___ 2026；___ Monday morning', 'on Monday，in June，in 2026，on Monday morning。具体某一天或某一天的早晨用 on，月份、年份前用 in。'],
-      ['We stayed there ___ two days. 这里说的是哪一天，还是多久？', 'for two days，表示“持续两天”。for 后面接一段时间。']
-    ]],
-    ['连词和句子关系', [
-      ['Tea ___ coffee? / She sings ___ dances. / It was cold, ___ he went out. / It rained, ___ we stayed in.', '依次填 or（选择）、and（并列）、but 或 yet（转折）、so（结果）。先看前后两部分是什么关系。'],
-      ['___ it was cold, he still went out. 换成用 but 的句子怎么说？', 'Although 或 Though，表示“虽然”。也可以说 It was cold, but he still went out. 这两种句式选一种，although / though 引出的让步从句不用再配 but。']
-    ]],
-    ['基数词变序数词', [
-      ['说出 1、2、3 的序数词，再拼出“第三首曲子”。', 'one → first，two → second，three → third。第三首曲子是 the third piece。'],
-      ['把 five、eight、nine、eleven、twelve 变成序数词。', 'five → fifth，twelve → twelfth，注意 ve 变 f 再加 th。eight → eighth，只加 h。nine → ninth，去 e 加 th。eleven → eleventh，直接加 th。'],
-      ['“在她十一岁生日那天”怎么说？her 后面还要加 the 吗？', 'on her eleventh birthday。已有 her 表示“她的”，后面直接接 eleventh birthday。']
-    ]]
-  ];
-  return '<details class="panel wk-passage"' + (weekendTab === 'A' && !weekendRecord(weekendPassages[0]).submitted ? ' open' : '') + '><summary><strong>课前复习 · 宏浩的手写笔记</strong></summary>'
-    + '<p class="wk-word-help">先口答，再点例句核对。复习完往下做 A 篇。</p>'
-    + groups.map(([title, items]) => '<section><h3>' + esc(title) + '</h3>'
-      + items.map(([prompt, answer]) => '<details class="wk-analysis"><summary style="padding:.55rem 0;cursor:pointer">' + esc(prompt)
-        + '</summary><p class="wk-note" style="padding:.35rem 1rem .7rem">' + esc(answer) + '</p></details>').join('') + '</section>').join('')
-    + '</details>';
+const notebookQuiz = [
+  ['固定搭配','I stayed home instead ___ going out.','from|of|with',1,'instead of 后接名词、代词或动词的 -ing 形式。instead 也能独立使用：I stayed home instead.'],
+  ['固定搭配','She can not only sing ___ also dance.','and|or|but',2,'not only … but also … 表示“不仅……而且……”，这里连接 sing 和 dance。'],
+  ['固定搭配','我要的是水，不是茶。I want ___ tea but water.','not|no|never',0,'not A but B 表示“不是 A，而是 B”。记得 not 末尾的 t。'],
+  ['固定搭配','Can you help me ___ my homework?','of|with|from',1,'help sb. with sth. 表示“在某事上帮助某人”。'],
+  ['固定搭配','She comes ___ Shenzhen.','from|at|to',0,'come from 表示“来自”。主语是 she，所以用 comes。'],
+  ['固定搭配','She plays ___ piano. Her brother plays ___ football.','the / the|不填 / the|the / 不填',2,'弹钢琴用 play the piano，踢足球用 play football。'],
+  ['冠词和时间介词','I saw ___ bird in ___ old tree. ___ bird was singing.','an / a / The|a / an / The|a / the / An',1,'bird 以辅音音素开头，用 a。old 以元音音素开头，用 an。再次提到同一只鸟，用 the。'],
+  ['冠词和时间介词','___ Monday morning；___ June；___ 2026','on / in / in|in / on / in|on / on / in',0,'具体某天的早晨用 on，月份、年份前用 in。'],
+  ['冠词和时间介词','We stayed there ___ two days.','on|at|for',2,'two days 是一段时间，for two days 表示“持续两天”。'],
+  ['连词','Tea ___ coffee? / She sings ___ dances. / It was cold, ___ he went out. / It rained, ___ we stayed in.','and / or / so / but|or / and / but / so|or / but / and / so',1,'依次是选择、并列、转折、结果。第三句也可以用 yet 表示转折。'],
+  ['连词','哪一句正确表达“虽然天气冷，他还是出门了”？','Although it was cold, but he went out.|It was cold, so he stayed in.|Though it was cold, he still went out.',2,'though 和 although 都表示“虽然”。也可以说 It was cold, but he went out.'],
+  ['序数词','第一、第二、第三依次怎么拼？','first / second / third|one / two / three|first / twoth / threeth',0,'one → first，two → second，three → third。第三首曲子是 the third piece。'],
+  ['序数词','第五、第八、第九、第十二，哪组全部拼对？','fiveth / eighth / ninth / twelfth|fifth / eighth / ninth / twelfth|fifth / eightth / nineth / twelveth',1,'five、twelve 去 ve 加 fth；eight 已有 t，只加 h；nine 去 e 加 th。'],
+  ['序数词','“在她十一岁生日那天”怎么说？','on her eleven birthday|on her the eleventh birthday|on her eleventh birthday',2,'eleven → eleventh。有 her 表示“她的”，直接接 eleventh birthday。']
+];
+const notebookKey = 'honghao-notebook-choice-v1';
+let notebookRound = {ids:notebookQuiz.map((_,i)=>i), picks:{}, graded:false};
+try {
+  const old = JSON.parse(localStorage.getItem(notebookKey));
+  if (old && Array.isArray(old.ids) && old.ids.length && old.picks && typeof old.graded === 'boolean'
+      && old.ids.every(i => Number.isInteger(i) && notebookQuiz[i] && (old.picks[i] === undefined ? !old.graded : [0,1,2].includes(old.picks[i])))) notebookRound = old;
+} catch {}
+function saveNotebook() {
+  try { localStorage.setItem(notebookKey, JSON.stringify(notebookRound)); } catch { notify('当前浏览器无法保存进度，本页仍可继续作答。'); }
 }
+function notebookWrong() {
+  return notebookRound.ids.filter(i=>notebookRound.picks[i] !== notebookQuiz[i][3]);
+}
+function notebookBody() {
+  const {ids,picks,graded} = notebookRound;
+  const wrong = notebookWrong();
+  const filled = ids.filter(i=>picks[i] !== undefined).length;
+  const score = graded ? '<p role="status"><b>答对 ' + (ids.length-wrong.length) + ' / ' + ids.length + ' 题</b> · ' + (wrong.length ? '错题 ' + wrong.map(i=>i+1).join('、') : '全部答对，可以做语法填空了。') + '</p>' : '';
+  return score + ids.map(i=>{
+    const [topic,prompt,choices,key,note] = notebookQuiz[i];
+    return '<fieldset style="margin:.8rem 0;padding:.65rem;border:1px solid var(--line);border-radius:.5rem"><legend><b>第 '+(i+1)+' 题 · '+topic+'</b></legend><p>'+esc(prompt)+'</p>'
+      + choices.split('|').map((option,j)=>'<label style="display:inline-flex;align-items:center;gap:.4rem;padding:.55rem .8rem;cursor:pointer"><input type="radio" style="width:auto" name="wk-choice-'+i+'" data-wk-choice="'+i+'" value="'+j+'" '+(picks[i]===j?'checked ':'')+(graded?'disabled':'')+'> '+String.fromCharCode(65+j)+'. '+esc(option)+'</label>').join('')
+      + (graded?'<p class="wk-note"><b>'+(picks[i]===key?'✓ 答对':'需订正 · 正确答案 '+String.fromCharCode(65+key))+'</b>　'+esc(note)+'</p>':'')+'</fieldset>';
+  }).join('') + '<div class="action-row">'+(graded ? (wrong.length?action('只重练错题','notebook-retry','','button primary'):'') + action('重新做全部 14 题','notebook-all') : '<span id="wk-choice-count">已选 '+filled+' / '+ids.length+' 题</span>'+action('提交复习并批改','notebook-grade','','button primary'))+'</div>';
+}
+function weekendNotebookReview() {
+  return '<details class="panel wk-passage" '+(weekendTab==='A'&&!weekendRecord(weekendPassages[0]).submitted?'open':'')+'><summary><strong>课前复习 · 笔记选择题</strong></summary><p>每题选一项，全部选好后提交，再看解析。</p><div id="wk-choice-body" tabindex="-1">'+notebookBody()+'</div></details>';
+}
+function refreshNotebook() {
+  saveNotebook();
+  const host = view.querySelector('#wk-choice-body');
+  host.innerHTML = notebookBody();
+  host.focus();
+}
+document.addEventListener('change', event=>{
+  const input = event.target.closest?.('input[data-wk-choice]');
+  if (!input || notebookRound.graded) return;
+  notebookRound.picks[input.dataset.wkChoice] = Number(input.value);
+  saveNotebook();
+  view.querySelector('#wk-choice-count').textContent = '已选 '+notebookRound.ids.filter(i=>notebookRound.picks[i]!==undefined).length+' / '+notebookRound.ids.length+' 题';
+});
+Object.assign(handlers,{
+  'notebook-grade':()=>{
+    const missing = notebookRound.ids.find(i=>notebookRound.picks[i]===undefined);
+    if (missing !== undefined) {view.querySelector('[name="wk-choice-'+missing+'"]').focus(); notify('第 '+(missing+1)+' 题还没选。');return;}
+    notebookRound.graded=true;refreshNotebook();
+  },
+  'notebook-retry':()=>{const ids=notebookWrong();if(ids.length){notebookRound={ids,picks:{},graded:false};refreshNotebook();}},
+  'notebook-all':()=>{notebookRound={ids:notebookQuiz.map((_,i)=>i),picks:{},graded:false};refreshNotebook();}
+});
 
 const weekendTokens = /([A-Za-z]+(?:['’-][A-Za-z]+)*)/g;
 
