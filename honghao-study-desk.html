@@ -196,6 +196,19 @@ progress::-moz-progress-bar { background: var(--green); }
 .solution { background: #edf4e7; border-left: 3px solid #689a71; border-radius: 4px 10px 10px 4px; padding: 13px; margin: 12px 0; }
 .solution p + p { margin-top: 5px; }
 .action-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+.vocabulary-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: end; gap: 10px; margin: 14px 0; }
+.vocabulary-results { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 16px 0 10px; }
+.vocabulary-results .action-row { margin-top: 0; }
+.vocabulary-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.vocabulary-table th, .vocabulary-table td { padding: 9px 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.vocabulary-table thead th { background: var(--leaf); color: var(--forest); font-size: .85rem; }
+.vocabulary-table thead th:first-child { width: 4em; }
+.vocabulary-table thead th:nth-child(2) { width: 36%; }
+.vocabulary-table small { display: block; font-weight: 400; color: var(--muted); }
+@media (max-width: 640px) {
+  .vocabulary-search { grid-template-columns: minmax(0, 1fr) auto; }
+  .vocabulary-search label:first-child { grid-column: 1 / -1; }
+}
 .practice-photo { display: block; object-fit: contain; max-height: 460px; border-radius: 9px; border: 1px solid var(--line); margin: 10px 0; }
 details > summary { cursor: pointer; }
 .note-box { margin-top: 14px; }
@@ -640,7 +653,7 @@ const htmlIcon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 const icon = name => '<span data-icon="' + name + '">' + htmlIcon(name) + '</span>';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const pages = {
-  home: '学习首页', review: '错题重练', ...subjectNames, analysis: '错题分析',
+  home: '学习首页', review: '错题重练', ...subjectNames, analysis: '错题分析', 'english-words':'分类单词',
   variants: '举一反三', plan: '复习计划', settings: '学习偏好', backup: '备份与导出', books:'电子课本书架', bank:'八科复习题库'
 };
 const key = 'honghao-study-desk.v1';
@@ -1226,12 +1239,13 @@ function render() {
     home: '错题本与复习进度', review: '先独立作答，再看解析',
     analysis: '按错因和知识点回看练习', variants: '按学科和知识点集中练习',
     plan: '回看今天的任务和下次复习日期', settings:'每周目标、题量和复习节奏',
-    backup: '下载记录，或把记录带到另一台设备'
+    backup: '下载记录，或把记录带到另一台设备', 'english-words':'按学习组或主题查词'
   };
   document.querySelector('#page-subtitle').textContent = subtitles[page] || '错题、知识角与解题步骤';
   const pagesToRender = {
     home:renderHome, review:() => session ? renderPractice() : renderReviewMenu(), analysis:renderAnalysis,
-    variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup, books:renderBooks, bank:renderBank
+    variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup, books:renderBooks, bank:renderBank,
+    'english-words':renderEnglishVocabulary
   };
   const markup = hasSubject(page) ? renderSubject(page) : pagesToRender[page]();
   view.innerHTML = (initialError ? '<p class="panel error" role="alert">' + esc(initialError) + '</p>' : '') + markup;
@@ -1614,7 +1628,7 @@ document.addEventListener('submit', event => {
 window.addEventListener('hashchange', route);
 </script>
 <script src="study-data/textbook-contents.js?v=20261203-contents"></script>
-<script src="study-desk.js?v=20261203-english"></script>
+<script src="study-desk.js?v=20261203-words"></script>
 </body>
 </html>
 

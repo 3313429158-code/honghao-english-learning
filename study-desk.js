@@ -350,11 +350,95 @@ function renderEnglishClassroom() {
     : action(bankBusy ? '正在收录…' : '收录英语课堂题', 'import-pack', 'english', 'button primary');
   return '<section class="panel" aria-label="英语课堂">' + heading('英语课堂', 'book')
     + '<div class="action-row">' + practice + action('英语题库', 'open-english-bank')
+    + href('中考1600词', 'english-words', 'button secondary')
     + (textbook ? action('九上课本', 'read-book', textbook.id) : '')
     + action('全部英语课本', 'open-english-books')
     + '<a class="button secondary" href="grammar-flow-lab/no-hint/" target="_blank" rel="noopener">无提示词填空</a>'
     + '<a class="button secondary" href="grammar-flow-lab/word-forms.html" target="_blank" rel="noopener">词形变化</a>'
     + '</div></section>';
+}
+
+let englishVocabulary = null;
+let vocabularyLoading = false;
+let vocabularyError = false;
+let vocabularyScope = 'group-1';
+let vocabularyQuery = '';
+
+async function loadEnglishVocabulary() {
+  if (vocabularyLoading) return;
+  vocabularyLoading = true;
+  vocabularyError = false;
+  try {
+    const response = await fetch('study-data/english-words.json?v=20261203-words');
+    if (!response.ok) throw new Error('无法读取词库');
+    const {wordsPerGroup, topics, words} = await response.json();
+    if (!Number.isInteger(wordsPerGroup) || wordsPerGroup < 1 || !Array.isArray(topics)
+        || !Array.isArray(words) || !words.length) throw new Error('词库格式不正确');
+    const entries = words.map(([topic, word, pronunciation, meaning, note = ''], index) => ({
+      topic, word, pronunciation, meaning, note,
+      number: index + 1,
+      group: Math.floor(index / wordsPerGroup) + 1
+    }));
+    englishVocabulary = {topics, entries, groups: Math.ceil(words.length / wordsPerGroup)};
+  } catch {
+    vocabularyError = true;
+  } finally {
+    vocabularyLoading = false;
+    if (page === 'english-words') render();
+  }
+}
+
+function selectVocabularyScope(scope) {
+  vocabularyScope = scope;
+  vocabularyQuery = '';
+  render();
+  document.querySelector('#english-vocabulary-scope')?.focus({preventScroll:true});
+}
+
+function renderEnglishVocabulary() {
+  const panel = '<section class="panel">' + heading('中考英语 1600 词', 'book', href('返回英语', 'english'));
+  if (!englishVocabulary) {
+    if (!vocabularyLoading && !vocabularyError) loadEnglishVocabulary();
+    return panel + (vocabularyError
+      ? '<p role="alert">词库暂时未能加载，请重试。</p>' + action('重试', 'retry-english-words')
+      : '<p role="status" class="muted">正在加载词库…</p>') + '</section>';
+  }
+  const {topics, entries, groups} = englishVocabulary;
+  const [mode, id] = vocabularyScope.split('-');
+  const number = Number(id);
+  const byGroup = mode === 'group';
+  const groupLabel = group => '第 ' + String(group).padStart(2, '0') + ' 组';
+  const groupOptions = Array.from({length: groups}, (_, i) => ['group-' + (i + 1), groupLabel(i + 1)]);
+  const topicOptions = topics.map((topic, i) => ['topic-' + (i + 1), topic]);
+  const query = vocabularyQuery.toLowerCase();
+  const selected = entries.filter(entry => {
+    if (query) return [entry.word, entry.meaning, entry.note, topics[entry.topic - 1]]
+      .some(value => value.toLowerCase().includes(query));
+    return (byGroup ? entry.group : entry.topic) === number;
+  });
+  const title = query ? '全词库搜索' : byGroup ? groupLabel(number) : topics[number - 1];
+  const groupControls = byGroup && !query ? '<div class="action-row">'
+    + (number > 1 ? action('上一组', 'english-vocabulary-scope', 'group-' + (number - 1)) : '')
+    + (number < groups ? action('下一组', 'english-vocabulary-scope', 'group-' + (number + 1)) : '')
+    + '</div>' : '';
+  const controls = query ? action('清除搜索', 'english-vocabulary-scope', vocabularyScope) : groupControls;
+  const rows = selected.map(entry => '<tr><td>' + entry.number + '</td>'
+    + '<th scope="row"><span lang="en">' + esc(entry.word) + '</span><small>/' + esc(entry.pronunciation) + '/</small></th>'
+    + '<td>' + esc(entry.meaning) + (entry.note ? '<small>' + esc(entry.note) + '</small>' : '')
+    + '<small>' + (byGroup && !query ? '' : groupLabel(entry.group) + ' · ')
+    + esc(topics[entry.topic - 1]) + '</small></td></tr>').join('');
+  return panel + '<form id="english-vocabulary-search" class="vocabulary-search">'
+    + '<label>按组或主题浏览<select id="english-vocabulary-scope">'
+    + '<optgroup label="学习组">' + options(groupOptions, vocabularyScope) + '</optgroup>'
+    + '<optgroup label="主题">' + options(topicOptions, vocabularyScope) + '</optgroup></select></label>'
+    + '<label>搜索全部词汇<input type="search" name="query" maxlength="80" placeholder="英文、中文或词形" value="' + esc(vocabularyQuery) + '"></label>'
+    + '<button class="button primary" type="submit">搜索</button></form>'
+    + '<div class="vocabulary-results"><p role="status">' + esc(title) + ' · ' + selected.length + ' 词</p>' + controls + '</div>'
+    + (rows ? '<table class="vocabulary-table" aria-label="词汇列表"><thead><tr>'
+      + '<th scope="col">序号</th><th scope="col">单词与音标</th><th scope="col">释义与词形</th>'
+      + '</tr></thead><tbody>' + rows + '</tbody></table>'
+      : '<p class="empty">没有找到匹配的词。可以换一个关键词。</p>')
+    + '</section>';
 }
 
 function saveLibrary(next) {const previous=library;library=next;if(!persist(questions)){library=previous;return false;}return true;}
@@ -553,6 +637,8 @@ Object.assign(handlers,{
   'practice-english':()=>pickRound(sortForReview(englishClassroomQuestions())),
   'open-english-bank':()=>{Object.assign(bankFilter,{subject:'english',topic:'',query:''});location.hash='bank';},
   'open-english-books':()=>{Object.assign(shelfFilter,{subject:'english',grade:'all',query:''});location.hash='books';},
+  'retry-english-words':()=>{loadEnglishVocabulary();render();},
+  'english-vocabulary-scope':(_,scope)=>selectVocabularyScope(scope),
   'choose-pack':(_,s)=>{const input=document.querySelector('#study-pack-file');input.dataset.subject=s;input.click();},
   'lookup-book':(_,id)=>lookupBook(id),
   'add-pdfs':()=>document.querySelector('#pdf-files').click(),
@@ -570,6 +656,12 @@ Object.assign(handlers,{
 });
 document.addEventListener('submit',event=>{
   const f=event.target;
+  if(f.id==='english-vocabulary-search'){
+    event.preventDefault();
+    vocabularyQuery=f.elements.query.value.trim();
+    render();
+    document.querySelector('#english-vocabulary-search input[name="query"]')?.focus({preventScroll:true});
+  }
   if(f.id==='bank-search'){event.preventDefault();const v=new FormData(f);Object.assign(bankFilter,{subject:v.get('subject'),topic:v.get('topic'),query:v.get('query').trim()});render();}
   if(f.id==='shelf-search'){event.preventDefault();const v=new FormData(f);Object.assign(shelfFilter,{subject:v.get('subject'),grade:v.get('grade'),query:v.get('query').trim()});render();}
   if(f.id==='reader-search'){event.preventDefault();showBookSearch(f.elements.query.value.trim());}
@@ -578,6 +670,7 @@ document.addEventListener('submit',event=>{
 });
 document.addEventListener('change',event=>{
   const t=event.target;
+  if(t.id==='english-vocabulary-scope')selectVocabularyScope(t.value);
   if(t.id==='study-pack-file'&&t.files[0]){const file=t.files[0],subject=t.dataset.subject;t.value='';if(file.size>9*1024*1024){notify('请选择 9 MB 以内的题包。',true);return;}file.text().then(text=>{const r=importStudyPack(JSON.parse(text),subject);render();notify('新增 '+r.added+' 题，跳过已收录 '+r.skipped+' 题。');}).catch(e=>notify('导入失败：'+e.message,true));}
   if(t.id==='pdf-files'&&t.files.length){const files=[...t.files];t.value='';notify('正在保存教材，请稍候…');importPDFs(files).catch(e=>notify(e.message,true));}
   if(t.id==='reader-toc'&&t.value)showReaderBook(readerBook,Number(t.value));
