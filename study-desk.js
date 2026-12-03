@@ -465,6 +465,7 @@ function renderOnlineBookPage(book, pages, target, epoch, links) {
   image.alt = book.title + ' 第 ' + book.page + ' 页';
   image.style.width = readerZoom * 100 + '%';
   image.decoding = 'async';
+  image.referrerPolicy = 'no-referrer';
   target.setAttribute('aria-busy', 'true');
   image.addEventListener('load', () => {
     if (epoch !== readerEpoch) return;
