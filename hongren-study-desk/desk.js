@@ -452,8 +452,9 @@ function englishClassPanel() {
   const counts = paperErrorCounts();
   return '<section class="panel english-class">'+heading('Unit 5 好卷 · 随堂练习','book')
     + '<div class="lesson-grid">'
-    + '<a class="lesson-entry" href="unit5-paper/?paper=A"><strong>A 卷 · 能力评价 →</strong><span class="muted">14 道大题，做完一大题即可提交</span></a>'
-    + '<a class="lesson-entry" href="unit5-paper/?paper=B"><strong>B 卷 · 素养培优 →</strong><span class="muted">12 道大题，按卷面顺序边讲边练</span></a>'
+    + '<a class="lesson-entry" href="unit5-paper/?view=grammar"><strong>先复习第五单元语法 →</strong><span class="muted">词形、课本原句与作文句型</span></a>'
+    + '<a class="lesson-entry" href="unit5-paper/?paper=A&amp;section=1"><strong>A 卷 · 能力评价 →</strong><span class="muted">14 道大题，做完一大题即可提交</span></a>'
+    + '<a class="lesson-entry" href="unit5-paper/?paper=B&amp;section=1"><strong>B 卷 · 素养培优 →</strong><span class="muted">12 道大题，按卷面顺序边讲边练</span></a>'
     + '<a class="lesson-entry" href="unit5-paper/?view=errors"><strong>试卷错题归纳 →</strong><span class="muted" data-paper-count>待巩固 '+counts.wrong+' 项 · 待老师确认 '+counts.check+' 项</span></a>'
     + '<a class="lesson-entry" href="unit5-paper/?view=vocab"><strong>英语生词本 →</strong><span class="muted">查看标黄的单词、中文释义和试卷原句</span></a>'
     + '</div></section>';
@@ -467,7 +468,7 @@ function renderHome() {
   const summary = tonight ? '今晚一起做英语第五单元好卷。每做完一大题，就提交核对，再讲错题。' : allDue.length
     ? '今天有 ' + allDue.length + ' 道题到期，可以先自己重做一遍。'
     : '这周先练百分数化分数，再用线段图找出单位「1」。';
-  const start = tonight ? '<a class="button primary" href="unit5-paper/?paper=A">开始第五单元 A 卷 →</a>' : allDue.length
+  const start = tonight ? '<a class="button primary" href="unit5-paper/?view=grammar">先复习第五单元语法 →</a>' : allDue.length
     ? action(icon('play') + '开始今日重练', 'today', 'all', 'button primary')
     : lessonLink(lessons.detective, 'button primary', icon('play') + '练习百分数');
   return '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'

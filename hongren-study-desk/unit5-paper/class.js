@@ -84,7 +84,8 @@ function pushURL(replace = false) {
   const url = new URL(location.href);
   url.search = '';
   url.hash = '';
-  if (view === 'vocab') url.searchParams.set('view', 'vocab');
+  if (view === 'grammar') url.searchParams.set('view','grammar');
+  else if (view === 'vocab') url.searchParams.set('view', 'vocab');
   else if (view === 'errors') {
     url.searchParams.set('view', 'errors');
     if (filter !== 'wrong') url.searchParams.set('filter', filter);
@@ -100,7 +101,7 @@ function readRoute() {
   const p = new URLSearchParams(location.search);
   paper = p.get('paper') === 'B' ? 'B' : 'A';
   section = papers[paper][Number(p.get('section') || 1) - 1] || papers[paper][0];
-  view = ['errors', 'vocab'].includes(p.get('view')) ? p.get('view') : 'paper';
+  view = ['grammar','errors','vocab'].includes(p.get('view')) ? p.get('view') : p.has('section') || p.has('items') ? 'paper' : 'grammar';
   filter = ['wrong', 'check', 'fixed'].includes(p.get('filter')) ? p.get('filter') : 'wrong';
   subset = p.has('items')
     ? [
@@ -156,7 +157,7 @@ function errors(next = 'wrong') {
 }
 function drawBar() {
   const n = allEntries().filter(({ r }) => bucket(r) === 'wrong').length;
-  bar.innerHTML =
+  bar.innerHTML = '<button data-grammar aria-pressed="'+(view==='grammar')+'">考前语法复习</button>' +
     ['A', 'B']
       .map(
         (code) =>
@@ -622,9 +623,14 @@ function drawErrors() {
         '</p>') +
     '</section>';
 }
+let reviewMarkup;
 function render() {
   drawBar();
-  if (view === 'vocab') {
+  if (view === 'grammar') {
+    app.innerHTML=reviewMarkup;
+    Ink.setSection('G5');
+    for (const el of app.querySelectorAll('.review-en')) el.innerHTML=Ink.text(el.textContent);
+  } else if (view === 'vocab') {
     app.innerHTML = Ink.notebook();
   } else if (view === 'errors') drawErrors();
   else drawPaper();
@@ -696,6 +702,7 @@ document.addEventListener('click', (e) => {
     render();
     return;
   }
+  if ('grammar' in d) {view='grammar';pushURL();render();window.scrollTo(0,0);return;}
   if ('vocab' in d) {
     view = 'vocab';
     pushURL();
@@ -809,6 +816,7 @@ Promise.all([
     return r.json();
   }),
   Ink.init(),
+  fetch('review.html').then(r=>{if(!r.ok)throw Error();return r.text();}).then(html=>reviewMarkup=html),
 ])
   .then(([data]) => {
     papers = data;

@@ -224,6 +224,7 @@ const Ink = (() => {
     return r;
   }
   function sourceName(sec) {
+    if(sec==='G5')return 'Unit 5 考前语法复习';
     if (/^U[1-6]$/.test(sec)) return '课本 Unit ' + sec.slice(1);
     const roman = [
       '一',
@@ -244,7 +245,7 @@ const Ink = (() => {
     return sec[0] + ' 卷 · 第' + (roman[Number(sec.slice(1)) - 1] || sec.slice(1)) + '大题';
   }
   const href = (s) =>
-    /^U[1-6]$/.test(s)
+    s === "G5" ? "?view=grammar" : /^U[1-6]$/.test(s)
       ? '../word-post/?unit=' + s.slice(1) + '&mode=list'
       : '?paper=' + s[0] + '&section=' + Number(s.slice(1));
   function notebook() {
