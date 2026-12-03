@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#204438">
   <meta name="description" content="宏浩的初三八科错题与复习工作台">
   <title>宏浩的学习工作台</title>
+  <link rel="stylesheet" href="study-desk.css?v=20261203">
   <style>
 :root {
   color-scheme: light;
@@ -378,6 +379,8 @@ dialog::backdrop { background: #142a21a6; }
       <div class="nav-group">
         <p class="nav-label">今天</p>
         <a href="#home" data-page="home"><span data-icon="home"></span>学习首页</a>
+        <a href="#books" data-page="books"><span data-icon="book"></span>电子课本</a>
+        <a href="#bank" data-page="bank"><span data-icon="layers"></span>八科题库</a>
         <a href="#review" data-page="review"><span data-icon="rotate"></span>错题重练<span class="nav-count" id="nav-count"></span></a>
       </div>
       <div class="nav-group subject-nav" id="subject-nav" aria-label="八个学科"></div>
@@ -638,7 +641,7 @@ const icon = name => '<span data-icon="' + name + '">' + htmlIcon(name) + '</spa
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const pages = {
   home: '学习首页', review: '错题重练', ...subjectNames, analysis: '错题分析',
-  variants: '举一反三', plan: '复习计划', settings: '学习偏好', backup: '备份与导出'
+  variants: '举一反三', plan: '复习计划', settings: '学习偏好', backup: '备份与导出', books:'电子课本书架', bank:'八科复习题库'
 };
 const key = 'honghao-study-desk.v1';
 const dateFormatter = new Intl.DateTimeFormat('en-CA', {timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'});
@@ -684,6 +687,10 @@ function makeSamples() {
 
 function validQuestion(q) {
   if (!q || !textField(q.id, 80) || !/^[a-zA-Z0-9_-]+$/.test(q.id) || !hasSubject(q.subject)) return false;
+  if (q.textbook !== undefined && (!q.textbook || !textField(q.textbook.bookId,80) || !/^[a-zA-Z0-9_-]+$/.test(q.textbook.bookId) || !Number.isInteger(q.textbook.page) || q.textbook.page<1 || q.textbook.page>10000)) return false;
+  if (q.figures !== undefined && (!Array.isArray(q.figures) || q.figures.length>10)) return false;
+  if (q.classroom !== undefined && typeof q.classroom !== 'boolean') return false;
+  if (q.originalNumber !== undefined && !textField(q.originalNumber,80)) return false;
   const limits = {topic:42, source:80, question:2500, answer:300, explanation:4000, note:2000, photo:360000};
   if (!Object.entries(limits).every(([name, limit]) => textField(q[name], limit))) return false;
   if (!q.topic.trim() || typeof q.sample !== 'boolean' || typeof q.photoOnly !== 'boolean') return false;
@@ -767,7 +774,7 @@ function persist(next, {recover = false, prefs = preferences} = {}) {
       notify('另一个标签页修改了记录。请先刷新本页，再继续。', true);
       return false;
     }
-    const serialized = JSON.stringify({questions:next, preferences:prefs});
+    const serialized = JSON.stringify({questions:next, preferences:prefs, library, drafts});
     localStorage.setItem(key, serialized);
     storedData = serialized;
   } catch {
@@ -791,6 +798,7 @@ function updateQuestion(id, fields) {
 }
 
 function statusTag(q) {
+  if (q.classroom && !q.history.length && !mastered(q)) return '<span class="status-tag due">待巩固</span>';
   const status = mastered(q) ? '<span class="status-tag complete">已掌握</span>'
     : needsWork(q) ? '<span class="status-tag reinforce">需强化</span>' : '';
   return status + (dueNow(q) ? '<span class="status-tag due">待复习</span>'
@@ -914,7 +922,7 @@ function statsMarkup() {
   const previousMastery = masteryAt(plusDays(start, -1));
   const hasHistory = daysPracticed().size;
   return '<div class="stat-grid">' + [
-    ['layers','累计错题',tally.total,'题', '本周新增 ' + thisWeek.newCount + ' 题 · ' + comparison(thisWeek.newCount,lastWeek.newCount,'题')],
+    ['layers','累计题目',tally.total,'题', '本周新增 ' + thisWeek.newCount + ' 题 · ' + comparison(thisWeek.newCount,lastWeek.newCount,'题')],
     ['check','已掌握',tally.complete,'题',previousMastery ? comparison(tally.complete,previousMastery.complete,'题') : '上周掌握记录尚未建立'],
     ['flame','连续复习',streak(),'天','累计练习 ' + hasHistory + ' 天'],
     ['target','整体掌握率',tally.total ? percent(tally.complete,tally.total) : '—',tally.total ? '%' : '', comparison(tally.total ? percent(tally.complete,tally.total) : null,previousMastery?.rate ?? null,'个百分点')]
@@ -942,7 +950,7 @@ function masteryPanel(list) {
   const {thisWeek} = weeks();
   return '<section class="panel mastery-panel">' + heading('掌握进度', 'target')
     + '<div class="mastery-body"><div class="donut" style="--rate:' + rate + '%" role="img" aria-label="' + (total ? '掌握率 ' + rate + '%' : '暂无错题') + '"><div aria-hidden="true"><strong>' + (total ? rate + '%' : '—') + '</strong><small>掌握率</small></div></div>'
-    + '<dl><div><dt>全部错题</dt><dd>' + total + ' 题</dd></div><div><dt>已掌握</dt><dd>' + complete + ' 题</dd></div>'
+    + '<dl><div><dt>全部题目</dt><dd>' + total + ' 题</dd></div><div><dt>已掌握</dt><dd>' + complete + ' 题</dd></div>'
     + '<div><dt>待复习</dt><dd>' + due + ' 题</dd></div><div><dt>需强化</dt><dd>' + strengthen + ' 题</dd></div></dl></div>'
     + '<div class="panel-subtitle mastery-foot"><span>本周目标 ' + thisWeek.completed + ' / ' + preferences.weeklyGoal + ' 题</span>'
     + href('本周进度与上周对比', 'plan') + '</div></section>';
@@ -965,22 +973,22 @@ function courseEntries() {
   return '<div class="course-grid">' + Object.entries(courses).map(([subject, [name, symbol]]) => {
     const {total,complete,due} = counts(questions.filter(q => q.subject === subject));
     return '<a class="subject-entry ' + subject + '" href="#' + subject + '"><span class="symbol" aria-hidden="true">' + symbol
-      + '</span><span><strong>' + name + '</strong><small>' + total + ' 道错题 · ' + due + ' 道待练</small><small>'
+      + '</span><span><strong>' + name + '</strong><small>' + total + ' 道题 · ' + due + ' 道待练</small><small>'
       + (total ? '掌握率 ' + percent(complete,total) + '%' : '暂无统计') + '</small></span></a>';
   }).join('') + '</div>';
 }
 function renderHome() {
   const allDue = questions.filter(dueNow);
   const focusDue = sortForReview(allDue.filter(q => matchesSubject(q, homeSubject)));
-  const summary = allDue.length ? '今天有 ' + allDue.length + ' 道错题到期，先自己重做一遍。' : '今天没有到期题。你也可以回顾一个知识点。';
+  const summary = allDue.length ? '今天有 ' + allDue.length + ' 道题到期，先自己重做一遍。' : '今天没有到期题。你也可以回顾一个知识点。';
   return '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
     + '<h2>宏浩，今天复习什么？</h2><p>' + summary + '</p>'
     + (allDue.length ? action(icon('play') + '开始今日重练', 'today', 'all', 'button primary') : href('查看复习计划', 'plan', 'button primary'))
     + '</div><div class="sketch" aria-hidden="true"><div class="sketch-back"></div><div class="sketch-paper"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="sketch-pencil"></div></div></section>'
     + statsMarkup()
     + '<div class="home-grid overview-grid">' + masteryPanel(questions) + advicePanel(questions,'all',false) + '</div>'
-    + '<section class="panel">' + heading('各科错题统计', 'book', href('看错题分析', 'analysis')) + courseEntries() + '</section>'
-    + '<section class="panel">' + heading('待复习错题（' + focusDue.length + ' 题）', 'clock', subjectSelector('筛选学科','home-subject',homeSubject))
+    + '<section class="panel">' + heading('各科学习统计', 'book', href('看错题分析', 'analysis')) + courseEntries() + '</section>'
+    + '<section class="panel">' + heading('待复习题目（' + focusDue.length + ' 题）', 'clock', subjectSelector('筛选学科','home-subject',homeSubject))
     + ((showAllHome ? focusDue : focusDue.slice(0, 8)).map(q => renderRecord(q, true)).join('') || '<p class="empty">所选学科今天没有待练题。</p>')
     + (focusDue.length > 8 ? action(showAllHome ? '收起列表' : '展开全部待练题', 'toggle-home', '', 'text-button') : '') + '</section>';
 }
@@ -1050,7 +1058,7 @@ function renderReviewMenu() {
     + '<div class="review-options"><fieldset><legend>学科</legend>'
     + tabs(subjectChoices, reviewFilter.subject, 'review-subject')
     + '</fieldset><fieldset><legend>范围</legend>' + tabs([
-      ['due','今日到期 ' + available('due').length], ['all','全部错题 ' + available('all').length],
+      ['due','今日到期 ' + available('due').length], ['all','全部题目 ' + available('all').length],
       ['reinforce','需强化 ' + available('reinforce').length], ['high','高频错题 ' + available('high').length]
     ], reviewFilter.scope, 'review-scope') + '</fieldset></div>'
     + '<p class="muted">当前范围 ' + list.length + ' 题，本轮安排 ' + (preferences.batch ? Math.min(list.length,preferences.batch) : list.length) + ' 题。</p>'
@@ -1085,7 +1093,7 @@ function renderSolution(answer, explanation) {
 function renderNotes(q) {
   return '<details class="note-box"' + (q.note ? ' open' : '') + '><summary>我的笔记</summary><form class="note-form" data-id="' + esc(q.id)
     + '"><textarea rows="2" name="note" aria-label="我的笔记" maxlength="2000" placeholder="记下下一次要先想到的步骤">' + esc(q.note)
-    + '</textarea><button class="text-button" type="submit">保存笔记</button></form></details>';
+    + '</textarea><button class="text-button" type="submit">保存笔记</button> '+action('查课本','lookup-book',q.id,'text-button')+'</form></details>';
 }
 function renderPractice() {
   const {items, index, correct, missed, variant, revealed, answer} = session;
@@ -1100,7 +1108,8 @@ function renderPractice() {
   return '<section class="panel practice-panel">' + heading(variant ? '举一反三' : '原题重练', 'target', action('结束本轮', 'end', '', 'text-button'))
     + '<div class="practice-progress"><span class="nowrap">第 ' + (index + 1) + ' / ' + size + ' 题</span><progress aria-label="本轮进度" max="' + size + '" value="' + index + '"></progress></div>'
     + '<div class="row-meta">' + subjectTag(q.subject) + '<span>' + esc(q.topic) + '</span>' + (q.sample ? '<span>试用题</span>' : '') + '</div>'
-    + '<p class="practice-question text-block">' + esc(chapter[0]) + '</p>' + (variant ? '' : renderPhoto(q))
+    + '<p class="practice-question text-block">' + esc(chapter[0]) + '</p>' + (variant ? '' : renderPhoto(q) + renderFigures(q))
+    + sourceLink(q) + textbookButton(q)
     + '<label>我的作答<textarea id="practice-answer" rows="3" maxlength="2500" placeholder="可以在这里写，也可以先在纸上做"'
     + (revealed ? ' readonly' : '') + '>' + esc(answer) + '</textarea></label>'
     + (revealed ? renderSolution(chapter[1], chapter[2])
@@ -1222,7 +1231,7 @@ function render() {
   document.querySelector('#page-subtitle').textContent = subtitles[page] || '错题、知识角与解题步骤';
   const pagesToRender = {
     home:renderHome, review:() => session ? renderPractice() : renderReviewMenu(), analysis:renderAnalysis,
-    variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup
+    variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup, books:renderBooks, bank:renderBank
   };
   const markup = hasSubject(page) ? renderSubject(page) : pagesToRender[page]();
   view.innerHTML = (initialError ? '<p class="panel error" role="alert">' + esc(initialError) + '</p>' : '') + markup;
@@ -1245,7 +1254,7 @@ function startRound(items, variant = false) {
     notify('这个范围目前没有可以重练的题目。');
     return;
   }
-  session = {items:items.map(q => q.id), index:0, correct:0, missed:[], variant, revealed:false, answer:''};
+  session = {items:items.map(q => q.id), index:0, correct:0, missed:[], variant, revealed:false, answer:drafts[(variant?'v-':'')+items[0].id] || ''};
   const destination = variant ? 'variants' : 'review';
   if (page === destination) {
     render();
@@ -1265,7 +1274,7 @@ function grade(result) {
   const q = getQuestion(session.items[session.index]);
   const today = dayKey();
   const correct = result === 'correct';
-  const fields = {history:[...q.history, {day:today, correct, variant:session.variant}]};
+  const fields = {history:[...q.history, {day:today, correct, variant:session.variant, response:session.answer}]};
   if (!session.variant && (!correct || dueNow(q))) {
     fields.level = correct ? Math.min(q.level + 1, intervals.length) : 0;
     const schedule = reviewRhythms[preferences.rhythm].days;
@@ -1276,7 +1285,9 @@ function grade(result) {
   else session.missed.push(q.id);
   session.index++;
   session.revealed = false;
-  session.answer = '';
+  delete drafts[(session.variant?'v-':'')+q.id];
+  session.answer = drafts[(session.variant?'v-':'')+session.items[session.index]] || '';
+  persist(questions);
   render();
   view.querySelector('h2')?.setAttribute('tabindex', '-1');
   view.querySelector('h2')?.focus();
@@ -1289,7 +1300,8 @@ function openDetail(id) {
     + '</h2><button type="button" class="icon-button" aria-label="关闭" data-action="close">' + icon('close') + '</button></div>'
     + '<div class="row-meta">' + subjectTag(q.subject) + statusTag(q) + '<span>' + esc(q.reason) + '</span>'
     + (q.source ? '<span>' + esc(q.source) + '</span>' : '') + '</div>'
-    + (q.question ? '<p class="practice-question text-block">' + esc(q.question) + '</p>' : '') + renderPhoto(q)
+    + (q.question ? '<p class="practice-question text-block">' + esc(q.question) + '</p>' : '') + renderPhoto(q) + renderFigures(q) + sourceLink(q) + textbookButton(q)
+    + (q.originalNumber ? '<p class="muted">原编号：'+esc(q.originalNumber)+' · '+esc(q.sourceDetail || '')+'</p>' : '')
     + '<p class="muted">下次复习：' + dayText(q.due) + ' · 已连续通过 ' + q.level + ' 次到期复习（最多累计 5 次）</p>'
     + '<details class="note-box"><summary>答案和解析</summary>' + renderSolution(q.answer,q.explanation) + '</details>' + renderNotes(q)
     + '<div class="action-row">' + action('重练原题', 'single', q.id, 'button primary')
@@ -1446,6 +1458,10 @@ async function importBackup(file) {
       || new Set(data.questions.map(q => q.id)).size !== data.questions.length) {
       throw new Error('Invalid backup');
     }
+    if (data.library !== undefined && !validLibrary(data.library)) throw new Error('Invalid library');
+    if (data.drafts !== undefined && !validDrafts(data.drafts)) throw new Error('Invalid drafts');
+    const oldLibrary = library, oldDrafts = drafts;
+    const nextLibrary = mergeLibrary(library, data.library || []);
     const existingQuestions = storedData === null ? [] : questions;
     const merged = new Map(existingQuestions.map(q => [q.id, q]));
     let changed = 0;
@@ -1456,13 +1472,14 @@ async function importBackup(file) {
         changed++;
       }
     }
+    library = nextLibrary; drafts = {...(data.drafts || {}), ...drafts};
     if (persist([...merged.values()], {recover:true, prefs:data.preferences || preferences})) {
       reviewFilter.subject = preferences.defaultSubject;
       variantFilter.subject = preferences.defaultSubject;
       variantFilter.topic = '';
       render();
       notify('已导入备份，新增或更新 ' + changed + ' 道题。');
-    }
+    } else { library=oldLibrary; drafts=oldDrafts; }
   } catch {
     notify('无法导入。请选择从这个工作台下载的完整 JSON 备份。', true);
   }
@@ -1535,7 +1552,7 @@ const handlers = {
   retry:() => startRound(session.missed.map(getQuestion), session.variant),
   repeat:() => startRound(session.items.map(getQuestion), session.variant),
   end:() => { session = null; render(); main.focus(); },
-  'export-json':() => exportFile(JSON.stringify({app:'honghao-study-desk',version:1, questions, preferences}, null, 2),
+  'export-json':() => exportFile(JSON.stringify({app:'honghao-study-desk',version:1, questions, preferences, library, drafts}, null, 2),
     'application/json', 'honghao-study-backup-' + dayKey() + '.json'),
   'export-csv':exportCSV,
   import:() => document.querySelector('#import-file').click()
@@ -1595,7 +1612,8 @@ document.addEventListener('submit', event => {
   }
 });
 window.addEventListener('hashchange', route);
-route();
 </script>
+<script src="study-desk.js?v=20261203"></script>
 </body>
 </html>
+
