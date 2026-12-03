@@ -26,6 +26,50 @@ try {
   library=data.library || []; drafts=data.drafts || {};
 } catch (e) { initialError=initialError || '书架或草稿记录无法读取，请先导出原始记录，再导入有效备份。'; }
 
+// Published textbook page images selected by their national catalog IDs.
+const textbookPageImages = new Map([
+  ["8376191d-2d32-4c68-aba9-2f6c9dbfdf4a","1787023106034",209],
+  ["547e13ff-e4c3-4542-b793-2c43dedb77c5","1772437542258",181],
+  ["85ac3198-7050-441c-a614-493ea53e8d4a","1787023107022",213],
+  ["146b5d39-425a-46ee-a645-f62f4a61e1c1","1772437543068",192],
+  ["13f39e27-05a6-4f55-aa35-09b29500b015","1750745280515",169],
+  ["01fb75fc-776a-43cc-a974-b03d61679125","1755135804637",166],
+  ["d9587713-66bd-4f85-806f-cc2fa5619cd3","1772437831719",170],
+  ["b1a19b7a-5a7f-4d0e-9f9d-b5e59dafc979","1787281694997",166],
+  ["8a9962e7-f8e6-4f5f-8e2a-df9bf874bf0c","1737863705037",140],
+  ["454dfc04-1259-20fe-cfa2-108408618de7","1750733302058",170],
+  ["d12dd595-2e94-4f79-a0f3-443bef0285fc","1787023050172",138],
+  ["1b4deb32-19c1-4b39-b132-caaf343710e5","1772437416134",138],
+  ["8149a882-4108-4888-892a-e1d0ce64d770","1787023050689",138],
+  ["661e0653-99ef-4673-b512-a6625fed5ea6","1772437417026",138],
+  ["4f797247-0ec5-4a00-9ad5-9942d4ff32c6","1787023655612",190],
+  ["8b9c7052-add4-4744-ab04-69d6c180d5d9","1787023080332",166],
+  ["6b3ec445-9f7b-430c-a246-fc1903ca38b2","1772437479926",186],
+  ["4f64356a-8df7-4579-9400-e32c9a7f6718","1787023081439",174],
+  ["8f907d12-14b5-44ba-b042-0ffbc46e085b","1772437481149",167],
+  ["a8b13ab7-7eef-4dc7-a3c7-8009ba65ce11","1787023080892",170],
+  ["a45516ee-78ed-46f0-b88b-671174f2a2fe","1772437480457",158],
+  ["8fc851b4-28df-4eaa-8e55-08d63dc1fe38","1787023048582",134],
+  ["d5b610a4-f7ff-4212-9749-6bebac05ee0f","1772437410513",142],
+  ["c1becbb7-300c-4ded-9310-f4444788b998","1787023049610",150],
+  ["c91cf483-b7ca-4ab5-a9c8-7e64a90158ac","1772437411937",158],
+  ["61a4f9ac-8bc0-437b-bbc2-f2f86d0ae65c","1787023049106",138],
+  ["b21d337a-5bd5-4753-a515-013eb789656c","1772437411374",119],
+  ["e5618f17-c06e-4c4c-944e-0ee8ced25391","1787023118010",170],
+  ["aec6de38-33d2-417a-bbdb-e39154a046a9","1772437563306",131],
+  ["ed5f6a59-0cc5-47e9-adc3-0033711700ea","1787023117476",218],
+  ["8c419b19-b3a9-4dbf-a8b4-546b7d337528","1787023121026",199],
+  ["1998204c-f017-4f49-9000-0ba0b93d2a4d","1772437569761",127],
+  ["405270eb-9f00-4bba-b0f6-da863340625f","1787023040239",146],
+  ["75de4cf4-9cd3-4e70-8844-cb40ad7c318e","1772437405934",143],
+  ["5a29010d-b2f0-4bf0-9e05-e311168cd929","1787023040802",130],
+  ["f4e7eb1c-2a75-4bc5-8fb9-404a108e1b84","1772437406622",106],
+].map(([id, packageVersion, totalPages]) => [id, {
+  directory: 'https://r1-ndr.ykt.cbern.com.cn/edu_product/esp/assets/'
+    + id + '.t/zh-CN/' + packageVersion + '/transcode/image/',
+  totalPages,
+}]));
+
 // Per-volume records from the national textbook catalog, selected for common
 // Shenzhen editions. A login on that platform is required for online reading.
 // The new ninth-grade editions were checked against their covers and contents.
@@ -87,7 +131,8 @@ const presetBooks = new Map(textbookCatalog.map(entry => {
   return [id, {
     id, subject, title, grade, term, edition: revision?.edition ?? edition,
     url: revision === revisedMathLower ? revision.reader : url.href,
-    kind: 'link', pageMode: 'none', page: 1, totalPages: revision?.totalPages ?? 1000,
+    kind: 'link', pageMode: 'none', page: 1,
+    totalPages: revision?.totalPages ?? textbookPageImages.get(resourceId)?.totalPages ?? 1000,
     bookmarks: [], toc: revision ? [revision.chapter] : [], updated: '2026-12-03T00:00:00Z',
   }];
 }));
@@ -124,6 +169,10 @@ function findBook(id) {
 function isOfficialTextbook(book) {
   return book?.kind === 'link' && book.id !== 'textbook-' + revisedMathLower.id
     && defaultTextbook(book.id)?.url === book.url;
+}
+
+function onlineBookPages(book) {
+  return isOfficialTextbook(book) ? textbookPageImages.get(book.id.slice('textbook-'.length)) : undefined;
 }
 
 // Archived files are matched against the official textbook content IDs.
@@ -174,8 +223,8 @@ function textbookSource(book) {
   const revision = revisedMathBooks.get(book.id);
   if (revision === revisedMathUpper) return {
     reader: revision.reader,
-    label: '在线阅读新版',
-    hint: '第五章 二次函数 · 教材第 129 页。打开后选「图片」翻页，右上角提供 PDF 下载。',
+    label: '来源阅读',
+    hint: '第五章 二次函数 · 教材第 129 页。',
   };
   if (revision === revisedMathLower) return {
     reader: revision.reader,
@@ -204,10 +253,10 @@ function textbookExternalLink(url, label, primary, download = false) {
     + ' href="' + esc(url) + '">' + esc(label) + '</a>';
 }
 
-function textbookLinks(book, source, official) {
-  const online = source?.reader ? textbookExternalLink(source.reader, source.label, true) : '';
-  const pdf = source?.download ? textbookExternalLink(source.download, source.downloadLabel, !online, true) : '';
-  const platform = official ? textbookExternalLink(book.url, '官方阅读', !online && !pdf) : '';
+function textbookLinks(book, source, official, secondary = false) {
+  const online = source?.reader ? textbookExternalLink(source.reader, source.label, !secondary) : '';
+  const pdf = source?.download ? textbookExternalLink(source.download, source.downloadLabel, !secondary && !online, true) : '';
+  const platform = official ? textbookExternalLink(book.url, '官方阅读', !secondary && !online && !pdf) : '';
   return online + pdf + platform;
 }
 
@@ -305,7 +354,7 @@ function renderBooks() {
   const books = shelfBooks();
   const grades=[...new Set(['七年级','八年级','九年级',...books.map(b=>b.grade)])];
   const list=books.filter(b=>matchesSubject(b,shelfFilter.subject)&&(shelfFilter.grade==='all'||b.grade===shelfFilter.grade));
-  return '<section class="panel">'+heading('按年级查找课本','book')+'<p>已按深圳常用版本预置 '+presetBooks.size+' 册教材，可从各册卡片打开 PDF 或阅读页。网盘文件按卡片上的文件名查找。自行导入的 PDF 保存在当前设备。</p><div class="action-row">'+action('批量导入 PDF','add-pdfs','','button primary')+action('添加教材阅读链接','add-book')+'</div><input id="pdf-files" type="file" accept=".pdf,application/pdf" multiple hidden>'
+  return '<section class="panel">'+heading('按年级查找课本','book')+'<p>已按深圳常用版本预置 '+presetBooks.size+' 册教材。点「在线阅读」直接在工作台翻书。自行导入的 PDF 保存在当前设备。</p><div class="action-row">'+action('批量导入 PDF','add-pdfs')+action('添加教材阅读链接','add-book')+'</div><input id="pdf-files" type="file" accept=".pdf,application/pdf" multiple hidden>'
     +'<form id="shelf-search" class="shelf-search"><label>学科<select name="subject">'+options(subjectChoices,shelfFilter.subject)+'</select></label><label>书架年级<select name="grade">'+options([['all','全部年级'],...grades.map(g=>[g,g])],shelfFilter.grade)+'</select></label><label>跨年级查知识点<input name="query" value="'+esc(shelfFilter.query)+'" placeholder="如：三角形中位线"></label><button class="button primary">搜索课本</button></form>'+(shelfFilter.query?'<h3>跨年级章节搜索</h3>'+chapterResults(shelfFilter.query,shelfFilter.subject):'')+'</section>'
     +grades.filter(g=>shelfFilter.grade==='all'||shelfFilter.grade===g).map(g=>'<section class="panel"><h2>'+esc(g)+'书架</h2><div class="book-grid">'+(list.filter(b=>b.grade===g).map(bookCard).join('')||'<p class="empty">待添加教材。可导入 PDF，或添加对应版本的阅读链接。</p>')+'</div></section>').join('')
     +'<section class="panel"><h2>教材来源</h2><div class="action-row"><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://basic.smartedu.cn/tchMaterial">国家中小学智慧教育平台</a><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://jc.pep.com.cn/">人教社电子教材目录</a></div></section>';
@@ -314,12 +363,15 @@ function bookCard(b) {
   const official = isOfficialTextbook(b);
   const kind = b.kind === 'pdf' ? '本机 PDF' : '阅读链接';
   const source = textbookSource(b);
+  const pages = onlineBookPages(b);
   const preset = official || source;
   const description = preset ? textbookSourceHint(source) : '<p class="muted">'+esc(kind+' · 上次第 '+b.page+' 页')+'</p>';
-  const button = preset
+  const button = pages
+    ? action('在线阅读','read-book',b.id,'button primary') + textbookLinks(b, source, official, true)
+    : preset
     ? textbookLinks(b, source, official)
     : action('继续阅读','read-book',b.id,'button primary');
-  const details = preset ? action('目录与书签','read-book',b.id) : action('编辑资料','edit-book',b.id);
+  const details = preset && !pages ? action('目录与书签','read-book',b.id) : !preset ? action('编辑资料','edit-book',b.id) : '';
   return '<article class="book-card">'+subjectTag(b.subject)+'<h3>'+esc(b.title)+'</h3>'
     +'<p>'+esc(b.term)+' · '+esc(b.edition)+'</p>'+description
     +'<div class="action-row">'+button+details+'</div></article>';
@@ -407,22 +459,47 @@ function linkedQuestions(b,p) {
   return '<section class="reader-related"><h3>'+esc(chapter?.title||'当前页')+'关联学习</h3>'+(list.map(q=>'<article><p>'+subjectTag(q.subject)+' '+esc(q.topic)+' · '+(q.classroom?'讲评题':'自录题')+' · 错题记录 '+wrongCount(q)+' 次'+(q.note?' · 有笔记':'')+'</p>'+action(esc(q.question.slice(0,100)),'from-book-question',q.id,'question-link')+(q.note?'<p class="note-box text-block">'+esc(q.note)+'</p>':'')+'</article>').join('')||'<p class="muted">本章还没有关联题目。做题或看笔记时使用「查课本」，再绑定当前页。</p>')+'</section>';
 }
 function readingURL(b) {const u=new URL(b.url);if(b.pageMode==='query')u.searchParams.set('page',b.page);else if(b.pageMode!=='none')u.hash='page='+b.page;return u.href;}
+function renderOnlineBookPage(book, pages, target, epoch, links) {
+  const image = document.createElement('img');
+  image.className = 'textbook-sheet';
+  image.alt = book.title + ' 第 ' + book.page + ' 页';
+  image.style.width = readerZoom * 100 + '%';
+  image.decoding = 'async';
+  target.setAttribute('aria-busy', 'true');
+  image.addEventListener('load', () => {
+    if (epoch !== readerEpoch) return;
+    target.replaceChildren(image);
+    target.removeAttribute('aria-busy');
+  }, {once: true});
+  image.addEventListener('error', () => {
+    if (epoch !== readerEpoch) return;
+    target.removeAttribute('aria-busy');
+    target.innerHTML = '<p role="alert">这一页暂时加载不出来。</p><div class="action-row">'
+      + action('重试','read-book',book.id,'button primary') + links + '</div>';
+  }, {once: true});
+  image.src = pages.directory + book.page + '.jpg';
+}
 async function showReaderBook(id,p) {
   let b=findBook(id);if(!b)return;
-  const pageNo=Math.min(b.totalPages,Math.max(1,Number(p)||b.page));const old=b.page;
-  if(old!==pageNo&&!updateBook(id,{page:pageNo}))return;
+  const pages = onlineBookPages(b);
+  const totalPages = pages?.totalPages ?? b.totalPages;
+  const pageNo=Math.min(totalPages,Math.max(1,Math.trunc(Number(p))||b.page));
+  if(b.page!==pageNo&&!updateBook(id,{page:pageNo,totalPages:Math.max(b.totalPages,pageNo)}))return;
   b=findBook(id);readerBook=id;const epoch=++readerEpoch;pdfTask?.cancel();
   const official = isOfficialTextbook(b);
   const source = textbookSource(b);
-  const pageTotal = official && !source?.reader ? '' : '<span> / '+b.totalPages+'</span>';
-  const links = source || official ? textbookLinks(b, source, official)
+  const pageTotal = official && !source?.reader && !pages ? '' : '<span> / '+totalPages+'</span>';
+  const links = source || official ? textbookLinks(b, source, official, !!pages)
     : textbookExternalLink(readingURL(b), '打开教材第 '+b.page+' 页', true);
   const linkHelp = source?.reader ? '在外部阅读器中翻到文件第 '+b.page+' 页。'
     : official ? '官方阅读需要登录。上方页码可记录阅读位置。'
     : '若原平台需要手动翻页，可在上方记录页码。';
-  reader.innerHTML=readerHeader(b.title)+'<p class="muted">'+esc(b.grade+' '+b.term+' · '+b.edition)+' · '+(b.kind==='pdf'?'当前设备 PDF':'阅读链接')+'</p><div class="reader-controls"><button class="button secondary" data-action="turn-book" data-value="-1" '+(b.page===1?'disabled':'')+'>上一页</button><form id="reader-page"><label>文件页码 <input aria-label="文件页码" name="page" type="number" min="1" max="'+b.totalPages+'" value="'+b.page+'"></label>'+pageTotal+'<button class="button secondary">跳页</button></form><button class="button secondary" data-action="turn-book" data-value="1" '+(b.page===b.totalPages?'disabled':'')+'>下一页</button>'+action(b.bookmarks.includes(b.page)?'取消此页书签':'加书签','bookmark',id)+action('放大','zoom-book','1')+action('缩小','zoom-book','-1')+'</div>'
-    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+(b.kind==='pdf'?'<p>正在读取第 '+b.page+' 页…</p>':textbookSourceHint(source)+'<div class="action-row">'+links+'</div><p class="muted">'+esc(linkHelp)+'</p>')+'</section></div>'+linkedQuestions(b,b.page);
+  const pageContent = b.kind==='pdf'||pages ? '<p>正在打开第 '+b.page+' 页…</p>'
+    : textbookSourceHint(source)+'<div class="action-row">'+links+'</div><p class="muted">'+esc(linkHelp)+'</p>';
+  reader.innerHTML=readerHeader(b.title)+'<p class="muted">'+esc(b.grade+' '+b.term+' · '+b.edition)+' · '+(b.kind==='pdf'?'当前设备 PDF':pages?'在线阅读':'阅读链接')+'</p><div class="reader-controls"><button class="button secondary" data-action="turn-book" data-value="-1" '+(b.page===1?'disabled':'')+'>上一页</button><form id="reader-page"><label>文件页码 <input aria-label="文件页码" name="page" type="number" min="1" max="'+totalPages+'" value="'+b.page+'"></label>'+pageTotal+'<button class="button secondary">跳页</button></form><button class="button secondary" data-action="turn-book" data-value="1" '+(b.page===totalPages?'disabled':'')+'>下一页</button>'+action(b.bookmarks.includes(b.page)?'取消此页书签':'加书签','bookmark',id)+action('放大','zoom-book','1')+action('缩小','zoom-book','-1')+'</div>'
+    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+pageContent+'</section></div>'+linkedQuestions(b,b.page);
   if(!reader.open)reader.showModal();
+  if(pages){renderOnlineBookPage(b,pages,reader.querySelector('#book-page'),epoch,links);return;}
   if(b.kind!=='pdf')return;
   try {
     if(activePDFKey!==b.fileKey){const file=await blobStore('get',b.fileKey);if(!file)throw new Error('当前浏览器没有这本 PDF。请回书架重新导入同一文件，目录和阅读位置会保留。');const pdf=await documentFrom(new Uint8Array(await file.arrayBuffer()));if(epoch!==readerEpoch){await pdf.destroy();return;}if(activePDF)await activePDF.destroy();activePDF=pdf;activePDFKey=b.fileKey;}
@@ -460,7 +537,7 @@ document.addEventListener('submit',event=>{
   if(f.id==='bank-search'){event.preventDefault();const v=new FormData(f);Object.assign(bankFilter,{subject:v.get('subject'),topic:v.get('topic'),query:v.get('query').trim()});render();}
   if(f.id==='shelf-search'){event.preventDefault();const v=new FormData(f);Object.assign(shelfFilter,{subject:v.get('subject'),grade:v.get('grade'),query:v.get('query').trim()});render();}
   if(f.id==='reader-search'){event.preventDefault();showBookSearch(f.elements.query.value.trim());}
-  if(f.id==='reader-page'){event.preventDefault();const b=findBook(readerBook),p=Number(f.elements.page.value);if(b&&intPage(p)&&p<=b.totalPages)showReaderBook(b.id,p);}
+  if(f.id==='reader-page'){event.preventDefault();const b=findBook(readerBook),p=Number(f.elements.page.value);if(b&&intPage(p)&&p<=(onlineBookPages(b)?.totalPages??b.totalPages))showReaderBook(b.id,p);}
   if(f.id==='book-form'){event.preventDefault();saveBookForm(f);}
 });
 document.addEventListener('change',event=>{
