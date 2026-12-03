@@ -1,9 +1,9 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>凸透镜成像实验</title><style>
 *{box-sizing:border-box}body{margin:0;background:#f4f1e6;color:#173f37;font:16px/1.55 "Microsoft YaHei",sans-serif}main{max-width:1180px;margin:auto;padding:24px}header,nav,.controls,.read{display:flex;gap:12px;align-items:center;flex-wrap:wrap}header{justify-content:space-between}small{color:#60746a}h1{font-size:clamp(24px,4vw,40px);margin:4px 0}h2{font-size:17px;margin:0}button{border:1px solid #97a99b;background:#fffdf3;color:#23483e;padding:8px 14px;border-radius:8px;font:inherit;cursor:pointer}button:hover{background:#dfecda}.board{background:#133d38;border-radius:18px;color:#f7efd9;margin-top:14px;overflow:hidden}.board canvas{display:block;width:100%;height:clamp(240px,33vw,365px);touch-action:none}.band{padding:8px 16px;background:#204b44;font-size:14px}.panel{background:#fffdf5;padding:16px;border:1px solid #d9dbcb;border-radius:12px;margin-top:12px}.read{align-items:stretch}.read canvas{width:124px;height:100px;background:#152e2b;border-radius:8px}.read div{align-self:center}.controls{align-items:stretch}.controls fieldset{flex:1 1 185px;margin:0;border:1px solid #d3d7c7;border-radius:9px}.controls label{display:grid;grid-template-columns:auto 1fr auto;gap:6px;align-items:center;font-size:14px}input[type=range]{width:100%;min-width:45px;accent-color:#367463}output{min-width:32px;text-align:right}nav{margin-top:10px}#msg{margin:4px 0}table{width:100%;border-collapse:collapse;font-size:14px;text-align:center}th,td{padding:5px;border-bottom:1px solid #ddd}p{margin:6px 0}@media(max-width:600px){main{padding:12px}.panel{padding:10px}.controls fieldset{flex-basis:45%}}
 body{background:#eae7df;color:#242d2b}main{max-width:1300px}h1{letter-spacing:-.05em;font-weight:650}header small{letter-spacing:.12em;color:#716659}header button,nav button{border-color:#b8b4a6;border-radius:5px}.board{border:1px solid #38403d;border-radius:10px;background:#454c49;box-shadow:0 8px 20px #33291a1b}.viewport{overflow-x:auto}.board canvas{width:100%;height:auto;aspect-ratio:1500/580;min-width:590px}.band{background:#28332f;color:#e9e3ce;font-size:13px}.panel{border-radius:8px;background:#f8f7f1;border-color:#cfcfc1}.read{background:#29322f;color:#fff6da}.read small{color:#c2c5b7}.read canvas{box-shadow:0 0 0 4px #505650,inset 0 0 12px #000}.controls fieldset{background:#f2f1e9}.controls legend{font-weight:600}button:disabled{opacity:.45}.read{gap:22px}.controls output{font-variant-numeric:tabular-nums}button:focus-visible,input:focus-visible{outline:3px solid #cc9c50}@media(max-width:600px){.band{font-size:12px}.read div{flex:1;min-width:140px}}
-</style><main><header><div><small>人教版物理 · 八上第五章 · 第122–123页</small><h1>探究凸透镜成像的规律</h1></div><button id="reset">复位器材</button></header><p>先让三个中心等高，再移动光屏，寻找最清晰的发光字母。</p><section class="board"><div class="viewport"><canvas id="lab" aria-label="光具座侧视图，可拖动三个器材。也可使用下方滑块。"></canvas></div><div class="band">拖动滑座改变位置，上下拖动支架调高低 · 导轨刻度 cm · 小屏幕可横向查看实验台</div></section>
+</style><main><header><div><small>人教版物理 · 八上第五章 · 第122–123页</small><h1>探究凸透镜成像的规律</h1></div><button id="reset">复位器材</button></header><p>先让三个中心等高，再移动光屏，寻找最清晰的发光字母。</p><section class="board"><div class="viewport"><canvas id="lab" aria-label="光具座侧视图，可拖动三个器材。也可使用下方滑块。"></canvas></div><div class="band">箭头指向光传播的方向　·　金色：平行主轴入射　·　青色：经过光心　·　虚线：反向延长线</div></section>
 <section class="panel read"><canvas id="view" width="248" height="200"></canvas><div><h2 id="mode"></h2><p id="msg"></p><small id="values"></small></div></section>
-<section class="panel"><div class="controls" id="controls"></div><nav><label><input type="checkbox" id="ray"> 显示光路</label><button id="remove"></button><button id="save">记下本次观察</button></nav></section>
+<section class="panel"><div class="controls" id="controls"></div><nav><label><input type="checkbox" id="ray" checked> 显示光路箭头</label><button id="remove"></button><button id="save">记下本次观察</button></nav></section>
 <section class="panel"><h2>试一试不同物距</h2><nav id="presets"></nav></section><section class="panel" id="records" hidden><h2>本次实验记录</h2><table><thead><tr><th>焦距 f</th><th>物距 u</th><th>像距 |v|</th><th>观察结果</th></tr></thead><tbody id="rows"></tbody></table><small>距离单位 cm</small></section></main>
 <script>
 const el=id=>document.getElementById(id),lab=el('lab'),ctx=lab.getContext('2d'),view=el('view').getContext('2d');
@@ -72,11 +72,22 @@ function paintBench(){
  for(const k of ['c','b','a']){
   if(k==='c'&&b.lift>.99)continue;
   const [px,py]=project(xx(k),0,.60);ctx.save();ctx.translate(px,py);ctx.rotate(-.158);ctx.scale(1,.17);const g=ctx.createRadialGradient(0,0,3,0,0,58);g.addColorStop(0,'#151009a8');g.addColorStop(1,'#15100900');ctx.fillStyle=g;ctx.fillRect(-60,-60,120,120);ctx.restore()}
+ function arrow(start,end,frac,color){
+  const dx=end[0]-start[0],dy=end[1]-start[1],length=Math.hypot(dx,dy);
+  if(length<12)return;
+  const size=Math.min(17,length*.27);
+  ctx.save();ctx.translate(start[0]+dx*frac,start[1]+dy*frac);ctx.rotate(Math.atan2(dy,dx));
+  ctx.beginPath();ctx.moveTo(size*.55,0);ctx.lineTo(-size*.55,-size*.46);ctx.lineTo(-size*.28,0);ctx.lineTo(-size*.55,size*.46);ctx.closePath();
+  ctx.strokeStyle='#392c1c';ctx.lineWidth=2.5;ctx.lineJoin='round';ctx.stroke();ctx.fillStyle=color;ctx.fill();ctx.restore()
+ }
  if(el('ray').checked){
  let u=b.b-b.a,f=b.f,tip=zz('a')+.30,sl=(axis-tip)/u,end=off?100:b.c;
  for(const [z,k] of [[tip,-(tip-axis)/f],[axis,sl]]){
  const points=[project(xx('a'),0,tip),project(xx('b'),0,z),project(cmX(end),0,z+k*(end-b.b))];
- path(points,'#ffd87c55',5);path(points,'#fff1bd',1.7);
+ const parallel=z===tip&&k===-(tip-axis)/f,color=parallel?'#ffd063':'#8befe9';
+ path(points,'#24403cbd',5);path(points,color,2.8);
+ arrow(points[0],points[1],parallel?.38:.68,color);
+ arrow(points[1],points[2],parallel?.65:.34,color);
  if(u<f){let left=Math.max(0,b.b+f*u/(u-f));path([points[1],project(cmX(left),0,z+k*(left-b.b))],'#c5eff0',2,[6,6])}}
  }
  for(const key of ['c','b','a']){
@@ -111,7 +122,7 @@ lab.onpointermove=e=>{if(!moving){lab.style.cursor=hit(e)?'grab':'default';retur
  const dh=(d.y-y-(s[k]-d.n)*.12*15.685)/(104.569*.105);
  if(Math.abs(dh)>.65||s['h'+k]!==d.h)s['h'+k]=clamp(d.h+dh,-5,5);draw()};
 lab.onpointerup=lab.onpointercancel=()=>{moving=null;lab.style.cursor='grab'};
-el('ray').onchange=draw;el('remove').onclick=()=>{glide();off=!off;draw()};el('reset').onclick=()=>{glide();s={...defaults};off=false;el('ray').checked=false;draw()};
+el('ray').onchange=draw;el('remove').onclick=()=>{glide();off=!off;draw()};el('reset').onclick=()=>{glide();s={...defaults};off=false;el('ray').checked=true;draw()};
 for(const [name,ratio] of [['物距大于 2f',3],['物距等于 2f',2],['物距在 f 与 2f 之间',1.5],['物体在焦点',1],['物距小于 f',.65]]){let btn=document.createElement('button');btn.textContent=name;btn.onclick=()=>{glide();s={...defaults,f:s.f,a:50-Math.round(s.f*ratio*2)/2};off=false;draw()};el('presets').append(btn)}
 el('save').onclick=()=>{let o=snapshot,row=el('rows').insertRow();for(let v of [s.f,o.u,Number.isFinite(o.v)?Math.abs(o.v).toFixed(1):'∞',Number.isFinite(o.v)?o.kind:'出射光平行'])row.insertCell().textContent=v;el('records').hidden=false};
 new ResizeObserver(draw).observe(lab);draw()
