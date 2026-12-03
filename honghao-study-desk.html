@@ -210,6 +210,32 @@ progress::-moz-progress-bar { background: var(--green); }
 .drill-item input { max-width: 30rem; background: white; }
 .drill-sentence, .drill-card p[lang="en"] { font-size: clamp(1.1rem,2vw,1.35rem); line-height: 1.6; }
 .drill-blank { color: var(--forest); }
+.match-game { max-width: 820px; margin-inline: auto; }
+.match-toolbar, .match-count { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.match-toolbar label { flex: 1 1 240px; min-width: 0; }
+.match-toolbar .button { align-self: end; }
+.match-stage, .match-result { margin: 18px 0 0; border-radius: 15px; border: 1px solid #cbdccc; padding: clamp(14px, 3vw, 25px); background: #f0f5eb; }
+.match-count h2, .match-result h2 { font-size: 1.2rem; }
+.match-count strong { font-size: .93rem; color: #255b43; }
+.match-game progress { width: 100%; height: 10px; margin: 10px 0 14px; accent-color: var(--green); }
+.match-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.match-column { display: grid; grid-template-rows: auto repeat(4,minmax(54px,1fr)); gap: 9px; }
+@supports (grid-template-rows: subgrid) {
+  .match-column { grid-row: span 5; grid-template-rows: subgrid; }
+}
+.match-column h3 { text-align: center; font-size: .86rem; color: #44594b; }
+.match-tile, .match-space { min-height: 56px; border-radius: 11px; }
+.match-tile { width: 100%; padding: 8px; border: 2px solid #a5bda7; background: #fffef9; color: #203f32; box-shadow: 0 3px 0 #abbda7; font: inherit; font-weight: 680; line-height: 1.35; overflow-wrap: anywhere; cursor: pointer; }
+.match-tile[lang="en"] { font-size: clamp(1rem,2.4vw,1.23rem); }
+.match-tile[lang="zh-CN"] { border-color: #cebe94; background: #fffaf0; box-shadow: 0 3px 0 #d4c5a3; }
+.match-tile[aria-pressed="true"] { border-color: #236444; color: #103b26; background: #d9efd1; box-shadow: 0 0 0 2px #236444; }
+.match-space { background: #e8eee2; border: 1px dashed #c8d4c1; }
+.match-pop { animation: match-pop .32s ease-in forwards; }
+.match-miss { animation: match-miss .44s ease-in-out; border-color: #aa4437 !important; }
+.match-feedback { min-height: 1.5em; margin-top: 12px; color: #354b3c; }
+@keyframes match-pop { 40% { transform: scale(1.03); background: #c8eec0; } to { opacity: 0; transform: scale(.9); } }
+@keyframes match-miss { 20%,65% { transform: translateX(-3px); } 40%,80% { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .match-pop, .match-miss { animation: none; } }
 .vocabulary-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
 .vocabulary-table th, .vocabulary-table td { padding: 9px 7px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
 .vocabulary-table thead th { background: var(--leaf); color: var(--forest); font-size: .85rem; }
@@ -664,7 +690,7 @@ const htmlIcon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentCo
 const icon = name => '<span data-icon="' + name + '">' + htmlIcon(name) + '</span>';
 const esc = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[char]));
 const pages = {
-  home: '学习首页', review: '错题重练', ...subjectNames, analysis: '错题分析', 'english-words':'分类单词', 'english-drill':'整组语境练习',
+  home: '学习首页', review: '错题重练', ...subjectNames, analysis: '错题分析', 'english-words':'分类单词', 'english-drill':'整组语境练习', 'english-match':'单词消消乐',
   variants: '举一反三', plan: '复习计划', settings: '学习偏好', backup: '备份与导出', books:'电子课本书架', bank:'八科复习题库'
 };
 const key = 'honghao-study-desk.v1';
@@ -798,7 +824,7 @@ function persist(next, {recover = false, prefs = preferences} = {}) {
       notify('另一个标签页修改了记录。请先刷新本页，再继续。', true);
       return false;
     }
-    const serialized = JSON.stringify({questions:next, preferences:prefs, library, drafts, wordProgress});
+    const serialized = JSON.stringify({questions:next, preferences:prefs, library, drafts, wordProgress, matchProgress});
     localStorage.setItem(key, serialized);
     storedData = serialized;
   } catch {
@@ -1228,7 +1254,7 @@ function renderBackup() {
   const examples = questions.filter(q => q.sample).length;
   return '<section class="panel">' + heading('保存和转移练习记录', 'archive')
     + '<p class="muted">错题、照片、笔记和复习记录保存在当前浏览器。换设备时先下载 JSON 备份，再在新设备导入。</p>'
-    + '<div class="download-list"><div class="download-row"><div><strong>备份全部数据</strong><p class="muted">包含题目照片、变式题、复习记录、英语整组练习进度和偏好，可以重新导入。</p></div>'
+    + '<div class="download-list"><div class="download-row"><div><strong>备份全部数据</strong><p class="muted">包含题目照片、变式题、复习记录、英语语境练习与消消乐进度、学习偏好，可以重新导入。</p></div>'
     + action('下载 JSON', 'export-json') + '</div><div class="download-row"><div><strong>导入备份</strong><p class="muted">与已有记录合并，相同题目保留较新版本。新浏览器直接恢复备份。</p></div>'
     + '<input type="file" id="import-file" accept=".json,application/json" hidden>' + action('选择文件', 'import') + '</div><div class="download-row"><div><strong>导出错题清单</strong><p class="muted">包含题目、错因、答案、笔记和下次复习日期，可用 Excel 打开。</p></div>'
     + action('下载 CSV', 'export-csv') + '</div>'
@@ -1250,25 +1276,26 @@ function render() {
     home: '错题本与复习进度', review: '先独立作答，再看解析',
     analysis: '按错因和知识点回看练习', variants: '按学科和知识点集中练习',
     plan: '回看今天的任务和下次复习日期', settings:'每周目标、题量和复习节奏',
-    backup: '下载记录，或把记录带到另一台设备', 'english-words':'按学习组或主题查词', 'english-drill':'每轮 8 个词，答错和跳过的词会在轮末再练。'
+    backup: '下载记录，或把记录带到另一台设备', 'english-words':'按学习组或主题查词', 'english-drill':'每轮 8 个词，答错和跳过的词会在轮末再练。', 'english-match':'点一个英文和对应的中文释义，配对成功即可消除。'
   };
   document.querySelector('#page-subtitle').textContent = subtitles[page] || '错题、知识角与解题步骤';
   const pagesToRender = {
     home:renderHome, review:() => session ? renderPractice() : renderReviewMenu(), analysis:renderAnalysis,
     variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup, books:renderBooks, bank:renderBank,
-    'english-words':renderEnglishVocabulary, 'english-drill':renderWordDrill
+    'english-words':renderEnglishVocabulary, 'english-drill':renderWordDrill, 'english-match':renderWordMatch
   };
   const markup = hasSubject(page) ? renderSubject(page) : pagesToRender[page]();
   view.innerHTML = (initialError ? '<p class="panel error" role="alert">' + esc(initialError) + '</p>' : '') + markup;
 }
 function route() {
   const hash = location.hash.slice(1);
-  const drill = /^english-drill-(0?[1-9]|[1-4]\d|50)$/.exec(hash);
-  const next = drill ? 'english-drill' : Object.hasOwn(pages, hash) ? hash : 'home';
-  const group = drill ? Number(drill[1]) : drillGroup;
-  if (next === page && (next !== 'english-drill' || group === drillGroup)) return;
+  const game = /^(english-drill|english-match)-(0?[1-9]|[1-4]\d|50)$/.exec(hash);
+  const next = game ? game[1] : Object.hasOwn(pages, hash) ? hash : 'home';
+  const group = game ? Number(game[2]) : drillGroup;
+  if (next === page && group === drillGroup) return;
   drillFeedback = null;
-  if (next === 'english-drill') {
+  matchBoard = null;
+  if (next === 'english-drill' || next === 'english-match') {
     drillGroup = group;
     vocabularyScope = 'group-' + group;
     vocabularyQuery = '';
@@ -1494,7 +1521,8 @@ async function importBackup(file) {
     if (data.library !== undefined && !validLibrary(data.library)) throw new Error('Invalid library');
     if (data.drafts !== undefined && !validDrafts(data.drafts)) throw new Error('Invalid drafts');
     if (data.wordProgress !== undefined && !validWordProgress(data.wordProgress)) throw new Error('Invalid word progress');
-    const oldLibrary = library, oldDrafts = drafts, oldWordProgress = wordProgress;
+    if (data.matchProgress !== undefined && !validMatchProgress(data.matchProgress)) throw new Error('Invalid matching progress');
+    const oldLibrary = library, oldDrafts = drafts, oldWordProgress = wordProgress, oldMatchProgress = matchProgress;
     const nextLibrary = mergeLibrary(library, data.library || []);
     const existingQuestions = storedData === null ? [] : questions;
     const merged = new Map(existingQuestions.map(q => [q.id, q]));
@@ -1507,6 +1535,7 @@ async function importBackup(file) {
       }
     }
     wordProgress = mergeWordProgress(wordProgress, data.wordProgress || {});
+    matchProgress = mergeWordProgress(matchProgress, data.matchProgress || {});
     library = nextLibrary; drafts = {...(data.drafts || {}), ...drafts};
     if (persist([...merged.values()], {recover:true, prefs:data.preferences || preferences})) {
       reviewFilter.subject = preferences.defaultSubject;
@@ -1514,7 +1543,7 @@ async function importBackup(file) {
       variantFilter.topic = '';
       render();
       notify('已导入备份，新增或更新 ' + changed + ' 道题。');
-    } else { library=oldLibrary; drafts=oldDrafts; wordProgress=oldWordProgress; }
+    } else { library=oldLibrary; drafts=oldDrafts; wordProgress=oldWordProgress; matchProgress=oldMatchProgress; }
   } catch {
     notify('无法导入。请选择从这个工作台下载的完整 JSON 备份。', true);
   }
@@ -1587,7 +1616,7 @@ const handlers = {
   retry:() => startRound(session.missed.map(getQuestion), session.variant),
   repeat:() => startRound(session.items.map(getQuestion), session.variant),
   end:() => { session = null; render(); main.focus(); },
-  'export-json':() => exportFile(JSON.stringify({app:'honghao-study-desk',version:1, questions, preferences, library, drafts, wordProgress}, null, 2),
+  'export-json':() => exportFile(JSON.stringify({app:'honghao-study-desk',version:1, questions, preferences, library, drafts, wordProgress, matchProgress}, null, 2),
     'application/json', 'honghao-study-backup-' + dayKey() + '.json'),
   'export-csv':exportCSV,
   import:() => document.querySelector('#import-file').click()
@@ -1649,8 +1678,9 @@ document.addEventListener('submit', event => {
 window.addEventListener('hashchange', route);
 </script>
 <script src="study-data/textbook-contents.js?v=20261203-contents"></script>
-<script src="study-word-practice.js?v=20261203-full-group"></script>
-<script src="study-desk.js?v=20261203-full-group"></script>
+<script src="study-word-practice.js?v=20261203-match"></script>
+<script src="study-word-match.js?v=20261203-match"></script>
+<script src="study-desk.js?v=20261203-match"></script>
 </body>
 </html>
 

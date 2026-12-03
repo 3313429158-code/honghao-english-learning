@@ -86,7 +86,8 @@ function wordRoundState(entries, marks) {
 }
 
 function renderWordDrill() {
-  const back = href('返回本组词表', 'english-words', 'button secondary');
+  const back = '<div class="action-row">' + href('单词消消乐', 'english-match-' + drillGroup, 'button secondary')
+    + href('返回本组词表', 'english-words', 'button secondary') + '</div>';
   if (!englishVocabulary || !wordContexts) {
     const failed = !englishVocabulary ? vocabularyError : wordContextError;
     if (!failed && !englishVocabulary && !vocabularyLoading) loadEnglishVocabulary();

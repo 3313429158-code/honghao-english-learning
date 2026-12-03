@@ -24,6 +24,8 @@ try {
   if (data.library!==undefined && !validLibrary(data.library)) throw new Error('书架元数据校验失败');
   if (data.drafts!==undefined && !validDrafts(data.drafts)) throw new Error('作答草稿校验失败');
   if (data.wordProgress !== undefined && !validWordProgress(data.wordProgress)) throw new Error('词汇进度校验失败');
+  if (data.matchProgress !== undefined && !validMatchProgress(data.matchProgress)) throw new Error('消消乐进度校验失败');
+  matchProgress=data.matchProgress || {};
   wordProgress=data.wordProgress || {};
   library=data.library || []; drafts=data.drafts || {};
 } catch (e) { initialError=initialError || '书架或草稿记录无法读取，请先导出原始记录，再导入有效备份。'; }
@@ -353,6 +355,7 @@ function renderEnglishClassroom() {
   return '<section class="panel" aria-label="英语课堂">' + heading('英语课堂', 'book')
     + '<div class="action-row">' + practice + action('英语题库', 'open-english-bank')
     + href('中考1600词', 'english-words', 'button secondary')
+    + href('单词消消乐', 'english-match-' + drillGroup, 'button secondary')
     + (textbook ? action('九上课本', 'read-book', textbook.id) : '')
     + action('全部英语课本', 'open-english-books')
     + '<a class="button secondary" href="grammar-flow-lab/no-hint/" target="_blank" rel="noopener">无提示词填空</a>'
@@ -393,7 +396,7 @@ async function loadEnglishVocabulary() {
     vocabularyError = true;
   } finally {
     vocabularyLoading = false;
-    if (page === 'english-words' || page === 'english-drill') render();
+    if (page === 'english-words' || page === 'english-drill' || page === 'english-match') render();
   }
 }
 
@@ -431,6 +434,7 @@ function renderEnglishVocabulary() {
   const practiceLabel = !Object.keys(marks).length ? '练全组 ' + selected.length + ' 词'
     : passed === selected.length ? '查看整组结果' : '继续整组练习（已答对 ' + passed + '/' + selected.length + '）';
   const groupControls = byGroup && !query ? '<div class="action-row">'
+    + href('单词消消乐', 'english-match-' + number, 'button secondary')
     + href(practiceLabel, 'english-drill-' + number, 'button primary')
     + (number > 1 ? action('上一组', 'english-vocabulary-scope', 'group-' + (number - 1)) : '')
     + (number < groupLabels.length ? action('下一组', 'english-vocabulary-scope', 'group-' + (number + 1)) : '')
@@ -654,6 +658,8 @@ Object.assign(handlers,{
   'retry-english-words':()=>{loadEnglishVocabulary();render();},
   'english-vocabulary-scope':(_,scope)=>selectVocabularyScope(scope),
   'retry-word-drill':()=>{if (englishVocabulary) loadWordContexts(); else loadEnglishVocabulary(); render();},
+  'pick-word-match':pickWordMatch,
+  'restart-word-match':restartWordMatch,
   'next-word-drill':advanceWordDrill,
   'skip-word-drill':()=>gradeWordDrill(document.querySelector('#word-drill-form'), true),
   'restart-word-drill':restartWordDrill,
@@ -690,6 +696,7 @@ document.addEventListener('submit',event=>{
 document.addEventListener('change',event=>{
   const t=event.target;
   if(t.id==='english-vocabulary-scope')selectVocabularyScope(t.value);
+  if(t.id==='match-group')location.hash='english-match-'+t.value;
   if(t.id==='study-pack-file'&&t.files[0]){const file=t.files[0],subject=t.dataset.subject;t.value='';if(file.size>9*1024*1024){notify('请选择 9 MB 以内的题包。',true);return;}file.text().then(text=>{const r=importStudyPack(JSON.parse(text),subject);render();notify('新增 '+r.added+' 题，跳过已收录 '+r.skipped+' 题。');}).catch(e=>notify('导入失败：'+e.message,true));}
   if(t.id==='pdf-files'&&t.files.length){const files=[...t.files];t.value='';notify('正在保存教材，请稍候…');importPDFs(files).catch(e=>notify(e.message,true));}
   if(t.id==='reader-toc'&&t.value)showReaderBook(readerBook,Number(t.value));
