@@ -338,6 +338,25 @@ function renderBank() {
     +'<section class="panel">'+heading('按学科和知识点找题','search')+'<form id="bank-search" class="shelf-search"><label>学科<select name="subject">'+options(subjectChoices,selected)+'</select></label><label>知识点<select name="topic">'+options([['','全部知识点'],...topics.map(t=>[t,t])],bankFilter.topic)+'</select></label><label>题目搜索<input name="query" value="'+esc(bankFilter.query)+'" placeholder="知识点、题干、来源或原题号"></label><button class="button primary">查找题目</button></form><p class="muted">找到 '+list.length+' 题</p>'+(list.length?'<div class="bank-list">'+list.map(q=>'<article>'+subjectTag(q.subject)+'<span class="status-tag">'+(mastered(q)?'已掌握':'待巩固')+'</span><p class="muted">'+esc(q.topic)+' · 原编号 '+esc(q.originalNumber)+'</p>'+action(esc(q.question.slice(0,180))+(q.question.length>180?'…':''),'detail',q.id,'question-link')+'<div class="action-row">'+action('开始做题','single',q.id,'button primary')+action('查课本','lookup-book',q.id)+'</div></article>').join('')+'</div>':'<p class="empty">此范围暂无收录。先从上方按学科导入；缺少来源的专题保留「待补资料」。</p>')+'</section>';
 }
 
+function englishClassroomQuestions() {
+  return questions.filter(q => q.subject === 'english' && q.classroom);
+}
+function renderEnglishClassroom() {
+  const count = englishClassroomQuestions().length;
+  const textbook = [...presetBooks.values()].find(book =>
+    book.subject === 'english' && book.grade === '九年级' && book.term === '上册');
+  const practice = count
+    ? action('练课堂题 · ' + count + ' 道', 'practice-english', '', 'button primary')
+    : action(bankBusy ? '正在收录…' : '收录英语课堂题', 'import-pack', 'english', 'button primary');
+  return '<section class="panel" aria-label="英语课堂">' + heading('英语课堂', 'book')
+    + '<div class="action-row">' + practice + action('英语题库', 'open-english-bank')
+    + (textbook ? action('九上课本', 'read-book', textbook.id) : '')
+    + action('全部英语课本', 'open-english-books')
+    + '<a class="button secondary" href="grammar-flow-lab/no-hint/" target="_blank" rel="noopener">无提示词填空</a>'
+    + '<a class="button secondary" href="grammar-flow-lab/word-forms.html" target="_blank" rel="noopener">词形变化</a>'
+    + '</div></section>';
+}
+
 function saveLibrary(next) {const previous=library;library=next;if(!persist(questions)){library=previous;return false;}return true;}
 function saveBookRecord(book) {
   const rest = library.filter(existing => existing.id !== book.id);
@@ -531,6 +550,9 @@ const handlersBase={...handlers};
 Object.assign(handlers,{
   'export-raw':()=>exportFile(localStorage.getItem(key)||'{}','application/json','honghao-raw-'+dayKey()+'.json'),
   'import-pack':(_,s)=>onlineImport(s), 'reload-packs':()=>loadManifest(),
+  'practice-english':()=>pickRound(sortForReview(englishClassroomQuestions())),
+  'open-english-bank':()=>{Object.assign(bankFilter,{subject:'english',topic:'',query:''});location.hash='bank';},
+  'open-english-books':()=>{Object.assign(shelfFilter,{subject:'english',grade:'all',query:''});location.hash='books';},
   'choose-pack':(_,s)=>{const input=document.querySelector('#study-pack-file');input.dataset.subject=s;input.click();},
   'lookup-book':(_,id)=>lookupBook(id),
   'add-pdfs':()=>document.querySelector('#pdf-files').click(),

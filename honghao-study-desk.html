@@ -1031,7 +1031,7 @@ function renderSubject(subject) {
     + '<div class="knowledge-grid">' + topicCards.slice(0,4).join('') + '</div>'
     + (topicCards.length > 4 ? '<details class="note-box"><summary>更多公式和知识点</summary><div class="knowledge-grid">'
       + topicCards.slice(4).join('') + '</div></details>' : '') + '</section>';
-  return '<div class="subject-summary">' + [
+  return (subject === 'english' ? renderEnglishClassroom() : '') + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
     ['已掌握',count.complete + ' 题'], ['掌握率',count.total ? percent(count.complete,count.total) + '%' : '—']
   ].map(([label,value]) => '<div class="stat"><span class="stat-top">' + label + '</span><strong class="stat-value">' + value + '</strong></div>').join('') + '</div>'
@@ -1614,7 +1614,7 @@ document.addEventListener('submit', event => {
 window.addEventListener('hashchange', route);
 </script>
 <script src="study-data/textbook-contents.js?v=20261203-contents"></script>
-<script src="study-desk.js?v=20261203-contents"></script>
+<script src="study-desk.js?v=20261203-english"></script>
 </body>
 </html>
 
