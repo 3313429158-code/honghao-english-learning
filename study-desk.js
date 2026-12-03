@@ -25,6 +25,79 @@ try {
   if (data.drafts!==undefined && !validDrafts(data.drafts)) throw new Error('作答草稿校验失败');
   library=data.library || []; drafts=data.drafts || {};
 } catch (e) { initialError=initialError || '书架或草稿记录无法读取，请先导出原始记录，再导入有效备份。'; }
+
+// Per-volume records from the national textbook catalog, selected for common
+// Shenzhen editions. A login on that platform is required for online reading.
+const textbookCatalog = [
+  ["8376191d-2d32-4c68-aba9-2f6c9dbfdf4a", "math", "数学七年级上册", "七年级", "上册", "北师大版 · 2022课标修订"],
+  ["547e13ff-e4c3-4542-b793-2c43dedb77c5", "math", "数学七年级下册", "七年级", "下册", "北师大版 · 2022课标修订"],
+  ["454dfc04-1259-20fe-cfa2-108408618de7", "english", "英语七年级上册", "七年级", "上册", "沪教版 · 2022课标修订"],
+  ["13f39e27-05a6-4f55-aa35-09b29500b015", "english", "英语七年级下册", "七年级", "下册", "沪教版 · 2022课标修订"],
+  ["8b9c7052-add4-4744-ab04-69d6c180d5d9", "chinese", "语文七年级上册", "七年级", "上册", "统编版 · 2022课标修订"],
+  ["6b3ec445-9f7b-430c-a246-fc1903ca38b2", "chinese", "语文七年级下册", "七年级", "下册", "统编版 · 2022课标修订"],
+  ["405270eb-9f00-4bba-b0f6-da863340625f", "biology", "生物学七年级上册", "七年级", "上册", "人教版 · 2022课标修订"],
+  ["75de4cf4-9cd3-4e70-8844-cb40ad7c318e", "biology", "生物学七年级下册", "七年级", "下册", "人教版 · 2022课标修订"],
+  ["8fc851b4-28df-4eaa-8e55-08d63dc1fe38", "history", "中国历史七年级上册", "七年级", "上册", "统编版 · 2022课标修订"],
+  ["d5b610a4-f7ff-4212-9749-6bebac05ee0f", "history", "中国历史七年级下册", "七年级", "下册", "统编版 · 2022课标修订"],
+  ["d12dd595-2e94-4f79-a0f3-443bef0285fc", "geography", "地理七年级上册", "七年级", "上册", "湘教版 · 2022课标修订"],
+  ["1b4deb32-19c1-4b39-b132-caaf343710e5", "geography", "地理七年级下册", "七年级", "下册", "湘教版 · 2022课标修订"],
+  ["85ac3198-7050-441c-a614-493ea53e8d4a", "math", "数学八年级上册", "八年级", "上册", "北师大版 · 2022课标修订"],
+  ["146b5d39-425a-46ee-a645-f62f4a61e1c1", "math", "数学八年级下册", "八年级", "下册", "北师大版 · 2022课标修订"],
+  ["01fb75fc-776a-43cc-a974-b03d61679125", "english", "英语八年级上册", "八年级", "上册", "沪教版 · 2022课标修订"],
+  ["d9587713-66bd-4f85-806f-cc2fa5619cd3", "english", "英语八年级下册", "八年级", "下册", "沪教版 · 2022课标修订"],
+  ["4f64356a-8df7-4579-9400-e32c9a7f6718", "chinese", "语文八年级上册", "八年级", "上册", "统编版 · 2022课标修订"],
+  ["8f907d12-14b5-44ba-b042-0ffbc46e085b", "chinese", "语文八年级下册", "八年级", "下册", "统编版 · 2022课标修订"],
+  ["e5618f17-c06e-4c4c-944e-0ee8ced25391", "physics", "物理八年级上册", "八年级", "上册", "人教版 · 2022课标修订"],
+  ["aec6de38-33d2-417a-bbdb-e39154a046a9", "physics", "物理八年级下册", "八年级", "下册", "人教版 · 2022课标修订"],
+  ["5a29010d-b2f0-4bf0-9e05-e311168cd929", "biology", "生物学八年级上册", "八年级", "上册", "人教版 · 2022课标修订"],
+  ["f4e7eb1c-2a75-4bc5-8fb9-404a108e1b84", "biology", "生物学八年级下册", "八年级", "下册", "人教版 · 2022课标修订"],
+  ["c1becbb7-300c-4ded-9310-f4444788b998", "history", "中国历史八年级上册", "八年级", "上册", "统编版 · 2022课标修订"],
+  ["c91cf483-b7ca-4ab5-a9c8-7e64a90158ac", "history", "中国历史八年级下册", "八年级", "下册", "统编版 · 2022课标修订"],
+  ["8149a882-4108-4888-892a-e1d0ce64d770", "geography", "地理八年级上册", "八年级", "上册", "湘教版 · 2022课标修订"],
+  ["661e0653-99ef-4673-b512-a6625fed5ea6", "geography", "地理八年级下册", "八年级", "下册", "湘教版 · 2022课标修订"],
+  ["4f797247-0ec5-4a00-9ad5-9942d4ff32c6", "math", "数学九年级上册", "九年级", "上册", "北师大版 · 2022课标修订"],
+  ["fafe7c85-616a-4932-94d3-d6287b346e6b", "math", "数学九年级下册", "九年级", "下册", "北师大版 · 上一版供回查"],
+  ["b1a19b7a-5a7f-4d0e-9f9d-b5e59dafc979", "english", "英语九年级上册", "九年级", "上册", "沪教版 · 2022课标修订"],
+  ["8a9962e7-f8e6-4f5f-8e2a-df9bf874bf0c", "english", "英语九年级下册", "九年级", "下册", "沪教版 · 上一版供回查"],
+  ["a8b13ab7-7eef-4dc7-a3c7-8009ba65ce11", "chinese", "语文九年级上册", "九年级", "上册", "统编版 · 2022课标修订"],
+  ["a45516ee-78ed-46f0-b88b-671174f2a2fe", "chinese", "语文九年级下册", "九年级", "下册", "统编版 · 上一版供回查"],
+  ["ed5f6a59-0cc5-47e9-adc3-0033711700ea", "physics", "物理九年级全一册", "九年级", "全一册", "人教版 · 2022课标修订"],
+  ["8c419b19-b3a9-4dbf-a8b4-546b7d337528", "chemistry", "化学九年级上册", "九年级", "上册", "人教版 · 2022课标修订"],
+  ["1998204c-f017-4f49-9000-0ba0b93d2a4d", "chemistry", "化学九年级下册", "九年级", "下册", "人教版 · 2022课标修订"],
+  ["61a4f9ac-8bc0-437b-bbc2-f2f86d0ae65c", "history", "世界历史九年级上册", "九年级", "上册", "统编版 · 2022课标修订"],
+  ["b21d337a-5bd5-4753-a515-013eb789656c", "history", "世界历史九年级下册", "九年级", "下册", "统编版 · 上一版供回查"],
+];
+const presetBooks = new Map(textbookCatalog.map(entry => {
+  const [resourceId, subject, title, grade, term, edition] = entry;
+  const url = new URL('https://basic.smartedu.cn/tchMaterial/detail');
+  url.search = new URLSearchParams({
+    contentType: 'assets_document',
+    contentId: resourceId,
+    catalogType: 'tchMaterial',
+    subCatalog: 'tchMaterial',
+  }).toString();
+  const id = 'textbook-' + resourceId;
+  return [id, {
+    id, subject, title, grade, term, edition, url: url.href,
+    kind: 'link', pageMode: 'none', page: 1, totalPages: 1000,
+    bookmarks: [], toc: [], updated: '2026-12-03T00:00:00Z',
+  }];
+}));
+
+function shelfBooks() {
+  const books = new Map(presetBooks);
+  for (const book of library) books.set(book.id, book);
+  return [...books.values()];
+}
+
+function findBook(id) {
+  return library.find(book => book.id === id) ?? presetBooks.get(id);
+}
+
+function isOfficialTextbook(book) {
+  return book?.kind === 'link' && presetBooks.get(book.id)?.url === book.url;
+}
+
 const newId = prefix => prefix+crypto.randomUUID().replaceAll('-','');
 let manifest=null, bankError='', bankBusy=false;
 const bankFilter={subject:preferences.defaultSubject,topic:'',query:''};
@@ -40,7 +113,7 @@ renderHome=function(){return '<section class="quick-start" aria-label="快速开
 const basicBackup=renderBackup;
 renderBackup=function(){return basicBackup()+'<section class="panel"><h2>课本与草稿也一起备份</h2><p>JSON 沿用版本 1，另含书架信息、目录、关联、书签、阅读页码和作答草稿。本机 PDF 文件保存在浏览器 IndexedDB，不打包进 JSON；换设备后重新导入同一 PDF 即可恢复阅读位置。</p><p class="muted">私有共享链接仍由原平台控制访问权限；请在老师和学生各自的浏览器中添加双方已有权限的链接。</p>'+action('下载当前原始保存数据','export-raw')+'</section>';};
 function textMatch(text,query) { const norm=s=>String(s).toLowerCase().replace(/[\s的·，、]/g,'');return norm(text).includes(norm(query)); }
-function textbookButton(q) { const b=library.find(b=>b.id===q.textbook?.bookId); return '<div class="textbook-action">'+action('查课本','lookup-book',q.id)+(b?'<span class="muted">'+esc(b.title)+' · 第'+q.textbook.page+'页</span>':'<span class="muted">可查章节，也可绑定到指定页</span>')+'</div>'; }
+function textbookButton(q) { const b=findBook(q.textbook?.bookId); return '<div class="textbook-action">'+action('查课本','lookup-book',q.id)+(b?'<span class="muted">'+esc(b.title)+' · 第'+q.textbook.page+'页</span>':'<span class="muted">可查章节，也可绑定到指定页</span>')+'</div>'; }
 function sourceLink(q) {if(!q.sourceUrl || (!safeURL(q.sourceUrl)&&!/^[a-zA-Z0-9_./-]+$/.test(q.sourceUrl)))return '';return '<p class="muted">'+esc(q.source)+(q.originalNumber?' · 原编号 '+esc(q.originalNumber):'')+' · <a class="text-button" target="_blank" rel="noopener noreferrer" href="'+esc(new URL(q.sourceUrl,location.href).href)+'">查看原课堂与讲评</a></p>';}
 function validFigure(g) {
   if (!g || !g.points || Array.isArray(g.points) || !Object.keys(g.points).length || Object.keys(g.points).length>60 || !Array.isArray(g.edges) || g.edges.length>100 || (g.aux!==undefined && (!Array.isArray(g.aux)||g.aux.length>100))) return false;
@@ -94,26 +167,46 @@ function renderBank() {
 }
 
 function saveLibrary(next) {const previous=library;library=next;if(!persist(questions)){library=previous;return false;}return true;}
-function updateBook(id,fields) {return saveLibrary(library.map(b=>b.id===id?{...b,...fields,updated:new Date().toISOString()}:b));}
+function saveBookRecord(book) {
+  const rest = library.filter(existing => existing.id !== book.id);
+  return saveLibrary([...rest, book]);
+}
+function updateBook(id, fields) {
+  const book = findBook(id);
+  if (!book) return false;
+  return saveBookRecord({...book, ...fields, updated: new Date().toISOString()});
+}
 function findChapters(query,subject='all') {
   // Deliberately searches every grade, independent of the shelf grade filter.
-  return library.filter(b=>matchesSubject(b,subject)).flatMap(b=>b.toc.filter(t=>textMatch([t.title,t.keywords,b.title,b.grade,b.edition].join(' '),query)).map(t=>({book:b,chapter:t})));
+  return shelfBooks().filter(b=>matchesSubject(b,subject)).flatMap(b=>b.toc.filter(t=>textMatch([t.title,t.keywords,b.title,b.grade,b.edition].join(' '),query)).map(t=>({book:b,chapter:t})));
 }
 function chapterResults(query,subject='all') {
   const list=findChapters(query,subject);
   return '<div class="chapter-results">'+(list.length?list.map(({book:b,chapter:t})=>'<article><strong>'+esc(t.title)+'</strong><p>'+esc(b.title)+' · '+esc(b.grade)+' '+esc(b.term)+' · '+esc(b.edition)+' · 第 '+t.page+' 页</p><button type="button" class="button secondary" data-action="read-chapter" data-value="'+b.id+'" data-page-number="'+t.page+'">跳到章节</button></article>').join(''):'<p class="muted">未找到已编目的章节。可先导入教材或添加阅读链接，再在教材中补目录与知识点关键词。</p>')+'</div>';
 }
 function renderBooks() {
-  const grades=[...new Set(['七年级','八年级','九年级',...library.map(b=>b.grade)])];
-  const list=library.filter(b=>matchesSubject(b,shelfFilter.subject)&&(shelfFilter.grade==='all'||b.grade===shelfFilter.grade));
-  return '<section class="panel">'+heading('电子课本书架','book')+'<p>本机 PDF 只保存在当前设备浏览器；教材链接可在新窗口阅读。老师和学生可分别添加双方有权限的共享链接。</p><div class="action-row">'+action('批量导入 PDF','add-pdfs','','button primary')+action('添加教材阅读链接','add-book')+'</div><input id="pdf-files" type="file" accept=".pdf,application/pdf" multiple hidden>'
+  const books = shelfBooks();
+  const grades=[...new Set(['七年级','八年级','九年级',...books.map(b=>b.grade)])];
+  const list=books.filter(b=>matchesSubject(b,shelfFilter.subject)&&(shelfFilter.grade==='all'||b.grade===shelfFilter.grade));
+  return '<section class="panel">'+heading('按年级查找课本','book')+'<p>已按深圳常用版本预置 '+presetBooks.size+' 册教材。点「官方阅读」打开对应册次，在国家智慧教育平台登录查看。自行导入的 PDF 保存在当前设备。</p><div class="action-row">'+action('批量导入 PDF','add-pdfs','','button primary')+action('添加教材阅读链接','add-book')+'</div><input id="pdf-files" type="file" accept=".pdf,application/pdf" multiple hidden>'
     +'<form id="shelf-search" class="shelf-search"><label>学科<select name="subject">'+options(subjectChoices,shelfFilter.subject)+'</select></label><label>书架年级<select name="grade">'+options([['all','全部年级'],...grades.map(g=>[g,g])],shelfFilter.grade)+'</select></label><label>跨年级查知识点<input name="query" value="'+esc(shelfFilter.query)+'" placeholder="如：三角形中位线"></label><button class="button primary">搜索课本</button></form>'+(shelfFilter.query?'<h3>跨年级章节搜索</h3>'+chapterResults(shelfFilter.query,shelfFilter.subject):'')+'</section>'
     +grades.filter(g=>shelfFilter.grade==='all'||shelfFilter.grade===g).map(g=>'<section class="panel"><h2>'+esc(g)+'书架</h2><div class="book-grid">'+(list.filter(b=>b.grade===g).map(bookCard).join('')||'<p class="empty">待添加教材。可导入 PDF，或添加对应版本的阅读链接。</p>')+'</div></section>').join('')
-    +'<section class="panel"><h2>官方教材入口</h2><p>人民教育出版社官网提供八科学科教材入口。具体版本、目录和页码请以正在使用的教材为准；未核实的单册不预填页码。</p><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://www.pep.com.cn/index.html">打开人教社官方教材入口</a><p class="muted">已核实入口：2026年12月3日。当前没有预置未经可读性确认的单册教材。</p></section>';
+    +'<section class="panel"><h2>教材来源</h2><div class="action-row"><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://basic.smartedu.cn/tchMaterial">国家中小学智慧教育平台</a><a class="button secondary" target="_blank" rel="noopener noreferrer" href="https://jc.pep.com.cn/">人教社电子教材目录</a></div></section>';
 }
-function bookCard(b) {return '<article class="book-card">'+subjectTag(b.subject)+'<h3>'+esc(b.title)+'</h3><p>'+esc(b.term)+' · '+esc(b.edition)+'</p><p class="muted">'+(b.kind==='pdf'?'本机 PDF':'阅读链接')+' · 上次第 '+b.page+' 页 · '+b.toc.length+' 个目录项</p><div class="action-row">'+action('继续阅读','read-book',b.id,'button primary')+action('编辑资料','edit-book',b.id)+'</div></article>';}
+function bookCard(b) {
+  const official = isOfficialTextbook(b);
+  const kind = b.kind === 'pdf' ? '本机 PDF' : '阅读链接';
+  const description = official ? '国家智慧教育平台' : kind + ' · 上次第 ' + b.page + ' 页';
+  const button = official
+    ? '<a class="button primary" target="_blank" rel="noopener noreferrer" href="'+esc(b.url)+'">官方阅读</a>'
+    : action('继续阅读','read-book',b.id,'button primary');
+  const details = official ? action('目录与书签','read-book',b.id) : action('编辑资料','edit-book',b.id);
+  return '<article class="book-card">'+subjectTag(b.subject)+'<h3>'+esc(b.title)+'</h3>'
+    +'<p>'+esc(b.term)+' · '+esc(b.edition)+'</p><p class="muted">'+esc(description)+'</p>'
+    +'<div class="action-row">'+button+details+'</div></article>';
+}
 function openBookEditor(id='',pending=null) {
-  const b=library.find(b=>b.id===id);bookEditId=id;
+  const b=findBook(id);bookEditId=id;
   const common=b||{title:pending?.name?.replace(/\.pdf$/i,'')||'',subject:'math',grade:'八年级',term:'下册',edition:'待确认版本',url:'',totalPages:1000,toc:[]};
   bookEditor.innerHTML='<div class="dialog-heading"><h2>'+ (b?'编辑教材信息':'添加教材阅读链接')+'</h2><button type="button" class="icon-button" data-action="close" aria-label="关闭">×</button></div><form id="book-form"><label>教材名称<input name="title" maxlength="200" required value="'+esc(common.title)+'"></label><div class="shelf-search"><label>学科<select name="subject">'+options(Object.entries(subjectNames),common.subject)+'</select></label><label>年级<input name="grade" list="shelf-grades" maxlength="30" required value="'+esc(common.grade)+'"><datalist id="shelf-grades"><option>七年级</option><option>八年级</option><option>九年级</option></datalist></label><label>册次<select name="term">'+options(['上册','下册','全一册','其他'].map(v=>[v,v]),common.term)+'</select></label></div><label>教材版本<input name="edition" maxlength="100" required value="'+esc(common.edition)+'" placeholder="如：人教版·2024修订"></label>'
     +(b?.kind==='pdf'?'<p class="muted">本机 PDF · 共 '+b.totalPages+' 页</p>':'<label>阅读或共享链接<input name="url" type="url" required value="'+esc(common.url)+'" placeholder="https://…"></label><label>可跳转的总页数<input name="totalPages" type="number" min="1" max="10000" required value="'+common.totalPages+'"></label><label>链接翻页方式<select name="pageMode">'+options([['fragment','PDF 链接：#page=页码'],['query','网页阅读器：?page=页码'],['none','外部平台自行翻页']],common.pageMode||'fragment')+'</select></label>')
@@ -124,11 +217,11 @@ function parseTOC(text,total,previous=[]) {
   return text.split('\n').map(l=>l.trim()).filter(Boolean).map((l,i)=>{const [title,page,keywords='']=l.split(/[|｜]/).map(p=>p.trim());if(!title||!intPage(Number(page))||Number(page)>total||title.length>200||keywords.length>500)throw new Error('目录第 '+(i+1)+' 行无效：请写「标题 | 文件页码 | 关键词」');return {id:previous.find(t=>t.title===title&&t.page===Number(page))?.id||newId('c-'),title,page:Number(page),keywords};});
 }
 function saveBookForm(f) {
-  try {const v=new FormData(f),b=library.find(b=>b.id===bookEditId);const total=b?.kind==='pdf'?b.totalPages:Number(v.get('totalPages'));
+  try {const v=new FormData(f),b=findBook(bookEditId);const total=b?.kind==='pdf'?b.totalPages:Number(v.get('totalPages'));
     const next={...(b||{id:newId('book-'),kind:'link',page:1,bookmarks:[]}),title:v.get('title').trim(),subject:v.get('subject'),grade:v.get('grade').trim(),term:v.get('term'),edition:v.get('edition').trim(),totalPages:total,toc:parseTOC(v.get('toc'),total,b?.toc),updated:new Date().toISOString()};
     if(next.kind==='link'){next.url=v.get('url').trim();next.pageMode=v.get('pageMode');}
     if(!validBook(next))throw new Error('请检查教材信息、页数、链接和目录格式。');
-    if(saveLibrary(b?library.map(x=>x.id===b.id?next:x):[...library,next])){bookEditor.close();render();if(reader.open&&readerBook===next.id)showReaderBook(next.id,next.page);notify('教材资料已保存。');}
+    if(saveBookRecord(next)){bookEditor.close();render();if(reader.open&&readerBook===next.id)showReaderBook(next.id,next.page);notify('教材资料已保存。');}
   }catch(e){f.querySelector('#book-error').textContent=e.message;}
 }
 let dbPromise;
@@ -181,12 +274,12 @@ async function importPDFs(files) {
 function readerHeader(title) {return '<div class="dialog-heading"><h2>'+esc(title)+'</h2><button type="button" class="button secondary" data-action="return-question">'+(readerContext?'回原题':'关闭阅读')+'</button></div>';}
 function lookupBook(qid) {
   const q=getQuestion(qid);if(!q)return;readerContext={qid,detail:detail.open};if(detail.open)detail.close();
-  const bound=library.find(b=>b.id===q.textbook?.bookId);
+  const bound=findBook(q.textbook?.bookId);
   if(bound)showReaderBook(bound.id,q.textbook.page);else showBookSearch(q.topic);
 }
 function showBookSearch(query='') {
   readerEpoch++;pdfTask?.cancel();readerBook=null;
-  reader.innerHTML=readerHeader('查课本 · 跨年级知识点')+'<form id="reader-search" class="shelf-search"><label>知识点<input name="query" value="'+esc(query)+'" placeholder="如：三角形中位线"></label><button class="button primary">搜索章节</button></form>'+chapterResults(query)+'<h3>选择一本教材，也可手动跳页绑定</h3><div class="book-grid">'+(library.map(b=>'<article class="book-card"><h3>'+esc(b.title)+'</h3><p>'+esc(b.grade+' '+b.term+' · '+b.edition)+'</p>'+action('打开教材','read-book',b.id)+'</article>').join('')||'<p class="muted">书架尚无教材。先回到原题，然后从首页进入「查课本」导入 PDF 或添加链接。</p>')+'</div>';
+  reader.innerHTML=readerHeader('查课本 · 跨年级知识点')+'<form id="reader-search" class="shelf-search"><label>知识点<input name="query" value="'+esc(query)+'" placeholder="如：三角形中位线"></label><button class="button primary">搜索章节</button></form>'+chapterResults(query)+'<h3>选择一本教材，也可手动跳页绑定</h3><div class="book-grid">'+(shelfBooks().map(b=>'<article class="book-card"><h3>'+esc(b.title)+'</h3><p>'+esc(b.grade+' '+b.term+' · '+b.edition)+'</p>'+action('打开教材','read-book',b.id)+'</article>').join('')||'<p class="muted">书架尚无教材。先回到原题，然后从首页进入「查课本」导入 PDF 或添加链接。</p>')+'</div>';
   if(!reader.open)reader.showModal();
 }
 function linkedQuestions(b,p) {
@@ -196,12 +289,18 @@ function linkedQuestions(b,p) {
 }
 function readingURL(b) {const u=new URL(b.url);if(b.pageMode==='query')u.searchParams.set('page',b.page);else if(b.pageMode!=='none')u.hash='page='+b.page;return u.href;}
 async function showReaderBook(id,p) {
-  let b=library.find(b=>b.id===id);if(!b)return;
+  let b=findBook(id);if(!b)return;
   const pageNo=Math.min(b.totalPages,Math.max(1,Number(p)||b.page));const old=b.page;
   if(old!==pageNo&&!updateBook(id,{page:pageNo}))return;
-  b=library.find(b=>b.id===id);readerBook=id;const epoch=++readerEpoch;pdfTask?.cancel();
-  reader.innerHTML=readerHeader(b.title)+'<p class="muted">'+esc(b.grade+' '+b.term+' · '+b.edition)+' · '+(b.kind==='pdf'?'当前设备 PDF':'阅读链接')+'</p><div class="reader-controls"><button class="button secondary" data-action="turn-book" data-value="-1" '+(b.page===1?'disabled':'')+'>上一页</button><form id="reader-page"><label>文件页码 <input aria-label="文件页码" name="page" type="number" min="1" max="'+b.totalPages+'" value="'+b.page+'"></label><span> / '+b.totalPages+'</span><button class="button secondary">跳页</button></form><button class="button secondary" data-action="turn-book" data-value="1" '+(b.page===b.totalPages?'disabled':'')+'>下一页</button>'+action(b.bookmarks.includes(b.page)?'取消此页书签':'加书签','bookmark',id)+action('放大','zoom-book','1')+action('缩小','zoom-book','-1')+'</div>'
-    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+(b.kind==='pdf'?'<p>正在读取第 '+b.page+' 页…</p>':'<p>点击下方在原平台阅读；关闭外部窗口后，原题仍保留在这里。</p><a class="button primary" target="_blank" rel="noopener noreferrer" href="'+esc(readingURL(b))+'">打开教材第 '+b.page+' 页</a><p class="muted">若原平台不支持链接跳页，请在原平台手动翻页，再在上方记录页码。私有资料使用你在原平台的现有权限。</p>')+'</section></div>'+linkedQuestions(b,b.page);
+  b=findBook(id);readerBook=id;const epoch=++readerEpoch;pdfTask?.cancel();
+  const official = isOfficialTextbook(b);
+  const pageTotal = official ? '' : '<span> / '+b.totalPages+'</span>';
+  const linkLabel = official ? '在国家平台阅读' : '打开教材第 '+b.page+' 页';
+  const linkHelp = official
+    ? '进入国家智慧教育平台后登录阅读。上方页码用于在工作台记录位置。'
+    : '若原平台需要手动翻页，可在上方记录页码。';
+  reader.innerHTML=readerHeader(b.title)+'<p class="muted">'+esc(b.grade+' '+b.term+' · '+b.edition)+' · '+(b.kind==='pdf'?'当前设备 PDF':'阅读链接')+'</p><div class="reader-controls"><button class="button secondary" data-action="turn-book" data-value="-1" '+(b.page===1?'disabled':'')+'>上一页</button><form id="reader-page"><label>文件页码 <input aria-label="文件页码" name="page" type="number" min="1" max="'+b.totalPages+'" value="'+b.page+'"></label>'+pageTotal+'<button class="button secondary">跳页</button></form><button class="button secondary" data-action="turn-book" data-value="1" '+(b.page===b.totalPages?'disabled':'')+'>下一页</button>'+action(b.bookmarks.includes(b.page)?'取消此页书签':'加书签','bookmark',id)+action('放大','zoom-book','1')+action('缩小','zoom-book','-1')+'</div>'
+    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+(b.kind==='pdf'?'<p>正在读取第 '+b.page+' 页…</p>':'<p>点击下方在原平台阅读；关闭外部窗口后，原题仍保留在这里。</p><a class="button primary" target="_blank" rel="noopener noreferrer" href="'+esc(readingURL(b))+'">'+esc(linkLabel)+'</a><p class="muted">'+esc(linkHelp)+'</p>')+'</section></div>'+linkedQuestions(b,b.page);
   if(!reader.open)reader.showModal();
   if(b.kind!=='pdf')return;
   try {
@@ -228,11 +327,11 @@ Object.assign(handlers,{
   'read-chapter':(button,id)=>{if(!reader.open)readerContext=null;readerZoom=1;showReaderBook(id,Number(button.dataset.pageNumber));},
   'return-question':returnToQuestion,
   'reader-search-all':()=>showBookSearch(),
-  'turn-book':(_,delta)=>{const b=library.find(b=>b.id===readerBook);if(b)showReaderBook(b.id,b.page+Number(delta));},
+  'turn-book':(_,delta)=>{const b=findBook(readerBook);if(b)showReaderBook(b.id,b.page+Number(delta));},
   'bookmark-go':(_,p)=>showReaderBook(readerBook,Number(p)),
-  bookmark:(_,id)=>{const b=library.find(b=>b.id===id),marks=b.bookmarks.includes(b.page)?b.bookmarks.filter(p=>p!==b.page):[...b.bookmarks,b.page].sort((a,c)=>a-c);if(updateBook(id,{bookmarks:marks}))showReaderBook(id,b.page);},
+  bookmark:(_,id)=>{const b=findBook(id),marks=b.bookmarks.includes(b.page)?b.bookmarks.filter(p=>p!==b.page):[...b.bookmarks,b.page].sort((a,c)=>a-c);if(updateBook(id,{bookmarks:marks}))showReaderBook(id,b.page);},
   'zoom-book':(_,dir)=>{readerZoom=Math.min(3,Math.max(.6,readerZoom+Number(dir)*.25));showReaderBook(readerBook);},
-  'bind-book':(_,id)=>{const b=library.find(b=>b.id===id),q=getQuestion(readerContext?.qid);if(!b||!q)return;const chapter=[...b.toc].sort((a,c)=>a.page-c.page).filter(t=>t.page<=b.page).at(-1);if(updateQuestion(q.id,{textbook:{bookId:b.id,page:b.page,chapterId:chapter?.id||''}})){notify('已绑定到 '+b.title+' 第 '+b.page+' 页。');reader.querySelector('[data-action="bind-book"]').textContent='当前页已绑定';reader.querySelector('.reader-related').outerHTML=linkedQuestions(b,b.page);}},
+  'bind-book':(_,id)=>{const b=findBook(id),q=getQuestion(readerContext?.qid);if(!b||!q)return;const chapter=[...b.toc].sort((a,c)=>a.page-c.page).filter(t=>t.page<=b.page).at(-1);if(updateQuestion(q.id,{textbook:{bookId:b.id,page:b.page,chapterId:chapter?.id||''}})){notify('已绑定到 '+b.title+' 第 '+b.page+' 页。');reader.querySelector('[data-action="bind-book"]').textContent='当前页已绑定';reader.querySelector('.reader-related').outerHTML=linkedQuestions(b,b.page);}},
   'from-book-question':(_,id)=>{readerEpoch++;pdfTask?.cancel();reader.close();readerContext=null;openDetail(id);}
 });
 document.addEventListener('submit',event=>{
@@ -240,7 +339,7 @@ document.addEventListener('submit',event=>{
   if(f.id==='bank-search'){event.preventDefault();const v=new FormData(f);Object.assign(bankFilter,{subject:v.get('subject'),topic:v.get('topic'),query:v.get('query').trim()});render();}
   if(f.id==='shelf-search'){event.preventDefault();const v=new FormData(f);Object.assign(shelfFilter,{subject:v.get('subject'),grade:v.get('grade'),query:v.get('query').trim()});render();}
   if(f.id==='reader-search'){event.preventDefault();showBookSearch(f.elements.query.value.trim());}
-  if(f.id==='reader-page'){event.preventDefault();const b=library.find(b=>b.id===readerBook),p=Number(f.elements.page.value);if(b&&intPage(p)&&p<=b.totalPages)showReaderBook(b.id,p);}
+  if(f.id==='reader-page'){event.preventDefault();const b=findBook(readerBook),p=Number(f.elements.page.value);if(b&&intPage(p)&&p<=b.totalPages)showReaderBook(b.id,p);}
   if(f.id==='book-form'){event.preventDefault();saveBookForm(f);}
 });
 document.addEventListener('change',event=>{
