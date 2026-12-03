@@ -379,7 +379,14 @@ async function loadEnglishVocabulary() {
       number: index + 1,
       group: Math.floor(index / wordsPerGroup) + 1
     }));
-    englishVocabulary = {topics, entries, groups: Math.ceil(words.length / wordsPerGroup)};
+    const groupLabels = [];
+    for (let start = 0; start < entries.length; start += wordsPerGroup) {
+      const groupEntries = entries.slice(start, start + wordsPerGroup);
+      const names = new Set(groupEntries.map(entry => topics[entry.topic - 1]));
+      const groupNumber = String(groupEntries[0].group).padStart(2, '0');
+      groupLabels.push('第 ' + groupNumber + ' 组 · ' + [...names].join(' / '));
+    }
+    englishVocabulary = {topics, entries, groupLabels};
   } catch {
     vocabularyError = true;
   } finally {
@@ -403,12 +410,12 @@ function renderEnglishVocabulary() {
       ? '<p role="alert">词库暂时未能加载，请重试。</p>' + action('重试', 'retry-english-words')
       : '<p role="status" class="muted">正在加载词库…</p>') + '</section>';
   }
-  const {topics, entries, groups} = englishVocabulary;
+  const {topics, entries, groupLabels} = englishVocabulary;
   const [mode, id] = vocabularyScope.split('-');
   const number = Number(id);
   const byGroup = mode === 'group';
   const groupLabel = group => '第 ' + String(group).padStart(2, '0') + ' 组';
-  const groupOptions = Array.from({length: groups}, (_, i) => ['group-' + (i + 1), groupLabel(i + 1)]);
+  const groupOptions = groupLabels.map((label, i) => ['group-' + (i + 1), label]);
   const topicOptions = topics.map((topic, i) => ['topic-' + (i + 1), topic]);
   const query = vocabularyQuery.toLowerCase();
   const selected = entries.filter(entry => {
@@ -416,10 +423,10 @@ function renderEnglishVocabulary() {
       .some(value => value.toLowerCase().includes(query));
     return (byGroup ? entry.group : entry.topic) === number;
   });
-  const title = query ? '全词库搜索' : byGroup ? groupLabel(number) : topics[number - 1];
+  const title = query ? '全词库搜索' : byGroup ? groupLabels[number - 1] : topics[number - 1];
   const groupControls = byGroup && !query ? '<div class="action-row">'
     + (number > 1 ? action('上一组', 'english-vocabulary-scope', 'group-' + (number - 1)) : '')
-    + (number < groups ? action('下一组', 'english-vocabulary-scope', 'group-' + (number + 1)) : '')
+    + (number < groupLabels.length ? action('下一组', 'english-vocabulary-scope', 'group-' + (number + 1)) : '')
     + '</div>' : '';
   const controls = query ? action('清除搜索', 'english-vocabulary-scope', vocabularyScope) : groupControls;
   const rows = selected.map(entry => '<tr><td>' + entry.number + '</td>'

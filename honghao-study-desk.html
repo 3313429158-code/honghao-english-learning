@@ -196,7 +196,8 @@ progress::-moz-progress-bar { background: var(--green); }
 .solution { background: #edf4e7; border-left: 3px solid #689a71; border-radius: 4px 10px 10px 4px; padding: 13px; margin: 12px 0; }
 .solution p + p { margin-top: 5px; }
 .action-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
-.vocabulary-search { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) auto; align-items: end; gap: 10px; margin: 14px 0; }
+.vocabulary-search { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr) auto; align-items: end; gap: 10px; margin: 14px 0; }
+.vocabulary-search label { min-width: 0; }
 .vocabulary-results { display: flex; gap: 10px; justify-content: space-between; align-items: center; flex-wrap: wrap; margin: 16px 0 10px; }
 .vocabulary-results .action-row { margin-top: 0; }
 .vocabulary-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
@@ -1628,7 +1629,7 @@ document.addEventListener('submit', event => {
 window.addEventListener('hashchange', route);
 </script>
 <script src="study-data/textbook-contents.js?v=20261203-contents"></script>
-<script src="study-desk.js?v=20261203-words"></script>
+<script src="study-desk.js?v=20261203-group-topics"></script>
 </body>
 </html>
 
