@@ -8,11 +8,11 @@ const root=path.resolve(__dirname,'..');
 function setup(saved=null){
   const values=new Map(saved?[['honghao-study-desk.v1',saved]]:[]);
   const node=()=>({append(){},setAttribute(){},addEventListener(){},classList:{toggle(){},add(){}},querySelector(){return node();},querySelectorAll(){return []},focus(){},hidden:false,textContent:''});
-  const ctx=vm.createContext({console,Intl,Date,JSON,Map,Set,URL,URLSearchParams,Blob,crypto:webcrypto,setTimeout(){return 1},clearTimeout(){},localStorage:{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},document:{querySelector:()=>node(),querySelectorAll:()=>[],createElement:()=>node(),body:node(),addEventListener(){}},window:{addEventListener(){}},location:{hash:''}});
+  const ctx=vm.createContext({console,Intl,Date,JSON,Map,Set,URL,URLSearchParams,Blob,crypto:webcrypto,setTimeout(){return 1},clearTimeout(){},localStorage:{get length(){return values.size},key:i=>[...values.keys()][i]??null,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v)},document:{querySelector:()=>node(),querySelectorAll:()=>[],createElement:()=>node(),body:node(),addEventListener(){}},window:{addEventListener(){}},location:{hash:''}});
   const html=fs.readFileSync(path.join(root,'honghao-study-desk.html'),'utf8');
   const core=html.match(/<script>([\s\S]*?)<\/script>/)[1].split("document.querySelector('#subject-nav').innerHTML")[0];
   vm.runInContext(core,ctx);
-  for (const asset of ['study-word-practice.js', 'study-word-match.js', 'study-weekend-grammar.js']) {
+  for (const asset of ['study-word-practice.js', 'study-word-match.js', 'study-wordbook.js', 'study-data/weekend-word-meanings.js', 'study-weekend-grammar.js']) {
     vm.runInContext(fs.readFileSync(path.join(root,asset),'utf8'),ctx);
   }
   const extra=fs.readFileSync(path.join(root,'study-desk.js'),'utf8').replace(/\r?\nroute\(\);\r?\nloadManifest\(\);\s*$/,'');
@@ -215,4 +215,103 @@ test('a rejected classroom alternative updates the same imported question withou
   assert.equal(desk.run('questions.length'),total);
   assert.equal(desk.run("getQuestion('english-sz2022-37').note"),'课堂前的笔记');
   assert.equal(desk.run("getQuestion('english-sz2022-37').history.length"),1);
+});
+
+test('every original word and accepted answer has a Chinese reading, including context-dependent meanings', () => {
+  const desk = setup();
+  const passages = weekendLesson(desk);
+  for (const p of passages) {
+    const source = [p.title, ...p.paragraphs, ...p.questions.flatMap(q => q.answers)].join(' ');
+    for (const [word] of source.matchAll(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)) {
+      desk.ctx.token = word;
+      assert.match(desk.run("weekendWordSense(classroomWordbook.normalize(token), token)[1]"), /[\u3400-\u9fff]/, word);
+    }
+    const markup = desk.run("weekendTab='" + p.id + "'; renderWeekendGrammar()");
+    const tokens = [p.title, ...p.paragraphs].join(' ').match(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g);
+    assert.equal((markup.match(/data-action="weekend-word"/g)||[]).length, tokens.length);
+    assert.equal((markup.match(/<input name="blank-/g)||[]).length, 10);
+    assert.equal((markup.match(/tabindex="0"/g)||[]).length, 1);
+    assert.doesNotMatch(markup, /data-original="[^"]*\[\[|笔记抄这句/);
+  }
+  assert.match(desk.run("weekendWordSense('added', '… |added| Lang Lang.')[1]"), /补充说/);
+  assert.match(desk.run("weekendWordSense('added', 'TCM is |added| ______ drinks.')[1]"), /添加/);
+  assert.match(desk.run("weekendWordSense('dish', ' (|dish|) ')[1]"), /一道菜/);
+  const quote = desk.run('weekendSentences(lesson[0].paragraphs[0])[1]');
+  assert.ok(quote.includes('Did you eat?') && quote.includes('How are you?'));
+  const markup = desk.run("weekendTab='A'; renderWeekendGrammar()");
+  assert.match(markup, /data-original="On Fifa’s ______ \(eleven\) birthday/);
+  assert.doesNotMatch(markup, /data-value="eleventh"/);
+  turnIn(desk, passages[0], passages[0].questions.map(q => q.answers[0]));
+  assert.match(desk.run('renderWeekendGrammar()'), /data-value="eleventh"/);
+});
+
+test('a clicked word keeps its Chinese meaning and each different source sentence across reloads', () => {
+  const desk = setup();
+  weekendLesson(desk);
+  const fields = new Map();
+  const popover = {hidden:true, querySelector(name) {
+    if (!fields.has(name)) fields.set(name, {});
+    return fields.get(name);
+  }};
+  desk.ctx.popover = popover;
+  desk.ctx.button = {
+    dataset:{pos:'名词', meaning:'一道菜，菜肴', value:'dish'}, textContent:'dish', setAttribute(){}, removeAttribute(){},
+    closest(){return {dataset:{wkSentence:'2-2',original:'She has tried many ______ (dish) and drinks.'}};}
+  };
+  desk.run("view.querySelector = s => s === '#wk-definition' ? popover : null; markWeekendWord(button,'dish'); markWeekendWord(button,'dish')");
+  assert.equal(popover.hidden, false);
+  assert.match(fields.get('.wk-definition-meaning').textContent, /一道菜/);
+  assert.match(fields.get('small').textContent, /已收入/);
+  assert.equal(desk.run('classroomWordbook.list().length'), 1);
+  assert.equal(desk.run('classroomWordbook.list()[0].contexts.length'), 1);
+  desk.run("classroomWordbook.save({...classroomWordbook.list()[0].contexts[0], sentenceId:'3-0', sentence:'The dish was delicious.'})");
+  const restored = setup();
+  for (const [k,v] of desk.values) restored.values.set(k,v);
+  weekendLesson(restored);
+  assert.equal(restored.run('classroomWordbook.list()[0].contexts.length'), 2);
+  assert.match(restored.run('classroomWordbook.list()[0].source'), /中国饮食文化/);
+  assert.match(restored.run('renderWeekendGrammar()'), /class="wk-word is-saved"[^>]*data-value="dish"/);
+  assert.equal(restored.run('weekendRecord(lesson[0]).submitted'), false);
+});
+
+test('the existing vocabulary book merges local senses, syncs new contexts, and preserves other courses', async () => {
+  const desk = setup();
+  const nodes = new Map();
+  function node(tag = 'div') {
+    return {tag, children:[], textContent:'', append(...children){this.children.push(...children)},
+      replaceChildren(){this.children=[]}, classList:{toggle(){}}, setAttribute(){}};
+  }
+  const listeners = new Map();
+  desk.ctx.document = {
+    querySelector(selector) {
+      if (selector === '#cloudSignedIn') return null;
+      if (!nodes.has(selector)) nodes.set(selector, node());
+      return nodes.get(selector);
+    }, createElement:node, querySelectorAll:()=>[], addEventListener:(name,fn)=>listeners.set(name,fn)
+  };
+  const entry = {word:'added', source:'周末语法填空 B · 雪山上的音乐会', sentence:'… added Lang Lang.', sentenceId:'3-1',
+    passage:'B', meaning:'补充说', part_of_speech:'动词'};
+  desk.ctx.entries = [entry, {...entry, word:'air', meaning:'空气'}];
+  desk.run('entries.forEach(classroomWordbook.save)');
+  vm.runInContext(fs.readFileSync(path.join(root,'study-vocabulary-page.js'),'utf8'),desk.ctx);
+  assert.match(nodes.get('#summary').textContent, /共 2 个生词/);
+  const cloud = new Map([['air',{word:'air',status:'uncertain',meaning:'空气',source:'day2'}]]);
+  const writes = [];
+  desk.ctx.window.HonghaoCloud = {ready:Promise.resolve(),getUser:()=>({id:'example'}), listVocabulary:async()=>[...cloud.values()],
+    async trackWord(word,status,source,meaning,part_of_speech) {
+      writes.push(word);
+      cloud.set(word,{word,status,source,meaning,part_of_speech});
+      return true;
+    }};
+  const refresh = listeners.get('honghao:cloud-synced');
+  await refresh();
+  desk.ctx.second = {...entry, passage:'C', source:'周末语法填空 C · 年轻人与中药材食品',sentenceId:'0-2',sentence:'TCM is added ______ drinks.',meaning:'加入'};
+  desk.run('classroomWordbook.save(second)');
+  await refresh();
+  await refresh();
+  assert.deepEqual(writes, ['added','added']);
+  assert.match(cloud.get('added').source, /Lang Lang\.[\s\S]*TCM is added/);
+  assert.match(cloud.get('added').meaning, /补充说.*加入/);
+  assert.deepEqual(cloud.get('air'), {word:'air',status:'uncertain',meaning:'空气',source:'day2'});
+  assert.match(nodes.get('#summary').textContent, /共 2 个生词/);
 });

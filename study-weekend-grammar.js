@@ -149,22 +149,152 @@ function weekendTabs() {
     + esc(t.label) + (t.done ? '<small>已批改</small>' : '') + '</a>').join('') + '</nav>';
 }
 
-function weekendText(passage, record) {
-  const inputs = new Map(passage.questions.map((q,i) => {
-    const label = '第 ' + q.number + ' 空';
-    const value = record.answers[i];
-    const status = record.submitted ? weekendGrade(q,value,record.decision) : '';
-    const body = record.submitted
-      ? '<span class="wk-fill ' + status + '" aria-label="' + label + '，' + weekendStatus[status] + '">'
-        + esc(weekendUnknown(value) ? '暂时不会' : value) + '</span>'
-      : '<input name="blank-' + q.number + '" aria-label="' + label
-        + '" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(value) + '">';
-    return [q.number, '<span class="wk-blank"><span class="wk-number">(' + q.number + ')</span>' + body + '</span>'];
-  }));
-  return '<div class="wk-text" lang="en">' + passage.paragraphs.map(p => '<p>' + esc(p)
-    .replace(/\[\[(\d+)\]\]/g, (_, n) => inputs.get(Number(n))) + '</p>').join('') + '</div>'
+const weekendTokens = /([A-Za-z]+(?:['’-][A-Za-z]+)*)/g;
+
+function weekendSentences(paragraph) {
+  // A question inside a quotation can be followed by the rest of the same sentence.
+  return paragraph.replace(/([.!?][”’]?)\s+(?=[“‘]?[A-Z])/g, '$1\n').split('\n');
+}
+
+function weekendWords(fragment, before, after, saved) {
+  let offset = 0;
+  return fragment.split(weekendTokens).map((token, i) => {
+    const start = offset;
+    offset += token.length;
+    if (i % 2 === 0) return esc(token);
+    const word = classroomWordbook.normalize(token);
+    if (!Object.hasOwn(weekendWordMeanings, word)) return esc(token);
+    const context = before + fragment.slice(0, start) + '|' + token + '|' + fragment.slice(offset) + after;
+    const [pos, meaning] = weekendWordSense(word, context);
+    return '<button type="button" class="wk-word' + (saved.has(word) ? ' is-saved' : '')
+      + '" tabindex="-1" data-action="weekend-word" data-value="' + esc(word)
+      + '" data-pos="' + esc(pos) + '" data-meaning="' + esc(meaning) + '">' + esc(token) + '</button>';
+  }).join('');
+}
+
+function weekendBlank(q, record, index, before, after, saved) {
+  const label = '第 ' + q.number + ' 空';
+  const value = record.answers[index];
+  let body;
+  if (record.submitted) {
+    const status = weekendGrade(q, value, record.decision);
+    const accepted = q.answers.includes(normalizeWeekendAnswer(value)) || (q.number === 12 && normalizeWeekendAnswer(value) === 'promote');
+    const contents = accepted ? weekendWords(value, before, after, saved)
+      : esc(weekendUnknown(value) ? '暂时不会' : value);
+    body = '<span class="wk-fill ' + status + '" aria-label="' + label + '，' + weekendStatus[status] + '">' + contents + '</span>';
+  } else {
+    body = '<input name="blank-' + q.number + '" aria-label="' + label
+      + '" maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + esc(value) + '">';
+  }
+  return '<span class="wk-blank"><span class="wk-number">(' + q.number + ')</span>' + body + '</span>';
+}
+
+function weekendSentence(text, id, passage, record, saved) {
+  const original = text.replace(/\[\[(\d+)\]\]/g, (_, n) => {
+    if (!record.submitted) return '______';
+    const i = passage.questions.findIndex(q => q.number === Number(n));
+    const q = passage.questions[i];
+    const answer = normalizeWeekendAnswer(record.answers[i]);
+    return q.answers.includes(answer) || (q.number === 12 && answer === 'promote') ? answer : q.answers[0];
+  });
+  let offset = 0;
+  const content = text.split(/(\[\[\d+\]\])/g).map((part, i) => {
+    const before = text.slice(0, offset);
+    offset += part.length;
+    const after = text.slice(offset);
+    if (i % 2 === 0) return weekendWords(part, before, after, saved);
+    const n = Number(part.slice(2, -2));
+    const index = passage.questions.findIndex(q => q.number === n);
+    return weekendBlank(passage.questions[index], record, index, before, after, saved);
+  }).join('');
+  return '<span data-wk-sentence="' + esc(id) + '" data-original="' + esc(original) + '">' + content + '</span>';
+}
+
+function weekendText(passage, record, saved) {
+  return '<div class="wk-text" lang="en">' + passage.paragraphs.map((paragraph, p) => '<p>'
+    + weekendSentences(paragraph).map((sentence, i) => weekendSentence(sentence, p + '-' + i, passage, record, saved)).join(' ')
+    + '</p>').join('') + '</div>'
     + '<details class="wk-gloss"><summary>原卷词语提示</summary><p>' + esc(passage.glossary) + '</p></details>';
 }
+
+let weekendOpenWord = null;
+
+function positionWeekendDefinition() {
+  if (!weekendOpenWord?.isConnected) { weekendOpenWord = null; return; }
+  const panel = view.querySelector('#wk-definition');
+  if (!panel || panel.hidden) return;
+  const anchor = weekendOpenWord.getBoundingClientRect();
+  if (anchor.bottom < 0 || anchor.top > window.innerHeight) { closeWeekendDefinition(); return; }
+  const box = panel.getBoundingClientRect();
+  panel.style.left = Math.max(8, Math.min(anchor.left, window.innerWidth - box.width - 8)) + 'px';
+  const below = anchor.bottom + 7;
+  panel.style.top = (below + box.height < window.innerHeight - 8 ? below : Math.max(8, anchor.top - box.height - 7)) + 'px';
+}
+
+function closeWeekendDefinition() {
+  if (!weekendOpenWord) return;
+  const panel = view.querySelector('#wk-definition');
+  if (panel) panel.hidden = true;
+  weekendOpenWord.removeAttribute('aria-describedby');
+  weekendOpenWord = null;
+}
+
+function weekendWordFocus(button) {
+  const previous = view.querySelector('.wk-word[tabindex="0"]');
+  if (previous && previous !== button) previous.tabIndex = -1;
+  button.tabIndex = 0;
+}
+
+function updateWeekendMarks() {
+  const saved = new Set(classroomWordbook.list().map(item => item.word));
+  for (const item of view.querySelectorAll('.wk-word')) item.classList.toggle('is-saved', saved.has(item.dataset.value));
+  const count = view.querySelector('#wk-word-count');
+  if (count) count.textContent = saved.size;
+}
+
+function markWeekendWord(button, word) {
+  const passage = weekendPassages.find(p => p.id === weekendTab);
+  const context = button.closest('[data-wk-sentence]');
+  if (!passage || !context) return;
+  closeWeekendDefinition();
+  weekendWordFocus(button);
+  const saved = classroomWordbook.save({
+    word, display: ['人名', '专有名词', '缩写'].includes(button.dataset.pos) || word === 'i' ? button.textContent : word,
+    meaning:button.dataset.meaning, part_of_speech:button.dataset.pos,
+    passage:passage.id, source:'周末语法填空 ' + passage.id + ' · ' + passage.label,
+    sentenceId:context.dataset.wkSentence, sentence:context.dataset.original
+  });
+  if (saved) updateWeekendMarks();
+  const panel = view.querySelector('#wk-definition');
+  panel.querySelector('strong').textContent = button.textContent;
+  panel.querySelector('.wk-definition-meaning').textContent = button.dataset.pos + ' · ' + button.dataset.meaning;
+  panel.querySelector('small').textContent = saved ? '已收入生词本' : '浏览器未能保存这个词';
+  panel.hidden = false;
+  button.setAttribute('aria-describedby', 'wk-definition');
+  weekendOpenWord = button;
+  positionWeekendDefinition();
+}
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') { closeWeekendDefinition(); return; }
+  if (!event.target.matches?.('.wk-word') || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  const words = [...view.querySelectorAll('.wk-word')];
+  const next = words[words.indexOf(event.target) + (event.key === 'ArrowRight' ? 1 : -1)];
+  if (next) { event.preventDefault(); weekendWordFocus(next); next.focus(); }
+});
+function dismissWeekendWord(event) {
+  if (weekendOpenWord && !event.target.closest?.('.wk-word, #wk-definition')) closeWeekendDefinition();
+}
+document.addEventListener('click', dismissWeekendWord);
+document.addEventListener('focusin', event => {
+  if (weekendOpenWord && event.target !== weekendOpenWord && !event.target.closest?.('#wk-definition')) closeWeekendDefinition();
+});
+window.addEventListener('scroll', positionWeekendDefinition, true);
+window.addEventListener('resize', positionWeekendDefinition);
+window.addEventListener('hashchange', closeWeekendDefinition);
+window.addEventListener('storage', event => {
+  if (page === 'english-weekend' && classroomWordbook.isStorageKey(event.key)) updateWeekendMarks();
+});
 
 function weekendAnswerLabel(q) {
   return q.answers.join(' / ');
@@ -231,16 +361,23 @@ function renderWeekendGrammar() {
   const passage = weekendPassages.find(p => p.id === weekendTab) || weekendPassages[0];
   const record = weekendRecord(passage);
   const rows = weekendResults(passage,record);
-  const top = '<div class="wk-heading"><div><h2>' + esc(passage.title) + '</h2><p>' + esc(passage.source)
-    + ' · 本册第 ' + passage.questions[0].number + '—' + passage.questions.at(-1).number + ' 空</p></div></div>';
+  const saved = new Set(classroomWordbook.list().map(item => item.word));
+  const title = weekendSentence(passage.title, 'title', passage, record, saved).replace('tabindex="-1"', 'tabindex="0"');
+  const top = '<div class="wk-heading"><div><h2 lang="en">' + title + '</h2><p>' + esc(passage.source)
+    + ' · 本册第 ' + passage.questions[0].number + '—' + passage.questions.at(-1).number + ' 空</p></div>'
+    + '<a class="wk-book-link" href="vocabulary.html?v=20261203-wordbook#weekend-' + passage.id.toLowerCase()
+    + '">' + icon('book') + ' 生词本 <span id="wk-word-count" title="本机课堂生词数">' + saved.size + '</span></a></div>'
+    + '<p class="wk-word-help" title="键盘可用左右方向键选词，回车查看释义">点英文单词看中文，标黄的词会收进生词本。</p>'
+    + '<aside id="wk-definition" class="wk-definition" lang="zh-CN" role="status" hidden>'
+    + '<strong lang="en"></strong><span class="wk-definition-meaning"></span><small></small></aside>';
   if (!record.submitted) {
     return tabs + '<section class="panel wk-passage">' + top + '<form id="weekend-form" data-passage="' + passage.id
-      + '">' + weekendText(passage,record) + '<div class="wk-submit"><div><b id="wk-progress">已填 '
+      + '">' + weekendText(passage,record,saved) + '<div class="wk-submit"><div><b id="wk-progress">已填 '
       + record.answers.filter(s => s.trim()).length + ' / 10 空</b><p>暂时不会的空可填 ?，批改后一起讲。</p></div>'
       + '<button type="submit" class="button primary">提交本篇并批改</button></div></form></section>';
   }
   const nextId = {A:'b', B:'c', C:'errors'}[passage.id];
-  return tabs + '<section class="panel wk-passage">' + top + weekendText(passage,record) + '</section>'
+  return tabs + '<section class="panel wk-passage">' + top + weekendText(passage,record,saved) + '</section>'
     + '<section class="panel wk-summary" id="weekend-result" tabindex="-1"><h2>本篇批改</h2><p class="wk-score">'
     + weekendCounts(rows) + '</p><h3>本篇错题归纳</h3>' + weekendErrorGroups(rows) + '</section>'
     + '<section class="panel wk-details"><div class="wk-details-heading"><h2>逐空讲评与笔记</h2>'
@@ -250,6 +387,7 @@ function renderWeekendGrammar() {
 }
 
 Object.assign(handlers, {
+  'weekend-word':markWeekendWord,
   'weekend-load':() => { loadWeekendGrammar(); render(); },
   'weekend-expand':button => {
     const details = [...view.querySelectorAll('.wk-analysis')];

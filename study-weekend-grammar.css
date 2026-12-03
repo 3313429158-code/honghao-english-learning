@@ -45,3 +45,17 @@
   .wk-text { font-size:1.07rem; }
   .wk-explain { padding-left:0; }
 }
+.wk-heading { display:flex; align-items:center; justify-content:space-between; gap:.75rem; flex-wrap:wrap; margin-bottom:.65rem; }
+.wk-book-link { display:inline-flex; align-items:center; gap:.38rem; padding:.4rem .7rem; border:1px solid var(--line); border-radius:.55rem; color:var(--forest); font-size:.9rem; font-weight:650; text-decoration:none; }
+.wk-book-link svg { width:1.1em; height:1.1em; }
+#wk-word-count { font-variant-numeric:tabular-nums; }
+.wk-word-help { margin:0 0 .65rem; font-size:.85rem; color:var(--muted); }
+button.wk-word { display:inline; padding:0; margin:0; min-width:0; min-height:0; border:0; border-radius:.13em; background:none; font:inherit; line-height:inherit; letter-spacing:inherit; color:inherit; vertical-align:baseline; }
+button.wk-word.is-saved { background:#ffe59b; color:#382c14; box-shadow:inset 0 -2px #b98426; }
+@media (hover:hover) { button.wk-word:hover { text-decoration:underline; text-underline-offset:.16em; } }
+.wk-word:focus-visible { outline:2px solid #936610; outline-offset:1px; }
+.wk-definition { position:fixed; z-index:40; width:max-content; max-width:min(20rem,calc(100vw - 16px)); padding:.7rem .95rem; border:1px solid #ccb169; border-radius:.65rem; background:#fffdf4; color:#2b342a; box-shadow:0 6px 20px #2332222a; overflow-wrap:anywhere; }
+.wk-definition[hidden] { display:none; }
+.wk-definition strong { display:block; color:#674808; font:700 1.16rem/1.3 Georgia,"Times New Roman",serif; }
+.wk-definition-meaning { display:block; font-size:1rem; line-height:1.5; padding:.15rem 0; }
+.wk-definition small { color:#58604d; font-size:.77rem; }

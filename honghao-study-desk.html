@@ -7,7 +7,7 @@
   <meta name="description" content="宏浩的初三八科错题与复习工作台">
   <title>宏浩的学习工作台</title>
   <link rel="stylesheet" href="study-desk.css?v=20261203-inline">
-  <link rel="stylesheet" href="study-weekend-grammar.css?v=20261203-class">
+  <link rel="stylesheet" href="study-weekend-grammar.css?v=20261203-wordbook">
   <style>
 :root {
   color-scheme: light;
@@ -1095,7 +1095,7 @@ function renderSubject(subject) {
     + (topicCards.length > 4 ? '<details class="note-box"><summary>更多公式和知识点</summary><div class="knowledge-grid">'
       + topicCards.slice(4).join('') + '</div></details>' : '') + '</section>';
   const englishLesson = subject === 'english'
-    ? '<p class="panel-subtitle">' + href('周末语法填空讲评 · 3 篇', 'english-weekend-a', 'button primary') + '</p>' + renderEnglishClassroom()
+    ? '<p class="panel-subtitle">' + href('周末语法填空讲评 · 3 篇', 'english-weekend-a', 'button primary') + ' <a class="button secondary" href="vocabulary.html?v=20261203-wordbook">生词本</a></p>' + renderEnglishClassroom()
     : '';
   return englishLesson + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
@@ -1701,7 +1701,9 @@ window.addEventListener('hashchange', route);
 <script src="study-data/textbook-contents.js?v=20261203-contents"></script>
 <script src="study-word-practice.js?v=20261203-match"></script>
 <script src="study-word-match.js?v=20261203-all32-audio"></script>
-<script src="study-weekend-grammar.js?v=20261203-class"></script>
+<script src="study-wordbook.js?v=20261203-wordbook"></script>
+<script src="study-data/weekend-word-meanings.js?v=20261203-wordbook"></script>
+<script src="study-weekend-grammar.js?v=20261203-wordbook"></script>
 <script src="study-desk.js?v=20261203-match"></script>
 </body>
 </html>
