@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#20564f" />
     <title>单词邮局 · 宏仁英语</title>
-    <link rel="stylesheet" href="post.css" />
+    <link rel="stylesheet" href="post.css?v=delivery1" />
   </head>
   <body>
     <header>
@@ -33,12 +33,14 @@
       </div>
       <nav class="units" id="units" aria-label="选择单元"></nav>
       <div id="unit-info" class="unit-info"></div>
-      <nav class="modes" id="modes" aria-label="选择练习方式"></nav>
+      <div class="mode-bar"><nav class="modes" id="modes" aria-label="选择练习方式"></nav>
+        <div id="sound-setting" hidden><button type="button" id="sound-effects" class="minor" data-effects aria-pressed="true" title="切换游戏提示音，单词朗读独立播放">游戏音效：开</button></div>
+      </div>
       <div id="stage" aria-busy="true"><p>正在打开课本词表…</p></div>
       <div id="voice-note" class="small" role="status"></div>
       <p id="storage-note" class="small">本机自动保存每个单元的进度和错词。</p>
     </main>
     <script src="../unit5-paper/ink.js" defer></script>
-    <script src="post.js" defer></script>
+    <script src="post.js?v=delivery1" defer></script>
   </body>
 </html>

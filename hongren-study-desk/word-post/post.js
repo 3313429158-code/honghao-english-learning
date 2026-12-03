@@ -1,6 +1,6 @@
 'use strict';
 const $ = (id) => document.getElementById(id);
-const modeNames = { match: '配对消消乐', context: '语境选词', spell: '听音拼写', list: '完整词表' };
+const modeNames = { match: '配对消消乐', deliver: '听音投递', context: '语境选词', spell: '听音拼写', list: '完整词表' };
 const memory = new Map(),
   cache = new Map(),
   prefix = 'hongren.word-post.v1.';
@@ -58,9 +58,47 @@ const inScope = () => (unit ? units[unit - 1].words : units.flatMap((u) => u.wor
 const wordState = (id, m) => read('word.' + id + '.' + m, {});
 const misses = (m) =>
   inScope().filter((w) =>
-    m ? wordState(w.id, m).wrong : ['match', 'context', 'spell'].some((k) => wordState(w.id, k).wrong),
+    m ? wordState(w.id, m).wrong : ['match', 'deliver', 'context', 'spell'].some((k) => wordState(w.id, k).wrong),
   );
 const gameKey = () => ['round', unit, mode, retry ? 'review' : 'main'].join('.');
+let effectsOn = read('effects', true);
+let effectsBus;
+function effectSound(cue) {
+  if (!effectsOn || unit !== 5) return;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audioContext ||= new Audio();
+    if (audioContext.state !== 'running') audioContext.resume().catch(() => {});
+    if (!effectsBus) {
+      effectsBus = audioContext.createGain();
+      effectsBus.connect(audioContext.destination);
+    }
+    const notes = {
+      select: [540],
+      right: [580, 790],
+      wrong: [320, 260],
+      stamp: [490, 660, 830],
+      finish: [523, 659, 784, 1047],
+    }[cue];
+    const now = audioContext.currentTime;
+    effectsBus.gain.setValueAtTime(0.65, now);
+    notes.forEach((hz, index) => {
+      const tone = audioContext.createOscillator(), envelope = audioContext.createGain();
+      const start = now + index * 0.095, end = start + (cue === 'finish' ? 0.22 : 0.13);
+      tone.type = cue === 'stamp' ? 'triangle' : 'sine';
+      tone.frequency.setValueAtTime(hz, start);
+      envelope.gain.setValueAtTime(0.001, start);
+      envelope.gain.exponentialRampToValueAtTime(cue === 'select' ? 0.03 : 0.095, start + 0.012);
+      envelope.gain.exponentialRampToValueAtTime(0.001, end);
+      tone.connect(envelope);
+      envelope.connect(effectsBus);
+      tone.onended = () => { tone.disconnect(); envelope.disconnect(); };
+      tone.start(start);
+      tone.stop(end + 0.015);
+    });
+  } catch { /* Games and word pronunciation also work without effects. */ }
+}
 function markWord(id, ok, first = true) {
   const r = wordState(id, mode);
   if (!ok) {
@@ -144,6 +182,7 @@ function readRoute() {
     n = q.get('unit');
   unit = n === 'all' ? 0 : /^[1-6]$/.test(n || '') ? Number(n) : 5;
   mode = Object.hasOwn(modeNames, q.get('mode')) ? q.get('mode') : 'match';
+  if (mode === 'deliver' && unit !== 5) mode = 'match';
   retry = q.get('review') === '1' && mode !== 'list';
 }
 function planGame() {
@@ -187,6 +226,12 @@ function prepare() {
     game.batch = { ids: batch, left: mixed(batch), right: mixed(batch), solved: [] };
     persist();
   }
+  if (mode === 'deliver' && !game.options && game.done.length < game.deck.length) {
+    const target = current().zh;
+    const meanings = [...new Set(inScope().map(w => w.zh))].filter(meaning => meaning !== target);
+    game.options = mixed([target, ...mixed(meanings).slice(0, 2)]);
+    persist();
+  }
   if (mode === 'context' && !game.options && game.done.length < game.deck.length) {
     const w = current(),
       key = blank(w);
@@ -199,9 +244,10 @@ const blank = (w) => w.context.match(/\[([^\]]+)\]/)[1];
 function navigate(nextUnit, nextMode, review = false, fresh = false) {
   stopVoice();
   unit = nextUnit;
-  mode = nextMode;
+  mode = nextMode === 'deliver' && nextUnit !== 5 ? 'match' : nextMode;
   retry = review;
   tableFilter = 'all';
+  pen = false;
   setRoute();
   loadGame(fresh);
   render();
@@ -243,7 +289,11 @@ function navigation() {
     (unit !== 6 ? '<a href="../books/?book=english#p78">第 78 页 ↗</a>' : '') +
     ([0, 2, 5, 6].includes(unit) ? ' <a href="../books/?book=english#p79">第 79 页 ↗</a>' : '') +
     '</span>';
+  $('sound-setting').hidden = unit !== 5;
+  $('sound-effects').setAttribute('aria-pressed', String(effectsOn));
+  $('sound-effects').textContent = effectsOn ? '游戏音效：开' : '游戏音效：关';
   $('modes').innerHTML = Object.entries(modeNames)
+    .filter(([key]) => key !== 'deliver' || unit === 5)
     .map(
       ([k, n]) => '<button data-mode="' + k + '" aria-pressed="' + (mode === k) + '">' + n + '</button>',
     )
@@ -251,6 +301,31 @@ function navigation() {
 }
 function troubleCount() {
   return misses(mode).length;
+}
+const stops = ['设计室', '装配间', '试验场'];
+function routeStrip(done, total) {
+  if (unit !== 5 || mode === 'list' || !total) return '';
+  const milestones = [...new Set([Math.ceil(total / 3), Math.ceil(total * 2 / 3), total])];
+  const stamps = milestones.map((goal, i) =>
+    '<span class="destination' + (done >= goal ? ' stamped' : '') + '">' +
+    '<i aria-hidden="true">' + (done >= goal ? '✓' : '·') + '</i>' + stops[i] + ' ' + goal + '</span>').join('');
+  return '<div class="mail-route" aria-label="投递路线"><div class="route-stops">' + stamps +
+    '</div><div class="road" aria-hidden="true"><div class="mail-van" style="left:' + (done / total * 100) +
+    '%"><i></i></div></div><span class="airmail" aria-hidden="true">✉</span><span class="mark-fx" aria-hidden="true">签收</span></div>';
+}
+function celebrate(ok, done, tiles = []) {
+  if (unit !== 5) return;
+  const total = game.deck.length;
+  const milestone = ok && (done === Math.ceil(total / 3) || done === Math.ceil(2 * total / 3));
+  const cue = !ok ? 'wrong' : milestone || done === total ? 'stamp' : 'right';
+  const stage = $('stage').firstElementChild;
+  if (!stage) return;
+  stage.classList.add('effect-' + cue);
+  for (const tile of tiles) {
+    const node = stage.querySelector('[data-tile="' + tile.id + '"][data-side="' + tile.side + '"]');
+    node?.classList.add(ok ? 'matched-now' : 'try-again');
+  }
+  effectSound(cue);
 }
 function topCard(title) {
   const done =
@@ -274,7 +349,7 @@ function topCard(title) {
     (total || 1) +
     '"><i style="width:' +
     (total ? (done / total) * 100 : 0) +
-    '%"></i></div>'
+    '%"></i></div>' + routeStrip(done, total)
   );
 }
 function reviewButtons() {
@@ -290,7 +365,7 @@ function finished() {
   if (!game.deck.length)
     return '<h3>这个模式目前没有错词</h3><button class="primary" data-main>回到完整练习</button>';
   return (
-    topCard('这一轮练完了') +
+    topCard(unit === 5 ? '本轮投递完成' : '这一轮练完了') +
     '<p class="summary">共练了 <b>' +
     game.deck.length +
     '</b> 条，首次答对 <b>' +
@@ -365,6 +440,7 @@ function pressTile(id, side) {
     }
   }
   if (!selection || selection.side === side) {
+    if (unit === 5 && side === 'right') effectSound('select');
     selection = selection?.id === id && selection.side === side ? null : { id, side };
     message = selection ? '已选中，请点另一栏里对应的一张。' : '';
     drawStage();
@@ -390,6 +466,14 @@ function pressTile(id, side) {
   }
   persist();
   drawStage();
+  celebrate(en === zh, game.done.length + game.batch.solved.length, [{id: en, side:'left'}, {id: zh, side:'right'}]);
+}
+function drawAfterAdvance() {
+  drawStage();
+  if (unit === 5 && game.deck.length && game.done.length === game.deck.length) {
+    $('stage').firstElementChild?.classList.add('effect-finish');
+    effectSound('finish');
+  }
 }
 function batchNext() {
   if (!game.batch || game.batch.solved.length !== game.batch.ids.length) return;
@@ -399,7 +483,7 @@ function batchNext() {
   message = '';
   persist();
   prepare();
-  drawStage();
+  drawAfterAdvance();
 }
 function rectFeedback(w, f) {
   return (
@@ -429,11 +513,24 @@ function rectFeedback(w, f) {
     '</button></div>'
   );
 }
+function delivery(w, feedback) {
+  const options = game.options.map((meaning, i) => {
+    const state = !feedback ? '' : meaning === w.zh ? ' signed' : meaning === feedback.value ? ' returned' : '';
+    return '<button type="button" class="mailbox' + state + '" data-option="' + i + '" ' +
+      (feedback ? 'disabled' : '') + '><i class="mail-slot" aria-hidden="true"></i><span class="mail-address">' +
+      esc(meaning) + '</span><small>' + (state === ' signed' ? '✓ 正确地址' : state === ' returned' ? '需改投' :
+      String.fromCharCode(65 + i) + ' 号邮筒') + '</small></button>';
+  }).join('');
+  return '<div class="listen-letter"><button type="button" class="play" data-voice="' + w.id +
+    '">▷ 听本封来信</button><span>听英文，点对应的中文邮筒。可以重复听。</span></div>' +
+    '<div class="mailboxes">' + options + '</div>';
+}
 function single() {
   const w = current(),
     f = game.feedback;
   let body = '';
-  if (mode === 'context') {
+  if (mode === 'deliver') body = delivery(w, f);
+  else if (mode === 'context') {
     body =
       '<p class="sentence" lang="en">' +
       esc(w.context).replace(/\[[^\]]+\]/, '<span class="gap">?</span>') +
@@ -485,7 +582,7 @@ function attempt(value) {
     return;
   }
   const w = current(),
-    ok =
+    ok = mode === 'deliver' ? value === w.zh :
       mode === 'context'
         ? value === blank(w)
         : [w.en, ...(w.also || [])].some((x) => normalized(value) === normalized(x));
@@ -496,6 +593,7 @@ function attempt(value) {
   message = '';
   persist();
   drawStage();
+  celebrate(ok, game.done.length + 1);
 }
 function nextWord() {
   if (!game.feedback) return;
@@ -507,7 +605,7 @@ function nextWord() {
   stopVoice();
   persist();
   prepare();
-  drawStage();
+  drawAfterAdvance();
 }
 function bookmark(w) {
   return (
@@ -521,7 +619,7 @@ function bookmark(w) {
 function list() {
   const entries = inScope().filter((w) =>
     tableFilter === 'bad'
-      ? ['match', 'context', 'spell'].some((m) => wordState(w.id, m).wrong)
+      ? ['match', 'deliver', 'context', 'spell'].some((m) => wordState(w.id, m).wrong)
       : tableFilter === 'word'
         ? w.kind === 'word'
         : tableFilter === 'name'
@@ -565,7 +663,7 @@ function list() {
                 esc(w.zh) +
                 (w.kind === 'name' ? ' <small>（专名）</small>' : '') +
                 '</td><td>' +
-                (['match', 'context', 'spell']
+                (['match', 'deliver', 'context', 'spell']
                   .filter((m) => wordState(w.id, m).wrong)
                   .map((m) => modeNames[m])
                   .join('、') || '—') +
@@ -603,6 +701,15 @@ document.addEventListener('click', (e) => {
   const b = e.target.closest('button');
   if (!b || !units.length) return;
   const d = b.dataset;
+  if ('effects' in d) {
+    effectsOn = !effectsOn;
+    write('effects', effectsOn);
+    if (effectsOn) effectSound('select');
+    else if (effectsBus) effectsBus.gain.setValueAtTime(0, audioContext.currentTime);
+    b.setAttribute('aria-pressed', String(effectsOn));
+    b.textContent = effectsOn ? '游戏音效：开' : '游戏音效：关';
+    return;
+  }
   if ('pen' in d) {
     pen = !pen;
     selection = null;
@@ -628,6 +735,11 @@ document.addEventListener('click', (e) => {
     return;
   }
   if ('voice' in d) {
+    if (unit === 5) {
+      b.classList.remove('reading-now');
+      void b.offsetWidth;
+      b.classList.add('reading-now');
+    }
     speak(d.voice);
     return;
   }

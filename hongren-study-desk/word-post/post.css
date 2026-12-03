@@ -562,3 +562,98 @@ h1 {
 .wordbook [data-bookmark]:first-letter {
   font-weight: 700;
 }
+
+.mode-bar {
+  display:flex; align-items:flex-end; justify-content:space-between;
+  flex-wrap:wrap; gap:0 10px; margin-top:14px; border-bottom:1px solid var(--line);
+}
+.mode-bar .modes { margin:0; border:0; }
+#sound-setting { padding-bottom:4px; }
+#sound-effects { padding:5px 10px; font-size:.82rem; color:var(--green); background:#fffdf4; }
+#sound-effects[aria-pressed="false"] { color:var(--muted); }
+.mail-route {
+  position:relative; isolation:isolate; overflow:hidden; margin:12px 0;
+  border:1px solid #c8d7c5; border-radius:9px; padding:8px 18px 4px;
+  background:linear-gradient(110deg,#e5f0e3,#f7f2d9);
+}
+.route-stops { display:flex; justify-content:space-around; gap:4px; }
+.destination {
+  display:inline-flex; gap:4px; align-items:center; padding:2px 7px;
+  border:1px dashed #8aa291; border-radius:3px; color:#3d5a50;
+  background:#fffdf3; font-size:.76rem; font-weight:700;
+}
+.destination i { font-style:normal; }
+.destination.stamped { border:2px double #a24733; padding:1px 6px; color:#8d3524; transform:rotate(-3deg); }
+.road { position:relative; height:26px; margin:0 16px 2px; border-bottom:2px dashed #869e8d; }
+.mail-van {
+  position:absolute; bottom:4px; width:24px; height:14px; border-radius:3px 5px 2px 2px;
+  background:#b64731; box-shadow:inset -6px -4px #963828; transform:translateX(-50%);
+}
+.mail-van i {
+  position:absolute; right:-7px; bottom:0; width:10px; height:10px; border-radius:2px 5px 1px 1px;
+  background:linear-gradient(#bddad3 0 50%,#a3412e 50%); border:1px solid #98412e;
+}
+.mail-van:before {
+  content:'✉'; position:absolute; color:#fff6de; font:12px/13px Georgia,serif; left:4px;
+}
+.mail-van:after {
+  content:''; position:absolute; bottom:-4px; left:2px; width:7px; height:7px;
+  border-radius:50%; background:#344f46; box-shadow:18px 0 #344f46;
+}
+.airmail,.mark-fx { position:absolute; pointer-events:none; opacity:0; z-index:1; }
+.airmail { left:13%; bottom:4px; font:26px/1 Georgia,serif; color:#a43825; }
+.mark-fx {
+  right:2%; bottom:4px; border:3px double currentColor; padding:1px 7px; background:#fffbed;
+  color:#a13f29; border-radius:4px; font-weight:850; font-size:.85rem;
+}
+.listen-letter { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.listen-letter span { font-size:.95rem; }
+.mailboxes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(6px,1.8vw,19px); margin:20px 0 7px; }
+.mailbox {
+  --post:#296554; --post-light:#52856d; --post-shadow:#194d41;
+  position:relative; display:grid; justify-items:center; align-content:start; gap:9px;
+  min-height:130px; padding:14px 7px 10px; overflow:hidden; border:2px solid var(--post-shadow);
+  border-radius:24px 24px 8px 8px; color:white; background:linear-gradient(155deg,var(--post-light),var(--post) 55%);
+  box-shadow:inset 0 4px 0 #ffffff2e,0 4px var(--post-shadow);
+}
+.mailbox:nth-child(2) { --post:#984631; --post-light:#bf674d; --post-shadow:#733525; }
+.mailbox:nth-child(3) { --post:#366477; --post-light:#578394; --post-shadow:#2b4d5d; }
+.mail-slot { width:65%; height:8px; background:#14382f; border:2px solid #efe2c5; border-radius:5px; }
+.mail-address {
+  display:grid; place-items:center; min-height:38px; width:95%; padding:5px 2px;
+  font-weight:760; font-size:clamp(.94rem,2vw,1.22rem); line-height:1.32;
+  color:#203e34; background:#fff9e7; border:1px solid #e9d3a4; border-radius:3px;
+}
+.mailbox small { font-size:.76rem; font-weight:650; }
+.mailbox:not(:disabled):hover { filter:brightness(1.07); }
+.mailbox:not(:disabled):active { transform:translateY(3px); box-shadow:none; }
+.mailbox:disabled { cursor:default; }
+.mailbox.signed .mail-address { background:#e2ffe5; }
+.mailbox.returned .mail-address { background:#ffded1; }
+.tile.matched-now { outline:2px solid #698b69; }
+.tile.try-again { border-color:#ab4b33; background:#fff0e7; }
+.effect-right .airmail,.effect-stamp .airmail,.effect-finish .airmail { animation:post-flight .6s ease-out both; }
+.effect-right .mark-fx,.effect-stamp .mark-fx,.effect-finish .mark-fx { animation:post-seal .78s ease-out both; }
+.effect-stamp .destination.stamped,.effect-finish .destination.stamped { animation:badge-land .46s ease-out; }
+.matched-now,.effect-right .feedback,.effect-stamp .feedback,.effect-finish .feedback { animation:post-land .31s ease-out; }
+.effect-wrong .returned,.try-again,.effect-wrong .feedback { animation:post-nudge .3s ease-out; }
+.reading-now { animation:listen-pulse .55s ease-out; }
+.effect-right .mail-van,.effect-stamp .mail-van,.effect-finish .mail-van { animation:van-roll .42s ease-out; }
+.mailbox.signed:after { content:'✉'; position:absolute; left:46%; top:-28px; font:24px/1 Georgia,serif; color:#fff3cb; }
+.effect-right .signed:after,.effect-stamp .signed:after,.effect-finish .signed:after { animation:slot-drop .45s ease-in; }
+@keyframes post-flight { 0%{left:13%;opacity:0;transform:translateY(3px) rotate(-20deg)} 18%{opacity:1} 61%{transform:translateY(-15px) rotate(4deg)} 100%{left:91%;opacity:0;transform:translateY(0) rotate(16deg)} }
+@keyframes post-seal { 0%,37%{opacity:0;transform:scale(1.5) rotate(-16deg)} 55%,86%{opacity:1;transform:scale(1) rotate(-7deg)} 100%{opacity:0;transform:rotate(-7deg)} }
+@keyframes post-land { 50%{transform:scale(.975)} }
+@keyframes post-nudge { 22%{transform:translateX(-4px)} 58%{transform:translateX(4px)} 82%{transform:translateX(-2px)} }
+@keyframes badge-land { 0%{transform:scale(1.2) rotate(-9deg)} 70%{transform:scale(.96) rotate(-3deg)} }
+@keyframes van-roll { from{transform:translateX(calc(-50% - 14px))} to{transform:translateX(-50%)} }
+@keyframes listen-pulse { 45%{box-shadow:0 0 0 5px #89bc9b88} }
+@keyframes slot-drop { 0%{top:-25px;opacity:1;transform:rotate(-13deg)} 75%{top:6px;opacity:1} 100%{top:14px;opacity:0;transform:scaleY(.12)} }
+@media(max-width:520px){
+  .mail-route{padding:7px 5px 3px}.destination{padding:2px 4px;font-size:.68rem}.destination.stamped{padding:1px 3px}
+  .mailbox{min-height:114px;border-radius:16px 16px 7px 7px;padding:11px 3px 7px;gap:7px}
+  .mail-address{min-height:45px}.mailboxes{gap:5px}.listen-letter{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mail-route *,.activity .tile,.activity .feedback,.activity .mailbox,.activity .mailbox:after,.activity .reading-now {animation:none!important}
+}
