@@ -1,6 +1,6 @@
 'use strict';
 
-const bookId = 'english';
+const bookId = new URLSearchParams(location.search).get('book') === 'math' ? 'math' : 'english';
 const book = classroomBooks[bookId];
 const $ = id => document.getElementById(id);
 const pages = [];
