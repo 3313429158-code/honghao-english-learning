@@ -1,0 +1,2195 @@
+{
+  "A": [
+    {
+      "id": "A1",
+      "title": "听句子，选图片",
+      "points": 5,
+      "topic": "听力 · 物品与用途",
+      "clips": [
+        [
+          21,
+          55,
+          126,
+          368,
+          410
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "第 1 组图片",
+          "type": "choice",
+          "answer": "A",
+          "tip": "听 open bottles，找到能撬开瓶盖的工具。",
+          "topic": "听力 · 物品与用途",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "第 2 组图片",
+          "type": "choice",
+          "answer": "B",
+          "tip": "on the water 对应在水上行驶的船。",
+          "topic": "听力 · 物品与用途",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "第 3 组图片",
+          "type": "choice",
+          "answer": "A",
+          "tip": "carry the boards with the cart 指用手推车运木板。",
+          "topic": "听力 · 物品与用途",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "第 4 组图片",
+          "type": "choice",
+          "answer": "B",
+          "tip": "two wheels 和 ride it to school 一起指向自行车。",
+          "topic": "听力 · 物品与用途",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "第 5 组图片",
+          "type": "choice",
+          "answer": "C",
+          "tip": "听清 plane 和 fly high in the sky。",
+          "topic": "听力 · 物品与用途",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "transcript": [
+        "1. We use this simple machine to open bottles easily in our daily life.",
+        "2. This great invention helps people travel and work on the water.",
+        "3. We can carry the boards more easily with the cart.",
+        "4. It has two wheels. We often ride it to school or work.",
+        "5. I think the plane is the most important invention. People can take it to travel far and fly high in the sky."
+      ]
+    },
+    {
+      "id": "A2",
+      "title": "听对话，给图中物品排序",
+      "points": 5,
+      "topic": "听力 · 信息顺序",
+      "clips": [
+        [
+          21,
+          55,
+          411,
+          367,
+          551
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "右上角，钟表旁的方框",
+          "type": "choice",
+          "answer": "5",
+          "tip": "第 5 段说到 an old clock 里面的轮子。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "中间偏上，洗衣机旁的方框",
+          "type": "choice",
+          "answer": "4",
+          "tip": "第 4 段解释洗衣机洗得更快、更轻松。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "左侧，滑梯旁的方框",
+          "type": "choice",
+          "answer": "1",
+          "tip": "第 1 段说 slide 可以让人从高处滑下来。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "右下方，轮椅坡道旁的方框",
+          "type": "choice",
+          "answer": "3",
+          "tip": "第 3 段说坐轮椅的人可以利用坡道进出建筑。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "最下方，跷跷板旁的方框",
+          "type": "choice",
+          "answer": "2",
+          "tip": "第 2 段提到一边下降，另一边升起。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ],
+      "transcript": [
+        "1. W: What is your favourite invention?",
+        "M: It's a slide. It helps us go down from high places quickly.",
+        "2. W: Where can we see levers in our daily life?",
+        "M: A seesaw is a lever. When you go down on one side, your friend on the other side goes up.",
+        "3. W: How do ramps make our lives easier?",
+        "M: People in wheelchairs use ramps to go into and out of buildings.",
+        "4. W: What do you think is the most important invention?",
+        "M: I think it's the washing machine because it is easier and faster to wash clothes with it.",
+        "5. W: Where can we see wheels in our daily lives?",
+        "M: Inside an old clock."
+      ]
+    },
+    {
+      "id": "A3",
+      "title": "听对话，判断正误",
+      "points": 10,
+      "topic": "听力 · 判断与纠正",
+      "clips": [
+        [
+          21,
+          55,
+          552,
+          369,
+          712
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "1. Jack 和 Amy 谈论的话题",
+          "type": "choice",
+          "answer": "T",
+          "tip": "对话围绕日常生活中的简单机械展开。",
+          "topic": "听力 · 判断与纠正",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "2. 斜坡的作用",
+          "type": "choice",
+          "answer": "T",
+          "tip": "原文说 Things can move up and down more easily on a ramp.",
+          "topic": "听力 · 判断与纠正",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "3. 大自然里有没有斜坡",
+          "type": "choice",
+          "answer": "F",
+          "tip": "山丘和山脉就是对话给出的自然斜坡。",
+          "topic": "听力 · 判断与纠正",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "4. 交通发明的范围",
+          "type": "choice",
+          "answer": "F",
+          "tip": "除火车以外，原文还提到了自行车、汽车、轮船、飞机等。",
+          "topic": "听力 · 判断与纠正",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "5. 轮子和杠杆的重要性",
+          "type": "choice",
+          "answer": "F",
+          "tip": "他们也用跷跷板举例说明杠杆的用途，没有说杠杆不重要。",
+          "topic": "听力 · 判断与纠正",
+          "choices": [
+            "T",
+            "F"
+          ]
+        }
+      ],
+      "transcript": [
+        "W: Hi, Jack. What are simple machines?",
+        "M: They are the most basic inventions. They make our lives easier, and we use them every day.",
+        "W: What can we do with a ramp?",
+        "M: A ramp has one high end and one low end. Things can move up and down more easily on a ramp.",
+        "W: I know a slide is a ramp. Are there any ramps in nature?",
+        "M: Yes. Hills and mountains are ramps in nature.",
+        "W: Is a seesaw a kind of ramp?",
+        "M: No, it is a lever. I like to play on the big seesaw with my friends in our school playground.",
+        "W: We use wheels every day on cars, trucks and bicycles.",
+        "M: Yes. People invented a lot of things to make travel easy. Bicycles, cars and trains help people travel fast on land. Boats and ships help people travel on water.",
+        "W: Yes. Hot-air balloons and planes help people travel in the sky. The wheelchairs move with wheels too.",
+        "M: Of course. Wheels are very important in our lives."
+      ]
+    },
+    {
+      "id": "A4",
+      "title": "听短文，选择答案",
+      "points": 10,
+      "topic": "听力 · 主旨与细节",
+      "clips": [
+        [
+          21,
+          380,
+          45,
+          694,
+          302
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "What is the passage about?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "整段依次介绍斜坡、杠杆和轮子，它们都属于 simple machines。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "What is the ramp used for?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "工人把重车推上坡，抓住 push heavy carts up。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "What can the lever do?",
+          "type": "choice",
+          "answer": "A",
+          "tip": "杠杆帮人 lift heavy things。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "Which is NOT mentioned?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "这一则短文提到 ramp 和 lever，没有提到 slide。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "How do these inventions help us?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "结尾说 They make our work easy。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "transcript": [
+        "We have many simple machines around us. They help us a lot in our daily lives. The ramp is not a playground toy for fun. It is very helpful for workers.",
+        "They can push heavy carts up the ramp easily. The lever is also a kind of simple machine. It can help us lift heavy things in our lives.",
+        "Trucks have strong big wheels. They can carry heavy things from place to place on land. Wheelchairs are useful inventions too. They are made for people who can't walk far.",
+        "All the simple machines and inventions are helpful. They make our work easy and make our lives better."
+      ]
+    },
+    {
+      "id": "A5",
+      "title": "读歌谣，按 ow 的读音归类",
+      "points": 5,
+      "topic": "语音 · ow 的两种读音",
+      "clips": [
+        [
+          21,
+          380,
+          328,
+          694,
+          490
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "与 now 画线部分同音的全部单词",
+          "type": "set",
+          "answer": "down, bow, cow, crowd, wow, brown",
+          "tip": "now、cow 读 /aʊ/。依照本卷配套答案，歌谣中的 bow 归在这一组。",
+          "topic": "语音 · ow 的两种读音"
+        },
+        {
+          "label": "2",
+          "prompt": "与 low 画线部分同音的全部单词",
+          "type": "set",
+          "answer": "yellow, snow, blows, slowly",
+          "tip": "low 的 ow 读 /əʊ/，歌谣里的 yellow、snow、blows、slowly 也含这个音。",
+          "topic": "语音 · ow 的两种读音"
+        }
+      ]
+    },
+    {
+      "id": "A6",
+      "title": "读解释，选择对应词",
+      "points": 5,
+      "topic": "词汇 · 简单机械",
+      "clips": [
+        [
+          21,
+          380,
+          489,
+          694,
+          640
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "It is a simple machine. We can lift things with it.",
+          "type": "choice",
+          "answer": "E",
+          "tip": "lift things 对应 lever（杠杆）。",
+          "topic": "词汇 · 简单机械",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "Things can go down quickly on it.",
+          "type": "choice",
+          "answer": "B",
+          "tip": "ramp 是有高低两端的斜面。",
+          "topic": "词汇 · 简单机械",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "It is a round thing and helps vehicles move.",
+          "type": "choice",
+          "answer": "A",
+          "tip": "round 是形状，能让车辆移动的是 wheel。",
+          "topic": "词汇 · 简单机械",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "It is a big car. It can carry heavy things.",
+          "type": "choice",
+          "answer": "D",
+          "tip": "能运送重物的大车是 truck。",
+          "topic": "词汇 · 简单机械",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "It’s not difficult to do or to understand.",
+          "type": "choice",
+          "answer": "C",
+          "tip": "not difficult 与 simple 同义。",
+          "topic": "词汇 · 简单机械",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A7",
+      "title": "看图填词，补全句子",
+      "points": 5,
+      "topic": "词汇 · 看图拼写",
+      "clips": [
+        [
+          21,
+          380,
+          640,
+          693,
+          711
+        ],
+        [
+          21,
+          706,
+          44,
+          1013,
+          145
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Children love to play on the ___ in the park.",
+          "type": "fill",
+          "answer": "slide",
+          "tip": "图中是滑梯，play on the slide。",
+          "topic": "词汇 · 看图拼写"
+        },
+        {
+          "label": "2",
+          "prompt": "Two kids go up and down happily on the ___.",
+          "type": "fill",
+          "answer": "seesaw",
+          "tip": "两人一上一下玩的器械是跷跷板。",
+          "topic": "词汇 · 看图拼写",
+          "accept": [
+            "see-saw"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "My dad wears a ___ on his wrist to know the time.",
+          "type": "fill",
+          "answer": "watch",
+          "tip": "戴在手腕上看时间的是手表。",
+          "topic": "词汇 · 看图拼写"
+        },
+        {
+          "label": "4",
+          "prompt": "After class, students run and play in the ___.",
+          "type": "fill",
+          "answer": "playground",
+          "tip": "学生课后跑跳的场所是操场。",
+          "topic": "词汇 · 看图拼写"
+        },
+        {
+          "label": "5",
+          "prompt": "We climbed up a small ___ to see the beautiful view.",
+          "type": "fill",
+          "answer": "hill",
+          "tip": "climb up a small hill 指爬上一座小山。",
+          "topic": "词汇 · 看图拼写"
+        }
+      ]
+    },
+    {
+      "id": "A8",
+      "title": "单项选择",
+      "points": 5,
+      "topic": "语法 · 词形与搭配",
+      "clips": [
+        [
+          21,
+          706,
+          146,
+          1019,
+          398
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Planes can travel ___.",
+          "type": "choice",
+          "answer": "C",
+          "tip": "travel 是动词，本句没有比较对象，用副词原级 quickly。",
+          "topic": "语法 · 副词",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "A high-speed train runs ___ of the three vehicles.",
+          "type": "choice",
+          "answer": "C",
+          "tip": "of the three 表示三者范围，用最高级 the fastest。",
+          "topic": "语法 · 比较级与最高级",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "People invented a lot of things ___ travel easy.",
+          "type": "choice",
+          "answer": "B",
+          "tip": "发明这些东西的目的是让出行更容易，用不定式 to make。",
+          "topic": "语法 · 不定式表目的",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "We use wheels every day ___ cars, trucks and bicycles.",
+          "type": "choice",
+          "answer": "B",
+          "tip": "说轮子装在这些交通工具上，用 on。",
+          "topic": "语法 · 介词搭配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "Inventions make our lives ___ than before.",
+          "type": "choice",
+          "answer": "B",
+          "tip": "than 是比较级的信号，easy 去 y 加 ier。",
+          "topic": "语法 · 比较级与最高级",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A9",
+      "title": "读句子，选对应图片",
+      "points": 5,
+      "topic": "词汇 · 图文匹配",
+      "clips": [
+        [
+          21,
+          706,
+          398,
+          1021,
+          634
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "把木板运到树屋",
+          "type": "choice",
+          "answer": "D",
+          "tip": "四个轮子的手推车对应图 D。",
+          "topic": "词汇 · 图文匹配",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "爬上高处的树屋",
+          "type": "choice",
+          "answer": "C",
+          "tip": "帮助人向上爬的梯子对应图 C。",
+          "topic": "词汇 · 图文匹配",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "在家快速洗衣",
+          "type": "choice",
+          "answer": "A",
+          "tip": "washing machine 对应图 A。",
+          "topic": "词汇 · 图文匹配",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "和别人保持联系",
+          "type": "choice",
+          "answer": "B",
+          "tip": "keep in touch 用 mobile phone，对应图 B。",
+          "topic": "词汇 · 图文匹配",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "鲁班从树叶得到启发",
+          "type": "choice",
+          "answer": "E",
+          "tip": "有小齿的叶子启发鲁班发明锯，图 E。",
+          "topic": "词汇 · 图文匹配",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A10",
+      "title": "平遥古城，补全对话",
+      "points": 5,
+      "topic": "交际 · 问答衔接",
+      "clips": [
+        [
+          21,
+          706,
+          634,
+          1017,
+          714
+        ],
+        [
+          22,
+          46,
+          11,
+          357,
+          416
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Tom 的第 1 个空",
+          "type": "choice",
+          "answer": "D",
+          "tip": "下句说 I think the cart is the most useful，对应询问最有用的发明。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "Lily 的第 2 个空",
+          "type": "choice",
+          "answer": "A",
+          "tip": "Why 后接原因，古人用车搬运重物。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "Lily 的第 3 个空",
+          "type": "choice",
+          "answer": "E",
+          "tip": "sloped roads 和下一句 ramps 呼应，便于把手推车推上坡。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "Lily 的第 4 个空",
+          "type": "choice",
+          "answer": "C",
+          "tip": "下句回答 The water wheels，话题转到与水有关的发明。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "Lily 的第 5 个空",
+          "type": "choice",
+          "answer": "B",
+          "tip": "pulley wells 承接从深井提水更容易。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A11",
+      "title": "选择词语并用适当形式填空",
+      "points": 5,
+      "topic": "语法 · 语境与词形",
+      "clips": [
+        [
+          22,
+          44,
+          419,
+          357,
+          582
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Many great ___ help us in our daily lives.",
+          "type": "fill",
+          "answer": "inventions",
+          "tip": "many 后跟可数名词复数。",
+          "topic": "语法 · 语境与词形"
+        },
+        {
+          "label": "2",
+          "prompt": "Simple machines are the most ___ ones.",
+          "type": "fill",
+          "answer": "basic",
+          "tip": "basic 是形容词，表示基础的。",
+          "topic": "语法 · 语境与词形"
+        },
+        {
+          "label": "3",
+          "prompt": "A lever has a tiny ___.",
+          "type": "fill",
+          "answer": "point",
+          "tip": "a tiny 后需要单数名词 point。",
+          "topic": "语法 · 语境与词形"
+        },
+        {
+          "label": "4",
+          "prompt": "When you ___ one end, the other end goes up.",
+          "type": "fill",
+          "answer": "push down",
+          "tip": "一端向下压，另一端就上升，要写完整的动词短语。",
+          "topic": "语法 · 语境与词形"
+        },
+        {
+          "label": "5",
+          "prompt": "We can also find simple machines in ___.",
+          "type": "fill",
+          "answer": "nature",
+          "tip": "in nature 指在大自然中。",
+          "topic": "语法 · 语境与词形"
+        }
+      ]
+    },
+    {
+      "id": "A12",
+      "title": "科技节，阅读未来发明",
+      "points": 11,
+      "topic": "阅读 · 发明的功能",
+      "clips": [
+        [
+          22,
+          44,
+          583,
+          357,
+          709
+        ],
+        [
+          22,
+          370,
+          12,
+          681,
+          579
+        ]
+      ],
+      "items": [
+        {
+          "label": "任务一 · 1",
+          "prompt": "Miko 对应哪幅图片？",
+          "type": "choice",
+          "answer": "C",
+          "tip": "It can wash clothes with water and soap，对应洗衣机。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务一 · 2",
+          "prompt": "Leo 对应哪幅图片？",
+          "type": "choice",
+          "answer": "B",
+          "tip": "它能自行在屋里移动、清洁地板，对应扫地机器人。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务一 · 3",
+          "prompt": "Kiki 对应哪幅图片？",
+          "type": "choice",
+          "answer": "A",
+          "tip": "It can fly in the sky，找到会飞的交通工具。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 1",
+          "prompt": "What can Miko help people do?",
+          "type": "choice",
+          "answer": "A",
+          "tip": "Miko 洗衣服，并帮助人们节省时间。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 2",
+          "prompt": "What is special about Kiki?",
+          "type": "choice",
+          "answer": "A",
+          "tip": "Kiki 能飞，不需要道路。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 3",
+          "prompt": "What can we know from the material?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "三项发明各有用途，共同让生活更便利。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 4",
+          "prompt": "Which of the following is NOT true?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "Miko 明说要用水和肥皂洗衣服，所以 without water 与原文矛盾。",
+          "topic": "阅读 · 发明的功能",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A13",
+      "title": "阅读发明家，判断并回答",
+      "points": 16,
+      "topic": "阅读 · 原文依据",
+      "clips": [
+        [
+          22,
+          370,
+          583,
+          681,
+          710
+        ],
+        [
+          22,
+          696,
+          11,
+          1008,
+          496
+        ]
+      ],
+      "items": [
+        {
+          "label": "任务一 · 1",
+          "prompt": "3,000 years ago, people wrote on paper.",
+          "type": "choice",
+          "answer": "F",
+          "tip": "材料说很久以前用竹和丝绸，约 1,900 年前蔡伦改进了造纸术。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "任务一 · 2",
+          "prompt": "Edison invented the light bulb.",
+          "type": "choice",
+          "answer": "T",
+          "tip": "第二段明确把 light bulb 与 Edison 联系起来。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "任务一 · 3",
+          "prompt": "We can chat with e-friends because of the World Wide Web.",
+          "type": "choice",
+          "answer": "T",
+          "tip": "万维网让计算机相互连接，人们才能在线交流。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "任务一 · 4",
+          "prompt": "Tim Berners Lee invented computers.",
+          "type": "choice",
+          "answer": "F",
+          "tip": "他连接了计算机，发明计算机是另一回事。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "任务一 · 5",
+          "prompt": "All the inventions in the text are from Western countries.",
+          "type": "choice",
+          "answer": "F",
+          "tip": "文章还写了来自中国的蔡伦。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "T",
+            "F"
+          ]
+        },
+        {
+          "label": "任务二 · 1",
+          "prompt": "What did people write on long long ago?",
+          "type": "short",
+          "answer": "They wrote on bamboo and silk.",
+          "tip": "两个书写材料都要写到，即 bamboo 和 silk。",
+          "topic": "阅读 · 原文依据",
+          "accept": [
+            "bamboo and silk",
+            "on bamboo and silk",
+            "people wrote on bamboo and silk",
+            "they wrote on silk and bamboo",
+            "silk and bamboo",
+            "on silk and bamboo"
+          ]
+        },
+        {
+          "label": "任务二 · 2",
+          "prompt": "Why do people call Edison the “Father of the Light”?",
+          "type": "short",
+          "answer": "Because he invented the light bulb.",
+          "tip": "回到爱迪生的人物介绍，点出他发明了电灯泡。",
+          "topic": "阅读 · 原文依据",
+          "accept": [
+            "he invented the light bulb",
+            "because edison invented the light bulb",
+            "because he invented light bulbs",
+            "he invented light bulbs",
+            "he invented the lightbulb"
+          ]
+        },
+        {
+          "label": "任务二 · 3",
+          "prompt": "What do you think is the most useful invention? Why?",
+          "type": "open",
+          "answer": "I think paper is the most useful invention because it helps us write and study.",
+          "tip": "选一种发明，给出一个与它的用途有关的具体理由。",
+          "topic": "阅读 · 原文依据",
+          "checks": [
+            "说出选的发明",
+            "给出用途或理由"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A14",
+      "title": "写作 · My Favourite Simple Machine",
+      "points": 8,
+      "topic": "写作 · 今昔对比",
+      "clips": [
+        [
+          22,
+          696,
+          496,
+          1008,
+          708
+        ]
+      ],
+      "items": [
+        {
+          "label": "短文",
+          "prompt": "介绍一种身边的简单机械，说说它如何让生活更轻松。",
+          "type": "open",
+          "answer": "My favourite simple machine is the wheel. Long ago, people carried heavy things by hand. Now we can put them on a cart and push it. I like the wheel because it makes hard work easier.",
+          "tip": "要介绍一种简单机械，写出使用前的困难、使用后的帮助和自己的看法。过去的事注意用过去时。",
+          "topic": "写作 · 今昔对比",
+          "checks": [
+            "介绍简单机械",
+            "交代过去的困难",
+            "写出如今的用途",
+            "表达自己的看法"
+          ]
+        }
+      ]
+    }
+  ],
+  "B": [
+    {
+      "id": "B1",
+      "title": "听句子，给五幅图排序",
+      "points": 5,
+      "topic": "听力 · 信息顺序",
+      "clips": [
+        [
+          23,
+          55,
+          151,
+          367,
+          249
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "从左数第 1 幅图",
+          "type": "choice",
+          "answer": "5",
+          "tip": "第 5 句提到 tell us the time，对应手表。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "从左数第 2 幅图",
+          "type": "choice",
+          "answer": "1",
+          "tip": "第 1 句直接介绍 slide。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "从左数第 3 幅图",
+          "type": "choice",
+          "answer": "3",
+          "tip": "第 3 句说东西在斜坡上更容易上下移动。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "从左数第 4 幅图",
+          "type": "choice",
+          "answer": "2",
+          "tip": "第 2 句说一边下去、另一边上来，对应跷跷板。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "从左数第 5 幅图",
+          "type": "choice",
+          "answer": "4",
+          "tip": "第 4 句说大轮子和运重物，对应卡车。",
+          "topic": "听力 · 信息顺序",
+          "choices": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ]
+        }
+      ],
+      "transcript": [
+        "1. It is a slide. It has one high end and one low end. We can play on it in the playground.",
+        "2. It is a lever. When you go down on one side, your friend on the other side goes up.",
+        "3. It is a simple machine. Things can move up and down more easily on it.",
+        "4. It has big strong wheels. It is easier to use it to carry heavy things from one place to another.",
+        "5. It is useful. It has tiny wheels inside it. It can tell us the time."
+      ]
+    },
+    {
+      "id": "B2",
+      "title": "听问句，选择答语",
+      "points": 5,
+      "topic": "听力 · 问答匹配",
+      "clips": [
+        [
+          23,
+          54,
+          251,
+          370,
+          455
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "选择第 1 个问句的答语",
+          "type": "choice",
+          "answer": "A",
+          "tip": "How do inventions change our lives? 问带来的改变，选 make our lives easier。",
+          "topic": "听力 · 问答匹配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "选择第 2 个问句的答语",
+          "type": "choice",
+          "answer": "B",
+          "tip": "travel on water 对应 boats and ships。",
+          "topic": "听力 · 问答匹配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "选择第 3 个问句的答语",
+          "type": "choice",
+          "answer": "A",
+          "tip": "问在哪里见过轮子，选 bikes and cars。",
+          "topic": "听力 · 问答匹配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "选择第 4 个问句的答语",
+          "type": "choice",
+          "answer": "B",
+          "tip": "Why 开头问原因，发明很重要，因为它们帮助了我们。",
+          "topic": "听力 · 问答匹配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "选择第 5 个问句的答语",
+          "type": "choice",
+          "answer": "C",
+          "tip": "问杠杆如何帮人，开瓶器可以让开瓶变容易。",
+          "topic": "听力 · 问答匹配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "transcript": [
+        "1. How do inventions change our lives?",
+        "2. What helps people travel on water?",
+        "3. Where can we often see wheels?",
+        "4. Why are inventions important to us?",
+        "5. How do levers make our lives easier?"
+      ]
+    },
+    {
+      "id": "B3",
+      "title": "听科技节对话，选答案",
+      "points": 10,
+      "topic": "听力 · 主旨与细节",
+      "clips": [
+        [
+          23,
+          55,
+          456,
+          370,
+          711
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "What are they talking about?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "对话从 simple machines 开始，后面逐个介绍例子。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "What can help push heavy things up?",
+          "type": "choice",
+          "answer": "A",
+          "tip": "原文点出 The ramp，还排除了 lever。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "How many students use wheelchairs in their school?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "留意 only one student。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "Which invention can save time for housework?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "洗衣机让洗衣更省时。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "Where can people often use the small carts?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "最后一句提到 school dining room。",
+          "topic": "听力 · 主旨与细节",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ],
+      "transcript": [
+        "W: Hi, Peter. The simple machines are amazing and useful.",
+        "M: Yes! They are very important in our daily lives.",
+        "W: Which simple machine can help us push heavy things up the slope easily?",
+        "M: The ramp. The lever cannot do this kind of work.",
+        "W: Do you know who needs a wheelchair in our school?",
+        "M: Only one student in our school needs a wheelchair.",
+        "W: What great invention can save much time for our housework?",
+        "M: The washing machine. It is easier and faster to use it to wash clothes. It helps us a lot at home.",
+        "W: What can we use to carry heavy things?",
+        "M: We can use a small cart. It is very helpful for us. We often see it in our school dining room."
+      ]
+    },
+    {
+      "id": "B4",
+      "title": "听短文，补全表格",
+      "points": 10,
+      "topic": "听力 · 关键词听写",
+      "clips": [
+        [
+          23,
+          382,
+          46,
+          693,
+          238
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "The ___ can help push heavy things up.",
+          "type": "fill",
+          "answer": "ramp",
+          "tip": "听功能 push heavy things up，填 ramp。",
+          "topic": "听力 · 关键词听写"
+        },
+        {
+          "label": "2",
+          "prompt": "The ___ can lift heavy things.",
+          "type": "fill",
+          "answer": "lever",
+          "tip": "lift heavy things 提示杠杆 lever。",
+          "topic": "听力 · 关键词听写"
+        },
+        {
+          "label": "3",
+          "prompt": "Wheelchairs have ___.",
+          "type": "fill",
+          "answer": "wheels",
+          "tip": "原文用复数 wheels。",
+          "topic": "听力 · 关键词听写"
+        },
+        {
+          "label": "4",
+          "prompt": "The ___ can carry heavy things on land.",
+          "type": "fill",
+          "answer": "truck",
+          "tip": "听清在陆地上运重物的车辆。",
+          "topic": "听力 · 关键词听写"
+        },
+        {
+          "label": "5",
+          "prompt": "The washing ___ makes our life easy.",
+          "type": "fill",
+          "answer": "machine",
+          "tip": "washing machine 是完整名称。",
+          "topic": "听力 · 关键词听写"
+        }
+      ],
+      "transcript": [
+        "We use many simple machines and great inventions every day. The ramp can help us push heavy things up the slope. We can use a lever to lift heavy things in our lives.",
+        "The wheelchairs have wheels. They can help people move around easily. The truck is very useful. It can carry heavy things on land.",
+        "The washing machine is a good invention. It makes our lives easy."
+      ]
+    },
+    {
+      "id": "B5",
+      "title": "科技节，看图和首字母补短文",
+      "points": 5,
+      "topic": "词汇 · 语境拼写",
+      "clips": [
+        [
+          23,
+          380,
+          265,
+          695,
+          598
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "1. They also exist in n___.",
+          "type": "fill",
+          "answer": "nature",
+          "tip": "山和山丘是大自然中的斜坡，in nature。",
+          "topic": "词汇 · 语境拼写"
+        },
+        {
+          "label": "2",
+          "prompt": "2. Mountains and h___ are ramps.",
+          "type": "fill",
+          "answer": "hills",
+          "tip": "mountains and hills 是两个并列的复数名词。",
+          "topic": "词汇 · 语境拼写"
+        },
+        {
+          "label": "3",
+          "prompt": "3. Some parts are i___ the machine.",
+          "type": "fill",
+          "answer": "inside",
+          "tip": "从外面看不见，零件在机器内部。",
+          "topic": "词汇 · 语境拼写"
+        },
+        {
+          "label": "4",
+          "prompt": "4. You can p___ d___ the handle.",
+          "type": "fill",
+          "answer": "push down",
+          "tip": "压下把手，写完整短语 push down。",
+          "topic": "词汇 · 语境拼写"
+        },
+        {
+          "label": "5",
+          "prompt": "5. All these are useful i___.",
+          "type": "fill",
+          "answer": "inventions",
+          "tip": "these 和 are 都提示 invention 用复数。",
+          "topic": "词汇 · 语境拼写"
+        }
+      ]
+    },
+    {
+      "id": "B6",
+      "title": "用所给单词的正确形式填空",
+      "points": 5,
+      "topic": "语法 · 词形变化",
+      "clips": [
+        [
+          23,
+          380,
+          601,
+          696,
+          710
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Lily is drawing a picture ___ (careful) in art class.",
+          "type": "fill",
+          "answer": "carefully",
+          "tip": "修饰 is drawing 的动作，要用副词 carefully。",
+          "topic": "语法 · 词形变化"
+        },
+        {
+          "label": "2",
+          "prompt": "People invented wheels ___ (make) things move easily.",
+          "type": "fill",
+          "answer": "to make",
+          "tip": "表示发明轮子的目的，用 to make。",
+          "topic": "语法 · 词形变化"
+        },
+        {
+          "label": "3",
+          "prompt": "A washing machine is very ___ (use) in our lives.",
+          "type": "fill",
+          "answer": "useful",
+          "tip": "is very 后面需要形容词，use 变 useful。",
+          "topic": "语法 · 词形变化"
+        },
+        {
+          "label": "4",
+          "prompt": "The ___ (board) in the room are all made of wood.",
+          "type": "fill",
+          "answer": "boards",
+          "tip": "谓语用 are，所以名词用复数 boards。",
+          "topic": "语法 · 词形变化"
+        },
+        {
+          "label": "5①",
+          "prompt": "The train runs ___ (slow).",
+          "type": "fill",
+          "answer": "slowly",
+          "tip": "没有比较，修饰 runs，用副词原级。",
+          "topic": "语法 · 副词比较等级"
+        },
+        {
+          "label": "5②",
+          "prompt": "The car runs ___ than the train.",
+          "type": "fill",
+          "answer": "more slowly",
+          "tip": "than 提示比较级，slowly 前加 more。",
+          "topic": "语法 · 副词比较等级"
+        },
+        {
+          "label": "5③",
+          "prompt": "The bike runs ___ of the three.",
+          "type": "fill",
+          "answer": "the most slowly",
+          "tip": "三者比较用最高级。修饰动词的副词最高级也可省略 the。",
+          "topic": "语法 · 副词比较等级",
+          "accept": [
+            "most slowly"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B7",
+      "title": "看公园图，用英语回答",
+      "points": 10,
+      "topic": "看图问答 · 机械原理",
+      "clips": [
+        [
+          23,
+          707,
+          45,
+          1017,
+          344
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Where can we see wheels in the picture?",
+          "type": "short",
+          "answer": "We can see wheels on the bicycle.",
+          "tip": "在画面右侧找自行车，介词用 on。",
+          "topic": "看图问答 · 机械原理",
+          "accept": [
+            "on the bicycle",
+            "on a bicycle",
+            "on the bike",
+            "on a bike",
+            "we can see wheels on the bike",
+            "we can see them on the bicycle"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "How does the ramp help people?",
+          "type": "short",
+          "answer": "It helps people in wheelchairs move easily.",
+          "tip": "写轮椅上下坡或把重物推上坡的用途，任写一个即可。",
+          "topic": "看图问答 · 机械原理",
+          "accept": [
+            "it helps people push heavy things up easily",
+            "it helps people in wheelchairs move around easily",
+            "it helps people push heavy things up the slope",
+            "it helps people move wheelchairs easily"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "What simple machines are there in the park?",
+          "type": "short",
+          "answer": "There are seesaws, a slide and a ramp.",
+          "tip": "图中能找到跷跷板、滑梯和斜坡。",
+          "topic": "看图问答 · 机械原理",
+          "accept": [
+            "a seesaw a slide and a ramp",
+            "seesaws a slide and a ramp",
+            "there is a seesaw a slide and a ramp",
+            "a slide a seesaw and a ramp",
+            "a seesaw a ramp and a slide"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "Why is the seesaw a kind of lever?",
+          "type": "short",
+          "answer": "Because when you push down one end, the other end goes up.",
+          "tip": "讲清一端压下、另一端升起两件事。",
+          "topic": "看图问答 · 机械原理",
+          "accept": [
+            "when you push down one end the other end goes up",
+            "because one end goes up when the other end goes down"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "Which simple machine do you like best? Why?",
+          "type": "open",
+          "answer": "I like the slide best because it is fun to slide down.",
+          "tip": "开放题。选一种简单机械，并写出你喜欢它的原因。",
+          "topic": "看图问答 · 机械原理",
+          "checks": [
+            "说出最喜欢的机械",
+            "给出喜欢它的原因"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B8",
+      "title": "乔家大院，补全对话",
+      "points": 10,
+      "topic": "交际 · 问答衔接",
+      "clips": [
+        [
+          23,
+          706,
+          346,
+          1018,
+          709
+        ],
+        [
+          24,
+          45,
+          11,
+          357,
+          142
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Tom 的第 1 个空",
+          "type": "choice",
+          "answer": "B",
+          "tip": "下句 Lily 讲自己认为最重要的机械，上一句应该问她的观点。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "Tom 的第 2 个空",
+          "type": "choice",
+          "answer": "A",
+          "tip": "用 Why do you think so? 接住观点，下句用 Because 解释。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "Lily 的第 3 个空",
+          "type": "choice",
+          "answer": "C",
+          "tip": "stone ramps 的作用是方便搬运重石头。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "Tom 的第 4 个空",
+          "type": "choice",
+          "answer": "D",
+          "tip": "上句问 cart，下句解释它运重物很有用。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "Tom 的第 5 个空",
+          "type": "choice",
+          "answer": "E",
+          "tip": "结尾从个别工具归纳到每种简单机械都让生活更容易。",
+          "topic": "交际 · 问答衔接",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B9",
+      "title": "泡泡糖的发明，完形填空",
+      "points": 10,
+      "topic": "完形填空 · 语境搭配",
+      "clips": [
+        [
+          24,
+          44,
+          144,
+          357,
+          442
+        ]
+      ],
+      "items": [
+        {
+          "label": "1",
+          "prompt": "Frank Fleer tried to ___ bubble gum.",
+          "type": "choice",
+          "answer": "A",
+          "tip": "try to 后接动词原形，这里指发明泡泡糖。",
+          "topic": "完形填空 · 语境搭配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "2",
+          "prompt": "Walter Diemer had a better ___.",
+          "type": "choice",
+          "answer": "C",
+          "tip": "have a better idea 指有了更好的主意。",
+          "topic": "完形填空 · 语境搭配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "3",
+          "prompt": "He wanted to make a ___ bubble gum.",
+          "type": "choice",
+          "answer": "A",
+          "tip": "在原来的基础上改良，自然选 better。",
+          "topic": "完形填空 · 语境搭配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "4",
+          "prompt": "But there was a ___.",
+          "type": "choice",
+          "answer": "A",
+          "tip": "孩子们不会吹泡泡，说明遇到了一个问题。",
+          "topic": "完形填空 · 语境搭配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "5",
+          "prompt": "The Fleer Company went to many ___.",
+          "type": "choice",
+          "answer": "C",
+          "tip": "这里说公司到许多城市示范，many cities。",
+          "topic": "完形填空 · 语境搭配",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B10",
+      "title": "航空史，配图并阅读",
+      "points": 10,
+      "topic": "阅读 · 时间线与词义",
+      "clips": [
+        [
+          24,
+          45,
+          445,
+          356,
+          707
+        ],
+        [
+          24,
+          370,
+          12,
+          682,
+          456
+        ]
+      ],
+      "items": [
+        {
+          "label": "任务一 · 1",
+          "prompt": "第 1 段配图",
+          "type": "choice",
+          "answer": "D",
+          "tip": "嫦娥的传说和风筝呼应图 D。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "任务一 · 2",
+          "prompt": "第 2 段配图",
+          "type": "choice",
+          "answer": "B",
+          "tip": "1783 年的热气球对应图 B。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "任务一 · 3",
+          "prompt": "第 3 段配图",
+          "type": "choice",
+          "answer": "C",
+          "tip": "莱特兄弟研制的早期飞机对应图 C。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "任务一 · 4",
+          "prompt": "第 4 段配图",
+          "type": "choice",
+          "answer": "A",
+          "tip": "这一段说到直升机、飞机、火箭，对应图 A。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        {
+          "label": "任务二 · 1",
+          "prompt": "Who made the first plane in the world?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "在第三段找主语 the Wright brothers。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 2",
+          "prompt": "Who were the first to fly in a hot-air balloon?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "首批乘客是 a chicken, a duck and a sheep；研制者与乘客要分清。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 3",
+          "prompt": "When did the first Chinese plane fly?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "冯如在 1909 年成功，不要和 1903 年混淆。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 4",
+          "prompt": "What does “times” mean here?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "tried many times 意为尝试了许多次。",
+          "topic": "阅读 · 时间线与词义",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B11",
+      "title": "大同采煤，阅读理解",
+      "points": 10,
+      "topic": "阅读 · 原文依据",
+      "clips": [
+        [
+          24,
+          370,
+          458,
+          682,
+          710
+        ],
+        [
+          24,
+          696,
+          12,
+          1009,
+          508
+        ]
+      ],
+      "items": [
+        {
+          "label": "任务一 · 1",
+          "prompt": "What invention is the passage about?",
+          "type": "choice",
+          "answer": "A",
+          "tip": "首段介绍山西大同的古代采煤技术。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务一 · 2",
+          "prompt": "Before people used coal, what did they use for cooking?",
+          "type": "choice",
+          "answer": "B",
+          "tip": "Before coal was widely used 后面提到 wood。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务一 · 3",
+          "prompt": "How did coal help farming?",
+          "type": "choice",
+          "answer": "A",
+          "tip": "煤帮助制作更好的金属工具，从而使农业劳动更容易。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务一 · 4",
+          "prompt": "Which statement about coal is true?",
+          "type": "choice",
+          "answer": "C",
+          "tip": "原文说明用煤能做饭、保暖，也让生活更方便。",
+          "topic": "阅读 · 原文依据",
+          "choices": [
+            "A",
+            "B",
+            "C"
+          ]
+        },
+        {
+          "label": "任务二 · 1",
+          "prompt": "What tools did ancient people in Datong use to dig coal?",
+          "type": "short",
+          "answer": "They used simple tools, like small shovels and baskets.",
+          "tip": "提取文中两样工具：小铲子和篮子。",
+          "topic": "阅读 · 原文依据",
+          "accept": [
+            "small shovels and baskets",
+            "shovels and baskets",
+            "they used small shovels and baskets",
+            "they used shovels and baskets"
+          ]
+        },
+        {
+          "label": "任务二 · 2",
+          "prompt": "Why was it hard to use wood for cooking and keeping warm?",
+          "type": "short",
+          "answer": "They had to cut down trees in the mountains and carry the wood home. This took a lot of time and energy.",
+          "tip": "木材难获取，上山砍树再搬回家，既费时又费力。",
+          "topic": "阅读 · 原文依据",
+          "accept": [
+            "because wood was not always easy to get",
+            "because they had to cut down trees in the mountains and carry them home",
+            "it took a lot of time and energy to cut down trees and carry them home"
+          ]
+        },
+        {
+          "label": "任务二 · 3",
+          "prompt": "What other useful inventions do you know? How do they help people?",
+          "type": "open",
+          "answer": "I know the wheel. It helps people move heavy things easily.",
+          "tip": "说出另一种发明，再具体说它能帮人做什么。",
+          "topic": "阅读 · 原文依据",
+          "checks": [
+            "说出另一项发明",
+            "说明它的具体帮助"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B12",
+      "title": "写作 · 我最喜欢的现代发明",
+      "points": 10,
+      "topic": "写作 · 今昔对比",
+      "clips": [
+        [
+          24,
+          696,
+          518,
+          1008,
+          708
+        ]
+      ],
+      "items": [
+        {
+          "label": "短文",
+          "prompt": "介绍你最喜欢的现代发明，回答卷面上的四个问题。",
+          "type": "open",
+          "answer": "My favourite invention is the washing machine. In the past, people washed clothes by hand. Now the machine washes them for us. I like it because it saves time and energy.",
+          "tip": "按原题四问写清是什么、过去怎样、现在怎样帮人，以及你为什么喜欢。",
+          "topic": "写作 · 今昔对比",
+          "checks": [
+            "点明喜欢的现代发明",
+            "交代没有它时的生活",
+            "写出现在的帮助",
+            "表达喜欢的原因"
+          ]
+        }
+      ]
+    }
+  ]
+}

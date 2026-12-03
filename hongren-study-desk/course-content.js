@@ -21,6 +21,8 @@ const lessons = {
   location: {subject: 'math', title: '位置探险队', detail: '确定观测点、方向角和距离', url: classroom + 'hongren-position-20261124/'},
   circle: {subject: 'math', title: '圆的周长与面积', detail: '描外轮廓，分解组合图形', url: classroom + 'circle-boundary-classroom/'},
   semester: {subject: 'math', title: '六上全册应用题', detail: '按单元和考点选题练习', url: classroom + 'percent-detective/semester-problems.html'},
+  unitFivePaper: {subject:'english', title:'Unit 5 好卷 · 课堂作答', detail:'A 卷与 B 卷 · 按大题提交，自动归纳错题', url:'unit5-paper/'},
+  wordPost: {subject:'english', title:'单词邮局 · 六个单元', detail:'配对、语境选词和听音拼写', url:'word-post/'},
   words: {subject: 'english', title: 'Unit 4 生词复习', detail: '整理生词、听写和词卡复习', url: 'lessons/unit4-words.html'},
   forces: {subject: 'english', title: 'Unit 4 力与运动', detail: 'B 卷原题、提示和逐步讲解', url: classroom + 'unit4-forces-classroom/'},
   inventions: {subject: 'english', title: 'Unit 5 发明小实验室', detail: '跟着单元课件复习词汇和表达', url: classroom + 'unit5-inventions-classroom/'},
@@ -28,7 +30,7 @@ const lessons = {
   review: {subject: 'english', title: 'Unit 1–3 复习', detail: '单词配对、短语辨析和语法回练', url: classroom + 'hongren-u1-u3-review/'}
 };
 
-const recentLessons = [lessons.conversion, lessons.balance, lessons.words];
+const recentLessons = [lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
 
 const reviewTopics = {
   chinese: [

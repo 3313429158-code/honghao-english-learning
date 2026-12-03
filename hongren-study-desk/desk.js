@@ -392,14 +392,82 @@ function textbookPanel(subject) {
       + '<span class="read-book">在线阅读 ›</span></a>').join('') + '</div></section>';
 }
 
+const paperInbox = 'hongren.unit5.inbox.1.';
+function paperPracticeLink(q) {
+  const match = /^u5paper-([AB])(\d+)-(\d+)$/.exec(q.id);
+  return match ? '<a class="text-button" href="unit5-paper/?paper='+match[1]+'&amp;section='+match[2]+'&amp;items='+match[3]+'&amp;practice=1">看原卷重做</a>' : '';
+}
+
+// Each submission is queued separately so a second tab cannot replace another question's result.
+function receivePaperResults() {
+  if (editor.open || detail.open || removeDialog.open || session || initialError) return false;
+  try {
+    const keys=Object.keys(localStorage).filter(k=>k.startsWith(paperInbox)).sort();
+    if (!keys.length) return false;
+    const newest=readLocal();
+    if (newest.error) return false;
+    if (newest.raw!==storedData) {
+      questions=newest.questions; preferences=newest.preferences; storedData=newest.raw;
+    }
+    const records=new Map(questions.map(q=>[q.id,q])),handled=[];
+    for (const k of keys) {
+      const e=JSON.parse(localStorage.getItem(k));
+      if (!e || typeof e.correct!=='boolean' || !/^u5paper-[AB]\d+-\d+$/.test(e.id) || !Number.isFinite(Date.parse(e.time))) continue;
+      handled.push(k);
+      let q=records.get(e.id);
+      if (q?.paperEvent>=k || (!q && e.correct)) continue;
+      const day=dayKey(new Date(e.time));
+      if (!q) {
+        q={id:e.id,subject:'english',source:e.source,topic:e.topic,question:e.prompt,answer:e.answer,explanation:e.tip,
+          reason:/阅读/.test(e.topic)?'答案缺少原文依据':/词形|比较级|副词/.test(e.topic)?'词形判断错误':/词汇|语音/.test(e.topic)?'字词辨析错误':'其他',
+          note:'第一次作答：'+e.value,sample:false,photoOnly:false,photo:'',variant:null,created:e.time,
+          level:0,due:day,history:[],masterySince:day,masteryLog:[]};
+      }
+      const level=e.correct ? (q.due<=day ? Math.min(q.level+1,intervals.length) : q.level) : 0;
+      const due=e.correct ? (q.due<=day ? plusDays(day,reviewRhythms[preferences.rhythm].days[Math.max(0,level-1)]) : q.due) : day;
+      const next={...q,level,due,updated:e.time,paperEvent:k,history:[...q.history,{day,correct:e.correct,variant:false}]};
+      if(mastered(next)!==mastered(q))next.masteryLog=[...q.masteryLog,{day,mastered:mastered(next)}];
+      if(validQuestion(next))records.set(e.id,next);
+    }
+    if (!handled.length || !persist([...records.values()])) return false;
+    handled.forEach(k=>localStorage.removeItem(k));
+    return true;
+  } catch { return false; }
+}
+
+function paperErrorCounts() {
+  const counts = {wrong:0, check:0};
+  try {
+    for (let i=0; i<localStorage.length; i++) {
+      const key = localStorage.key(i);
+      if (!key || !key.startsWith('hongren.unit5.paper.1.')) continue;
+      const status = JSON.parse(localStorage.getItem(key) || 'null')?.result?.status;
+      if (status === 'wrong' || status === 'check') counts[status]++;
+    }
+  } catch { /* The paper can still open without browser storage. */ }
+  return counts;
+}
+
+function englishClassPanel() {
+  const counts = paperErrorCounts();
+  return '<section class="panel english-class">'+heading('Unit 5 好卷 · 随堂练习','book')
+    + '<div class="lesson-grid">'
+    + '<a class="lesson-entry" href="unit5-paper/?paper=A"><strong>A 卷 · 能力评价 →</strong><span class="muted">14 道大题，做完一大题即可提交</span></a>'
+    + '<a class="lesson-entry" href="unit5-paper/?paper=B"><strong>B 卷 · 素养培优 →</strong><span class="muted">12 道大题，按卷面顺序边讲边练</span></a>'
+    + '<a class="lesson-entry" href="unit5-paper/?view=errors"><strong>试卷错题归纳 →</strong><span class="muted" data-paper-count>待巩固 '+counts.wrong+' 项 · 待老师确认 '+counts.check+' 项</span></a>'
+    + '<a class="lesson-entry" href="unit5-paper/?view=vocab"><strong>英语生词本 →</strong><span class="muted">查看标黄的单词、中文释义和试卷原句</span></a>'
+    + '</div></section>';
+}
+
 function renderHome() {
   const allDue = questions.filter(dueNow);
   const focusDue = sortForReview(allDue.filter(q => matchesSubject(q, homeSubject)));
   const sampleCount = questions.filter(q => q.sample).length;
-  const summary = allDue.length
+  const tonight = dayKey() === '2026-12-03';
+  const summary = tonight ? '今晚一起做英语第五单元好卷。每做完一大题，就提交核对，再讲错题。' : allDue.length
     ? '今天有 ' + allDue.length + ' 道题到期，可以先自己重做一遍。'
     : '这周先练百分数化分数，再用线段图找出单位「1」。';
-  const start = allDue.length
+  const start = tonight ? '<a class="button primary" href="unit5-paper/?paper=A">开始第五单元 A 卷 →</a>' : allDue.length
     ? action(icon('play') + '开始今日重练', 'today', 'all', 'button primary')
     : lessonLink(lessons.detective, 'button primary', icon('play') + '练习百分数');
   return '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
@@ -425,7 +493,7 @@ function renderRecord(q, showSubject = false) {
     + (highFrequency(q) ? '<span class="status-tag reinforce">高频错题</span>' : '') + '<span>' + esc(q.topic)
     + '</span><span>' + esc(q.reason) + '</span>' + (q.source ? '<span>' + esc(q.source) + '</span>' : '')
     + '<span>添加于 ' + dayKey(new Date(q.created)) + '</span></div></div><div class="record-actions">'
-    + action('重练', 'single', q.id, 'text-button')
+    + paperPracticeLink(q) + action('重练', 'single', q.id, 'text-button')
     + (q.variant ? action('练变式', 'variant', q.id, 'text-button') : '')
     + action(mastered(q) ? '取消已掌握' : '标记已掌握', 'mastery', q.id, 'text-button')
     + action('编辑', 'edit', q.id, 'text-button') + action('删除', 'remove', q.id, 'text-button remove-link') + '</div></article>';
@@ -457,8 +525,8 @@ function renderSubject(subject) {
     + '<div class="knowledge-grid">' + topicCards.slice(0,4).join('') + '</div>'
     + (topicCards.length > 4 ? '<details class="note-box"><summary>更多公式和知识点</summary><div class="knowledge-grid">'
       + topicCards.slice(4).join('') + '</div></details>' : '') + '</section>';
-  const subjectLessons = Object.values(lessons).filter(lesson => lesson.subject === subject);
-  return textbookPanel(subject)
+  const subjectLessons = Object.values(lessons).filter(lesson => lesson.subject === subject && lesson !== lessons.unitFivePaper);
+  return (subject === 'english' ? englishClassPanel() : '') + textbookPanel(subject)
     + (subjectLessons.length ? lessonPanel('课堂与练习', subjectLessons) : '')
     + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
@@ -537,7 +605,7 @@ function renderPractice() {
   return '<section class="panel practice-panel">' + heading(variant ? '举一反三' : '原题重练', 'target', action('结束本轮', 'end', '', 'text-button'))
     + '<div class="practice-progress"><span class="nowrap">第 ' + (index + 1) + ' / ' + size + ' 题</span><progress aria-label="本轮进度" max="' + size + '" value="' + index + '"></progress></div>'
     + '<div class="row-meta">' + subjectTag(q.subject) + '<span>' + esc(q.topic) + '</span>' + (q.sample ? '<span>试练题</span>' : '') + '</div>'
-    + '<p class="practice-question text-block">' + esc(chapter[0]) + '</p>' + (variant ? '' : renderPhoto(q))
+    + '<p class="practice-question text-block">' + esc(chapter[0]) + '</p>' + (variant ? '' : renderPhoto(q) + paperPracticeLink(q))
     + '<label>我的作答<textarea id="practice-answer" rows="3" maxlength="2500" placeholder="可以在这里写，也可以先在纸上做"'
     + (revealed ? ' readonly' : '') + '>' + esc(answer) + '</textarea></label>'
     + (revealed ? renderSolution(chapter[1], chapter[2])
@@ -671,6 +739,7 @@ function route() {
   const next = Object.hasOwn(pages, hash) ? hash : 'home';
   if (next === page) return;
   const previous = page;
+  receivePaperResults();
   page = next;
   if (session && page !== (session.variant ? 'variants' : 'review')) session = null;
   render();
@@ -728,7 +797,7 @@ function openDetail(id) {
     + '</h2><button type="button" class="icon-button" aria-label="关闭" data-action="close">' + icon('close') + '</button></div>'
     + '<div class="row-meta">' + subjectTag(q.subject) + statusTag(q) + '<span>' + esc(q.reason) + '</span>'
     + (q.source ? '<span>' + esc(q.source) + '</span>' : '') + '</div>'
-    + (q.question ? '<p class="practice-question text-block">' + esc(q.question) + '</p>' : '') + renderPhoto(q)
+    + (q.question ? '<p class="practice-question text-block">' + esc(q.question) + '</p>' : '') + renderPhoto(q) + paperPracticeLink(q)
     + '<p class="muted">下次复习：' + dayText(q.due) + ' · 已连续通过 ' + q.level + ' 次到期复习（最多累计 5 次）</p>'
     + '<details class="note-box"><summary>答案和解析</summary>' + renderSolution(q.answer,q.explanation) + '</details>' + renderNotes(q)
     + '<div class="action-row">' + action('重练原题', 'single', q.id, 'button primary')
@@ -1038,6 +1107,23 @@ document.addEventListener('submit', event => {
     event.preventDefault();
     if (updateQuestion(target.dataset.id, {note:target.elements.note.value.trim()})) notify('笔记已保存。');
   }
+});
+function refreshPaperCount() {
+  const target = document.querySelector('[data-paper-count]');
+  if (!target) return;
+  const count = paperErrorCounts();
+  target.textContent = '待巩固 '+count.wrong+' 项 · 待老师确认 '+count.check+' 项';
+}
+function updatePaperRecords() {
+  if (document.visibilityState==='visible' && !(document.activeElement?.matches('input,textarea,select')) && receivePaperResults() && page) render();
+  refreshPaperCount();
+}
+window.addEventListener('pageshow',updatePaperRecords);
+window.addEventListener('focus',updatePaperRecords);
+document.addEventListener('visibilitychange',updatePaperRecords);
+window.addEventListener('storage', event => {
+  if (event.key?.startsWith('hongren.unit5.paper.1.')) refreshPaperCount();
+  if (event.newValue && event.key?.startsWith(paperInbox)) updatePaperRecords();
 });
 window.addEventListener('hashchange', route);
 route();
