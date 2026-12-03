@@ -128,12 +128,13 @@ const presetBooks = new Map(textbookCatalog.map(entry => {
   }).toString();
   const id = 'textbook-' + resourceId;
   const revision = revisedMathBooks.get(id);
+  const contents = typeof builtInTextbookContents === 'undefined' ? undefined : builtInTextbookContents.get(resourceId);
   return [id, {
     id, subject, title, grade, term, edition: revision?.edition ?? edition,
     url: revision === revisedMathLower ? revision.reader : url.href,
     kind: 'link', pageMode: 'none', page: 1,
     totalPages: revision?.totalPages ?? textbookPageImages.get(resourceId)?.totalPages ?? 1000,
-    bookmarks: [], toc: revision ? [revision.chapter] : [], updated: '2026-12-03T00:00:00Z',
+    bookmarks: [], toc: contents ?? (revision ? [revision.chapter] : []), updated: '2026-12-03T00:00:00Z',
   }];
 }));
 
@@ -145,15 +146,20 @@ function defaultTextbook(id) {
 }
 
 function currentBookDetails(book) {
-  const id = 'textbook-' + revisedMathUpper.id;
-  if (book?.id !== id || book.edition !== '北师大版 · 2022课标修订') return book;
-  const current = presetBooks.get(id);
-  if (book.url !== current.url) return book;
+  if (book?.kind !== 'link') return book;
+  const current = presetBooks.get(book.id);
+  if (!current || book.url !== current.url) return book;
   const totalPages = book.totalPages === 1000
     ? Math.max(current.totalPages, book.page, ...book.bookmarks, ...book.toc.map(chapter => chapter.page))
     : book.totalPages;
-  const toc = book.toc.length ? book.toc : current.toc.filter(chapter => chapter.page <= totalPages);
-  return {...book, edition: current.edition, totalPages, toc};
+  const edition = book.id === 'textbook-' + revisedMathUpper.id && book.edition === '北师大版 · 2022课标修订'
+    ? current.edition : book.edition;
+  const titles = new Set(book.toc.map(chapter => chapter.title.trim()));
+  const ids = new Set(book.toc.map(chapter => chapter.id));
+  const missing = book.tocCustomized ? [] : current.toc.filter(chapter =>
+    chapter.page <= totalPages && !titles.has(chapter.title) && !ids.has(chapter.id));
+  const toc = [...book.toc, ...missing].sort((a, b) => a.page - b.page);
+  return {...book, edition, totalPages, toc};
 }
 
 function shelfBooks() {
@@ -389,7 +395,7 @@ function parseTOC(text,total,previous=[]) {
 }
 function saveBookForm(f) {
   try {const v=new FormData(f),b=findBook(bookEditId);const total=b?.kind==='pdf'?b.totalPages:Number(v.get('totalPages'));
-    const next={...(b||{id:newId('book-'),kind:'link',page:1,bookmarks:[]}),title:v.get('title').trim(),subject:v.get('subject'),grade:v.get('grade').trim(),term:v.get('term'),edition:v.get('edition').trim(),totalPages:total,toc:parseTOC(v.get('toc'),total,b?.toc),updated:new Date().toISOString()};
+    const next={...(b||{id:newId('book-'),kind:'link',page:1,bookmarks:[]}),title:v.get('title').trim(),subject:v.get('subject'),grade:v.get('grade').trim(),term:v.get('term'),edition:v.get('edition').trim(),totalPages:total,toc:parseTOC(v.get('toc'),total,b?.toc),tocCustomized:true,updated:new Date().toISOString()};
     if(next.kind==='link'){next.url=v.get('url').trim();next.pageMode=v.get('pageMode');}
     if(!validBook(next))throw new Error('请检查教材信息、页数、链接和目录格式。');
     if(saveBookRecord(next)){bookEditor.close();render();if(reader.open&&readerBook===next.id)showReaderBook(next.id,next.page);notify('教材资料已保存。');}
@@ -459,6 +465,13 @@ function linkedQuestions(b,p) {
   return '<section class="reader-related"><h3>'+esc(chapter?.title||'当前页')+'关联学习</h3>'+(list.map(q=>'<article><p>'+subjectTag(q.subject)+' '+esc(q.topic)+' · '+(q.classroom?'讲评题':'自录题')+' · 错题记录 '+wrongCount(q)+' 次'+(q.note?' · 有笔记':'')+'</p>'+action(esc(q.question.slice(0,100)),'from-book-question',q.id,'question-link')+(q.note?'<p class="note-box text-block">'+esc(q.note)+'</p>':'')+'</article>').join('')||'<p class="muted">本章还没有关联题目。做题或看笔记时使用「查课本」，再绑定当前页。</p>')+'</section>';
 }
 function readingURL(b) {const u=new URL(b.url);if(b.pageMode==='query')u.searchParams.set('page',b.page);else if(b.pageMode!=='none')u.hash='page='+b.page;return u.href;}
+function textbookContentsOptions(book, totalPages) {
+  const chapters = book.toc.filter(chapter => chapter.page <= totalPages).sort((a, b) => a.page - b.page);
+  const active = chapters.find(chapter => chapter.page === book.page);
+  return '<option value="">选择章节</option>' + chapters.map(chapter =>
+    '<option value="' + chapter.page + '"' + (chapter === active ? ' selected' : '') + '>'
+    + esc(chapter.title) + ' · 文件第 ' + chapter.page + ' 页</option>').join('');
+}
 function renderOnlineBookPage(book, pages, target, epoch, links) {
   const image = document.createElement('img');
   image.className = 'textbook-sheet';
@@ -498,7 +511,7 @@ async function showReaderBook(id,p) {
   const pageContent = b.kind==='pdf'||pages ? '<p>正在打开第 '+b.page+' 页…</p>'
     : textbookSourceHint(source)+'<div class="action-row">'+links+'</div><p class="muted">'+esc(linkHelp)+'</p>';
   reader.innerHTML=readerHeader(b.title)+'<p class="muted">'+esc(b.grade+' '+b.term+' · '+b.edition)+' · '+(b.kind==='pdf'?'当前设备 PDF':pages?'在线阅读':'阅读链接')+'</p><div class="reader-controls"><button class="button secondary" data-action="turn-book" data-value="-1" '+(b.page===1?'disabled':'')+'>上一页</button><form id="reader-page"><label>文件页码 <input aria-label="文件页码" name="page" type="number" min="1" max="'+totalPages+'" value="'+b.page+'"></label>'+pageTotal+'<button class="button secondary">跳页</button></form><button class="button secondary" data-action="turn-book" data-value="1" '+(b.page===totalPages?'disabled':'')+'>下一页</button>'+action(b.bookmarks.includes(b.page)?'取消此页书签':'加书签','bookmark',id)+action('放大','zoom-book','1')+action('缩小','zoom-book','-1')+'</div>'
-    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc"><option value="">选择章节</option>'+b.toc.map(t=>'<option value="'+t.page+'">'+esc(t.title)+' · 第'+t.page+'页</option>').join('')+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+pageContent+'</section></div>'+linkedQuestions(b,b.page);
+    +'<div class="action-row">'+action('搜索其他课本','reader-search-all')+action('补充目录 / 编辑资料','edit-book',id)+(readerContext?action('把此页绑定到原题','bind-book',id,'button primary'):'')+'</div><div class="reader-layout"><aside class="reader-toc"><h3>目录与书签</h3><label>章节<select id="reader-toc">'+textbookContentsOptions(b,totalPages)+'</select></label>'+(!b.toc.length?'<p class="muted">暂无目录，可手动补充。</p>':'')+'<div class="bookmark-list">'+b.bookmarks.map(p=>'<button class="button secondary" data-action="bookmark-go" data-value="'+p+'">书签 · 第'+p+'页</button>').join('')+'</div></aside><section id="book-page" class="book-page" aria-live="polite">'+pageContent+'</section></div>'+linkedQuestions(b,b.page);
   if(!reader.open)reader.showModal();
   if(pages){renderOnlineBookPage(b,pages,reader.querySelector('#book-page'),epoch,links);return;}
   if(b.kind!=='pdf')return;
