@@ -23,6 +23,8 @@ try {
   const data=JSON.parse(storedData || '{}');
   if (data.library!==undefined && !validLibrary(data.library)) throw new Error('书架元数据校验失败');
   if (data.drafts!==undefined && !validDrafts(data.drafts)) throw new Error('作答草稿校验失败');
+  if (data.wordProgress !== undefined && !validWordProgress(data.wordProgress)) throw new Error('词汇进度校验失败');
+  wordProgress=data.wordProgress || {};
   library=data.library || []; drafts=data.drafts || {};
 } catch (e) { initialError=initialError || '书架或草稿记录无法读取，请先导出原始记录，再导入有效备份。'; }
 
@@ -391,7 +393,7 @@ async function loadEnglishVocabulary() {
     vocabularyError = true;
   } finally {
     vocabularyLoading = false;
-    if (page === 'english-words') render();
+    if (page === 'english-words' || page === 'english-drill') render();
   }
 }
 
@@ -424,7 +426,12 @@ function renderEnglishVocabulary() {
     return (byGroup ? entry.group : entry.topic) === number;
   });
   const title = query ? '全词库搜索' : byGroup ? groupLabels[number - 1] : topics[number - 1];
+  const marks = wordProgress[number]?.marks || {};
+  const passed = Object.values(marks).filter(mark => mark === 'ok').length;
+  const practiceLabel = !Object.keys(marks).length ? '练全组 ' + selected.length + ' 词'
+    : passed === selected.length ? '查看整组结果' : '继续整组练习（已答对 ' + passed + '/' + selected.length + '）';
   const groupControls = byGroup && !query ? '<div class="action-row">'
+    + href(practiceLabel, 'english-drill-' + number, 'button primary')
     + (number > 1 ? action('上一组', 'english-vocabulary-scope', 'group-' + (number - 1)) : '')
     + (number < groupLabels.length ? action('下一组', 'english-vocabulary-scope', 'group-' + (number + 1)) : '')
     + '</div>' : '';
@@ -646,6 +653,10 @@ Object.assign(handlers,{
   'open-english-books':()=>{Object.assign(shelfFilter,{subject:'english',grade:'all',query:''});location.hash='books';},
   'retry-english-words':()=>{loadEnglishVocabulary();render();},
   'english-vocabulary-scope':(_,scope)=>selectVocabularyScope(scope),
+  'retry-word-drill':()=>{if (englishVocabulary) loadWordContexts(); else loadEnglishVocabulary(); render();},
+  'next-word-drill':advanceWordDrill,
+  'skip-word-drill':()=>gradeWordDrill(document.querySelector('#word-drill-form'), true),
+  'restart-word-drill':restartWordDrill,
   'choose-pack':(_,s)=>{const input=document.querySelector('#study-pack-file');input.dataset.subject=s;input.click();},
   'lookup-book':(_,id)=>lookupBook(id),
   'add-pdfs':()=>document.querySelector('#pdf-files').click(),
@@ -663,6 +674,7 @@ Object.assign(handlers,{
 });
 document.addEventListener('submit',event=>{
   const f=event.target;
+  if(f.id==='word-drill-form'){event.preventDefault();gradeWordDrill(f, false);}
   if(f.id==='english-vocabulary-search'){
     event.preventDefault();
     vocabularyQuery=f.elements.query.value.trim();
