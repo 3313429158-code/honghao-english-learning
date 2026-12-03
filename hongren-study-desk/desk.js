@@ -394,8 +394,8 @@ function textbookPanel(subject) {
 
 const paperInbox = 'hongren.unit5.inbox.1.';
 function paperPracticeLink(q) {
-  const match = /^u5paper-([AB])(\d+)-(\d+)$/.exec(q.id);
-  return match ? '<a class="text-button" href="unit5-paper/?paper='+match[1]+'&amp;section='+match[2]+'&amp;items='+match[3]+'&amp;practice=1">看原卷重做</a>' : '';
+  const match = /^u5paper-([ABG])(\d+)-(\d+)$/.exec(q.id);
+  return match ? '<a class="text-button" href="unit5-paper/?paper='+match[1]+'&amp;section='+match[2]+'&amp;items='+match[3]+'&amp;practice=1">'+(match[1]==='G'?'重做语法选择题':'看原卷重做')+'</a>' : '';
 }
 
 // Each submission is queued separately so a second tab cannot replace another question's result.
@@ -412,7 +412,7 @@ function receivePaperResults() {
     const records=new Map(questions.map(q=>[q.id,q])),handled=[];
     for (const k of keys) {
       const e=JSON.parse(localStorage.getItem(k));
-      if (!e || typeof e.correct!=='boolean' || !/^u5paper-[AB]\d+-\d+$/.test(e.id) || !Number.isFinite(Date.parse(e.time))) continue;
+      if (!e || typeof e.correct!=='boolean' || !/^u5paper-[ABG]\d+-\d+$/.test(e.id) || !Number.isFinite(Date.parse(e.time))) continue;
       handled.push(k);
       let q=records.get(e.id);
       if (q?.paperEvent>=k || (!q && e.correct)) continue;

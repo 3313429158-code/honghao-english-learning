@@ -77,7 +77,9 @@ const bucket = (r) =>
         ? 'fixed'
         : '';
 const sectionNo = (sec) => Number(sec.id.slice(1));
-const info = (sec) => sec.id[0] + ' 卷 · 第' + numerals[sectionNo(sec) - 1] + '大题';
+const info = (sec) => sec.id.startsWith('G')
+  ? '语法复习 · ' + sec.title
+  : sec.id[0] + ' 卷 · 第' + numerals[sectionNo(sec) - 1] + '大题';
 const itemName = (q) => (/^\d/.test(q.label) ? '第 ' + q.label + ' 题' : q.label);
 const ids = () => subset || section.items.map((_, i) => i);
 function pushURL(replace = false) {
@@ -99,7 +101,7 @@ function pushURL(replace = false) {
 }
 function readRoute() {
   const p = new URLSearchParams(location.search);
-  paper = p.get('paper') === 'B' ? 'B' : 'A';
+  paper = ['B', 'G'].includes(p.get('paper')) ? p.get('paper') : 'A';
   section = papers[paper][Number(p.get('section') || 1) - 1] || papers[paper][0];
   view = ['grammar','errors','vocab'].includes(p.get('view')) ? p.get('view') : p.has('section') || p.has('items') ? 'paper' : 'grammar';
   filter = ['wrong', 'check', 'fixed'].includes(p.get('filter')) ? p.get('filter') : 'wrong';
@@ -290,6 +292,8 @@ function openChecks(q, v) {
   );
 }
 function mark(q, v) {
+  if (q.type === 'choice' && q.choices.includes(q.answer))
+    return [q.answer, ...(q.accept || [])].includes(v) ? 'correct' : 'wrong';
   if (q.type === 'open') return 'check';
   if (q.type === 'set') {
     const words = (v) => norm(v).split(' ').sort().join(' ');
@@ -375,11 +379,12 @@ function feedback(q, r, i) {
       '">加入错题</button></details>';
   return '<div class="fb ' + status + '"><b>' + tag + '</b>' + body + '</div>';
 }
-function item(q, i) {
-  const r = record(section, i),
+function item(q, i, inlineGroup) {
+  const r = record(inlineGroup || section, i),
     v = r.draft ?? r.result?.value ?? '',
     locked = !!r.result && !r.editing;
-  const label = 'q-label-' + i,
+  const key = inlineGroup ? inlineGroup.id + '-' + i : i;
+  const label = 'q-label-' + key,
     attr = ' aria-labelledby="' + label + '" data-i="' + i + '"' + (locked ? ' disabled' : '');
   let control = '';
   if (q.type === 'choice')
@@ -391,11 +396,11 @@ function item(q, i) {
         .map(
           (x) =>
             '<label><input type="radio" name="ans' +
-            i +
+            key +
             '" value="' +
             esc(x) +
             '" ' +
-            attr +
+            ' data-i="' + i + '"' + (locked ? ' disabled' : '') +
             (v === x ? ' checked' : '') +
             '><span>' +
             esc({ T: 'T 对', F: 'F 错' }[x] || x) +
@@ -421,23 +426,29 @@ function item(q, i) {
       '" placeholder="' +
       (q.type === 'set' ? '用空格或逗号分开，顺序不限' : '写出完整单词或短语') +
       '">';
+  let prompt = Ink.text(q.prompt);
+  if (q.focus) {
+    const start = q.prompt.indexOf(q.focus);
+    prompt = Ink.text(q.prompt.slice(0, start)) + '<strong>' + Ink.text(q.focus) +
+      '</strong>' + Ink.text(q.prompt.slice(start + q.focus.length));
+  }
   return (
     '<div class="item" id="item-' +
-    i +
+    key +
     '"><p class="q" id="' +
     label +
     '"><span class="num">' +
     esc(itemName(q)) +
     '</span>' +
-    Ink.text(q.prompt) +
+    prompt +
     '</p>' +
     control +
     feedback(q, r, i) +
     '</div>'
   );
 }
-function summary() {
-  const all = ids().map((i) => record(section, i));
+function summary(sec = section, indices = ids()) {
+  const all = indices.map((i) => record(sec, i));
   const checked = all.filter((r) => r.result && !r.editing);
   if (!checked.length) return '';
   const n = (s) => checked.filter((r) => r.result.status === s).length;
@@ -558,7 +569,7 @@ function drawErrors() {
   }
   const labels = { wrong: '待巩固', check: '待老师确认', fixed: '已订正' };
   app.innerHTML =
-    '<section class="error-card"><div class="error-title"><div><p class="kicker">UNIT 05</p><h2>两套卷的错题归纳</h2><span class="status-text">按知识点汇总，每道题保留最近一次提交的答案。</span></div>' +
+    '<section class="error-card"><div class="error-title"><div><p class="kicker">UNIT 05</p><h2>语法复习与试卷错题归纳</h2><span class="status-text">按知识点汇总，每道题保留最近一次提交的答案。</span></div>' +
     (filter === 'wrong' && currents.length
       ? '<button type="button" data-tour>只练待巩固错题 →</button>'
       : '') +
@@ -623,43 +634,70 @@ function drawErrors() {
         '</p>') +
     '</section>';
 }
+function drawGrammarGroup(sec) {
+  const indices = sec.items.map((_, i) => i);
+  const records = indices.map((i) => record(sec, i));
+  const finished = records.every((r) => r.result && !r.editing);
+  const missed = records.filter((r) => r.result?.status === 'wrong').length;
+  const controls = finished
+    ? (missed ? '<button class="primary" data-redo-group="' + sec.id + '">只重做错题（' + missed + '）</button>' : '') +
+      '<button class="plain" data-redo-group="' + sec.id + '" data-all>重做本组</button>'
+    : '<button class="primary" data-grade-group="' + sec.id + '">提交本组</button>';
+  return '<h4>' + esc(sec.title) + '</h4><p>' + esc(sec.intro) + '</p>' +
+    sec.items.map((q, i) => item(q, i, sec)).join('') +
+    '<div class="msg" role="alert"></div>' + summary(sec, indices) +
+    '<div class="sect-actions">' + controls + '</div>';
+}
 let reviewMarkup;
 function render() {
   drawBar();
   if (view === 'grammar') {
     app.innerHTML=reviewMarkup;
+    for (const sec of papers.G) {
+      const host = app.querySelector('[data-group="' + sec.id + '"]');
+      host.innerHTML = drawGrammarGroup(sec);
+    }
     Ink.setSection('G5');
     for (const el of app.querySelectorAll('.review-en')) el.innerHTML=Ink.text(el.textContent);
   } else if (view === 'vocab') {
     app.innerHTML = Ink.notebook();
   } else if (view === 'errors') drawErrors();
-  else drawPaper();
+  else if (paper === 'G') {
+    Ink.setSection('G5');
+    app.innerHTML = '<article class="work unit-review grammar-group"><button class="plain" data-grammar>← 返回考前语法复习</button><h2>' +
+      esc(section.title) + '</h2><p>' + esc(section.intro) + '</p>' +
+      ids().map((i) => item(section.items[i], i)).join('') +
+      '<div id="notice" class="msg" role="alert"></div>' + summary() +
+      '<div class="sect-actions">' + actions() + '</div></article>';
+  } else drawPaper();
   app.removeAttribute('aria-busy');
 }
-function submit() {
-  const indices = ids();
+function submit(sec = section, indices = ids(), host = app) {
+  const inline = host !== app;
   const missing = indices.filter(
-    (i) => !String(record(section, i).draft ?? record(section, i).result?.value ?? '').trim(),
+    (i) => !String(record(sec, i).draft ?? record(sec, i).result?.value ?? '').trim(),
   );
   if (missing.length) {
-    const notice = document.getElementById('notice');
+    const notice = host.querySelector('.msg');
     notice.textContent =
-      '还有 ' + missing.length + ' 项未作答。请先完成 ' + itemName(section.items[missing[0]]) + '。';
-    const field = document.querySelector(
-      '#item-' + missing[0] + ' input, #item-' + missing[0] + ' textarea',
-    );
+      '还有 ' + missing.length + ' 项未作答。请先完成 ' + itemName(sec.items[missing[0]]) + '。';
+    const key = inline ? sec.id + '-' + missing[0] : missing[0];
+    const field = host.querySelector('#item-' + key + ' :is(input, textarea)');
     field?.setAttribute('aria-invalid', 'true');
     field?.focus();
     return;
   }
   for (const i of indices) {
-    const r = record(section, i);
+    const r = record(sec, i);
     if (r.result && !r.editing) continue;
     const v = String(r.draft).trim();
-    assessed(section, i, v, mark(section.items[i], v));
+    assessed(sec, i, v, mark(sec.items[i], v));
   }
-  render();
-  document.querySelector('.result-summary')?.scrollIntoView({ block: 'center' });
+  if (inline) {
+    host.innerHTML = drawGrammarGroup(sec);
+    drawBar();
+  } else render();
+  host.querySelector('.result-summary')?.scrollIntoView({ block: 'center' });
 }
 function tour() {
   const list = allEntries().filter(({ r }) => bucket(r) === 'wrong');
@@ -683,12 +721,13 @@ function tour() {
 document.addEventListener('input', (e) => {
   const f = e.target;
   if (!f.matches('.item input,.item textarea')) return;
-  const i = Number(f.dataset.i),
-    r = record(section, i);
+  const host = f.closest('[data-group]');
+  const sec = host ? papers.G[Number(host.dataset.group.slice(1)) - 1] : section;
+  const i = Number(f.dataset.i), r = record(sec, i);
   r.draft = f.value;
-  save(section, i, r);
+  save(sec, i, r);
   f.removeAttribute('aria-invalid');
-  const n = document.getElementById('notice');
+  const n = host ? host.querySelector('.msg') : document.getElementById('notice');
   if (n) n.textContent = '';
 });
 document.addEventListener('change', (e) => {
@@ -700,6 +739,13 @@ document.addEventListener('click', (e) => {
   const d = b.dataset;
   if (Ink.controls(b)) {
     render();
+    return;
+  }
+  if (d.gradeGroup || d.redoGroup) {
+    const sec = papers.G[Number((d.gradeGroup || d.redoGroup).slice(1)) - 1];
+    const indices = sec.items.map((_, i) => i);
+    if (d.gradeGroup) submit(sec, indices, b.closest('[data-group]'));
+    else go(sec, 'all' in d ? null : indices.filter((i) => record(sec, i).result?.status === 'wrong'), true);
     return;
   }
   if ('grammar' in d) {view='grammar';pushURL();render();window.scrollTo(0,0);return;}
@@ -816,10 +862,11 @@ Promise.all([
     return r.json();
   }),
   Ink.init(),
-  fetch('review.html').then(r=>{if(!r.ok)throw Error();return r.text();}).then(html=>reviewMarkup=html),
+  fetch('grammar-choices.json').then(r => { if (!r.ok) throw Error(); return r.json(); }),
+  fetch('review.html?v=choice1').then(r=>{if(!r.ok)throw Error();return r.text();}).then(html=>reviewMarkup=html),
 ])
-  .then(([data]) => {
-    papers = data;
+  .then(([data, , grammar]) => {
+    papers = { ...data, G: grammar };
     readRoute();
     render();
   })

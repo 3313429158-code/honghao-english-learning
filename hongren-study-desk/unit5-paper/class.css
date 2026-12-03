@@ -735,3 +735,10 @@ dialog::backdrop {
 .v-source p {
   margin: 3px 0;
 }
+
+.grammar-group { margin: 1.25rem 0; padding: 1rem; border: 1px solid var(--line); border-radius: 12px; }
+.grammar-group h4 { margin: 0; font-size: 1.18rem; }
+.grammar-group .choices { gap: 8px; }
+.grammar-group .choices span { min-height: 44px; min-width: 76px; display: grid; place-items: center; }
+.grammar-group .ink-word { font-weight: inherit; }
+.grammar-group .choices input:disabled + span { cursor: default; }
