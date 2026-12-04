@@ -1,12 +1,14 @@
 import {experiments} from "./manifest.js?v=3";
 import {node,action,save,recall} from "./ui.js";
 import {questions,measurements} from "./questions.js?v=3";
-import {electric,house} from "./electric.js?v=3";
-import {pressure,thermal,lever,density,force} from "./mechanics.js?v=3";
-import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=3";
-import {timing,resistanceMotion,equilibrium,frictionCases,rampEfficiency,streamSlope} from "./motion-labs.js";
+import {electric,house} from "./electric.js?v=4";
+import {pressure,thermal,lever,density,force} from "./mechanics.js?v=4";
+import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=4";
+import {timing,resistanceMotion,equilibrium,frictionCases,rampEfficiency,streamSlope} from "./motion-labs.js?v=4";
 import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,overflow,hydrometer,heatCompare,boilingReview} from "./matter-labs.js";
 import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
+import {variableModels} from "./variable-models.js?v=4";
+import {compareVariables} from "./variables.js?v=4";
 
 const units = {
   electric:["电学接线与排故","自己连导线、选量程、判滑片方向，再用两表读数找故障。",61,electric],
@@ -32,6 +34,7 @@ const extra = {
   64:[rheostatChoice],68:[rheostatChoice],94:[streamSlope],
 };
 const priority = [3,8,16,18,19,22,23,24,26,28,29,31,41,42,60,61,62,63,64,68,94];
+const expandedPractice = new Set([8,14,51,54,55,57,58,94]);
 const root=document.querySelector("#root");
 const params=new URLSearchParams(location.search);
 const byPath=new Map(Object.entries(experiments).filter(([,e])=>e[1]).map(([n,e])=>[e[1],Number(n)]));
@@ -49,8 +52,15 @@ function overview(){
   title("2022—2026 深圳题型对照","中考实验专项","按考点选实验。先独立操作，提交后再看证据和结论。");
   const next=node("details","panel"),quick=node("div","open-list");
   next.append(node("summary","","模拟卷重点练习（"+priority.length+" 项）"),quick);
-  priority.forEach(id=>quick.append(link(formatId(id)+"　"+experiments[id][0],url(id,"practice"),"")));
+  priority.forEach(id=>quick.append(link(formatId(id)+"　"+(id===41?"斜面机械效率（变式）":experiments[id][0]),url(id,"practice"),"")));
   root.append(next);
+  const variables=node("details","panel"),variableLinks=node("div","open-list");
+  variables.id="variable-experiments";
+  variables.open=params.get("view")==="variables";
+  const variableIds=[...Object.keys(variableModels).map(Number),...expandedPractice].sort((a,b)=>a-b);
+  variables.append(node("summary","","调变量（"+variableIds.length+" 项）"),variableLinks);
+  variableIds.forEach(id=>variableLinks.append(link(formatId(id)+"　"+experiments[id][0],url(id,variableModels[id]?"variables":"practice"),"")));
+  root.append(variables);
   const grid=node("div","unit-grid");
   for(const [key,[name,description,id]] of Object.entries(units)){
     const card=node("article","unit-card");
@@ -187,16 +197,33 @@ function guided(id, file){
 function lesson(id,mode){
   const [name,file,section,key]=experiments[id];
   const unit=units[key];
-  const practice=mode==="practice"||!file;
+  const model=variableModels[id];
+  const comparing=mode==="variables"&&model;
+  const practice=!comparing&&(mode==="practice"||!file);
   document.title=name+" · 物理实验室";
   title("实验 "+formatId(id)+" · 课本 "+section,name,practice&&unit?unit[1]:"");
-  if(file&&unit){
+  if(file&&(unit||model)){
     const nav=node("nav","tabs");
     nav.setAttribute("aria-label","实验方式");
     const demo=link("课本演示",url(id,"demo"));
-    const exam=link("独立练习",url(id,"practice"));
-    (practice?exam:demo).setAttribute("aria-current","page");
-    nav.append(demo,exam);root.append(nav);
+    nav.append(demo);
+    if(!practice&&!comparing)demo.setAttribute("aria-current","page");
+    if(unit){
+      const exam=link(id===41?"斜面效率变式":expandedPractice.has(id)?"独立练习 · 调变量":"独立练习",url(id,"practice"));
+      if(practice)exam.setAttribute("aria-current","page");
+      nav.append(exam);
+    }
+    if(model){
+      const variables=link("调变量",url(id,"variables"));
+      if(comparing)variables.setAttribute("aria-current","page");
+      nav.append(variables);
+    }
+    root.append(nav);
+  }
+  if(comparing){
+    compareVariables(root,id,model);
+    referencePrompt(id,root);
+    return;
   }
   if(practice&&unit){
     const supplements=extra[id]||[];

@@ -131,10 +131,11 @@ function lens(parent){
   const stage=select("任务阶段",[["focus","平行光找焦距"],["image","物距与成像"]],"focus",draw);
   const u=range("物距 u",4,30,.5,17,draw," cm");
   const screen=range("屏到透镜",4,38,.5,19,draw," cm");
+  const size=range("发光物大小",2,6,1,4,draw," 格");
   const height=range("发光物中心高度",0,10,.5,5,draw," cm");
   const heightScreen=range("光屏中心高度",0,10,.5,3,draw," cm");
   const predictor=select("我的预测",[["","请选择"],["small","倒立缩小实像"],["equal","倒立等大实像"],["large","倒立放大实像"],["parallel","出射光平行，有限处无像"],["virtual","正立放大虚像"]],"",()=>{});
-  const originalF=10;
+  const focal=select("更换凸透镜",[[8,"透镜 A"],[10,"透镜 B"],[12,"透镜 C"]],10,resetFocal);
   let unlocked=false,showGuide=false,removed=false,rows=[];
   const lamp=action("移走光屏观察",()=>{
     removed=!removed;lamp.textContent=removed?"放回光屏":"移走光屏观察";draw();
@@ -144,19 +145,26 @@ function lens(parent){
     showGuide=!showGuide;draw();
   });
   const records=table(["f / cm","u / cm","v / cm","观察与判断"]);
-  p.controls.append(stage.wrap,u.wrap,screen.wrap,height.wrap,heightScreen.wrap,predictor.wrap);
+  p.controls.append(focal.wrap,stage.wrap,u.wrap,screen.wrap,size.wrap,height.wrap,heightScreen.wrap,predictor.wrap);
   p.box.append(fig.wrap,records.wrap);
   p.tools.append(action("记录本次观察",record,"primary"),lamp,axes);
   p.finish();draw();
+  function resetFocal(){
+    unlocked=false;showGuide=false;removed=false;
+    lamp.textContent="移走光屏观察";
+    stage.input.value="focus";predictor.input.value="";
+    p.status.textContent="已更换透镜，先移动光屏重新测定焦距。";
+    draw();
+  }
   function result(){
-    const distance=u.input.valueAsNumber;
+    const distance=u.input.valueAsNumber,originalF=Number(focal.input.value);
     if(distance===originalF)return {kind:"parallel",distance,v:Infinity,m:0,title:"有限处无像"};
     const v=originalF*distance/(distance-originalF),m=-v/distance;
     const kind=v<0?"virtual":Math.abs(m)===1?"equal":Math.abs(m)>1?"large":"small";
     return {kind,distance,v,m,title:{"virtual":"正立放大虚像","equal":"倒立等大实像","large":"倒立放大实像","small":"倒立缩小实像"}[kind]};
   }
   function record(){
-    const fMode=stage.input.value==="focus";
+    const fMode=stage.input.value==="focus",originalF=Number(focal.input.value);
     if(fMode){
       if(removed||Math.abs(screen.input.valueAsNumber-originalF)>.55){
         p.status.textContent="移动光屏，找平行光会聚的最小光斑，再记录焦距。";return;
@@ -179,17 +187,18 @@ function lens(parent){
     }
     if(kind==="virtual"&&!removed){p.status.textContent="先检验屏上无法承接，再撤屏从镜的另一侧观察。";return;}
     const row=[originalF,distance,Number.isFinite(v)?+Math.abs(v).toFixed(1):"—",title];
-    if(!rows.some(x=>x[1]===distance))rows.push(row);
+    if(!rows.some(x=>x[0]===originalF&&x[1]===distance))rows.push(row);
     records.set(rows);predictor.input.value="";
-    p.status.textContent="记录完成。已观察 "+new Set(rows.map(r=>r[3])).size+" / 5 种物距情形。";
+    p.status.textContent="记录完成。当前透镜已观察 "+new Set(rows.filter(r=>r[0]===originalF).map(r=>r[3])).size+" / 5 种物距情形。";
   }
   function objectArrow(c,x,y,size,color){
     arrow(c,x,y,x,y-size,color,Math.abs(size)>20?4:2);
     text(c,"F",x+12,y-size*.65,color,16,"left");
   }
   function draw(){
-    const fMode=stage.input.value==="focus";
-    u.wrap.hidden=fMode;predictor.wrap.hidden=fMode;height.wrap.hidden=fMode;heightScreen.wrap.hidden=fMode;
+    const fMode=stage.input.value==="focus",originalF=Number(focal.input.value);
+    const objectSize=size.input.valueAsNumber*10;
+    u.wrap.hidden=fMode;size.wrap.hidden=fMode;predictor.wrap.hidden=fMode;height.wrap.hidden=fMode;heightScreen.wrap.hidden=fMode;
     fig.clear();const c=fig.picture,X=361,base=183,unit=8;
     const {v,m,distance,kind}=result();
     const sx=X+screen.input.valueAsNumber*unit;
@@ -217,14 +226,14 @@ function lens(parent){
       return;
     }
     const ox=X-distance*unit;
-    objectArrow(c,ox,hx,40,C.gold);
+    objectArrow(c,ox,hx,objectSize,C.gold);
     line(c,ox,hx,ox,302,C.muted,2);
     if(unlocked&&showGuide){
       for(const mult of [-2,-1,1,2]){
         dot(c,X+mult*unit*originalF,base,4,C.cyan);
         text(c,Math.abs(mult)===1?"F":"2F",X+mult*unit*originalF,base+22,C.cyan,15);
       }
-      const top=hx-40;
+      const top=hx-objectSize;
       line(c,ox,top,X,top,C.gold,1.6);
       const imageX=Number.isFinite(v)?X+v*unit:727,imageY=Number.isFinite(v)?base+(top-base)*m:base;
       line(c,X,top,X+2*unit*originalF,2*base-top,C.gold,1.6);
@@ -233,7 +242,7 @@ function lens(parent){
     }
     if(kind==="virtual"&&removed&&unlocked){
       const ix=X+v*unit;
-      if(ix>28)objectArrow(c,ix,base,Math.min(83,m*40),C.coral);
+      if(ix>28)objectArrow(c,ix,base,Math.min(83,m*objectSize),C.coral);
       else text(c,"虚像在物体侧，模拟像距超出当前光具座",360,54,C.coral,16);
     }
     if(v>0&&Number.isFinite(v)&&!removed){
@@ -241,7 +250,7 @@ function lens(parent){
       const aligned=Math.abs(iy-sy)<30;
       if(delta<2.5&&aligned){
         c.save();if(delta>1)c.globalAlpha=.35;
-        objectArrow(c,sx,iy,Math.max(-78,Math.min(78,40*m)),"#263d49");
+        objectArrow(c,sx,iy,Math.max(-78,Math.min(78,objectSize*m)),"#263d49");
         c.restore();
       }
     }
@@ -326,25 +335,28 @@ export function sound(parent){
 }
 
 export function flow(parent){
-  const p=station(parent,"同高管道的流速与压强","改变流量和窄段截面，观察测压管的水柱。用相同高度、同一种液体的两个点作对照。");
+  const p=station(parent,"同高管道的流速与压强","分别调流量、两段截面或液体密度。观察两支测压管，比较液柱高度差和压强差。");
   const fig=figure("宽窄管道、流线和开放式测压管",740,340);
   const flowInput=range("体积流量",0,6,.5,3,update," L/s");
   const neck=select("窄段面积",[[20,"20 cm²"],[30,"30 cm²"],[45,"45 cm²"]],30,update);
-  const logs=table(["流量 / L/s","宽段流速 / m/s","窄段流速 / m/s","宽段测压水柱 / cm","窄段测压水柱 / cm"]);
+  const tube=select("宽段面积",[50,60,80,100].map(a=>[a,a+" cm²"]),60,update);
+  const liquid=select("液体密度 / kg/m³",[[800,"油 800"],[1000,"水 1000"],[1200,"盐水 1200"]],1000,update);
+  const logs=table(["流量 / L/s","宽段面积 / cm²","窄段面积 / cm²","液体密度 / kg/m³","宽段流速 / m/s","窄段流速 / m/s","宽段液柱 / cm","窄段液柱 / cm","压强差 / Pa"]);
   let shown=[],animation=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
-  p.controls.append(flowInput.wrap,neck.wrap);p.box.append(fig.wrap,logs.wrap);
+  p.controls.append(flowInput.wrap,tube.wrap,neck.wrap,liquid.wrap);p.box.append(fig.wrap,logs.wrap);
   p.tools.append(action("读取两个测压管",()=>{
-    const {q,wide,narrow,h1,h2}=values();
-    const row=[q,...[wide,narrow,h1,h2].map(x=>Number(x.toFixed(2)))];
+    const {q,a1,a2,rho,wide,narrow,h1,h2,delta}=values();
+    const row=[q,a1,a2,rho,...[wide,narrow,h1,h2,delta].map(x=>Number(x.toFixed(2)))];
     if(!shown.some(r=>r.join()===row.join()))shown.push(row);
-    logs.set(shown);p.status.textContent="记录当前流速和水柱高度。把流量设为零，再做一组静止对照。";
+    logs.set(shown);p.status.textContent="已记录。把流量设为零做一组静止对照，或只换液体比较压强差。";
   },"primary"));
   p.finish();update();
   function values(){
-    const q=flowInput.input.valueAsNumber,wide=q*.001/.006,narrow=q*.001/(Number(neck.input.value)/10000);
-    const h1=20,h2=20+(wide**2-narrow**2)*100/(2*9.8);
-    return {q,wide,narrow,h1,h2};
+    const q=flowInput.input.valueAsNumber,a1=Number(tube.input.value),a2=Number(neck.input.value),rho=Number(liquid.input.value);
+    const wide=q*10/a1,narrow=q*10/a2;
+    const h1=55-wide**2*100/(2*9.8),h2=55-narrow**2*100/(2*9.8);
+    return {q,a1,a2,rho,wide,narrow,h1,h2,delta:rho*9.8*(h1-h2)/100};
   }
   function update(){
     cancelAnimationFrame(animation);
@@ -355,18 +367,18 @@ export function flow(parent){
     }
   }
   function draw(now){
-    const {q,wide,narrow,h1,h2}=values();
+    const {q,a1,a2,wide,narrow,h1,h2}=values();
     const c=fig.picture;fig.clear();
-    const thin=17+Number(neck.input.value)/3,center=248;
-    c.beginPath();c.moveTo(65,center-42);c.lineTo(281,center-42);c.lineTo(342,center-thin);
+    const thin=13+a2/3,thick=13+a1/3,center=248;
+    c.beginPath();c.moveTo(65,center-thick);c.lineTo(281,center-thick);c.lineTo(342,center-thin);
     c.lineTo(655,center-thin);c.lineTo(655,center+thin);c.lineTo(342,center+thin);
-    c.lineTo(281,center+42);c.lineTo(65,center+42);c.closePath();
+    c.lineTo(281,center+thick);c.lineTo(65,center+thick);c.closePath();
     c.strokeStyle=C.white;c.lineWidth=2.5;c.fillStyle="#226c88";c.fill();c.stroke();
     for(const [x,h,label] of [[181,h1,"宽段"],[501,h2,"窄段"]]){
       line(c,x-11,62,x-11,center,C.white,2);
       line(c,x+11,62,x+11,center,C.white,2);
-      c.fillStyle="#5ab9d3";c.fillRect(x-10,center-h*5,20,h*5);
-      line(c,x-11,center-h*5,x+11,center-h*5,C.cyan,2);
+      c.fillStyle="#5ab9d3";c.fillRect(x-10,center-h*3,20,h*3);
+      line(c,x-11,center-h*3,x+11,center-h*3,C.cyan,2);
       text(c,label+"测压管",x,44,C.white,18);
     }
     if(q>0){
@@ -377,7 +389,7 @@ export function flow(parent){
         }
       }
     }
-    text(c,"宽段面积 60 cm²",176,318,C.muted,15);text(c,"窄段面积 "+neck.input.value+" cm²",493,318,C.muted,15);
+    text(c,"宽段面积 "+a1+" cm²",176,318,C.muted,15);text(c,"窄段面积 "+a2+" cm²",493,318,C.muted,15);
   }
 }
 

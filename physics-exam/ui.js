@@ -101,14 +101,14 @@ export function plot(fig,settings,lines) {
   }
   arrow(c,x0,y0,x1+13,y0,colors.white,1.5);
   arrow(c,x0,y0,x0,y1-10,colors.white,1.5);
-  lines.forEach(({points,color,label,connect=true},i)=>{
+  lines.forEach(({points,color,label,connect=true,dots=true},i)=>{
     for(let j=0;j<points.length;j++){
       const [x,y]=points[j];
       if(connect&&j){
         const [px,py]=points[j-1];
         line(c,X(px),Y(py),X(x),Y(y),color,2.7);
       }
-      dot(c,X(x),Y(y),3.5,color);
+      if(dots)dot(c,X(x),Y(y),3.5,color);
     }
     if(label){
       const offset=150+(i%3)*173;

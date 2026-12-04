@@ -168,43 +168,54 @@ export function frictionCases(parent) {
 
 export function rampEfficiency(parent) {
   const p=station(parent,"测量斜面机械效率","把同一物块沿斜面匀速拉到顶端。读斜面长度、竖直高度和弹簧测力计，再算有用功与总功。");
-  const angle=select("斜面档位",[[20,"较缓"],[30,"中等"],[40,"较陡"]],30,draw);
-  const surface=select("斜面表面",[[.14,"较光滑"],[.28,"较粗糙"]],.14,draw);
+  const angle=select("斜面档位",[15,20,25,30,35,40,45].map(a=>[a,a+"°"]),30,draw);
+  const surface=select("斜面表面",[[.08,"很光滑"],[.14,"较光滑"],[.28,"较粗糙"],[.4,"很粗糙"]],.14,draw);
+  const weight=range("物体重力",5,20,1,10,draw," N");
+  const length=range("斜面长度",.6,2,.1,1,draw," m");
   const scene=figure("斜面、物块和拉力刻度",740,300);
-  const power=numberInput("有用功 / J",0,25),total=numberInput("总功 / J",0,25),ratio=numberInput("机械效率 / %",0,100);
+  const power=numberInput("有用功 / J",0,60),total=numberInput("总功 / J",0,60),ratio=numberInput("机械效率 / %",0,100);
   const grid=table(["档位","表面","G / N","h / m","s / m","F / N","η / %"]);
   const log=recordRows(grid);
-  p.controls.append(angle.wrap,surface.wrap);
+  p.controls.append(angle.wrap,surface.wrap,weight.wrap,length.wrap);
   p.box.append(scene.wrap,grid.wrap);
   addResult(p,power,total,ratio);
   feedback(p,"核对并记录效率",()=>{
-    const [h,f]=data(),percent=100*10*h/f;
-    if(!closeTo(power,10*h,.051)||!closeTo(total,f,.051)||!closeTo(ratio,percent,.55))return "有用功是 G×h，总功是 F×s。按图上有效数字计算，再化百分数。";
-    log.add(angle.input.value+surface.input.value,[angle.input.value+"°",surface.input.selectedOptions[0].text,10,h,1,f,percent.toFixed(1)]);
-    return "记录正确。研究坡度时保持表面与物块相同；研究粗糙程度时保持坡度与物块相同。";
+    const {h,f,g,s}=data(),useful=g*h,input=f*s,percent=100*useful/input;
+    if(!closeTo(power,useful,.051)||!closeTo(total,input,.051)||!closeTo(ratio,percent,.55))return "有用功是 G×h，总功是 F×s。按图上有效数字计算，再化百分数。";
+    log.add([angle.input.value,surface.input.value,g,s].join("/"),[angle.input.value+"°",surface.input.selectedOptions[0].text,g,h,s,f,percent.toFixed(1)]);
+    return "记录正确。研究坡度时保持表面、物重和斜面长度相同。也可以只换表面做另一组。";
   });
   p.finish();
   draw();
   function data(){
-    const theta=Number(angle.input.value)*Math.PI/180,h=Number(Math.sin(theta).toFixed(2));
-    const force=Number((10*(Math.sin(theta)+Number(surface.input.value)*Math.cos(theta))).toFixed(1));
-    return [h,force];
+    const theta=Number(angle.input.value)*Math.PI/180;
+    const g=weight.input.valueAsNumber,s=length.input.valueAsNumber;
+    const h=Number((s*Math.sin(theta)).toFixed(2));
+    const f=Number((g*(Math.sin(theta)+Number(surface.input.value)*Math.cos(theta))).toFixed(1));
+    return {h,f,g,s,theta};
   }
   function draw(){
-    const c=scene.picture,[h,f]=data();
-    scene.clear();const height=h*220;
-    line(c,90,235,590,235,C.white,3);line(c,590,235,590,235-height,C.cyan,3);
-    line(c,90,235,590,235-height,C.gold,5);
-    text(c,"h = "+h.toFixed(2)+" m",650,207-height/2,C.cyan);
-    text(c,"s = 1.00 m",330,254-height/2);
-    text(c,"物重 G = 10 N",224,90);
+    const c=scene.picture,{h,f,g,s,theta}=data();
+    scene.clear();const height=Math.sin(theta)*s*98,run=Math.cos(theta)*s*98;
+    line(c,305,245,305+run,245,C.white,3);line(c,305+run,245,305+run,245-height,C.cyan,3);
+    line(c,305,245,305+run,245-height,C.gold,5);
+    c.save();
+    c.translate(305+run*.55,245-height*.55);c.rotate(-theta);
+    const block=14+g*.6;
+    c.fillStyle=C.mint;c.fillRect(-block/2,-block,block,block);
+    arrow(c,block/2,-block/2,block/2+27,-block/2,C.cyan,2);
+    c.restore();
+    text(c,"h = "+h.toFixed(2)+" m",323+run,249-height/2,C.cyan,16,"left");
+    text(c,"s = "+s.toFixed(2)+" m",304+run/2,273);
+    text(c,"物重 G = "+g+" N",170,158);
     const x=142,y=52;
+    const maximum=f>10?20:10;
     line(c,x,y,x+375,y,C.muted,2);
     for(let i=0;i<=50;i++){
       line(c,x+i*7.5,y,x+i*7.5,y+(i%10===0?15:6),C.muted,1);
-      if(i%10===0)text(c,i/5,x+i*7.5,y-7);
+      if(i%10===0)text(c,i*maximum/50,x+i*7.5,y-7);
     }
-    arrow(c,x+(f/10)*375,y+44,x+(f/10)*375,y+4,C.coral,2);
+    arrow(c,x+(f/maximum)*375,y+44,x+(f/maximum)*375,y+4,C.coral,2);
     text(c,"N",540,y+3);
     power.input.value="";total.input.value="";ratio.input.value="";p.status.textContent="";
   }

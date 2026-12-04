@@ -285,14 +285,16 @@ export function electric(parent,id) {
 }
 
 function network(parent,id){
-  const p=station(parent,"串、并联分点测量","改变连法与两只电阻的阻值。选择 A 表串入的位置或 V 表跨接的位置，比较三处读数。");
+  const p=station(parent,"串、并联分点测量","调电源电压和两只电阻的阻值。选择测量位置，比较整个电路和两个电阻的读数。");
   const fig=figure("串并联电路测点",735,278);
-  const log=table(["连法","R₁ / Ω","R₂ / Ω","测点","I / A","U / V"]);
+  const log=table(["连法","电源 / V","R₁ / Ω","R₂ / Ω","测点","I / A","U / V"]);
   const records=[];
   const layout=select("连法",[["s","串联"],["p","并联"]],[55,58].includes(id)?"p":"s",update);
   const point=select("测点",[["all","干路或总电压"],["one","R₁"],["two","R₂"]],"all",update);
-  const resistor=select("R₂ / Ω",[10,20,30],20,update);
-  p.controls.append(layout.wrap,point.wrap,resistor.wrap);
+  const supply=select("电源电压 / V",[1.5,3,4.5,6],3,update);
+  const firstResistor=select("R₁ / Ω",[5,10,15,20],10,update);
+  const secondResistor=select("R₂ / Ω",[5,10,15,20,30],20,update);
+  p.controls.append(layout.wrap,point.wrap,supply.wrap,firstResistor.wrap,secondResistor.wrap);
   p.box.append(fig.wrap,log.wrap);
   p.tools.append(action("记录测量",()=>{
     const row=draw();
@@ -302,13 +304,13 @@ function network(parent,id){
   p.finish();update();
   function update(){draw();}
   function draw(){
-    const v=3,r1=10,r2=Number(resistor.input.value),series=layout.input.value==="s";
+    const v=Number(supply.input.value),r1=Number(firstResistor.input.value),r2=Number(secondResistor.input.value),series=layout.input.value==="s";
     const i=v/(r1+r2),first=series?i:v/r1,second=series?i:v/r2;
     const currents=[series?i:first+second,first,second];
     const volts=[v,series?i*r1:v,series?i*r2:v];
     const k=["all","one","two"].indexOf(point.input.value);
     fig.clear();const c=fig.picture;
-    drawDevice(c,"3 V","rect",368,45);
+    drawDevice(c,v+" V","rect",368,45);
     line(c,336,45,117,45,C.white);line(c,400,45,617,45,C.white);
     line(c,117,45,117,220,C.white);line(c,617,45,617,220,C.white);
     line(c,117,220,617,220,k===0?C.gold:C.white,2.7);
@@ -322,7 +324,7 @@ function network(parent,id){
     }
     text(c,"电流 "+currents[k].toFixed(3)+" A",188,87,C.cyan,17,"left");
     text(c,"电压 "+volts[k].toFixed(2)+" V",548,87,C.gold,17,"right");
-    return [series?"串联":"并联",r1,r2,["整体","R₁","R₂"][k],currents[k].toFixed(3),volts[k].toFixed(2)];
+    return [series?"串联":"并联",v,r1,r2,["整体","R₁","R₂"][k],currents[k].toFixed(3),volts[k].toFixed(2)];
   }
 }
 
