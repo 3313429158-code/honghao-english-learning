@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="读懂英文试飞口令，在云崖上收放风筝线、展收翼帆、转舵试飞。">
+  <title>云崖风筝试飞场 · 喵桑的学习小游戏</title>
+  <link rel="stylesheet" href="../forward-32-41-runtime/player.css">
+  <link rel="stylesheet" href="./game.css">
+</head>
+<body data-mode="kitetrials">
+  <main class="app">
+    <nav class="top" aria-label="游戏导航">
+      <a href="../">← 小游戏合集</a>
+      <span class="top-right"><span id="tally"></span><button type="button" id="review">错题回练</button></span>
+    </nav>
+    <header class="hero">
+      <img id="cover" alt="" width="880" height="660" fetchpriority="high">
+      <div class="hero-copy"><h1 id="game-title">云崖风筝试飞场</h1><p id="game-skill">英文动作短语 · 风筝试飞</p></div>
+    </header>
+    <div id="work">
+      <p id="mode-help"></p>
+      <div class="workspace">
+        <section class="sheet" aria-label="本题题面">
+          <p class="task-kicker">本关任务</p>
+          <div id="prompt" tabindex="-1"></div>
+          <div class="sheet-controls">
+            <button type="button" id="hear">读英文</button>
+            <button type="button" id="slow">慢速读</button>
+            <button type="button" id="tip">提示</button>
+          </div>
+          <p id="notice" aria-live="polite"></p>
+          <p id="hint" aria-live="polite" hidden></p>
+        </section>
+        <section class="bench" aria-label="游戏工作台"><div id="board"></div></section>
+      </div>
+      <p id="feedback" role="status" aria-live="polite"></p>
+      <div class="actions" id="actions">
+        <button type="button" id="reset">清空操作</button>
+        <button type="button" id="skip" hidden>稍后回练</button>
+        <button type="button" class="primary" id="check">检查</button>
+        <button type="button" class="primary" id="next" hidden>下一关</button>
+      </div>
+    </div>
+    <div class="finish">
+      <p id="finished" tabindex="-1" hidden></p>
+      <button type="button" id="again-review" hidden>再练待回练题</button>
+    </div>
+  </main>
+  <script type="module">
+    import {start} from '../forward-32-41-runtime/player.js';
+    import activity from './activity.js';
+    import game from './game.js';
+    start(game, activity);
+  </script>
+</body>
+</html>
