@@ -129,6 +129,7 @@ main { min-width: 0; margin-left: 232px; }
 .panel-head h2 { display: flex; gap: 8px; align-items: center; }
 .panel-head h2 [data-icon] { color: var(--green); }
 .panel-subtitle { margin: 3px 0 12px; font-size: .875rem; color: var(--muted); }
+.math-resources { margin-bottom: 16px; }
 .queue { padding: 0; list-style: none; margin: 0; }
 .queue li { display: flex; gap: 10px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #e8ebe2; min-width: 0; }
 .queue li:first-child { border-top: 0; }
@@ -1098,7 +1099,13 @@ function renderSubject(subject) {
   const englishLesson = subject === 'english'
     ? '<p class="panel-subtitle">' + href('周末语法填空讲评 · 3 篇', 'english-weekend-a', 'button primary') + ' <a class="button secondary" href="vocabulary.html?v=20261203-wordbook">生词本</a></p>' + renderEnglishClassroom()
     : '';
-  return englishLesson + '<div class="subject-summary">' + [
+  const mathResources = subject === 'math'
+    ? '<section class="panel math-resources">' + heading('中考数学复习', 'book')
+      + '<p class="panel-subtitle">按六册课本查考点，或查看 2022—2026 年深圳真题的题型、分值和必保题。</p>'
+      + '<div class="action-row"><a class="button primary" href="honghao-math-mindmap.html">数学思维导图</a>'
+      + '<a class="button secondary" href="honghao-math-mindmap.html#score-route">60–65 分路线</a></div></section>'
+    : '';
+  return mathResources + englishLesson + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
     ['已掌握',count.complete + ' 题'], ['掌握率',count.total ? percent(count.complete,count.total) + '%' : '—']
   ].map(([label,value]) => '<div class="stat"><span class="stat-top">' + label + '</span><strong class="stat-value">' + value + '</strong></div>').join('') + '</div>'
