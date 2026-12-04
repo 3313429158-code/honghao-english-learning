@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>连接串联与并联电路</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
+textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><main><small>宏浩的物理实验室　·　实验 42　·　九年级 · 电流和电路</small><h1>连接串联与并联电路</h1><p>用两只灯搭出两种接法，再取下 L₁，观察 L₂。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>在两个电路中分别取下 L₁。L₂ 的状态有什么不同？用电流能走的路径解释。</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-switch-position.html">43 探究并联电路中开关的作用</a> <a href="physics-ammeter-reading.html">44 用电流表测量电流</a> <a href="physics-series-current.html">45 探究串联电路各处的电流</a> <a href="physics-parallel-current.html">46 探究并联电路的电流关系</a></details></main><script>
+const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
+const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
+function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
+function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
+function show(){box.innerHTML=defs+scene;scene=''}
+function control(html){$('tools').innerHTML=html}
+function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
+function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
+function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
+function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
+function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
+$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
+const key='physics-note-'+document.title;
+try{$('note').value=localStorage.getItem(key)||''}catch{}
+$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
+$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"串联电路只有一条电流路径，任何一灯断开，两灯都熄灭。并联电路有不同支路，断开 L₁ 所在支路，L₂ 所在支路仍能形成闭合回路。":'请先记录自己的观察。'};
+function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
+function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
+function wrong(msg){$('tip').textContent=msg}
+function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
+function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
+let phase, samples=[], anim=0, frameId=0, observed=false;
+function menu(id,title,items){return '<label>'+title+' <select id="'+id+'">'+items.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>'}
+function val(k){return +$(k).value}
+function base(){rect(40,267,700,9,'url(#steel)',3);line(40,278,740,278,'#556a7c',2)}
+function label(x,y,s){text(x,y,s,ink,16)}
+function startLab(){init();if(lab.words)$('num').inputMode='text';samples=[];observed=false;anim=0;control(lab.controls);for(const e of $('tools').querySelectorAll('select,input'))e.oninput=prepare;prepare()}
+let secondReading=false;
+function prepare(){secondReading=false;cancelAnimationFrame(frameId);observed=false;anim=0;$('num').value='';if(lab.sync)lab.sync();feedback(lab.prompt(),lab.action||'开始操作');drawScene()}
+function drawScene(){base();lab.draw(anim);show()}
+function keysLocked(on){for(const e of $('tools').querySelectorAll('select,input'))e.disabled=on}
+$('act').onclick=()=>{
+ if(phase==='done'){startLab();return}
+ if(!observed){keysLocked(true);$('act').disabled=true;const then=performance.now();function tick(now){anim=Math.min(1,(now-then)/(lab.duration?lab.duration():1250));drawScene();if(anim<1)frameId=requestAnimationFrame(tick);else{observed=true;keysLocked(false);$('act').disabled=false;if(lab.ready&&!lab.ready()){observed=false;feedback(lab.retry(),lab.action);return}feedback(lab.question(),'记录结果',lab.unit)}}frameId=requestAnimationFrame(tick);return}
+ if(lab.first&&!secondReading){
+  if(!valid(lab.first())){wrong('用物块在空气中的重力减去左侧测力计的示数。');return}
+  secondReading=true;keysLocked(true);$('num').value='';feedback('再用右侧接液后的总重减去空杯重，算出排开液体的重力。','记录并比较','N');return
+ }
+ const row=lab.row();if(!(lab.correct?lab.correct():valid(lab.answer(),lab.tolerance||.015))){wrong(lab.hint);return}
+ if(!samples.some(v=>JSON.stringify(v)===JSON.stringify(row))){samples.push(row);record(lab.head,row)}
+ const pending=lab.pending(samples);if(!pending){keysLocked(true);finish('观察记录已齐。请引用表格中的数据，写下自己的发现。')}else{keysLocked(false);prepare();wrong(pending)}
+};
+function missingPair(rows,factor,others){return !rows.some((r,i)=>rows.slice(i+1).some(s=>r[factor]!==s[factor]&&others.every(j=>r[j]===s[j])))}
+const wire=(x,y,u,v)=>line(x,y,u,v,'#b8cbd8',3);
+function lamp(x,y,on,id,missing){dot(x,y,19,missing?'#23394b':on?'#ffda83':'#94a4aa');if(missing){line(x-11,y,x+11,y,'#23394b',5);dot(x-15,y,3,gold);dot(x+15,y,3,gold)}else{line(x-9,y-9,x+9,y+9,navy);line(x-9,y+9,x+9,y-9,navy)}text(x,y-27,id,ink,15)}
+function network({parallel=false,lit=[false,false],missing=false,sw=null,closed=true,meter=null},t){
+ const y1=84,y2=157;wire(65,220,65,y1);wire(65,y1,476,y1);wire(476,y1,476,220);wire(476,220,65,220);
+ if(parallel){wire(177,y1,177,y2);wire(177,y2,423,y2);wire(423,y2,423,y1);dot(177,y1,4,gold);dot(423,y1,4,gold)}
+ rect(230,203,35,35,'#20364b',0);line(237,204,237,236,gold,3);line(256,212,256,228,ink,3);wire(229,220,237,220);wire(256,220,266,220);text(222,248,'＋',gold);text(271,248,'－',ink);
+ lamp(parallel?307:218,y1,lit[0],'L₁',missing);lamp(parallel?307:361,parallel?y2:y1,lit[1],'L₂',false);
+ if(sw!==null){let [x,y]=[[109,y1],[225,y1],[225,y2]][sw];rect(x-19,y-20,39,25,'#20364b',0);dot(x-18,y,3,gold);dot(x+18,y,3,gold);line(x-18,y,x+18,closed?y:y-18,gold,3)}
+ if(meter!==null){let [x,y]=(parallel?[[115,y1],[232,y1],[232,y2]]:[[126,y1],[288,y1],[415,y1]])[meter];dot(x,y,15,'url(#steel)');text(x,y+5,'A',navy,14)}
+ if(t&&lit.some(Boolean)){ray(77,188,77,153,blue);let yy=lit[0]?y1:y2;dot((parallel?338:381)+t*28,yy,3,blue)}
+}
+function dial(full,current,t){let cx=617,cy=161,r=83;rect(505,46,224,155,'url(#steel)',12);rect(514,54,206,135,'#e2e6d9',8);
+ const theta=v=>Math.PI*(1.20+.60*v);
+ for(let i=0;i<=30;i++){let a=theta(i/30),u=Math.cos(a),v=Math.sin(a),major=i%5===0;line(cx+r*u,cy+r*v,cx+(r-(major?9:4))*u,cy+(r-(major?9:4))*v,navy,1);if(major)text(cx+(r-21)*u,cy+(r-21)*v+4,Number((full*i/30).toFixed(2)),navy,10)}
+ let a=theta(current*t/full);line(cx,cy,cx+(r-3)*Math.cos(a),cy+(r-3)*Math.sin(a),'#a64535',3);dot(cx,cy,5,navy);text(cx,181,'A',navy,15);label(cx,228,'量程 0–'+full+' A')}
+const readingsPoint=()=>val('point'),group=()=>val('group');
+function groupPending(rows){for(let g=1;g<=2;g++)for(let i=0;i<3;i++)if(!rows.some(r=>r[0]===g&&r[1]===lab.locations[i]))return '还需测量第 '+g+' 组的 '+lab.locations[i]+'。';return ''}
+const par=()=>val('layout'),removed=()=>val('remove'),states=()=>[!removed(),!removed()||!!par()];
+const lab={controls:menu('layout','接线方式',[[0,'串联'],[1,'并联']])+menu('remove','L₁ 灯座',[[0,'装上灯泡'],[1,'取下灯泡']]),unit:'盏',action:'接通电源',head:['接法','L₁ 灯座','L₁','L₂','点亮数'],prompt:()=>'接好线，再合上电源。分别在两种接法下观察取下 L₁ 前后有什么变化。',question:()=>'现在有几盏灯发光？',hint:'观察两盏灯；空灯座形成断口。',answer:()=>states().filter(Boolean).length,row:()=>[par()?'并联':'串联',removed()?'空':'有灯',...states().map(v=>v?'亮':'灭'),lab.answer()],pending:r=>r.length<4?'两种接法都要记录装上、取下 L₁ 的结果。':'',draw(t){network({parallel:par(),missing:removed(),lit:states().map(v=>v&&t>0)},t);label(615,118,par()?'两条支路':'一条路径');label(615,160,t?'电源已接通':'等待接通');$('read').textContent='金色灯泡表示发光，蓝色箭头表示外电路中的电流方向。'}};
+
+startLab();
+</script></html>
