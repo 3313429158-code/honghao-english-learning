@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#292d38">
+  <meta name="description" content="读两封英文留言，移动约签并接写英文改约句。">
+  <title>长街改约驿｜喵桑的学习小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a href="../" class="back">‹ 小游戏合集</a>
+      <div class="modes" role="group" aria-label="练习模式">
+        <button id="mode-main" type="button" aria-pressed="true">主线改约</button>
+        <button id="mode-review" type="button" aria-pressed="false">错题回练 <span id="pending-count">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="heading">
+      <h1>长街改约驿</h1>
+      <p id="progress" aria-live="polite"></p>
+    </div>
+
+    <div id="game">
+      <section class="inbox" aria-labelledby="order-title">
+        <div class="scene">
+          <img src="scene.webp" alt="" width="1200" height="900">
+          <div class="scene-caption">
+            <h2 id="order-title" tabindex="-1"></h2>
+            <p lang="en" id="order-subject"></p>
+          </div>
+        </div>
+        <div class="letters" id="letters"></div>
+      </section>
+
+      <section class="board" aria-label="驿站改约台">
+        <div class="board-head">
+          <h2>改约时段</h2>
+          <button id="hint" class="small" aria-controls="hint-text" aria-expanded="false" type="button">线索提示</button>
+        </div>
+        <p class="hint-text" id="hint-text" hidden></p>
+        <p class="steps" id="stage"></p>
+        <div class="rail">
+          <div class="ticket" id="ticket"></div>
+          <div id="slots" class="slots" role="group" aria-label="新时段候选"></div>
+        </div>
+        <div class="schedule-actions" id="schedule-actions">
+          <button id="check-slot" class="primary" type="button" disabled>核对时段</button>
+        </div>
+        <section class="reply" id="reply" aria-labelledby="reply-title" hidden>
+          <h2 id="reply-title" tabindex="-1">接写改约句</h2>
+          <p id="reply-help" class="steps">点词片和时间片，补齐从原时段改到新时段的英文句子。点已放入的词片可取回。</p>
+          <div class="draft" aria-describedby="reply-help">
+            <span lang="en" id="stem"></span>
+            <span id="sentence-slots" lang="en"></span><span aria-hidden="true">?</span>
+          </div>
+          <div id="tokens" role="group" aria-label="可用词片和时间片"></div>
+          <button type="button" class="primary" id="send" disabled>送出改约笺</button>
+        </section>
+        <div id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="primary" id="next" hidden>下一张约签</button>
+      </section>
+    </div>
+
+    <section class="finish" id="finish" tabindex="-1" hidden>
+      <h2 id="finish-head"></h2>
+      <p id="finish-detail"></p>
+      <div id="finish-actions"></div>
+    </section>
+  </main>
+</body>
+</html>
