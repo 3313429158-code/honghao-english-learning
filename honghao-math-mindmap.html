@@ -94,6 +94,16 @@
 .formula-group-links .back{display:inline-flex;align-items:center;min-height:40px;color:#204438;text-decoration:none}
 .formula-group-links .back:hover{background:#e5f0df}
 .formula-group-links .back:focus-visible{outline:3px solid #d37642;outline-offset:2px}
+.multiplication-topics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.multiplication-topic{border:1px solid #dce7d9;border-radius:14px;background:#f8fbf6;padding:14px}
+.multiplication-topic h4{margin:0;font-size:16px}
+.multiplication-topic p{margin:6px 0 12px}
+.multiplication-topic .multiplication-identity{font-weight:700}
+.multiplication-topic a.multiplication-start{display:inline-flex;align-items:center;min-height:40px;background:#e5f0df;color:#204438;font-weight:650;text-decoration:none}
+.multiplication-topic a.multiplication-start:hover{background:#d6e7d0}
+.multiplication-topic a.multiplication-start:focus-visible{outline:3px solid #d37642;outline-offset:2px}
+.multiplication-topic .card-tools{margin:8px 0 0}
+@media(max-width:760px){.multiplication-topics{grid-template-columns:minmax(0,1fr)}}
 .card h2,.card h3,.practice-example{scroll-margin-top:100px}
 .practice-example{margin-top:16px;border-top:1px solid #e0e7de;padding-top:10px}
 .practice-example h3{margin:0 0 4px;font-size:18px}
@@ -428,38 +438,59 @@ function addChapterSections() {
   card.insertBefore(links,practice);
   const code = String(book + 1) + String(chapter + 1);
   if (code === '21') {
-    const topic = element('section', '', 'practice-example');
-    topic.append(
-      element('h3', '完全平方公式专项'),
-      element('p', '七年级下册第 3 节《乘法公式》 · 展开、逆用、和差积、倒数、分式、配方与最值')
-    );
+    const formulas = element('section', '', 'practice-example');
+    formulas.id = 'multiplication-formulas';
+    const heading = element('h3', '乘法公式题型归纳');
+    formulas.append(heading, element('p', '七年级下册第 3 节《乘法公式》'));
+
+    const topics = element('div', '', 'multiplication-topics');
     const lessonPath = 'geometry-weekend-20261130/?v=20261204-square-all';
-    const all = element('a', '开始练习 · 全部 70 题', 'exam-tag primary');
-    all.href = lessonPath + '#complete-square';
+    const complete = element('section', '', 'multiplication-topic');
+    complete.append(
+      element('h4', '完全平方公式'),
+      element('p', '(a ± b)² = a² ± 2ab + b²', 'multiplication-identity'),
+      element('p', '展开、补项与逆用、和差积、倒数、分式化简、配方与最值。')
+    );
+    const completeLink = element('a', '练完全平方 · 70 题', 'back multiplication-start');
+    completeLink.href = lessonPath + '#complete-square';
+    complete.append(completeLink);
     const actions = element('div', '', 'card-tools formula-group-links');
-    const sections = [
-      ["6","公式基础",8],
-      ["7","公式应用",11],
-      ["8","巧配平方",8],
-      ["9","中考真题",13],
-      ["10","模拟与校卷",12],
-      ["11","分考点补练",18],
-    ];
-    for (const [id, title, count] of sections) {
+    for (const [id, title, count] of [
+      ['6', '公式基础', 8],
+      ['7', '公式应用', 11],
+      ['8', '巧配平方', 8],
+      ['9', '中考真题', 13],
+      ['10', '模拟与校卷', 12],
+      ['11', '分考点补练', 18],
+    ]) {
       const link = element('a', title + ' · ' + count + ' 题', 'back');
       link.href = lessonPath + '#formula-topic-' + id;
       actions.append(link);
     }
-    topic.append(all, actions);
-    card.insertBefore(topic, practice);
+    complete.append(actions);
+
+    const difference = element('section', '', 'multiplication-topic');
+    difference.append(
+      element('h4', '平方差公式'),
+      element('p', '(a + b)(a − b) = a² − b²', 'multiplication-identity'),
+      element('p', '和乘差、凑整速算、提公因式再分解、分式化简、面积应用。')
+    );
+    const differenceLink = element('a', '练平方差 · 22 题', 'back multiplication-start');
+    differenceLink.href = 'honghao-square-difference.html';
+    difference.append(differenceLink);
+
+    topics.append(complete, difference);
+    formulas.append(topics);
+    const shortcut = element('button', '跳到乘法公式题型', 'back');
+    shortcut.onclick = () => focusSection(heading);
+    links.prepend(shortcut);
+    card.insertBefore(formulas, practice);
   }
-  if (code === '21' || code === '44') {
+  if (code === '44') {
     const topic = element('section', '', 'practice-example');
     topic.append(
       element('h3', '平方差公式专项'),
-      element('p', code === '21'
-        ? '七年级下册第 3 节《乘法公式》，课本第 18–19 页。练和乘差、速算和混合运算。'
-        : '八年级下册第 3 节《公式法》，课本第 118 页。练先提公因式，再用平方差分解。')
+      element('p', '八年级下册第 3 节《公式法》，课本第 118 页。练先提公因式，再用平方差分解。')
     );
     const practiceLink = element('a', '开始练习 · 22 题', 'exam-tag primary');
     practiceLink.href = 'honghao-square-difference.html';
@@ -708,6 +739,10 @@ const openArchiveQuestion = renderArchive();
 renderScoreRoute();
 render();
 if (location.hash === '#score-route') selectView('route');
+else if (location.hash === '#multiplication-formulas') {
+  goToChapter('21');
+  focusSection(card.querySelector('#multiplication-formulas h3'));
+}
 else if (location.hash === '#chapter-21' || location.hash === '#chapter-44') {
   goToChapter(location.hash.slice('#chapter-'.length));
 }
