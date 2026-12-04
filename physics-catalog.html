@@ -25,9 +25,9 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.055em;ma
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--stroke);gap:1px;background:var(--stroke)}
 .cell{min-width:0;background:var(--sheet);display:flex}.experiment{display:flex;flex-direction:column;width:100%;text-decoration:none;outline-offset:-4px!important}
 .screen{width:100%;aspect-ratio:2.25;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);border-bottom:1px solid #19374b}
-.film-still,.cover-frame{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.film-still,.cover-video{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .film-still{background-image:url("physics-cover-stills.webp");background-size:700% 1300%;background-position:calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12);background-repeat:no-repeat}
-.cover-frame{border:0;opacity:0}.cover-frame.ready{opacity:1}
+.cover-video{border:0;opacity:0;object-fit:fill}.cover-video.ready{opacity:1}
 .caption{padding:11px 13px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
 .meta{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:650;color:var(--blue);min-height:23px}.number{padding:2px 6px;font-size:.83rem;letter-spacing:.04em;line-height:1.2;background:#dcebf1;border-radius:3px;color:#1e5371;font-variant-numeric:tabular-nums}
 h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wrap:anywhere}.caption p{font-size:.86rem;color:var(--muted);line-height:1.47;margin:0}
@@ -36,7 +36,7 @@ h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wra
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 @media(max-width:1120px){.wrap{width:calc(100% - 40px)}}
 @media(max-width:920px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.wrap{width:calc(100% - 24px)}.mast-inner{padding-block:22px 18px}.instruction{font-size:.89rem}.catalog{padding-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.caption{padding:8px 9px 11px}.caption p{font-size:.79rem}.meta{font-size:.75rem;gap:5px}.tab,.motion{padding:7px 9px;font-size:.84rem;min-height:36px}.cover-frame{transition:none}.topbar,.filters{gap:8px}}
+@media(max-width:620px){.wrap{width:calc(100% - 24px)}.mast-inner{padding-block:22px 18px}.instruction{font-size:.89rem}.catalog{padding-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.caption{padding:8px 9px 11px}.caption p{font-size:.79rem}.meta{font-size:.75rem;gap:5px}.tab,.motion{padding:7px 9px;font-size:.84rem;min-height:36px}.cover-video{transition:none}.topbar,.filters{gap:8px}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}.screen{aspect-ratio:2.25}.mast-inner{align-items:start}.total strong{font-size:2.1rem}}
 </style>
 </head>
@@ -624,262 +624,7 @@ h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wra
 <div id="empty" class="empty" hidden><p>没有找到实验。试试“透镜”“浮力”或切回全部章节。</p></div>
 </main>
 <script>
-const coverSettings = {
-  'tuning-fork': [{hit:2},{hit:1}],
-  'bell-jar': [{p:0},{p:2}],
-  'crystal-phase': [{step:1},{step:2}],
-  'light-refraction': [{angle:30},{angle:50}],
-  'rgb-light': [{r:1,g:1,b:0},{r:1,g:1,b:1}],
-  'eye-focus': [{lens:0},{lens:1}],
-  'buoyancy-factors': [{position:2},{position:1,rho:1200}],
-  'lever-balance': [{a:2,l:4,r:3},{a:2,l:2,b:2,r:2}],
-  'beam-scale': [{item:1,arm:2},{item:1,arm:5}],
-  'air-pressure': [{seal:1},{seal:0}],
-  'pendulum-energy': [{stop:2},{stop:1}],
-  'rub-charge': [{rub:1,a:0,b:0},{rub:1,a:0,b:1}],
-  'simple-circuit': [{switch:1},{switch:0}],
-  'switch-position': [{pos:1,on:1},{pos:1,on:0}],
-  'current-resistance-law': [{r:5,slide:5},{r:15,slide:15}],
-  'lamp-connections': [{layout:1,remove:0},{layout:1,remove:1}],
-  'home-load': [{n:1},{n:3}],
-  'home-branches': [{main:1,a:1,b:1},{main:1,a:0,b:1}],
-  'relay-control': [{control:1},{control:0}],
-  'oersted-compass': [{dir:1,strength:2},{dir:-1,strength:2}],
-  'magnetic-force': [{i:1},{i:-1}],
-  'dc-motor': [{pol:0},{pol:1}],
-  'induced-current': [{closed:1,v:1},{closed:1,v:-1}],
-  'solar-storage': [{cap:6}]
-};
-
-function playExperimentCover(win, href, ready) {
-  const doc = win.document;
-  const stage = doc.querySelector('#stage, #scene, #lab, main section svg, main svg');
-  if (!stage) throw Error('找不到动画画面');
-  const name = href.replace(/^physics-/, '').replace(/\.html$/, '');
-  const canvas = stage.tagName === 'CANVAS';
-  stage.dataset.coverDemo = '';
-  stage.removeAttribute('tabindex');
-  const style = doc.createElement('style');
-  style.textContent = `
-    html,body{width:100%!important;height:100%!important;margin:0!important;overflow:hidden!important;background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%)!important}
-    body>*{visibility:hidden!important}
-    [data-cover-demo]{visibility:visible!important;display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;overflow:hidden!important}
-    canvas[data-cover-demo]{width:min(100vw,303vh)!important;height:auto!important;aspect-ratio:1500/495}
-  `;
-  doc.head.append(style);
-  const get = id => doc.getElementById(id);
-  const act = () => get('act')?.click();
-  function set(id, value) {
-    const control = get(id);
-    if (!control) return;
-    if (control.type === 'checkbox') control.checked = Boolean(value);
-    else control.value = String(value);
-    control.dispatchEvent(new win.Event(control.oninput ? 'input' : 'change', {bubbles:true}));
-  }
-  function record(value) {
-    get('num').value = String(value);
-    act();
-  }
-  function run() {
-    const options = coverSettings[name];
-    if (typeof win.startLab === 'function') {
-      win.startLab();
-      if (options) {
-        const settings = options[cycle % options.length];
-        for (const [id, value] of Object.entries(settings)) set(id, value);
-      }
-      for (const checkbox of doc.querySelectorAll('#tools input[type=checkbox]')) {
-        if (/声|音/.test(checkbox.closest('label')?.textContent || '')) checkbox.checked = false;
-      }
-      act();
-      return;
-    }
-    switch(name) {
-      case 'ruler-length':
-        if (cycle === 0) get('next').click();
-        break;
-      case 'stopwatch':
-        if (cycle > 0) {
-          get('action').click();
-          win.ready();
-        }
-        get('action').click();
-        break;
-      case 'cart-speed':
-        win.reset();
-        break;
-      case 'water-temperature':
-        set('sample', get('sample').options[cycle % get('sample').options.length].value);
-        win.reset();
-        break;
-      case 'water-boiling':
-        win.reset();
-        set('power',8);
-        act();
-        record(80);
-        act();
-        break;
-      case 'convex-lens':
-        get('reset').click();
-        get('step').click();
-        break;
-      case 'balance':
-        win.reset();
-        set('nut',2);
-        act();
-        break;
-      case 'mass-volume':
-        win.reset();
-        set('mat',cycle % 2 ? '7.8' : '2.7');
-        massPlaced = false;
-        break;
-      case 'stone-density':
-        win.reset();
-        record(get('stone').value === 'A' ? 54 : 72);
-        record(get('water').value);
-        break;
-      case 'spring-force':
-        win.reset();
-        set('zero',-1);
-        act();
-        break;
-      case 'gravity-mass':
-        win.reset();
-        break;
-      case 'two-force-balance':
-        win.restart();
-        set(cycle % 2 ? 'right' : 'offset', cycle % 2 ? 2 : 28);
-        act();
-        break;
-      case 'sliding-friction':
-        win.reset();
-        set('surface',cycle % 2);
-        set('load',cycle % 2);
-        act();
-        break;
-      case 'salt-density':
-        win.reset();
-        record(42 + 100 * Number(get('sample').value));
-        break;
-      case 'reflection':
-      case 'mirror':
-        win.reset();
-        break;
-    }
-  }
-  function animate(elapsed) {
-    const progress = Math.min(1,elapsed / 2250);
-    switch(name) {
-      case 'ruler-length': {
-        const ruler = get('ruler');
-        const current = Number(ruler.getAttribute('aria-valuenow'));
-        for (let i = 0; i < 4 && current + i < 250; i++) ruler.dispatchEvent(new win.KeyboardEvent('keydown',{key:'ArrowRight'}));
-        if (current >= 250 && get('next').textContent === '检查对齐') get('next').click();
-        if (elapsed > 4050 && get('next').textContent === '核对读数') {
-          get('num').value = (Number(get('block').getAttribute('width')) / 50).toFixed(2);
-          get('next').click();
-          get('next').click();
-          get('next').click();
-        }
-        break;
-      }
-      case 'cart-speed': {
-        const degrees = Number(get('angle').value);
-        const duration = 4.8 * Math.sqrt(Math.sin(Math.PI / 30) / Math.sin(degrees * Math.PI / 180));
-        win.update(Math.min(duration,elapsed / 600));
-        break;
-      }
-      case 'water-temperature':
-        win.move('probe',75 + Math.min(1,progress * 2) * 140,213 + Math.min(1,progress * 2) * 90);
-        break;
-      case 'water-boiling':
-        if (!get('entry').hidden) {
-          const finishedMinutes = get('rows').rows.length;
-          record(Math.min(100,80 + 8 * finishedMinutes));
-          if (!get('act').disabled && get('entry').hidden) act();
-        }
-        break;
-      case 'reflection':
-        set('angle',30 + Math.round(5 * Math.sin(progress * 2.5)) * 5);
-        break;
-      case 'mirror':
-        set('v',5 + Math.round(progress * 6) / 2);
-        break;
-      case 'convex-lens':
-        if (elapsed > 1800 && !get('step').disabled && get('step').textContent.startsWith('看中部')) get('step').click();
-        if (elapsed > 3600 && !get('step').disabled && get('step').textContent.startsWith('看下端')) get('step').click();
-        if (elapsed > 5350 && !get('step').disabled && get('step').textContent.startsWith('观察完整')) get('step').click();
-        break;
-      case 'balance':
-        set('weights', Math.min(20, Math.floor(progress * 4) * 5));
-        set('rider', Number((progress * 2.4).toFixed(1)));
-        break;
-      case 'mass-volume':
-        if (!massPlaced && elapsed > 620) {
-          massPlaced = true;
-          act();
-        }
-        break;
-      case 'stone-density':
-        set('depth',Math.round(progress * 88));
-        break;
-      case 'spring-force':
-        set('pull',Math.round(progress * 19));
-        break;
-      case 'gravity-mass': {
-        const count = 1 + Math.min(3,Math.floor(elapsed / 490));
-        if (Number(get('count').value) !== count) {
-          record(0.5 * Number(get('count').value));
-          set('count',count);
-        }
-        break;
-      }
-      case 'lamp-power':
-        set('slide',Math.max(1,28 - Math.round(27 * progress)));
-        break;
-      case 'salt-density':
-        set('pour',Math.round(progress * 30) * 2);
-        break;
-    }
-  }
-
-  const animatedControls = new Set(['ruler-length','cart-speed','water-temperature','water-boiling','reflection','mirror','convex-lens','balance','mass-volume','salt-density','stone-density','spring-force','gravity-mass','lamp-power']);
-  const intervals = {'water-boiling':15800,'convex-lens':8200,'ruler-length':4850,'cart-speed':4200,'stopwatch':5400,'dc-motor':3450};
-  let cycle = 0;
-  let massPlaced = false;
-  let epoch = performance.now();
-  let startTime, timer;
-  let stageVisible = false;
-  function show() {
-    if (!canvas || (stage.width > 20 && stage.height > 20)) {
-      stageVisible = true;
-      ready();
-    }
-  }
-  function begin() {
-    run();
-    show();
-    epoch = performance.now();
-    timer = setInterval(() => {
-      const elapsed = performance.now() - epoch;
-      if (elapsed > (intervals[name] || 3450)) {
-        cycle++;
-        run();
-        epoch = performance.now();
-        return;
-      }
-      if (animatedControls.has(name)) animate(elapsed);
-      if (canvas && !stageVisible) show();
-    }, 70);
-  }
-  if (canvas) startTime = setTimeout(begin, 240);
-  else startTime = setTimeout(begin, 135);
-  return () => {
-    clearTimeout(startTime);
-    clearInterval(timer);
-  };
-}
-
+const previewClips = [["covers-01",0,16248],["covers-01",16248,25442],["covers-01",25442,36123],["covers-01",36123,46163],["covers-01",46163,54543],["covers-01",54543,62221],["covers-01",62221,70898],["covers-01",70898,84783],["covers-01",84783,94925],["covers-01",94925,100822],["covers-01",100822,108919],["covers-01",108919,115261],["covers-02",0,12301],["covers-02",12301,26439],["covers-02",26439,37616],["covers-02",37616,44260],["covers-02",44260,51133],["covers-02",51133,58247],["covers-02",58247,64013],["covers-03",0,5735],["covers-03",5735,11645],["covers-03",11645,18544],["covers-03",18544,26927],["covers-03",26927,37978],["covers-03",37978,45354],["covers-03",45354,51939],["covers-03",51939,59426],["covers-03",59426,67390],["covers-03",67390,74071],["covers-03",74071,80287],["covers-03",80287,87676],["covers-04",0,6113],["covers-04",6113,14910],["covers-04",14910,21507],["covers-04",21507,27298],["covers-04",27298,41735],["covers-04",41735,50666],["covers-04",50666,64984],["covers-04",64984,72396],["covers-04",72396,80334],["covers-04",80334,88259],["covers-05",0,7453],["covers-05",7453,41524],["covers-05",41524,55556],["covers-05",55556,65533],["covers-05",65533,75317],["covers-05",75317,84509],["covers-05",84509,92037],["covers-05",92037,98662],["covers-05",98662,105443],["covers-05",105443,111697],["covers-05",111697,118108],["covers-05",118108,124859],["covers-06",0,7920],["covers-06",7920,16106],["covers-06",16106,23550],["covers-06",23550,32627],["covers-06",32627,41432],["covers-06",41432,47819],["covers-06",47819,54367],["covers-06",54367,62198],["covers-06",62198,68929],["covers-06",68929,76503],["covers-06",76503,84181],["covers-06",84181,89336],["covers-07",0,7701],["covers-07",7701,13948],["covers-07",13948,23505],["covers-07",23505,31791],["covers-07",31791,40151],["covers-07",40151,48473],["covers-07",48473,54730],["covers-07",54730,62770],["covers-07",62770,68307],["covers-07",68307,77528],["covers-07",77528,84083],["covers-07",84083,89944],["covers-08",0,7406],["covers-08",7406,14942],["covers-08",14942,27935],["covers-08",27935,37977],["covers-08",37977,48520],["covers-08",48520,61895],["covers-08",61895,71899],["covers-08",71899,77664],["covers-08",77664,85004],["covers-08",85004,93208],["covers-08",93208,104702],["covers-08",104702,111423],["covers-08",111423,117461],["covers-08",117461,124997]];
 const screens = [...document.querySelectorAll('.screen')];
 const volumes = [...document.querySelectorAll('.volume')];
 const chapter = document.querySelector('#chapter');
@@ -895,34 +640,66 @@ let book = 'all';
 let motionOverride = false;
 let paused = motionPreference.matches;
 
+const previewPacks = new Map();
+
+function loadPreviewPack(pack) {
+  if (!previewPacks.has(pack)) {
+    const request = fetch('physics-previews/' + pack + '.bin')
+      .then(response => {
+        if (!response.ok) throw Error('封面动画资源加载失败');
+        return response.arrayBuffer();
+      })
+      .catch(error => {
+        previewPacks.delete(pack);
+        throw error;
+      });
+    previewPacks.set(pack,request);
+  }
+  return previewPacks.get(pack);
+}
+
 function startScreen(screen) {
   if (active.has(screen) || screen.closest('.cell').hidden) return;
-  const link = screen.closest('a');
-  const frame = document.createElement('iframe');
-  frame.className = 'cover-frame';
-  frame.tabIndex = -1;
-  frame.title = '实验封面动画';
-  frame.setAttribute('aria-hidden', 'true');
-  const session = {frame, stop: null};
-  active.set(screen, session);
-  frame.addEventListener('load', () => {
-    if (!frame.isConnected) return;
-    try {
-      session.stop = playExperimentCover(frame.contentWindow, link.getAttribute('href'), () => frame.classList.add('ready'));
-    } catch {
-      stopScreen(screen);
-    }
-  }, {once:true});
-  frame.src = link.href;
-  screen.append(frame);
+  const number = Number(screen.closest('.experiment').id.slice(4));
+  const [pack,start,end] = previewClips[number - 1];
+  const video = document.createElement('video');
+  video.className = 'cover-video';
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.loop = true;
+  video.preload = 'none';
+  video.disablePictureInPicture = true;
+  video.tabIndex = -1;
+  const session = {video,url:null};
+  active.set(screen,session);
+  video.addEventListener('playing',() => video.classList.add('ready'),{once:true});
+  video.addEventListener('error',() => {
+    if (active.get(screen) === session) stopScreen(screen);
+  },{once:true});
+
+  loadPreviewPack(pack).then(bytes => {
+    if (active.get(screen) !== session) return;
+    if (end > bytes.byteLength) throw Error('封面动画资源不完整');
+    session.url = URL.createObjectURL(new Blob([bytes.slice(start,end)],{type:'video/mp4'}));
+    video.src = session.url;
+    screen.append(video);
+    return video.play();
+  }).catch(() => {
+    if (active.get(screen) === session) stopScreen(screen);
+  });
 }
 
 function stopScreen(screen) {
   const session = active.get(screen);
   if (!session) return;
-  session.stop?.();
-  session.frame.remove();
   active.delete(screen);
+  const {video,url} = session;
+  video.pause();
+  video.removeAttribute('src');
+  video.remove();
+  video.load();
+  if (url) URL.revokeObjectURL(url);
 }
 
 function updateScreens() {
@@ -948,7 +725,7 @@ const observer = new IntersectionObserver(entries => {
     else nearby.delete(entry.target);
   }
   updateScreens();
-}, {rootMargin:'45px 0px', threshold:.12});
+}, {threshold:.15});
 screens.forEach(screen => observer.observe(screen));
 
 motion.onclick = () => {
