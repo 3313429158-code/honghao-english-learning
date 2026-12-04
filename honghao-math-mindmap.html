@@ -461,6 +461,57 @@ function createFormulaPracticeControls(host, returnHash) {
   };
 }
 
+let upperChapterModule;
+
+function renderUpperChapterBank(code) {
+  const bank = element('section', '', 'practice-example');
+  bank.id = 'nine-chapter-bank';
+  const heading = element('h3', '本章题库');
+  const actions = element('div', '', 'card-tools');
+  const start = element('button', '开始练习 · 18 题', 'back multiplication-start');
+  const host = element('div');
+  const note = element('p', '按小节和难度选题，先做后看提示与分步解析。');
+  start.id = 'nine-chapter-start';
+  start.setAttribute('aria-controls', 'nine-chapter-host');
+  start.setAttribute('aria-expanded', 'false');
+  host.id = 'nine-chapter-host';
+  host.hidden = true;
+  let practice;
+  let loading = false;
+  start.onclick = async () => {
+    if (loading) return;
+    host.hidden = false;
+    start.setAttribute('aria-expanded', 'true');
+    if (practice) {
+      host.replaceChildren(practice.root);
+      practice.open(code);
+      return;
+    }
+    host.textContent = '正在加载本章题库…';
+    loading = true;
+    try {
+      upperChapterModule ??= import('./study-math-nine/practice.js?v=20261204');
+      const {createChapterPractice} = await upperChapterModule;
+      if (!bank.isConnected) return;
+      practice = createChapterPractice(() => {
+        host.hidden = true;
+        start.setAttribute('aria-expanded', 'false');
+        start.focus();
+      });
+      host.replaceChildren(practice.root);
+      practice.open(code);
+    } catch {
+      upperChapterModule = null;
+      host.textContent = '题库暂时没加载出来。重新点击开始练习可以重试。';
+    } finally {
+      loading = false;
+    }
+  };
+  actions.append(start);
+  bank.append(heading, note, actions, host);
+  return bank;
+}
+
 function addChapterSections() {
   const practice = card.querySelector('.practice-example');
   const exam = renderChapterExam();
@@ -472,6 +523,11 @@ function addChapterSections() {
   }
   card.insertBefore(links,practice);
   const code = String(book + 1) + String(chapter + 1);
+  if (book === 4) {
+    const bank = renderUpperChapterBank(code);
+    card.insertBefore(bank, practice);
+    links.lastElementChild.onclick = () => focusSection(bank.querySelector('h3'));
+  }
   if (code === '21') {
     const formulas = element('section', '', 'practice-example');
     formulas.id = 'multiplication-formulas';
@@ -787,7 +843,11 @@ else if (location.hash === '#multiplication-formulas') {
   goToChapter('21');
   focusSection(card.querySelector('#multiplication-formulas h3'));
 }
-else if (location.hash === '#chapter-21' || location.hash === '#chapter-44') {
-  goToChapter(location.hash.slice('#chapter-'.length));
+else {
+  const target = /^#chapter-(21|44|5[1-6])(?:-practice)?$/.exec(location.hash);
+  if (target) {
+    goToChapter(target[1]);
+    if (location.hash.endsWith('-practice')) card.querySelector('#nine-chapter-start')?.click();
+  }
 }
 </script></html>

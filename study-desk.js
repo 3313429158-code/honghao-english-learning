@@ -398,8 +398,70 @@ async function openDeskProof(button, group) {
   }
 }
 
+const deskGradeNine = ['特殊平行四边形', '一元二次方程', '图形的相似', '投影与视图', '二次函数', '概率的进一步认识'];
+let deskNineModule;
+let deskNinePractice;
+let deskNineChapter = '';
+let deskNineRequest = 0;
+
+function renderDeskNine() {
+  if (deskNineChapter && deskNinePractice) queueMicrotask(() => {
+    const host = document.querySelector('[data-desk-nine-host]');
+    if (host && !host.contains(deskNinePractice.root)) host.append(deskNinePractice.root);
+  });
+  return '<section id="math-grade-nine" class="panel math-resources" aria-label="九年级上册数学题库">'
+    + heading('九年级上册题库', 'book')
+    + '<p>北师大版 · 2026 秋新版 · 6 章 108 题</p>'
+    + '<div class="action-row">' + deskGradeNine.map((name,i) => {
+      const chapter = String(51+i);
+      return '<button class="button secondary" type="button" data-action="math-nine" data-value="' + chapter
+        + '" aria-controls="math-nine-host" aria-expanded="' + (deskNineChapter === chapter) + '">' + (i+1) + ' · ' + name + '</button>';
+    }).join('') + '</div><div id="math-nine-host" data-desk-nine-host' + (deskNineChapter ? '' : ' hidden') + '></div></section>';
+}
+
+async function openDeskNine(button, chapter) {
+  const host = document.querySelector('[data-desk-nine-host]');
+  if (!host || !/^5[1-6]$/.test(chapter)) return;
+  const panel = host.closest('section');
+  const request = ++deskNineRequest;
+  const markActive = id => panel.querySelectorAll('[data-action="math-nine"]').forEach(item =>
+    item.setAttribute('aria-expanded', String(item.dataset.value === id)));
+  host.hidden = false;
+  markActive(chapter);
+  if (!deskNinePractice) host.innerHTML = '<p class="muted" role="status">正在加载九上题库…</p>';
+  try {
+    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204');
+    const {createChapterPractice} = await deskNineModule;
+    if (request !== deskNineRequest || !host.isConnected) return;
+    deskNinePractice ??= createChapterPractice(() => {
+      const wrapper = deskNinePractice.root.parentElement;
+      if (!wrapper) return;
+      const trigger = wrapper.closest('section').querySelector('[data-action="math-nine"][aria-expanded="true"]');
+      deskNineChapter = '';
+      ++deskNineRequest;
+      wrapper.hidden = true;
+      deskNinePractice.root.remove();
+      trigger?.setAttribute('aria-expanded', 'false');
+      trigger?.focus();
+    }, {
+      showChapters: true,
+      onChapterChange: id => {
+        deskNineChapter = id;
+        document.querySelectorAll('[data-action="math-nine"]').forEach(item =>
+          item.setAttribute('aria-expanded', String(item.dataset.value === id)));
+      }
+    });
+    if (!host.contains(deskNinePractice.root)) host.replaceChildren(deskNinePractice.root);
+    deskNinePractice.open(chapter);
+  } catch {
+    if (request !== deskNineRequest || !host.isConnected) return;
+    deskNineModule = null;
+    host.innerHTML = '<p role="alert">题库暂时没加载出来。重新点击章节可以重试。</p>';
+  }
+}
+
 function renderMathClassroom() {
-  return renderDeskProofPanel() + '<section class="panel math-resources" aria-label="完全平方公式专项">'
+  return renderDeskNine() + renderDeskProofPanel() + '<section class="panel math-resources" aria-label="完全平方公式专项">'
     + heading('完全平方公式专项', 'book')
     + '<div class="action-row"><a class="button secondary" href="honghao-math-mindmap.html?v=20261204-square-all#chapter-21">'
     + '打开七下《整式的乘除》 · 全部 70 题</a></div></section>';
@@ -717,6 +779,7 @@ reader.addEventListener('cancel',event=>{event.preventDefault();returnToQuestion
 const handlersBase={...handlers};
 Object.assign(handlers,{
   'math-proof':openDeskProof,
+  'math-nine':openDeskNine,
   'export-raw':()=>exportFile(localStorage.getItem(key)||'{}','application/json','honghao-raw-'+dayKey()+'.json'),
   'import-pack':(_,s)=>onlineImport(s), 'reload-packs':()=>loadManifest(),
   'practice-english':()=>pickRound(sortForReview(englishClassroomQuestions())),
@@ -776,5 +839,7 @@ window.addEventListener('pagehide',()=>{if(session)persist(questions);});
 // Preserve current drafts synchronously before reading or exporting.
 for(const name of ['lookup-book','export-json']){const previous=handlers[name];handlers[name]=(...args)=>{if(session){clearTimeout(draftTimer);if(!persist(questions))return;}return previous(...args);};}
 route();
-if (page === 'math' && new URLSearchParams(location.search).get('practice') === 'geometry-proof') openDeskProof(null, 'triangle');
+const deskPracticeLink = new URLSearchParams(location.search);
+if (page === 'math' && deskPracticeLink.get('practice') === 'geometry-proof') openDeskProof(null, 'triangle');
+if (page === 'math' && deskPracticeLink.get('practice') === 'math-9a') openDeskNine(null, deskPracticeLink.get('chapter') || '51');
 loadManifest();
