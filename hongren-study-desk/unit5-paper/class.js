@@ -87,7 +87,7 @@ function pushURL(replace = false) {
   url.search = '';
   url.hash = '';
   if (view === 'grammar') url.searchParams.set('view','grammar');
-  else if (view === 'vocab') url.searchParams.set('view', 'vocab');
+  else if (view === 'vocab' || view === 'repair') url.searchParams.set('view', view);
   else if (view === 'errors') {
     url.searchParams.set('view', 'errors');
     if (filter !== 'wrong') url.searchParams.set('filter', filter);
@@ -103,7 +103,9 @@ function readRoute() {
   const p = new URLSearchParams(location.search);
   paper = ['B', 'G'].includes(p.get('paper')) ? p.get('paper') : 'A';
   section = papers[paper][Number(p.get('section') || 1) - 1] || papers[paper][0];
-  view = ['grammar','errors','vocab'].includes(p.get('view')) ? p.get('view') : p.has('section') || p.has('items') ? 'paper' : 'grammar';
+  view = ['grammar', 'errors', 'vocab', 'repair'].includes(p.get('view')) ? p.get('view')
+    : p.has('section') || p.has('items') || p.has('resume') ? 'paper' : 'grammar';
+  if (view === 'paper' && p.has('resume') && paper !== 'G') section = resumeSection(papers[paper]);
   filter = ['wrong', 'check', 'fixed'].includes(p.get('filter')) ? p.get('filter') : 'wrong';
   subset = p.has('items')
     ? [
@@ -129,6 +131,18 @@ function readRoute() {
     }
     pushURL(true);
   }
+}
+function resumeSection(sections) {
+  const touched = (sec) => sec.items.some((_, i) => {
+    const r = record(sec, i);
+    return r.result || String(r.draft ?? '').trim();
+  });
+  const incomplete = (sec) => sec.items.some((_, i) => {
+    const r = record(sec, i);
+    return !r.result || r.editing;
+  });
+  const last = Math.max(0, sections.findLastIndex(touched));
+  return sections.slice(last).find(incomplete) || sections.find(incomplete) || sections.at(-1);
 }
 function go(sec, indices = null, retry = false, tour = false) {
   paper = sec.id[0];
@@ -182,7 +196,7 @@ function drawBar() {
     (view === 'vocab') +
     '">生词本' +
     (Ink.count() ? ' · ' + Ink.count() : '') +
-    '</button>';
+    '</button><button data-repair aria-pressed="' + (view === 'repair') + '">生词修理铺</button>';
 }
 function clip(rect, idx, hot = true) {
   const [page, x, y, right, bottom] = rect,
@@ -661,6 +675,8 @@ function render() {
     for (const el of app.querySelectorAll('.review-en')) el.innerHTML=Ink.text(el.textContent);
   } else if (view === 'vocab') {
     app.innerHTML = Ink.notebook();
+  } else if (view === 'repair') {
+    app.innerHTML = WordRepair.markup();
   } else if (view === 'errors') drawErrors();
   else if (paper === 'G') {
     Ink.setSection('G5');
@@ -687,12 +703,15 @@ function submit(sec = section, indices = ids(), host = app) {
     field?.focus();
     return;
   }
+  let changed = false;
   for (const i of indices) {
     const r = record(sec, i);
     if (r.result && !r.editing) continue;
+    changed = true;
     const v = String(r.draft).trim();
     assessed(sec, i, v, mark(sec.items[i], v));
   }
+  if (changed && indices.length === sec.items.length) window.HongrenRewards.markTask('paper').catch(() => {});
   if (inline) {
     host.innerHTML = drawGrammarGroup(sec);
     drawBar();
@@ -749,12 +768,22 @@ document.addEventListener('click', (e) => {
     return;
   }
   if ('grammar' in d) {view='grammar';pushURL();render();window.scrollTo(0,0);return;}
-  if ('vocab' in d) {
-    view = 'vocab';
+  if ('vocab' in d || 'repair' in d) {
+    view = 'vocab' in d ? 'vocab' : 'repair';
     pushURL();
     render();
     window.scrollTo(0, 0);
     return;
+  }
+  if (view === 'repair') {
+    const draft = document.getElementById('repair-entry')?.value;
+    if (WordRepair.controls(b)) {
+      render();
+      const target = app.querySelector('[data-repair-focus]');
+      if ('repairHint' in d && target) target.value = draft ?? '';
+      target?.focus();
+      return;
+    }
   }
   if ('reading' in d) {
     readingMode = !readingMode;
@@ -762,7 +791,7 @@ document.addEventListener('click', (e) => {
     return;
   }
   if ('paper' in d) {
-    go(papers[d.paper][0]);
+    go(d.paper === 'A' ? resumeSection(papers.A) : papers[d.paper][0]);
     return;
   }
   if ('errors' in d) {
@@ -831,6 +860,13 @@ document.addEventListener('click', (e) => {
 document.getElementById('close').onclick = () => zoom.close();
 zoom.addEventListener('click', (e) => {
   if (e.target === zoom) zoom.close();
+});
+document.addEventListener('submit', (event) => {
+  if (event.target.id !== 'repair-answer') return;
+  event.preventDefault();
+  WordRepair.answer(document.getElementById('repair-entry').value);
+  render();
+  app.querySelector('[data-repair-focus]')?.focus();
 });
 window.addEventListener('popstate', () => {
   if (papers) {

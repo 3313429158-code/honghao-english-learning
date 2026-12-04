@@ -470,6 +470,9 @@ function pressTile(id, side) {
 }
 function drawAfterAdvance() {
   drawStage();
+  if (game.deck.length && game.done.length === game.deck.length && game.score > 0) {
+    window.HongrenRewards.markTask('words').catch(() => {});
+  }
   if (unit === 5 && game.deck.length && game.done.length === game.deck.length) {
     $('stage').firstElementChild?.classList.add('effect-finish');
     effectSound('finish');

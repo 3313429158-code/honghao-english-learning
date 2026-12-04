@@ -256,7 +256,7 @@ const Ink = (() => {
       '<section class="error-card"><div class="error-title"><div><p class="kicker">ENGLISH WORDS</p><h2>我的生词本</h2><span class="status-text">点词时一起收下的中文意思和原句，都在这里。</span></div>' +
       '<button data-v-hide>' +
       (hiddenGloss ? '显示中文意思' : '遮住中文自测') +
-      '</button></div><div class="error-tabs">' +
+      '</button><button class="primary" data-repair>练我收藏的词</button></div><div class="error-tabs">' +
       ['learning', 'known']
         .map(
           (k) =>
@@ -373,6 +373,8 @@ const Ink = (() => {
     sync,
     close,
     rememberGame,
+    studyWords: () => [...bank.values()].filter((r) => r.state === 'learning'),
+    sourceHref: href,
     learned,
   };
 })();

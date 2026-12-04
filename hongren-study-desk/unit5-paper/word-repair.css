@@ -1,0 +1,22 @@
+.repair { max-width: 900px; margin-inline: auto; }
+.repair > p, .repair > h3 { margin-top: 15px; }
+.repair > button { margin-top: 15px; }
+.repair-link { color: #1b6451; font-weight: 700; text-underline-offset: 4px; }
+.repair-count { color: #4d6358; }
+.repair .repair-prompt {
+  background: #edf3e7; padding: 20px; border-radius: 12px; margin: 12px 0 16px;
+  font-size: clamp(1.2rem, 3.5vw, 1.95rem); line-height: 1.45; overflow-wrap: anywhere;
+}
+.repair-prompt b { color: #1c614e; text-decoration: underline; text-underline-offset: 5px; }
+.repair-hint { margin-bottom: 10px; }
+.repair-submit, .repair-tools { display: flex; gap: 8px; flex-wrap: wrap; }
+.repair-submit { margin-top: 5px; }
+.repair-submit input {
+  border: 1px solid #7c9990; border-radius: 8px; font: inherit; padding: 8px 12px;
+  width: min(100%, 360px); min-height: 44px; color: #1d3830;
+}
+.repair-tools { margin-top: 10px; }
+.repair button { min-height: 42px; }
+.repair-result { background: #eef3e8; border-radius: 8px; padding: 12px; margin: 12px 0; }
+.repair-result.wrong, .repair-result.shown { background: #f8ecd4; }
+.repair-result p { margin: 0; overflow-wrap: anywhere; }
