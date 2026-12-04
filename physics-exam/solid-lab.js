@@ -56,7 +56,7 @@
   }
 
   function makeMeshes() {
-    const box = [], plane = [], cylinder = [], sphere = [], torus = [], sleeve = [];
+    const box = [], plane = [], cylinder = [], sphere = [], torus = [], sleeve = [], dish = [];
     function quad(list, vertices, normals) {
       for (const i of [0, 1, 2, 0, 2, 3]) list.push(...vertices[i], ...normals[i]);
     }
@@ -122,7 +122,43 @@
     for (const side of [-1, 1]) {
       flat(sleeve, [[side * .439, -.5, 0], [side * .5, -.5, 0], [side * .5, .5, 0], [side * .439, .5, 0]], [0, 0, 1]);
     }
-    return { box, plane, cylinder, sphere, torus, sleeve };
+    const profile = [[0,.08],[.37,.08],[.46,.25],[.49,.43],[.50,.43],[.50,.20],[.46,-.09],[.37,-.36],[0,-.36]];
+    function turnedPoint(step, [radius, height]) {
+      const angle = step * TAU / 32;
+      return [radius*Math.cos(angle),height,radius*Math.sin(angle)];
+    }
+    for(let j=0;j<profile.length-1;j++){
+      const a=profile[j], b=profile[j+1];
+      const normalLength=Math.hypot(b[1]-a[1],b[0]-a[0]);
+      for(let i=0;i<32;i++){
+        const shape=[turnedPoint(i,a),turnedPoint(i+1,a),turnedPoint(i+1,b),turnedPoint(i,b)];
+        const normals=[i,i+1,i+1,i].map(step=>{
+          const angle=step*TAU/32;
+          const radial=(b[1]-a[1])/normalLength;
+          return [-radial*Math.cos(angle),(b[0]-a[0])/normalLength,-radial*Math.sin(angle)];
+        });
+        quad(dish,shape,normals);
+      }
+    }
+
+    function helix(turns) {
+      const mesh=[];
+      const samples=turns*22;
+      function part(i,j) {
+        const a=i*TAU/22,b=j*TAU/8;
+        const r=.465 + Math.cos(b)*.035;
+        const normal=[Math.sin(b),Math.cos(b)*Math.cos(a),Math.cos(b)*Math.sin(a)];
+        return [[i/samples-.5+.027*Math.sin(b),r*Math.cos(a),r*Math.sin(a)],normal];
+      }
+      for(let i=0;i<samples;i++){
+        for(let j=0;j<8;j++){
+          const vertices=[part(i,j),part(i+1,j),part(i+1,j+1),part(i,j+1)];
+          quad(mesh,vertices.map(p=>p[0]),vertices.map(p=>p[1]));
+        }
+      }
+      return mesh;
+    }
+    return { box, plane, cylinder, sphere, torus, sleeve, dish, coil5:helix(5), coil10:helix(10) };
   }
 
   const vertex = `
@@ -148,7 +184,7 @@
     varying mediump vec3 local;
     varying mediump vec3 normal;
     void main() {
-      if (textureType > 2.5) {
+      if (textureType > 2.5 && textureType < 3.5) {
         float r = length(2.0 * local.xz / size.xz);
         gl_FragColor = vec4(color, 0.58 * (1.0 - smoothstep(0.12, 1.0, r)));
         return;
@@ -161,15 +197,16 @@
       float mainLight = max(dot(N,L),0.0);
       float rim = max(dot(N,R),0.0);
       float grain = 0.0;
-      if (textureType > 1.5) {
+      if (textureType > 1.5 && textureType < 2.5) {
         grain = 0.041 * (cos(local.x * 4.0) + cos(local.z * 4.8));
-      } else if (textureType > 0.5) {
+      } else if (textureType > 0.5 && textureType < 1.5) {
         float d = local.z * 0.66 + local.y * 0.92 + sin(local.x * 0.028) * 1.4;
         grain = 0.065 * sin(d * 2.1) + 0.025 * cos(d * 5.5);
       }
       float spec = pow(max(dot(N,H),0.0), 18.0) * gloss;
       vec3 light = color * (0.46 + 0.57 * mainLight + 0.19 * rim + grain);
-      gl_FragColor = vec4(light + vec3(0.61,0.69,0.72) * spec * 0.65, 1.0);
+      float alpha = textureType > 4.5 ? 0.38 : textureType > 3.5 ? 0.16 + 0.25 * pow(1.0-abs(dot(N,V)),2.0) : 1.0;
+      gl_FragColor = vec4(light + vec3(0.61,0.69,0.72) * spec * 0.65, alpha);
     }`;
 
   function createRenderer(canvas) {
@@ -222,13 +259,13 @@
       gl.uniform3f(uniforms.color, r, g, b);
       gl.uniform1f(uniforms.gloss, gloss);
       gl.uniform1f(uniforms.textureType, texture);
-      if (texture === 3) {
+      if (texture >= 3) {
         gl.enable(gl.BLEND);
         gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
         gl.depthMask(false);
       }
       gl.drawArrays(gl.TRIANGLES, 0, count);
-      if (texture === 3) {
+      if (texture >= 3) {
         gl.depthMask(true);
         gl.disable(gl.BLEND);
       }
@@ -724,7 +761,263 @@
     bench.text(220, 278, '手柄带动线圈 · 滑环接入测量回路', 14, palette.axis);
   }
 
-  const scenes = { cart, kinetic, lever, pulley, engine, motor, generator };
+  const glass = color(137, 205, 221, .72, 4);
+  const water = color(37, 150, 175, .38, 5);
+  const brine = color(54, 159, 154, .39, 5);
+  const lcd = color(184, 221, 188, .15);
+  const utilityRed = color(174, 71, 62, .23);
+  const coilIdle = color(102, 116, 122, .35);
+  const across = [[0, -1, 0], [1, 0, 0], [0, 0, 1]];
+  const vertical = zBasis(Math.PI / 2);
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+
+  function frontLabel(bench, at, label, size, fill) {
+    const [x, y] = screen(at);
+    bench.text(x, y + size * .34, label, size, fill);
+  }
+
+  function displayMeter(bench, x, y, z, width, reading) {
+    bench.box([x, y, z], [width, 34, 22], iron);
+    bench.box([x, y + 1, z + 12], [width - 13, 23, 3], lcd);
+    frontLabel(bench, [x, y + 1, z + 14], reading, width < 75 ? 15 : 19, '#203436');
+  }
+
+  function balance(bench, { nut, load, slider, weighing, difference }) {
+    const x = -64, center = [x, 129, 0];
+    const angle = clamp(-difference * .018, -.085, .085);
+    const basis = zBasis(angle), at = v => shift(center, basis, v);
+    bench.floor();
+    bench.shade([x, .9, 0], 435, 136);
+    bench.box([x, 10, 0], [431, 20, 115], iron);
+    bench.box([x, 22, -3], [415, 5, 109], aluminum);
+    bench.box([x, 67, -12], [38, 84, 27], iron);
+    bench.box([x, 106, -12], [81, 15, 45], iron);
+    bench.disk([x, 129, 1], 25, 13, iron, faceAxis);
+    bench.box(at([0, 0, 0]), [346, 11, 30], aluminum, basis);
+    bench.disk([x, 129, 20], 16, 8, brass, faceAxis);
+
+    for (const side of [-1, 1]) {
+      const mount = at([side * 139, 0, 0]);
+      const [panX, y, z] = mount, panY = y - 49;
+      bench.rod(mount, [panX, y - 18, z], 4, steel);
+      for (const [dx,dz] of [[-39,12],[39,12],[0,-37]]) {
+        bench.rod([panX, y - 12,z],[panX+dx,panY+3,z+dz], 1.8, steel);
+      }
+      bench.renderer.mesh('dish', [panX, panY, z], [104, 12, 104], aluminum);
+      bench.ring([panX, panY + 4, z], 106, 14, steel);
+      if (weighing && side < 0) {
+        bench.box([panX, panY + 15, z], [36, 28, 33], blue);
+        bench.box([panX, panY + 29, z], [28, 2, 25], steel);
+      }
+      if (side > 0) {
+        let rest = load, j = 0;
+        for (const grams of [50,20,20,10,5]) {
+          if (rest < grams) continue;
+          rest -= grams;
+          const dx = (j % 3 - 1) * 24, dz = Math.floor(j / 3) * -21 + 13;
+          const h = grams >= 20 ? 15 : 10, d = grams >= 20 ? 23 : 18;
+          bench.disk([panX+dx, panY + h/2 + 1, z+dz], d, h, brass);
+          bench.disk([panX+dx, panY+h+4,z+dz], d*.41, 6, gold);
+          j++;
+        }
+      }
+    }
+
+    const fixedScaleY = 196;
+    bench.box([x, fixedScaleY, 1], [116, 28, 16], iron);
+    bench.box([x, fixedScaleY, 11], [107, 23, 3], cream);
+    for (let i=-4; i<=4; i++) {
+      bench.box([x+i*11, fixedScaleY+4, 13], [i===0?2.6:1.25,i===0?14:7,1], i===0?utilityRed:iron);
+    }
+    const tip = at([0, 66, 28]);
+    bench.rod([x, 129, 28], tip, 3.4, brass);
+    bench.ball(tip, 5, utilityRed);
+
+    const knobX = -170 + (nut-2)*4;
+    bench.rod(at([-190,0,0]), at([-150,0,0]), 5, iron);
+    bench.disk(at([knobX,0,0]), 19, 13, brass, combine(basis,across));
+    bench.rod(at([11,11,21]),at([122,11,21]),3.5,steel);
+    bench.box(at([11+107*slider/5,13,21]),[10,12,14],brass,basis);
+
+    frontLabel(bench,[x,219,0],'分度盘',14,palette.axis);
+    const rx=559, end=738, sy=156;
+    bench.text(650,109,'游码标尺 / g',17);
+    bench.line(rx,sy,end,sy);
+    for (let i=0;i<=25;i++){
+      const px=rx+i*(end-rx)/25;
+      bench.line(px,sy,px,sy+(i%5===0?11:5));
+      if(i%5===0)bench.text(px,sy+29,i/5,12);
+    }
+    const px=rx+slider/5*(end-rx);
+    bench.labels.push(`<path d="M${px} ${sy-2}l-5 -10h10Z" fill="${palette.gold}"/>`);
+    bench.text(649,223,'右盘砝码 ' + load + ' g',17,palette.gold);
+    const [nx,ny]=screen(at([knobX,0,0]));
+    bench.line(nx-6,ny-11,nx-35,ny-36);
+    bench.text(nx-37,ny-40,'平衡螺母',13,palette.axis,'end');
+  }
+
+  function clearVessel(bench, { x, y, z, w, h, d, level, fill, slot = 0 }, inside) {
+    bench.box([x, y+1.8, z], [w,3.5,d], glass);
+    bench.box([x, y+h/2,z-d/2], [w,h,2.8], glass);
+    if (level > .2) {
+      bench.box([x,y+level/2,z],[w-5,level,d-5],fill);
+      bench.box([x,y+level,z],[w-5,1,d-5],inflow);
+    }
+    inside?.();
+    for(const side of [-1,1]){
+      const wallX=x+side*w/2;
+      bench.box([wallX,y+(slot&&side===1?h-8:h)/2,z], [2.4,slot&&side===1?h-8:h,d-3],glass);
+      for(const edge of [-1,1])bench.rod([wallX,y,z+edge*d/2],[wallX,y+h,z+edge*d/2],2,aluminum);
+    }
+    bench.box([x,y+h/2,z+d/2],[w,h,2.6],glass);
+    for(const edge of [-1,1])bench.rod([x-w/2,y+h,z+edge*d/2],[x+w/2,y+h,z+edge*d/2],2.4,aluminum);
+  }
+
+  function archimedes(bench, { t, volume, density }) {
+    const source = -158, catchX = 37, surface = 112, blockH = 48;
+    const blockBottom = surface + 13 - t*(13 + blockH*volume/100);
+    const scaleReading = clamp((surface-blockBottom)/blockH,0,1)*density*.001;
+    const fill = density===1000?water:brine;
+    bench.floor();
+    bench.shade([-105,.6,0],420,126);
+    bench.box([-245,8,-15],[190,15,98],iron);
+    bench.rod([-271,16,-32],[-271,228,-32],10,steel);
+    bench.rod([-278,225,-32],[source,225,-32],8,steel);
+    bench.rod([source,225,-32],[source,224,1],5,iron);
+    displayMeter(bench,source,205,0,77,(3-scaleReading).toFixed(2)+' N');
+    bench.ring([source,182,2],10,14,steel,faceAxis);
+    bench.rod([source,179,2],[source,blockBottom+blockH,2],2.5,steel);
+    clearVessel(bench,{x:source,y:21,z:1,w:143,h:100,d:88,level:91,fill,slot:8},()=>{
+      bench.box([source,blockBottom+blockH/2,2],[35,blockH,32],brass);
+      const submerged=clamp(surface-blockBottom,0,blockH);
+      if(submerged>.1)bench.box([source,blockBottom+submerged/2,2],[35.8,submerged,32.8],fill);
+    });
+    const outlet=[[source+68,111,1],[source+99,108,1],[catchX,96,1]];
+    bench.tether(outlet,13,steel);
+    bench.ring([catchX,96,1],14,13,aluminum,across);
+    bench.box([catchX,8,0],[116,15,88],iron);
+    displayMeter(bench,catchX,17,32,87,(.4+scaleReading).toFixed(2)+' N');
+    clearVessel(bench,{x:catchX,y:34,z:1,w:80,h:53,d:60,level:scaleReading*35,fill});
+    if(scaleReading>0 && t<.997){
+      bench.rod([catchX,95,1],[catchX,35+scaleReading*35,1],3.2,inflow);
+      bench.ball([catchX,45+50*((t*5)%1),1],5,inflow);
+    }
+
+    frontLabel(bench,[source,243,0],'测力计',15,palette.axis);
+    const [kx,ky]=screen([catchX,63,34]);
+    bench.line(kx+45,ky,kx+81,ky);
+    bench.text(kx+88,ky+5,'接液杯',15,palette.text,'start');
+    bench.text(626,67,density===1000?'水':'盐水',22);
+    bench.text(626,102,'选定浸入体积 '+volume+' cm³',16);
+    bench.text(626,148,'物重 3.00 N',17,palette.gold);
+    bench.text(626,182,'空杯重 0.40 N',17,palette.gold);
+  }
+
+  function terminal(bench, x, y, z, material) {
+    bench.disk([x,y-4,z],19,8,iron);
+    bench.disk([x,y+1,z],16,6,material);
+    bench.disk([x,y+7,z],7,7,brass);
+  }
+
+  function rheostat(bench, { t, position, left, current }) {
+    const start=-258,end=2,y=100,railY=147,z=2;
+    const slide=start+(end-start)*position/100, fixed=left?start:end;
+    bench.floor();
+    bench.shade([-115,.7,0],389,111);
+    bench.box([-128,9,0],[365,18,112],iron);
+    bench.box([-128,21,0],[345,6,105],cream);
+    for(const x of [start-16,end+16]){
+      bench.box([x,58,0],[26,69,68],porcelain);
+      bench.disk([x,y,z],49,14,porcelain,across);
+      terminal(bench,x,54,24,rubber);
+    }
+    bench.rod([start-2,y,z],[end+2,y,z],40,iron);
+    const length=(end-start)/4;
+    for(let i=0;i<4;i++){
+      const active=left?i<Math.round(position/25):i>=Math.round(position/25);
+      bench.renderer.mesh('coil5',[start+length*(i+.5),y,z],[length,46,46],active?gold:coilIdle);
+    }
+    bench.rod([start-14,railY,z],[end+14,railY,z],7,steel);
+    bench.box([start-16,123,z],[11,55,15],iron);
+    bench.box([end+16,123,z],[11,55,15],iron);
+    terminal(bench,end+16,147,19,utilityRed);
+    bench.disk([slide,railY+8,z],20,16,brass);
+    bench.box([slide,railY+16,z],[17,7,19],gold);
+    bench.rod([slide,railY+2,z],[slide,y+21,z],4,brass);
+    bench.ball([slide,y+20,z],6,gold);
+    const fixedPost=fixed+(left?-16:16);
+    bench.tether([[fixedPost,60,24],[fixedPost,32,46],[fixedPost+23,27,49],[74,27,49],[116,44,43]],4,blue);
+    bench.tether([[end+16,154,19],[42,144,23],[67,79,43],[116,68,43]],4,utilityRed);
+    bench.box([161,59,33],[88,55,50],iron);
+    terminal(bench,116,67,43,utilityRed);
+    terminal(bench,116,44,43,blue);
+    frontLabel(bench,[161,62,57],'3 V',20,palette.gold);
+    frontLabel(bench,[161,42,57],'串联 10 Ω',13,palette.axis);
+    displayMeter(bench,245,149,0,110,(current*t).toFixed(2)+' A');
+
+    frontLabel(bench,[start-21,35,43],'A',15,left?palette.gold:palette.axis);
+    frontLabel(bench,[end+21,35,43],'B',15,left?palette.axis:palette.gold);
+    const [sx,sy]=screen([slide,railY+22,z]);
+    bench.text(sx,sy-7,'滑片 '+position+'%',17);
+    bench.text(635,70,'电路电流',17);
+    bench.text(652,204,'固定端 '+(left?'A':'B')+' 接入',18,palette.gold);
+    bench.text(652,235,'电阻丝全长 20 Ω',16,palette.axis);
+  }
+
+  function clipWire(bench,x,y,z,angle) {
+    const at=v=>shift([x,y,z],zBasis(angle),v);
+    const wire=[[-4,0,0],[-7,1,0],[-7,9,0],[-5,12,0],[4,12,0],[7,9,0],[7,-5,0],
+      [5,-8,0],[-4,-8,0],[-7,-5,0],[-7,5,0]].map(at);
+    bench.tether(wire,2.3,aluminum);
+  }
+
+  function electromagnet(bench, { t, current, turns, core, count }) {
+    const x=-139, coilY=163;
+    bench.floor();
+    bench.shade([-145,.8,0],296,134);
+    bench.box([-159,9,-5],[286,18,110],iron);
+    bench.rod([-249,19,-30],[-249,234,-30],10,steel);
+    bench.rod([-249,233,-30],[x,233,-30],8,aluminum);
+    bench.box([x,222,-20],[48,19,39],iron);
+    bench.rod([x,218,-3],[x,198,-3],9,steel);
+    const coilOuter=turns===100?69:58;
+    bench.renderer.mesh('sleeve',[x,coilY,-3],[40,77,40],iron);
+    bench.ring([x,coilY-39,-3],coilOuter+3,27,porcelain);
+    bench.ring([x,coilY+39,-3],coilOuter+3,27,porcelain);
+    for(let k=0;k<4;k++){
+      bench.renderer.mesh(turns===100?'coil10':'coil5',[x,coilY-27+k*18,-3],[18,coilOuter,coilOuter],copper,vertical);
+    }
+    if(core){
+      bench.rod([x,214,-3],[x,115,-3],24,steel);
+      bench.disk([x,118,-3],27,6,aluminum);
+    }else{
+      bench.rod([-28,25,18],[49,25,18],24,steel);
+      bench.disk([48,25,18],25,5,aluminum,across);
+      frontLabel(bench,[10,47,18],'取下的铁芯',14,palette.axis);
+    }
+    const leftPost=[-207,30,39], rightPost=[-78,30,39];
+    terminal(bench,...leftPost,utilityRed);
+    terminal(bench,...rightPost,blue);
+    bench.tether([[x-28,199,-3],[-225,189,-8],[-232,87,26],[-210,40,39]],4,utilityRed);
+    bench.tether([[x+28,125,-3],[-76,111,12],[-69,61,22],[-78,40,39]],4,blue);
+    bench.box([x,20,20],[140,10,73],aluminum);
+    bench.box([x,26,20],[132,2,68],rubber);
+    for(let k=0;k<8;k++){
+      const col=k%4,row=Math.floor(k/4), sx=x+(col-1.5)*27, sz=row*25+4;
+      const travel=k<count?clamp(t*1.15-k*.022,0,1):0;
+      const px=sx+(x+(col-1.5)*14+(row-.5)*4-sx)*travel;
+      const py=36+(66-row*21)*travel;
+      const pz=sz+(row*15-9-sz)*travel;
+      clipWire(bench,px,py,pz,(col-1.5)*.28*(1-travel));
+    }
+    displayMeter(bench,222,160,0,119,(current*t).toFixed(1)+' A');
+    bench.text(612,67,'线圈电流',16);
+    bench.text(611,177,'线圈 '+turns+' 匝',19,palette.gold);
+    bench.text(611,214,core?'已插入软铁芯':'抽出软铁芯',16,palette.axis);
+    bench.text(252,264,'只数离开托盘的铁夹',15,palette.cyan);
+  }
+
+  const scenes = { cart, kinetic, lever, pulley, engine, motor, generator, balance, archimedes, rheostat, electromagnet };
 
   function mount(stage, kind, fallback) {
     const canvas = document.createElement('canvas');
