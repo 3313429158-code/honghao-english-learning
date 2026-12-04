@@ -1,0 +1,130 @@
+.complete-square-practice {
+  --square-green: #214837;
+  --square-border: #d4e2d6;
+  --square-paper: #f6faf5;
+  scroll-margin-top: 24px;
+  margin: 16px 0 22px;
+  padding: clamp(12px, 3vw, 24px);
+  border: 1px solid var(--square-border);
+  border-top: 4px solid var(--square-green);
+  border-radius: 12px;
+  background: var(--square-paper);
+  color: #24382b;
+}
+
+.square-practice-heading,
+.square-question-heading,
+.square-solution-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.complete-square-practice h3 { margin: 0; font-size: clamp(20px, 3vw, 27px); }
+.complete-square-practice h4 { margin: 0; font-size: 17px; }
+.complete-square-practice h3:focus-visible,
+.complete-square-practice h4:focus-visible { outline: 2px solid #648568; outline-offset: 4px; }
+
+.square-practice-heading p,
+.square-question-number,
+.square-source,
+.square-message { color: #45624d; font-size: 13px; }
+
+.square-practice-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
+  gap: 10px;
+  margin: 16px 0 10px;
+}
+
+.square-practice-filters label,
+.square-note { display: block; min-width: 0; font-size: 14px; font-weight: 650; }
+
+.square-practice-filters select,
+.square-note textarea {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin: 4px 0 0;
+  padding: 6px 9px;
+  border: 1px solid #aebfb1;
+  border-radius: 8px;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+
+.square-note textarea { font-size: 16px; font-weight: 400; resize: vertical; }
+.square-note { margin-top: 14px; }
+.square-practice-toolbar,
+.square-question-actions,
+.square-practice-navigation {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.square-review-filter { display: inline-flex; align-items: center; gap: 5px; min-height: 42px; }
+.square-review-filter input,
+.square-choice input { accent-color: var(--square-green); }
+.complete-square-practice .back { min-height: 40px; }
+.complete-square-practice .back:disabled { opacity: .6; }
+.complete-square-practice .square-primary {
+  background: var(--square-green);
+  color: #fff;
+  border-color: var(--square-green);
+  font-weight: 650;
+}
+
+.square-question,
+.square-solution {
+  min-width: 0;
+  margin-top: 12px;
+  padding: clamp(12px, 2.7vw, 21px);
+  border: 1px solid var(--square-border);
+  border-radius: 10px;
+  background: #fff;
+  overflow-wrap: anywhere;
+}
+
+.square-question-number { margin: 0 0 2px; font-variant-numeric: tabular-nums; }
+.square-stem { margin-top: 13px; font-size: clamp(16px, 2.2vw, 20px); line-height: 1.8; }
+.square-question [aria-pressed="true"] { background: #f7e9d7; border-color: #a87942; color: #68401a; }
+.square-choices { min-width: 0; margin: 12px 0; padding: 0; border: 0; }
+.square-choices legend { margin-bottom: 5px; font-weight: 650; }
+.square-choice {
+  display: flex;
+  align-items: start;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 8px 10px;
+  border: 1px solid var(--square-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.square-choice input { margin-top: .4em; }
+.square-choice-correct { background: #eaf6e9; border-color: #70a57b; }
+.square-choice-incorrect { background: #fbeeea; border-color: #bc7c6a; }
+.square-method { margin: 12px 0 0; padding: 8px 10px; border-left: 3px solid #87a78b; background: #f1f7f0; }
+.square-method summary { cursor: pointer; font-weight: 650; }
+.square-method[open] summary { margin-bottom: 6px; }
+.square-steps { margin: 13px 0; padding-left: 1.5em; }
+.square-steps li { padding: 6px 0; }
+.square-steps li + li { border-top: 1px solid var(--square-border); }
+.square-steps li p { color: #45624d; font-size: 14px; }
+.square-answer { padding: 10px 13px; border-left: 3px solid #5a8a61; background: #eaf3e9; }
+.square-practice-navigation { justify-content: space-between; margin-top: 12px; }
+.complete-square-practice .frac { display: inline-flex; flex-direction: column; vertical-align: middle; text-align: center; line-height: 1.15; padding: 0 .2em; }
+.complete-square-practice .frac > span { display: block; padding: .08em .2em; }
+.complete-square-practice .frac > span:first-child { border-bottom: 1px solid currentColor; }
+.complete-square-practice .square-empty { margin: 16px 0 8px; }
+
+@media (max-width: 600px) {
+  .square-practice-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .square-practice-filters label:last-child { grid-column: 1 / -1; }
+}

@@ -99,9 +99,9 @@
 .multiplication-topic h4{margin:0;font-size:16px}
 .multiplication-topic p{margin:6px 0 12px}
 .multiplication-topic .multiplication-identity{font-weight:700}
-.multiplication-topic a.multiplication-start{display:inline-flex;align-items:center;min-height:40px;background:#e5f0df;color:#204438;font-weight:650;text-decoration:none}
-.multiplication-topic a.multiplication-start:hover{background:#d6e7d0}
-.multiplication-topic a.multiplication-start:focus-visible{outline:3px solid #d37642;outline-offset:2px}
+.multiplication-topic .multiplication-start{display:inline-flex;align-items:center;min-height:40px;background:#e5f0df;color:#204438;font-weight:650;text-decoration:none}
+.multiplication-topic .multiplication-start:hover{background:#d6e7d0}
+.multiplication-topic .multiplication-start:focus-visible{outline:3px solid #d37642;outline-offset:2px}
 .multiplication-topic .card-tools{margin:8px 0 0}
 @media(max-width:760px){.multiplication-topics{grid-template-columns:minmax(0,1fr)}}
 .card h2,.card h3,.practice-example{scroll-margin-top:100px}
@@ -132,7 +132,9 @@
   #exam-archive .topic-matrix{min-width:730px}
 }
 .desk-return{color:#205b47;font-size:14px;white-space:nowrap;text-underline-offset:3px}.desk-return:focus-visible{outline:3px solid #d37642;outline-offset:3px}
-</style><header>宏浩的数学工作台<a class="desk-return" href="honghao-study-desk.html#math">← 返回数学工作台</a></header><main><h1>初中数学思维导图</h1><p>点课本封面进章节，查看知识点对应的深圳中考真题。</p><nav class="view-tabs" aria-label="查看方式"><button id="map-tab" aria-pressed="true">课本导图</button><button id="exam-tab" aria-pressed="false">五年真题对照</button><button id="route-tab" aria-pressed="false">60–65 分路线</button></nav><div id="textbook-map"><div class="toolbar"><span id="path"></span><button class="back" id="back">返回六册总览</button></div><section class="map" id="map" aria-label="数学思维导图"></section><section id="card" class="card" hidden></section></div><section id="exam-archive" hidden></section><section id="score-route" hidden></section></main>
+</style><link rel="stylesheet" href="math-complete-square-ui.css?v=20261204-inline"><header>宏浩的数学工作台<a class="desk-return" href="honghao-study-desk.html#math">← 返回数学工作台</a></header><main><h1>初中数学思维导图</h1><p>点课本封面进章节，查看知识点对应的深圳中考真题。</p><nav class="view-tabs" aria-label="查看方式"><button id="map-tab" aria-pressed="true">课本导图</button><button id="exam-tab" aria-pressed="false">五年真题对照</button><button id="route-tab" aria-pressed="false">60–65 分路线</button></nav><div id="textbook-map"><div class="toolbar"><span id="path"></span><button class="back" id="back">返回六册总览</button></div><section class="map" id="map" aria-label="数学思维导图"></section><section id="card" class="card" hidden></section></div><section id="exam-archive" hidden></section><section id="score-route" hidden></section></main>
+<script src="math-complete-square-bank.js?v=20261204-inline"></script>
+<script src="math-complete-square-ui.js?v=20261204-inline"></script>
 <script>
 const books=['七年级上册','七年级下册','八年级上册','八年级下册','九年级上册','九年级下册'];
 const data=`丰富的图形世界|立体图形、展开与折叠|一个正方体展开后有几个正方形？|有 6 个，每个面对应一个正方形。
@@ -444,28 +446,46 @@ function addChapterSections() {
     formulas.append(heading, element('p', '七年级下册第 3 节《乘法公式》'));
 
     const topics = element('div', '', 'multiplication-topics');
-    const lessonPath = 'geometry-weekend-20261130/?v=20261204-square-all';
     const complete = element('section', '', 'multiplication-topic');
     complete.append(
       element('h4', '完全平方公式'),
       element('p', '(a ± b)² = a² ± 2ab + b²', 'multiplication-identity'),
       element('p', '展开、补项与逆用、和差积、倒数、分式化简、配方与最值。')
     );
-    const completeLink = element('a', '练完全平方 · 70 题', 'back multiplication-start');
-    completeLink.href = lessonPath + '#complete-square';
-    complete.append(completeLink);
+    const practiceHost = element('div');
+    practiceHost.id = 'complete-square-holder';
+    let squarePractice;
+    let opener;
+    const practiceButtons = [];
+    const addPracticeButton = (target, label, category, className) => {
+      const button = element('button', label, className);
+      button.type = 'button';
+      button.setAttribute('aria-controls', practiceHost.id);
+      button.setAttribute('aria-expanded', 'false');
+      button.onclick = () => {
+        if (!squarePractice) {
+          squarePractice = createCompleteSquarePractice({onClose: () => {
+            practiceButtons.forEach(item => item.setAttribute('aria-expanded', 'false'));
+            if (location.hash === '#complete-square-practice') history.replaceState(null, '', '#multiplication-formulas');
+            opener.focus();
+          }});
+          practiceHost.append(squarePractice.root);
+        }
+        opener = button;
+        practiceButtons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
+        squarePractice.open(category);
+      };
+      target.append(button);
+      practiceButtons.push(button);
+      return button;
+    };
+    const {questions: squareBank, labels: squareLabels} = completeSquareBank;
+    const startButton = addPracticeButton(complete, '练完全平方 · ' + squareBank.length + ' 题', 'all', 'back multiplication-start');
+    startButton.id = 'complete-square-start';
     const actions = element('div', '', 'card-tools formula-group-links');
-    for (const [id, title, count] of [
-      ['6', '公式基础', 8],
-      ['7', '公式应用', 11],
-      ['8', '巧配平方', 8],
-      ['9', '中考真题', 13],
-      ['10', '模拟与校卷', 12],
-      ['11', '分考点补练', 18],
-    ]) {
-      const link = element('a', title + ' · ' + count + ' 题', 'back');
-      link.href = lessonPath + '#formula-topic-' + id;
-      actions.append(link);
+    for (const [id, title] of Object.entries(squareLabels)) {
+      const count = squareBank.filter(question => question.topic === id).length;
+      addPracticeButton(actions, title + ' · ' + count + ' 题', id, 'back');
     }
     complete.append(actions);
 
@@ -480,7 +500,7 @@ function addChapterSections() {
     difference.append(differenceLink);
 
     topics.append(complete, difference);
-    formulas.append(topics);
+    formulas.append(topics, practiceHost);
     const shortcut = element('button', '跳到乘法公式题型', 'back');
     shortcut.onclick = () => focusSection(heading);
     links.prepend(shortcut);
@@ -739,6 +759,10 @@ const openArchiveQuestion = renderArchive();
 renderScoreRoute();
 render();
 if (location.hash === '#score-route') selectView('route');
+else if (location.hash === '#complete-square-practice') {
+  goToChapter('21');
+  card.querySelector('#complete-square-start').click();
+}
 else if (location.hash === '#multiplication-formulas') {
   goToChapter('21');
   focusSection(card.querySelector('#multiplication-formulas h3'));
