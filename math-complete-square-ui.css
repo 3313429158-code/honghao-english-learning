@@ -128,3 +128,17 @@
   .square-practice-filters { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .square-practice-filters label:last-child { grid-column: 1 / -1; }
 }
+
+.square-question .square-mastered[aria-pressed="true"] { background:#e4f1e5; border-color:#76a37d; color:#214837; }
+.difference-proof-figures { display:flex; align-items:end; gap:20px; flex-wrap:wrap; margin:12px 0; }
+.difference-proof-figures > div > span { display:block; margin-top:5px; font-size:13px; }
+.difference-proof-cut {
+  position:relative; width:108px; height:108px; background:#d7efcc; border:1px solid #5b8960; padding:16px 7px;
+}
+.difference-proof-cut span:last-child {
+  position:absolute; right:-1px; bottom:-1px; width:36px; height:36px; text-align:center;
+  border:1px dashed #5b8960; background:#f7faf6; font-size:13px;
+}
+.difference-proof-rectangle {
+  display:grid; place-items:center; width:144px; height:72px; border:1px solid #5b8960; background:#d7efcc;
+}

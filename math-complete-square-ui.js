@@ -1,9 +1,12 @@
 'use strict';
 
-function createCompleteSquarePractice({onClose}) {
-  const {questions, topics, labels} = completeSquareBank;
-  const legacyKey = 'hh-geometry-weekend-20261130-v1';
-  const recordPrefix = 'honghao-complete-square-v1:';
+function createFormulaPractice({onClose, formula = 'complete-square'}) {
+  const difference = formula === 'square-difference';
+  const {questions, topics, labels, classRoute} = difference ? squareDifferenceData.practice : completeSquareBank;
+  const title = difference ? '平方差公式练习' : '完全平方公式练习';
+  const legacyKey = difference ? 'honghao-square-difference-v1' : 'hh-geometry-weekend-20261130-v1';
+  const recordPrefix = 'honghao-' + formula + '-v1:';
+  const exportTitle = difference ? '平方差公式错题与笔记' : '完全平方公式错题与笔记';
   const unsaved = new Map();
   const counts = Object.fromEntries(Object.keys(labels).map(id => [id, questions.filter(q => q.topic === id).length]));
   const escapeText = value => String(value).replace(/[&<>"']/g, char =>
@@ -17,10 +20,17 @@ function createCompleteSquarePractice({onClose}) {
     }
   }
 
-  const legacy = read(legacyKey)?.algebra || {};
+  const previous = read(legacyKey) || {};
+  const legacy = previous.algebra || {};
 
   function record(q) {
-    return unsaved.get(q.id) || read(recordPrefix + q.id) || {
+    const current = unsaved.get(q.id) || read(recordPrefix + q.id);
+    if (current) return current;
+    if (difference) {
+      const entry = previous.records?.[q.legacyId];
+      return {note: entry?.note || '', wrong: entry?.status === 'wrong', mastered: entry?.status === 'mastered', steps: 0};
+    }
+    return {
       note: legacy.notes?.[q.id] || '',
       wrong: !!legacy.wrong?.[q.id],
       steps: legacy.seen?.[q.id] || 0,
@@ -30,16 +40,26 @@ function createCompleteSquarePractice({onClose}) {
   }
 
   const root = document.createElement('section');
-  root.id = 'complete-square-practice';
+  root.id = formula + '-practice';
   root.className = 'complete-square-practice';
-  root.setAttribute('aria-labelledby', 'complete-square-title');
+  const headingId = formula + '-title';
+  root.setAttribute('aria-labelledby', headingId);
   root.hidden = true;
   root.innerHTML = `
     <div class="square-practice-heading">
-      <div><h3 id="complete-square-title" tabindex="-1">完全平方公式练习</h3>
-      <p>原课件 27 题 · 中考真题 13 题 · 模拟与校卷 12 题 · 专项补练 18 题</p></div>
+      <div><h3 id="${headingId}" tabindex="-1">${title}</h3>
+      <p>${difference ? '中考真题 8 题 · 模拟题 7 题 · 深圳校卷 2 题 · 专项练习 5 题' : '原课件 27 题 · 中考真题 13 题 · 模拟与校卷 12 题 · 专项补练 18 题'}</p></div>
       <button class="back" type="button" data-square-action="close">收起练习</button>
     </div>
+    ${difference ? `<details class="square-method square-difference-guide">
+      <summary>公式与面积图解</summary>
+      <p><b>(a + b)(a − b) = a² − b²</b></p>
+      <div class="difference-proof-figures" role="img" aria-label="从边长为 a 的正方形右下角剪去边长为 b 的小正方形，再把剩下的下方长条转到右侧，拼成长为 a 加 b、宽为 a 减 b 的长方形">
+        <div><div class="difference-proof-cut" aria-hidden="true"><span>a² − b²</span><span>b²</span></div><span>剪去小正方形</span></div>
+        <div><div class="difference-proof-rectangle" aria-hidden="true"><span>(a + b)(a − b)</span></div><span>旋转长条，拼成长方形</span></div>
+      </div>
+      <p>当 a &gt; b &gt; 0 时，两种图形的面积相等。新长方形的长是 a + b，宽是 a − b。</p>
+    </details>` : ''}
     <div class="square-practice-filters">
       <label>练习范围<select data-square-filter="topic"></select></label>
       <label>题型<select data-square-filter="kind"></select></label>
@@ -47,6 +67,7 @@ function createCompleteSquarePractice({onClose}) {
     </div>
     <div class="square-practice-toolbar">
       <label class="square-review-filter"><input type="checkbox" data-square-filter="review"> 只练待巩固 <span data-square-count></span></label>
+      ${difference ? '<span class="square-message" data-square-mastered-count></span>' : ''}
       <button class="back" type="button" data-square-action="export">导出错题与笔记</button>
       <span class="square-message" aria-live="polite" data-square-message></span>
     </div>
@@ -92,18 +113,20 @@ function createCompleteSquarePractice({onClose}) {
     const visibleSteps = Math.max(0, Math.min(q.steps.length, Number(data.steps) || 0));
     const finished = visibleSteps === q.steps.length;
     const content = q.steps.slice(0, visibleSteps).map(step =>
-      `<li><b>${escapeText(step.title)}</b><div>${step.body}</div><p>${step.why}</p></li>`).join('');
+      `<li><b>${escapeText(step.title)}</b><div>${step.body}</div>${step.why ? '<p>' + step.why + '</p>' : ''}</li>`).join('');
     find('[data-square-solution]').innerHTML = `
       <div class="square-solution-head">
         <h4>分步解析</h4>
         <div class="square-question-actions">
-          <button type="button" class="back" data-square-action="step" ${finished ? 'disabled' : ''}>${visibleSteps ? '展开下一步' : '展开第一步'}</button>
-          <button type="button" class="back" data-square-action="reveal" ${finished ? 'disabled' : ''}>查看完整解析</button>
+          ${difference ? `<button type="button" class="back" data-square-action="step" ${visibleSteps > 0 ? 'disabled' : ''}>想一想</button>
+            <button type="button" class="back" data-square-action="key-step" ${visibleSteps >= 2 ? 'disabled' : ''}>看关键一步</button>` :
+            `<button type="button" class="back" data-square-action="step" ${finished ? 'disabled' : ''}>${visibleSteps ? '展开下一步' : '展开第一步'}</button>`}
+          <button type="button" class="back" data-square-action="reveal" ${finished ? 'disabled' : ''}>${difference ? '完整解答' : '查看完整解析'}</button>
           ${visibleSteps ? '<button type="button" class="back" data-square-action="fold">收起解析</button>' : ''}
         </div>
       </div>
       ${visibleSteps ? `<ol class="square-steps">${content}</ol>` : ''}
-      ${finished ? `<div class="square-answer"><b>答案</b><div>${q.answer}</div><p>${q.pitfall}</p></div>` : ''}`;
+      ${finished && q.answer ? `<div class="square-answer"><b>答案</b><div>${q.answer}</div><p>${q.pitfall}</p></div>` : ''}`;
   }
 
   function renderQuestion(q) {
@@ -123,15 +146,21 @@ function createCompleteSquarePractice({onClose}) {
       return `<label class="square-choice${feedback}"><input type="radio" name="square-choice" value="${position}"
         ${data.choice === position ? 'checked' : ''} ${data.submitted ? 'disabled' : ''}> <span>${option}</span></label>`;
     }).join('');
+    const sources = q.sources || (q.url ? [['查看题源', q.url]] : []);
+    const sourceLinks = sources.map(([label, href]) =>
+      `<a href="${escapeText(href)}" target="_blank" rel="noopener noreferrer">${escapeText(label)}</a>`).join(' · ');
     questionPanel.innerHTML = `
       <article class="square-question">
         <div class="square-question-heading">
           <div><p class="square-question-number">${q.id} · ${escapeText(q.kind)} · 第 ${index + 1} / ${pool.length} 题</p>
           <h4 tabindex="-1" data-square-heading>${escapeText(q.title)}</h4></div>
-          <button class="back" type="button" data-square-action="review" aria-pressed="${!!data.wrong}">${data.wrong ? '已标待巩固' : '标记待巩固'}</button>
+          <div class="square-question-actions">
+            <button class="back" type="button" data-square-action="review" aria-pressed="${!!data.wrong}">${data.wrong ? '已标待巩固' : '标记待巩固'}</button>
+            ${difference ? `<button class="back square-mastered" type="button" data-square-action="mastered" aria-pressed="${!!data.mastered}">${data.mastered ? '已掌握' : '记为已掌握'}</button>` : ''}
+          </div>
         </div>
         <div class="square-stem">${q.stem}</div>
-        <p class="square-source">${escapeText(q.source)}${q.url ? ` · <a href="${escapeText(q.url)}" target="_blank" rel="noopener noreferrer">查看题源</a>` : ''}</p>
+        <p class="square-source">${escapeText(q.source)}${sourceLinks ? ' · ' + sourceLinks : ''}</p>
         ${choices ? `<fieldset class="square-choices"><legend>选择答案</legend>${choices}</fieldset>
           <div class="square-question-actions">${data.submitted ?
             `<span tabindex="-1" data-square-feedback>${data.choice === q.correct ? '答对了' : '这题需要再巩固'}</span>
@@ -152,7 +181,9 @@ function createCompleteSquarePractice({onClose}) {
   }
 
   function render(id = current?.id) {
-    const scope = questions.filter(q => topic === 'all' || q.topic === topic);
+    const scope = topic === 'class' && classRoute
+      ? classRoute.map(id => questions.find(q => q.id === id))
+      : questions.filter(q => topic === 'all' || q.topic === topic);
     const kinds = [...new Set(scope.map(q => q.kind))];
     if (!kinds.includes(kind)) kind = 'all';
     setOptions(kindFilter, [['all','全部题型'], ...kinds.map(name => [name, name])], kind);
@@ -163,6 +194,7 @@ function createCompleteSquarePractice({onClose}) {
       current?.id || '');
     questionFilter.disabled = !current;
     find('[data-square-count]').textContent = '（' + questions.filter(q => record(q).wrong).length + '）';
+    if (difference) find('[data-square-mastered-count]').textContent = '已掌握 ' + questions.filter(q => record(q).mastered).length + ' / ' + questions.length;
     renderQuestion(current);
   }
 
@@ -182,11 +214,11 @@ function createCompleteSquarePractice({onClose}) {
       message.textContent = '写下笔记或标记待巩固后，即可导出。';
       return;
     }
-    const file = new Blob(['# 完全平方公式错题与笔记\n\n' + reviewed.join('\n\n')], {type:'text/markdown;charset=utf-8'});
+    const file = new Blob(['# ' + exportTitle + '\n\n' + reviewed.join('\n\n')], {type:'text/markdown;charset=utf-8'});
     const url = URL.createObjectURL(file);
     const link = document.createElement('a');
     link.href = url;
-    link.download = '完全平方公式错题与笔记.md';
+    link.download = exportTitle + '.md';
     root.append(link);
     link.click();
     link.remove();
@@ -239,9 +271,14 @@ function createCompleteSquarePractice({onClose}) {
     const data = record(current);
     switch (action) {
       case 'review':
-        save(current, {wrong: !data.wrong});
+        save(current, {wrong: !data.wrong, mastered: false});
         render();
         find('[data-square-action="review"], [data-square-action="reset-filter"]')?.focus({preventScroll: true});
+        break;
+      case 'mastered':
+        save(current, {mastered: !data.mastered, wrong: false});
+        render();
+        find('[data-square-action="mastered"], [data-square-action="review"], [data-square-action="reset-filter"]')?.focus({preventScroll: true});
         break;
       case 'grade':
         if (data.submitted || data.choice == null) break;
@@ -256,12 +293,15 @@ function createCompleteSquarePractice({onClose}) {
         break;
       case 'fold':
       case 'step':
+      case 'key-step':
       case 'reveal': {
         const steps = action === 'fold' ? 0 : action === 'reveal' ? current.steps.length :
-          Math.min((Number(data.steps) || 0) + 1, current.steps.length);
+          action === 'key-step' ? 2 : Math.min((Number(data.steps) || 0) + 1, current.steps.length);
         save(current, {steps});
         renderSolution(current, record(current));
-        find(steps === current.steps.length ? '[data-square-action="fold"]' : '[data-square-action="step"]')?.focus({preventScroll: true});
+        const nextAction = steps === current.steps.length ? 'fold' :
+          difference && steps === 1 ? 'key-step' : difference && steps === 2 ? 'reveal' : 'step';
+        find('[data-square-action="' + nextAction + '"]')?.focus({preventScroll: true});
         break;
       }
       case 'previous':
@@ -280,12 +320,12 @@ function createCompleteSquarePractice({onClose}) {
   function open(category) {
     topic = Object.hasOwn(labels, category) ? category : 'all';
     setOptions(topicFilter, [['all', '全部 ' + questions.length + ' 题'],
-      ...Object.entries(labels).map(([id, label]) => [id, label + ' · ' + counts[id] + ' 题'])], topic);
+      ...Object.entries(labels).map(([id, label]) => [id, label + ' · ' + (id === 'class' ? classRoute.length : counts[id]) + ' 题'])], topic);
     kind = 'all';
     reviewFilter.checked = false;
     root.hidden = false;
     render(null);
-    find('#complete-square-title').focus({preventScroll: true});
+    find('#' + headingId).focus({preventScroll: true});
     root.scrollIntoView({block: 'start'});
   }
 

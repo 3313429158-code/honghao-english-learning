@@ -132,9 +132,10 @@
   #exam-archive .topic-matrix{min-width:730px}
 }
 .desk-return{color:#205b47;font-size:14px;white-space:nowrap;text-underline-offset:3px}.desk-return:focus-visible{outline:3px solid #d37642;outline-offset:3px}
-</style><link rel="stylesheet" href="math-complete-square-ui.css?v=20261204-inline"><header>宏浩的数学工作台<a class="desk-return" href="honghao-study-desk.html#math">← 返回数学工作台</a></header><main><h1>初中数学思维导图</h1><p>点课本封面进章节，查看知识点对应的深圳中考真题。</p><nav class="view-tabs" aria-label="查看方式"><button id="map-tab" aria-pressed="true">课本导图</button><button id="exam-tab" aria-pressed="false">五年真题对照</button><button id="route-tab" aria-pressed="false">60–65 分路线</button></nav><div id="textbook-map"><div class="toolbar"><span id="path"></span><button class="back" id="back">返回六册总览</button></div><section class="map" id="map" aria-label="数学思维导图"></section><section id="card" class="card" hidden></section></div><section id="exam-archive" hidden></section><section id="score-route" hidden></section></main>
+</style><link rel="stylesheet" href="math-complete-square-ui.css?v=20261204-two-formulas"><header>宏浩的数学工作台<a class="desk-return" href="honghao-study-desk.html#math">← 返回数学工作台</a></header><main><h1>初中数学思维导图</h1><p>点课本封面进章节，查看知识点对应的深圳中考真题。</p><nav class="view-tabs" aria-label="查看方式"><button id="map-tab" aria-pressed="true">课本导图</button><button id="exam-tab" aria-pressed="false">五年真题对照</button><button id="route-tab" aria-pressed="false">60–65 分路线</button></nav><div id="textbook-map"><div class="toolbar"><span id="path"></span><button class="back" id="back">返回六册总览</button></div><section class="map" id="map" aria-label="数学思维导图"></section><section id="card" class="card" hidden></section></div><section id="exam-archive" hidden></section><section id="score-route" hidden></section></main>
 <script src="math-complete-square-bank.js?v=20261204-inline"></script>
-<script src="math-complete-square-ui.js?v=20261204-inline"></script>
+<script src="math-square-difference-bank.js?v=20261204-inline"></script>
+<script src="math-complete-square-ui.js?v=20261204-two-formulas"></script>
 <script>
 const books=['七年级上册','七年级下册','八年级上册','八年级下册','九年级上册','九年级下册'];
 const data=`丰富的图形世界|立体图形、展开与折叠|一个正方体展开后有几个正方形？|有 6 个，每个面对应一个正方形。
@@ -428,6 +429,38 @@ function focusSection(heading) {
   heading.scrollIntoView({block:'start'});
 }
 
+function createFormulaPracticeControls(host, returnHash) {
+  let practice;
+  let activeFormula;
+  let opener;
+  const buttons = [];
+  return (target, label, category, className, formula = 'complete-square') => {
+    const button = element('button', label, className);
+    button.type = 'button';
+    button.setAttribute('aria-controls', host.id);
+    button.setAttribute('aria-expanded', 'false');
+    button.onclick = () => {
+      if (activeFormula !== formula) {
+        practice = createFormulaPractice({formula, onClose: () => {
+          buttons.forEach(item => item.setAttribute('aria-expanded', 'false'));
+          if (['#complete-square-practice', '#square-difference-practice', '#factorisation-square-difference'].includes(location.hash)) {
+            history.replaceState(null, '', returnHash);
+          }
+          opener.focus();
+        }});
+        host.replaceChildren(practice.root);
+        activeFormula = formula;
+      }
+      opener = button;
+      buttons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
+      practice.open(category);
+    };
+    target.append(button);
+    buttons.push(button);
+    return button;
+  };
+}
+
 function addChapterSections() {
   const practice = card.querySelector('.practice-example');
   const exam = renderChapterExam();
@@ -453,32 +486,8 @@ function addChapterSections() {
       element('p', '展开、补项与逆用、和差积、倒数、分式化简、配方与最值。')
     );
     const practiceHost = element('div');
-    practiceHost.id = 'complete-square-holder';
-    let squarePractice;
-    let opener;
-    const practiceButtons = [];
-    const addPracticeButton = (target, label, category, className) => {
-      const button = element('button', label, className);
-      button.type = 'button';
-      button.setAttribute('aria-controls', practiceHost.id);
-      button.setAttribute('aria-expanded', 'false');
-      button.onclick = () => {
-        if (!squarePractice) {
-          squarePractice = createCompleteSquarePractice({onClose: () => {
-            practiceButtons.forEach(item => item.setAttribute('aria-expanded', 'false'));
-            if (location.hash === '#complete-square-practice') history.replaceState(null, '', '#multiplication-formulas');
-            opener.focus();
-          }});
-          practiceHost.append(squarePractice.root);
-        }
-        opener = button;
-        practiceButtons.forEach(item => item.setAttribute('aria-expanded', String(item === button)));
-        squarePractice.open(category);
-      };
-      target.append(button);
-      practiceButtons.push(button);
-      return button;
-    };
+    practiceHost.id = 'multiplication-practice-holder';
+    const addPracticeButton = createFormulaPracticeControls(practiceHost, '#multiplication-formulas');
     const {questions: squareBank, labels: squareLabels} = completeSquareBank;
     const startButton = addPracticeButton(complete, '练完全平方 · ' + squareBank.length + ' 题', 'all', 'back multiplication-start');
     startButton.id = 'complete-square-start';
@@ -495,9 +504,12 @@ function addChapterSections() {
       element('p', '(a + b)(a − b) = a² − b²', 'multiplication-identity'),
       element('p', '和乘差、凑整速算、提公因式再分解、分式化简、面积应用。')
     );
-    const differenceLink = element('a', '练平方差 · 22 题', 'back multiplication-start');
-    differenceLink.href = 'honghao-square-difference.html';
-    difference.append(differenceLink);
+    const differenceStart = addPracticeButton(difference, '练平方差 · ' + squareDifferenceData.questions.length + ' 题',
+      'all', 'back multiplication-start', 'square-difference');
+    differenceStart.id = 'square-difference-start';
+    const differenceActions = element('div', '', 'card-tools formula-group-links');
+    addPracticeButton(differenceActions, '按课堂顺序 · 7 题', 'class', 'back', 'square-difference');
+    difference.append(differenceActions);
 
     topics.append(complete, difference);
     formulas.append(topics, practiceHost);
@@ -512,9 +524,13 @@ function addChapterSections() {
       element('h3', '平方差公式专项'),
       element('p', '八年级下册第 3 节《公式法》，课本第 118 页。练先提公因式，再用平方差分解。')
     );
-    const practiceLink = element('a', '开始练习 · 22 题', 'exam-tag primary');
-    practiceLink.href = 'honghao-square-difference.html';
-    topic.append(practiceLink);
+    const host = element('div');
+    host.id = 'factorisation-practice-holder';
+    const addPracticeButton = createFormulaPracticeControls(host, '#chapter-44');
+    const start = addPracticeButton(topic, '练平方差 · ' + squareDifferenceData.questions.length + ' 题',
+      'all', 'back', 'square-difference');
+    start.id = 'square-difference-start';
+    topic.append(host);
     card.insertBefore(topic, practice);
   }
   card.insertBefore(exam,practice);
@@ -762,6 +778,10 @@ if (location.hash === '#score-route') selectView('route');
 else if (location.hash === '#complete-square-practice') {
   goToChapter('21');
   card.querySelector('#complete-square-start').click();
+}
+else if (location.hash === '#square-difference-practice' || location.hash === '#factorisation-square-difference') {
+  goToChapter(location.hash === '#square-difference-practice' ? '21' : '44');
+  card.querySelector('#square-difference-start').click();
 }
 else if (location.hash === '#multiplication-formulas') {
   goToChapter('21');
