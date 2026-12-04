@@ -1,5 +1,5 @@
 import {node,action,select,range,save,recall} from "./ui.js?v=4";
-import {createLensScene,lensResult,rail,slideApparatus} from "./lens-scene.js?v=6";
+import {createLensScene,lensResult,rail,slideApparatus} from "./lens-scene.js?v=7";
 
 const cm=value=>Number(value.toFixed(1))+" cm";
 const presets=[30,20,15];

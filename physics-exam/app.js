@@ -3,13 +3,13 @@ import {node,action,save,recall} from "./ui.js";
 import {questions,measurements} from "./questions.js?v=3";
 import {electric,house} from "./electric.js?v=4";
 import {pressure,thermal,lever,density,force} from "./mechanics.js?v=4";
-import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=5";
+import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=6";
 import {timing,resistanceMotion,equilibrium,frictionCases,rampEfficiency,streamSlope} from "./motion-labs.js?v=4";
 import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,overflow,hydrometer,heatCompare,boilingReview} from "./matter-labs.js";
 import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
 import {variableModels} from "./variable-models.js?v=4";
 import {compareVariables} from "./variables.js?v=4";
-import {fitExperiment,fullscreenControl} from "./projection.js?v=1";
+import {fitExperiment,fullscreenControl} from "./projection.js?v=2";
 
 const units = {
   electric:["电学接线与排故","自己连导线、选量程、判滑片方向，再用两表读数找故障。",61,electric],
@@ -207,8 +207,8 @@ async function lesson(id,mode){
   document.title=name+" · 物理实验室";
   if(id===14){
     const stylesheet=node("link");
-    stylesheet.rel="stylesheet";stylesheet.href="lens.css?v=6";document.head.append(stylesheet);
-    const {renderLensLesson}=await import("./lens-lesson.js?v=6");
+    stylesheet.rel="stylesheet";stylesheet.href="lens.css?v=7";document.head.append(stylesheet);
+    const {renderLensLesson}=await import("./lens-lesson.js?v=7");
     renderLensLesson(root,practice);
     if(practice)taskBank(id,key,root);
     return;

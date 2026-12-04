@@ -42,6 +42,20 @@ export function fitExperiment(frame,doc,id){
     stage.setAttribute("viewBox","96 0 448 306");
   }
   doc.head.append(style);
+  if (!doc.querySelector("canvas[data-apparatus]")) {
+    const load = file => new Promise(resolve => {
+      const script=doc.createElement("script");
+      script.src=new URL(file,import.meta.url).href;
+      script.onload=() => resolve(true);
+      script.onerror=() => resolve(false);
+      doc.head.append(script);
+    });
+    if (doc.querySelector("main svg[viewBox],section svg[viewBox]")) {
+      load("./solid-lab.js?v=4").then(ok=>ok&&load("./apparatus-depth.js?v=1")).then(ok=>{
+        if(ok&&frame.contentDocument===doc)doc.defaultView.PhysicsDepth?.render(id);
+      });
+    }
+  }
 
   let pending=false;
   function fit(){

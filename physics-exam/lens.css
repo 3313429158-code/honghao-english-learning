@@ -140,3 +140,5 @@
   .lens-evidence .lens-button { font-size: .73rem; padding-inline: 4px; }
   .lens-notes,.lens-records { margin-top: 10px; }
 }
+
+.lens-scene.uses-solid-view { background: radial-gradient(ellipse at 48% 44%,#1c3a50,#0a1727 88%); }

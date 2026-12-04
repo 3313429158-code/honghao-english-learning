@@ -1,3 +1,4 @@
+import {mountView} from "./apparatus-views.js?v=1";
 import {equipment} from "./lens-equipment.js?v=5";
 import {node} from "./ui.js?v=4";
 
@@ -97,6 +98,7 @@ export function createLensScene(onMove){
   const view=node("div","lens-scene");
   view.append(canvas);
   let state=null,started=0,animation=0,drag=null;
+  let model=mountView(canvas,"lens",width,height,()=>{model=null;invalidate();});
   const context=canvas.getContext("2d");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const assets=Object.fromEntries(Object.entries(equipment).map(([name,asset])=>{
@@ -167,13 +169,16 @@ export function createLensScene(onMove){
     const mark=size/4*zoom;
     const gradient=c.createRadialGradient(557,205,82,582,266,720);
     gradient.addColorStop(0,"#1c3a50");gradient.addColorStop(1,"#0a1727");
-    c.fillStyle=gradient;c.fillRect(0,0,width,height);
+    c.clearRect(0,0,width,height);
+    if(!model){c.fillStyle=gradient;c.fillRect(0,0,width,height);}
     for(let x=54;x<width;x+=58)line(c,x,54,x,452,"#87b4c013");
     for(let y=53;y<455;y+=44)line(c,44,y,width-44,y,"#87b4c018");
     line(c,48,axis,width-48,axis,"#a6cada77",1.3,[8,8]);
     const room=assets.room;
-    if(room.naturalWidth)c.drawImage(room,46,421,1068,67);
-    else line(c,54,447,1106,447,tint.ice,7);
+    if(!model){
+      if(room.naturalWidth)c.drawImage(room,46,421,1068,67);
+      else line(c,54,447,1106,447,tint.ice,7);
+    }
     const tick=zoom<.45?20:zoom<.72?10:5;
     for(let d=-Math.floor(510/scale/tick)*tick;d<=Math.floor(510/scale/tick)*tick;d+=tick){
       const x=pos(d);
@@ -183,18 +188,18 @@ export function createLensScene(onMove){
     label(c,"cm",1121,480,{size:14,color:tint.ice});
     if(phase==="focus")label(c,"平行光",104,198,{color:tint.amber});
     const sprScale=baseScale*Math.max(.45,zoom),tail=3;
+    if(model)model({parts,sprScale});
     for(const [x,y,k] of parts){
       if(drag?.part===k){
         line(c,x,352,x,444,"#ffcc7377",1.8,[4,6]);
         point(c,x,447,tint.amber,5);
       }
       const baseY=virtual?431-(318-164.7+88)*sprScale:axis+tail;
-      if(virtual){
+      if(!model&&virtual){
         line(c,x,y+82*sprScale,x,428,"#657d8b",6);
         line(c,x-1,y+82*sprScale,x-1,428,"#aebcc0",1.4);
       }
-      sprite(c,"base",x,baseY,sprScale);
-      sprite(c,k,x,y,sprScale);
+      if(!model){sprite(c,"base",x,baseY,sprScale);sprite(c,k,x,y,sprScale);}
     }
     for(const [i,[x,y,key]] of parts.entries()){
       const previous=parts[i-1]?.[0]??-Infinity,next=parts[i+1]?.[0]??Infinity;

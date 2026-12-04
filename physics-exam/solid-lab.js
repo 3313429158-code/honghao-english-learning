@@ -56,7 +56,7 @@
   }
 
   function makeMeshes() {
-    const box = [], plane = [], cylinder = [], sphere = [], torus = [], sleeve = [], dish = [];
+    const box = [], plane = [], cylinder = [], sphere = [], torus = [], sleeve = [], dish = [], dome = [], prism = [];
     function quad(list, vertices, normals) {
       for (const i of [0, 1, 2, 0, 2, 3]) list.push(...vertices[i], ...normals[i]);
     }
@@ -158,7 +158,32 @@
       }
       return mesh;
     }
-    return { box, plane, cylinder, sphere, torus, sleeve, dish, coil5:helix(5), coil10:helix(10) };
+    const triangle = [[-.5,-.5],[.5,-.5],[0,.5]];
+    for(const z of [-.5,.5]){
+      for(const corner of triangle)prism.push(...corner,z,0,0,Math.sign(z));
+    }
+    for(let i=0;i<triangle.length;i++){
+      const a=triangle[i], b=triangle[(i+1)%triangle.length];
+      const edge=[b[1]-a[1],a[0]-b[0],0], span=Math.hypot(...edge);
+      flat(prism,[[...a,-.5],[...b,-.5],[...b,.5],[...a,.5]],edge.map(v=>v/span));
+    }
+    const mold=[[.5,-.5],[.5,-.14]];
+    for(let i=1;i<=9;i++){
+      const a=i*Math.PI/18;
+      mold.push([.5*Math.cos(a),-.14+.64*Math.sin(a)]);
+    }
+    for(let j=0;j<mold.length-1;j++){
+      const [r1,y1]=mold[j],[r2,y2]=mold[j+1];
+      for(let i=0;i<32;i++){
+        const a=i*TAU/32,b=(i+1)*TAU/32;
+        const tangent=Math.hypot(y2-y1,r2-r1);
+        const vertices=[[r1*Math.cos(a),y1,r1*Math.sin(a)],[r1*Math.cos(b),y1,r1*Math.sin(b)],
+            [r2*Math.cos(b),y2,r2*Math.sin(b)],[r2*Math.cos(a),y2,r2*Math.sin(a)]];
+        const normals=[a,b,b,a].map(c=>[(y2-y1)*Math.cos(c)/tangent,(r1-r2)/tangent,(y2-y1)*Math.sin(c)/tangent]);
+        quad(dome,vertices,normals);
+      }
+    }
+    return { box, plane, cylinder, sphere, torus, sleeve, dish, dome, prism, coil5:helix(5), coil10:helix(10) };
   }
 
   const vertex = `
@@ -1019,8 +1044,10 @@
 
   const scenes = { cart, kinetic, lever, pulley, engine, motor, generator, balance, archimedes, rheostat, electromagnet };
 
-  function mount(stage, kind, fallback) {
-    const canvas = document.createElement('canvas');
+  function mount(stage, kind, fallback, options = {}) {
+    const canvas = stage.ownerDocument.createElement('canvas');
+    const aspect = options.aspect || WIDTH / HEIGHT;
+    const draw = options.draw || scenes[kind];
     let renderer;
     try {
       renderer = createRenderer(canvas);
@@ -1041,8 +1068,8 @@
       if (!data) return;
       const viewport = stage.getBoundingClientRect();
       if (!viewport.width || !viewport.height) return;
-      const width = Math.min(viewport.width, viewport.height * WIDTH / HEIGHT);
-      const height = width * HEIGHT / WIDTH;
+      const width = Math.min(viewport.width, viewport.height * aspect);
+      const height = width / aspect;
       canvas.style.width = width + 'px';
       canvas.style.height = height + 'px';
       const container = parent.getBoundingClientRect();
@@ -1056,10 +1083,10 @@
       }
       renderer.clear();
       const bench = new Bench(renderer);
-      scenes[kind](bench, data);
-      stage.innerHTML = bench.labels.join('');
+      draw(bench, data);
+      if (!options.draw) stage.innerHTML = bench.labels.join('');
     }
-    const observer = new ResizeObserver(render);
+    const observer = new stage.ownerDocument.defaultView.ResizeObserver(render);
     observer.observe(stage);
     canvas.addEventListener('webglcontextlost', () => {
       observer.disconnect();
@@ -1072,5 +1099,10 @@
     };
   }
 
-  window.solidLab = { mount };
+  window.solidLab = {
+    mount,
+    dimensions: Object.freeze({ width: WIDTH, height: HEIGHT, floor: FLOOR, sin: SIN, cos: COS }),
+    material: color,
+    parts: Object.freeze({ steel, aluminum, iron, rubber, brass, gold, oak, walnut, blue, cream, glass, water, copper, faceAxis })
+  };
 })();

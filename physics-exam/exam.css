@@ -79,3 +79,7 @@ html:fullscreen .projection-page .top {
     font-size: .83rem;
   }
 }
+
+.sound-bench { display:grid; grid-template-columns:minmax(135px,1fr) minmax(0,3fr); align-items:center; gap:10px; }
+.sound-bench:has(.sound-speaker[hidden]) { display:block; }
+@media(max-width:620px){.sound-bench{grid-template-columns:1fr}.sound-speaker{width:min(100%,240px);margin-inline:auto}}

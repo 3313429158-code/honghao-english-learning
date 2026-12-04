@@ -1,3 +1,4 @@
+import {mountView} from "./apparatus-views.js?v=1";
 import {node,action,select,range,numberField,station,figure,colors as C,line,text,dot,arrow,table} from "./ui.js";
 
 
@@ -134,6 +135,7 @@ export function pinhole(parent){
   const toggle=action("隐藏光路",()=>{rays=!rays;toggle.textContent=rays?"隐藏光路":"显示光路";draw();});
   p.controls.append(u.wrap,v.wrap,diameter.wrap);
   p.box.append(f.wrap);
+  let hardware=mountView(f.canvas,"pinhole",740,313,()=>{hardware=null;draw();});
   p.tools.append(toggle,action("观察屏上像",()=>{
     p.status.textContent="当前白屏上的像倒立，模拟像高 "+(5*v.input.valueAsNumber/u.input.valueAsNumber).toFixed(1)+" cm。比较移动白屏前后的记录。";
   },"primary"));
@@ -142,8 +144,11 @@ export function pinhole(parent){
     const a=u.input.valueAsNumber,b=v.input.valueAsNumber,d=diameter.input.valueAsNumber;
     f.clear();const c=f.picture,px=362,py=158,x1=px-a*8,x2=px+b*8,h=42,h2=h*b/a;
     line(c,53,py,685,py,C.muted,1,[6,5]);
-    line(c,px,37,px,py-d*2.2,C.white,8);line(c,px,py+d*2.2,px,280,C.white,8);
-    c.fillStyle="#f1ecdc";c.fillRect(x2-9,py-108,18,216);
+    if(hardware)hardware({objectX:x1,holeX:px,screenX:x2,axis:py,diameter:d});
+    else{
+      line(c,px,37,px,py-d*2.2,C.white,8);line(c,px,py+d*2.2,px,280,C.white,8);
+      c.fillStyle="#f1ecdc";c.fillRect(x2-9,py-108,18,216);
+    }
     arrow(c,x1,py+h,x1,py-h,C.gold,4);
     if(rays){
       arrow(c,x1,py-h,px,py,C.cyan,2);
@@ -163,9 +168,13 @@ export function sound(parent){
   const frequency=range("波形乙的频率",100,500,50,300,draw," Hz");
   const loudness=range("波形乙的振幅",1,8,1,5,draw," 格");
   const tone=select("波形乙音色",[["sine","正弦"],["triangle","三角波"],["square","方波"]],"sine",draw);
-  let audio;
+  let audio, speakerFrame=0;
+  const layout=node("div","sound-bench"),device=node("div","scene sound-speaker"),surface=node("canvas");
+  surface.width=250;surface.height=280;surface.setAttribute("aria-label","播放示音的扬声器");
+  device.append(surface);layout.append(device,fig.wrap);p.box.append(layout);
+  const speakerView=mountView(surface,"speaker",250,280,()=>device.hidden=true);
+  if(speakerView)speakerView({movement:0});else device.hidden=true;
   p.controls.append(frequency.wrap,loudness.wrap,tone.wrap);
-  p.box.append(fig.wrap);
   p.tools.append(action("听甲",()=>listen(200,.075,"sine")),action("听乙",()=>listen(frequency.input.valueAsNumber,loudness.input.valueAsNumber*.018,tone.input.value),"primary"));
   p.finish();draw();
   async function listen(freq,volume,type){
@@ -177,6 +186,16 @@ export function sound(parent){
       gain.gain.linearRampToValueAtTime(volume,time+.03);
       gain.gain.linearRampToValueAtTime(0,time+.62);
       oscillation.connect(gain).connect(audio.destination);oscillation.start();oscillation.stop(time+.65);
+      if(speakerView&&!matchMedia("(prefers-reduced-motion: reduce)").matches){
+        cancelAnimationFrame(speakerFrame);
+        const start=performance.now();
+        const pulse=now=>{
+          const dt=now-start,p=Math.min(1,dt/650);
+          speakerView({movement:Math.sin(dt*.045)*volume*55*(1-p)});
+          if(p<1)speakerFrame=requestAnimationFrame(pulse);
+        };
+        speakerFrame=requestAnimationFrame(pulse);
+      }
     }catch{p.status.textContent="这台设备暂时不能播放示音，可以继续观察图上的波形。";}
   }
   function draw(){
@@ -212,6 +231,7 @@ export function flow(parent){
   let shown=[],animation=0;
   const reduce=matchMedia("(prefers-reduced-motion: reduce)");
   p.controls.append(flowInput.wrap,tube.wrap,neck.wrap,liquid.wrap);p.box.append(fig.wrap,logs.wrap);
+  let hardware=mountView(fig.canvas,"flow",740,340,()=>{hardware=null;draw(0);});
   p.tools.append(action("读取两个测压管",()=>{
     const {q,a1,a2,rho,wide,narrow,h1,h2,delta}=values();
     const row=[q,a1,a2,rho,...[wide,narrow,h1,h2,delta].map(x=>Number(x.toFixed(2)))];
@@ -234,20 +254,22 @@ export function flow(parent){
     }
   }
   function draw(now){
-    const {q,a1,a2,wide,narrow,h1,h2}=values();
+    const {q,a1,a2,rho,wide,narrow,h1,h2}=values();
     const c=fig.picture;fig.clear();
     const thin=13+a2/3,thick=13+a1/3,center=248;
-    c.beginPath();c.moveTo(65,center-thick);c.lineTo(281,center-thick);c.lineTo(342,center-thin);
-    c.lineTo(655,center-thin);c.lineTo(655,center+thin);c.lineTo(342,center+thin);
-    c.lineTo(281,center+thick);c.lineTo(65,center+thick);c.closePath();
-    c.strokeStyle=C.white;c.lineWidth=2.5;c.fillStyle="#226c88";c.fill();c.stroke();
-    for(const [x,h,label] of [[181,h1,"宽段"],[501,h2,"窄段"]]){
-      line(c,x-11,62,x-11,center,C.white,2);
-      line(c,x+11,62,x+11,center,C.white,2);
-      c.fillStyle="#5ab9d3";c.fillRect(x-10,center-h*3,20,h*3);
-      line(c,x-11,center-h*3,x+11,center-h*3,C.cyan,2);
-      text(c,label+"测压管",x,44,C.white,18);
+    if(hardware)hardware({thin,thick,levels:[[181,h1],[501,h2]],fluidDensity:rho});
+    else{
+      c.beginPath();c.moveTo(65,center-thick);c.lineTo(281,center-thick);c.lineTo(342,center-thin);
+      c.lineTo(655,center-thin);c.lineTo(655,center+thin);c.lineTo(342,center+thin);
+      c.lineTo(281,center+thick);c.lineTo(65,center+thick);c.closePath();
+      c.strokeStyle=C.white;c.lineWidth=2.5;c.fillStyle="#226c88";c.fill();c.stroke();
+      for(const [x,h] of [[181,h1],[501,h2]]){
+        line(c,x-11,62,x-11,center,C.white,2);line(c,x+11,62,x+11,center,C.white,2);
+        c.fillStyle="#5ab9d3";c.fillRect(x-10,center-h*3,20,h*3);
+        line(c,x-11,center-h*3,x+11,center-h*3,C.cyan,2);
+      }
     }
+    text(c,"宽段测压管",181,44,C.white,18);text(c,"窄段测压管",501,44,C.white,18);
     if(q>0){
       for(const [x0,w,s] of [[75,200,wide],[347,300,narrow]]){
         for(let i=0;i<5;i++){
