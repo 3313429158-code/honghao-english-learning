@@ -423,6 +423,20 @@ function addChapterSections() {
     links.append(button);
   }
   card.insertBefore(links,practice);
+  const code = String(book + 1) + String(chapter + 1);
+  if (code === '21' || code === '44') {
+    const topic = element('section', '', 'practice-example');
+    topic.append(
+      element('h3', '平方差公式专项'),
+      element('p', code === '21'
+        ? '七年级下册第 3 节《乘法公式》，课本第 18–19 页。练和乘差、速算和混合运算。'
+        : '八年级下册第 3 节《公式法》，课本第 118 页。练先提公因式，再用平方差分解。')
+    );
+    const practiceLink = element('a', '开始练习 · 22 题', 'exam-tag primary');
+    practiceLink.href = 'honghao-square-difference.html';
+    topic.append(practiceLink);
+    card.insertBefore(topic, practice);
+  }
   card.insertBefore(exam,practice);
 }
 
@@ -665,4 +679,7 @@ const openArchiveQuestion = renderArchive();
 renderScoreRoute();
 render();
 if (location.hash === '#score-route') selectView('route');
+else if (location.hash === '#chapter-21' || location.hash === '#chapter-44') {
+  goToChapter(location.hash.slice('#chapter-'.length));
+}
 </script></html>

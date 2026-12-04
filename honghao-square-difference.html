@@ -1,0 +1,559 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="宏浩的平方差公式课堂练习。22 道题，分步讲解、错题重练和课堂笔记。">
+<title>平方差公式 · 宏浩数学课堂</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper: #f2f6f1; --white: #fff; --ink: #172f25; --sub: #4d6258;
+  --forest: #15452f; --dark: #113124; --lime: #d7f396; --line: #d7e2d9;
+  --pale: #eaf3e8; --red: #943e37; --blush: #f9e9e5;
+  --radius: 16px; --width: 1200px;
+}
+* { box-sizing: border-box; }
+html { scroll-padding-top: 24px; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.6 "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif; }
+body:has(dialog[open]) { overflow: hidden; }
+a { color: var(--forest); text-underline-offset: .2em; }
+button, textarea { font: inherit; }
+button { color: inherit; cursor: pointer; }
+button:disabled { opacity: .48; cursor: default; }
+button, a, textarea, summary { -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid #397e4b; outline-offset: 3px; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+svg { flex: 0 0 auto; }
+.container { width: min(var(--width), calc(100% - 56px)); margin-inline: auto; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.skip { position: fixed; z-index: 4; left: 12px; top: 12px; background: white; padding: 9px 12px; transform: translateY(-160%); }
+.skip:focus { transform: none; }
+.header { border-bottom: 1px solid var(--line); background: #fbfdfa; }
+.header-content { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.brand { display: flex; align-items: center; gap: 11px; color: var(--ink); font-weight: 750; }
+.brand-icon { width: 37px; height: 37px; display: grid; place-items: center; border-radius: 11px; color: var(--lime); background: var(--forest); font: 25px/1 Georgia, serif; }
+.header-button { background: transparent; color: var(--forest); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; min-height: 44px; font-size: .9rem; font-weight: 650; }
+.header-button:hover { background: var(--pale); }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.header-actions a { display: inline-flex; align-items: center; text-decoration: none; }
+.book-location { color: #e0eddb; font-size: .88rem; margin-bottom: 12px; }
+.book-location a { color: inherit; }
+.textbook-links { margin-top: 10px; }
+.hero { margin-top: 24px; border-radius: 22px; background: var(--dark); color: #f5f9ef; display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; overflow: hidden; min-height: 252px; }
+.hero-copy { padding: 27px 40px 30px; }
+.hero h1 { font-size: clamp(2.15rem, 4vw, 3.25rem); line-height: 1.19; letter-spacing: .025em; margin-bottom: 7px; }
+.hero-formula { color: var(--lime); font-size: clamp(1.32rem, 2.3vw, 2.04rem); margin-bottom: 12px; white-space: nowrap; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.btn { min-height: 42px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--white); font-size: .9rem; font-weight: 700; }
+.btn:hover { background: var(--pale); border-color: #9fbaaa; }
+.btn-primary { background: var(--forest); color: white; border-color: var(--forest); }
+.btn-primary:hover { background: #1e5b3e; color: white; }
+.btn-lime { background: var(--lime); border-color: var(--lime); color: var(--dark); }
+.btn-lime:hover { background: #eaffb7; border-color: #eaffb7; }
+.btn-dark { color: white; background: transparent; border-color: #62806c; }
+.btn-dark:hover { background: #26523d; border-color: #9cb19d; }
+.btn-wrong { color: var(--red); border-color: #e4c2bb; }
+.btn-wrong:hover, .btn-wrong[aria-pressed="true"] { color: #75332d; background: var(--blush); border-color: #d49c90; }
+.btn-mastered[aria-pressed="true"] { background: var(--pale); border-color: #8bb498; color: var(--forest); }
+.hero-figure { position: relative; display: grid; place-items: center; min-height: 241px; margin: 0 12px 0 0; align-self: stretch; background-image: radial-gradient(#476655 1px, transparent 1px); background-size: 17px 17px; background-position: center; }
+.hero-geometry { position: relative; margin: 22px 14px 12px; width: 184px; height: 174px; }
+.square-diagram { width: 158px; height: 158px; position: relative; display: grid; grid-template: 70% 30% / 70% 30%; border: 2px solid var(--lime); }
+.square-diagram > .area { grid-row: 1 / 3; grid-column: 1 / 3; background: var(--lime); color: var(--dark); display: grid; place-items: center; padding: 0 23px 23px 0; font-size: 1.26rem; }
+.square-diagram > .void { grid-area: 2 / 2; z-index: 1; display: grid; place-items: center; color: #edf9dd; outline: 1px dashed var(--lime); background: var(--dark); }
+.dimension-top { position: absolute; top: -22px; left: 76px; color: var(--lime); }
+.dimension-side { position: absolute; top: 68px; left: -23px; color: var(--lime); }
+.diagram-caption { font-size: .82rem; position: absolute; bottom: 13px; right: 24px; color: #e0eddb; }
+.deck { display: grid; grid-template-columns: 301px minmax(0, 1fr); align-items: start; gap: 20px; margin: 22px 0 25px; }
+.sidebar, .worksheet { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); min-width: 0; }
+.sidebar { padding: 18px; }
+.side-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.side-heading h2 { font-size: 1.22rem; }
+#count { color: var(--sub); font-size: .88rem; }
+.tab-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 11px 0 14px; }
+.filter { flex: 0 0 auto; border-radius: 8px; padding: 5px 10px; min-height: 38px; border: 1px solid transparent; background: var(--pale); font-size: .87rem; font-weight: 650; }
+.filter:hover { border-color: #a7c5b0; }
+.filter[aria-pressed="true"] { background: var(--forest); color: white; }
+.numbers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.number { height: 40px; min-width: 0; border: 1px solid var(--line); background: white; border-radius: 8px; display: grid; place-items: center; font-size: .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.number:hover { border-color: #77a189; background: var(--pale); }
+.number[data-status="mastered"] { color: var(--forest); background: var(--pale); border-color: #a4c3ac; }
+.number[data-status="wrong"] { color: var(--red); background: var(--blush); border-color: #d8a79e; }
+.number[aria-current="true"] { background: var(--dark); color: white; border-color: var(--dark); outline: 2px solid #a3c6a8; outline-offset: 1px; }
+.legend { display: flex; gap: 13px; margin-top: 10px; color: var(--sub); font-size: .81rem; }
+.legend span { display: flex; align-items: center; gap: 5px; }
+.dot { width: 9px; height: 9px; border-radius: 3px; background: #b6d4ad; border: 1px solid #84aa82; }
+.dot-wrong { background: #f5d2c9; border-color: #c8877a; }
+.progress-box { margin-top: 17px; padding-top: 14px; border-top: 1px solid var(--line); }
+.progress-label { display: flex; align-items: baseline; justify-content: space-between; color: var(--sub); font-size: .86rem; }
+progress { display: block; height: 7px; appearance: none; width: 100%; border: 0; border-radius: 5px; background: var(--pale); overflow: hidden; margin: 8px 0 13px; }
+progress::-webkit-progress-bar { background: var(--pale); }
+progress::-webkit-progress-value { background: #579263; border-radius: 5px; }
+progress::-moz-progress-bar { background: #579263; }
+.progress-box .btn { width: 100%; }
+.worksheet { min-height: 466px; }
+.problem { padding: 21px 28px 18px; }
+.question-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; }
+.q-heading { min-width: 0; }
+.kicker { font-size: .83rem; font-weight: 750; color: var(--forest); margin-bottom: 3px; }
+.question-title { font-size: clamp(1.32rem, 2.33vw, 1.83rem); line-height: 1.38; overflow-wrap: anywhere; }
+.origin { color: var(--sub); font-size: .88rem; margin-top: 5px; overflow-wrap: anywhere; }
+.source { color: var(--sub); font-size: .86rem; flex-shrink: 0; position: relative; }
+.source summary { padding: 4px 0 8px 7px; cursor: pointer; font-weight: 650; }
+.source-links { position: absolute; top: 100%; right: 0; min-width: 125px; padding: 8px 12px; background: white; border: 1px solid var(--line); border-radius: 8px; z-index: 2; box-shadow: 0 6px 14px #18362614; }
+.source-links a { display: block; white-space: nowrap; padding: 5px 0; }
+.stem { margin-top: 18px; padding: 16px 18px; background: #f5f9f2; border-left: 4px solid #8ab66d; border-radius: 5px 10px 10px 5px; font-size: 1.08rem; line-height: 1.85; overflow-x: auto; }
+.stem math, .step-box math { font-size: 1.13em; white-space: nowrap; }
+.stem p+p, .step-box p+p { margin-top: 8px; }
+.stem ol { margin: 9px 0 0; padding-left: 1.5em; }
+.stem math[display="block"] { text-align: left; margin: 7px 0 2px; min-width: max-content; }
+.stage-controls { margin-top: 14px; }
+.step-toggle[aria-expanded="true"] { background: var(--pale); color: var(--forest); border-color: #a7c5ad; }
+.step-box { background: #fbfdf9; border: 1px solid var(--line); border-radius: 10px; margin-top: 10px; padding: 10px 13px; overflow-x: auto; }
+.step-box h3 { font-size: .88rem; color: var(--forest); margin-bottom: 2px; }
+.review-row { border-top: 1px solid var(--line); margin-top: 19px; padding-top: 13px; justify-content: space-between; }
+.lesson-nav { display: flex; gap: 7px; }
+.notes-wrap { border-top: 1px solid var(--line); padding: 0 28px 17px; }
+.notes { margin-top: 11px; }
+.notes summary { cursor: pointer; font-size: .91rem; font-weight: 700; width: fit-content; color: var(--forest); min-height: 36px; padding: 5px 0; }
+.notes textarea { border: 1px solid #abc0b1; border-radius: 9px; width: 100%; padding: 10px 12px; background: #fbfdf9; color: var(--ink); resize: vertical; min-height: 100px; }
+.note-line { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 3px; font-size: .83rem; color: var(--sub); }
+.text-button { background: none; border: 0; padding: 5px 0; min-height: 38px; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
+.empty { padding: 35px 28px; }
+.empty p { color: var(--sub); margin: 7px 0 13px; }
+.mobile-bank { display: none; }
+footer { padding: 0 0 24px; font-size: .84rem; color: var(--sub); }
+dialog { max-width: min(620px, calc(100% - 26px)); width: 100%; border: 1px solid var(--line); border-radius: 17px; padding: 20px; background: var(--white); color: var(--ink); }
+dialog::backdrop { background: #11291fde; }
+dialog h2 { font-size: 1.35rem; }
+.dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.formula-item { padding: 9px 12px; border-radius: 8px; background: #eef5eb; margin-bottom: 8px; }
+.formula-item math { font-size: 1.13em; }
+.diagram-fold summary { min-height: 43px; padding: 9px 0; color: var(--forest); font-weight: 700; cursor: pointer; }
+.visual-rows { display: grid; grid-template-columns: 1.1fr 1.5fr; align-items: end; gap: 20px; padding: 10px 9px; }
+.figure-box { display: grid; justify-items: center; font-size: .9rem; color: var(--forest); gap: 8px; }
+.small-proof { width: 100px; height: 100px; display: grid; grid-template: 70% 30% / 70% 30%; border: 1px solid #6d9865; }
+.small-proof span, .cut-piece span { background: var(--lime); }
+.small-proof span:nth-child(2), .small-proof span:nth-child(4), .cut-piece span:nth-child(2) { background: #a9c99f; }
+.small-proof span:nth-child(3) { background: white; outline: 1px dashed #6d9865; grid-area: 2 / 2; position: relative; }
+.cut-piece { display: grid; grid-template-columns: 100px 30px; width: 130px; height: 70px; border: 1px solid #6d9865; }
+.cut-piece span:nth-child(2) { border-left: 1px dashed #6d9865; }
+.toast { position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); z-index: 5; background: var(--dark); color: white; border-radius: 10px; padding: 8px 13px; font-size: .9rem; width: max-content; max-width: calc(100vw - 26px); }
+@media (max-width: 880px) {
+  .container { width: calc(100% - 32px); }
+  .deck { grid-template-columns: 254px minmax(0, 1fr); gap: 12px; }
+  .sidebar { padding: 13px; }
+  .problem { padding: 17px 18px; }
+  .notes-wrap { padding-inline: 18px; }
+  .hero-copy { padding-inline: 25px; }
+}
+@media (max-width: 680px) {
+  .header-content { min-height: 57px; gap: 8px; }
+  .header-actions { gap: 5px; }
+  .header-actions .header-button { font-size: .8rem; padding-inline: 7px; }
+  .brand { gap: 7px; font-size: .91rem; }
+  .brand-icon { width: 32px; height: 32px; }
+  .book-location { font-size: .8rem; }
+  .container { width: calc(100% - 24px); }
+  .hero { margin-top: 13px; grid-template-columns: minmax(0, 1fr) 110px; min-height: 0; border-radius: 16px; }
+  .hero-copy { padding: 17px 0 18px 15px; }
+  .hero h1 { font-size: clamp(1.68rem, 7vw, 2rem); }
+  .hero-formula { font-size: clamp(1.02rem, 4.4vw, 1.35rem); margin-bottom: 8px; }
+  .hero .btn { font-size: .82rem; padding-inline: 9px; min-height: 40px; }
+  .hero-figure { margin: 0 6px 0 0; min-height: 120px; }
+  .hero-geometry { width: 91px; height: 83px; margin: 12px 0 0 13px; }
+  .square-diagram { width: 75px; height: 75px; }
+  .square-diagram > .area { font-size: .79rem; padding: 0 9px 9px 0; }
+  .square-diagram > .void { font-size: .73rem; }
+  .dimension-top { left: 36px; top: -18px; font-size: .8rem; }
+  .dimension-side { left: -16px; top: 29px; font-size: .8rem; }
+  .diagram-caption { display: none; }
+  .deck { display: flex; flex-direction: column; margin-top: 12px; }
+  .sidebar, .worksheet { width: 100%; }
+  .sidebar { padding: 12px; }
+  .mobile-bank { display: inline-block; }
+  .sidebar[data-collapsed="true"] .side-expanded { display: none; }
+  .side-heading { align-items: center; }
+  .side-heading h2 { font-size: 1.05rem; }
+  #count { margin-right: auto; }
+  .numbers { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  .problem { padding: 14px; }
+  .notes-wrap { padding-inline: 14px; }
+  .stem { margin-top: 11px; padding: 12px; }
+  .review-row { align-items: flex-start; }
+  .source { font-size: .8rem; }
+}
+@media (max-width: 370px) {
+  .hero { grid-template-columns: minmax(0, 1fr) 85px; }
+  .hero-geometry { transform: scale(.81); margin-left: 0; }
+  .legend { gap: 8px; }
+}
+@media (hover: none) { .number, .filter, .btn { min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#problem">跳到当前题目</a>
+<header class="header">
+  <div class="container header-content">
+    <div class="brand"><span class="brand-icon" aria-hidden="true">±</span>宏浩数学课堂</div>
+    <nav class="header-actions" aria-label="工作台操作">
+      <a class="header-button" href="honghao-study-desk.html#math">返回工作台</a>
+      <button class="header-button" type="button" id="export">导出笔记</button>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <section class="hero" aria-labelledby="title">
+    <div class="hero-copy">
+      <h1 id="title">平方差公式</h1>
+      <p class="hero-formula"><math aria-label="a 加 b 乘 a 减 b 等于 a 的平方减 b 的平方"><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></math></p>
+      <p class="book-location"><a href="honghao-math-mindmap.html#chapter-21">北师大版七年级下册</a> · 第一章整式的乘除 · 1.3 乘法公式</p>
+      <div class="controls">
+        <button class="btn btn-lime" id="class-route" type="button">按课堂顺序</button>
+        <button class="btn btn-dark" type="button" id="formula">公式与图解</button>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <div class="hero-geometry" role="img" aria-label="从边长为 a 的正方形中剪去边长为 b 的小正方形，绿色部分的面积是 a 的平方减 b 的平方">
+        <span class="dimension-top" aria-hidden="true">a</span><span class="dimension-side" aria-hidden="true">a</span>
+        <div class="square-diagram" aria-hidden="true"><div class="area"><math><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></math></div><div class="void"><math><msup><mi>b</mi><mn>2</mn></msup></math></div></div>
+      </div>
+      <figcaption class="diagram-caption">大正方形减小正方形</figcaption>
+    </figure>
+  </section>
+
+  <div class="deck">
+    <aside class="sidebar" id="bank" data-collapsed="true" aria-labelledby="bank-title">
+      <div class="side-heading"><h2 id="bank-title">题目目录</h2><span id="count">共 22 题</span><button class="btn mobile-bank" id="bank-toggle" type="button" aria-controls="bank-options" aria-expanded="false">展开目录</button></div>
+      <div class="side-expanded" id="bank-options">
+        <div class="tab-grid" id="filters" role="group" aria-label="筛选题目"></div>
+        <nav class="numbers" id="numbers" aria-label="题号"></nav>
+        <div class="legend" aria-label="题号状态"><span><i class="dot"></i>已掌握</span><span><i class="dot dot-wrong"></i>待重练</span></div>
+        <div class="progress-box">
+          <div class="progress-label"><label for="progress">已掌握</label><span id="progress-label">0 / 22</span></div>
+          <progress id="progress" value="0" max="22"></progress>
+          <button id="retry" type="button" class="btn btn-wrong" disabled>重练错题 <span id="wrong-count">0</span></button>
+        </div>
+      </div>
+    </aside>
+    <section class="worksheet" aria-label="当前练习">
+      <div id="problem" class="problem">
+        <div class="question-head">
+          <div class="q-heading"><div class="kicker" id="kicker"></div><h2 class="question-title" id="question-title" tabindex="-1"></h2><p class="origin" id="origin"></p></div>
+          <details id="source" class="source"><summary>题目出处</summary><div class="source-links" id="links"></div></details>
+        </div>
+        <div class="stem" id="stem"></div>
+        <div class="controls stage-controls" id="stage-controls" role="group" aria-label="分步讲解"></div>
+        <div id="stages"></div>
+        <div class="controls review-row">
+          <div class="controls" role="group" aria-label="自评"><button class="btn btn-wrong" id="wrong" type="button" aria-pressed="false">标记错题</button><button class="btn btn-mastered" id="mastered" type="button" aria-pressed="false">记为已掌握</button></div>
+          <nav class="lesson-nav" aria-label="上一题或下一题"><button class="btn" id="prev" type="button">上一题</button><button class="btn btn-primary" id="next" type="button">下一题</button></nav>
+        </div>
+      </div>
+      <div class="notes-wrap" id="notes-wrap">
+        <details class="notes" id="notes"><summary>本题笔记 <span id="notes-tag"></span></summary>
+          <label for="note" class="sr-only">本题课堂笔记</label>
+          <textarea id="note" rows="3" placeholder="记下关键一步，或者写下刚才为什么做错。"></textarea>
+          <div class="note-line"><span id="notes-state">笔记保存在当前浏览器。</span><button id="export-note" class="text-button" type="button">导出课堂笔记</button></div>
+        </details>
+      </div>
+      <div class="empty" id="empty" hidden><h2 id="empty-title" tabindex="-1">错题已练完</h2><p>标记为错题的题目会出现在这里。</p><button class="btn btn-primary" id="all" type="button">返回全部题目</button></div>
+    </section>
+  </div>
+  <footer>按各题原卷题号标注出处。自评、进度与笔记保存在当前浏览器。</footer>
+</main>
+
+<dialog id="review" aria-labelledby="review-title">
+  <div class="dialog-head"><h2 id="review-title">公式与图解</h2><form method="dialog"><button class="btn" autofocus>关闭</button></form></div>
+  <div class="formula-item"><math><mo>(</mo><mi>a</mi><mo>+</mo><mi>b</mi><mo>)</mo><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></math><p>相同项的平方减相反项的平方。</p></div>
+  <div class="formula-item"><math><msup><mrow><mo>(</mo><mi>a</mi><mo>−</mo><mi>b</mi><mo>)</mo></mrow><mn>2</mn></msup><mo>=</mo><msup><mi>a</mi><mn>2</mn></msup><mo>−</mo><mn>2</mn><mi>a</mi><mi>b</mi><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup></math><p>同一个括号乘自己，中间项保留。</p></div>
+  <div class="controls textbook-links" aria-label="课本对应章节">
+    <a href="honghao-math-mindmap.html#chapter-21">七下《乘法公式》</a>
+    <a href="honghao-math-mindmap.html#chapter-44">八下《公式法》</a>
+  </div>
+  <details class="diagram-fold"><summary>展开面积割补图</summary>
+    <div class="visual-rows" role="img" aria-label="大正方形边长 a，挖去边长 b 的小正方形。沿小正方形上边延长线切开，旋转下方长条拼到上方，得到边长分别为 a 加 b 与 a 减 b 的长方形。">
+      <div class="figure-box"><div class="small-proof"><span></span><span></span><span></span><span></span></div><span>剪去边长 b 的小正方形</span></div>
+      <div class="figure-box"><div class="cut-piece"><span></span><span></span></div><span>移动长条，拼成长方形</span></div>
+    </div>
+    <p>当 a &gt; b &gt; 0 时，剪去小正方形后，剩余面积等于大正方形减小正方形。把下方长条旋转后拼到上方长方形旁，新的长和宽分别是 a + b 与 a − b。</p>
+  </details>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+const questions = [{"id": 1, "topic": "直接分解", "origin": "2022 深圳第 11 题", "group": "exam", "review": true, "sources": [["试卷和解析", "https://zy.21cnjy.com/12749399"], ["卷面下载入口", "https://jiangyoulaoshi.com/resources.html"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a^2-1<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>1<\/mn><annotation encoding=\"application/x-tex\">1<\/annotation><\/semantics><\/math>\n可以写成什么数的平方？<\/p>", "<p>把两项对照\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>A<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>B<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">A^2-B^2<\/annotation><\/semantics><\/math>。取\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A<\/mi><mo>=<\/mo><mi>a<\/mi><\/mrow><annotation encoding=\"application/x-tex\">A=a<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B<\/mi><mo>=<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">B=1<\/annotation><\/semantics><\/math>。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mn>1<\/mn><mn>2<\/mn><\/msup><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">a^2-1^2=(a-1)(a+1)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 2, "topic": "两种公式混合", "origin": "2023 深圳第 17 题", "group": "exam", "review": true, "sources": [["回忆版卷面", "https://img.gaokaozhitongche.com/resource/pdf/paper/202505/20250522044014_agBGUb.pdf"]], "stem": "<p>化简\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mfrac><mn>1<\/mn><mrow><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><\/mrow><\/mfrac><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>÷<\/mo><mfrac><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><\/mfrac><\/mrow><annotation encoding=\"application/x-tex\">\\left(\\frac1{x-1}+1\\right)\\div\\frac{x^2-1}{x^2-2x+1}<\/annotation><\/semantics><\/math>，再代入\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>=<\/mo><mn>3<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x=3<\/annotation><\/semantics><\/math>。分别写出除式分子和分母怎么分解。<\/p>", "steps": ["<p>先分解除式的分子和分母。它们分别是哪一种公式？<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">x^2-1=(x-1)(x+1)<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><mo>=<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">x^2-2x+1=(x-1)^2<\/annotation><\/semantics><\/math>。第一个因式分解用平方差，第二个用完全平方。原分母要求\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>≠<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x\\ne1<\/annotation><\/semantics><\/math>，除式还要求\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>≠<\/mo><mi>−<\/mi><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x\\ne-1<\/annotation><\/semantics><\/math>。<\/p>", "<p>先得括号内\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mfrac><mi>x<\/mi><mrow><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><\/mrow><\/mfrac><annotation encoding=\"application/x-tex\">\\frac{x}{x-1}<\/annotation><\/semantics><\/math>，再把除式写成\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mfrac><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mfrac><annotation encoding=\"application/x-tex\">\\frac{(x-1)(x+1)}{(x-1)^2}<\/annotation><\/semantics><\/math>。把除法改乘倒数后得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mfrac><mi>x<\/mi><mrow><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><\/mfrac><annotation encoding=\"application/x-tex\">\\frac{x}{x+1}<\/annotation><\/semantics><\/math>，其中\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>≠<\/mo><mi>−<\/mi><mn>1<\/mn><mo>,<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x\\ne-1,1<\/annotation><\/semantics><\/math>。代入\n3 得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mfrac><mn>3<\/mn><mn>4<\/mn><\/mfrac><annotation encoding=\"application/x-tex\">\\frac34<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 3, "topic": "通分后用平方差", "origin": "2025 深圳第 11 题", "group": "exam", "review": true, "sources": [["卷面与解析", "https://img.gaokaozhitongche.com/resource/pdf/paper/202507/20250701063517_Peuwhs.pdf"]], "stem": "<p>化简\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac displaystyle=\"true\"><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mrow><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><\/mfrac><mo>−<\/mo><mfrac displaystyle=\"true\"><mn>1<\/mn><mrow><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><\/mfrac><\/mrow><annotation encoding=\"application/x-tex\">\\dfrac{a^2}{a+1}-\\dfrac1{a+1}<\/annotation><\/semantics><\/math>，写出原式的取值限制。<\/p>", "steps": ["<p>两个分式的分母相同。它们相减后，分子是什么？<\/p>", "<p>分母保留\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a+1<\/annotation><\/semantics><\/math>，分子合成\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a^2-1<\/annotation><\/semantics><\/math>。把分子写成两个因式，再看有没有能与分母约掉的因式。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><mrow><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><mrow><mi>a<\/mi><mo>+<\/mo><mn>1<\/mn><\/mrow><\/mfrac><mo>=<\/mo><mi>a<\/mi><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">\\frac{a^2-1}{a+1}=\\frac{(a-1)(a+1)}{a+1}=a-1<\/annotation><\/semantics><\/math>，且\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>≠<\/mo><mi>−<\/mi><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a\\ne-1<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 4, "topic": "先提公因式", "origin": "2024 北京第 10 题", "group": "exam", "review": false, "sources": [["真题卷面", "https://cdn.xschu.com/17319115440062024%E5%8C%97%E4%BA%AC%E4%B8%AD%E8%80%83%E7%9C%9F%E9%A2%98%E6%95%B0%E5%AD%A6.pdf#page=3"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>3<\/mn><\/msup><mo>−<\/mo><mn>25<\/mn><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">x^3-25x<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>这两项都有\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x<\/mi><annotation encoding=\"application/x-tex\">x<\/annotation><\/semantics><\/math>。先把它提出来。<\/p>", "<p>提取\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x<\/mi><annotation encoding=\"application/x-tex\">x<\/annotation><\/semantics><\/math>\n后，括号里剩\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>25<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2-25<\/annotation><\/semantics><\/math>。把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>25<\/mn><annotation encoding=\"application/x-tex\">25<\/annotation><\/semantics><\/math>\n写成\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mn>5<\/mn><mn>2<\/mn><\/msup><annotation encoding=\"application/x-tex\">5^2<\/annotation><\/semantics><\/math>，继续用平方差。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>3<\/mn><\/msup><mo>−<\/mo><mn>25<\/mn><mi>x<\/mi><mo>=<\/mo><mi>x<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>25<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>x<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>5<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>5<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">x^3-25x=x(x^2-25)=x(x-5)(x+5)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 5, "topic": "先提系数", "origin": "2025 北京第 10 题", "group": "exam", "review": false, "sources": [["真题卷面", "https://cdn.xschu.com/zixunzhan/17549625630572025%E5%8C%97%E4%BA%AC%E4%B8%AD%E8%80%83%E7%9C%9F%E9%A2%98%E6%95%B0%E5%AD%A6%EF%BC%88%E6%9C%89%E7%AD%94%E6%A1%88%EF%BC%89.pdf"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7<\/mn><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>28<\/mn><\/mrow><annotation encoding=\"application/x-tex\">7m^2-28<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>先看\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>7<\/mn><annotation encoding=\"application/x-tex\">7<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>28<\/mn><annotation encoding=\"application/x-tex\">28<\/annotation><\/semantics><\/math>\n的公因数。<\/p>", "<p>提出系数\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>7<\/mn><annotation encoding=\"application/x-tex\">7<\/annotation><\/semantics><\/math>，余下\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mo>=<\/mo><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mn>2<\/mn><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">m^2-4=m^2-2^2<\/annotation><\/semantics><\/math>。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7<\/mn><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>28<\/mn><mo>=<\/mo><mn>7<\/mn><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>7<\/mn><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>m<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>m<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">7m^2-28=7(m^2-4)=7(m-2)(m+2)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 6, "topic": "直接分解", "origin": "2025 苏州第 9 题", "group": "exam", "review": false, "sources": [["卷面与解析", "https://kaosj.com/papers/2025/07/2025-zhongkao-math-jiangsu-suzhou-0a8190a83c-paper/"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>9<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2-9<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>9<\/mn><annotation encoding=\"application/x-tex\">9<\/annotation><\/semantics><\/math>\n改写成一个平方。<\/p>", "<p>取\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>A<\/mi><mo>=<\/mo><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">A=x<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>B<\/mi><mo>=<\/mo><mn>3<\/mn><\/mrow><annotation encoding=\"application/x-tex\">B=3<\/annotation><\/semantics><\/math>，根据\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>A<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>B<\/mi><mn>2<\/mn><\/msup><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>A<\/mi><mo>−<\/mo><mi>B<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>A<\/mi><mo>+<\/mo><mi>B<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">A^2-B^2=(A-B)(A+B)<\/annotation><\/semantics><\/math>\n写两个括号。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>9<\/mn><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>3<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>3<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">x^2-9=(x-3)(x+3)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 7, "topic": "平方差混合整式乘法", "origin": "2025 湖南第 20 题", "group": "exam", "review": false, "sources": [["卷面与答案", "https://zy.21cnjy.com/23272446"]], "stem": "<p>先化简\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>+<\/mo><mi>x<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>1<\/mn><mo>−<\/mo><mi>x<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(x+2)(x-2)+x(1-x)<\/annotation><\/semantics><\/math>，再代入\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>=<\/mo><mn>6<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x=6<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>先算\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(x+2)(x-2)<\/annotation><\/semantics><\/math>，再用分配律处理第二项。<\/p>", "<p>第一部分的二次项是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>x<\/mi><mn>2<\/mn><\/msup><annotation encoding=\"application/x-tex\">x^2<\/annotation><\/semantics><\/math>，第二部分的二次项是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><msup><mi>x<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">-x^2<\/annotation><\/semantics><\/math>。把两部分合并后再代入。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(x+2)(x-2)=x^2-4<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>1<\/mn><mo>−<\/mo><mi>x<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>x<\/mi><mo>−<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">x(1-x)=x-x^2<\/annotation><\/semantics><\/math>。合并得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>−<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x-4<\/annotation><\/semantics><\/math>，代入\n6 得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>2<\/mn><annotation encoding=\"application/x-tex\">2<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 8, "topic": "区分乘积与平方", "origin": "2021 南充第 17 题", "group": "exam", "review": false, "sources": [["原卷第 3 页", "https://file.xdf.cn/uploads/210618/1008_210618141939pzJo1iRV1EWpn9Cq.pdf#page=3"]], "stem": "<p>先化简\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>−<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>−<\/mo><mn>3<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">(2x+1)(2x-1)-(2x-3)^2<\/annotation><\/semantics><\/math>，再代入\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>=<\/mo><mi>−<\/mi><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x=-1<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>左边是两个不同括号相乘。右边是同一个括号平方。<\/p>", "<p>左边得到\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">4x^2-1<\/annotation><\/semantics><\/math>，右边展开得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>12<\/mn><mi>x<\/mi><mo>+<\/mo><mn>9<\/mn><\/mrow><annotation encoding=\"application/x-tex\">4x^2-12x+9<\/annotation><\/semantics><\/math>。把整个右边保留在括号里再做减法。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><mo>−<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>12<\/mn><mi>x<\/mi><mo>+<\/mo><mn>9<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>12<\/mn><mi>x<\/mi><mo>−<\/mo><mn>10<\/mn><\/mrow><annotation encoding=\"application/x-tex\">4x^2-1-(4x^2-12x+9)=12x-10<\/annotation><\/semantics><\/math>，代入\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">-1<\/annotation><\/semantics><\/math>\n得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mn>22<\/mn><\/mrow><annotation encoding=\"application/x-tex\">-22<\/annotation><\/semantics><\/math>。去掉第二组括号时，每一项都乘\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">-1<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 9, "topic": "填空题第 1 题", "origin": "2023 深圳中考模拟卷", "group": "mock", "review": false, "sources": [["公开模拟卷", "https://kmath.cn/math/Papername.aspx?paperid=349"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>8<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2a^2-8<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>先提出两项的公因数\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>2<\/mn><annotation encoding=\"application/x-tex\">2<\/annotation><\/semantics><\/math>。<\/p>", "<p>检查提出\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>2<\/mn><annotation encoding=\"application/x-tex\">2<\/annotation><\/semantics><\/math>\n后剩下的两项。用\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4<\/mn><mo>=<\/mo><msup><mn>2<\/mn><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">4=2^2<\/annotation><\/semantics><\/math>\n写成平方差。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>2<\/mn><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">2(a^2-4)=2(a-2)(a+2)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 10, "topic": "提公因式再分解", "origin": "2025 深圳宝安实验学校三模第 9 题", "group": "mock", "review": false, "sources": [["公开卷面", "https://www.scribd.com/document/1033661152/2025%E5%B9%B4%E5%B9%BF%E4%B8%9C%E7%9C%81%E6%B7%B1%E5%9C%B3%E5%B8%82%E5%AE%9D%E5%AE%89%E5%AE%9E%E9%AA%8C%E5%AD%A6%E6%A0%A1%E4%B8%AD%E8%80%83%E6%95%B0%E5%AD%A6%E4%B8%89%E6%A8%A1%E8%AF%95%E5%8D%B7"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>3<\/mn><\/msup><mo>−<\/mo><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">x^3-x<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>先从\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>x<\/mi><mn>3<\/mn><\/msup><annotation encoding=\"application/x-tex\">x^3<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x<\/mi><annotation encoding=\"application/x-tex\">x<\/annotation><\/semantics><\/math>\n中提出\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>x<\/mi><annotation encoding=\"application/x-tex\">x<\/annotation><\/semantics><\/math>。<\/p>", "<p>括号内是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2-1<\/annotation><\/semantics><\/math>，还可以继续分解。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>x<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">x(x^2-1)=x(x-1)(x+1)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 11, "topic": "提取两个整体", "origin": "2025 深圳中考模拟训练卷（一）第 10 题", "group": "mock", "review": false, "sources": [["模拟卷", "https://www.jyeoo.com/pp/c8237875-bc93-41e0-b432-ba6d9f1563c0"]], "stem": "<p>将\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>+<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">(a-b)^2(a+b)+(a-b)(a+b)^2<\/annotation><\/semantics><\/math>\n写成\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>▫<\/mi><mspace width=\"0.167em\"><\/mspace><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">\\square\\,(a-b)(a+b)<\/annotation><\/semantics><\/math>\n的形式，求方框内的因式。再写出完整结果。<\/p>", "steps": ["<p>两项里都能找到\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a-b<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a+b<\/annotation><\/semantics><\/math>。<\/p>", "<p>每一项都除去公因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(a-b)(a+b)<\/annotation><\/semantics><\/math>，第一项余\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a-b<\/annotation><\/semantics><\/math>，第二项余\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a+b<\/annotation><\/semantics><\/math>。<\/p>", "<p>提出\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(a-b)(a+b)<\/annotation><\/semantics><\/math>，余下\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>+<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>2<\/mn><mi>a<\/mi><\/mrow><annotation encoding=\"application/x-tex\">(a-b)+(a+b)=2a<\/annotation><\/semantics><\/math>。完整结果为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">2a(a-b)(a+b)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 12, "topic": "三次式分解", "origin": "2026 深圳中学集团一模第 9 题", "group": "mock", "review": false, "sources": [["一模扫描卷", "https://zy.21cnjy.com/25411440"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>m<\/mi><mn>3<\/mn><\/msup><mo>−<\/mo><mi>m<\/mi><msup><mi>n<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">m^3-mn^2<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>两项先提什么公因式？<\/p>", "<p>提出\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>m<\/mi><annotation encoding=\"application/x-tex\">m<\/annotation><\/semantics><\/math>\n后余\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>n<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">m^2-n^2<\/annotation><\/semantics><\/math>。这里两个平方中的底数分别是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>m<\/mi><annotation encoding=\"application/x-tex\">m<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>n<\/mi><annotation encoding=\"application/x-tex\">n<\/annotation><\/semantics><\/math>。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>n<\/mi><mn>2<\/mn><\/msup><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>m<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>m<\/mi><mo>−<\/mo><mi>n<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>m<\/mi><mo>+<\/mo><mi>n<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">m(m^2-n^2)=m(m-n)(m+n)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 13, "topic": "整体负号", "origin": "2026 深圳南山二外海德学校一模第 3 题 D 项", "group": "mock", "review": true, "sources": [["一模卷", "https://www.chujuan.cn/paper/view-6248546.shtml"]], "stem": "<p>判断\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>−<\/mi><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>−<\/mi><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(x+2)(-x-2)=-x^2-4<\/annotation><\/semantics><\/math>\n是否恒成立，并写出计算过程。<\/p>", "steps": ["<p>把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><\/mrow><annotation encoding=\"application/x-tex\">-x-2<\/annotation><\/semantics><\/math>\n整体提出一个负号。看看剩下的两个括号。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo>=<\/mo><mi>−<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">-x-2=-(x+2)<\/annotation><\/semantics><\/math>。于是原式有一个外面的负号，里面是同一个括号乘自己。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>−<\/mi><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>−<\/mi><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>=<\/mo><mi>−<\/mi><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mi>x<\/mi><mo>−<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(x+2)(-x-2)=-(x+2)^2=-x^2-4x-4<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 14, "topic": "字母公因式", "origin": "2025 北京大兴一模第 9 题", "group": "mock", "review": false, "sources": [["一模原卷与答案", "https://cdn.xschu.com/zixunzhan/17458930287552025%E5%8C%97%E4%BA%AC%E5%A4%A7%E5%85%B4%E5%88%9D%E4%B8%89%E4%B8%80%E6%A8%A1%E6%95%B0%E5%AD%A6%E7%AD%94%E6%A1%88.pdf#page=2"]], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mi>a<\/mi><\/mrow><annotation encoding=\"application/x-tex\">ax^2-a<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>两项都含有\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>a<\/mi><annotation encoding=\"application/x-tex\">a<\/annotation><\/semantics><\/math>。<\/p>", "<p>提出\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>a<\/mi><annotation encoding=\"application/x-tex\">a<\/annotation><\/semantics><\/math>\n后是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2-1<\/annotation><\/semantics><\/math>。用平方差把括号继续分开。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">a(x^2-1)=a(x-1)(x+1)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 15, "topic": "分式与整体代入", "origin": "2025 东莞东华初级中学三模第 16 题", "group": "mock", "review": false, "sources": [["三模卷第 16 题", "https://www.chujuan.cn/paper/view-5647646.shtml"]], "stem": "<p>设\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>3<\/mn><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><mo>=<\/mo><mn>0<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a^2+3a+2=0<\/annotation><\/semantics><\/math>。先化简并写出取值限制，再求下式的值。<\/p><p><math display=\"block\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mfrac><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><\/mrow><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><\/mrow><\/mfrac><mo>−<\/mo><mfrac><mn>1<\/mn><mrow><mn>2<\/mn><mo>−<\/mo><mi>a<\/mi><\/mrow><\/mfrac><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>÷<\/mo><mfrac><mn>2<\/mn><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>2<\/mn><mi>a<\/mi><\/mrow><\/mfrac><\/mrow><annotation encoding=\"application/x-tex\">\n\\left(\\frac{a^2-4}{a^2-4a+4}-\\frac1{2-a}\\right)\\div\\frac2{a^2-2a}\n<\/annotation><\/semantics><\/math><\/p>", "steps": ["<p>把四处多项式分别化成因式，先检查取值限制。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">a^2-4=(a-2)(a+2)<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><mo>=<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">a^2-4a+4=(a-2)^2<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mo>−<\/mo><mi>a<\/mi><mo>=<\/mo><mi>−<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">2-a=-(a-2)<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>2<\/mn><mi>a<\/mi><mo>=<\/mo><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">a^2-2a=a(a-2)<\/annotation><\/semantics><\/math>。最后把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>3<\/mn><mi>a<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a^2+3a<\/annotation><\/semantics><\/math>\n当成一个整体代入。<\/p>", "<p>原式要求\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>≠<\/mo><mn>0<\/mn><mo>,<\/mo><mn>2<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a\\ne0,2<\/annotation><\/semantics><\/math>。括号内化为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mfrac><mrow><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><\/mrow><mrow><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><\/mrow><\/mfrac><mo>+<\/mo><mfrac><mn>1<\/mn><mrow><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><\/mrow><\/mfrac><mo>=<\/mo><mfrac><mrow><mi>a<\/mi><mo>+<\/mo><mn>3<\/mn><\/mrow><mrow><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><\/mrow><\/mfrac><\/mrow><annotation encoding=\"application/x-tex\">\\frac{a+2}{a-2}+\\frac1{a-2}=\\frac{a+3}{a-2}<\/annotation><\/semantics><\/math>。乘倒数\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mfrac><mrow><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><mn>2<\/mn><\/mfrac><annotation encoding=\"application/x-tex\">\\frac{a(a-2)}2<\/annotation><\/semantics><\/math>\n得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mfrac><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>3<\/mn><mi>a<\/mi><\/mrow><mn>2<\/mn><\/mfrac><annotation encoding=\"application/x-tex\">\\frac{a^2+3a}{2}<\/annotation><\/semantics><\/math>。题设给\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>3<\/mn><mi>a<\/mi><mo>=<\/mo><mi>−<\/mi><mn>2<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a^2+3a=-2<\/annotation><\/semantics><\/math>，所以原式为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">-1<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 16, "topic": "混合运算", "origin": "2026 福田石厦学校七下期中第 15 题", "group": "school", "review": true, "sources": [["期中卷", "https://www.chujuan.cn/paper/view-6620294.shtml"]], "stem": "<p>化简\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo minsize=\"1.2\" maxsize=\"1.2\" stretchy=\"false\" form=\"prefix\">[<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>3<\/mn><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>−<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>−<\/mo><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>−<\/mo><mn>10<\/mn><msup><mi>y<\/mi><mn>2<\/mn><\/msup><mo minsize=\"1.2\" maxsize=\"1.2\" stretchy=\"false\" form=\"postfix\">]<\/mo><mo>÷<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>x<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">\\big[(x+3y)^2-(2x+y)(2x-y)-10y^2\\big]\\div(3x)<\/annotation><\/semantics><\/math>，再代入\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>=<\/mo><mi>−<\/mi><mn>1<\/mn><mo>,<\/mo><mi>y<\/mi><mo>=<\/mo><mfrac><mn>1<\/mn><mn>2<\/mn><\/mfrac><\/mrow><annotation encoding=\"application/x-tex\">x=-1,y=\\frac12<\/annotation><\/semantics><\/math>。先分别判断两个乘法该用哪条公式。<\/p>", "steps": ["<p>第一组用完全平方，第二组用平方差。减号后面先留括号。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>3<\/mn><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>=<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>6<\/mn><mi>x<\/mi><mi>y<\/mi><mo>+<\/mo><mn>9<\/mn><msup><mi>y<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">(x+3y)^2=x^2+6xy+9y^2<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>−<\/mo><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>y<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">(2x+y)(2x-y)=4x^2-y^2<\/annotation><\/semantics><\/math>。把它们放回分子，按\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>,<\/mo><mi>x<\/mi><mi>y<\/mi><mo>,<\/mo><msup><mi>y<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">x^2,xy,y^2<\/annotation><\/semantics><\/math>\n分组。<\/p>", "<p>分子\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>6<\/mn><mi>x<\/mi><mi>y<\/mi><mo>+<\/mo><mn>9<\/mn><msup><mi>y<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>y<\/mi><mn>2<\/mn><\/msup><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>−<\/mo><mn>10<\/mn><msup><mi>y<\/mi><mn>2<\/mn><\/msup><mo>=<\/mo><mi>−<\/mi><mn>3<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>6<\/mn><mi>x<\/mi><mi>y<\/mi><\/mrow><annotation encoding=\"application/x-tex\">=x^2+6xy+9y^2-(4x^2-y^2)-10y^2=-3x^2+6xy<\/annotation><\/semantics><\/math>。除以\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3<\/mn><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">3x<\/annotation><\/semantics><\/math>\n后得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mi>y<\/mi><\/mrow><annotation encoding=\"application/x-tex\">-x+2y<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>≠<\/mo><mn>0<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x\\ne0<\/annotation><\/semantics><\/math>。代值得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>2<\/mn><annotation encoding=\"application/x-tex\">2<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 17, "topic": "分组再套公式", "origin": "福田红岭教育集团园岭中学八下阶段检测第 19 题", "group": "school", "review": false, "sources": [["阶段检测第 19 题", "https://www.chujuan.cn/paper/view-6281312.shtml"]], "stem": "<p>题中示范先把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>2<\/mn><mi>x<\/mi><mi>y<\/mi><mo>+<\/mo><msup><mi>y<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>16<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2-2xy+y^2-16<\/annotation><\/semantics><\/math>\n改写成\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mi>y<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mn>4<\/mn><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">(x-y)^2-4^2<\/annotation><\/semantics><\/math>，再用平方差分解。仿照这个方法完成两问。<\/p><ol type=\"1\"><li>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9<\/mn><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>4<\/mn><msup><mi>b<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>25<\/mn><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>n<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>12<\/mn><mi>a<\/mi><mi>b<\/mi><mo>+<\/mo><mn>10<\/mn><mi>m<\/mi><mi>n<\/mi><\/mrow><annotation encoding=\"application/x-tex\">9a^2+4b^2-25m^2-n^2+12ab+10mn<\/annotation><\/semantics><\/math>。<\/li><li>三角形三边为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>,<\/mo><mi>b<\/mi><mo>,<\/mo><mi>c<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a,b,c<\/annotation><\/semantics><\/math>，且\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><msup><mi>b<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><msup><mi>c<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>2<\/mn><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>b<\/mi><mo>+<\/mo><mi>c<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>0<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2a^2+b^2+c^2-2a(b+c)=0<\/annotation><\/semantics><\/math>。判断三角形的形状并说明理由。<\/li><\/ol>", "steps": ["<p>第 1 问按\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>,<\/mo><mi>b<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a,b<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>m<\/mi><mo>,<\/mo><mi>n<\/mi><\/mrow><annotation encoding=\"application/x-tex\">m,n<\/annotation><\/semantics><\/math>\n分组。第 2 问让等式左边出现两个平方。<\/p>", "<p>第 1 问是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>9<\/mn><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>12<\/mn><mi>a<\/mi><mi>b<\/mi><mo>+<\/mo><mn>4<\/mn><msup><mi>b<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">9a^2+12ab+4b^2<\/annotation><\/semantics><\/math>\n减去\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>25<\/mn><msup><mi>m<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>10<\/mn><mi>m<\/mi><mi>n<\/mi><mo>+<\/mo><msup><mi>n<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">25m^2-10mn+n^2<\/annotation><\/semantics><\/math>。第\n2 问把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><msup><mi>a<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">2a^2<\/annotation><\/semantics><\/math>\n拆成两份\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>a<\/mi><mn>2<\/mn><\/msup><annotation encoding=\"application/x-tex\">a^2<\/annotation><\/semantics><\/math>，再把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><mn>2<\/mn><mi>a<\/mi><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>b<\/mi><mo>+<\/mo><mi>c<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">-2a(b+c)<\/annotation><\/semantics><\/math>\n展开。<\/p>", "<p>① 前一组是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><annotation encoding=\"application/x-tex\">(3a+2b)^2<\/annotation><\/semantics><\/math>，后一组是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>−<\/mi><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>5<\/mn><mi>m<\/mi><mo>−<\/mo><mi>n<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">-(5m-n)^2<\/annotation><\/semantics><\/math>。分解得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><mi>b<\/mi><mo>−<\/mo><mn>5<\/mn><mi>m<\/mi><mo>+<\/mo><mi>n<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>a<\/mi><mo>+<\/mo><mn>2<\/mn><mi>b<\/mi><mo>+<\/mo><mn>5<\/mn><mi>m<\/mi><mo>−<\/mo><mi>n<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(3a+2b-5m+n)(3a+2b+5m-n)<\/annotation><\/semantics><\/math>。②\n原条件为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>b<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>+<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>−<\/mo><mi>c<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>=<\/mo><mn>0<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(a-b)^2+(a-c)^2=0<\/annotation><\/semantics><\/math>，两个平方都为零，所以\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>=<\/mo><mi>b<\/mi><mo>=<\/mo><mi>c<\/mi><\/mrow><annotation encoding=\"application/x-tex\">a=b=c<\/annotation><\/semantics><\/math>，三角形是等边三角形。<\/p>"]}, {"id": 18, "topic": "速算与根式乘法", "origin": "平方差专项练习", "group": "practice", "review": false, "sources": [], "stem": "<p>用平方差计算\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>98<\/mn><mo>×<\/mo><mn>102<\/mn><\/mrow><annotation encoding=\"application/x-tex\">98\\times102<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msqrt><mn>7<\/mn><\/msqrt><mo>+<\/mo><msqrt><mn>3<\/mn><\/msqrt><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msqrt><mn>7<\/mn><\/msqrt><mo>−<\/mo><msqrt><mn>3<\/mn><\/msqrt><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(\\sqrt7+\\sqrt3)(\\sqrt7-\\sqrt3)<\/annotation><\/semantics><\/math>。<\/p>", "steps": ["<p>第一问的两个数以\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>100<\/mn><annotation encoding=\"application/x-tex\">100<\/annotation><\/semantics><\/math>\n为中心。第二问直接找相同项。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>98<\/mn><mo>=<\/mo><mn>100<\/mn><mo>−<\/mo><mn>2<\/mn><\/mrow><annotation encoding=\"application/x-tex\">98=100-2<\/annotation><\/semantics><\/math>，<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>102<\/mn><mo>=<\/mo><mn>100<\/mn><mo>+<\/mo><mn>2<\/mn><\/mrow><annotation encoding=\"application/x-tex\">102=100+2<\/annotation><\/semantics><\/math>。根式题的两个底数是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msqrt><mn>7<\/mn><\/msqrt><annotation encoding=\"application/x-tex\">\\sqrt7<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msqrt><mn>3<\/mn><\/msqrt><annotation encoding=\"application/x-tex\">\\sqrt3<\/annotation><\/semantics><\/math>。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>100<\/mn><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>100<\/mn><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><msup><mn>100<\/mn><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mn>2<\/mn><mn>2<\/mn><\/msup><mo>=<\/mo><mn>9996<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(100-2)(100+2)=100^2-2^2=9996<\/annotation><\/semantics><\/math>。根式乘积等于\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>7<\/mn><mo>−<\/mo><mn>3<\/mn><mo>=<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">7-3=4<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 19, "topic": "两个括号里还藏着括号", "origin": "平方差专项练习", "group": "practice", "review": false, "sources": [], "stem": "<p>化简\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mn>3<\/mn><mi>y<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo>−<\/mo><mn>3<\/mn><mi>y<\/mi><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(2x+3y-1)(2x-3y+1)<\/annotation><\/semantics><\/math>。先用笔框出相同的部分和互为相反数的部分。<\/p>", "steps": ["<p>两组里都含\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">2x<\/annotation><\/semantics><\/math>。把剩下的一组看成整体。<\/p>", "<p>两组分别写为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mi>x<\/mi><mo>+<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>y<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">2x+(3y-1)<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mi>x<\/mi><mo>−<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>y<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">2x-(3y-1)<\/annotation><\/semantics><\/math>。平方差之后，留意第二个平方前的减号。<\/p>", "<p>把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>3<\/mn><mi>y<\/mi><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">3y-1<\/annotation><\/semantics><\/math>\n当一个整体。原式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mo>=<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>x<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>3<\/mn><mi>y<\/mi><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>=<\/mo><mn>4<\/mn><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>9<\/mn><msup><mi>y<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>6<\/mn><mi>y<\/mi><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">=(2x)^2-(3y-1)^2=4x^2-9y^2+6y-1<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 20, "topic": "分解到每个因式都不能再分", "origin": "平方差专项练习", "group": "practice", "review": false, "sources": [], "stem": "<p>分解因式\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>4<\/mn><\/msup><mo>−<\/mo><mn>16<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^4-16<\/annotation><\/semantics><\/math>，再分解\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16<\/mn><mo>−<\/mo><msup><mi>x<\/mi><mn>4<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">16-x^4<\/annotation><\/semantics><\/math>。比较两道题里\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x-2<\/annotation><\/semantics><\/math>\n与\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mo>−<\/mo><mi>x<\/mi><\/mrow><annotation encoding=\"application/x-tex\">2-x<\/annotation><\/semantics><\/math>\n放在什么位置。<\/p>", "steps": ["<p>把\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><msup><mi>x<\/mi><mn>4<\/mn><\/msup><annotation encoding=\"application/x-tex\">x^4<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>16<\/mn><annotation encoding=\"application/x-tex\">16<\/annotation><\/semantics><\/math>\n分别写成两个平方。<\/p>", "<p>第一轮出现\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2+4<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">x^2-4<\/annotation><\/semantics><\/math>\n或\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>4<\/mn><mo>−<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><\/mrow><annotation encoding=\"application/x-tex\">4-x^2<\/annotation><\/semantics><\/math>。再分解其中的平方差。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mi>x<\/mi><mn>4<\/mn><\/msup><mo>−<\/mo><mn>16<\/mn><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>−<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>+<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>x<\/mi><mo>−<\/mo><mn>2<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">x^4-16=(x^2+4)(x^2-4)=(x^2+4)(x+2)(x-2)<\/annotation><\/semantics><\/math>。<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>16<\/mn><mo>−<\/mo><msup><mi>x<\/mi><mn>4<\/mn><\/msup><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>4<\/mn><mo>+<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>4<\/mn><mo>−<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mi>x<\/mi><mn>2<\/mn><\/msup><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>+<\/mo><mi>x<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>−<\/mo><mi>x<\/mi><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">16-x^4=(4+x^2)(4-x^2)=(x^2+4)(2+x)(2-x)<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 21, "topic": "正方形外框的面积", "origin": "平方差专项练习", "group": "practice", "review": false, "sources": [], "stem": "<p>大正方形边长为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a+4<\/annotation><\/semantics><\/math>\n厘米，小正方形边长为\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>a<\/mi><annotation encoding=\"application/x-tex\">a<\/annotation><\/semantics><\/math>\n厘米，且\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>&gt;<\/mo><mn>0<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a&gt;0<\/annotation><\/semantics><\/math>。从大正方形中剪去小正方形，剩余面积是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mn>120<\/mn><annotation encoding=\"application/x-tex\">120<\/annotation><\/semantics><\/math>\n平方厘米。求\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>a<\/mi><annotation encoding=\"application/x-tex\">a<\/annotation><\/semantics><\/math>，并用两个正方形的面积验算。<\/p>", "steps": ["<p>用大正方形面积减去小正方形面积。<\/p>", "<p>两个底数是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a+4<\/annotation><\/semantics><\/math>\n和\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mi>a<\/mi><annotation encoding=\"application/x-tex\">a<\/annotation><\/semantics><\/math>。它们的差恒为\n4，和是\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2a+4<\/annotation><\/semantics><\/math>。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mi>a<\/mi><mn>2<\/mn><\/msup><mo>=<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">[<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>+<\/mo><mi>a<\/mi><mo stretchy=\"true\" form=\"postfix\">]<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">[<\/mo><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>−<\/mo><mi>a<\/mi><mo stretchy=\"true\" form=\"postfix\">]<\/mo><\/mrow><mo>=<\/mo><mn>4<\/mn><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mi>a<\/mi><mo>+<\/mo><mn>4<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><mn>120<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(a+4)^2-a^2=[(a+4)+a][(a+4)-a]=4(2a+4)=120<\/annotation><\/semantics><\/math>，得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mi>a<\/mi><mo>=<\/mo><mn>13<\/mn><\/mrow><annotation encoding=\"application/x-tex\">a=13<\/annotation><\/semantics><\/math>。验算\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>17<\/mn><mn>2<\/mn><\/msup><mo>−<\/mo><msup><mn>13<\/mn><mn>2<\/mn><\/msup><mo>=<\/mo><mn>289<\/mn><mo>−<\/mo><mn>169<\/mn><mo>=<\/mo><mn>120<\/mn><\/mrow><annotation encoding=\"application/x-tex\">17^2-13^2=289-169=120<\/annotation><\/semantics><\/math>。<\/p>"]}, {"id": 22, "topic": "连续使用平方差", "origin": "平方差专项练习", "group": "practice", "review": false, "sources": [], "stem": "<p>计算\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mn>2<\/mn><mn>2<\/mn><\/msup><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><msup><mn>2<\/mn><mn>4<\/mn><\/msup><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(2+1)(2^2+1)(2^4+1)<\/annotation><\/semantics><\/math>。试着补上一个值为\n1 的因式，把三个括号依次合并。<\/p>", "steps": ["<p>补上\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2-1<\/annotation><\/semantics><\/math>\n当第一个因式，原乘积的大小保持原值。<\/p>", "<p><math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><\/mrow><annotation encoding=\"application/x-tex\">(2-1)(2+1)<\/annotation><\/semantics><\/math>\n合并后，正好可以与\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2<\/mn><mn>2<\/mn><\/msup><mo>+<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2^2+1<\/annotation><\/semantics><\/math>\n再配成一对和、差。<\/p>", "<p>补上\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mn>2<\/mn><mo>−<\/mo><mn>1<\/mn><mo>=<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2-1=1<\/annotation><\/semantics><\/math>。先合并\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>−<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mrow><mo stretchy=\"true\" form=\"prefix\">(<\/mo><mn>2<\/mn><mo>+<\/mo><mn>1<\/mn><mo stretchy=\"true\" form=\"postfix\">)<\/mo><\/mrow><mo>=<\/mo><msup><mn>2<\/mn><mn>2<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">(2-1)(2+1)=2^2-1<\/annotation><\/semantics><\/math>，再乘\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2<\/mn><mn>2<\/mn><\/msup><mo>+<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2^2+1<\/annotation><\/semantics><\/math>\n得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2<\/mn><mn>4<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2^4-1<\/annotation><\/semantics><\/math>，最后乘\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2<\/mn><mn>4<\/mn><\/msup><mo>+<\/mo><mn>1<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2^4+1<\/annotation><\/semantics><\/math>\n得\n<math display=\"inline\" xmlns=\"http://www.w3.org/1998/Math/MathML\"><semantics><mrow><msup><mn>2<\/mn><mn>8<\/mn><\/msup><mo>−<\/mo><mn>1<\/mn><mo>=<\/mo><mn>255<\/mn><\/mrow><annotation encoding=\"application/x-tex\">2^8-1=255<\/annotation><\/semantics><\/math>。<\/p>"]}];
+const byId = new Map(questions.map(q => [q.id, q]));
+const classRoute = [18, 13, 4, 12, 3, 15, 21];
+const groups = [
+  ["all", "全部"], ["exam", "真题"], ["mock", "模拟题"], ["school", "深圳校卷"],
+  ["practice", "专项练习"], ["class", "课堂 7 题"], ["wrong", "错题"]
+];
+const groupNames = {exam:"中考真题", mock:"初三模拟题", school:"深圳校卷", practice:"专项练习"};
+const stageNames = ["想一想", "看关键一步", "完整解答"];
+const storageKey = "honghao-square-difference-v1";
+const $ = id => document.getElementById(id);
+
+function loadState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    const entries = questions.flatMap(q => {
+      const old = saved?.records?.[q.id];
+      if (!old || typeof old !== "object") return [];
+      const status = ["wrong", "mastered"].includes(old.status) ? old.status : "";
+      return [[q.id, {status, note: typeof old.note === "string" ? old.note : ""}]];
+    });
+    return {records: Object.fromEntries(entries), id: byId.has(saved?.id) ? saved.id : 1};
+  } catch {
+    return {records: {}, id: 1};
+  }
+}
+
+const state = {...loadState(), mode:"all", openStages:new Set()};
+let toastTimer;
+let canSave = true;
+const countWrong = () => questions.filter(q => state.records[q.id]?.status === "wrong").length;
+const formatId = id => String(id).padStart(2, "0");
+
+function commit() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify({records:state.records, id:state.id}));
+  } catch {
+    canSave = false;
+  }
+}
+
+function notify(message) {
+  const toast = $("toast");
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toast.hidden = true; }, 3400);
+}
+
+function currentBank() {
+  if (state.mode === "class") return classRoute.map(id => byId.get(id));
+  if (state.mode === "wrong") return questions.filter(q => state.records[q.id]?.status === "wrong");
+  if (state.mode === "all") return questions;
+  return questions.filter(q => q.group === state.mode);
+}
+
+function makeButton(label, css) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  button.className = css;
+  return button;
+}
+
+const filterControls = groups.map(([value, name]) => {
+  const button = makeButton(name, "filter");
+  button.addEventListener("click", () => setMode(value));
+  $("filters").append(button);
+  return [value, button];
+});
+
+const stepControls = stageNames.map((label, index) => {
+  const button = makeButton(label, index === 2 ? "btn step-toggle btn-primary" : "btn step-toggle");
+  const panel = document.createElement("section");
+  panel.id = "stage-" + index;
+  panel.className = "step-box";
+  panel.hidden = true;
+  button.setAttribute("aria-controls", panel.id);
+  button.addEventListener("click", () => {
+    if (state.openStages.has(index)) state.openStages.delete(index);
+    else state.openStages.add(index);
+    syncStages();
+  });
+  $("stage-controls").append(button);
+  $("stages").append(panel);
+  return {button, panel};
+});
+
+function syncStages() {
+  stepControls.forEach(({button, panel}, index) => {
+    const isOpen = state.openStages.has(index);
+    button.setAttribute("aria-expanded", isOpen);
+    panel.hidden = !isOpen;
+  });
+}
+
+function renderBank(bank) {
+  const wrong = countWrong();
+  const learned = questions.filter(q => state.records[q.id]?.status === "mastered").length;
+  $("count").textContent = state.mode === "all" ? "共 22 题" : bank.length + " 题";
+  $("wrong-count").textContent = wrong;
+  $("retry").disabled = !wrong;
+  $("progress").value = learned;
+  $("progress-label").textContent = learned + " / " + questions.length;
+  filterControls.forEach(([value, button]) => button.setAttribute("aria-pressed", state.mode === value));
+
+  const focusId = document.activeElement?.dataset?.qid;
+  const buttons = bank.map(q => {
+    const button = makeButton(formatId(q.id), "number");
+    const status = state.records[q.id]?.status || "";
+    button.dataset.status = status;
+    button.dataset.qid = q.id;
+    button.setAttribute("aria-current", q.id === state.id);
+    const statusLabel = status === "wrong" ? "，待重练" : status === "mastered" ? "，已掌握" : "";
+    button.setAttribute("aria-label", "第 " + q.id + " 题，" + q.topic + statusLabel);
+    button.addEventListener("click", () => {
+      if (matchMedia("(max-width: 680px)").matches) collapseBank(true);
+      select(q.id, true);
+    });
+    return button;
+  });
+  $("numbers").replaceChildren(...buttons);
+  if (focusId) buttons.find(button => button.dataset.qid === focusId)?.focus({preventScroll:true});
+}
+
+function syncStatus() {
+  const record = state.records[state.id] || {};
+  $("wrong").setAttribute("aria-pressed", record.status === "wrong");
+  $("wrong").textContent = record.status === "wrong" ? "取消错题标记" : "标记错题";
+  $("mastered").setAttribute("aria-pressed", record.status === "mastered");
+  $("mastered").textContent = record.status === "mastered" ? "已掌握" : "记为已掌握";
+  $("notes-tag").textContent = record.note?.trim() ? "· 已写" : "";
+  $("notes-state").textContent = canSave ? "笔记保存在当前浏览器。" : "当前浏览器限制保存，请导出笔记。";
+}
+
+function render() {
+  const bank = currentBank();
+  const index = bank.findIndex(q => q.id === state.id);
+  const q = bank[index];
+  renderBank(bank);
+  $("problem").hidden = !q;
+  $("notes-wrap").hidden = !q;
+  $("empty").hidden = !!q;
+  if (!q) return;
+  const modeLabel = state.mode === "class" ? "课堂" : state.mode === "wrong" ? "错题重练" : groupNames[q.group];
+  const position = state.mode === "all" ? "" : " · " + (index + 1) + "/" + bank.length;
+  $("kicker").textContent = modeLabel + position + (q.review ? " · 复练" : "");
+  $("question-title").textContent = "第 " + formatId(q.id) + " 题　" + q.topic;
+  $("origin").textContent = q.origin;
+  $("stem").innerHTML = q.stem;
+  $("source").open = false;
+  $("source").hidden = !q.sources.length;
+  $("links").replaceChildren(...q.sources.map(([label, href]) => {
+    const link = document.createElement("a");
+    link.href = href;
+    link.textContent = label;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }));
+  stepControls.forEach(({panel}, i) => {
+    const heading = document.createElement("h3");
+    heading.textContent = stageNames[i];
+    const explanation = document.createElement("div");
+    explanation.innerHTML = q.steps[i];
+    panel.replaceChildren(heading, explanation);
+  });
+  $("note").value = state.records[q.id]?.note || "";
+  $("notes").open = false;
+  $("prev").disabled = index === 0;
+  $("next").disabled = index === bank.length - 1;
+  syncStages();
+  syncStatus();
+}
+
+function focusProblem() {
+  const heading = $($("problem").hidden ? "empty-title" : "question-title");
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"nearest"});
+}
+
+function select(id, focus = false) {
+  state.id = id;
+  state.openStages.clear();
+  commit();
+  render();
+  if (focus) focusProblem();
+}
+
+function setMode(mode, atStart = false, focus = false) {
+  state.mode = mode;
+  const bank = currentBank();
+  if (atStart || !bank.some(q => q.id === state.id)) select(bank[0]?.id ?? 0, focus);
+  else {
+    render();
+    if (focus) focusProblem();
+  }
+}
+
+function navigate(offset) {
+  const bank = currentBank();
+  const index = bank.findIndex(q => q.id === state.id);
+  const q = bank[index + offset];
+  if (q) select(q.id, true);
+}
+
+function setStatus(status) {
+  const old = state.records[state.id] || {};
+  const newStatus = old.status === status ? "" : status;
+  const previousIndex = currentBank().findIndex(q => q.id === state.id);
+  state.records[state.id] = {...old, status:newStatus};
+  commit();
+  if (state.mode === "wrong" && newStatus !== "wrong") {
+    const bank = currentBank();
+    select(bank[Math.min(previousIndex, bank.length - 1)]?.id ?? 0, true);
+    notify(bank.length ? "已进入下一道待重练题。" : "当前错题已练完。");
+  } else {
+    renderBank(currentBank());
+    syncStatus();
+    notify(newStatus === "wrong" ? "已加入错题。" : newStatus === "mastered" ? "已记为掌握。" : "已取消标记。");
+  }
+}
+
+function collapseBank(collapsed) {
+  $("bank").dataset.collapsed = collapsed;
+  $("bank-toggle").setAttribute("aria-expanded", !collapsed);
+  $("bank-toggle").textContent = collapsed ? "展开目录" : "收起目录";
+}
+
+function exportNotes() {
+  const items = questions.flatMap(q => {
+    const record = state.records[q.id] || {};
+    if (!record.note?.trim() && record.status !== "wrong") return [];
+    const status = record.status === "wrong" ? "待重练" : "课堂笔记";
+    const heading = "## 第 " + formatId(q.id) + " 题 " + q.topic;
+    const note = record.note?.trim();
+    return [[heading, q.origin, status, note].filter(Boolean).join("\n\n")];
+  });
+  if (!items.length) { notify("写一条笔记或标记错题后即可导出。"); return; }
+  const markdown = ["# 宏浩 · 平方差公式课堂笔记", ...items].join("\n\n");
+  const url = URL.createObjectURL(new Blob([markdown], {type:"text/markdown;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "宏浩-平方差公式-课堂笔记.md";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  notify("已导出课堂笔记与错题清单。");
+}
+
+$("note").addEventListener("input", event => {
+  state.records[state.id] = {...(state.records[state.id] || {}), note:event.target.value};
+  commit();
+  syncStatus();
+});
+$("bank-toggle").addEventListener("click", () => collapseBank($("bank").dataset.collapsed !== "true"));
+$("class-route").addEventListener("click", () => setMode("class", true, true));
+$("formula").addEventListener("click", () => $("review").showModal());
+$("retry").addEventListener("click", () => setMode("wrong", true, true));
+$("all").addEventListener("click", () => setMode("all", true, true));
+$("prev").addEventListener("click", () => navigate(-1));
+$("next").addEventListener("click", () => navigate(1));
+$("wrong").addEventListener("click", () => setStatus("wrong"));
+$("mastered").addEventListener("click", () => setStatus("mastered"));
+$("export").addEventListener("click", exportNotes);
+$("export-note").addEventListener("click", exportNotes);
+
+render();
+</script>
+</body>
+</html>
