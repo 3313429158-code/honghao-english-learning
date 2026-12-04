@@ -91,6 +91,9 @@
 [id="card"],#question-index-heading,.route-selection,.exam-question-table tr,.practice-example{scroll-margin-top:100px}
 .card-tools{display:flex;gap:6px;flex-wrap:wrap;margin:5px 0 10px}
 .card-tools .back{font-size:13px}
+.formula-group-links .back{display:inline-flex;align-items:center;min-height:40px;color:#204438;text-decoration:none}
+.formula-group-links .back:hover{background:#e5f0df}
+.formula-group-links .back:focus-visible{outline:3px solid #d37642;outline-offset:2px}
 .card h2,.card h3,.practice-example{scroll-margin-top:100px}
 .practice-example{margin-top:16px;border-top:1px solid #e0e7de;padding-top:10px}
 .practice-example h3{margin:0 0 4px;font-size:18px}
@@ -435,6 +438,27 @@ function addChapterSections() {
     const practiceLink = element('a', '开始练习 · 22 题', 'exam-tag primary');
     practiceLink.href = 'honghao-square-difference.html';
     topic.append(practiceLink);
+    card.insertBefore(topic, practice);
+  }
+  if (code === '21') {
+    const topic = element('section', '', 'practice-example');
+    topic.append(
+      element('h3', '完全平方公式专项'),
+      element('p', '七年级下册第 3 节《乘法公式》 · 公式应用 · 4 类 11 道原题')
+    );
+    const groups = [
+      ["7-1","和、差、积、平方和「知二求三」","4 题"],
+      ["7-5","倒数和与差的连续升次","3 题"],
+      ["7-8","先变形，再求值","1 题"],
+      ["7-9","利用隐含条件，整体换元","3 题"],
+    ];
+    const actions = element('div', '', 'card-tools formula-group-links');
+    for (const [id, title, count] of groups) {
+      const link = element('a', title + ' · ' + count, 'back');
+      link.href = 'geometry-weekend-20261130/#formula-group-' + id;
+      actions.append(link);
+    }
+    topic.append(actions);
     card.insertBefore(topic, practice);
   }
   card.insertBefore(exam,practice);

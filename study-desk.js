@@ -345,21 +345,11 @@ function renderBank() {
 function englishClassroomQuestions() {
   return questions.filter(q => q.subject === 'english' && q.classroom);
 }
-const formulaApplicationGroups = [
-  ['7-1', '和、差、积、平方和「知二求三」', '7-1～7-4 · 4 题'],
-  ['7-5', '倒数和与差的连续升次', '7-5～7-7 · 3 题'],
-  ['7-8', '先变形，再求值', '7-8 · 1 题'],
-  ['7-9', '利用隐含条件，整体换元', '7-9～7-11 · 3 题'],
-];
-
 function renderMathClassroom() {
-  const links = formulaApplicationGroups.map(([id, title, questions]) =>
-    '<a class="button secondary" href="geometry-weekend-20261130/#formula-group-'
-    + id + '">' + title + ' · ' + questions + '</a>').join('');
   return '<section class="panel math-resources" aria-label="完全平方公式应用">'
     + heading('完全平方公式 · 公式应用', 'book')
-    + '<p class="panel-subtitle">北师大版 · 七年级下册 · 整式的乘除 · 4 类 11 题</p>'
-    + '<div class="action-row">' + links + '</div></section>';
+    + '<div class="action-row"><a class="button secondary" href="honghao-math-mindmap.html#chapter-21">'
+    + '打开七下《整式的乘除》 · 4 类 11 题</a></div></section>';
 }
 
 const renderSubjectOverview = renderSubject;
