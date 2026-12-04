@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用钟罩电铃探究声音的传播条件</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
+textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><main><small>宏浩的物理实验室　·　实验 83　·　八年级 · 声现象</small><h1>用钟罩电铃探究声音的传播条件</h1><p>保持铃锤振动不变，抽气、继续抽气，再让空气回到钟罩内，比较罩外的声音。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>铃锤始终在动，罩外声音为什么变化？哪一步是实验中观察到的，哪一步是外推结论？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-tuning-fork.html">82 用音叉和悬球观察发声体的振动</a> <a href="physics-crystal-phase.html">84 记录晶体熔化和凝固的温度曲线</a> <a href="physics-light-refraction.html">85 探究光从空气进入水中时的折射</a> <a href="physics-cart-resistance.html">86 用小车和斜面探究阻力对运动的影响</a></details></main><script>
+const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
+const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
+function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
+function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
+function show(){box.innerHTML=defs+scene;scene=''}
+function control(html){$('tools').innerHTML=html}
+function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
+function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
+function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
+function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
+function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
+$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
+const key='physics-note-'+document.title;
+try{$('note').value=localStorage.getItem(key)||''}catch{}
+$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
+$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"抽气时铃声逐渐减弱，回气后变响，说明空气能传声。据此外推，真空不能传声。实际装置难以达到理想真空，支架等固体也可能传声。":'请先记录自己的观察。'};
+function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
+function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
+function wrong(msg){$('tip').textContent=msg}
+function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
+function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
+let phase, samples=[], anim=0, frameId=0, observed=false;
+function menu(id,title,items){return '<label>'+title+' <select id="'+id+'">'+items.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>'}
+function val(k){return +$(k).value}
+function base(){rect(40,267,700,9,'url(#steel)',3);line(40,278,740,278,'#556a7c',2)}
+function label(x,y,s){text(x,y,s,ink,16)}
+function startLab(){init();if(lab.words)$('num').inputMode='text';samples=[];observed=false;anim=0;control(lab.controls);for(const e of $('tools').querySelectorAll('select,input'))e.oninput=prepare;prepare()}
+let secondReading=false;
+function prepare(){secondReading=false;cancelAnimationFrame(frameId);observed=false;anim=0;$('num').value='';if(lab.sync)lab.sync();feedback(lab.prompt(),lab.action||'开始操作');drawScene()}
+function drawScene(){base();lab.draw(anim);show()}
+function keysLocked(on){for(const e of $('tools').querySelectorAll('select,input'))e.disabled=on}
+$('act').onclick=()=>{
+ if(phase==='done'){startLab();return}
+ if(!observed){if(lab.play)lab.play();keysLocked(true);$('act').disabled=true;const then=performance.now();function tick(now){anim=Math.min(1,(now-then)/(lab.duration?lab.duration():1250));drawScene();if(anim<1)frameId=requestAnimationFrame(tick);else{observed=true;keysLocked(false);$('act').disabled=false;if(lab.ready&&!lab.ready()){observed=false;feedback(lab.retry(),lab.action);return}feedback(lab.question(),'记录结果',lab.unit)}}frameId=requestAnimationFrame(tick);return}
+ const row=lab.row();if(!(lab.correct?lab.correct():valid(lab.answer(),lab.tolerance||.015))){wrong(lab.hint);return}
+ if(!samples.some(v=>JSON.stringify(v)===JSON.stringify(row))){samples.push(row);record(lab.head,row)}
+ const pending=lab.pending(samples);if(!pending){drawScene();keysLocked(true);finish('观察记录已齐。请引用表格中的数据，写下自己的发现。')}else{keysLocked(false);prepare();wrong(pending)}
+};
+function missingPair(rows,factor,others){return !rows.some((r,i)=>rows.slice(i+1).some(s=>r[factor]!==s[factor]&&others.every(j=>r[j]===s[j])))}
+const wire=(x,y,u,v)=>line(x,y,u,v,'#b8cbd8',3);
+function rotor(x,y,r,phase){dot(x,y,r+4,'url(#steel)');dot(x,y,r,'#344b60');for(let j=0;j<6;j++){let a=j*Math.PI/3+phase;line(x,y,x+(r-3)*Math.cos(a),y+(r-3)*Math.sin(a),gold,4)}dot(x,y,5,'url(#brass)')}
+function meterBox(x,y,width,str){rect(x,y,width,49,'url(#steel)',6);rect(x+7,y+7,width-14,33,'#dce4ce');text(x+width/2,y+30,str,navy,17)}
+let audioContext;
+function tone(volume,duration){
+ if(!volume||!$('sound')?.checked)return;
+ try{audioContext??=new AudioContext();audioContext.resume().catch(()=>{});let osc=audioContext.createOscillator(),gain=audioContext.createGain(),now=audioContext.currentTime;osc.frequency.value=440;gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(volume,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+duration);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+duration)}catch{}
+}
+const audioToggle='<label><input type="checkbox" id="sound">试听</label>';
+const pos=()=>val('p'),names=['抽气前','抽去部分空气','继续抽气','重新进气'],loud=()=>[5,3,1,5][pos()];
+const lab={controls:menu('p','钟罩状态',names.map((s,i)=>[i,s]))+audioToggle,action:'启动电铃',play:()=>tone(loud()*.016,1.25),unit:'格',head:['钟罩状态','铃锤','罩外声音 / 示意格'],prompt:()=>'观察铃锤和罩外声音指示条。回气后与抽气前对照。',question:()=>'罩外声音指示条亮了几格？',answer:loud,hint:'数亮起的金色格。格数只表示相对强弱。',row:()=>[names[pos()],'振动',loud()],pending:r=>r.length<4?'补测其余钟罩状态，包括重新进气。':'',draw(t){scene+='<path d="M128 223 V127 Q128 50 227 50 Q326 50 326 127 V223Z" fill="#8fdbe61a" stroke="#a8c7cf" stroke-width="3"/>';rect(112,221,229,13,'url(#steel)');dot(212,143,31,'url(#brass)');let dx=t===1?0:9*Math.sin(t*14*Math.PI);line(270,193,251+dx,146,ink,3);dot(251+dx,145,7,'url(#steel)');for(let j=0;j<[28,14,4,28][pos()];j++)dot(150+(j*43)%150,96+(j*23)%102,2,'#73b6c6');for(let j=0;j<5;j++)rect(448+j*41,155-8*j,30,16+8*j,t&&j<loud()?gold:'#3c5366');label(545,207,'罩外声音 · 相对强弱');$('read').textContent='同一电铃、相同敲击条件。抽气改变空气量，继续抽气阶段仍有少量空气。'}};
+
+startLab();
+</script></html>
