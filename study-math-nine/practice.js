@@ -52,15 +52,31 @@ function loadStyles() {
   document.head.append(sheet);
 }
 
-function loadRecords() {
-  if (sessionRecords) return sessionRecords;
+function readStoredRecords() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    sessionRecords = saved && typeof saved === 'object' ? saved : {};
+    return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
   } catch {
-    sessionRecords = {};
+    return {};
   }
-  return sessionRecords;
+}
+
+function loadRecords() {
+  return sessionRecords ??= readStoredRecords();
+}
+
+const unsavedRecords = new Map();
+
+export function getNineWrongEntries() {
+  const stored = readStoredRecords();
+  return chapters.flatMap((chapter, index) => questions[chapter.id].flatMap(question => {
+    const record = unsavedRecords.get(question.id) ?? stored[question.id];
+    if (!record || (record.status !== 'review' && !record.wrongCount && !record.reviewedBefore)) return [];
+    return [{
+      question, record, source: questionSource(question), section: chapter.sections[question.section - 1],
+      group: '九上第' + chapterNames[index] + '章 ' + chapter.name,
+    }];
+  }));
 }
 
 function select(label, name, choices, selected) {
@@ -87,12 +103,18 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
   let storageWarning = '';
   let filters;
 
-  function save() {
+  function save(id) {
+    const value = records[id];
     try {
-      localStorage.setItem(storageKey, JSON.stringify(records));
+      const stored = readStoredRecords();
+      stored[id] = value;
+      localStorage.setItem(storageKey, JSON.stringify(stored));
+      unsavedRecords.delete(id);
+      Object.assign(records, stored, Object.fromEntries(unsavedRecords));
       storageWarning = '';
     } catch {
-      storageWarning = '本次练习还可以继续。浏览器暂时无法保存进度。';
+      unsavedRecords.set(id, value);
+      storageWarning = '浏览器暂时无法保存进度，可以先导出本次错题。';
     }
     root.querySelector('[data-nine-storage]').textContent = storageWarning;
   }
@@ -108,12 +130,12 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
       && (filters.mode !== 'pass' || isPass(q)));
   }
 
-  function open(chapterId, {focus = true, mode = 'all'} = {}) {
+  function open(chapterId, {focus = true, mode = 'all', questionId = ''} = {}) {
     chapter = chapters.find(item => item.id === chapterId);
     if (!chapter) return;
     onChapterChange(chapterId);
     filters = {section: '', level: '', source: '', kind: '', mode};
-    current = questions[chapter.id].find(q=>q.id === records['last-' + chapter.id]) ?? questions[chapter.id][0];
+    current = questions[chapter.id].find(q=>q.id === (questionId || records['last-' + chapter.id])) ?? questions[chapter.id][0];
     answerStep = 0;
     resultMessage = '';
     render(focus, 'heading');
@@ -126,7 +148,7 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     answerStep = 0;
     resultMessage = '';
     render(true, 'question');
-    save();
+    save('last-' + question.id.slice(0, 2));
   }
 
   function options(question) {
@@ -236,7 +258,7 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     if (!event.target.matches('[data-nine-draft]') || !current) return;
     records[current.id] ??= {};
     records[current.id].draft = event.target.value;
-    save();
+    save(current.id);
   });
 
   root.addEventListener('click', event=>{
@@ -259,13 +281,25 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     if (action === 'previous') return go(list[list.indexOf(current)-1]);
     if (action === 'next') return go(list[list.indexOf(current)+1]);
     if (!current) return;
-    const record = (records[current.id] ??= {});
+    const record = (records[current.id] = {...records[current.id]});
+    const checkedQuestion = current.id;
     if (action === 'option') {
+      if (record.status === 'review' && record.pick && record.pick !== current.answer && !record.lastWrongPick) {
+        record.lastWrongPick = record.pick;
+      }
+      if (record.pick !== value) record.checkedPick = '';
       record.pick = value;
       resultMessage = '';
     }
     if (action === 'check' && record.pick) {
       const right = record.pick === current.answer;
+      if (right && record.status === 'review') record.reviewedBefore = true;
+      if (!right && record.checkedPick !== record.pick) {
+        record.wrongCount = (record.wrongCount || 0) + 1;
+        record.lastWrongPick = record.pick;
+        record.lastWrongAt = new Date().toISOString();
+      }
+      record.checkedPick = record.pick;
       record.status = right ? 'done' : 'review';
       resultMessage = right ? '选对了，已记为掌握。' : '这次选错了，已加入待重练。可以展开解析看依据。';
       // Keep the current review visible until the learner moves to another question.
@@ -278,6 +312,7 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     if (action === 'hint') answerStep = answerStep === 1 ? 0 : 1;
     if (action === 'answer') answerStep = answerStep === 2 ? 0 : 2;
     if (action === 'status') {
+      if (value === 'done' && record.status === 'review') record.reviewedBefore = true;
       record.status = record.status === value ? '' : value;
       resultMessage = record.status ? '已记录为' + statusNames[record.status] + '。' : '已取消标记。';
       if (filters.mode === 'review' && record.status !== 'review') {
@@ -285,8 +320,9 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
         resultMessage = '';
       }
     }
+    if (['option', 'check', 'status'].includes(action)) save(checkedQuestion);
+    if (action === 'check' || action === 'status') window.dispatchEvent(new Event('math-wrong-book:change'));
     render();
-    save();
     focusControl();
   });
   return {root, open};

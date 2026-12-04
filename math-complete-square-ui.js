@@ -1,16 +1,11 @@
 'use strict';
 
-function createFormulaPractice({onClose, formula = 'complete-square'}) {
+const unsavedFormulaRecords = new Map();
+
+function formulaRecordReader(formula) {
   const difference = formula === 'square-difference';
-  const {questions, topics, labels, classRoute} = difference ? squareDifferenceData.practice : completeSquareBank;
-  const title = difference ? '平方差公式练习' : '完全平方公式练习';
   const legacyKey = difference ? 'honghao-square-difference-v1' : 'hh-geometry-weekend-20261130-v1';
   const recordPrefix = 'honghao-' + formula + '-v1:';
-  const exportTitle = difference ? '平方差公式错题与笔记' : '完全平方公式错题与笔记';
-  const unsaved = new Map();
-  const counts = Object.fromEntries(Object.keys(labels).map(id => [id, questions.filter(q => q.topic === id).length]));
-  const escapeText = value => String(value).replace(/[&<>"']/g, char =>
-    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 
   function read(key) {
     try {
@@ -23,8 +18,9 @@ function createFormulaPractice({onClose, formula = 'complete-square'}) {
   const previous = read(legacyKey) || {};
   const legacy = previous.algebra || {};
 
-  function record(q) {
-    const current = unsaved.get(q.id) || read(recordPrefix + q.id);
+  return q => {
+    const key = recordPrefix + q.id;
+    const current = unsavedFormulaRecords.get(key) || read(key);
     if (current) return current;
     if (difference) {
       const entry = previous.records?.[q.legacyId];
@@ -37,7 +33,33 @@ function createFormulaPractice({onClose, formula = 'complete-square'}) {
       choice: legacy.choices?.[q.id] ?? null,
       submitted: !!legacy.submitted?.[q.id],
     };
-  }
+  };
+}
+
+function getFormulaWrongEntries() {
+  return [
+    ['complete-square', '完全平方公式', completeSquareBank.questions],
+    ['square-difference', '平方差公式', squareDifferenceData.practice.questions],
+  ].flatMap(([formula, group, questions]) => {
+    const read = formulaRecordReader(formula);
+    return questions.flatMap(question => {
+      const record = read(question);
+      return record.wrong || record.reviewedBefore || record.wrongCount
+        ? [{question, record, group: '七下乘法公式 · ' + group}] : [];
+    });
+  });
+}
+
+function createFormulaPractice({onClose, formula = 'complete-square'}) {
+  const difference = formula === 'square-difference';
+  const {questions, topics, labels, classRoute} = difference ? squareDifferenceData.practice : completeSquareBank;
+  const title = difference ? '平方差公式练习' : '完全平方公式练习';
+  const recordPrefix = 'honghao-' + formula + '-v1:';
+  const exportTitle = difference ? '平方差公式错题与笔记' : '完全平方公式错题与笔记';
+  const record = formulaRecordReader(formula);
+  const counts = Object.fromEntries(Object.keys(labels).map(id => [id, questions.filter(q => q.topic === id).length]));
+  const escapeText = value => String(value).replace(/[&<>"']/g, char =>
+    ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
 
   const root = document.createElement('section');
   root.id = formula + '-practice';
@@ -89,10 +111,10 @@ function createFormulaPractice({onClose, formula = 'complete-square'}) {
     const next = {...record(q), ...patch};
     try {
       localStorage.setItem(recordPrefix + q.id, JSON.stringify(next));
-      unsaved.delete(q.id);
+      unsavedFormulaRecords.delete(recordPrefix + q.id);
       return true;
     } catch {
-      unsaved.set(q.id, next);
+      unsavedFormulaRecords.set(recordPrefix + q.id, next);
       message.textContent = '浏览器暂时无法保存，可导出本次记录。';
       return false;
     }
@@ -276,18 +298,27 @@ function createFormulaPractice({onClose, formula = 'complete-square'}) {
         find('[data-square-action="review"], [data-square-action="reset-filter"]')?.focus({preventScroll: true});
         break;
       case 'mastered':
-        save(current, {mastered: !data.mastered, wrong: false});
+        save(current, {mastered: !data.mastered, wrong: false,
+          reviewedBefore: data.reviewedBefore || data.wrong});
         render();
         find('[data-square-action="mastered"], [data-square-action="review"], [data-square-action="reset-filter"]')?.focus({preventScroll: true});
         break;
       case 'grade':
         if (data.submitted || data.choice == null) break;
-        save(current, {submitted:true, wrong:data.wrong || data.choice !== current.correct});
+        if (data.choice === current.correct) {
+          save(current, {submitted:true, wrong:false, mastered:true,
+            reviewedBefore: data.reviewedBefore || data.wrong});
+        } else {
+          save(current, {submitted:true, wrong:true, mastered:false,
+            lastWrongChoice: data.choice, wrongCount:(data.wrongCount || 0) + 1,
+            lastWrongAt: new Date().toISOString()});
+        }
         render();
         find('[data-square-feedback]')?.focus({preventScroll: true});
         break;
       case 'retry':
-        save(current, {submitted:false, choice:null, steps:0});
+        save(current, {submitted:false, choice:null, steps:0,
+          lastWrongChoice: data.lastWrongChoice ?? (data.submitted && data.choice !== current.correct ? data.choice : null)});
         render();
         find('input[name="square-choice"]')?.focus({preventScroll: true});
         break;

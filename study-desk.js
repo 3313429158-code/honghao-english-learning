@@ -374,7 +374,7 @@ async function openDeskProof(button, group) {
     item.setAttribute('aria-expanded', String(item.dataset.value === group)));
   if (!deskProofPractice) host.innerHTML = '<p class="muted" role="status">正在加载证明题…</p>';
   try {
-    if (!deskProofModule) deskProofModule = import('./study-geometry/proof-practice.js?v=20261204-desk');
+    if (!deskProofModule) deskProofModule = import('./study-geometry/proof-practice.js?v=20261204-wrong-book');
     const {createProofPractice} = await deskProofModule;
     if (request !== deskProofRequest || !host.isConnected) return;
     if (!deskProofPractice) deskProofPractice = createProofPractice(() => {
@@ -430,7 +430,7 @@ async function openDeskNine(button, chapter) {
   markActive(chapter);
   if (!deskNinePractice) host.innerHTML = '<p class="muted" role="status">正在加载九上题库…</p>';
   try {
-    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204-audit');
+    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204-wrong-book');
     const {createChapterPractice} = await deskNineModule;
     if (request !== deskNineRequest || !host.isConnected) return;
     deskNinePractice ??= createChapterPractice(() => {
@@ -452,7 +452,10 @@ async function openDeskNine(button, chapter) {
       }
     });
     if (!host.contains(deskNinePractice.root)) host.replaceChildren(deskNinePractice.root);
-    deskNinePractice.open(chapter, {mode: !button && deskPracticeLink.get('set') === 'new' ? 'new' : 'all'});
+    deskNinePractice.open(chapter, {
+      mode: !button && deskPracticeLink.get('set') === 'new' ? 'new' : 'all',
+      questionId: button ? '' : deskPracticeLink.get('question'),
+    });
   } catch {
     if (request !== deskNineRequest || !host.isConnected) return;
     deskNineModule = null;
@@ -460,8 +463,106 @@ async function openDeskNine(button, chapter) {
   }
 }
 
+let mathWrongBook;
+let mathWrongBookLoading;
+let mathWrongBookOpen = false;
+
+function personalMathWrongEntries() {
+  return questions.filter(q => q.subject === 'math' && !q.sample).flatMap(q => {
+    const original = originalHistory(q);
+    const wrong = original.filter(result => !result.correct);
+    const entries = [];
+    if (wrong.length || (!q.classroom && !original.length)) {
+      entries.push({
+        question:q, variant:false, latest:original.at(-1), latestWrong:wrong.at(-1), attempts:wrong.length,
+        figures:renderFigures(q), photo:q.photo && photoPattern.test(q.photo) ? renderPhoto(q) : '',
+      });
+    }
+    if (q.variant) {
+      const history = q.history.filter(result => result.variant);
+      const variantWrong = history.filter(result => !result.correct);
+      if (variantWrong.length) entries.push({
+        question:q, variant:true, latest:history.at(-1), latestWrong:variantWrong.at(-1), attempts:variantWrong.length,
+      });
+    }
+    return entries;
+  });
+}
+
+function renderMathWrongBook() {
+  if (mathWrongBookOpen && mathWrongBook) queueMicrotask(refreshMathWrongBook);
+  return '<section class="panel math-resources" id="math-wrong-book" aria-label="数学错题本">'
+    + heading('数学错题本', 'file')
+    + '<p>汇总这台设备上的错题。在宏浩做题的设备上导出，再把文件发给老师。</p>'
+    + '<div class="action-row">'
+    + '<button type="button" class="button secondary" data-action="math-wrong-book" aria-controls="math-wrong-list" aria-expanded="'
+    + String(mathWrongBookOpen) + '">' + (mathWrongBookOpen ? '收起错题本' : '查看错题本') + '</button>'
+    + action('一键导出错题', 'export-math-wrong', '', 'button primary')
+    + '</div><p class="muted" data-math-wrong-status role="status" hidden></p>'
+    + '<div id="math-wrong-list"' + (mathWrongBookOpen ? '' : ' hidden') + '></div></section>';
+}
+
+function refreshMathWrongBook() {
+  const list = document.querySelector('#math-wrong-list');
+  if (mathWrongBookOpen && mathWrongBook && list) mathWrongBook.render(list);
+}
+
+async function openMathWrongBook(button, value, exportOnly = false) {
+  const list = document.querySelector('#math-wrong-list');
+  if (!list) return;
+  const panel = list.closest('section');
+  const viewButton = panel.querySelector('[data-action="math-wrong-book"]');
+  const status = panel.querySelector('[data-math-wrong-status]');
+  const report = message => {
+    status.hidden = !message;
+    status.textContent = message;
+  };
+  if (!exportOnly && mathWrongBookOpen && button) {
+    mathWrongBookOpen = false;
+    viewButton.setAttribute('aria-expanded', 'false');
+    viewButton.textContent = '查看错题本';
+    list.hidden = true;
+    list.replaceChildren();
+    report('');
+    return;
+  }
+  report(mathWrongBook ? '' : '正在读取这台设备上的错题…');
+  if (button) button.disabled = true;
+  try {
+    mathWrongBookLoading ??= import('./study-math-wrong-book.js?v=20261204-wrong-book').then(async module => {
+      const book = module.createMathWrongBook({getPersonalEntries:personalMathWrongEntries, download:exportFile, today:dayKey});
+      await book.ready;
+      return book;
+    }).catch(error => { mathWrongBookLoading = null; throw error; });
+    mathWrongBook = await mathWrongBookLoading;
+    if (!panel.isConnected) return;
+    if (exportOnly) {
+      const count = mathWrongBook.export();
+      report(count ? '已导出 ' + count + ' 题。请在下载中找到文件并发给老师。' : '这台设备暂时没有错题可导出。');
+      refreshMathWrongBook();
+      return;
+    }
+    mathWrongBookOpen = true;
+    viewButton.setAttribute('aria-expanded', 'true');
+    viewButton.textContent = '收起错题本';
+    list.hidden = false;
+    refreshMathWrongBook();
+    report('');
+  } catch {
+    if (panel.isConnected) report('错题本暂时没加载出来，请再点一次重试。');
+  } finally {
+    if (button) button.disabled = false;
+  }
+}
+window.addEventListener('math-wrong-book:change', refreshMathWrongBook);
+window.addEventListener('storage', event => {
+  if (event.key && /^honghao-math-9a\.v1$|^honghao-(?:desk-geometry|complete-square|square-difference)-v1:/.test(event.key)) {
+    refreshMathWrongBook();
+  }
+});
+
 function renderMathClassroom() {
-  return renderDeskNine() + renderDeskProofPanel() + '<section class="panel math-resources" aria-label="完全平方公式专项">'
+  return renderMathWrongBook() + renderDeskNine() + renderDeskProofPanel() + '<section class="panel math-resources" aria-label="完全平方公式专项">'
     + heading('完全平方公式专项', 'book')
     + '<div class="action-row"><a class="button secondary" href="honghao-math-mindmap.html?v=20261204-square-all#chapter-21">'
     + '打开七下《整式的乘除》 · 全部 70 题</a></div></section>';
@@ -780,6 +881,8 @@ const handlersBase={...handlers};
 Object.assign(handlers,{
   'math-proof':openDeskProof,
   'math-nine':openDeskNine,
+  'math-wrong-book':openMathWrongBook,
+  'export-math-wrong':button=>openMathWrongBook(button, '', true),
   'export-raw':()=>exportFile(localStorage.getItem(key)||'{}','application/json','honghao-raw-'+dayKey()+'.json'),
   'import-pack':(_,s)=>onlineImport(s), 'reload-packs':()=>loadManifest(),
   'practice-english':()=>pickRound(sortForReview(englishClassroomQuestions())),
@@ -840,6 +943,7 @@ window.addEventListener('pagehide',()=>{if(session)persist(questions);});
 for(const name of ['lookup-book','export-json']){const previous=handlers[name];handlers[name]=(...args)=>{if(session){clearTimeout(draftTimer);if(!persist(questions))return;}return previous(...args);};}
 route();
 const deskPracticeLink = new URLSearchParams(location.search);
+if (page === 'math' && deskPracticeLink.get('wrong-book') === '1') openMathWrongBook(null);
 if (page === 'math' && deskPracticeLink.get('practice') === 'geometry-proof') openDeskProof(null, 'triangle');
 if (page === 'math' && deskPracticeLink.get('practice') === 'math-9a') openDeskNine(null, deskPracticeLink.get('chapter') || '51');
 loadManifest();

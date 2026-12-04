@@ -23,17 +23,16 @@ function loadStyle() {
   document.head.append(link);
 }
 
-export function createProofPractice(onClose) {
-  loadStyle();
+const unsavedProofRecords = new Map();
+
+function proofRecordReader() {
   const previous = {
     three: readStorage('honghao_geometry_three_nights_v1') || {},
     quad: readStorage('honghao_quadrilaterals_draft_v1') || {},
     weekend: readStorage('hh-geometry-weekend-20261130-v1') || {},
   };
-  const unsaved = new Map();
-
-  function record(q) {
-    const current = unsaved.get(q.id) || readStorage(recordPrefix + q.id);
+  return q => {
+    const current = unsavedProofRecords.get(q.id) || readStorage(recordPrefix + q.id);
     if (current) return current;
     if (q.legacyKey === 'weekend') {
       return {note: previous.weekend.notes?.[q.number] || '',
@@ -45,8 +44,22 @@ export function createProofPractice(onClose) {
     return {note: item.note || '',
       status: ['review', 'wrong'].includes(item.status) ? 'review' : item.status === 'mastered' ? 'mastered' : '',
       steps: legacy.reading?.counts?.[q.id] || 0};
-  }
+  };
+}
 
+export function getProofWrongEntries() {
+  const read = proofRecordReader();
+  return proofQuestions.flatMap(question => {
+    const record = read(question);
+    return record.status === 'review' || record.reviewedBefore
+      ? [{question, record, group: '几何证明 · ' + groupById.get(question.group).label}]
+      : [];
+  });
+}
+
+export function createProofPractice(onClose) {
+  loadStyle();
+  const record = proofRecordReader();
   const root = document.createElement('div');
   root.className = 'desk-proof';
   root.setAttribute('role', 'region');
@@ -81,10 +94,10 @@ export function createProofPractice(onClose) {
     const value = {...record(q), ...changes};
     try {
       localStorage.setItem(recordPrefix + q.id, JSON.stringify(value));
-      unsaved.delete(q.id);
+      unsavedProofRecords.delete(q.id);
       return true;
     } catch {
-      unsaved.set(q.id, value);
+      unsavedProofRecords.set(q.id, value);
       status.textContent = '浏览器暂时无法保存，可以导出本次笔记。';
       return false;
     }
@@ -250,7 +263,9 @@ export function createProofPractice(onClose) {
       find(steps === current.steps.length ? '[data-proof-action="fold"]' : '[data-proof-action="step"]')?.focus({preventScroll:true});
     } else if (action === 'mark' || action === 'master') {
       const next = action === 'mark' ? 'review' : 'mastered';
-      save(current, {status: saved.status === next ? '' : next});
+      save(current, {status: saved.status === next ? '' : next,
+        reviewedBefore: saved.reviewedBefore || (next === 'mastered' && saved.status === 'review')});
+      window.dispatchEvent(new Event('math-wrong-book:change'));
       render();
       find('[data-proof-action="' + action + '"], [data-proof-action="show-all"]')?.focus({preventScroll:true});
     } else if (action === 'previous' || action === 'next') {
