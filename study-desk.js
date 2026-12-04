@@ -411,7 +411,7 @@ function renderDeskNine() {
   });
   return '<section id="math-grade-nine" class="panel math-resources" aria-label="九年级上册数学题库">'
     + heading('九年级上册题库', 'book')
-    + '<p>北师大版 · 2026 秋新版 · 6 章 108 题</p>'
+    + '<p>北师大版 · 2026 秋新版 · 6 章 258 题</p>'
     + '<div class="action-row">' + deskGradeNine.map((name,i) => {
       const chapter = String(51+i);
       return '<button class="button secondary" type="button" data-action="math-nine" data-value="' + chapter
@@ -430,7 +430,7 @@ async function openDeskNine(button, chapter) {
   markActive(chapter);
   if (!deskNinePractice) host.innerHTML = '<p class="muted" role="status">正在加载九上题库…</p>';
   try {
-    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204');
+    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204-sourced');
     const {createChapterPractice} = await deskNineModule;
     if (request !== deskNineRequest || !host.isConnected) return;
     deskNinePractice ??= createChapterPractice(() => {
@@ -452,7 +452,7 @@ async function openDeskNine(button, chapter) {
       }
     });
     if (!host.contains(deskNinePractice.root)) host.replaceChildren(deskNinePractice.root);
-    deskNinePractice.open(chapter);
+    deskNinePractice.open(chapter, {mode: !button && deskPracticeLink.get('set') === 'new' ? 'new' : 'all'});
   } catch {
     if (request !== deskNineRequest || !host.isConnected) return;
     deskNineModule = null;

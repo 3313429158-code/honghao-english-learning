@@ -1,12 +1,23 @@
 import {chapters, typeNames, levelNames, sourceNames, sources} from './chapters.js';
-import {questions} from './questions.js';
+import {questions as originalQuestions} from './questions.js';
+import {papers, sourcedQuestions} from './sourced-questions.js';
 import {renderFigure} from './figures.js';
 
 const storageKey = 'honghao-math-9a.v1';
 const statusNames = {review: '待重练', done: '已掌握'};
 const chapterNames = '一二三四五六';
 const escape = value => String(value).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const questions = Object.fromEntries(chapters.map(({id}) => [id, [...originalQuestions[id], ...sourcedQuestions[id]]]));
+const sourceLabels = {
+  real: '中考真题选编',
+  school: '校卷选编',
+  mock: '模拟试卷选编',
+  practice: '同步或专题题',
+  exam: sourceNames.exam,
+  original: sourceNames.original,
+};
 const sourceKind = question => {
+  if (question.paper) return papers[question.paper].kind;
   if (!question.source) return 'original';
   if (sources[question.source][0].endsWith('真题简写')) return 'real';
   return question.source.startsWith('sz') ? 'exam' : 'practice';
@@ -19,9 +30,17 @@ const passPractice = new Set([
   '55-02','55-05','55-06','55-10','55-11','55-14','55-16',
   '56-04','56-05','56-06','56-07','56-14','56-15',
 ]);
+function questionSource(question) {
+  if (!question.paper) return sources[question.source];
+  const {title, url} = papers[question.paper];
+  const match = /^(\d+)(.*)$/.exec(question.paperNumber);
+  const label = match ? '第 ' + match[1] + ' 题' + match[2] : question.paperNumber;
+  return [title + ' · ' + label, url];
+}
+
 const isPass = question => question.difficulty === 1 || passPractice.has(question.id);
 const allQuestions = Object.values(questions).flat();
-const cssUrl = new URL('./practice.css', import.meta.url).href;
+const cssUrl = new URL('./practice.css?v=20261204-sourced', import.meta.url).href;
 let sessionRecords;
 
 function loadStyles() {
@@ -84,15 +103,16 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
       && (!filters.level || String(q.difficulty) === filters.level)
       && (!filters.source || sourceKind(q) === filters.source)
       && (!filters.kind || q.kind === filters.kind)
+      && (filters.mode !== 'new' || q.paper)
       && (filters.mode !== 'review' || records[q.id]?.status === 'review')
       && (filters.mode !== 'pass' || isPass(q)));
   }
 
-  function open(chapterId, {focus = true} = {}) {
+  function open(chapterId, {focus = true, mode = 'all'} = {}) {
     chapter = chapters.find(item => item.id === chapterId);
     if (!chapter) return;
     onChapterChange(chapterId);
-    filters = {section: '', level: '', source: '', kind: '', mode: 'all'};
+    filters = {section: '', level: '', source: '', kind: '', mode};
     current = questions[chapter.id].find(q=>q.id === records['last-' + chapter.id]) ?? questions[chapter.id][0];
     answerStep = 0;
     resultMessage = '';
@@ -123,13 +143,13 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     const record = records[question.id] ?? {};
     const questionNumber = Number(question.id.slice(-2));
     const index = list.indexOf(question);
-    const source = sources[question.source];
+    const source = questionSource(question);
     const notes = !question.options ? '<label class="nine-work">写下答案或证明思路<textarea data-nine-draft rows="3" maxlength="2500"'
       + ' placeholder="也可以在纸上作答，做完再核对">' + escape(record.draft || '') + '</textarea></label>' : '';
     return '<article class="nine-card" aria-labelledby="nine-q-' + question.id + '">'
       + '<div class="nine-question-meta"><span>' + escape(questionChapter.sections[question.section - 1]) + '</span>'
       + '<span>' + typeNames[question.kind] + '</span><span>' + levelNames[question.difficulty] + '</span>'
-      + '<span>' + sourceNames[sourceKind(question)] + '</span></div>'
+      + '<span>' + sourceLabels[sourceKind(question)] + '</span></div>'
       + '<h4 id="nine-q-' + question.id + '" data-nine-question-heading tabindex="-1">第 ' + questionNumber + ' 题 · ' + escape(question.title) + '</h4>'
       + '<p class="nine-prompt">' + escape(question.prompt) + '</p>' + renderFigure(question.figure) + options(question) + notes
       + '<div class="nine-controls">'
@@ -161,14 +181,21 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     const chapterControls = chapters.map(ch=>button(ch.name, 'chapter', ch.id, {active:ch === chapter})).join('');
     const sectionChoices = (showChapters && filters.mode === 'review') ? [['','全部章节']] :
       [['','全部小节'], ...chapter.sections.map((name,i)=>[i+1,name])];
+    const sourceRange = filters.mode === 'review' ? reviewRange.filter(q=>records[q.id]?.status === 'review')
+      : filters.mode === 'new' ? sourcedQuestions[chapter.id] : filters.mode === 'pass' ? bank.filter(isPass) : bank;
+    const sourceChoices = Object.entries(sourceLabels).flatMap(([id, label]) => {
+      const count = sourceRange.filter(q => sourceKind(q) === id).length;
+      return count || filters.source === id ? [[id, label + ' · ' + count + ' 题']] : [];
+    });
     const selectors = select('小节', 'section', sectionChoices, filters.section)
       + select('难度', 'level', [['','全部难度'], ...Object.entries(levelNames)], filters.level)
       + select('题型', 'kind', [['','全部题型'], ...Object.entries(typeNames)], filters.kind)
-      + select('题源', 'source', [['','全部题源'], ...Object.entries(sourceNames)], filters.source);
+      + select('题源', 'source', [['','全部题源'], ...sourceChoices], filters.source);
     root.innerHTML = '<div class="nine-head"><div><h3 tabindex="-1" data-nine-heading>' + title + '</h3>'
       + '<p>' + bank.length + ' 题 · 已掌握 ' + done + ' 题</p></div>' + button('收起练习', 'close') + '</div>'
       + (showChapters ? '<nav class="nine-controls nine-chapter-nav" aria-label="九上章节">' + chapterControls + '</nav>' : '')
       + '<div class="nine-controls nine-modes">' + button('全部题目', 'mode', 'all', {active:filters.mode === 'all'})
+      + button('新增题 · ' + sourcedQuestions[chapter.id].length, 'mode', 'new', {active:filters.mode === 'new'})
       + button('及格先练', 'mode', 'pass', {active:filters.mode === 'pass'})
       + button('重练错题 · ' + review, 'mode', 'review', {active:filters.mode === 'review'}) + '</div>'
       + (filters.mode === 'pass' ? '<p class="nine-result">先做基础题和常见中考题的前置练习。</p>' : '')
@@ -218,7 +245,7 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
     const {nineAction:action, nineValue:value} = control.dataset;
     const focusControl = () => root.querySelector('[data-nine-action="' + action + '"][data-nine-value="' + value + '"]')?.focus({preventScroll:true});
     if (action === 'close') return close();
-    if (action === 'chapter') return open(value);
+    if (action === 'chapter') return open(value, {mode: filters.mode === 'new' ? 'new' : 'all'});
     if (action === 'mode') {
       filters = {section:'', level:'', source:'', kind:'', mode:value};
       answerStep = 0;

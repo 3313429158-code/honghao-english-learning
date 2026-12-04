@@ -468,7 +468,8 @@ function renderUpperChapterBank(code) {
   bank.id = 'nine-chapter-bank';
   const heading = element('h3', '本章题库');
   const actions = element('div', '', 'card-tools');
-  const start = element('button', '开始练习 · 18 题', 'back multiplication-start');
+  const questionCounts = [46, 42, 42, 42, 43, 43];
+  const start = element('button', '开始练习 · ' + questionCounts[Number(code[1]) - 1] + ' 题', 'back multiplication-start');
   const host = element('div');
   const note = element('p', '按小节和难度选题，先做后看提示与分步解析。');
   start.id = 'nine-chapter-start';
@@ -490,7 +491,7 @@ function renderUpperChapterBank(code) {
     host.textContent = '正在加载本章题库…';
     loading = true;
     try {
-      upperChapterModule ??= import('./study-math-nine/practice.js?v=20261204');
+      upperChapterModule ??= import('./study-math-nine/practice.js?v=20261204-sourced');
       const {createChapterPractice} = await upperChapterModule;
       if (!bank.isConnected) return;
       practice = createChapterPractice(() => {
