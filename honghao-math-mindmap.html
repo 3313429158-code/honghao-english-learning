@@ -443,7 +443,7 @@ function createFormulaPracticeControls(host, returnHash) {
       if (activeFormula !== formula) {
         practice = createFormulaPractice({formula, onClose: () => {
           buttons.forEach(item => item.setAttribute('aria-expanded', 'false'));
-          if (['#complete-square-practice', '#square-difference-practice', '#factorisation-square-difference'].includes(location.hash)) {
+          if (['#complete-square-practice', '#square-difference-practice'].includes(location.hash)) {
             history.replaceState(null, '', returnHash);
           }
           opener.focus();
@@ -524,13 +524,9 @@ function addChapterSections() {
       element('h3', '平方差公式专项'),
       element('p', '八年级下册第 3 节《公式法》，课本第 118 页。练先提公因式，再用平方差分解。')
     );
-    const host = element('div');
-    host.id = 'factorisation-practice-holder';
-    const addPracticeButton = createFormulaPracticeControls(host, '#chapter-44');
-    const start = addPracticeButton(topic, '练平方差 · ' + squareDifferenceData.questions.length + ' 题',
-      'all', 'back', 'square-difference');
-    start.id = 'square-difference-start';
-    topic.append(host);
+    const practiceLink = element('a', '开始练习 · 22 题', 'exam-tag primary');
+    practiceLink.href = 'honghao-square-difference.html';
+    topic.append(practiceLink);
     card.insertBefore(topic, practice);
   }
   card.insertBefore(exam,practice);
@@ -779,9 +775,13 @@ else if (location.hash === '#complete-square-practice') {
   goToChapter('21');
   card.querySelector('#complete-square-start').click();
 }
-else if (location.hash === '#square-difference-practice' || location.hash === '#factorisation-square-difference') {
-  goToChapter(location.hash === '#square-difference-practice' ? '21' : '44');
+else if (location.hash === '#square-difference-practice') {
+  goToChapter('21');
   card.querySelector('#square-difference-start').click();
+}
+else if (location.hash === '#factorisation-square-difference') {
+  history.replaceState(null, '', '#chapter-44');
+  goToChapter('44');
 }
 else if (location.hash === '#multiplication-formulas') {
   goToChapter('21');
