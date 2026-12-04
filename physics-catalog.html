@@ -140,6 +140,7 @@ h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4rem); font-weight: 850; letter-s
 .film-still, .cover-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
 .film-still { background-image: url("physics-cover-stills.webp"); background-size: 700% 1300%; background-position: calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12); background-repeat: no-repeat; }
 .apparatus-film-still { background-image: url("physics-previews/apparatus-stills.webp?v=1"); background-size: 300% 200%; background-position: calc(var(--apparatus-col) * 50%) calc(var(--apparatus-row) * 100%); }
+.solid-film-still { background-image: url("physics-previews/solid-stills.webp?v=1"); background-size: 200% 200%; background-position: calc(var(--solid-col) * 100%) calc(var(--solid-row) * 100%); }
 .lens-film-still { background-image: url("physics-exam/lens-cover.webp?v=6"), url("physics-cover-stills.webp"); background-size: 100% 100%, 700% 1300%; background-position: center, calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12); }
 .cover-video { border: 0; opacity: 0; object-fit: fill; }
 .cover-video.ready { opacity: 1; }
@@ -361,7 +362,7 @@ h3 { margin: 0; font-size: clamp(.96rem, 1.26vw, 1.16rem); line-height: 1.38; ov
 </a></article>
 <article class="cell" data-chapter="8" data-original="86" data-topic="牛顿第一定律">
 <a class="experiment" id="lab-22" href="physics-exam/?id=22&amp;mode=demo">
-  <div class="screen" style="--col:0;--row:3" aria-hidden="true"><span class="film-still"></span></div>
+  <div class="screen" style="--col:0;--row:3;--solid-col:0;--solid-row:0" aria-hidden="true"><span class="film-still solid-film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">22</span><span>8.1 · 运动和力</span></div>
   <h3>用小车和斜面探究阻力对运动的影响</h3><p>小车从同一斜面滑下，在不同表面滑行</p></div>
 </a></article>
@@ -439,7 +440,7 @@ h3 { margin: 0; font-size: clamp(.96rem, 1.26vw, 1.16rem); line-height: 1.38; ov
 </a></article>
 <article class="cell" data-chapter="11" data-original="26" data-topic="动能和势能">
 <a class="experiment" id="lab-34" href="physics-exam/?id=34&amp;mode=demo">
-  <div class="screen" style="--col:5;--row:4" aria-hidden="true"><span class="film-still"></span></div>
+  <div class="screen" style="--col:5;--row:4;--solid-col:1;--solid-row:0" aria-hidden="true"><span class="film-still solid-film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">34</span><span>11.3 · 功和机械能</span></div>
   <h3>探究动能大小与哪些因素有关</h3><p>小球滚下斜面，撞动木块</p></div>
 </a></article>
@@ -457,7 +458,7 @@ h3 { margin: 0; font-size: clamp(.96rem, 1.26vw, 1.16rem); line-height: 1.38; ov
 </a></article>
 <article class="cell" data-chapter="12" data-original="29" data-topic="杠杆">
 <a class="experiment" id="lab-37" href="physics-exam/?id=37&amp;mode=demo">
-  <div class="screen" style="--col:1;--row:5" aria-hidden="true"><span class="film-still"></span></div>
+  <div class="screen" style="--col:1;--row:5;--solid-col:0;--solid-row:1" aria-hidden="true"><span class="film-still solid-film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">37</span><span>12.1 · 简单机械</span></div>
   <h3>探究杠杆的平衡条件</h3><p>移动钩码，调整杠杆两边的力矩</p></div>
 </a></article>
@@ -469,7 +470,7 @@ h3 { margin: 0; font-size: clamp(.96rem, 1.26vw, 1.16rem); line-height: 1.38; ov
 </a></article>
 <article class="cell" data-chapter="12" data-original="31" data-topic="滑轮">
 <a class="experiment" id="lab-39" href="physics-exam/?id=39&amp;mode=demo">
-  <div class="screen" style="--col:3;--row:5" aria-hidden="true"><span class="film-still"></span></div>
+  <div class="screen" style="--col:3;--row:5;--solid-col:1;--solid-row:1" aria-hidden="true"><span class="film-still solid-film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">39</span><span>12.3 · 简单机械</span></div>
   <h3>比较定滑轮与动滑轮</h3><p>对比定滑轮和动滑轮的拉力与位移</p></div>
 </a></article>
@@ -792,7 +793,7 @@ h3 { margin: 0; font-size: clamp(.96rem, 1.26vw, 1.16rem); line-height: 1.38; ov
 <div id="empty" class="empty" hidden><p>没有找到实验。试试“透镜”“浮力”或切回全部章节。</p></div>
 </main>
 <script>
-const previewClips = [["covers-01",0,16248],["covers-01",16248,25442],["covers-01",25442,36123],["covers-01",36123,46163],["covers-01",46163,54543],["covers-01",54543,62221],["covers-01",62221,70898],["covers-01",70898,84783],["covers-01",84783,94925],["covers-01",94925,100822],["covers-01",100822,108919],["covers-01",108919,115261],["covers-02",0,12301],["covers-02",12301,26439],["covers-02",26439,37616],["covers-02",37616,44260],["covers-02",44260,51133],["covers-02",51133,58247],["covers-02",58247,64013],["covers-09",0,13298],["covers-09",13298,23645],["covers-03",11645,18544],["covers-03",18544,26927],["covers-03",26927,37978],["covers-03",37978,45354],["covers-09",23645,35158],["covers-09",35158,45682],["covers-03",59426,67390],["covers-03",67390,74071],["covers-03",74071,80287],["covers-03",80287,87676],["covers-04",0,6113],["covers-04",6113,14910],["covers-04",14910,21507],["covers-04",21507,27298],["covers-04",27298,41735],["covers-04",41735,50666],["covers-04",50666,64984],["covers-04",64984,72396],["covers-04",72396,80334],["covers-04",80334,88259],["covers-05",0,7453],["covers-05",7453,41524],["covers-05",41524,55556],["covers-05",55556,65533],["covers-05",65533,75317],["covers-05",75317,84509],["covers-05",84509,92037],["covers-05",92037,98662],["covers-05",98662,105443],["covers-05",105443,111697],["covers-05",111697,118108],["covers-05",118108,124859],["covers-06",0,7920],["covers-06",7920,16106],["covers-06",16106,23550],["covers-06",23550,32627],["covers-06",32627,41432],["covers-06",41432,47819],["covers-06",47819,54367],["covers-06",54367,62198],["covers-06",62198,68929],["covers-06",68929,76503],["covers-06",76503,84181],["covers-06",84181,89336],["covers-07",0,7701],["covers-07",7701,13948],["covers-07",13948,23505],["covers-07",23505,31791],["covers-07",31791,40151],["covers-07",40151,48473],["covers-07",48473,54730],["covers-07",54730,62770],["covers-07",62770,68307],["covers-09",45682,58245],["covers-07",77528,84083],["covers-07",84083,89944],["covers-09",58245,69823],["covers-08",7406,14942],["covers-08",14942,27935],["covers-08",27935,37977],["covers-08",37977,48520],["covers-08",48520,61895],["covers-08",61895,71899],["covers-08",71899,77664],["covers-08",77664,85004],["covers-08",85004,93208],["covers-08",93208,104702],["covers-08",104702,111423],["covers-08",111423,117461],["covers-08",117461,124997]];
+const previewClips = [["covers-01",0,16248],["covers-01",16248,25442],["covers-01",25442,36123],["covers-01",36123,46163],["covers-01",46163,54543],["covers-01",54543,62221],["covers-01",62221,70898],["covers-01",70898,84783],["covers-01",84783,94925],["covers-01",94925,100822],["covers-01",100822,108919],["covers-01",108919,115261],["covers-02",0,12301],["covers-02",12301,26439],["covers-02",26439,37616],["covers-02",37616,44260],["covers-02",44260,51133],["covers-02",51133,58247],["covers-02",58247,64013],["covers-09",0,13298],["covers-09",13298,23645],["covers-10",0,10956],["covers-03",18544,26927],["covers-03",26927,37978],["covers-03",37978,45354],["covers-09",23645,35158],["covers-09",35158,45682],["covers-03",59426,67390],["covers-03",67390,74071],["covers-03",74071,80287],["covers-03",80287,87676],["covers-04",0,6113],["covers-04",6113,14910],["covers-10",10956,21621],["covers-04",21507,27298],["covers-04",27298,41735],["covers-10",21621,37427],["covers-04",50666,64984],["covers-10",37427,50196],["covers-04",72396,80334],["covers-04",80334,88259],["covers-05",0,7453],["covers-05",7453,41524],["covers-05",41524,55556],["covers-05",55556,65533],["covers-05",65533,75317],["covers-05",75317,84509],["covers-05",84509,92037],["covers-05",92037,98662],["covers-05",98662,105443],["covers-05",105443,111697],["covers-05",111697,118108],["covers-05",118108,124859],["covers-06",0,7920],["covers-06",7920,16106],["covers-06",16106,23550],["covers-06",23550,32627],["covers-06",32627,41432],["covers-06",41432,47819],["covers-06",47819,54367],["covers-06",54367,62198],["covers-06",62198,68929],["covers-06",68929,76503],["covers-06",76503,84181],["covers-06",84181,89336],["covers-07",0,7701],["covers-07",7701,13948],["covers-07",13948,23505],["covers-07",23505,31791],["covers-07",31791,40151],["covers-07",40151,48473],["covers-07",48473,54730],["covers-07",54730,62770],["covers-07",62770,68307],["covers-09",45682,58245],["covers-07",77528,84083],["covers-07",84083,89944],["covers-09",58245,69823],["covers-08",7406,14942],["covers-08",14942,27935],["covers-08",27935,37977],["covers-08",37977,48520],["covers-08",48520,61895],["covers-08",61895,71899],["covers-08",71899,77664],["covers-08",77664,85004],["covers-08",85004,93208],["covers-08",93208,104702],["covers-08",104702,111423],["covers-08",111423,117461],["covers-08",117461,124997]];
 const screens = [...document.querySelectorAll('.screen')];
 const volumes = [...document.querySelectorAll('.volume')];
 const chapter = document.querySelector('#chapter');
