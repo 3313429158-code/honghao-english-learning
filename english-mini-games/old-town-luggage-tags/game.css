@@ -1,0 +1,30 @@
+body[data-mode=luggage]{--paper:#f3ead3;--shell:#fff7dc;--ink:#39433a;--accent:#8c412f;--line:#a08b62;--wash:#e9d6a9;--dark:#41584b;--radius:8px}
+[data-mode=luggage] .hero{min-height:223px;border:2px solid #846244}
+[data-mode=luggage] .hero img{object-position:center 60%}
+[data-mode=luggage] .hero::after{background:linear-gradient(90deg,#292e25ed,#2a302695 42%,transparent 77%)}
+[data-mode=luggage] .workspace{grid-template-columns:minmax(225px,.66fr) minmax(0,1.56fr)}
+[data-mode=luggage] .bench{background:#5e755e;border-color:#486147;padding:9px}
+.luggage-desk{min-width:0;display:grid;gap:8px}
+.parcel-board,.tag-step{padding:8px 9px;background:#fff3ce;border:1px solid #9e865a;border-radius:6px;min-width:0}
+.parcel-desk{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:7px}
+.parcel-desk p{font-size:.82rem;margin:0 0 4px;color:#4f4a36}
+.luggage-icons{display:grid;grid-auto-flow:column;place-items:center;font-size:1.65rem;gap:1px;color:#6e492e}
+[data-delivered=true] .luggage-icons{color:#386749;animation:delivered .45s steps(6,end)}
+@keyframes delivered{from{transform:translateX(-14px);opacity:.4}to{transform:translateX(0);opacity:1}}
+.wood-tag{background:#e1c188;border:1px solid #9a6f43;padding:8px;border-radius:4px;overflow-wrap:anywhere;word-wrap:break-word}
+.wood-tag b{font-size:1.02rem}
+.wood-tag strong{font-size:1.1rem;color:#972f26}
+.tag-step h2{margin:0 0 7px;font-size:1rem}
+.claim-tickets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.claim-ticket{padding:6px 4px;background:#f4e6bd;display:grid;justify-items:center;min-width:0;overflow-wrap:anywhere}
+.claim-ticket>[lang=en]{font-size:.82rem}
+.claim-ticket[aria-pressed=true]{background:#dbe5bc;border-color:#6d8052}
+.stamp-table{display:grid;grid-template-columns:85px minmax(0,1fr);align-items:center;gap:7px}
+.tag-stamps,.tools-row{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+.stamp-slot,.ink-stamp{display:grid;place-items:center;min-height:44px;width:38px;border:1px dashed #9d8057;border-radius:4px;font-size:1.25rem;text-align:center;padding:0}
+.ink-stamp{background:#e8b286;border-color:#a9614d;color:#762d29}
+.tag-tool{display:flex;align-items:center;gap:5px;padding:5px 7px;background:#efd39f;font-size:.85rem}
+.tag-tool b{font-size:1.35rem;color:#9a3b30}
+.eraser-tip{margin:0;font-size:.84rem;color:#624c37;grid-column:1/-1}
+@media(max-width:760px){[data-mode=luggage] .workspace{grid-template-columns:1fr}[data-mode=luggage] .hero{min-height:149px}}
+@media(max-width:355px){.claim-ticket>[lang=en]{font-size:.73rem}.stamp-table{grid-template-columns:75px minmax(0,1fr)}.stamp-slot,.ink-stamp{width:35px}}
