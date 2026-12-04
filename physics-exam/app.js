@@ -9,6 +9,7 @@ import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,ov
 import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
 import {variableModels} from "./variable-models.js?v=4";
 import {compareVariables} from "./variables.js?v=4";
+import {fitExperiment,fullscreenControl} from "./projection.js?v=1";
 
 const units = {
   electric:["电学接线与排故","自己连导线、选量程、判滑片方向，再用两表读数找故障。",61,electric],
@@ -46,6 +47,7 @@ function title(eyebrow,heading,description){
   h.append(node("p","overline",eyebrow),node("h1","",heading));
   if(description)h.append(node("p","description",description));
   root.append(h);
+  return h;
 }
 function overview(){
   document.title="深圳中考物理实验 · 专项训练";
@@ -171,8 +173,9 @@ function taskBank(id,key,parent){
   referencePrompt(id,parent,task.rubric);
 }
 function guided(id, file){
-  const frame=node("iframe","frame");
+  const frame=node("iframe","projection-frame");
   frame.title=experiments[id][0]+" · 课本实验";
+  frame.setAttribute("scrolling","no");
   frame.src="../"+file;
   frame.addEventListener("load",()=>{
     const doc=frame.contentDocument;
@@ -191,6 +194,7 @@ function guided(id, file){
       a.href=new URL(url(next,"demo"),location.href).href;
       a.target="_top";
     }
+    fitExperiment(frame,doc,id);
   });
   root.append(frame);
 }
@@ -209,12 +213,13 @@ async function lesson(id,mode){
     if(practice)taskBank(id,key,root);
     return;
   }
-  title("实验 "+formatId(id)+" · 课本 "+section,name,practice&&unit?unit[1]:"");
-  if(file&&(unit||model)){
+  const projecting=file&&!practice&&!comparing;
+  const heading=title("实验 "+formatId(id)+" · 课本 "+section,name,practice&&unit?unit[1]:"");
+  if(file&&(unit||model||projecting)){
     const nav=node("nav","tabs");
     nav.setAttribute("aria-label","实验方式");
     const demo=link("课本演示",url(id,"demo"));
-    nav.append(demo);
+    if(unit||model)nav.append(demo);
     if(!practice&&!comparing)demo.setAttribute("aria-current","page");
     if(unit){
       const exam=link(id===41?"斜面效率变式":expandedPractice.has(id)?"独立练习 · 调变量":"独立练习",url(id,"practice"));
@@ -226,7 +231,15 @@ async function lesson(id,mode){
       if(comparing)variables.setAttribute("aria-current","page");
       nav.append(variables);
     }
-    root.append(nav);
+    if(projecting){
+      document.body.classList.add("projection-page");
+      const controls=node("div","projection-header");
+      heading.before(controls);
+      nav.append(fullscreenControl());
+      controls.append(heading,nav);
+    }else{
+      root.append(nav);
+    }
   }
   if(comparing){
     compareVariables(root,id,model);
