@@ -147,8 +147,9 @@ function createFormulaPractice({onClose, formula = 'complete-square'}) {
           ${visibleSteps ? '<button type="button" class="back" data-square-action="fold">收起解析</button>' : ''}
         </div>
       </div>
+      ${finished && q.answer ? `<div class="square-answer"><b>答案</b><div>${q.answer}</div></div>` : ''}
       ${visibleSteps ? `<ol class="square-steps">${content}</ol>` : ''}
-      ${finished && q.answer ? `<div class="square-answer"><b>答案</b><div>${q.answer}</div><p>${q.pitfall}</p></div>` : ''}`;
+      ${finished && q.pitfall ? `<p class="square-method"><b>易错提醒</b> ${q.pitfall}</p>` : ''}`;
   }
 
   function renderQuestion(q) {
