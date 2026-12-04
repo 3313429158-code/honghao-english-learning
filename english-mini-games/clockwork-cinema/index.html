@@ -131,14 +131,14 @@ dialog::backdrop {background:#1d1814a8}
 }
 @media(prefers-reduced-motion:reduce) {*, *::after, *::before {animation:none !important;scroll-behavior:auto !important}}
 </style>
-</head>
+<link rel="stylesheet" href="polish.css?v=1"></head>
 <body>
 <header class="top">
   <div class="shell">
     <div class="wordmark"><span class="mark"><canvas width="96" height="96" data-draw="reel" aria-hidden="true"></canvas></span>猫头鹰电影院</div>
     <div class="top-actions">
       <button class="btn" id="sound" type="button" aria-pressed="true">音效开</button>
-      <button class="btn" id="gallery-open" type="button">片库 <span id="gallery-count">0/3</span></button>
+      <button class="btn" id="gallery-open" type="button">片库 <span id="gallery-count">0/4</span></button>
     </div>
   </div>
 </header>
@@ -175,7 +175,7 @@ dialog::backdrop {background:#1d1814a8}
       </div>
       <div class="slot-head">
         <h3>从左到右排信号</h3>
-        <button class="btn quiet" id="clear" type="button">清空</button>
+        <button type="button" class="btn quiet" id="preview" disabled>预演已排信号</button><button class="btn quiet" id="clear" type="button">清空</button>
       </div>
       <div class="slots" id="slots" aria-label="已排信号"></div>
       <p class="pool-head">点一个信号放入序列</p>
@@ -222,7 +222,8 @@ const actions = {
 const movies = [
   {name:'铃声开场', stage:'第一幕 · 开场信号', frames:[['bell','叮！'],['star','第一颗星亮了'],['curtain','开幕啦！']]},
   {name:'追光巡游', stage:'第二幕 · 追光巡游', frames:[['lamp','灯亮了'],['flag','信号旗升起'],['drum','咚咚！巡游开始']]},
-  {name:'午夜放映', stage:'第三幕 · 午夜放映', frames:[['horn','午夜号角'],['crank','摇柄转起来'],['reel','好戏开场！']]}
+   {name:'午夜放映', stage:'第三幕 · 午夜放映', frames:[['horn','午夜号角'],['crank','摇柄转起来'],['reel','好戏开场！']]},
+  {name:'金幕谢场',stage:'第四幕 · 金幕剧场',frames:[['star','谢场星亮了'],['curtain','幕布再开'],['reel','全场谢幕！']]}
 ];
 const patterns = {
   first: [['first',0],['before',1,2]],
@@ -232,7 +233,10 @@ const patterns = {
   mixed: [['last',3],['first',0],['after',2,1]],
   middle: [['before',2,3],['between',1,0,2]],
   series: [['before',2,3],['after',2,1],['before',0,1]],
-  endpoints: [['after',2,1],['first',0],['last',3]]
+  endpoints: [['after',2,1],['first',0],['last',3]],
+  relay: [['first',0],['second',1],['immediately',3,2],['last',4]],
+  encore: [['first',0],['before',1,2],['immediately',3,2],['last',4]],
+  exact: [['last',4],['second',1],['before',0,1],['before',2,3]]
 };
 const tasks = [
   ['first','bell lamp flag'], ['last','curtain drum lamp'],
@@ -240,7 +244,9 @@ const tasks = [
   ['before','flag curtain bell'], ['after','lamp horn crank'],
   ['mixed','drum star horn curtain'], ['before','crank bell star'],
   ['middle','star drum lamp flag'], ['series','bell horn flag crank'],
-  ['endpoints','curtain star bell lamp'], ['middle','flag lamp drum horn']
+  ['endpoints','curtain star bell lamp'], ['middle','flag lamp drum horn'],
+  ['relay','lamp bell flag curtain star'], ['encore','bell star horn drum crank'],
+  ['exact','flag crank star horn lamp'], ['encore','curtain lamp bell star drum']
 ];
 
 const byId = (id) => document.getElementById(id);
@@ -267,6 +273,7 @@ function makeQuestion(id, variant) {
   let solution = keywords.split(' ');
   if (variant) {
     const pick = Object.keys(actions).filter(key => !solution.includes(key));
+    if(pick.length<solution.length)pick.push(...solution);
     const shift = (variant - 1) % pick.length;
     solution = [...pick.slice(shift), ...pick.slice(0, shift)].slice(0, solution.length);
   }
@@ -278,6 +285,8 @@ function makeQuestion(id, variant) {
 function textFor([type, a, b, c]) {
   const act = actions[a];
   if (type === 'first' || type === 'last') return [act[0] + ' ' + type + '.', act[1] + '在' + (type === 'first' ? '第一步。' : '最后一步。')];
+  if(type==='second')return [act[0]+' second.',act[1]+'排第二。'];
+  if(type==='immediately')return [act[0]+' immediately after you '+actions[b][2]+'.','紧接着'+actions[b][1]+'之后，立刻'+act[1]+'。'];
   if (type === 'between') return [
     'After you ' + actions[b][2] + ' and before you ' + actions[c][2] + ', ' + act[2] + '.',
     '在' + actions[b][1] + '之后、' + actions[c][1] + '之前' + act[1] + '。'
@@ -293,6 +302,8 @@ function matches(order, [type, a, b, c]) {
   const B = order.indexOf(b);
   if (type === 'first') return A === 0;
   if (type === 'last') return A === order.length - 1;
+  if(type==='second')return A===1;
+  if(type==='immediately')return A===B+1;
   if (type === 'before') return A < B;
   if (type === 'after') return A > B;
   return B < A && A < order.indexOf(c);
@@ -313,7 +324,10 @@ function readState() {
         !validId(turn?.id) || !Number.isInteger(turn.variant) || turn.variant < 0) return fresh;
     const keys = makeQuestion(turn.id, turn.variant).solution;
     const expectedId = saved.mode === 'main' ? saved.index : saved.deck[saved.index];
-    if (validId(expectedId) && turn.id !== expectedId) return fresh;
+    if (validId(expectedId) && turn.id !== expectedId){
+      if(saved.mode==='main'&&saved.index===12&&turn.solved) saved.turn=newTurn(12);
+      else return fresh;
+    }
     if (!Array.isArray(turn.order) || turn.order.length !== keys.length || new Set(turn.order).size !== keys.length ||
         !turn.order.every(key => keys.includes(key)) || !Array.isArray(turn.placed) ||
         new Set(turn.placed).size !== turn.placed.length || !turn.placed.every(key => keys.includes(key))) return fresh;
@@ -393,12 +407,13 @@ function unlocked(index) {
 function paintTop() {
   ui.sound.textContent = state.sound ? '音效开' : '音效关';
   ui.sound.setAttribute('aria-pressed', state.sound);
-  ui['gallery-count'].textContent = movies.filter((_,i) => unlocked(i)).length + '/3';
+  ui['gallery-count'].textContent = movies.filter((_,i) => unlocked(i)).length + '/' + movies.length;
   ui['gallery-open'].disabled = playing;
 }
 function paintProgress() {
   const total = state.mode === 'main' ? tasks.length : state.deck.length;
-  const chapter = Math.floor(state.turn.id/4);
+  const chapter=Math.floor(state.turn.id/4);
+  ui.stage.dataset.chapter=String(chapter);
   ui.chapter.textContent = state.mode === 'main' ? (state.index >= total ? '放映结束' : movies[chapter].stage) : '变式回练';
   ui['progress-label'].textContent = Math.min(state.index + 1, total) + ' / ' + total;
   ui.progress.replaceChildren(...tasks.map((_,i) => {
@@ -410,6 +425,7 @@ function paintProgress() {
 }
 
 function renderSlots() {
+  byId('preview').disabled=playing||state.turn.solved||!state.turn.placed.length;
   const turn = state.turn;
   const locked = turn.solved || playing;
   ui.slots.style.setProperty('--count', turn.order.length);
@@ -579,7 +595,7 @@ function chime(step = 0) {
 
 const pause = ms => new Promise(resolve => setTimeout(resolve,ms));
 const reduceMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-async function project(order) {
+async function project(order,preview=false) {
   ui.projection.hidden = false;
   const reduced = reduceMotion();
   for (const [index,key] of order.entries()) {
@@ -601,8 +617,14 @@ async function project(order) {
   paintTop();
   renderSlots();
   showFeedback();
+  if(preview)ui.feedback.textContent='预演结束。核对放映单再试放，也可以调整顺序。';
   ui.run.focus({preventScroll:true});
 }
+
+byId('preview').onclick=()=>{
+  if(playing||state.turn.solved||!state.turn.placed.length)return;
+  stopVoice();playing=true;paintTop();renderSlots();project([...state.turn.placed],true);
+};
 
 function solve() {
   const turn = state.turn;

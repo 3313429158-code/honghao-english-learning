@@ -41,28 +41,47 @@
 @media(max-height:650px){.dessert-stage{max-width:155px}.making-dialog h2{font-size:20px}.making-dialog .making-word{font-size:16px}.making-dialog{padding:12px 15px}.making-dialog #replayOrder{margin-top:8px}.making-dialog p{min-height:20px;margin:5px 0}}
 
 .shopitem button{white-space:nowrap;font-size:12px;padding:7px 4px}.toast{pointer-events:none;bottom:calc(18px + env(safe-area-inset-bottom));padding:10px 16px;font-size:14px}
-</style></head><body>
+</style><link rel="stylesheet" href="polish.css?v=1"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="gem" viewBox="0 0 40 34"><path d="M2 11 10 2h20l8 9-18 21Z" fill="#04aaf2" stroke="#fff" stroke-width="2"/><path d="M2 11h36M10 2l4 9 6 21 6-21 4-9M14 11l6-9 6 9" fill="none" stroke="#98edff" stroke-width="2"/></symbol></defs></svg>
 <header class="top"><p class="brand">单词冰淇淋店</p><div class="wallet" aria-label="宝石余额"><svg class="gem"><use href="#gem"/></svg><span id="balance">20</span></div></header>
-<main class="layout"><aside class="welcome"><div class="speech" id="mascotTalk">小店开门啦！<br>一起为顾客做冰淇淋吧！</div><p>听订单 · 拼单词 · 做冰淇淋</p></aside><div><section id="game" class="panel" aria-label="接订单"><h1>拼出单词，开始制作</h1><p class="sub">听懂订单，拼出单词，做一杯甜甜的奖励</p><div id="play"><div class="row"><span class="tag" id="progressText">第 1 / 8 题</span><select id="difficulty" class="select" aria-label="练习难度"><option value="easy">入门 · 补字母</option><option value="full">进阶 · 完整拼写</option><option value="listen">挑战 · 听音默写</option></select></div><div class="progress" role="progressbar" aria-label="本轮进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="progressFill"></i></div><div class="clue"><div id="picture" class="picture" aria-hidden="true"></div><p class="meaning" id="meaning"></p><button class="listen" id="listen" aria-label="播放单词发音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5 5 9H2v6h3l5 4ZM14 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>听订单</button></div><div id="slots" class="slots" aria-label="单词拼写"></div><div id="letters" class="letters" aria-label="可选字母"></div><p id="feedback" class="feedback" role="status" aria-live="polite">选字母，也可以用键盘输入</p><button id="confirm" class="primary">制作冰淇淋</button><div class="helpers"><button id="undo" class="textbtn">撤回字母</button><button id="hint" class="textbtn">给我一个提示</button><button id="soundToggle" class="textbtn" aria-pressed="true">音效：开</button></div><p class="small" style="text-align:center;margin:7px 0 0" id="rewardNote">首次独立答对 +10 宝石</p></div><div id="summary" class="done hidden"></div></section>
+<main class="layout"><aside class="welcome"><div class="speech" id="mascotTalk">小店开门啦！<br>一起为顾客做冰淇淋吧！</div><p>听订单 · 拼单词 · 做冰淇淋</p></aside><div><section id="game" class="panel" aria-label="接订单"><h1>拼出单词，开始制作</h1><p class="sub">听懂订单，拼出单词，做一杯甜甜的奖励</p><div id="play"><div class="row"><span class="tag" id="progressText">第 1 / 8 题</span><select id="menuPack" class="select" aria-label="营业地点"><option value="fruit">水果花园</option><option value="market">晚霞甜筒车</option><option value="mixed">全部内置口味</option><option value="custom" hidden>我的词表</option></select><select id="difficulty" class="select" aria-label="练习难度"><option value="easy">入门 · 补字母</option><option value="full">进阶 · 完整拼写</option><option value="listen">挑战 · 听音默写</option></select></div><div class="progress" role="progressbar" aria-label="本轮进度" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"><i id="progressFill"></i></div><div class="clue"><div id="picture" class="picture" aria-hidden="true"></div><p class="meaning" id="meaning"></p><button class="listen" id="listen" aria-label="播放单词发音"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 5 5 9H2v6h3l5 4ZM14 8c3 2 3 6 0 8m3-11c5 4 5 10 0 14"/></svg>听订单</button></div><div id="slots" class="slots" aria-label="单词拼写"></div><div id="letters" class="letters" aria-label="可选字母"></div><p id="feedback" class="feedback" role="status" aria-live="polite">选字母，也可以用键盘输入</p><button id="confirm" class="primary">制作冰淇淋</button><div class="helpers"><button id="undo" class="textbtn">撤回字母</button><button id="hint" class="textbtn">给我一个提示</button><button id="soundToggle" class="textbtn" aria-pressed="true">音效：开</button></div><p class="small" style="text-align:center;margin:7px 0 0" id="rewardNote">首次独立答对 +10 宝石</p></div><div id="summary" class="done hidden"></div></section>
 <section id="home" class="panel hidden" aria-label="小店装修"><h1>小店装修</h1><p class="sub">用拼词赚到的宝石，装扮自己的甜品小店</p><div class="homeview" id="homeArt" role="img" aria-label="我的萌兽小岛"></div><p class="home-note" id="homeNote">认真练单词，慢慢建起自己的小岛</p><div class="shop" id="shop"></div></section>
 <section id="words" class="panel hidden" aria-label="我的词表"><h1>我的词表</h1><p class="sub">把课本里的单词，变成小店的新订单</p><label class="tag" for="wordText">每行一个：英文,中文</label><textarea id="wordText" class="field" placeholder="apple,苹果&#10;school,学校&#10;play football,踢足球" spellcheck="false"></textarea><p class="small">支持英文单词和空格短语，每行用逗号、Tab 或中文逗号分隔。最多 200 条；导入后使用新词表练习。</p><div class="actions"><button id="import" class="secondary">使用这份词表</button><button id="filePick" class="secondary">导入 TXT / CSV</button><input type="file" id="file" accept=".csv,.txt,text/plain,text/csv" hidden></div><div class="row"><strong id="wordCount"></strong><button id="defaultWords" class="textbtn">恢复内置词表</button></div><ul id="wordList" class="wordlist"></ul><div class="actions"><button id="review" class="secondary">练习错词 <span id="wrongCount">0</span></button><button id="export" class="secondary">导出错词记录</button></div><p class="small" id="importStatus" role="status" aria-live="polite">首次送你 20 宝石。学习进度自动保存在当前浏览器。</p></section>
 <nav class="nav" role="tablist" aria-label="游戏页面"><button id="tab-game" role="tab" aria-controls="game" aria-selected="true" data-page="game"><span aria-hidden="true">🍦</span>接订单</button><button id="tab-home" role="tab" aria-controls="home" aria-selected="false" data-page="home"><span aria-hidden="true">🏪</span>小店装修</button><button id="tab-words" role="tab" aria-controls="words" aria-selected="false" data-page="words"><span aria-hidden="true">📖</span>我的词表</button></nav><p class="footer">单词冰淇淋店 · 拼出单词，做一杯甜甜的奖励</p></div></main><div id="toast" class="toast hidden" role="status"></div>
-<dialog id="makingDialog" class="making-dialog" aria-labelledby="makingTitle"><h2 id="makingTitle">你的冰淇淋制作中</h2><p id="makingWord" class="making-word"></p><div id="dessertStage" class="dessert-stage"></div><p id="makingStep" aria-live="polite"></p><p id="makingReward" class="making-reward"></p><button id="serve" class="primary" disabled>交给顾客</button><button id="replayOrder" class="textbtn">再听一遍单词</button></dialog><script>
+<dialog id="makingDialog" class="making-dialog" aria-labelledby="makingTitle"><h2 id="makingTitle">你的冰淇淋制作中</h2><p id="makingWord" class="making-word"></p><div id="dessertStage" class="dessert-stage"></div><p id="makingStep" aria-live="polite"></p><p id="makingReward" class="making-reward"></p><div class="make-actions" id="makeActions"><button type="button" id="useCup">用纸杯</button><button type="button" id="useCone">用甜筒</button><button type="button" id="scoopMore">加一球</button><button type="button" id="scoopLess">减一球</button></div><button id="serve" class="primary" disabled>交给顾客</button><button id="cancelMaking" class="textbtn" type="button">返回订单</button><button id="replayOrder" class="textbtn">再听一遍单词</button></dialog><script>
 'use strict';
 const $=id=>document.getElementById(id), KEY='word-icecream-shop-v1';
 const DEFAULT=[['apple','苹果','🍎'],['banana','香蕉','🍌'],['strawberry','草莓','🍓'],['orange','橙子','🍊'],['grape','葡萄','🍇'],['mango','芒果','🥭'],['chocolate','巧克力','🍫'],['vanilla','香草','🌼'],['milk','牛奶','🥛'],['peach','桃子','🍑'],['lemon','柠檬','🍋'],['cherry','樱桃','🍒']].map(([en,zh,pic])=>({en,zh,pic}));
+const EXTRA=[['blueberry','蓝莓','🫐'],['coconut','椰子','🥥'],['kiwi','猕猴桃','🥝'],['pear','梨','🍐'],['pineapple','菠萝','🍍'],['mint','薄荷','🌿'],['cookie','饼干','🍪'],['honey','蜂蜜','🍯'],['yogurt','酸奶','🥣'],['caramel','焦糖','🍮'],['raspberry','覆盆子','🍓'],['melon','甜瓜','🍈']].map(([en,zh,pic])=>({en,zh,pic}));
+const PACKS={fruit:[...DEFAULT.slice(0,6),...DEFAULT.slice(9),...EXTRA.slice(0,5),...EXTRA.slice(10)],market:[...DEFAULT.slice(6,9),...EXTRA.slice(5,10)],mixed:[...DEFAULT,...EXTRA]};
 const ITEMS=[{id:'cup',name:'草莓纸杯',price:30,pic:'🍓'},{id:'spoon',name:'金色小勺',price:40,pic:'🥄'},{id:'sprinkles',name:'彩虹糖针',price:50,pic:'🌈'},{id:'sign',name:'星星招牌',price:60,pic:'⭐'}];
 let storageOK=true,saved;try{saved=JSON.parse(localStorage.getItem(KEY)||'null')}catch{storageOK=false}
 let state={gems:20,owned:[],words:DEFAULT,wrongs:{},earned:{},difficulty:'easy',sound:true,...saved};
 if(!Array.isArray(state.words)||!state.words.length)state.words=DEFAULT;
+const legacyDefaults=state.words.length===DEFAULT.length&&DEFAULT.every((w,i)=>w.en===state.words[i]?.en&&w.zh===state.words[i]?.zh);
+let menu=PACKS[state.menu]?state.menu:legacyDefaults?'fruit':'custom';
+let menuRun=[],reviewing=false;
+function setMenu(name){
+ menu=name;state.menu=name;document.body.dataset.menu=name;
+ $('menuPack').querySelector('[value="custom"]').hidden=!state.words.some((w,i)=>DEFAULT[i]?.en!==w.en||DEFAULT[i]?.zh!==w.zh)&&state.words.length===DEFAULT.length;
+ $('menuPack').value=name;menuRun=[];
+}
+function menuWords(){return PACKS[menu]||state.words}
 let session=[],index=0,letters=[],fills=[],targets=[],active=0,solved=false,assisted=false,hadWrong=false,totalEarned=0,firstCorrect=0,page='game',toastTimer;
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{storageOK=false;toast('当前浏览器无法保存进度，请先导出错词记录。')}}
 function toast(t){$('toast').textContent=t;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),3200)}
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function word(){return session[index]}
-function start(list=state.words){session=shuffle(list).slice(0,5);index=0;totalEarned=0;firstCorrect=0;$('summary').classList.add('hidden');$('play').classList.remove('hidden');renderQuestion()}
-function renderQuestion(){const w=word();solved=false;assisted=false;hadWrong=false;fills=Array(w.en.length).fill(null);const possible=[...w.en].map((c,i)=>c!==' '?i:-1).filter(i=>i>=0);targets=state.difficulty==='easy'?[possible[Math.floor(Math.random()*possible.length)]]:possible;active=0;letters=shuffle([...targets.map(i=>w.en[i]),...shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!targets.some(i=>w.en[i]===c))).slice(0,state.difficulty==='easy'?3:2)]).map((char,id)=>({char,id,used:false}));$('difficulty').value=state.difficulty;$('progressText').textContent=`订单 ${index+1} / ${session.length}`;$('progressFill').style.width=`${index/session.length*100}%`;$('progressFill').parentElement.setAttribute('aria-valuenow',index);$('progressFill').parentElement.setAttribute('aria-valuemax',session.length);$('picture').textContent=state.difficulty==='listen'?'':w.pic||'✦';$('meaning').textContent=state.difficulty==='listen'?'听发音，试着拼出来':w.zh;$('confirm').textContent='制作冰淇淋';$('confirm').disabled=false;$('hint').disabled=false;$('undo').disabled=false;$('rewardNote').textContent='首次独立答对 +10 宝石';feedback('选字母，也可以用键盘输入');renderLetters()}
+function start(list){
+ reviewing=Boolean(list?.length);
+ document.body.dataset.menu=reviewing?(menu==='market'?'fruit':'market'):menu;
+ if(!list){
+   if(!menuRun.length)menuRun=shuffle(menuWords());
+   session=menuRun.splice(0,Math.min(6,menuRun.length));
+ }else session=shuffle(list).slice(0,6);
+ if(!session.length){toast('目前没有可练习的订单。');return}
+index=0;totalEarned=0;firstCorrect=0;$('summary').classList.add('hidden');$('play').classList.remove('hidden');renderQuestion()}
+function renderQuestion(){const w=word();solved=false;assisted=false;hadWrong=false;fills=Array(w.en.length).fill(null);const possible=[...w.en].map((c,i)=>c!==' '?i:-1).filter(i=>i>=0);targets=state.difficulty==='easy'?[possible[Math.floor(Math.random()*possible.length)]]:possible;active=0;letters=shuffle([...targets.map(i=>w.en[i]),...shuffle('abcdefghijklmnopqrstuvwxyz'.split('').filter(c=>!targets.some(i=>w.en[i]===c))).slice(0,state.difficulty==='easy'?3:2)]).map((char,id)=>({char,id,used:false}));$('difficulty').value=state.difficulty;$('progressText').textContent=`${reviewing?'回练订单':'订单'} ${index+1} / ${session.length}`;$('progressFill').style.width=`${index/session.length*100}%`;$('progressFill').parentElement.setAttribute('aria-valuenow',index);$('progressFill').parentElement.setAttribute('aria-valuemax',session.length);$('picture').textContent=state.difficulty==='listen'?'':w.pic||'✦';$('meaning').textContent=state.difficulty==='listen'?'听发音，试着拼出来':w.zh;$('confirm').textContent='制作冰淇淋';$('confirm').disabled=false;$('hint').disabled=false;$('undo').disabled=false;$('rewardNote').textContent='首次独立答对 +10 宝石';feedback('选字母，也可以用键盘输入');renderLetters()}
 function feedback(t,type=''){const el=$('feedback');el.textContent=t;el.className='feedback '+type}
 function wordRowLayout(length,available){
   const width=Math.max(30,available),gap=4,minSize=26;
@@ -140,7 +159,7 @@ function checkSpelling(){
  if(solved){index++;if(index===session.length)finish();else renderQuestion();return}
  if(targets.some(p=>!fills[p])){feedback('还有空位，先把字母填完整哦。','error');return}
  if(!targets.every(p=>fills[p].char===word().en[p])){if(!hadWrong)recordWrong();hadWrong=true;feedback('差一点点！点一下不合适的字母，再选一次。','error');return}
- solved=true;if(!hadWrong&&!assisted)firstCorrect++;
+ solved=true;
  feedback(`${word().en} · ${word().zh}，拼对啦！`,'good');
  $('hint').disabled=true;$('undo').disabled=true;renderLetters();
 }
@@ -166,44 +185,92 @@ function renderHome(){
 function updateCounts(){$('wordCount').textContent=`当前词表 ${state.words.length} 条`;$('wrongCount').textContent=Object.keys(state.wrongs).length}
 function renderWords(){updateCounts();$('wordList').replaceChildren();state.words.forEach(w=>{const li=document.createElement('li'),en=document.createElement('strong'),zh=document.createElement('span');en.textContent=w.en;zh.textContent=w.zh;li.append(en,zh);$('wordList').append(li)})}
 function parseWords(text){const result=[],seen=new Set;let skipped=0;for(const raw of text.replace(/^\uFEFF/,'').split(/\r?\n/)){if(!raw.trim())continue;let cols=raw.trim().split(/[,，\t]/).map(x=>x.trim().replace(/^"|"$/g,''));if(cols.length<2){skipped++;continue}let en=cols.shift().toLowerCase().replace(/\s+/g,' '),zh=cols.join(',').trim();if(['word','english','英文','单词'].includes(en)&&['meaning','中文','释义','中文释义'].includes(zh.toLowerCase()))continue;if(!/^[a-z]+(?: [a-z]+)*$/.test(en)||en.length>28||!zh||zh.length>60||seen.has(en)){skipped++;continue}seen.add(en);result.push({en,zh,pic:DEFAULT.find(x=>x.en===en)?.pic||''});if(result.length===200)break}return {result,skipped}}
-function importWords(){const {result,skipped}=parseWords($('wordText').value);if(!result.length){$('importStatus').textContent='没有读到有效词条，请按“apple,苹果”的格式填写。';return}state.words=result;persist();start();renderWords();$('importStatus').textContent=`已使用 ${result.length} 个词条${skipped?`，跳过 ${skipped} 行无效或重复内容`:''}。新一轮已准备好，点击“接订单”开始。`;toast('词表已更新，新一轮已准备好！')}
+function importWords(){const {result,skipped}=parseWords($('wordText').value);if(!result.length){$('importStatus').textContent='没有读到有效词条，请按“apple,苹果”的格式填写。';return}state.words=result;setMenu('custom');persist();start();renderWords();$('importStatus').textContent=`已使用 ${result.length} 个词条${skipped?`，跳过 ${skipped} 行无效或重复内容`:''}。新一轮已准备好，点击“接订单”开始。`;toast('词表已更新，新一轮已准备好！')}
 function exportWrongs(){const rows=Object.values(state.wrongs);if(!rows.length){toast('还没有错词记录，先去挑战一下吧！');return}const safe=v=>'"'+String(v).replace(/"/g,'""')+'"';const csv='\uFEFF'+[['word','meaning','mistakes','last_practiced'],...rows.map(w=>[w.en,w.zh,w.count,w.last])].map(r=>r.map(safe).join(',')).join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='单词冰淇淋店-错词记录.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 
 function dessertSVG(id){
  const color={apple:'#c0e97b',banana:'#ffe28b',strawberry:'#ff9fb9',orange:'#ffbe74',grape:'#c4a1ef',mango:'#ffd665',chocolate:'#bc896e',vanilla:'#fff0c9',milk:'#fff8e6',peach:'#ffc2a6',lemon:'#ffef83',cherry:'#f18caa'}[word()?.en]||'#f5add1';
  const own=x=>state.owned.includes(x),cup=own('cup')?'#ff74a3':'#76d8d0';
- return `<svg viewBox="0 0 300 300" role="img" aria-label="为顾客制作的冰淇淋"><defs><radialGradient id="ball-${id}" cx="30%" cy="22%" r="78%"><stop stop-color="#fffdf2"/><stop offset=".38" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".82"/></radialGradient><linearGradient id="cup-${id}" x2="1" y2=".3"><stop stop-color="#fff7ed"/><stop offset=".18" stop-color="${cup}"/><stop offset=".65" stop-color="#fff7ed"/><stop offset="1" stop-color="${cup}"/></linearGradient></defs><ellipse cx="150" cy="274" rx="99" ry="13" fill="#b1895d" opacity=".18"/>${own('spoon')?'<path d="m218 171 35-94" stroke="#d3a132" stroke-width="8" stroke-linecap="round"/><ellipse cx="258" cy="65" rx="15" ry="24" fill="#ffd86c" stroke="#cda43e" stroke-width="3"/>':''}<path d="m85 112 10-75 34 4 2 72" fill="#e9b878" stroke="#c48d4e" stroke-width="3"/><path d="m96 45 29 45m-31-24 32 44m-30-10 26-46" stroke="#c38a4a" stroke-width="2" opacity=".6"/><g class="scoop scoop-one"><circle cx="105" cy="153" r="48" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/></g><g class="scoop scoop-two"><circle cx="191" cy="153" r="48" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/></g><g class="scoop scoop-three"><circle cx="150" cy="99" r="52" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/><path d="m125 71 5-3m37 10 6 3m-30 36 5 2m-39 16 5-2m65-15 5-1" stroke="#fff8e6" stroke-width="4" stroke-linecap="round"/></g><path d="M67 183h166l-18 73q-65 25-130 0Z" fill="url(#cup-${id})" stroke="${cup}" stroke-width="3"/><ellipse cx="150" cy="182" rx="85" ry="11" fill="#fff8ec" stroke="${cup}" stroke-width="4"/><circle cx="150" cy="225" r="24" fill="#fff8df"/><text x="150" y="234" text-anchor="middle" font-size="27">${own('cup')?'🍓':'♥'}</text><g class="topping"><circle cx="155" cy="46" r="13" fill="#f45a78"/><path d="M155 35q-1-19 17-19" stroke="#62963c" stroke-width="4" fill="none"/>${own('sprinkles')?'<path d="m121 90 9 5m23-22 6 9m19 17 7-6m-20 40 9 2m-80 12 6 5m90 9 8-6" stroke="#ff5b98" stroke-width="5" stroke-linecap="round"/><path d="m132 107 5-7m32 9 8 4m-68 17 5-7m80 14 5 6" stroke="#28b9d2" stroke-width="5" stroke-linecap="round"/>':''}</g></svg>`;
+ return `<svg viewBox="0 0 300 300" role="img" aria-label="为顾客制作的冰淇淋"><defs><radialGradient id="ball-${id}" cx="30%" cy="22%" r="78%"><stop stop-color="#fffdf2"/><stop offset=".38" stop-color="${color}"/><stop offset="1" stop-color="${color}" stop-opacity=".82"/></radialGradient><linearGradient id="cup-${id}" x2="1" y2=".3"><stop stop-color="#fff7ed"/><stop offset=".18" stop-color="${cup}"/><stop offset=".65" stop-color="#fff7ed"/><stop offset="1" stop-color="${cup}"/></linearGradient></defs><ellipse cx="150" cy="274" rx="99" ry="13" fill="#b1895d" opacity=".18"/>${own('spoon')?'<path d="m218 171 35-94" stroke="#d3a132" stroke-width="8" stroke-linecap="round"/><ellipse cx="258" cy="65" rx="15" ry="24" fill="#ffd86c" stroke="#cda43e" stroke-width="3"/>':''}<path d="m85 112 10-75 34 4 2 72" fill="#e9b878" stroke="#c48d4e" stroke-width="3"/><path d="m96 45 29 45m-31-24 32 44m-30-10 26-46" stroke="#c38a4a" stroke-width="2" opacity=".6"/><g class="scoop scoop-one"><circle cx="105" cy="153" r="48" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/></g><g class="scoop scoop-two"><circle cx="191" cy="153" r="48" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/></g><g class="scoop scoop-three"><circle cx="150" cy="99" r="52" fill="url(#ball-${id})" stroke="${color}" stroke-width="3"/><path d="m125 71 5-3m37 10 6 3m-30 36 5 2m-39 16 5-2m65-15 5-1" stroke="#fff8e6" stroke-width="4" stroke-linecap="round"/></g><g class="paper-vessel"><path d="M67 183h166l-18 73q-65 25-130 0Z" fill="url(#cup-${id})" stroke="${cup}" stroke-width="3"/><ellipse cx="150" cy="182" rx="85" ry="11" fill="#fff8ec" stroke="${cup}" stroke-width="4"/><circle cx="150" cy="225" r="24" fill="#fff8df"/><text x="150" y="234" text-anchor="middle" font-size="27">${own('cup')?'🍓':'♥'}</text></g><g class="topping"><circle cx="155" cy="46" r="13" fill="#f45a78"/><path d="M155 35q-1-19 17-19" stroke="#62963c" stroke-width="4" fill="none"/>${own('sprinkles')?'<path d="m121 90 9 5m23-22 6 9m19 17 7-6m-20 40 9 2m-80 12 6 5m90 9 8-6" stroke="#ff5b98" stroke-width="5" stroke-linecap="round"/><path d="m132 107 5-7m32 9 8 4m-68 17 5-7m80 14 5 6" stroke="#28b9d2" stroke-width="5" stroke-linecap="round"/>':''}</g></svg>`;
 }
 let making=false,pendingOrder=null;
+const scoopWords=['','one','two','three'];
+function drawSundae(){
+ const order=pendingOrder;
+ const box=$('dessertStage');
+ box.dataset.vessel=order.vessel||'empty';
+ [...box.querySelectorAll('.scoop')].forEach((part,i)=>{
+  part.style.opacity=Number(i<order.scoops);
+  part.setAttribute('transform',order.scoops===1&&i===0?'translate(45 0)':'');
+ });
+ for(const part of box.querySelectorAll('.topping'))part.style.opacity=Number(order.scoops===3);
+ $('makingStep').textContent=order.vessel
+   ? `已选${order.vessel==='cup'?'纸杯':'甜筒'}，放了 ${order.scoops} 球。`
+   : '读完英文订单，先选纸杯或甜筒。';
+ $('useCup').setAttribute('aria-pressed',String(order.vessel==='cup'));
+ $('useCone').setAttribute('aria-pressed',String(order.vessel==='cone'));
+ $('scoopMore').disabled=!order.vessel||order.scoops>=3;
+ $('scoopLess').disabled=order.scoops===0;
+ $('serve').disabled=!order.vessel||order.scoops===0;
+}
+for(const [id,vessel] of [['useCup','cup'],['useCone','cone']]){
+ $(id).onclick=()=>{if(!making)return;pendingOrder.vessel=vessel;drawSundae()};
+}
+$('scoopMore').onclick=()=>{if(making&&pendingOrder.vessel&&pendingOrder.scoops<3){pendingOrder.scoops++;drawSundae()}};
+$('scoopLess').onclick=()=>{if(making&&pendingOrder.scoops>0){pendingOrder.scoops--;drawSundae()}};
 function rewardForOrder(w){const d=new Date();const key=`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}:${w.en}`;return {key,reward:state.earned[key]?0:(assisted||hadWrong?4:10)}}
 function confirmAnswer(){
  if(making)return;
  if(solved){checkSpelling();return}
  checkSpelling();if(!solved)return;
- making=true;pendingOrder={...rewardForOrder(word()),word:word().en};
- const dialog=$('makingDialog');$('dessertStage').innerHTML=dessertSVG('order');
- $('makingWord').textContent=word().en+' · '+word().zh;
+ making=true;
+ const need=reviewing?2+index%2:state.difficulty==='easy'?1+index%2:1+index%3;
+ const container=(index+Number(reviewing))%2?'cone':'cup';
+ pendingOrder={...rewardForOrder(word()),need,container,vessel:null,scoops:0};
+ const dialog=$('makingDialog');
+ $('dessertStage').innerHTML=dessertSVG('order')+'<span class="waffle-cone" aria-hidden="true"></span>';
+ $('makingWord').textContent=`Please put ${scoopWords[need]} ${need===1?'scoop':'scoops'} in a ${container}.`;
  $('makingReward').textContent=pendingOrder.reward?`交付订单 +${pendingOrder.reward} 宝石`:'今天已领奖，这次继续巩固单词';
- $('makingTitle').textContent='开始制作冰淇淋';dialog.className='making-dialog phase-one';$('makingStep').textContent='第 1 步：挖出第一个冰淇淋球';$('serve').disabled=true;dialog.showModal();
- playCorrectSound();
- const phase=(cls,text)=>{if(!making)return;dialog.className='making-dialog '+cls;$('makingStep').textContent=text};
- setTimeout(()=>phase('phase-two','第 2 步：叠上第二个冰淇淋球'),450);
- setTimeout(()=>phase('phase-stack','第 3 步：再放一个，叠成小山'),900);
- setTimeout(()=>phase('phase-three','第 4 步：加上甜甜的小装饰'),1350);
- setTimeout(()=>{phase('ready','做好啦！交给等候的顾客吧。');$('makingTitle').textContent='你的订单做好啦！';$('serve').disabled=false;$('serve').focus()},2000);
+ $('makingTitle').textContent=word().en+(reviewing?' · 外带新订单':' · 顾客加单');
+ dialog.className='making-dialog ready';
+ drawSundae();
+ dialog.showModal();
 }
 $('serve').onclick=()=>{
  if(!making||$('serve').disabled||!pendingOrder)return;
+ if(pendingOrder.container!==pendingOrder.vessel||pendingOrder.need!==pendingOrder.scoops){
+  $('makingStep').textContent=pendingOrder.container!==pendingOrder.vessel?'容器没选对，再读一下 cup 或 cone。':'冰淇淋球数不对，再数一下英文订单。';
+  return;
+ }
  const reward=state.earned[pendingOrder.key]?0:pendingOrder.reward;
+ if(!hadWrong&&!assisted){
+  firstCorrect++;
+  if(reviewing&&state.wrongs[word().en]){delete state.wrongs[word().en];updateCounts()}
+ }
  state.earned[pendingOrder.key]=true;state.gems+=reward;totalEarned+=reward;persist();updateBalance();
  $('makingDialog').close();making=false;pendingOrder=null;
  if(reward)celebrate(reward);playCorrectSound();
  toast(reward?`顾客：真好吃！送你 ${reward} 宝石。`:'顾客：谢谢你，又练熟了一个单词！');checkSpelling();
 };
-$('makingDialog').addEventListener('cancel',e=>{if(making)e.preventDefault()});
-$('replayOrder').onclick=speak;
+function cancelMaking(){
+ if(!making)return;
+ making=false;pendingOrder=null;solved=false;
+ window.speechSynthesis?.cancel();$('makingDialog').close();
+ $('hint').disabled=false;$('undo').disabled=false;
+ feedback('拼好的单词还在，可以重新开始制作。');renderLetters();$('confirm').focus();
+}
+$('cancelMaking').onclick=cancelMaking;
+$('makingDialog').addEventListener('cancel',e=>{if(making){e.preventDefault();cancelMaking()}});
+
+$('replayOrder').textContent='听英文加单';
+$('replayOrder').onclick=()=>{
+ if(!('speechSynthesis'in window)){toast('当前设备不能朗读，可以读屏幕上的订单。');return}
+ const speech=new SpeechSynthesisUtterance($('makingWord').textContent);speech.lang='en-US';speech.rate=.82;
+ speechSynthesis.cancel();speechSynthesis.speak(speech);
+};
+setMenu(menu);$('menuPack').onchange=e=>{setMenu(e.target.value);persist();start()};
 function updateSound(){ $('soundToggle').textContent=state.sound?'音效：开':'音效：关';$('soundToggle').setAttribute('aria-pressed',String(state.sound)) }
 $('soundToggle').onclick=()=>{state.sound=!state.sound;persist();updateSound();if(state.sound)playCorrectSound()};updateSound();
 
-$('confirm').onclick=confirmAnswer;$('listen').onclick=speak;$('undo').onclick=undo;$('hint').onclick=hint;$('difficulty').onchange=e=>{state.difficulty=e.target.value;persist();renderQuestion();toast('已切换难度，本题重新开始')};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));$('import').onclick=importWords;$('filePick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024){toast('词表文件请小于 1 MB。');return}$('wordText').value=await f.text();$('importStatus').textContent='文件已读入，检查后点击“使用这份词表”。';e.target.value=''};$('defaultWords').onclick=()=>{state.words=DEFAULT;persist();start();renderWords();toast('已恢复内置词表，保留宝石和装饰。')};$('review').onclick=()=>{const list=Object.values(state.wrongs);if(!list.length){toast('还没有错词，先去闯关吧！');return}start(list);switchPage('game');toast('现在练习之前答错或用过提示的单词。')};$('export').onclick=exportWrongs;document.addEventListener('keydown',e=>{if(page!=='game'||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey||$('play').classList.contains('hidden'))return;if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();confirmAnswer()}else if(e.key==='Backspace'){e.preventDefault();undo()}else if(/^[a-z]$/i.test(e.key)){const match=letters.find(l=>!l.used&&l.char===e.key.toLowerCase());if(match)choose(match.id)}});updateBalance();updateCounts();start();if(!storageOK)toast('当前浏览器无法保留进度，请使用普通浏览模式。');
+$('confirm').onclick=confirmAnswer;$('listen').onclick=speak;$('undo').onclick=undo;$('hint').onclick=hint;$('difficulty').onchange=e=>{state.difficulty=e.target.value;persist();renderQuestion();toast('已切换难度，本题重新开始')};document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>switchPage(b.dataset.page));$('import').onclick=importWords;$('filePick').onclick=()=>$('file').click();$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>1024*1024){toast('词表文件请小于 1 MB。');return}$('wordText').value=await f.text();$('importStatus').textContent='文件已读入，检查后点击“使用这份词表”。';e.target.value=''};$('defaultWords').onclick=()=>{state.words=DEFAULT;setMenu('fruit');persist();start();renderWords();toast('已恢复内置词表，保留宝石和装饰。')};$('review').onclick=()=>{const list=Object.values(state.wrongs);if(!list.length){toast('还没有错词，先去闯关吧！');return}start(list);switchPage('game');toast('现在练习之前答错或用过提示的单词。')};$('export').onclick=exportWrongs;document.addEventListener('keydown',e=>{if(page!=='game'||['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)||e.ctrlKey||e.metaKey||e.altKey||$('play').classList.contains('hidden'))return;if(e.key==='Enter'&&document.activeElement.tagName!=='BUTTON'){e.preventDefault();confirmAnswer()}else if(e.key==='Backspace'){e.preventDefault();undo()}else if(/^[a-z]$/i.test(e.key)){const match=letters.find(l=>!l.used&&l.char===e.key.toLowerCase());if(match)choose(match.id)}});updateBalance();updateCounts();start();if(!storageOK)toast('当前浏览器无法保留进度，请使用普通浏览模式。');
 </script></body></html>

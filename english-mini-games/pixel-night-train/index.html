@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#141e34">
-  <meta name="description" content="读懂英文调度指令，铺铁轨，点亮像素山谷里的三座夜间车站。">
+  <meta name="description" content="读懂英文调度指令，铺铁轨，点亮像素山谷里的五座夜间车站。">
   <title>像素夜班车 · 英语路线小游戏</title>
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-</head>
+  <script type="module" src="./app.mjs?v=polish-1"></script>
+<link rel="stylesheet" href="polish.css?v=1"></head>
 <body>
   <div class="valley-art" aria-hidden="true"></div>
   <div class="shell">
@@ -46,7 +46,7 @@
           <span id="mapCount" class="track-count">已铺 0 格</span>
         </header>
         <div id="grid" class="grid" role="group" aria-label="6 列 5 行铺轨地图"></div>
-        <div class="map-key"><span><i class="key-start"></i> 起点</span><span><i class="key-tree"></i> 林地</span><span><i class="key-water"></i> 水面</span></div>
+        <div class="map-key"><span id="compassRose" hidden aria-label="上北下南左西右东">↑ N · → E · ↓ S · ← W</span><span><i class="key-start"></i> 起点</span><span><i class="key-tree"></i> 林地</span><span><i class="key-water"></i> 水面</span></div>
         <div class="tools">
           <button class="quiet" id="undo">撤回一格</button>
           <button class="quiet" id="clear">清空轨道</button>

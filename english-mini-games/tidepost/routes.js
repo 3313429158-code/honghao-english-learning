@@ -7,16 +7,17 @@ export const landmarks = [
   { en: "the coral reef", zh: "珊瑚礁", index: 5 }
 ];
 
-export const chapters = ["经过与停靠", "路线先后", "海图方位"];
+export const chapters = ["经过与停靠", "路线先后", "海图方位", "潮汐返航"];
 export const stampNames = ["灯塔来信", "棕榈湾", "岩洞回声", "小桥邮票", "海邮小屋", "珊瑚来信",
-  "金色沙滩", "薄荷海风", "岛东航线", "海玻璃", "双湾夜信", "珊瑚湾船长"];
+  "金色沙滩", "薄荷海风", "岛东航线", "海玻璃", "双湾夜信", "珊瑚湾船长", "潮汐回信", "三湾绕行", "灯塔折返", "返航邮戳"];
 export const actionNames = { pass: "经过", stop: "停靠" };
 export const positions = [[20, 24], [50, 23], [80, 24], [20, 62], [50, 61], [80, 62]];
 
 const maps = [
   [0, 2, 5, 3, 4, 1], [4, 1, 2, 0, 5, 3], [5, 3, 1, 2, 0, 4], [1, 4, 0, 5, 3, 2],
   [2, 0, 4, 1, 3, 5], [3, 5, 0, 4, 1, 2], [1, 2, 4, 5, 0, 3], [0, 3, 4, 2, 5, 1],
-  [3, 0, 2, 1, 5, 4], [4, 1, 5, 3, 2, 0], [1, 2, 0, 5, 3, 4], [5, 0, 3, 4, 1, 2]
+  [3, 0, 2, 1, 5, 4], [4, 1, 5, 3, 2, 0], [1, 2, 0, 5, 3, 4], [5, 0, 3, 4, 1, 2],
+  [2, 4, 3, 0, 1, 5], [4, 2, 0, 3, 5, 1], [5, 3, 1, 2, 4, 0], [1, 0, 4, 5, 3, 2]
 ];
 
 const step = (action, id) => ({ action, id });
@@ -72,6 +73,24 @@ export function mission(chapter, index, variant = 0) {
       letter = `Before you stop at ${en(d)}, sail past ${en(f)} and then ${en(b)}.`;
       hint = `在${zh(d)}停靠之前，先经过${zh(f)}，再经过${zh(b)}。`;
       route = [pass(f), pass(b), stop(d)];
+    }
+  } else if (chapter === 3) {
+    if(index===0){
+      letter=`Sail past ${en(a)} and stop at ${en(b)}. Then go back and stop at ${en(a)}.`;
+      hint=`经过${zh(a)}，在${zh(b)}停靠，再返回${zh(a)}停靠。`;
+      route=[pass(a),stop(b),stop(a)];
+    }else if(index===1){
+      letter=`Stop at ${en(c)} first. Sail past ${en(e)} and then ${en(f)}. Finally, return to ${en(c)} and stop.`;
+      hint=`先在${zh(c)}停靠。依次经过${zh(e)}、${zh(f)}，最后返回${zh(c)}停靠。`;
+      route=[stop(c),pass(e),pass(f),stop(c)];
+    }else if(index===2){
+      letter=`Before you stop at ${en(d)}, sail past ${en(f)}. Then pass ${en(b)} on your way back to ${en(f)}, and stop there.`;
+      hint=`在${zh(d)}停靠前先经过${zh(f)}，随后经过${zh(b)}，回到${zh(f)}停靠。`;
+      route=[pass(f),stop(d),pass(b),stop(f)];
+    }else{
+      letter=`Stop at ${en(b)} and ${en(e)}. On the way back, sail past ${en(a)} before you stop again at ${en(b)}.`;
+      hint=`先后在${zh(b)}、${zh(e)}停靠，返程经过${zh(a)}，再回到${zh(b)}停靠。`;
+      route=[stop(b),stop(e),pass(a),stop(b)];
     }
   } else {
     if (index === 0) {

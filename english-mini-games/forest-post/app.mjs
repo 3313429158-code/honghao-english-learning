@@ -1,4 +1,4 @@
-import {WORDS, PHRASES, byId, newRound, current, markHelp, select, deliver, next, validSave} from './core.mjs';
+import {WORDS, PHRASES, CLUES, byId, newRound, current, markHelp, select, deliver, next, validSave} from './core.mjs?v=polish-1';
 import {parseWordList, customDeck, preparePicture, WORD_SAMPLE} from './import.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -9,7 +9,7 @@ const routeButtons = [...document.querySelectorAll('[data-route]')];
 let storageOk = true;
 let customList = read('custom-list');
 let route = read('route') ?? 'words';
-if (!['words', 'phrases', 'custom'].includes(route) || (route === 'custom' && !customList)) route = 'words';
+if (!['words', 'phrases', 'clues', 'custom'].includes(route) || (route === 'custom' && !customList)) route = 'words';
 let deck = deckFor(route);
 let state = loadRound();
 let sound = read('sound') ?? state.sound;
@@ -41,6 +41,7 @@ function write(key, value) {
 
 function deckFor(mode) {
   if (mode === 'phrases') return PHRASES;
+  if (mode === 'clues') return CLUES;
   if (mode === 'custom') return customDeck(customList.words, customList.pictures);
   return WORDS;
 }
@@ -48,6 +49,7 @@ function deckFor(mode) {
 function roundKey() {
   if (route === 'words') return '';
   if (route === 'custom') return 'custom-round';
+  if (route === 'clues') return 'clues-round';
   return 'phrases';
 }
 
@@ -151,7 +153,13 @@ function textElement(tag, text, className = '') {
   return element;
 }
 
+function englishFor(question){
+ const word=byId(question.id,deck);
+ return word.clues ? word.clues[question.alternate?1:0] : word.word;
+}
+
 function render() {
+  document.body.dataset.route=route;
   stopMotion();
   routeButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.route === route)));
   $('#editWordsBtn').hidden = route !== 'custom';
@@ -176,16 +184,17 @@ function render() {
   const sent = state.phase === 'delivered';
   const review = state.queue.slice(0, state.index).some(item => item.id === question.id);
   $('#taskLabel').textContent = `第 ${state.deliveries + (sent ? 0 : 1)} 封 · ${review ? '回练' : textMode ? '词义信' : '图片信'}`;
-  $('#targetWord').textContent = word.word;
+  const spoken=englishFor(question);
+  $('#targetWord').textContent = spoken;
   $('#requestText').textContent = route === 'words' ? `Please send me ${word.article}…`
-    : route === 'phrases' ? 'Please send me…' : '读一读这封英文清单';
+    : route === 'phrases' ? 'Please send me…' : route==='clues'?'读线索，找收件人要的物品':'读一读这封英文清单';
   const speaker = $('#speakWord');
-  speaker.classList.toggle('long', word.word.length > 11);
-  speaker.classList.toggle('extra-long', word.word.length > 28);
-  speaker.setAttribute('aria-label', '朗读 ' + word.word);
+  speaker.classList.toggle('long', spoken.length > 11);
+  speaker.classList.toggle('extra-long', spoken.length > 28);
+  speaker.setAttribute('aria-label', '朗读 ' + spoken);
   $('#meaning').hidden = !meaningOpen;
   $('#meaning').textContent = word.tip ? word.zh + ' · ' + word.tip : word.zh;
-  $('#hintBtn').textContent = meaningOpen ? '收起词义' : '看看词义';
+  $('#hintBtn').textContent = meaningOpen ? '收起词义' : route==='clues'?'查看物品提示':'看看词义';
   $('#hintBtn').disabled = state.phase !== 'choose';
   renderChoices(question, textMode);
   renderParcel(word, packed, sent);
@@ -339,11 +348,11 @@ $('#hintBtn').onclick = () => {
     save();
   }
   $('#meaning').hidden = !meaningOpen;
-  $('#hintBtn').textContent = meaningOpen ? '收起词义' : '看看词义';
+  $('#hintBtn').textContent = meaningOpen ? '收起词义' : route==='clues'?'查看物品提示':'看看词义';
   if (meaningOpen) message('这个词稍后会再出现，再试一次独立作答。');
 };
-$('#speakWord').onclick = () => speak(byId(current(state).id, deck).word);
-$('#slowBtn').onclick = () => speak(byId(current(state).id, deck).word, .6);
+$('#speakWord').onclick = () => speak(englishFor(current(state)));
+$('#slowBtn').onclick = () => speak(englishFor(current(state)), .6);
 
 function showAlbum() {
   if (state.phase === 'choose' && state.album.includes(current(state).id)) {

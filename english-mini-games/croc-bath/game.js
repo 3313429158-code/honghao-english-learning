@@ -6,6 +6,50 @@ const DEFAULT = [
  ['We go to school by bus.', '我们乘公交车去上学'], ['There are two books on the desk.', '桌子上有两本书'],
  ['What do you do on Sundays?', '你星期日做什么'], ['I would like some water.', '我想要一些水']
 ];
+const EXTRA_HOME=[
+ ['I get up at seven.', '我七点起床'], ['The towels are on the shelf.', '毛巾在架子上'], ['There is a duck in the bath.', '浴缸里有一只鸭子'], ['My sister reads every evening.', '我姐姐每天晚上读书']
+];
+const POOL=[
+ ['Please close the gate.', '请关上大门'],['Put the ball in the basket.', '把球放进篮子里'],['Walk to the blue pool.', '走到蓝色泳池边'],['Do not run here.', '不要在这里跑'],['Can I have a towel?', '我可以拿一条毛巾吗'],['Could you help me?', '你能帮我吗'],['Wash your hands before lunch.', '午饭前洗手'],['I would like a small sandwich.', '我想要一个小三明治'],['Let us wait by the pool.', '我们在泳池边等吧'],['Please give me two cups.', '请给我两个杯子']
+];
+const SPRING=[
+ ['Where are my shoes?', '我的鞋子在哪里'],['How many ducks can you see?', '你能看到几只鸭子'],['Is the water warm?', '水暖和吗'],['Why are you smiling?', '你为什么在笑'],['The little frog is jumping.', '小青蛙正在跳'],['We took a basket to the river.', '我们带了一个篮子去河边'],['Mia found her towel under the bench.', '米娅在长椅下找到了她的毛巾'],['They saw a rainbow after the rain.', '他们在雨后看见了一道彩虹'],['I am going to feed the ducks.', '我打算去喂鸭子'],['Would you like to join us?', '你愿意加入我们吗']
+];
+const ROOMS={home:[...DEFAULT,...EXTRA_HOME],pool:POOL,spring:SPRING};
+const RETAKES = {
+ 'I like apples.':['I like pears.', '我喜欢梨'],
+ 'This is my school bag.':['This is my water bottle.', '这是我的水壶'],
+ 'The cat is under the chair.':['The ball is under the bench.', '球在长椅下面'],
+ 'She can play the piano.':['He can play the violin.', '他会拉小提琴'],
+ 'We go to school by bus.':['We go to the park by bike.', '我们骑自行车去公园'],
+ 'There are two books on the desk.':['There are three cups on the tray.', '托盘上有三个杯子'],
+ 'What do you do on Sundays?':['What do you do after school?', '你放学后做什么'],
+ 'I would like some water.':['I would like some juice.', '我想要一些果汁'],
+ 'I get up at seven.':['I go to bed at nine.', '我九点睡觉'],
+ 'The towels are on the shelf.':['The shoes are by the door.', '鞋子在门边'],
+ 'There is a duck in the bath.':['There is a frog in the pond.', '池塘里有一只青蛙'],
+ 'My sister reads every evening.':['My brother draws every morning.', '我哥哥每天早上画画'],
+ 'Please close the gate.':['Please open the window.', '请打开窗户'],
+ 'Put the ball in the basket.':['Put the towel on the bench.', '把毛巾放在长椅上'],
+ 'Walk to the blue pool.':['Walk to the red bridge.', '走到红桥边'],
+ 'Do not run here.':['Do not jump here.', '不要在这里跳'],
+ 'Can I have a towel?':['Can I have a map?', '我可以拿一张地图吗'],
+ 'Could you help me?':['Could you wait here?', '你能在这儿等吗'],
+ 'Wash your hands before lunch.':['Pack your bag before breakfast.', '早饭前收拾好你的包'],
+ 'I would like a small sandwich.':['I would like a warm bowl of soup.', '我想要一碗热汤'],
+ 'Let us wait by the pool.':['Let us meet by the river.', '我们到河边见吧'],
+ 'Please give me two cups.':['Please give me three apples.', '请给我三个苹果'],
+ 'Where are my shoes?':['Where are my gloves?', '我的手套在哪里'],
+ 'How many ducks can you see?':['How many boats can you see?', '你能看到几条船'],
+ 'Is the water warm?':['Is the soup hot?', '汤热吗'],
+ 'Why are you smiling?':['Why are you laughing?', '你为什么在大笑'],
+ 'The little frog is jumping.':['The little bird is singing.', '小鸟正在唱歌'],
+ 'We took a basket to the river.':['We took a kite to the park.', '我们带了一个风筝去公园'],
+ 'Mia found her towel under the bench.':['Tom found his ball under the table.', '汤姆在桌子下面找到了他的球'],
+ 'They saw a rainbow after the rain.':['They saw the moon after dinner.', '他们晚饭后看到了月亮'],
+ 'I am going to feed the ducks.':['I am going to water the flowers.', '我打算给花浇水'],
+ 'Would you like to join us?':['Would you like to play with me?', '你愿意和我一起玩吗']
+};
 const LESSON_KEY = 'croc-sentences-v1', REVIEW_KEY = 'croc-review-v2';
 function sentenceCase(s) {
  s = s.trim().replace(/\s+/g, ' ').replace(/\bi\b/g, 'I');
@@ -29,7 +73,14 @@ let saved = readSaved(LESSON_KEY);
 let lessons = Array.isArray(saved) && saved.length && saved.length <= 50 && saved.every(validRow) ? saved.map(([en, zh]) => [normalizeSentence(en), zh]) : DEFAULT.map(r => [...r]);
 let review = readSaved(REVIEW_KEY);
 review = Array.isArray(review) ? review.filter(r => r && validRow(r.row) && Number.isFinite(r.misses) && r.misses >= 0).slice(0,500) : [];
-let round = lessons.map(r => [...r]), reviewMode = false;
+let room = ROOMS[readSaved('croc-room-v1')] ? readSaved('croc-room-v1') : saved&&JSON.stringify(lessons)!==JSON.stringify(DEFAULT)?'custom':'home';
+function setRoom(value){
+ room=value;$('roomPack').querySelector('[value="custom"]').hidden=room!=='custom';
+ $('roomPack').value=room;document.body.dataset.room=room;
+}
+const listForRoom=()=>ROOMS[room]||lessons;
+setRoom(room);
+let round = listForRoom().map(r => [...r]), reviewMode = false, reviewSources = [], bathIndex=0;
 let index = 0, chosen = [], tokens = [], order = [], phase = 'play', epoch = 0, water = 0, misses = 0, assisted = false, hinted = false, failedThisTurn = false;
 let sound = true, speechOn = true, ctx;
 const speechAvailable = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
@@ -96,7 +147,7 @@ function methodHint(row) {
 }
 function updateReviewButton() { $('openReview').textContent = `错句复习（${review.length}）`; }
 function remember(reason) {
- const row = round[index], key = lessonKey(row);
+ const row = reviewSources[index] || round[index], key = lessonKey(row);
  let entry = review.find(r => lessonKey(r.row) === key);
  if (!entry) { if (review.length >= 500) review.shift(); entry = {row:[...row],misses:0,reason}; review.push(entry); }
  if (reason === '排序有误') entry.misses++;
@@ -105,15 +156,15 @@ function remember(reason) {
 }
 function clearMastered() {
  if (assisted || failedThisTurn) return;
- review = review.filter(r => lessonKey(r.row) !== lessonKey(round[index]));
+ review = review.filter(r => lessonKey(r.row) !== lessonKey(reviewSources[index] || round[index]));
  saveLocal(REVIEW_KEY,review); updateReviewButton();
 }
 function start() {
- epoch++; stopSpeech(); phase='play'; chosen=[]; assisted=false; hinted=false; failedThisTurn=false;
+ epoch++; stopSpeech(); phase='play'; bathIndex=0; chosen=[]; assisted=false; hinted=false; failedThisTurn=false;
  tokens=wordsOf(round[index][0]); order=shuffle(tokens.map((_,i)=>i)); if(order.every((n,i)=>tokens[n]===tokens[i]))order.reverse();
  $('scene').className='scene'; $('sceneLabel').textContent='帮我接通洗澡水吧！'; $('croc').alt='等着洗澡的绿色小鳄鱼';
  $('level').textContent=`第 ${index+1} / ${round.length} 关`; $('bar').style.width=index/round.length*100+'%'; $('score').textContent=water+' 滴水';
- $('modeBadge').textContent=reviewMode?'错句复习 · 独立排对才算掌握':'句子接水管 · 先排句，再听读'; $('prompt').textContent=round[index][1];
+ $('modeBadge').textContent=reviewMode?(reviewSources[index]?.[0]!==round[index][0]?'换情境排句 · 独立排对才算掌握':'错句复习 · 独立排对才算掌握'):'句子接水管 · 先排句，再听读'; $('prompt').textContent=round[index][1];
  $('feedback').textContent='点单词排句子，点已选单词可撤回。'; $('check').textContent='接通水管'; $('explanation').hidden=true; $('bathSteps').hidden=true;
  $('speechStatus').textContent=''; updateReviewButton(); render();
 }
@@ -123,7 +174,9 @@ function render() {
  if(phase==='bath'){const end=document.createElement('span');end.className='ending';end.textContent=round[index][0].match(/[.!?]$/)?.[0]||'.';$('slots').append(end);}
  $('bank').replaceChildren(); order.forEach(n=>{const b=document.createElement('button');b.className='word'+(chosen.includes(n)?' used':'');b.textContent=tokens[n];b.disabled=locked||chosen.includes(n);b.onclick=()=>{chosen.push(n);if(speechOn)speak(tokens[n]);render();};$('bank').append(b);});
  for(const id of ['undo','hint','reset','revealHint'])$(id).disabled=locked;
- $('check').disabled=phase==='flow';
+ $('check').disabled=phase==='flow'||phase==='bath'&&bathIndex<3;
+ [...$('bathSteps').children].forEach((button,i)=>{button.disabled=phase!=='bath'||i!==bathIndex;button.dataset.done=i<bathIndex});
+
 }
 function stage(name, label, active) { $('scene').classList.remove('scrubbing','rinsing','drying'); $('scene').classList.add(name); $('sceneLabel').textContent=label; [...$('bathSteps').children].forEach((el,i)=>el.classList.toggle('active',i===active)); }
 function later(turn, delay, fn) {setTimeout(()=>{if(turn===epoch)fn();},delay);}
@@ -141,10 +194,24 @@ $('check').onclick=()=>{
  }
  clearMastered();phase='flow';const turn=epoch;render();stopSpeech();tone();$('scene').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});
  $('feedback').textContent='句子排对啦！水正在流向花洒……';$('sceneLabel').textContent='来水啦！';$('scene').classList.add('running');
- later(turn,1850,()=>{phase='bath';water+=10;$('score').textContent=water+' 滴水';$('bar').style.width=(index+1)/round.length*100+'%';$('scene').classList.add('washing');$('croc').alt='正在开心搓泡泡洗澡的小鳄鱼';splash();$('feedback').textContent=round[index][0]+' · '+round[index][1];$('check').textContent=index+1===round.length?'完成这次洗澡':'继续下一句';showExplanation('success');$('bathSteps').hidden=false;stage('scrubbing','搓出满满泡泡！',0);render();if(speechOn)speak(round[index][0]);});
- later(turn,4000,()=>{stage('rinsing','冲掉泡泡，真舒服！',1);$('croc').alt='正在冲洗泡泡的小鳄鱼';});
- later(turn,6200,()=>{stage('drying','擦香香，谢谢你！',2);$('croc').alt='洗干净后正在擦干的小鳄鱼';});
+ later(turn,matchMedia('(prefers-reduced-motion: reduce)').matches?100:880,()=>{
+  phase='bath';$('feedback').textContent=round[index][0]+' · '+round[index][1];
+  $('check').textContent='洗完再继续';showExplanation('success');$('bathSteps').hidden=false;
+  $('sceneLabel').textContent='水管接好了，来帮我搓泡泡！';render();if(speechOn)speak(round[index][0]);
+ });
 };
+$('bathSteps').addEventListener('click',e=>{
+ const step=e.target.closest('[data-bath]');
+ if(!step||phase!=='bath'||Number(step.dataset.bath)!==bathIndex)return;
+ const stages=[['scrubbing','泡泡起来了，快冲干净！'],['rinsing','冲干净啦，拿毛巾擦一擦。'],['drying','清清爽爽，谢谢你！']];
+ if(bathIndex===0){$('scene').classList.add('washing');splash()}
+ stage(...stages[bathIndex],bathIndex);bathIndex++;
+ if(bathIndex===3){
+   water+=10;$('score').textContent=water+' 滴水';$('bar').style.width=(index+1)/round.length*100+'%';
+   $('check').textContent=index+1===round.length?'完成这次洗澡':'继续下一句';tone();
+ }
+ render();
+});
 $('undo').onclick=()=>{chosen.pop();render();};$('reset').onclick=()=>{chosen=[];render();};
 $('hint').onclick=()=>{hinted=true;showExplanation('hint');$('feedback').textContent='先按思路自己排；还不会时，再点“揭示下一个词”。';};
 $('revealHint').onclick=()=>{
@@ -156,7 +223,12 @@ $('revealHint').onclick=()=>{
 $('readSentence').onclick=()=>speak(round[index][0]);$('slowRead').onclick=()=>speak(round[index][0],true);
 $('speechToggle').onclick=()=>{speechOn=!speechOn;$('speechToggle').textContent='选词朗读：'+(speechOn?'开':'关');$('speechToggle').setAttribute('aria-pressed',String(speechOn));if(!speechOn)stopSpeech();};
 $('sound').onclick=()=>{sound=!sound;$('sound').textContent='音效：'+(sound?'开':'关');$('sound').setAttribute('aria-pressed',String(sound));if(!sound&&ctx)ctx.suspend();else tone();};
-function restart(rows=lessons,mode=false){round=rows.map(r=>[...r]);reviewMode=mode;index=0;water=0;misses=0;start();}
+function restart(rows=listForRoom(),mode=false){
+ reviewMode=mode;
+ reviewSources=mode?rows:[];
+ round=rows.map(r=>mode&&Object.hasOwn(RETAKES,r[0])?[...RETAKES[r[0]]]:[...r]);
+ index=0;water=0;misses=0;start();
+}
 $('restart').onclick=()=>restart();$('again').onclick=()=>{$('finish').close();restart();};$('closeFinish').onclick=()=>$('finish').close();
 const finishReview=document.createElement('button');finishReview.id='finishReview';finishReview.className='round';finishReview.textContent='再练错句';$('finish').append(finishReview);
 function beginReview(){if(!review.length)return;$('reviewDialog').close();$('finish').close();restart(review.map(r=>r.row),true);}
@@ -176,13 +248,14 @@ $('saveImport').onclick=()=>{
   if(parts.length!==2||!validRow(row)){$('importStatus').textContent=`第 ${i+1} 行格式不合适：请用英文句子 | 中文，每句 2–12 个词，支持英文缩写及句末 . ? !。`;return;}
   out.push(row);
  }
- lessons=out;saveLocal(LESSON_KEY,out);$('importDialog').close();restart();
+ lessons=out;setRoom('custom');saveLocal('croc-room-v1',room);saveLocal(LESSON_KEY,out);$('importDialog').close();restart();
 };
-$('default').onclick=()=>{lessons=DEFAULT.map(r=>[...r]);saveLocal(LESSON_KEY,lessons);$('importDialog').close();restart();};
+$('default').onclick=()=>{lessons=DEFAULT.map(r=>[...r]);setRoom('home');saveLocal('croc-room-v1',room);saveLocal(LESSON_KEY,lessons);$('importDialog').close();restart();};
 // Dialog cancellation and backgrounding should stop speech without changing learning records.
 for(const id of ['importDialog','reviewDialog','finish'])$(id).addEventListener('close',stopSpeech);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopSpeech();});
 for(let i=0;i<20;i++){const b=document.createElement('i'),size=15+Math.random()*30;Object.assign(b.style,{left:Math.random()*92+'%',bottom:Math.random()*30+'%',width:size+'px',height:size+'px',animationDelay:Math.random()*-2+'s'});$('foam').append(b);}
 for(let i=0;i<12;i++){const b=document.createElement('i');b.style.left=(30+Math.random()*58)+'%';b.style.animationDelay=i*.25+'s';$('bubbles').append(b);}
 if(!speechAvailable){for(const id of ['readSentence','slowRead','speechToggle'])$(id).disabled=true;}
+$('roomPack').onchange=e=>{setRoom(e.target.value);saveLocal('croc-room-v1',room);restart()};
 showStorageStatus();start();

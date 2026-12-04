@@ -1,0 +1,5 @@
+body[data-route=clues] .landscape{background-image:url('assets/route-stream.webp');background-size:cover}
+body[data-route=clues] .word-button strong{font-size:clamp(18px,3.4vw,25px);line-height:1.32;letter-spacing:0;text-align:left}
+body[data-route=clues] .request{font-family:inherit;font-size:14px}
+.routes{flex-wrap:wrap}
+@media(max-width:390px){.routes button{padding-inline:8px;min-height:44px}}

@@ -36,6 +36,22 @@ export const PHRASES = [
   }))
 );
 
+const readingNotes=[
+ ['It grows on a tree. It is green and thin.','It can fall from a tree on a windy day.'],
+ ['It has petals. Look for the one with a pink bloom.','You can pick it and put it in a vase.'],
+ ['It grows near the ground and looks like a small umbrella.','Find the one with a red cap and a short stem.'],
+ ['A squirrel may hide this little nut. It has a cap.','Find a small brown nut from an oak tree.'],
+ ['It has two colorful wings and can fly from flower to flower.','It is an insect with orange wings.'],
+ ['It comes from a bird and is very light.','Find the thin blue thing from a bird’s wing.'],
+ ['You can find it at the beach. It has a hard, curled shape.','It came from the sea and looks like a little spiral.'],
+ ['It grows on a pine tree. Its brown scales are open.','Look for the rough brown thing that holds pine seeds.'],
+ ['It shows paths and places. Open it when you are lost.','You can use it to find the way through the woods.'],
+ ['It is woven and has a handle. You can carry fruit in it.','It can hold several apples and has a handle on top.'],
+ ['It gives light and has a handle, so you can carry it.','Find the light you can take outside at night.'],
+ ['It is a message you can send by post. It has a red seal.','Someone wrote a message and put it inside this envelope.'],
+];
+export const CLUES=WORDS.map((word,index)=>({...word,id:'clue:'+word.id,clues:readingNotes[index]}));
+
 export const byId = (id, deck = WORDS) => deck.find(w => w.id === id) ?? WORDS.find(w => w.id === id);
 export const normalizeWord = word => word.normalize('NFKC').trim().toLowerCase().replace(/\s+/g, ' ');
 const withoutArticle = word => normalizeWord(word).replace(/^(a|an|the) /, '');
@@ -77,7 +93,7 @@ function question(id, deck, rng, previousChoices) {
   if (previousChoices && choices.indexOf(id) === previousChoices.indexOf(id)) {
     choices.push(choices.shift());
   }
-  return {id, choices, mode, assisted: false, wrong: false};
+  return {id, choices, mode, alternate: Boolean(previousChoices), assisted: false, wrong: false};
 }
 
 export function newRound(album = [], sound = true, rng = Math.random, deck = WORDS) {

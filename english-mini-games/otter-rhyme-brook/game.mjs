@@ -1,4 +1,4 @@
-import { trails, lessonFor } from './trails.mjs?v=2.1';
+import { trails, kindFor, lessonFor } from './trails.mjs?v=polish-1';
 import { playWords, stopWords } from './audio.mjs';
 
 const byId = id => document.getElementById(id);
@@ -56,7 +56,7 @@ function load(name) {
     typeof saved.atBank === 'boolean' && typeof saved.helped === 'boolean' &&
     (saved.atBank || saved.marks.length < 3)) {
       const merged = { ...freshAttempt(), ...saved };
-      if (name === 'spell' && saved.queue.length && !saved.atBank) {
+      if (kindFor(name,saved.queue[0]) === 'spell' && saved.queue.length && !saved.atBank) {
         const q = lessonFor(name, saved.queue[0], saved.seed);
         merged.pieces = {
           vowel: q.vowels.includes(merged.pieces?.vowel) ? merged.pieces.vowel : '',
@@ -72,6 +72,8 @@ function load(name) {
 function save() {
   try { localStorage.setItem(keyFor(trail), JSON.stringify(state)); } catch {}
 }
+
+const activeKind=()=>kindFor(trail,state.queue[0]);
 
 function activeQuestion() {
   return state.queue.length ? lessonFor(trail, state.queue[0], state.seed) : null;
@@ -107,8 +109,8 @@ function tell(message, tone = '') {
 function drawStones(question) {
   stones.forEach((row, index) => {
     const inRow = Boolean(question && !state.atBank && state.marks.length === index);
-    const active = inRow && trail !== 'spell';
-    const locked = trail === 'listen' && !heard;
+    const active = inRow && activeKind() !== 'spell';
+    const locked = activeKind() === 'listen' && !heard;
     const mark = state.marks[index];
     row.forEach((button, col) => {
       const landed = mark?.col === col;
@@ -172,7 +174,8 @@ function render() {
   const question = activeQuestion();
   const playing = Boolean(question && !state.atBank);
   const ended = state.atBank && !question;
-  const { count, instruction, name } = trails[trail];
+  const { count, name } = trails[trail];
+  const instruction=trails[activeKind()].instruction;
   const legs = Math.ceil(count / rowYs.length);
   byId('crossing').textContent = state.crossing > legs
     ? '回练过溪'
@@ -182,30 +185,31 @@ function render() {
     ? (state.queue[0].attempt ? '回练 · ' : '') + instruction
     : ended ? name + '的任务都完成了。' : '小水獭跳过了这段溪流。';
   word.textContent = playing
-    ? trail === 'listen' ? '听音找词' : question.word
+    ? activeKind() === 'listen' ? '听音找词' : question.word
     : ended ? '过溪成功！' : '到对岸啦！';
-  if (playing && trail !== 'listen') word.lang = 'en';
+  if (playing && activeKind() !== 'listen') word.lang = 'en';
   else word.removeAttribute('lang');
   byId('tools').hidden = !playing;
-  byId('listen').textContent = trail === 'listen' ? '播放单词' : '听题';
-  byId('listen-all').hidden = trail !== 'rhyme';
-  byId('builder').hidden = !playing || trail !== 'spell';
-  if (playing && trail === 'spell') showBuilder(question);
+  byId('listen').textContent = activeKind() === 'listen' ? '播放单词' : '听题';
+  byId('listen-all').hidden = activeKind() !== 'rhyme';
+  byId('builder').hidden = !playing || activeKind() !== 'spell';
+  if (playing && activeKind() === 'spell') showBuilder(question);
   byId('next').hidden = !state.atBank || ended;
   byId('next').textContent = state.crossing === legs ? '去回练' : '继续过溪';
   byId('restart').hidden = !ended;
   byId('tip').hidden = true;
-  byId('hint').textContent = trail === 'listen' ? '听音提示' : '词尾提示';
+  byId('hint').textContent = activeKind() === 'listen' ? '听音提示' : '词尾提示';
   byId('hint').setAttribute('aria-expanded', 'false');
-  brook.dataset.trail = trail;
+  brook.dataset.trail=activeKind();
+  brook.dataset.route=trail;
   brook.toggleAttribute('data-bank', state.atBank);
   drawStones(question);
   showTrails();
   put(otter, ...restingPoint());
   if (ended) tell(`${count} 道题都已独立完成。可以去玩另一条溪流！`, 'good');
   else if (state.atBank) tell(`这段跳过了 ${state.marks.length} 块石头。`, 'good');
-  else if (trail === 'listen') tell('点「播放单词」，听完选石头。');
-  else if (trail === 'spell') tell('元音和结尾各选一块字母牌。');
+  else if (activeKind() === 'listen') tell('点「播放单词」，听完选石头。');
+  else if (activeKind() === 'spell') tell('元音和结尾各选一块字母牌。');
   else if (state.wrong.length) tell('刚才那块石头的词尾读音不同，试试另一块。', 'wrong');
   else if (state.marks.length) tell(`跳到了 ${state.marks.at(-1).word}！再听下一组。`, 'good');
   else tell('点一块石头，让小水獭跳过去。');
@@ -227,7 +231,7 @@ async function hop(from, to, time = 460) {
 }
 
 async function choose(row, col, keyboard) {
-  if (busy || state.atBank || trail === 'spell' || (trail === 'listen' && !heard) ||
+  if (busy || state.atBank || activeKind() === 'spell' || (activeKind() === 'listen' && !heard) ||
       row !== state.marks.length || state.wrong.includes(col)) return;
   const question = activeQuestion();
   if (!question) return;
@@ -236,21 +240,21 @@ async function choose(row, col, keyboard) {
     state.wrong = [...state.wrong, col];
     save();
     drawStones(question);
-    tell(trail === 'listen'
+    tell(activeKind() === 'listen'
       ? `听到的单词和 ${picked} 不一样。再听一次，留意元音和后面的声音。`
       : `${question.word} 和 ${picked} 的词尾读音不同，再听一听或换一块石头。`, 'wrong');
     if (keyboard) stones[row].find(button => !button.disabled)?.focus({ preventScroll: true });
     return;
   }
 
-  const success = trail === 'listen' ? `你听到了 ${picked}！` : `${question.word} 和 ${picked} 押韵！`;
+  const success = activeKind() === 'listen' ? `你听到了 ${picked}！` : `${question.word} 和 ${picked} 押韵！`;
   await land(col, picked, success, keyboard);
 }
 
 async function build(event) {
   const q = activeQuestion();
   const { vowel, tail } = state.pieces;
-  if (busy || state.atBank || trail !== 'spell' || !q || !vowel || !tail) return;
+  if (busy || state.atBank || activeKind() !== 'spell' || !q || !vowel || !tail) return;
   if (vowel !== q.vowel || tail !== q.tail) {
     state.buildWrong = true;
     save();
@@ -273,6 +277,7 @@ async function land(col, picked, success, keyboard) {
   const row = state.marks.length;
   const from = restingPoint();
   const to = [columns[col], rowYs[row]];
+  const kind=activeKind();
   const entry = state.queue.shift();
   const review = state.helped || state.buildWrong || state.wrong.length > 0;
   if (review) state.queue.push({ id: entry.id, attempt: entry.attempt + 1 });
@@ -292,7 +297,7 @@ async function land(col, picked, success, keyboard) {
   for (const key of document.querySelectorAll('.builder button')) key.disabled = true;
   showTrails();
   tell(review ? success + ' 稍后会换词再练。' : success, 'good');
-  if (trail === 'spell') playWords([picked]).catch(() => {});
+  if (kind === 'spell') playWords([picked]).catch(() => {});
   try {
     await hop(from, to);
     const stone = stones[row][col];
@@ -308,7 +313,7 @@ async function land(col, picked, success, keyboard) {
     render();
   }
   if (!state.atBank) {
-    const nextStep = trail === 'listen' ? '再点「播放单词」，听下一题。' : '接着挑战下一题。';
+    const nextStep = activeKind() === 'listen' ? '再点「播放单词」，听下一题。' : '接着挑战下一题。';
     tell(review ? '过关了！刚才这一题稍后会换词回练。' : success + ' ' + nextStep, 'good');
   }
   if (keyboard) {
@@ -345,14 +350,14 @@ async function listen(all) {
   if (!question) return;
   const request = ++audioRequest;
   try {
-    await playWords(all && trail === 'rhyme' ? [question.word, ...question.options] : [question.word]);
-    if (request === audioRequest && trail === 'listen') {
+    await playWords(all && activeKind() === 'rhyme' ? [question.word, ...question.options] : [question.word]);
+    if (request === audioRequest && activeKind() === 'listen') {
       heard = true;
       drawStones(question);
       tell('听见的是哪个词？点石头作答。');
     }
   } catch {
-    if (request === audioRequest) tell(trail === 'listen'
+    if (request === audioRequest) tell(activeKind() === 'listen'
       ? '这次声音没能播放，请再点一下「播放单词」。'
       : '这次声音没能播放，可以再点一次，或先读题。');
   }
@@ -368,13 +373,13 @@ byId('hint').addEventListener('click', () => {
   if (!question) return;
   const tip = byId('tip');
   tip.hidden = !tip.hidden;
-  byId('hint').textContent = tip.hidden ? (trail === 'listen' ? '听音提示' : '词尾提示') : '收起提示';
+  byId('hint').textContent = tip.hidden ? (activeKind() === 'listen' ? '听音提示' : '词尾提示') : '收起提示';
   byId('hint').setAttribute('aria-expanded', String(!tip.hidden));
   if (!tip.hidden) {
     const suffix = document.createElement('b');
     suffix.lang = 'en';
     suffix.textContent = '-' + question.ending;
-    if (trail === 'listen') tip.textContent = question.hint;
+    if (activeKind() === 'listen') tip.textContent = question.hint;
     else tip.replaceChildren('听听 ', suffix, ' 的读音，找同样结尾的词。');
     state.helped = true;
     save();

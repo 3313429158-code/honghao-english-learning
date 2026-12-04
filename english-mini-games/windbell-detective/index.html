@@ -7,8 +7,8 @@
   <meta name="description" content="逛手绘小镇，读英文线索，找回六件失物。">
   <title>风铃镇小侦探 · 英语阅读小游戏</title>
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="game.mjs"></script>
-</head>
+  <script type="module" src="game.mjs?v=polish-1"></script>
+<link rel="stylesheet" href="polish.css?v=1"></head>
 <body>
   <main class="game">
     <header class="masthead">
@@ -18,9 +18,10 @@
 
     <section class="board" aria-label="风铃镇探案">
       <div class="brief">
+        <div class="evening-scene" id="eveningScene" hidden><span>雨后晚市</span></div>
         <div class="case-heading">
           <h2 id="case-title" tabindex="-1">失物委托</h2>
-          <span id="progress">独立结案 0 / 6</span>
+          <span id="progress">独立结案 0 / 12</span>
         </div>
         <p id="request" lang="en"></p>
         <div class="assist" id="assist">

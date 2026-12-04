@@ -1,4 +1,4 @@
-import { actionNames, chapters, landmarks, mission, positions, stampNames } from "./routes.js?v=2";
+import { actionNames, chapters, landmarks, mission, positions, stampNames } from "./routes.js?v=polish-1";
 
 const byId = id => document.getElementById(id);
 const ui = Object.fromEntries([
@@ -16,7 +16,10 @@ const freshGame = () => ({
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (saved?.version === 1 && saved.runs?.length === chapters.length) return saved;
+    if (saved?.version===1&&[3,chapters.length].includes(saved.runs?.length)){
+      while(saved.runs.length<chapters.length)saved.runs.push(freshRun());
+      return saved;
+    }
   } catch {}
   return freshGame();
 }
@@ -135,14 +138,14 @@ function drawMap() {
   const plan = currentMission();
   pins.forEach(({ button, icon, badge }, index) => {
     const id = plan.layout[index];
-    const order = run.route.findIndex(step => step.id === id);
-    const selected = order >= 0;
+    const visits=run.route.flatMap((step,position)=>step.id===id?[position+1]:[]);
+    const selected=visits.length>0;
     icon.className = `sprite sprite-${id}`;
-    button.setAttribute("aria-label", `地点：${landmarks[id].zh}${selected ? `，第 ${order + 1} 站` : ""}`);
+    button.setAttribute("aria-label", `地点：${landmarks[id].zh}${selected ? `，第 ${visits.join("、")} 站` : ""}`);
     button.classList.toggle("selected", selected);
     button.disabled = busy || run.delivered;
     badge.hidden = !selected;
-    badge.textContent = selected ? order + 1 : "";
+    badge.textContent=visits.join("·");
   });
   if (!busy) {
     const end = run.delivered && run.route.length ? plotPosition(run.route.at(-1).id, plan.layout) : harbor;
@@ -154,6 +157,7 @@ function drawMap() {
 function render() {
   const run = activeRun();
   const plan = currentMission();
+  document.body.dataset.island=String(game.active);
   chapterButtons.forEach(({ button, count }, index) => {
     button.setAttribute("aria-pressed", String(game.active === index));
     count.textContent = `${[0, 1, 2, 3].filter(n => game.stamps[index * 4 + n]).length}/4`;
@@ -290,8 +294,8 @@ function choosePlace(slot) {
     return;
   }
   const id = plan.layout[slot];
-  if (run.route.some(step => step.id === id)) {
-    setMessage("这个地点已在航线上，请换一处。");
+  if (game.active!==3?run.route.some(step=>step.id===id):run.route.at(-1)?.id===id) {
+    setMessage(game.active===3?"相邻两站不能是同一处。可离开后再返回。":"这个地点已在航线上，请换一处。");
     return;
   }
   run.route.push({ action: mode, id });
@@ -514,7 +518,7 @@ function showJournal() {
     card.append(listen, status);
     return card;
   });
-  openDialog("集邮册", stamps.length ? `已收藏 ${stamps.length} / 12 枚邮票。每枚邮票都可以重听对应路线。` :
+  openDialog("集邮册", stamps.length ? `已收藏 ${stamps.length} / ${stampNames.length} 枚邮票。每枚邮票都可以重听对应路线。` :
     "送完一封路线信，就能在这里收藏一枚邮票。", cards);
 }
 

@@ -1,0 +1,19 @@
+body[data-menu="market"] .welcome{background-image:url('assets/route-market.webp')}
+.make-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:10px 0}
+.make-actions button{background:#fff1df;color:#79304a;min-height:44px;border:2px solid #d8978f;border-radius:10px;padding:5px 9px;font-weight:700}
+.make-actions button[aria-pressed=true]{background:#f9caca;border-color:#bd466e}
+.dessert-stage{position:relative}
+.waffle-cone{display:none;position:absolute;left:34%;top:65%;width:33%;height:34%;clip-path:polygon(0 0,100% 0,55% 100%,45% 100%);background:repeating-linear-gradient(40deg,#ffc17c 0 9px,#bd7438 9px 12px);border-radius:6px;z-index:2}
+.dessert-stage[data-vessel=cone] .waffle-cone{display:block}
+.dessert-stage[data-vessel=empty] svg{opacity:0}
+.dessert-stage .scoop,.dessert-stage .topping{transition:opacity .25s}
+#menuPack{min-height:44px}
+@media (prefers-reduced-motion:reduce){.dessert-stage .scoop,.dessert-stage .topping{transition:none}}
+.dessert-stage[data-vessel=cone] .paper-vessel{visibility:hidden}
+.waffle-cone{left:26%;top:59%;width:48%;height:39%}
+
+@media(max-width:420px){
+  #play>.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  #progressText{grid-column:1/-1}
+  #play>.row .select{max-width:none;width:100%;min-width:0}
+}

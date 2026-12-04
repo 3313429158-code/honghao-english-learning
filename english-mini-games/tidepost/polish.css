@@ -1,0 +1,7 @@
+body[data-island="3"] .sea{background-image:linear-gradient(#12334524,#0d555853),url('assets/route-cove.webp')}
+body[data-island="3"] .pin{box-shadow:0 2px 5px #244647b5}
+body[data-island="3"] .pin .badge{white-space:nowrap}
+.chapters{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stamp-burst{animation:none}
+.stamp-burst #stamp-count{display:inline-block;animation:stamp .5s ease-out both}
+@media(max-width:550px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}

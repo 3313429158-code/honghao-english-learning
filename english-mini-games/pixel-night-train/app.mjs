@@ -1,7 +1,7 @@
 import {
   WIDTH, HEIGHT, SIZE, STATIONS, MISSIONS, coordsOf, move, adjacent, routeFor,
   missionFor, commandText, judgeRoute, freshGame, recordArrival, nextMission, validGame,
-} from './route.mjs';
+} from './route.mjs?v=polish-1';
 
 const $ = selector => document.querySelector(selector);
 const storageKey = 'miaosang-pixel-night-train-v1';
@@ -26,7 +26,14 @@ grid.append(train);
 function loadGame() {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey));
-    if (validGame(saved)) return saved;
+    if (validGame(saved)) {
+      const appended=MISSIONS.map((_,id)=>id).slice(9).filter(id=>!saved.mastered.includes(id)&&!saved.queue.some(item=>item.id===id));
+      if(appended.length){
+        if(saved.phase==='finished'){saved.phase='draw';saved.path=[];saved.assisted=false;saved.wrong=false}
+        saved.queue.push(...appended.map(id=>({id,attempt:0})));
+      }
+      return saved;
+    }
   } catch {}
   return freshGame();
 }
@@ -67,6 +74,8 @@ function setStatus(text, type = '') {
 }
 
 function render() {
+  document.body.dataset.station=String(Math.floor((state.queue[0]?.id??MISSIONS.length-1)/3));
+  $('#compassRose').hidden=!activeMission().compass;
   renderStations();
   renderTicket();
   renderMap();
@@ -105,7 +114,7 @@ function renderTicket() {
   const entry = state.queue[0];
   const done = state.phase === 'finished';
   $('#stationTag').textContent = done ? '全线到站' : STATIONS[Math.floor(entry.id / 3)].name;
-  $('#missionCount').textContent = done ? '3 座车站'
+  $('#missionCount').textContent = done ? STATIONS.length+' 座车站'
     : entry.attempt ? `第 ${entry.id + 1} 封 · 回练` : `第 ${entry.id + 1} / ${MISSIONS.length} 封`;
   if (done) {
     const item = document.createElement('li');
@@ -113,7 +122,7 @@ function renderTicket() {
     list.append(item);
   } else {
     activeMission().commands.forEach((command, index) => {
-      const {en, zh} = commandText(command, index);
+      const {en, zh} = commandText(command, index, activeMission().compass);
       const item = document.createElement('li');
       const english = document.createElement('span');
       english.lang = 'en';
@@ -302,7 +311,7 @@ function speak() {
     return;
   }
   synthesis.cancel();
-  const lines = activeMission().commands.map((command, index) => commandText(command, index).en);
+  const lines = activeMission().commands.map((command, index) => commandText(command, index, activeMission().compass).en);
   const utterance = new SpeechSynthesisUtterance(lines.join(' '));
   utterance.lang = voice.lang;
   utterance.voice = voice;
@@ -382,7 +391,7 @@ async function launch() {
 }
 
 function statusForState() {
-  if (state.phase === 'finished') return ['三座车站都点亮了！', 'success'];
+  if (state.phase === 'finished') return ['五座车站都点亮了！', 'success'];
   if (state.phase === 'arrived') {
     return [state.assisted || state.wrong ? '列车已到站，这张指令稍后会再练。' : '列车已到站。', 'success'];
   }
@@ -400,6 +409,32 @@ function resetBoardForNext() {
   setStatus(...statusForState());
   if (matchMedia('(max-width: 730px)').matches) $('.dispatch-ticket').scrollIntoView({block: 'nearest'});
 }
+
+let trackPointer=null,suppressTap=false;
+grid.addEventListener('pointerdown',event=>{
+ if(event.button!==0||!event.target.closest('.is-tip')||state.phase!=='draw'||inMotion)return;
+ trackPointer={id:event.pointerId,cell:Number(event.target.closest('[data-cell]').dataset.cell),moved:false};
+});
+grid.addEventListener('pointermove',event=>{
+ if(trackPointer?.id!==event.pointerId)return;
+ const cell=document.elementFromPoint(event.clientX,event.clientY)?.closest('[data-cell]');
+ if(!cell||!grid.contains(cell))return;
+ const index=Number(cell.dataset.cell);
+ if(index===trackPointer.cell)return;
+ if(!trackPointer.moved){
+   trackPointer.moved=true;
+   if(trackPointer.cell!==state.path.at(-1))extend(trackPointer.cell);
+ }
+ trackPointer.cell=index;
+ if(index!==state.path.at(-2))extend(index);
+});
+window.addEventListener('pointerup',event=>{
+ if(trackPointer?.id!==event.pointerId)return;
+ if(trackPointer.moved){suppressTap=true;setTimeout(()=>{suppressTap=false},0)}
+ trackPointer=null;
+});
+window.addEventListener('pointercancel',()=>{trackPointer=null});
+grid.addEventListener('click',event=>{if(suppressTap){event.stopImmediatePropagation();suppressTap=false}},true);
 
 $('#run').onclick = launch;
 $('#undo').onclick = () => undo();

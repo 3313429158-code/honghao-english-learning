@@ -28,9 +28,16 @@ export const trails = {
   rhyme: { name: '押韵石滩', instruction: '哪块石头上的词，和它押韵？', count },
   listen: { name: '回声溪湾', instruction: '先听单词，再点出你听到的那块石头。', count: listening.length },
   spell: { name: '拼词浅滩', instruction: '用给定的开头，拼一个和题词押韵的单词。', count: spelling.length },
+  mixed: { name: '柳湾接力', instruction: '把押韵、听辨和拼词连成一趟过溪。', count: 18 },
 };
 
+export const kindFor=(trail,entry)=>trail==='mixed'?['rhyme','listen','spell'][(entry?.id??0)%3]:trail;
 export function lessonFor(trail, entry, seed) {
+  if(trail==='mixed'){
+    const mode=kindFor(trail,entry);
+    const id=Math.floor(entry.id/3)+(mode==='rhyme'?6:0);
+    return lessonFor(mode,{...entry,id},seed^0x1d4abfe3);
+  }
   if (trail === 'rhyme') return questionFor(entry, seed);
   if (trail === 'listen') {
     const words = listening[entry.id][entry.attempt % 2];

@@ -1,4 +1,4 @@
-import { caseCount, missionFor, places } from './cases.mjs';
+import { caseCount, missionFor, places } from './cases.mjs?v=polish-1';
 
 const $ = id => document.getElementById(id);
 const storageKey = 'miaosang-windbell-detective-1';
@@ -11,7 +11,7 @@ let peerAnimation;
 let state = load();
 
 function freshCase() {
-  return { seen: [], selected: null, assisted: false, wrong: false, solved: false };
+  return { seen: [], selected: null, evidence:[], assisted: false, wrong: false, solved: false };
 }
 
 function freshGame() {
@@ -32,7 +32,13 @@ function load() {
       saved.mastered.every(validId) && saved.seen.every(validPlace) &&
       (saved.selected === null || saved.seen.includes(saved.selected)) &&
       ['assisted', 'wrong', 'solved'].every(key => typeof saved[key] === 'boolean') &&
-      (!saved.solved || (saved.queue.length && saved.selected !== null))) return saved;
+      (!saved.solved || (saved.queue.length && saved.selected !== null))){
+        saved.evidence=Array.isArray(saved.evidence)?saved.evidence.filter(i=>Number.isInteger(i)&&i>=0&&i<=2):[];
+        for(let id=6;id<caseCount;id++){
+          if(!saved.mastered.includes(id)&&!saved.queue.some(item=>item.id===id))saved.queue.push({id,attempt:0});
+        }
+        return saved;
+      }
   } catch {}
   return freshGame();
 }
@@ -60,11 +66,21 @@ function showReport(selected) {
   const name = document.createElement('p');
   name.className = 'place-name';
   name.textContent = selected.name + ' · 店主说';
-  const testimony = selected.lines.map(line => {
-    const paragraph = document.createElement('p');
-    paragraph.lang = 'en';
-    paragraph.textContent = line;
-    return paragraph;
+  const note=activeMission();
+  const testimony=selected.lines.map((line,index)=>{
+    const control=document.createElement(note?.evening?'button':'p');
+    control.lang='en';control.textContent=line.text;
+    if(note?.evening){
+      control.type='button';control.className='evidence';control.disabled=state.solved;
+      control.setAttribute('aria-pressed',String(state.evidence.includes(index)));
+      control.onclick=()=>{
+        if(state.evidence.includes(index))state.evidence=state.evidence.filter(i=>i!==index);
+        else if(state.evidence.length<2)state.evidence.push(index);
+        else{showStatus('先取下一个证词夹，再换一条。');return}
+        control.setAttribute('aria-pressed',String(state.evidence.includes(index)));save();
+      };
+    }
+    return control;
   });
   report.append(name, ...testimony);
 }
@@ -72,6 +88,7 @@ function showReport(selected) {
 function render() {
   const mission = activeMission();
   const selected = mission?.reports[state.selected];
+  $('eveningScene').hidden=!mission?.evening;
   $('case-title').textContent = mission?.name ?? '小镇失物已归还';
   $('progress').textContent = `独立结案 ${state.mastered.length} / ${caseCount}`;
   $('request').textContent = mission?.prompt ?? 'All cases solved!';
@@ -91,14 +108,14 @@ function render() {
     pin.disabled = !mission || state.solved;
   });
   if (mission) showReport(selected);
-  else report.textContent = '六件失物都找到了，风铃镇的店主们谢谢你！';
+  else report.textContent = '所有委托都办好了，风铃镇的店主们谢谢你！';
 
   if (state.solved) {
     showStatus(state.assisted || state.wrong
       ? '找对了！稍后会换一组线索，请你独立查一次。'
       : '两条线索都对上了！这件失物找回来了。', 'right');
   } else if (mission && state.seen.length >= 2) {
-    showStatus('回看委托，确认店主说的两个细节都对得上。');
+    showStatus(mission.evening?'夹出与委托有关的两句证词，再结案。':'回看委托，确认店主说的两个细节都对得上。');
   } else if (mission && selected) {
     showStatus('再查一家店，比较两位店主的说法。');
   } else {
@@ -108,6 +125,7 @@ function render() {
 
 function inspect(index) {
   if (state.solved || !activeMission()) return;
+  if(state.selected!==index)state.evidence=[];
   state.selected = index;
   if (!state.seen.includes(index)) state.seen.push(index);
   save();
@@ -127,7 +145,13 @@ function inspect(index) {
 function submit() {
   const mission = activeMission();
   if (!mission || state.solved || state.seen.length < 2 || state.selected === null) return;
-  const { name, misses } = mission.reports[state.selected];
+  const { name, misses, lines } = mission.reports[state.selected];
+  if(mission.evening&&state.evidence.length!==2){
+    showStatus('先点两条证词，把和委托有关的句子夹出来。');return;
+  }
+  if(mission.evening&&state.evidence.some(i=>!lines[i].relevant)){
+    state.wrong=true;save();showStatus('有一条只说了店里的日常。再找能核对失物的两句。','wrong');return;
+  }
   if (misses.length) {
     state.wrong = true;
     save();

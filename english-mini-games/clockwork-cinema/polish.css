@@ -1,0 +1,5 @@
+.stage[data-chapter="3"]{background:#49312d url('assets/route-screen.webp') center / cover}
+.stage[data-chapter="3"] .stage-photo{opacity:0}
+#preview{min-height:44px}
+.slots:has(> :nth-child(5)),.pool:has(> :nth-child(5)){grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:510px){.slots:has(> :nth-child(5)),.pool:has(> :nth-child(5)){grid-template-columns:repeat(3,minmax(0,1fr))}}

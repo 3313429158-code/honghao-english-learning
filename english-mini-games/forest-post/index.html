@@ -7,8 +7,8 @@
   <meta name="description" content="走进手绘森林邮局，读英文、找物品、装进邮包，收集属于你的自然邮票。">
   <title>森林邮差 · Forest Post</title>
   <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.mjs"></script>
-</head>
+  <script type="module" src="app.mjs?v=polish-1"></script>
+<link rel="stylesheet" href="polish.css?v=1"></head>
 <body>
   <main class="game">
     <div class="landscape" aria-hidden="true"></div>
@@ -19,7 +19,7 @@
     <nav class="chapter routes" aria-label="选择投递内容">
       <button data-route="words" aria-pressed="true">单词</button>
       <button data-route="phrases" aria-pressed="false">词组</button>
-      <button data-route="custom" aria-pressed="false">我的词表</button>
+      <button type="button" data-route="clues" aria-pressed="false">线索信</button><button data-route="custom" aria-pressed="false">我的词表</button>
     </nav>
     <section class="task-area" aria-label="当前投递任务">
       <div class="progress-row"><span id="taskLabel">今日的森林小包裹</span><span id="masteryLabel">独立掌握 0 / 12</span></div>
