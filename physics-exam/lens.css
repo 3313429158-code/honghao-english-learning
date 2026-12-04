@@ -49,6 +49,8 @@
 .lens-scene-top strong { font-size: .96rem; letter-spacing: .07em; }
 .lens-scene-top span { font-size: .8rem; color: #b2ced7; }
 .lens-canvas { display: block; width: 100%; aspect-ratio: 1160 / 510; touch-action: pan-y; }
+.lens-canvas[data-grab] { cursor: grab; }
+.lens-canvas[data-dragging] { cursor: grabbing; }
 .lens-side {
   display: flex; flex-direction: column; align-items: stretch; gap: 10px; min-width: 0;
   padding: 13px 14px; border: 1px solid var(--lens-line); border-radius: 9px; background: var(--lens-sheet);
@@ -67,6 +69,10 @@
 .lens-side .field { font-size: .81rem; gap: 2px; }
 .lens-side .field input[type="range"] { accent-color: #27757a; width: 100%; min-width: 0; min-height: 26px; margin: 0; }
 .lens-side .field select { min-height: 34px; padding: 5px 8px; width: 100%; }
+.lens-ray-options { display: grid; gap: 4px; }
+.lens-ray-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.lens-ray-buttons .lens-button { font-size: .73rem; min-height: 35px; padding: 4px; }
+.lens-ray-buttons [aria-pressed="true"] { background: #dcebe9; border-color: #41817e; }
 .lens-bottom { display: flex; gap: 7px; align-items: center; padding-top: 9px; flex-wrap: wrap; }
 .lens-status { color: #235957; margin: 0 auto 0 0; font-size: .87rem; flex: 1 1 212px; }
 .lens-status:empty { min-height: 0; }

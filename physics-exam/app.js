@@ -203,8 +203,8 @@ async function lesson(id,mode){
   document.title=name+" · 物理实验室";
   if(id===14){
     const stylesheet=node("link");
-    stylesheet.rel="stylesheet";stylesheet.href="lens.css?v=5";document.head.append(stylesheet);
-    const {renderLensLesson}=await import("./lens-lesson.js?v=5");
+    stylesheet.rel="stylesheet";stylesheet.href="lens.css?v=6";document.head.append(stylesheet);
+    const {renderLensLesson}=await import("./lens-lesson.js?v=6");
     renderLensLesson(root,practice);
     if(practice)taskBank(id,key,root);
     return;

@@ -3,6 +3,8 @@ import {node} from "./ui.js?v=4";
 
 const width=1160,height=510,axis=226,origin=580,baseScale=.91,normalScale=11.8;
 const tint={ink:"#0b1928",ice:"#a9cadc",white:"#f4f5ef",cyan:"#59e1db",amber:"#ffcc73",rose:"#ffc1d5"};
+const names={a:"发光体",b:"凸透镜",c:"光屏"};
+export const rail={edge:40,gap:4,objectLimit:40,screenLimit:38};
 const shapes={
   F:[[-16,-25],[17,-25],[17,-17],[-7,-17],[-7,-5],[13,-5],[13,3],[-7,3],[-7,25],[-16,25]],
   arrow:[[0,-26],[20,-4],[8,-4],[8,25],[-8,25],[-8,-4],[-20,-4]],
@@ -15,6 +17,39 @@ export function lensResult(f,u){
   if(v<0)return {kind:"virtual",label:"正立放大虚像",v,m};
   if(u===2*f)return {kind:"equal",label:"倒立等大实像",v,m};
   return u>2*f?{kind:"small",label:"倒立缩小实像",v,m}:{kind:"large",label:"倒立放大实像",v,m};
+}
+function railPositions(state){
+  const lens=state.lensPosition??0;
+  return {a:lens-state.u,b:lens,c:lens+state.screen};
+}
+export function slideApparatus(state,part,position){
+  const {edge,gap,objectLimit,screenLimit}=rail;
+  const {a,b,c}=railPositions(state);
+  const clamp=(min,max)=>Math.max(min,Math.min(max,Math.round(position*2)/2));
+  if(part==="a"){
+    state.u=b-clamp(Math.max(-edge,b-objectLimit),b-gap);
+  }else if(part==="b"){
+    const lens=clamp(Math.max(a+gap,c-screenLimit),Math.min(c-gap,a+objectLimit));
+    state.lensPosition=lens;state.u=lens-a;state.screen=c-lens;
+  }else if(part==="c"){
+    state.screen=clamp(b+gap,Math.min(edge,b+screenLimit))-b;
+  }
+}
+function geometry(state,dragZoom){
+  const result=lensResult(state.f,state.u);
+  const observe=state.phase==="observe"||state.phase==="practice";
+  const virtual=observe&&state.off&&result.v<0;
+  const inkHeight=26*state.size/4;
+  const zoom=dragZoom??(virtual?Math.min(1,440/((Math.abs(result.v)+Math.abs(state.lensPosition??0))*normalScale),
+    151/Math.max(1,Math.abs(result.m)*(inkHeight+Math.abs(5-state.objectHeight)*10))):1);
+  const scale=normalScale*zoom;
+  const pos=x=>origin+x*scale;
+  const {a,b,c}=railPositions(state);
+  const ox=pos(a),lx=pos(b),sx=pos(c);
+  const oy=axis+(5-state.objectHeight)*10*zoom,sy=axis+(5-state.screenHeight)*10*zoom;
+  const parts=state.phase==="focus"?[[lx,axis,"b"],[sx,sy,"c"]]
+    :[[ox,oy,"a"],[lx,axis,"b"],...(state.off?[]:[[sx,sy,"c"]])];
+  return {result,observe,virtual,zoom,scale,pos,ox,lx,sx,oy,sy,parts};
 }
 function line(c,x,y,x1,y1,color,weight=1,dash=[]){
   c.strokeStyle=color;c.lineWidth=weight;c.setLineDash(dash);
@@ -32,9 +67,10 @@ function figure(c,pattern,x,y,scale,color,{blur=0,glow=false,alpha=1}={}){
   c.globalAlpha=alpha;c.fillStyle=color;
   if(blur)c.filter="blur("+blur+"px)";
   if(glow){c.shadowBlur=10;c.shadowColor=color;}
+  const offset=pattern==="F"?11:0;
   const outline=shapes[pattern];
-  c.beginPath();c.moveTo(...outline[0]);
-  outline.slice(1).forEach(p=>c.lineTo(...p));
+  c.beginPath();c.moveTo(outline[0][0]+offset,outline[0][1]);
+  outline.slice(1).forEach(([px,py])=>c.lineTo(px+offset,py));
   c.closePath();c.fill();c.restore();
 }
 function vector(c,x,y,x1,y1,color){
@@ -43,24 +79,24 @@ function vector(c,x,y,x1,y1,color){
   c.lineTo(mx-7*Math.cos(angle-.45),my-7*Math.sin(angle-.45));
   c.lineTo(mx-7*Math.cos(angle+.45),my-7*Math.sin(angle+.45));c.fill();
 }
-function trace(c,coords,color,part){
+function trace(c,coords,color,part,weight=2.7){
   const length=coords.slice(1).map(([x,y],i)=>Math.hypot(x-coords[i][0],y-coords[i][1]));
   let available=length.reduce((a,b)=>a+b,0)*part;
   for(let i=0;i<length.length&&available>0;i++){
     const [x,y]=coords[i],[targetX,targetY]=coords[i+1];
     const ratio=Math.min(1,available/length[i]),x1=x+ratio*(targetX-x),y1=y+ratio*(targetY-y);
-    line(c,x,y,x1,y1,color,2.7);
-    if(ratio>.9&&length[i]>38)vector(c,x,y,x1,y1,color);
+    line(c,x,y,x1,y1,color,weight);
+    if(weight>=2.4&&ratio>.9&&length[i]>38)vector(c,x,y,x1,y1,color);
     available-=length[i];
   }
 }
 
-export function createLensScene(){
+export function createLensScene(onMove){
   const canvas=node("canvas","lens-canvas");
   canvas.setAttribute("role","img");
   const view=node("div","lens-scene");
   view.append(canvas);
-  let state=null,started=0,animation=0;
+  let state=null,started=0,animation=0,drag=null;
   const context=canvas.getContext("2d");
   const reduced=matchMedia("(prefers-reduced-motion: reduce)");
   const assets=Object.fromEntries(Object.entries(equipment).map(([name,asset])=>{
@@ -68,6 +104,33 @@ export function createLensScene(){
     return [name,image];
   }));
   const observer=new ResizeObserver(()=>invalidate());observer.observe(canvas);
+  if(onMove){
+    canvas.addEventListener("pointerdown",event=>{
+      if(!event.isPrimary||(event.pointerType==="mouse"&&event.button!==0))return;
+      const part=hit(event);
+      if(!part)return;
+      const {zoom,scale}=geometry(state);
+      drag={id:event.pointerId,part,zoom,scale,start:railPositions(state)[part],point:event.clientX,rect:canvas.getBoundingClientRect()};
+      canvas.setPointerCapture(event.pointerId);
+      canvas.dataset.dragging=part;delete canvas.dataset.grab;
+      invalidate();
+    });
+    canvas.addEventListener("pointermove",event=>{
+      if(drag?.id===event.pointerId){
+        const {part,start,point,rect,scale}=drag;
+        onMove(part,start+(event.clientX-point)*width/(rect.width*scale));
+        return;
+      }
+      const part=hit(event);
+      if(part)canvas.dataset.grab=part;else delete canvas.dataset.grab;
+    });
+    canvas.addEventListener("pointerleave",()=>{delete canvas.dataset.grab;});
+    const finish=event=>{
+      if(drag?.id!==event.pointerId)return;
+      drag=null;delete canvas.dataset.dragging;invalidate();
+    };
+    ["pointerup","pointercancel","lostpointercapture"].forEach(name=>canvas.addEventListener(name,finish));
+  }
   return {view,canvas,set(next,{animate=false}={}){
     state=next;started=animate&&!reduced.matches?performance.now():0;
     invalidate();
@@ -75,6 +138,16 @@ export function createLensScene(){
 
   function invalidate(){
     if(!animation&&state)animation=requestAnimationFrame(draw);
+  }
+  function hit(event){
+    if(!state||state.phase==="question")return null;
+    const rect=canvas.getBoundingClientRect();
+    const x=(event.clientX-rect.left)*width/rect.width,y=(event.clientY-rect.top)*height/rect.height;
+    if(y<75||y>451)return null;
+    const radius={a:58,b:50,c:84},touch=event.pointerType==="touch"?19*width/rect.width:0;
+    const {parts,zoom}=geometry(state);
+    const candidates=parts.filter(([cx,,key])=>Math.abs(cx-x)<=Math.max(touch,radius[key]*Math.max(.52,zoom)));
+    return candidates.sort(([a],[b])=>Math.abs(a-x)-Math.abs(b-x))[0]?.[2];
   }
   function sprite(c,name,x,y,scale){
     const image=assets[name],{left,top}=equipment[name];
@@ -89,14 +162,8 @@ export function createLensScene(){
     if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
     const c=context;c.setTransform(w/width,0,0,h/height,0,0);
     const progress=started?Math.min(1,Math.max(0,(now-started)/435)):1;
-    const {f,u,screen,objectHeight,screenHeight,size,pattern,off,phase,rays}=state;
-    const result=lensResult(f,u);
-    const observe=phase==="observe"||phase==="practice";
-    const virtual=observe&&off&&result.v<0;
-    const zoom=virtual?Math.min(1,440/(Math.abs(result.v)*normalScale),151/Math.max(1,result.m*size*6.3)):1;
-    const scale=normalScale*zoom;
-    const pos=x=>origin+x*scale,ox=pos(-u),sx=pos(screen);
-    const oy=axis+(5-objectHeight)*10*zoom,sy=axis+(5-screenHeight)*10*zoom;
+    const {f,u,screen,size,pattern,off,phase,rays}=state;
+    const {result,observe,virtual,zoom,scale,pos,ox,lx,sx,oy,sy,parts}=geometry(state,drag?.zoom);
     const mark=size/4*zoom;
     const gradient=c.createRadialGradient(557,205,82,582,266,720);
     gradient.addColorStop(0,"#1c3a50");gradient.addColorStop(1,"#0a1727");
@@ -111,14 +178,16 @@ export function createLensScene(){
     for(let d=-Math.floor(510/scale/tick)*tick;d<=Math.floor(510/scale/tick)*tick;d+=tick){
       const x=pos(d);
       line(c,x,445,x,455,"#d7dfd4a5",1.2);
-      label(c,d===0?"O":Math.abs(d),x,480,{size:15,color:tint.white});
+      label(c,Math.abs(d),x,480,{size:15,color:tint.white});
     }
     label(c,"cm",1121,480,{size:14,color:tint.ice});
     if(phase==="focus")label(c,"平行光",104,198,{color:tint.amber});
     const sprScale=baseScale*Math.max(.45,zoom),tail=3;
-    const parts=phase==="focus"?[[origin,axis,"b","凸透镜"],[sx,sy,"c","光屏"]]
-      :[[ox,oy,"a","发光体"],[origin,axis,"b","凸透镜"],...(off?[]:[[sx,sy,"c","光屏"]])];
     for(const [x,y,k] of parts){
+      if(drag?.part===k){
+        line(c,x,352,x,444,"#ffcc7377",1.8,[4,6]);
+        point(c,x,447,tint.amber,5);
+      }
       const baseY=virtual?431-(318-164.7+88)*sprScale:axis+tail;
       if(virtual){
         line(c,x,y+82*sprScale,x,428,"#657d8b",6);
@@ -127,16 +196,19 @@ export function createLensScene(){
       sprite(c,"base",x,baseY,sprScale);
       sprite(c,k,x,y,sprScale);
     }
-    for(const [x,y,key,name] of parts){
-      const textX=virtual&&origin-ox<83?x+(key==="a"?-45:45):x;
-      line(c,textX,96,x,y-77*sprScale,"#9cbdcf79",1.2);
-      label(c,name,textX,82,{size:18,color:tint.white});
+    for(const [i,[x,y,key]] of parts.entries()){
+      const previous=parts[i-1]?.[0]??-Infinity,next=parts[i+1]?.[0]??Infinity;
+      const nearbyBefore=x-previous<79,nearbyAfter=next-x<79;
+      const textX=x+(nearbyAfter?-30:nearbyBefore?30:0);
+      const textY=nearbyBefore&&nearbyAfter?57:82;
+      line(c,textX,textY+14,x,y-77*sprScale,"#9cbdcf79",1.2);
+      label(c,names[key],textX,textY,{size:18,color:drag?.part===key?tint.amber:tint.white});
     }
     if(phase==="focus"){
       const normResult=axis;
       for(const offset of [-52,-26,0,26,52]){
         const at=axis+offset,t=normResult+offset*(1-screen/f);
-        trace(c,[[60,at],[origin,at],[sx,t]],tint.amber,1);
+        trace(c,[[Math.min(60,lx-24),at],[lx,at],[sx,t]],tint.amber,1);
         point(c,sx,t,tint.amber,2.8);
       }
     }else{
@@ -150,40 +222,46 @@ export function createLensScene(){
           c.restore();
         }
       }
-      if(rays||virtual){
-        for(const d of [-2*f,-f,f,2*f]){
-          const x=pos(d);
+      if(rays){
+        for(const d of [-2*f,-f,0,f,2*f]){
+          const x=lx+d*scale;
+          if(x<27||x>width-27)continue;
           point(c,x,axis,tint.cyan,4);line(c,x,axis+6,x,axis+19,"#8fe0df77");
-          label(c,Math.abs(d)===f?"F":"2F",x,axis+39,{size:18,color:tint.cyan});
+          label(c,d===0?"O":Math.abs(d)===f?"F":"2F",x,axis+39,{size:18,color:tint.cyan});
         }
-        const imageX=pos(result.v),aTop=oy-16*mark,aMid=oy+14*mark;
+        const imageX=lx+result.v*scale;
         const exit=off?width-58:sx;
-        const points=[[aTop,tint.amber],[aMid,tint.rose]];
-        points.slice(0,rays>=3?2:1).forEach(([y,color],i)=>{
-          const end=(x,lensY,slope)=>[x,lensY+(x-origin)*slope];
-          const firstSlope=(axis-y)/(f*scale),middleSlope=(axis-y)/(u*scale);
-          const travel=i?Math.max(0,(progress-.16)/.84):progress;
-          trace(c,[[ox,y],[origin,y],end(exit,y,firstSlope)],color,travel);
-          if(rays>=2||virtual)trace(c,[[ox,y],[origin,axis],end(exit,axis,middleSlope)],i?tint.rose:tint.cyan,travel);
-          if(virtual){
-            const imageY=axis+(y-axis)*result.m;
-            line(c,origin,y,imageX,imageY,color,1.7,[6,6]);
-            line(c,origin,axis,imageX,imageY,i?tint.rose:tint.cyan,1.7,[6,6]);
-            point(c,imageX,imageY,tint.rose);
-          }
+        const points=[[oy-20*mark,tint.amber],[oy,tint.cyan],[oy+20*mark,tint.rose]];
+        points.slice(0,rays>1?3:1).forEach(([y,color],i)=>{
+          const hits=rays>1?[axis-37*zoom,axis,axis+37*zoom]:[y,axis];
+          const slopeFor=hit=>(hit-y)/(u*scale)-(hit-axis)/(f*scale);
+          const travel=Math.max(0,(progress-i*.14)/(1-i*.14));
+          if(travel)point(c,ox,y,color,3);
+          hits.forEach((hit,j)=>{
+            const slope=slopeFor(hit),endY=hit+(exit-lx)*slope;
+            trace(c,[[ox,y],[lx,hit],[exit,endY]],color,travel,j===1?2.5:1.7);
+            if(virtual&&travel===1)line(c,lx,hit,imageX,axis+(y-axis)*result.m,color,1.4,[6,6]);
+          });
+          if(virtual&&travel===1)point(c,imageX,axis+(y-axis)*result.m,color,3.2);
+        });
+      }
+      if(rays>1){
+        [[tint.amber,"上部"],[tint.cyan,"中部"],[tint.rose,"下部"]].forEach(([color,name],i)=>{
+          const x=width-255+i*73;
+          point(c,x,37,color,4);label(c,name,x+11,42,{align:"left",size:15,color});
         });
       }
       if(virtual){
-        const ix=pos(result.v),iy=axis+(oy-axis)*result.m;
+        const ix=lx+result.v*scale,iy=axis+(oy-axis)*result.m;
         figure(c,pattern,ix,iy,mark*result.m,tint.rose,{alpha:.46});
         label(c,"虚像",ix,Math.max(45,iy-mark*result.m*26-15),{size:18,color:tint.rose});
         label(c,"观察方向 ←",width-126,350,{size:17,color:tint.white});
         label(c,zoom<1?"缩小视图 · 刻度同步变化":"沿虚线反向看",78,38,{align:"left",size:15,color:tint.ice});
       }
     }
-    canvas.setAttribute("aria-label",virtual?"反向延长线相交，显示物体一侧的直立虚像":phase==="focus"
+    canvas.setAttribute("aria-label",virtual?(rays?"反向延长线相交，显示物体一侧的直立虚像":"显示物体一侧的直立虚像"):phase==="focus"
       ?"平行光通过凸透镜和可移动光屏"
-      :"光具座上的发光体、凸透镜及"+(off?"撤去的光屏":"可移动光屏"));
+      :("光具座上的发光体、凸透镜及"+(off?"撤去的光屏":"可移动光屏")+(rays>1?"，显示三个发光点的九条光线":rays?"，显示两条代表光线":"")));
     if(progress<1)invalidate();
   }
 }
