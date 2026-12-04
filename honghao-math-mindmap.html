@@ -427,6 +427,32 @@ function addChapterSections() {
   }
   card.insertBefore(links,practice);
   const code = String(book + 1) + String(chapter + 1);
+  if (code === '21') {
+    const topic = element('section', '', 'practice-example');
+    topic.append(
+      element('h3', '完全平方公式专项'),
+      element('p', '七年级下册第 3 节《乘法公式》 · 展开、逆用、和差积、倒数、分式、配方与最值')
+    );
+    const lessonPath = 'geometry-weekend-20261130/?v=20261204-square-all';
+    const all = element('a', '开始练习 · 全部 70 题', 'exam-tag primary');
+    all.href = lessonPath + '#complete-square';
+    const actions = element('div', '', 'card-tools formula-group-links');
+    const sections = [
+      ["6","公式基础",8],
+      ["7","公式应用",11],
+      ["8","巧配平方",8],
+      ["9","中考真题",13],
+      ["10","模拟与校卷",12],
+      ["11","分考点补练",18],
+    ];
+    for (const [id, title, count] of sections) {
+      const link = element('a', title + ' · ' + count + ' 题', 'back');
+      link.href = lessonPath + '#formula-topic-' + id;
+      actions.append(link);
+    }
+    topic.append(all, actions);
+    card.insertBefore(topic, practice);
+  }
   if (code === '21' || code === '44') {
     const topic = element('section', '', 'practice-example');
     topic.append(
@@ -438,27 +464,6 @@ function addChapterSections() {
     const practiceLink = element('a', '开始练习 · 22 题', 'exam-tag primary');
     practiceLink.href = 'honghao-square-difference.html';
     topic.append(practiceLink);
-    card.insertBefore(topic, practice);
-  }
-  if (code === '21') {
-    const topic = element('section', '', 'practice-example');
-    topic.append(
-      element('h3', '完全平方公式专项'),
-      element('p', '七年级下册第 3 节《乘法公式》 · 公式应用 · 4 类 11 道原题')
-    );
-    const groups = [
-      ["7-1","和、差、积、平方和「知二求三」","4 题"],
-      ["7-5","倒数和与差的连续升次","3 题"],
-      ["7-8","先变形，再求值","1 题"],
-      ["7-9","利用隐含条件，整体换元","3 题"],
-    ];
-    const actions = element('div', '', 'card-tools formula-group-links');
-    for (const [id, title, count] of groups) {
-      const link = element('a', title + ' · ' + count, 'back');
-      link.href = 'geometry-weekend-20261130/#formula-group-' + id;
-      actions.append(link);
-    }
-    topic.append(actions);
     card.insertBefore(topic, practice);
   }
   card.insertBefore(exam,practice);

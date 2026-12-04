@@ -346,10 +346,10 @@ function englishClassroomQuestions() {
   return questions.filter(q => q.subject === 'english' && q.classroom);
 }
 function renderMathClassroom() {
-  return '<section class="panel math-resources" aria-label="完全平方公式应用">'
-    + heading('完全平方公式 · 公式应用', 'book')
-    + '<div class="action-row"><a class="button secondary" href="honghao-math-mindmap.html#chapter-21">'
-    + '打开七下《整式的乘除》 · 4 类 11 题</a></div></section>';
+  return '<section class="panel math-resources" aria-label="完全平方公式专项">'
+    + heading('完全平方公式专项', 'book')
+    + '<div class="action-row"><a class="button secondary" href="honghao-math-mindmap.html?v=20261204-square-all#chapter-21">'
+    + '打开七下《整式的乘除》 · 全部 70 题</a></div></section>';
 }
 
 const renderSubjectOverview = renderSubject;
