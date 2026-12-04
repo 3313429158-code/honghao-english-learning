@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="按人教版课本顺序浏览 91 项初中物理实验。看动态实验封面，点进实验亲手操作。">
-<title>物理实验室 · 91 项初中物理实验</title>
+<meta name="description" content="按人教版课本顺序浏览 94 项物理实验。进入课本实验做演示，选择深圳中考专项独立练习。">
+<title>物理实验室 · 94 项初中物理实验</title>
 <style>
 :root{color-scheme:light;--paper:#f7f5ed;--sheet:#fffef8;--ink:#15324a;--muted:#465b69;--stroke:#9daab2;--blue:#195f82;--ochre:#edbd68;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 *,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
@@ -38,12 +38,13 @@ h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wra
 @media(max-width:920px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:620px){.wrap{width:calc(100% - 24px)}.mast-inner{padding-block:22px 18px}.instruction{font-size:.89rem}.catalog{padding-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.caption{padding:8px 9px 11px}.caption p{font-size:.79rem}.meta{font-size:.75rem;gap:5px}.tab,.motion{padding:7px 9px;font-size:.84rem;min-height:36px}.cover-video{transition:none}.topbar,.filters{gap:8px}}
 @media(max-width:360px){.grid{grid-template-columns:1fr}.screen{aspect-ratio:2.25}.mast-inner{align-items:start}.total strong{font-size:2.1rem}}
+.exam-link{display:inline-flex;margin-top:12px;border:1px solid #183a50;border-radius:6px;background:#183a50;color:white;text-decoration:none;padding:7px 11px;font-size:.9rem;font-weight:750}.screen canvas{display:block;width:100%;height:100%}
 </style>
 </head>
 <body>
 <header class="mast"><div class="wrap mast-inner">
-<div><p class="context">人教版初中物理</p><h1>物理实验室</h1><p class="instruction">看封面认实验，点任意一格动手做。</p></div>
-<div class="total" aria-label="共 91 项实验"><strong aria-hidden="true">91</strong><span aria-hidden="true">项实验</span></div>
+<div><p class="context">人教版初中物理</p><h1>物理实验室</h1><p class="instruction">点任意一格做课本实验。</p><a class="exam-link" href="physics-exam/">深圳中考实验专项</a></div>
+<div class="total" aria-label="共 94 项实验"><strong aria-hidden="true">94</strong><span aria-hidden="true">项实验</span></div>
 </div></header>
 <main class="catalog wrap">
 <div class="toolbar" id="toolbar" hidden>
@@ -63,256 +64,274 @@ h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wra
 <option value="7" data-book="1">第七章 力</option><option value="8" data-book="1">第八章 运动和力</option><option value="9" data-book="1">第九章 压强</option><option value="10" data-book="1">第十章 浮力</option><option value="11" data-book="1">第十一章 功和机械能</option><option value="12" data-book="1">第十二章 简单机械</option>
 <option value="13" data-book="2">第十三章 内能</option><option value="14" data-book="2">第十四章 内能的利用</option><option value="15" data-book="2">第十五章 电流和电路</option><option value="16" data-book="2">第十六章 电压 电阻</option><option value="17" data-book="2">第十七章 欧姆定律</option><option value="18" data-book="2">第十八章 电功率</option><option value="19" data-book="2">第十九章 生活用电</option><option value="20" data-book="2">第二十章 电与磁</option><option value="21" data-book="2">第二十一章 电磁波及其应用</option><option value="22" data-book="2">第二十二章 能源与可持续发展</option></select></label>
     </div>
-    <p class="count" id="count" role="status"><span class="visually-hidden">当前显示 </span>91 项实验</p>
+    <p class="count" id="count" role="status"><span class="visually-hidden">当前显示 </span>94 项实验</p>
   </div>
 </div>
 <div id="volumes"><section class="volume" data-book="0" aria-labelledby="volume-0">
-  <header class="volume-heading"><h2 id="volume-0">八年级上册</h2><span class="volume-count">19 项</span></header>
+  <header class="volume-heading"><h2 id="volume-0">八年级上册</h2><span class="volume-count">21 项</span></header>
   <div class="grid"><article class="cell" data-chapter="1" data-original="01" data-topic="长度和时间的测量">
-<a class="experiment" id="lab-01" href="physics-ruler-length.html">
+<a class="experiment" id="lab-01" href="physics-exam/?id=1&amp;mode=demo">
   <div class="screen" style="--col:0;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">01</span><span>1.1 · 机械运动</span></div>
   <h3>用刻度尺测量长度</h3><p>对齐零刻线，读木条长度</p></div>
 </a></article>
 <article class="cell" data-chapter="1" data-original="02" data-topic="长度和时间的测量">
-<a class="experiment" id="lab-02" href="physics-stopwatch.html">
+<a class="experiment" id="lab-02" href="physics-exam/?id=2&amp;mode=demo">
   <div class="screen" style="--col:1;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">02</span><span>1.1 · 机械运动</span></div>
   <h3>用秒表测量时间</h3><p>按下秒表，看大小指针走动</p></div>
 </a></article>
 <article class="cell" data-chapter="1" data-original="03" data-topic="速度的测量">
-<a class="experiment" id="lab-03" href="physics-cart-speed.html">
+<a class="experiment" id="lab-03" href="physics-exam/?id=3&amp;mode=demo">
   <div class="screen" style="--col:2;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">03</span><span>1.4 · 机械运动</span></div>
   <h3>测量小车运动的速度</h3><p>小车从斜面滑下，经过标记点</p></div>
 </a></article>
 <article class="cell" data-chapter="2" data-original="82" data-topic="声音的产生与传播">
-<a class="experiment" id="lab-04" href="physics-tuning-fork.html">
+<a class="experiment" id="lab-04" href="physics-exam/?id=4&amp;mode=demo">
   <div class="screen" style="--col:3;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">04</span><span>2.1 · 声现象</span></div>
   <h3>用音叉和悬球观察发声体的振动</h3><p>敲响音叉，悬球被弹开</p></div>
 </a></article>
 <article class="cell" data-chapter="2" data-original="83" data-topic="声音的产生与传播">
-<a class="experiment" id="lab-05" href="physics-bell-jar.html">
+<a class="experiment" id="lab-05" href="physics-exam/?id=5&amp;mode=demo">
   <div class="screen" style="--col:4;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">05</span><span>2.1 · 声现象</span></div>
   <h3>用钟罩电铃探究声音的传播条件</h3><p>钟罩内空气减少，铃声变弱</p></div>
 </a></article>
+<article class="cell" data-chapter="2" data-topic="声音的特性与波形">
+<a class="experiment" id="lab-92" href="physics-exam/?id=92&amp;mode=practice">
+  <div class="screen" data-preview="sound" aria-hidden="true"><canvas width="360" height="160"></canvas></div>
+  <div class="caption"><div class="meta"><span class="number">92</span><span>2.2 · 声现象</span></div>
+  <h3>声音的特性与波形</h3><p>比较音调、响度与音色对应的波形</p></div>
+</a></article>
 <article class="cell" data-chapter="3" data-original="04" data-topic="温度">
-<a class="experiment" id="lab-06" href="physics-water-temperature.html">
+<a class="experiment" id="lab-06" href="physics-exam/?id=6&amp;mode=demo">
   <div class="screen" style="--col:5;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">06</span><span>3.1 · 物态变化</span></div>
   <h3>用温度计测量水的温度</h3><p>玻璃泡浸入水中，液柱上升</p></div>
 </a></article>
 <article class="cell" data-chapter="3" data-original="84" data-topic="熔化和凝固">
-<a class="experiment" id="lab-07" href="physics-crystal-phase.html">
+<a class="experiment" id="lab-07" href="physics-exam/?id=7&amp;mode=demo">
   <div class="screen" style="--col:6;--row:0" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">07</span><span>3.2 · 物态变化</span></div>
   <h3>记录晶体熔化和凝固的温度曲线</h3><p>晶体熔化时，温度曲线出现平台</p></div>
 </a></article>
 <article class="cell" data-chapter="3" data-original="05" data-topic="汽化和液化">
-<a class="experiment" id="lab-08" href="physics-water-boiling.html">
+<a class="experiment" id="lab-08" href="physics-exam/?id=8&amp;mode=demo">
   <div class="screen" style="--col:0;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">08</span><span>3.3 · 物态变化</span></div>
   <h3>探究水在沸腾前后的温度变化</h3><p>持续加热，气泡上升，沸腾时温度稳定</p></div>
 </a></article>
+<article class="cell" data-chapter="4" data-topic="光的直线传播与小孔成像">
+<a class="experiment" id="lab-93" href="physics-exam/?id=93&amp;mode=practice">
+  <div class="screen" data-preview="pinhole" aria-hidden="true"><canvas width="360" height="160"></canvas></div>
+  <div class="caption"><div class="meta"><span class="number">93</span><span>4.1 · 光现象</span></div>
+  <h3>光的直线传播与小孔成像</h3><p>移动白屏，观察穿过小孔的两条光线</p></div>
+</a></article>
 <article class="cell" data-chapter="4" data-original="06" data-topic="光的反射">
-<a class="experiment" id="lab-09" href="physics-reflection.html">
+<a class="experiment" id="lab-09" href="physics-exam/?id=9&amp;mode=demo">
   <div class="screen" style="--col:1;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">09</span><span>4.2 · 光现象</span></div>
   <h3>探究光的反射定律</h3><p>转动入射光，观察反射光的方向</p></div>
 </a></article>
 <article class="cell" data-chapter="4" data-original="07" data-topic="平面镜成像">
-<a class="experiment" id="lab-10" href="physics-mirror.html">
+<a class="experiment" id="lab-10" href="physics-exam/?id=10&amp;mode=demo">
   <div class="screen" style="--col:2;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">10</span><span>4.3 · 光现象</span></div>
   <h3>探究平面镜成像的特点</h3><p>移动蜡烛，看镜像和替代蜡烛重合</p></div>
 </a></article>
 <article class="cell" data-chapter="4" data-original="85" data-topic="光的折射">
-<a class="experiment" id="lab-11" href="physics-light-refraction.html">
+<a class="experiment" id="lab-11" href="physics-exam/?id=11&amp;mode=demo">
   <div class="screen" style="--col:3;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">11</span><span>4.4 · 光现象</span></div>
   <h3>探究光从空气进入水中时的折射</h3><p>一束光入水后偏向法线</p></div>
 </a></article>
 <article class="cell" data-chapter="4" data-original="87" data-topic="光的色散">
-<a class="experiment" id="lab-12" href="physics-prism-spectrum.html">
+<a class="experiment" id="lab-12" href="physics-exam/?id=12&amp;mode=demo">
   <div class="screen" style="--col:4;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">12</span><span>4.5 · 光现象</span></div>
   <h3>三棱镜分解白光</h3><p>白光穿过三棱镜，展开成彩色光带</p></div>
 </a></article>
 <article class="cell" data-chapter="4" data-original="88" data-topic="光的色散">
-<a class="experiment" id="lab-13" href="physics-rgb-light.html">
+<a class="experiment" id="lab-13" href="physics-exam/?id=13&amp;mode=demo">
   <div class="screen" style="--col:5;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">13</span><span>4.5 · 光现象</span></div>
   <h3>三束色光的混合</h3><p>红、绿、蓝光叠加，重合处变色</p></div>
 </a></article>
 <article class="cell" data-chapter="5" data-original="08" data-topic="凸透镜成像的规律">
-<a class="experiment" id="lab-14" href="physics-convex-lens.html">
+<a class="experiment" id="lab-14" href="physics-exam/?id=14&amp;mode=demo">
   <div class="screen" style="--col:6;--row:1" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">14</span><span>5.3 · 透镜及其应用</span></div>
   <h3>探究凸透镜成像的规律</h3><p>多条光线会聚，在白屏上形成倒像</p></div>
 </a></article>
 <article class="cell" data-chapter="5" data-original="89" data-topic="眼睛和眼镜">
-<a class="experiment" id="lab-15" href="physics-eye-focus.html">
+<a class="experiment" id="lab-15" href="physics-exam/?id=15&amp;mode=demo">
   <div class="screen" style="--col:0;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">15</span><span>5.4 · 透镜及其应用</span></div>
   <h3>近视与远视的矫正</h3><p>加上合适的镜片，焦点移到视网膜</p></div>
 </a></article>
 <article class="cell" data-chapter="6" data-original="09" data-topic="质量">
-<a class="experiment" id="lab-16" href="physics-balance.html">
+<a class="experiment" id="lab-16" href="physics-exam/?id=16&amp;mode=demo">
   <div class="screen" style="--col:1;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">16</span><span>6.1 · 质量与密度</span></div>
   <h3>用托盘天平测量物体的质量</h3><p>调砝码和游码，指针回到中央</p></div>
 </a></article>
 <article class="cell" data-chapter="6" data-original="10" data-topic="密度">
-<a class="experiment" id="lab-17" href="physics-mass-volume.html">
+<a class="experiment" id="lab-17" href="physics-exam/?id=17&amp;mode=demo">
   <div class="screen" style="--col:2;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">17</span><span>6.2 · 质量与密度</span></div>
   <h3>探究物质的质量与体积的关系</h3><p>样品放到秤上，比较质量和体积</p></div>
 </a></article>
 <article class="cell" data-chapter="6" data-original="11" data-topic="测量液体和固体的密度">
-<a class="experiment" id="lab-18" href="physics-salt-density.html">
+<a class="experiment" id="lab-18" href="physics-exam/?id=18&amp;mode=demo">
   <div class="screen" style="--col:3;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">18</span><span>6.3 · 质量与密度</span></div>
   <h3>测量盐水的密度</h3><p>倒出盐水，读量筒和两次称量的差</p></div>
 </a></article>
 <article class="cell" data-chapter="6" data-original="12" data-topic="测量液体和固体的密度">
-<a class="experiment" id="lab-19" href="physics-stone-density.html">
+<a class="experiment" id="lab-19" href="physics-exam/?id=19&amp;mode=demo">
   <div class="screen" style="--col:4;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">19</span><span>6.3 · 质量与密度</span></div>
   <h3>测量小石块的密度</h3><p>石块入水，液面升高</p></div>
 </a></article></div>
 </section>
 <section class="volume" data-book="1" aria-labelledby="volume-1">
-  <header class="volume-heading"><h2 id="volume-1">八年级下册</h2><span class="volume-count">22 项</span></header>
+  <header class="volume-heading"><h2 id="volume-1">八年级下册</h2><span class="volume-count">23 项</span></header>
   <div class="grid"><article class="cell" data-chapter="7" data-original="13" data-topic="弹力">
-<a class="experiment" id="lab-20" href="physics-spring-force.html">
+<a class="experiment" id="lab-20" href="physics-exam/?id=20&amp;mode=demo">
   <div class="screen" style="--col:5;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">20</span><span>7.2 · 力</span></div>
   <h3>用弹簧测力计测量力</h3><p>挂上物体，弹簧拉长，读测力计</p></div>
 </a></article>
 <article class="cell" data-chapter="7" data-original="14" data-topic="重力">
-<a class="experiment" id="lab-21" href="physics-gravity-mass.html">
+<a class="experiment" id="lab-21" href="physics-exam/?id=21&amp;mode=demo">
   <div class="screen" style="--col:6;--row:2" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">21</span><span>7.3 · 力</span></div>
   <h3>探究重力的大小跟质量的关系</h3><p>增减钩码，比较质量和重力</p></div>
 </a></article>
 <article class="cell" data-chapter="8" data-original="86" data-topic="牛顿第一定律">
-<a class="experiment" id="lab-22" href="physics-cart-resistance.html">
+<a class="experiment" id="lab-22" href="physics-exam/?id=22&amp;mode=demo">
   <div class="screen" style="--col:0;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">22</span><span>8.1 · 运动和力</span></div>
   <h3>用小车和斜面探究阻力对运动的影响</h3><p>小车从同一斜面滑下，在不同表面滑行</p></div>
 </a></article>
 <article class="cell" data-chapter="8" data-original="15" data-topic="二力平衡">
-<a class="experiment" id="lab-23" href="physics-two-force-balance.html">
+<a class="experiment" id="lab-23" href="physics-exam/?id=23&amp;mode=demo">
   <div class="screen" style="--col:1;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">23</span><span>8.2 · 运动和力</span></div>
   <h3>探究二力平衡的条件</h3><p>改变两边拉力，观察小卡片是否静止</p></div>
 </a></article>
 <article class="cell" data-chapter="8" data-original="16" data-topic="摩擦力">
-<a class="experiment" id="lab-24" href="physics-sliding-friction.html">
+<a class="experiment" id="lab-24" href="physics-exam/?id=24&amp;mode=demo">
   <div class="screen" style="--col:2;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">24</span><span>8.3 · 运动和力</span></div>
   <h3>探究影响滑动摩擦力大小的因素</h3><p>匀速拉动木块，比较测力计示数</p></div>
 </a></article>
 <article class="cell" data-chapter="9" data-original="17" data-topic="压强">
-<a class="experiment" id="lab-25" href="physics-pressure-effect.html">
+<a class="experiment" id="lab-25" href="physics-exam/?id=25&amp;mode=demo">
   <div class="screen" style="--col:3;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">25</span><span>9.1 · 压强</span></div>
   <h3>探究压力的作用效果</h3><p>增加压力或改变面积，观察海绵凹陷</p></div>
 </a></article>
 <article class="cell" data-chapter="9" data-original="18" data-topic="液体的压强">
-<a class="experiment" id="lab-26" href="physics-liquid-pressure.html">
+<a class="experiment" id="lab-26" href="physics-exam/?id=26&amp;mode=demo">
   <div class="screen" style="--col:4;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">26</span><span>9.2 · 压强</span></div>
   <h3>探究液体内部的压强</h3><p>下移压强计探头，观察两侧液柱高差</p></div>
 </a></article>
 <article class="cell" data-chapter="9" data-original="19" data-topic="大气压强">
-<a class="experiment" id="lab-27" href="physics-air-pressure.html">
+<a class="experiment" id="lab-27" href="physics-exam/?id=27&amp;mode=demo">
   <div class="screen" style="--col:5;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">27</span><span>9.3 · 压强</span></div>
   <h3>用注射器估测大气压</h3><p>向外拉活塞，读出测力计示数</p></div>
 </a></article>
+<article class="cell" data-chapter="9" data-topic="流体压强与流速的关系">
+<a class="experiment" id="lab-94" href="physics-exam/?id=94&amp;mode=practice">
+  <div class="screen" data-preview="flow" aria-hidden="true"><canvas width="360" height="160"></canvas></div>
+  <div class="caption"><div class="meta"><span class="number">94</span><span>9.5 · 压强</span></div>
+  <h3>流体压强与流速的关系</h3><p>比较宽窄段的流速和测压管水柱</p></div>
+</a></article>
 <article class="cell" data-chapter="10" data-original="20" data-topic="浮力">
-<a class="experiment" id="lab-28" href="physics-buoyancy-factors.html">
+<a class="experiment" id="lab-28" href="physics-exam/?id=28&amp;mode=demo">
   <div class="screen" style="--col:6;--row:3" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">28</span><span>10.1 · 浮力</span></div>
   <h3>探究浮力大小与哪些因素有关</h3><p>改变浸入深度或液体，比较浮力</p></div>
 </a></article>
 <article class="cell" data-chapter="10" data-original="21" data-topic="阿基米德原理">
-<a class="experiment" id="lab-29" href="physics-archimedes.html">
+<a class="experiment" id="lab-29" href="physics-exam/?id=29&amp;mode=demo">
   <div class="screen" style="--col:0;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">29</span><span>10.2 · 浮力</span></div>
   <h3>验证阿基米德原理</h3><p>物体浸入水中，排出的水流进小杯</p></div>
 </a></article>
 <article class="cell" data-chapter="10" data-original="22" data-topic="物体的浮沉条件及应用">
-<a class="experiment" id="lab-30" href="physics-float-sink.html">
+<a class="experiment" id="lab-30" href="physics-exam/?id=30&amp;mode=demo">
   <div class="screen" style="--col:1;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">30</span><span>10.3 · 浮力</span></div>
   <h3>探究物体的浮沉条件</h3><p>调物体密度，观察上浮、悬浮和下沉</p></div>
 </a></article>
 <article class="cell" data-chapter="10" data-original="23" data-topic="跨学科实践：制作微型密度计">
-<a class="experiment" id="lab-31" href="physics-hydrometer.html">
+<a class="experiment" id="lab-31" href="physics-exam/?id=31&amp;mode=demo">
   <div class="screen" style="--col:2;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">31</span><span>10.4 · 浮力</span></div>
   <h3>给简易密度计标刻度</h3><p>密度计浮在液体中，露出不同高度</p></div>
 </a></article>
 <article class="cell" data-chapter="11" data-original="24" data-topic="功">
-<a class="experiment" id="lab-32" href="physics-lifting-work.html">
+<a class="experiment" id="lab-32" href="physics-exam/?id=32&amp;mode=demo">
   <div class="screen" style="--col:3;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">32</span><span>11.1 · 功和机械能</span></div>
   <h3>测量提升物体所做的功</h3><p>物体被提升，读拉力和上升高度</p></div>
 </a></article>
 <article class="cell" data-chapter="11" data-original="25" data-topic="功率">
-<a class="experiment" id="lab-33" href="physics-lifting-power.html">
+<a class="experiment" id="lab-33" href="physics-exam/?id=33&amp;mode=demo">
   <div class="screen" style="--col:4;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">33</span><span>11.2 · 功和机械能</span></div>
   <h3>比较提升物体的功率</h3><p>提升同一物体，比较所用时间</p></div>
 </a></article>
 <article class="cell" data-chapter="11" data-original="26" data-topic="动能和势能">
-<a class="experiment" id="lab-34" href="physics-kinetic-energy.html">
+<a class="experiment" id="lab-34" href="physics-exam/?id=34&amp;mode=demo">
   <div class="screen" style="--col:5;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">34</span><span>11.3 · 功和机械能</span></div>
   <h3>探究动能大小与哪些因素有关</h3><p>小球滚下斜面，撞动木块</p></div>
 </a></article>
 <article class="cell" data-chapter="11" data-original="27" data-topic="动能和势能">
-<a class="experiment" id="lab-35" href="physics-gravitational-energy.html">
+<a class="experiment" id="lab-35" href="physics-exam/?id=35&amp;mode=demo">
   <div class="screen" style="--col:6;--row:4" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">35</span><span>11.3 · 功和机械能</span></div>
   <h3>探究重力势能大小与哪些因素有关</h3><p>放下重物，观察压入软面的深度</p></div>
 </a></article>
 <article class="cell" data-chapter="11" data-original="28" data-topic="机械能及其转化">
-<a class="experiment" id="lab-36" href="physics-pendulum-energy.html">
+<a class="experiment" id="lab-36" href="physics-exam/?id=36&amp;mode=demo">
   <div class="screen" style="--col:0;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">36</span><span>11.4 · 功和机械能</span></div>
   <h3>观察摆球的动能和势能转化</h3><p>摆球来回摆动，动能和势能交替变化</p></div>
 </a></article>
 <article class="cell" data-chapter="12" data-original="29" data-topic="杠杆">
-<a class="experiment" id="lab-37" href="physics-lever-balance.html">
+<a class="experiment" id="lab-37" href="physics-exam/?id=37&amp;mode=demo">
   <div class="screen" style="--col:1;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">37</span><span>12.1 · 简单机械</span></div>
   <h3>探究杠杆的平衡条件</h3><p>移动钩码，调整杠杆两边的力矩</p></div>
 </a></article>
 <article class="cell" data-chapter="12" data-original="30" data-topic="跨学科实践：制作简易杆秤">
-<a class="experiment" id="lab-38" href="physics-beam-scale.html">
+<a class="experiment" id="lab-38" href="physics-exam/?id=38&amp;mode=demo">
   <div class="screen" style="--col:2;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">38</span><span>12.2 · 简单机械</span></div>
   <h3>制作与标定简易杆秤</h3><p>移动秤砣，估读待测物体的质量</p></div>
 </a></article>
 <article class="cell" data-chapter="12" data-original="31" data-topic="滑轮">
-<a class="experiment" id="lab-39" href="physics-pulley-comparison.html">
+<a class="experiment" id="lab-39" href="physics-exam/?id=39&amp;mode=demo">
   <div class="screen" style="--col:3;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">39</span><span>12.3 · 简单机械</span></div>
   <h3>比较定滑轮与动滑轮</h3><p>对比定滑轮和动滑轮的拉力与位移</p></div>
 </a></article>
 <article class="cell" data-chapter="12" data-original="32" data-topic="滑轮">
-<a class="experiment" id="lab-40" href="physics-pulley-reeving.html">
+<a class="experiment" id="lab-40" href="physics-exam/?id=40&amp;mode=demo">
   <div class="screen" style="--col:4;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">40</span><span>12.3 · 简单机械</span></div>
   <h3>比较滑轮组的绕绳方式</h3><p>改变绕绳方式，数承重绳段</p></div>
 </a></article>
 <article class="cell" data-chapter="12" data-original="33" data-topic="机械效率">
-<a class="experiment" id="lab-41" href="physics-pulley-efficiency.html">
+<a class="experiment" id="lab-41" href="physics-exam/?id=41&amp;mode=demo">
   <div class="screen" style="--col:5;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">41</span><span>12.4 · 简单机械</span></div>
   <h3>测量滑轮组的机械效率</h3><p>拉动绳端，读出拉力与提升高度</p></div>
@@ -321,301 +340,301 @@ h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wra
 <section class="volume" data-book="2" aria-labelledby="volume-2">
   <header class="volume-heading"><h2 id="volume-2">九年级全一册</h2><span class="volume-count">50 项</span></header>
   <div class="grid"><article class="cell" data-chapter="13" data-original="36" data-topic="热量与比热容">
-<a class="experiment" id="lab-42" href="physics-specific-heat.html">
+<a class="experiment" id="lab-42" href="physics-exam/?id=42&amp;mode=demo">
   <div class="screen" style="--col:6;--row:5" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">42</span><span>13.1 · 内能</span></div>
   <h3>比较水和食用油的吸热能力</h3><p>同时加热水和油，比较升温快慢</p></div>
 </a></article>
 <article class="cell" data-chapter="13" data-original="34" data-topic="分子动理论的初步知识">
-<a class="experiment" id="lab-43" href="physics-thermal-diffusion.html">
+<a class="experiment" id="lab-43" href="physics-exam/?id=43&amp;mode=demo">
   <div class="screen" style="--col:0;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">43</span><span>13.2 · 内能</span></div>
   <h3>观察温度对扩散快慢的影响</h3><p>色素在冷水、热水中扩散</p></div>
 </a></article>
 <article class="cell" data-chapter="13" data-original="35" data-topic="内能">
-<a class="experiment" id="lab-44" href="physics-gas-internal-energy.html">
+<a class="experiment" id="lab-44" href="physics-exam/?id=44&amp;mode=demo">
   <div class="screen" style="--col:1;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">44</span><span>13.3 · 内能</span></div>
   <h3>观察做功改变气体内能</h3><p>压缩或膨胀气体，观察温度变化</p></div>
 </a></article>
 <article class="cell" data-chapter="14" data-original="37" data-topic="热机">
-<a class="experiment" id="lab-45" href="physics-engine-strokes.html">
+<a class="experiment" id="lab-45" href="physics-exam/?id=45&amp;mode=demo">
   <div class="screen" style="--col:2;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">45</span><span>14.2 · 内能的利用</span></div>
   <h3>观察四冲程汽油机</h3><p>活塞往复运动，气门交替开闭</p></div>
 </a></article>
 <article class="cell" data-chapter="14" data-original="38" data-topic="热机的效率">
-<a class="experiment" id="lab-46" href="physics-engine-efficiency.html">
+<a class="experiment" id="lab-46" href="physics-exam/?id=46&amp;mode=demo">
   <div class="screen" style="--col:3;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">46</span><span>14.3 · 内能的利用</span></div>
   <h3>比较热机的效率</h3><p>比较总能量中转化为有用功的部分</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="90" data-topic="两种电荷">
-<a class="experiment" id="lab-47" href="physics-rub-charge.html">
+<a class="experiment" id="lab-47" href="physics-exam/?id=47&amp;mode=demo">
   <div class="screen" style="--col:4;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">47</span><span>15.1 · 电流和电路</span></div>
   <h3>摩擦起电与电荷作用</h3><p>先摩擦使物体带电，再观察吸引和排斥</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="39" data-topic="两种电荷">
-<a class="experiment" id="lab-48" href="physics-charge-interaction.html">
+<a class="experiment" id="lab-48" href="physics-exam/?id=48&amp;mode=demo">
   <div class="screen" style="--col:5;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">48</span><span>15.1 · 电流和电路</span></div>
   <h3>探究电荷间的相互作用</h3><p>把两带电体靠近，观察小球偏转</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="40" data-topic="两种电荷">
-<a class="experiment" id="lab-49" href="physics-electroscope-contact.html">
+<a class="experiment" id="lab-49" href="physics-exam/?id=49&amp;mode=demo">
   <div class="screen" style="--col:6;--row:6" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">49</span><span>15.1 · 电流和电路</span></div>
   <h3>用验电器观察接触带电</h3><p>棒接触验电器，金属箔张开</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="41" data-topic="电流和电路">
-<a class="experiment" id="lab-50" href="physics-simple-circuit.html">
+<a class="experiment" id="lab-50" href="physics-exam/?id=50&amp;mode=demo">
   <div class="screen" style="--col:0;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">50</span><span>15.2 · 电流和电路</span></div>
   <h3>使小灯泡形成通路</h3><p>闭合开关，小灯泡亮起</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="42" data-topic="串联电路和并联电路">
-<a class="experiment" id="lab-51" href="physics-lamp-connections.html">
+<a class="experiment" id="lab-51" href="physics-exam/?id=51&amp;mode=demo">
   <div class="screen" style="--col:1;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">51</span><span>15.3 · 电流和电路</span></div>
   <h3>连接串联与并联电路</h3><p>切换串联和并联，观察两只灯泡</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="43" data-topic="串联电路和并联电路">
-<a class="experiment" id="lab-52" href="physics-switch-position.html">
+<a class="experiment" id="lab-52" href="physics-exam/?id=52&amp;mode=demo">
   <div class="screen" style="--col:2;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">52</span><span>15.3 · 电流和电路</span></div>
   <h3>探究并联电路中开关的作用</h3><p>开关位于不同位置，控制的灯泡不同</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="44" data-topic="电流的测量">
-<a class="experiment" id="lab-53" href="physics-ammeter-reading.html">
+<a class="experiment" id="lab-53" href="physics-exam/?id=53&amp;mode=demo">
   <div class="screen" style="--col:3;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">53</span><span>15.4 · 电流和电路</span></div>
   <h3>用电流表测量电流</h3><p>将电流表串联，观察指针偏转</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="45" data-topic="串、并联电路中电流的规律">
-<a class="experiment" id="lab-54" href="physics-series-current.html">
+<a class="experiment" id="lab-54" href="physics-exam/?id=54&amp;mode=demo">
   <div class="screen" style="--col:4;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">54</span><span>15.5 · 电流和电路</span></div>
   <h3>探究串联电路各处的电流</h3><p>换测量位置，看各处电流</p></div>
 </a></article>
 <article class="cell" data-chapter="15" data-original="46" data-topic="串、并联电路中电流的规律">
-<a class="experiment" id="lab-55" href="physics-parallel-current.html">
+<a class="experiment" id="lab-55" href="physics-exam/?id=55&amp;mode=demo">
   <div class="screen" style="--col:5;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">55</span><span>15.5 · 电流和电路</span></div>
   <h3>探究并联电路的电流关系</h3><p>测干路和两条支路的电流</p></div>
 </a></article>
 <article class="cell" data-chapter="16" data-original="47" data-topic="电压">
-<a class="experiment" id="lab-56" href="physics-voltmeter-reading.html">
+<a class="experiment" id="lab-56" href="physics-exam/?id=56&amp;mode=demo">
   <div class="screen" style="--col:6;--row:7" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">56</span><span>16.1 · 电压 电阻</span></div>
   <h3>用电压表测量电压</h3><p>电压表并联在被测元件两端</p></div>
 </a></article>
 <article class="cell" data-chapter="16" data-original="48" data-topic="串、并联电路中电压的规律">
-<a class="experiment" id="lab-57" href="physics-series-voltage.html">
+<a class="experiment" id="lab-57" href="physics-exam/?id=57&amp;mode=demo">
   <div class="screen" style="--col:0;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">57</span><span>16.2 · 电压 电阻</span></div>
   <h3>探究串联电路的电压关系</h3><p>比较两只灯泡电压和电源电压</p></div>
 </a></article>
 <article class="cell" data-chapter="16" data-original="49" data-topic="串、并联电路中电压的规律">
-<a class="experiment" id="lab-58" href="physics-parallel-voltage.html">
+<a class="experiment" id="lab-58" href="physics-exam/?id=58&amp;mode=demo">
   <div class="screen" style="--col:1;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">58</span><span>16.2 · 电压 电阻</span></div>
   <h3>探究并联电路的电压关系</h3><p>在不同支路测量，比较电压示数</p></div>
 </a></article>
 <article class="cell" data-chapter="16" data-original="50" data-topic="电阻">
-<a class="experiment" id="lab-59" href="physics-wire-resistance.html">
+<a class="experiment" id="lab-59" href="physics-exam/?id=59&amp;mode=demo">
   <div class="screen" style="--col:2;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">59</span><span>16.3 · 电压 电阻</span></div>
   <h3>探究导体电阻与哪些因素有关</h3><p>换导线材料、长度或粗细，比较电阻</p></div>
 </a></article>
 <article class="cell" data-chapter="16" data-original="51" data-topic="变阻器">
-<a class="experiment" id="lab-60" href="physics-sliding-rheostat.html">
+<a class="experiment" id="lab-60" href="physics-exam/?id=60&amp;mode=demo">
   <div class="screen" style="--col:3;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">60</span><span>16.4 · 电压 电阻</span></div>
   <h3>用滑动变阻器调节电流</h3><p>移动滑片，观察电流变化</p></div>
 </a></article>
 <article class="cell" data-chapter="17" data-original="52" data-topic="电流与电压、电阻的关系">
-<a class="experiment" id="lab-61" href="physics-current-voltage-law.html">
+<a class="experiment" id="lab-61" href="physics-exam/?id=61&amp;mode=demo">
   <div class="screen" style="--col:4;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">61</span><span>17.1 · 欧姆定律</span></div>
   <h3>探究电流与电压的关系</h3><p>电阻固定，改变电压测电流</p></div>
 </a></article>
 <article class="cell" data-chapter="17" data-original="53" data-topic="电流与电压、电阻的关系">
-<a class="experiment" id="lab-62" href="physics-current-resistance-law.html">
+<a class="experiment" id="lab-62" href="physics-exam/?id=62&amp;mode=demo">
   <div class="screen" style="--col:5;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">62</span><span>17.1 · 欧姆定律</span></div>
   <h3>探究电流与电阻的关系</h3><p>电压保持不变，换用不同电阻</p></div>
 </a></article>
 <article class="cell" data-chapter="17" data-original="54" data-topic="电阻的测量">
-<a class="experiment" id="lab-63" href="physics-unknown-resistance.html">
+<a class="experiment" id="lab-63" href="physics-exam/?id=63&amp;mode=demo">
   <div class="screen" style="--col:6;--row:8" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">63</span><span>17.3 · 欧姆定律</span></div>
   <h3>用伏安法测量定值电阻</h3><p>同时读电压、电流，求出定值电阻</p></div>
 </a></article>
 <article class="cell" data-chapter="17" data-original="55" data-topic="电阻的测量">
-<a class="experiment" id="lab-64" href="physics-filament-resistance.html">
+<a class="experiment" id="lab-64" href="physics-exam/?id=64&amp;mode=demo">
   <div class="screen" style="--col:0;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">64</span><span>17.3 · 欧姆定律</span></div>
   <h3>测量小灯泡在不同亮度下的电阻</h3><p>改变灯泡亮度，比较灯丝电阻</p></div>
 </a></article>
 <article class="cell" data-chapter="17" data-original="56" data-topic="欧姆定律在串、并联电路中的应用">
-<a class="experiment" id="lab-65" href="physics-equivalent-resistance.html">
+<a class="experiment" id="lab-65" href="physics-exam/?id=65&amp;mode=demo">
   <div class="screen" style="--col:1;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">65</span><span>17.4 · 欧姆定律</span></div>
   <h3>用替代法比较串、并联总电阻</h3><p>把组合电阻换成一个，比较电流</p></div>
 </a></article>
 <article class="cell" data-chapter="18" data-original="57" data-topic="电能 电功">
-<a class="experiment" id="lab-66" href="physics-energy-meter.html">
+<a class="experiment" id="lab-66" href="physics-exam/?id=66&amp;mode=demo">
   <div class="screen" style="--col:2;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">66</span><span>18.1 · 电功率</span></div>
   <h3>用电能表测量用电量</h3><p>用电器运行，电能表累计读数</p></div>
 </a></article>
 <article class="cell" data-chapter="18" data-original="58" data-topic="电功率">
-<a class="experiment" id="lab-67" href="physics-meter-pulse-power.html">
+<a class="experiment" id="lab-67" href="physics-exam/?id=67&amp;mode=demo">
   <div class="screen" style="--col:3;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">67</span><span>18.2 · 电功率</span></div>
   <h3>用电能表脉冲测电功率</h3><p>数脉冲灯闪烁次数，推算电功率</p></div>
 </a></article>
 <article class="cell" data-chapter="18" data-original="59" data-topic="电功率">
-<a class="experiment" id="lab-68" href="physics-lamp-power.html">
+<a class="experiment" id="lab-68" href="physics-exam/?id=68&amp;mode=demo">
   <div class="screen" style="--col:4;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">68</span><span>18.2 · 电功率</span></div>
   <h3>测量小灯泡的实际功率和额定功率</h3><p>调节电压，观察灯泡亮度和实际功率</p></div>
 </a></article>
 <article class="cell" data-chapter="18" data-original="60" data-topic="焦耳定律">
-<a class="experiment" id="lab-69" href="physics-joule-heat-resistance.html">
+<a class="experiment" id="lab-69" href="physics-exam/?id=69&amp;mode=demo">
   <div class="screen" style="--col:5;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">69</span><span>18.4 · 电功率</span></div>
   <h3>探究电热与电阻的关系</h3><p>电流相同，比较不同电阻的发热</p></div>
 </a></article>
 <article class="cell" data-chapter="18" data-original="61" data-topic="焦耳定律">
-<a class="experiment" id="lab-70" href="physics-joule-heat-current.html">
+<a class="experiment" id="lab-70" href="physics-exam/?id=70&amp;mode=demo">
   <div class="screen" style="--col:6;--row:9" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">70</span><span>18.4 · 电功率</span></div>
   <h3>探究电热与电流的关系</h3><p>电阻相同，比较不同电流的发热</p></div>
 </a></article>
 <article class="cell" data-chapter="19" data-original="63" data-topic="安全用电">
-<a class="experiment" id="lab-71" href="physics-home-load.html">
+<a class="experiment" id="lab-71" href="physics-exam/?id=71&amp;mode=demo">
   <div class="screen" style="--col:0;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">71</span><span>19.1 · 生活用电</span></div>
   <h3>探究总功率与干路电流</h3><p>逐个开启电器，观察干路电流</p></div>
 </a></article>
 <article class="cell" data-chapter="19" data-original="62" data-topic="家庭电路的基本组成">
-<a class="experiment" id="lab-72" href="physics-home-branches.html">
+<a class="experiment" id="lab-72" href="physics-exam/?id=72&amp;mode=demo">
   <div class="screen" style="--col:1;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">72</span><span>19.2 · 生活用电</span></div>
   <h3>观察家庭电路各支路独立工作</h3><p>切断一条支路，其他电器继续工作</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="64" data-topic="磁现象 磁场">
-<a class="experiment" id="lab-73" href="physics-magnet-poles.html">
+<a class="experiment" id="lab-73" href="physics-exam/?id=73&amp;mode=demo">
   <div class="screen" style="--col:2;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">73</span><span>20.1 · 电与磁</span></div>
   <h3>探究磁极间的相互作用</h3><p>推近两个磁极，观察吸引或排斥</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="65" data-topic="磁现象 磁场">
-<a class="experiment" id="lab-74" href="physics-compass-field.html">
+<a class="experiment" id="lab-74" href="physics-exam/?id=74&amp;mode=demo">
   <div class="screen" style="--col:3;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">74</span><span>20.1 · 电与磁</span></div>
   <h3>用小磁针探测条形磁体周围的磁场</h3><p>把小磁针放到不同位置，观察指向</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="66" data-topic="电生磁">
-<a class="experiment" id="lab-75" href="physics-oersted-compass.html">
+<a class="experiment" id="lab-75" href="physics-exam/?id=75&amp;mode=demo">
   <div class="screen" style="--col:4;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">75</span><span>20.2 · 电与磁</span></div>
   <h3>观察电流的磁效应（奥斯特实验）</h3><p>接通电路，导线旁的小磁针转向</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="67" data-topic="电生磁">
-<a class="experiment" id="lab-76" href="physics-solenoid-poles.html">
+<a class="experiment" id="lab-76" href="physics-exam/?id=76&amp;mode=demo">
   <div class="screen" style="--col:5;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">76</span><span>20.2 · 电与磁</span></div>
   <h3>探究通电螺线管的磁极</h3><p>调换电流方向，观察螺线管磁极互换</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="68" data-topic="电磁铁 电磁继电器">
-<a class="experiment" id="lab-77" href="physics-electromagnet-strength.html">
+<a class="experiment" id="lab-77" href="physics-exam/?id=77&amp;mode=demo">
   <div class="screen" style="--col:6;--row:10" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">77</span><span>20.3 · 电与磁</span></div>
   <h3>探究电磁铁磁性强弱的影响因素</h3><p>通电吸起铁件，比较电磁铁的磁性</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="69" data-topic="电磁铁 电磁继电器">
-<a class="experiment" id="lab-78" href="physics-relay-control.html">
+<a class="experiment" id="lab-78" href="physics-exam/?id=78&amp;mode=demo">
   <div class="screen" style="--col:0;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">78</span><span>20.3 · 电与磁</span></div>
   <h3>观察电磁继电器的工作过程</h3><p>电磁铁吸下衔铁，改变工作电路</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="70" data-topic="电动机">
-<a class="experiment" id="lab-79" href="physics-magnetic-force.html">
+<a class="experiment" id="lab-79" href="physics-exam/?id=79&amp;mode=demo">
   <div class="screen" style="--col:1;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">79</span><span>20.4 · 电与磁</span></div>
   <h3>探究通电导体在磁场中的受力方向</h3><p>调换电流或磁场方向，观察受力方向</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="91" data-topic="电动机">
-<a class="experiment" id="lab-80" href="physics-dc-motor.html">
+<a class="experiment" id="lab-80" href="physics-exam/?id=80&amp;mode=demo">
   <div class="screen" style="--col:2;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">80</span><span>20.4 · 电与磁</span></div>
   <h3>直流电动机的转向</h3><p>通电后线圈旋转，换向后反转</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="71" data-topic="磁生电">
-<a class="experiment" id="lab-81" href="physics-induced-current.html">
+<a class="experiment" id="lab-81" href="physics-exam/?id=81&amp;mode=demo">
   <div class="screen" style="--col:3;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">81</span><span>20.6 · 电与磁</span></div>
   <h3>探究产生感应电流的条件</h3><p>导体切割磁感线，电流表出现偏转</p></div>
 </a></article>
 <article class="cell" data-chapter="20" data-original="72" data-topic="磁生电">
-<a class="experiment" id="lab-82" href="physics-generator-wave.html">
+<a class="experiment" id="lab-82" href="physics-exam/?id=82&amp;mode=demo">
   <div class="screen" style="--col:4;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">82</span><span>20.6 · 电与磁</span></div>
   <h3>观察交流发电机的输出</h3><p>摇动发电机线圈，观察交变波形</p></div>
 </a></article>
 <article class="cell" data-chapter="21" data-original="74" data-topic="电磁波的海洋">
-<a class="experiment" id="lab-83" href="physics-em-wavelength.html">
+<a class="experiment" id="lab-83" href="physics-exam/?id=83&amp;mode=demo">
   <div class="screen" style="--col:5;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">83</span><span>21.1 · 电磁波及其应用</span></div>
   <h3>测电磁波的波长</h3><p>移动的波形上，测两个相邻波峰的距离</p></div>
 </a></article>
 <article class="cell" data-chapter="21" data-original="73" data-topic="广播、电视和移动通信">
-<a class="experiment" id="lab-84" href="physics-telephone-signal.html">
+<a class="experiment" id="lab-84" href="physics-exam/?id=84&amp;mode=demo">
   <div class="screen" style="--col:6;--row:11" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">84</span><span>21.2 · 电磁波及其应用</span></div>
   <h3>观察电话模型怎样传声（通信拓展）</h3><p>振动变成电信号，再还原为振动</p></div>
 </a></article>
 <article class="cell" data-chapter="21" data-original="75" data-topic="广播、电视和移动通信">
-<a class="experiment" id="lab-85" href="physics-radio-tuning.html">
+<a class="experiment" id="lab-85" href="physics-exam/?id=85&amp;mode=demo">
   <div class="screen" style="--col:0;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">85</span><span>21.2 · 电磁波及其应用</span></div>
   <h3>用调谐选择广播信号</h3><p>调到不同频率，接收对应电台信号</p></div>
 </a></article>
 <article class="cell" data-chapter="21" data-original="76" data-topic="卫星通信和光纤通信">
-<a class="experiment" id="lab-86" href="physics-fiber-bits.html">
+<a class="experiment" id="lab-86" href="physics-exam/?id=86&amp;mode=demo">
   <div class="screen" style="--col:1;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">86</span><span>21.3 · 电磁波及其应用</span></div>
   <h3>用光脉冲传递数字信息</h3><p>亮灭脉冲沿光纤传递，用 1 和 0 编码</p></div>
 </a></article>
 <article class="cell" data-chapter="22" data-original="77" data-topic="能源利用的现状和面临的挑战">
-<a class="experiment" id="lab-87" href="physics-hydro-energy.html">
+<a class="experiment" id="lab-87" href="physics-exam/?id=87&amp;mode=demo">
   <div class="screen" style="--col:2;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">87</span><span>22.1 · 能源与可持续发展</span></div>
   <h3>追踪水力发电中的能量转化</h3><p>流水带动水轮机，发电机跟着转</p></div>
 </a></article>
 <article class="cell" data-chapter="22" data-original="78" data-topic="新能源的发展">
-<a class="experiment" id="lab-88" href="physics-nuclear-power-flow.html">
+<a class="experiment" id="lab-88" href="physics-exam/?id=88&amp;mode=demo">
   <div class="screen" style="--col:3;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">88</span><span>22.2 · 能源与可持续发展</span></div>
   <h3>追踪核电站的能量去向</h3><p>热量把水变成蒸汽，推动汽轮机发电</p></div>
 </a></article>
 <article class="cell" data-chapter="22" data-original="79" data-topic="新能源的发展">
-<a class="experiment" id="lab-89" href="physics-solar-collector.html">
+<a class="experiment" id="lab-89" href="physics-exam/?id=89&amp;mode=demo">
   <div class="screen" style="--col:4;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">89</span><span>22.2 · 能源与可持续发展</span></div>
   <h3>比较太阳能集热板的吸热效果</h3><p>阳光照射集热板，水温逐渐升高</p></div>
 </a></article>
 <article class="cell" data-chapter="22" data-original="80" data-topic="新能源的发展">
-<a class="experiment" id="lab-90" href="physics-solar-panel-angle.html">
+<a class="experiment" id="lab-90" href="physics-exam/?id=90&amp;mode=demo">
   <div class="screen" style="--col:5;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">90</span><span>22.2 · 能源与可持续发展</span></div>
   <h3>测量入射角对光伏输出的影响</h3><p>转动太阳能板，比较电功率</p></div>
 </a></article>
 <article class="cell" data-chapter="22" data-original="81" data-topic="新能源的发展">
-<a class="experiment" id="lab-91" href="physics-solar-storage.html">
+<a class="experiment" id="lab-91" href="physics-exam/?id=91&amp;mode=demo">
   <div class="screen" style="--col:6;--row:12" aria-hidden="true"><span class="film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">91</span><span>22.2 · 能源与可持续发展</span></div>
   <h3>模拟白天发电与夜间储能供电</h3><p>白天充电，夜间由电池给灯供电</p></div>
@@ -658,9 +677,66 @@ function loadPreviewPack(pack) {
   return previewPacks.get(pack);
 }
 
+function paintSupplement(screen,t) {
+  const canvas=screen.querySelector('canvas'), c=canvas.getContext('2d');
+  const w=canvas.width,h=canvas.height;
+  c.clearRect(0,0,w,h);
+  const line=(x,y,a,b,color='#8daab9',weight=2)=>{
+    c.beginPath();c.moveTo(x,y);c.lineTo(a,b);c.strokeStyle=color;c.lineWidth=weight;c.stroke();
+  };
+  const label=(words,x,y,color='#c0d9e0')=>{
+    c.font='13px sans-serif';c.textAlign='center';c.fillStyle=color;c.fillText(words,x,y);
+  };
+  if(screen.dataset.preview==='sound'){
+    for(let x=35;x<=325;x+=29)line(x,24,x,130,'#3b5b71',1);
+    for(const [base,freq,color] of [[50,3,'#ffd27f'],[103,4+.7*Math.sin(t),'#77e0e1']]){
+      line(38,base,324,base,'#627f93');
+      c.beginPath();c.strokeStyle=color;c.lineWidth=2.5;
+      for(let x=38;x<=324;x++){
+        const y=base+15*Math.sin((x-38)/286*2*Math.PI*freq+t*3.6);
+        if(x===38)c.moveTo(x,y);else c.lineTo(x,y);
+      }
+      c.stroke();
+    }
+    label('同一时间窗下的波形',180,148);
+  }else if(screen.dataset.preview==='pinhole'){
+    const x=277+21*Math.sin(t);
+    line(45,123,316,123,'#6e8798');
+    line(166,26,166,71,'#d9e5dc',8);
+    line(166,81,166,123,'#d9e5dc',8);
+    line(65,102,65,46,'#ffd27f',5);
+    line(x,27,x,123,'#dedfd6',7);
+    line(65,46,166,76,'#77e0e1');line(166,76,x,76+(x-166)*30/101,'#77e0e1');
+    line(65,102,166,76,'#f3a993');line(166,76,x,76-(x-166)*26/101,'#f3a993');
+    line(x,76-(x-166)*26/101,x,76+(x-166)*30/101,'#0c3147',3);
+    label('小孔',166,145);label('光屏',x,145);
+  }else{
+    const n=57+7*Math.sin(t);
+    c.beginPath();c.moveTo(30,87);c.lineTo(147,87);c.lineTo(182,96);c.lineTo(327,96);
+    c.lineTo(327,126);c.lineTo(182,126);c.lineTo(147,135);c.lineTo(30,135);c.closePath();
+    c.fillStyle='#2e7f95';c.fill();c.strokeStyle='#d8e9e7';c.lineWidth=2;c.stroke();
+    for(const [x,y] of [[93,42],[265,n]]){
+      line(x-7,29,x-7,108,'#deeeea');line(x+7,29,x+7,108,'#deeeea');
+      c.fillStyle='#79d6e4';c.fillRect(x-6,y,12,109-y);
+    }
+    for(const [base,width,speed] of [[44,101,19],[193,117,30]])for(let i=0;i<3;i++){
+      const x=base+(i*width/3+t*speed)%width;
+      line(x,112,x+8,112,'#ffcf80',2);line(x+8,112,x+4,108,'#ffcf80');line(x+8,112,x+4,116,'#ffcf80');
+    }
+    label('宽段',98,151);label('窄段',263,151);
+  }
+}
+for(const screen of document.querySelectorAll('.screen[data-preview]'))paintSupplement(screen,0);
+
 function startScreen(screen) {
   if (active.has(screen) || screen.closest('.cell').hidden) return;
   const number = Number(screen.closest('.experiment').id.slice(4));
+  if (screen.dataset.preview) {
+    const epoch = performance.now();
+    const timer = setInterval(() => paintSupplement(screen,(performance.now()-epoch)/1000), 85);
+    active.set(screen,{timer});
+    return;
+  }
   const [pack,start,end] = previewClips[number - 1];
   const video = document.createElement('video');
   video.className = 'cover-video';
@@ -694,6 +770,7 @@ function stopScreen(screen) {
   const session = active.get(screen);
   if (!session) return;
   active.delete(screen);
+  if (session.timer) {clearInterval(session.timer);return;}
   const {video,url} = session;
   video.pause();
   video.removeAttribute('src');
