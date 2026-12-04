@@ -1,0 +1,89 @@
+/* Lake performance */
+.lake { display: grid; grid-template-columns: minmax(0,1fr) minmax(50px,auto) minmax(0,1fr); align-items: center; gap: .35rem; background: linear-gradient(171deg, #f2faf6, #c3e0d9); }
+.lake .role { min-height: 82px; padding: .4rem; box-shadow: 0 3px 0 #5a8a8070; white-space: normal; }
+.lake strong { display: block; overflow-wrap: anywhere; }
+.lake .verb { color: var(--accent); font-weight: 750; text-align: center; }
+.lake.performed .verb { animation: lake-action .65s ease both; }
+@keyframes lake-action { 50% { transform: translateX(7px) scale(1.12); } }
+
+/* Thunder resonators */
+.drums { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .55rem; }
+.drums button { display: grid; justify-items: center; gap: .35rem; background: #fff9e8; }
+.drumhead { width: min(100%,90px); height: 36px; border: 5px double #8a5932; border-radius: 50%; background: radial-gradient(#f7d190,#9d5b31); box-shadow: 0 6px 0 #5c301b; margin: 5px 0 8px; }
+.drums button:nth-child(2) .drumhead { width: min(100%,135px); }
+.drums button[aria-pressed="true"] .drumhead { box-shadow: 0 6px 0 #5c301b, 0 0 0 4px #db8b3b; }
+.drums .ringing .drumhead { animation: ring .42s ease-in-out 2; }
+@keyframes ring { 50% { transform: scale(1.08,.8); } }
+
+/* Metro departures */
+.timetable { display: grid; grid-template-columns: minmax(42px,.85fr) repeat(6,minmax(0,1fr)); align-items: center; gap: 3px; text-align: center; }
+.timetable > b { font-variant-numeric: tabular-nums; font-size: .9rem; }
+.timetable .train { min-width: 0; min-height: 44px; padding: 0; border-radius: 50%; margin: 2px 0; font-size: 1.05rem; }
+.timetable .train[aria-pressed=true] { box-shadow: inset 0 0 0 2px currentColor; }
+.timetable .train[aria-pressed=true] span::after { content: "✓"; }
+.timetable .train[aria-pressed=true] span { font-size: 0; }
+.timetable .train[aria-pressed=true] span::after { font-size: 1rem; }
+.line-0 { color: #244f9a; } .line-1 { color: #8f2f48; } .line-2 { color: #28624f; }
+.no-train { color: #586784; }
+@media (max-width: 420px) { .timetable { padding-inline: 3px; gap: 2px; } .timetable > b { font-size: .72rem; } }
+
+/* Graphite testimony */
+.case-fact, .ink-evidence { margin-inline: 0; font-size: 1.1rem; }
+.case-fact { border-left: 5px solid #626262; }
+.statement { display: flex; align-items: center; flex-wrap: wrap; gap: .3rem; }
+.statement button { border-style: dashed; font-weight: 700; }
+.statement button[aria-pressed=true] { text-decoration: line-through; }
+.proof { min-height: 1.5em; font-weight: 650; overflow-wrap: anywhere; }
+
+/* Rice-field chart */
+.graph { position: relative; max-width: 610px; }
+.graph canvas { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.plot-cells { display: grid; grid-template-columns: 1.3rem repeat(4,minmax(0,1fr)); align-items: center; text-align: center; gap: 1px; }
+.plot-cells button { display: grid; justify-items: center; align-items: center; position: relative; padding: 0; min-width: 0; border-radius: 0; border-color: #bccaab; }
+.plot-cells button:focus-visible { z-index: 3; }
+.plot-cells button [aria-hidden] { width: 9px; height: 9px; border-radius: 50%; background: #aebb9f; }
+.plot-cells button[aria-pressed=true] { box-shadow: none; }
+.plot-cells button[aria-pressed=true] [aria-hidden] { position: relative; z-index: 2; width: 16px; height: 16px; background: var(--accent); border: 2px solid white; }
+
+/* Ink folio and fan */
+.ink-evidence { border: 0; border-left: 3px solid #766c63; border-radius: 2px; }
+.fan-wrap { display: flex; flex-wrap: wrap; align-items: end; gap: 1rem; }
+.fan { height: 65px; width: 128px; position: relative; overflow: hidden; margin-top: .25rem; }
+.fan i { transform-origin: bottom center; position: absolute; left: 49px; bottom: 1px; height: 57px; width: 31px; border: 1px solid #925b4f; border-radius: 10px 10px 38% 38%; background: #dfc5ae; transition: transform .28s; }
+.fan i:nth-child(1) { transform: rotate(-24deg); }
+.fan i:nth-child(3) { transform: rotate(24deg); }
+.fan[data-open="0"] i { transform: rotate(0); }
+.fan[data-open="1"] i:nth-child(1) { transform: rotate(-38deg); }
+.fan[data-open="1"] i:nth-child(3) { transform: rotate(38deg); }
+.fan[data-open="2"] i:nth-child(1) { transform: rotate(-68deg); }
+.fan[data-open="2"] i:nth-child(3) { transform: rotate(68deg); }
+@media (prefers-reduced-motion: reduce) { .fan i { transition: none; } }
+
+/* Market receipt and pocket notebook */
+.receipt { background: #fff6e0; border: 2px dashed #ab805b; border-radius: 4px; }
+.spreads { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .7rem; border-radius: 6px 10px 10px 6px; background: repeating-linear-gradient(transparent 0 22px,#d8ddc6 22px 23px) #f6f6e9; }
+.spreads label { padding: .25rem .4rem; }
+.spreads label span { display: block; font-size: 1rem; }
+
+/* Two-sided misprint */
+.flip-press { display: grid; grid-template-columns: 1fr auto; gap: .6rem; align-items: center; border-width: 2px; border-color: #464537; }
+.flip-card { background: #fff6c7; align-self: stretch; border-left: 5px solid #32645d; padding: .45rem .6rem; color: #263d3b; }
+.flip-card[data-face="1"] { color: #662825; border-color: #994b36; background: #fff0de; }
+.flip-card b { font-size: 1.5rem; }
+.flip-card #face-label { display: block; font-size: .88rem; }
+.flip-card p { margin: .15rem 0; font-weight: 700; }
+.sense-tray { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+.sense-tray button { text-align: left; }
+
+/* Courtyard lending slip */
+.loan-note { border-style: dashed; padding: .8rem; border-radius: 14px 14px 4px 4px; }
+.loan-note label + label { margin-top: .55rem; }
+@media (max-width: 470px) {
+  .spreads { grid-template-columns: minmax(0,1fr); }
+  .flip-press { grid-template-columns: minmax(0,1fr); }
+  .flip-press button { justify-self: start; }
+}
+.return-slots button { border-top: 3px solid var(--accent); }
+.loan-stub { min-height: 1.6em; margin: 0; font-weight: 650; color: var(--accent); }
+.loan-stub.stamped { animation: note-stamp .28s ease-out; }
+@keyframes note-stamp { from { transform: translateY(-5px); opacity: .45; } }
