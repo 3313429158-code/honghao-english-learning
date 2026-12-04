@@ -345,8 +345,61 @@ function renderBank() {
 function englishClassroomQuestions() {
   return questions.filter(q => q.subject === 'english' && q.classroom);
 }
+const deskProofGroups = [{"id":"triangle","label":"三角形证明","count":11},{"id":"quadrilateral","label":"四边形证明","count":9},{"id":"weekend","label":"周末证明题","count":10},{"id":"theorem","label":"性质与判定推导","count":22}];
+let deskProofModule;
+let deskProofPractice;
+let deskProofGroup = '';
+let deskProofRequest = 0;
+
+function renderDeskProofPanel() {
+  if (deskProofGroup && deskProofPractice) queueMicrotask(() => {
+    const host = document.querySelector('[data-desk-proof-host]');
+    if (host && !host.contains(deskProofPractice.root)) host.append(deskProofPractice.root);
+  });
+  return '<section id="math-geometry-proof" class="panel math-resources" aria-label="几何证明练习">'
+    + heading('几何证明练习', 'book')
+    + '<div class="action-row">' + deskProofGroups.map(g =>
+      '<button class="button secondary" type="button" data-action="math-proof" data-value="' + g.id
+      + '" aria-controls="math-geometry-proof-host" aria-expanded="' + (deskProofGroup === g.id) + '">'
+      + g.label + ' · ' + g.count + (g.id === 'theorem' ? ' 组' : ' 题') + '</button>').join('')
+    + '</div><div id="math-geometry-proof-host" data-desk-proof-host' + (deskProofGroup ? '' : ' hidden') + '></div></section>';
+}
+
+async function openDeskProof(button, group) {
+  const host = document.querySelector('[data-desk-proof-host]');
+  if (!host || !deskProofGroups.some(item => item.id === group)) return;
+  const request = ++deskProofRequest;
+  host.hidden = false;
+  host.closest('section').querySelectorAll('[data-action="math-proof"]').forEach(item =>
+    item.setAttribute('aria-expanded', String(item.dataset.value === group)));
+  if (!deskProofPractice) host.innerHTML = '<p class="muted" role="status">正在加载证明题…</p>';
+  try {
+    if (!deskProofModule) deskProofModule = import('./study-geometry/proof-practice.js?v=20261204-desk');
+    const {createProofPractice} = await deskProofModule;
+    if (request !== deskProofRequest || !host.isConnected) return;
+    if (!deskProofPractice) deskProofPractice = createProofPractice(() => {
+      const wrapper = deskProofPractice.root.parentElement;
+      if (!wrapper) return;
+      const trigger = wrapper.closest('section').querySelector('[data-action="math-proof"][aria-expanded="true"]');
+      deskProofGroup = '';
+      ++deskProofRequest;
+      wrapper.hidden = true;
+      deskProofPractice.root.remove();
+      trigger?.setAttribute('aria-expanded', 'false');
+      trigger?.focus();
+    });
+    deskProofGroup = group;
+    if (!host.contains(deskProofPractice.root)) host.replaceChildren(deskProofPractice.root);
+    deskProofPractice.open(group);
+  } catch {
+    if (request !== deskProofRequest || !host.isConnected) return;
+    deskProofModule = null;
+    host.innerHTML = '<p role="alert">练习暂时没加载出来。重新点击题组即可重试。</p>';
+  }
+}
+
 function renderMathClassroom() {
-  return '<section class="panel math-resources" aria-label="完全平方公式专项">'
+  return renderDeskProofPanel() + '<section class="panel math-resources" aria-label="完全平方公式专项">'
     + heading('完全平方公式专项', 'book')
     + '<div class="action-row"><a class="button secondary" href="honghao-math-mindmap.html?v=20261204-square-all#chapter-21">'
     + '打开七下《整式的乘除》 · 全部 70 题</a></div></section>';
@@ -663,6 +716,7 @@ function returnToQuestion() {readerEpoch++;pdfTask?.cancel();reader.close();cons
 reader.addEventListener('cancel',event=>{event.preventDefault();returnToQuestion();});
 const handlersBase={...handlers};
 Object.assign(handlers,{
+  'math-proof':openDeskProof,
   'export-raw':()=>exportFile(localStorage.getItem(key)||'{}','application/json','honghao-raw-'+dayKey()+'.json'),
   'import-pack':(_,s)=>onlineImport(s), 'reload-packs':()=>loadManifest(),
   'practice-english':()=>pickRound(sortForReview(englishClassroomQuestions())),
@@ -722,4 +776,5 @@ window.addEventListener('pagehide',()=>{if(session)persist(questions);});
 // Preserve current drafts synchronously before reading or exporting.
 for(const name of ['lookup-book','export-json']){const previous=handlers[name];handlers[name]=(...args)=>{if(session){clearTimeout(draftTimer);if(!persist(questions))return;}return previous(...args);};}
 route();
+if (page === 'math' && new URLSearchParams(location.search).get('practice') === 'geometry-proof') openDeskProof(null, 'triangle');
 loadManifest();
