@@ -6,40 +6,187 @@
 <meta name="description" content="按人教版课本顺序浏览 94 项物理实验。进入课本实验做演示，选择深圳中考专项独立练习。">
 <title>物理实验室 · 94 项初中物理实验</title>
 <style>
-:root{color-scheme:light;--paper:#f7f5ed;--sheet:#fffef8;--ink:#15324a;--muted:#465b69;--stroke:#9daab2;--blue:#195f82;--ochre:#edbd68;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
-*,*::before,*::after{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0}.wrap{width:min(100% - 64px,1380px);margin-inline:auto}
-a{color:inherit}button,input,select{font:inherit}button,select{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.mast{border-bottom:1px solid #aab4b8;background:#f3f1e7;background-image:repeating-linear-gradient(0deg,transparent 0 31px,#263f5210 31px 32px)}
-.mast-inner{display:flex;align-items:end;justify-content:space-between;gap:16px;padding-block:32px 27px}.context{margin:0 0 8px;font-size:.9rem;font-weight:700;color:var(--blue)}
-h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.055em;margin:0;font-weight:850}.instruction{margin:13px 0 0;color:var(--muted);font-size:1rem;line-height:1.6}
-.total{display:grid;justify-items:end;align-self:center;line-height:1.1;flex:none;color:var(--blue)}.total strong{font-family:Georgia,serif;font-size:clamp(2.85rem,6vw,5.4rem);font-weight:400;letter-spacing:-.06em}.total span{font-size:.85rem;margin-top:5px}
-.catalog{padding-block:22px 58px}.toolbar{display:grid;gap:13px}.topbar,.filters{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}
-.tabs{display:flex;flex-wrap:wrap;gap:6px}.tab,.motion,.field{border:1px solid #879aa5;background:var(--sheet);color:var(--ink);border-radius:6px;min-height:40px}
-.tab,.motion{font-size:.9rem;font-weight:650;padding:8px 13px}.tab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
-.motion{display:inline-flex;align-items:center;gap:7px}.motion[aria-pressed="true"]{color:var(--blue)}.motion-glyph{display:inline-block;width:12px;height:12px;background:currentColor;clip-path:polygon(15% 0,100% 50%,15% 100%)}.motion[aria-pressed="false"] .motion-glyph{clip-path:polygon(0 0,32% 0,32% 100%,0 100%,0 0,68% 0,100% 0,100% 100%,68% 100%,68% 0)}
-.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.field{display:flex;align-items:center;gap:8px;padding-inline:10px;font-size:.9rem;color:var(--muted)}
-.search-icon{width:14px;height:14px;border:1.7px solid currentColor;border-radius:50%;position:relative;display:block;flex:none;margin-right:2px}.search-icon::after{content:"";position:absolute;bottom:-4px;right:-3px;width:5px;height:1.7px;background:currentColor;transform:rotate(46deg)}
-.field input,.field select{min-width:0;outline:none;border:0;background:transparent;color:var(--ink);padding:9px 1px}.field:focus-within{outline:2px solid var(--blue);outline-offset:1px}.field input{width:clamp(160px,21vw,300px)}.field select{max-width:clamp(160px,28vw,245px)}
-.count{color:var(--muted);margin:0;font-size:.88rem;font-variant-numeric:tabular-nums}.volume-heading{display:flex;align-items:baseline;gap:10px;margin:27px 0 10px}.volume-heading h2{font-size:clamp(1.23rem,2.6vw,1.65rem);margin:0}.volume-count{color:var(--muted);font-size:.88rem}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--stroke);gap:1px;background:var(--stroke)}
-.cell{min-width:0;background:var(--sheet);display:flex}.experiment{display:flex;flex-direction:column;width:100%;text-decoration:none;outline-offset:-4px!important}
-.screen{width:100%;aspect-ratio:2.25;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);border-bottom:1px solid #19374b}
-.film-still,.cover-video{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
-.film-still{background-image:url("physics-cover-stills.webp");background-size:700% 1300%;background-position:calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12);background-repeat:no-repeat}
-.lens-film-still{background-image:url("physics-exam/lens-cover.webp?v=6"),url("physics-cover-stills.webp");background-size:100% 100%,700% 1300%;background-position:center,calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12)}
-.cover-video{border:0;opacity:0;object-fit:fill}.cover-video.ready{opacity:1}
-.caption{padding:11px 13px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
-.meta{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:650;color:var(--blue);min-height:23px}.number{padding:2px 6px;font-size:.83rem;letter-spacing:.04em;line-height:1.2;background:#dcebf1;border-radius:3px;color:#1e5371;font-variant-numeric:tabular-nums}
-h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wrap:anywhere}.caption p{font-size:.86rem;color:var(--muted);line-height:1.47;margin:0}
-.experiment:hover .caption,.experiment:focus-visible .caption{background:#eef4f5}.experiment:hover h3,.experiment:focus-visible h3{text-decoration:underline;text-underline-offset:3px;color:#125374}
-.empty{margin:24px 0;padding:22px;border:1px solid var(--stroke);background:var(--sheet)}.empty p{margin:0}
-.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
-@media(max-width:1120px){.wrap{width:calc(100% - 40px)}}
-@media(max-width:920px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:620px){.wrap{width:calc(100% - 24px)}.mast-inner{padding-block:22px 18px}.instruction{font-size:.89rem}.catalog{padding-top:14px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.caption{padding:8px 9px 11px}.caption p{font-size:.79rem}.meta{font-size:.75rem;gap:5px}.tab,.motion{padding:7px 9px;font-size:.84rem;min-height:36px}.cover-video{transition:none}.topbar,.filters{gap:8px}}
-@media(max-width:360px){.grid{grid-template-columns:1fr}.screen{aspect-ratio:2.25}.mast-inner{align-items:start}.total strong{font-size:2.1rem}}
-.exam-link{display:inline-flex;margin-top:12px;border:1px solid #183a50;border-radius:6px;background:#183a50;color:white;text-decoration:none;padding:7px 11px;font-size:.9rem;font-weight:750}.screen canvas{display:block;width:100%;height:100%}
+:root {
+  color-scheme: light;
+  --paper: #f5f5ed;
+  --sheet: #fffefa;
+  --ink: #192b22;
+  --muted: #55645a;
+  --forest: #204438;
+  --green: #256749;
+  --leaf: #dce9d7;
+  --line: #dde3d7;
+  --hero: #e3ecda;
+  --gold: #8b531a;
+  --wheat: #f5ead1;
+  --violet: #53407d;
+  --lavender: #eee8f5;
+  font-family: "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-width: 280px; }
+.wrap { width: min(100% - 64px, 1380px); margin-inline: auto; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+button, select { cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible {
+  outline: 3px solid #a76b26;
+  outline-offset: 3px;
+}
+
+.mast { padding-top: 26px; }
+.mast-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: clamp(23px, 3.6vw, 42px) clamp(24px, 4vw, 48px);
+  border: 1px solid #ccd9c4;
+  border-radius: 19px;
+  background: var(--hero);
+}
+.context { margin: 0 0 8px; color: var(--green); font-size: .9rem; font-weight: 700; }
+h1 { margin: 0; font-size: clamp(2.15rem, 5vw, 4rem); font-weight: 850; letter-spacing: -.055em; line-height: 1.12; }
+.instruction { margin: 11px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.6; }
+.exam-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 42px;
+  margin-top: 15px;
+  padding: 8px 14px;
+  border: 1px solid var(--green);
+  border-radius: 8px;
+  color: #fff;
+  background: var(--green);
+  text-decoration: none;
+  font-size: .9rem;
+  font-weight: 750;
+}
+.exam-link:hover { background: #1c533c; border-color: #1c533c; }
+.total {
+  display: grid;
+  justify-items: center;
+  flex: none;
+  min-width: clamp(96px, 14vw, 196px);
+  padding: 8px 4px 8px clamp(12px, 3vw, 38px);
+  border-left: 1px solid #c8d6c0;
+  color: var(--forest);
+  line-height: 1.1;
+}
+.total strong { font-size: clamp(2.75rem, 5vw, 4.55rem); font-weight: 800; letter-spacing: -.055em; font-variant-numeric: tabular-nums; }
+.total span { margin-top: 6px; color: var(--muted); font-size: .86rem; }
+
+.catalog { padding-block: 18px 58px; }
+.toolbar {
+  display: grid;
+  gap: 10px;
+  padding: 13px 15px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+.topbar, .filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px; }
+.tabs, .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.tab, .motion, .field {
+  min-height: 39px;
+  border: 1px solid #c5d0c1;
+  border-radius: 8px;
+  background: var(--sheet);
+  color: var(--forest);
+}
+.tab, .motion { padding: 7px 12px; font-size: .9rem; font-weight: 650; }
+.tab:hover, .motion:hover { background: #f0f4eb; }
+.tab[aria-pressed="true"] { background: var(--leaf); border-color: #a5bfa3; color: var(--forest); }
+.motion { display: inline-flex; align-items: center; gap: 7px; }
+.motion[aria-pressed="true"] { color: var(--green); }
+.motion-glyph { display: inline-block; width: 12px; height: 12px; background: currentColor; clip-path: polygon(15% 0, 100% 50%, 15% 100%); }
+.motion[aria-pressed="false"] .motion-glyph {
+  clip-path: polygon(0 0, 32% 0, 32% 100%, 0 100%, 0 0, 68% 0, 100% 0, 100% 100%, 68% 100%, 68% 0);
+}
+.field { display: flex; align-items: center; gap: 8px; padding-inline: 10px; color: var(--muted); font-size: .9rem; }
+.search-icon { position: relative; display: block; flex: none; width: 14px; height: 14px; margin-right: 2px; border: 1.7px solid currentColor; border-radius: 50%; }
+.search-icon::after { content: ""; position: absolute; right: -3px; bottom: -4px; width: 5px; height: 1.7px; background: currentColor; transform: rotate(46deg); }
+.field input, .field select { min-width: 0; padding: 8px 1px; outline: none; border: 0; color: var(--ink); background: transparent; }
+.field input::placeholder { color: var(--muted); }
+.field:focus-within { outline: 2px solid var(--green); outline-offset: 1px; }
+.field input { width: clamp(155px, 21vw, 300px); }
+.field select { max-width: clamp(150px, 28vw, 245px); }
+.count { margin: 0; color: var(--muted); font-size: .88rem; font-variant-numeric: tabular-nums; }
+
+.volume { --volume-tint: var(--leaf); --volume-ink: var(--forest); }
+.volume[data-book="1"] { --volume-tint: var(--wheat); --volume-ink: var(--gold); }
+.volume[data-book="2"] { --volume-tint: var(--lavender); --volume-ink: var(--violet); }
+.volume-heading { display: flex; align-items: center; gap: 10px; margin: 23px 0 10px; }
+.volume-heading h2 { margin: 0; font-size: clamp(1.15rem, 2.5vw, 1.5rem); line-height: 1.4; }
+.volume-count { padding: 2px 7px; border-radius: 5px; background: var(--volume-tint); color: var(--volume-ink); font-size: .8rem; white-space: nowrap; }
+.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 13px; }
+.cell { display: flex; min-width: 0; }
+.experiment {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--sheet);
+  text-decoration: none;
+}
+.experiment:hover { border-color: #a5bfa3; }
+.experiment:focus-visible { outline-offset: 2px; }
+.screen { position: relative; isolation: isolate; width: 100%; aspect-ratio: 2.25; overflow: hidden; background: radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%); border-bottom: 1px solid #19374b; }
+.film-still, .cover-video { position: absolute; inset: 0; display: block; width: 100%; height: 100%; pointer-events: none; }
+.film-still { background-image: url("physics-cover-stills.webp"); background-size: 700% 1300%; background-position: calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12); background-repeat: no-repeat; }
+.lens-film-still { background-image: url("physics-exam/lens-cover.webp?v=6"), url("physics-cover-stills.webp"); background-size: 100% 100%, 700% 1300%; background-position: center, calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12); }
+.cover-video { border: 0; opacity: 0; object-fit: fill; }
+.cover-video.ready { opacity: 1; }
+.screen canvas { display: block; width: 100%; height: 100%; }
+.caption { display: flex; flex: 1; flex-direction: column; gap: 6px; padding: 11px 13px 13px; }
+.meta { display: flex; align-items: center; gap: 7px; min-height: 23px; color: var(--muted); font-size: .81rem; font-weight: 650; }
+.number { flex: none; padding: 2px 6px; border-radius: 5px; background: var(--volume-tint); color: var(--volume-ink); font-size: .81rem; font-variant-numeric: tabular-nums; line-height: 1.2; }
+h3 { margin: 0; font-size: clamp(.96rem, 1.26vw, 1.16rem); line-height: 1.38; overflow-wrap: anywhere; }
+.caption p { margin: 0; color: var(--muted); font-size: .86rem; line-height: 1.47; }
+.experiment:hover .caption, .experiment:focus-visible .caption { background: #f0f4eb; }
+.experiment:hover h3, .experiment:focus-visible h3 { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
+.empty { margin: 24px 0; padding: 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--sheet); }
+.empty p { margin: 0; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+@media (max-width: 1120px) {
+  .wrap { width: calc(100% - 40px); }
+}
+@media (max-width: 920px) {
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  .wrap { width: calc(100% - 24px); }
+  .mast { padding-top: 12px; }
+  .mast-inner { gap: 10px; padding: 17px 15px; border-radius: 14px; }
+  .context { margin-bottom: 5px; }
+  h1 { font-size: clamp(1.6rem, 7vw, 2.2rem); }
+  .instruction { margin-top: 7px; font-size: .8rem; }
+  .exam-link { min-height: 36px; margin-top: 10px; padding-inline: 9px; font-size: .8rem; }
+  .total { min-width: 64px; }
+  .total strong { font-size: 2.4rem; }
+  .total span { font-size: .75rem; }
+  .catalog { padding-top: 12px; }
+  .toolbar { padding: 9px; gap: 7px; }
+  .topbar, .filters { gap: 7px; }
+  .tabs, .controls { gap: 5px; }
+  .tab, .motion { min-height: 34px; padding: 5px 7px; font-size: .79rem; }
+  .count { font-size: .8rem; }
+  .volume-heading { margin-top: 16px; }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .caption { padding: 8px 9px 11px; }
+  .caption p { font-size: .79rem; }
+  .meta { gap: 5px; font-size: .75rem; }
+}
+@media (max-width: 360px) {
+  .grid { grid-template-columns: 1fr; }
+  .total strong { font-size: 2rem; }
+}
 </style>
 </head>
 <body>
