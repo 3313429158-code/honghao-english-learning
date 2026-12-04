@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#122e34">
+  <meta name="description" content="根据英文巡检记录钉住起点或量出时长，练习持续状态里的 since 和 for。">
+  <title>玉枢续航台｜喵桑的学习小游戏</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="game.js"></script>
+</head>
+<body>
+  <header class="top">
+    <nav aria-label="游戏导航">
+      <a href="../">‹ 小游戏合集</a>
+      <div class="modes" role="group" aria-label="练习模式">
+        <button type="button" id="main-mode" aria-pressed="true">主线巡检</button>
+        <button type="button" id="review-mode" aria-pressed="false">错题回练 <span id="review-count">0</span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <img src="scene.webp" width="1200" height="900" alt="">
+      <div class="title">
+        <h1>玉枢续航台</h1>
+        <p id="progress" aria-live="polite"></p>
+      </div>
+    </div>
+    <div id="game">
+      <section class="dispatch" aria-label="英文巡检记录">
+        <div class="dispatch-head">
+          <h2 id="story" tabindex="-1"></h2>
+          <button type="button" id="hint" aria-expanded="false" aria-controls="hint-text" class="small">线索提示</button>
+        </div>
+        <p class="english" id="sentence" lang="en"></p>
+        <p id="hint-text" class="hint-text" hidden></p>
+      </section>
+      <section class="machine" aria-label="玉枢读数台">
+        <div class="machine-head">
+          <div class="ops" role="group" aria-label="选择测量动作">
+            <button type="button" id="op-since" aria-pressed="false">钉起点</button>
+            <button type="button" id="op-for" aria-pressed="false">量时长</button>
+          </div>
+          <p class="now" id="now"></p>
+        </div>
+        <p id="instruction" class="instruction"></p>
+        <div class="timeline" aria-label="续航刻度">
+          <div class="rail" aria-hidden="true"></div>
+          <div class="band" id="band" aria-hidden="true" hidden></div>
+          <div class="ticks" id="ticks" role="group" aria-label="起点刻度"></div>
+        </div>
+        <div class="below">
+          <p class="readout" id="readout"></p>
+          <div class="reel" id="reel" role="group" aria-label="调节测量长度" hidden>
+            <button type="button" id="shorten" aria-label="缩短一格">−</button>
+            <span id="reel-value"></span>
+            <button type="button" id="extend" aria-label="加长一格">+</button>
+          </div>
+          <button type="button" class="primary" id="check" disabled>核对记录</button>
+        </div>
+        <div id="feedback" class="feedback" aria-live="polite" aria-atomic="true"></div>
+        <button type="button" class="primary" id="next" hidden>下一张巡检单</button>
+      </section>
+    </div>
+    <section class="finish" id="finish" tabindex="-1" hidden>
+      <h2 id="finish-title"></h2>
+      <p id="finish-text"></p>
+      <div id="finish-actions"></div>
+    </section>
+  </main>
+</body>
+</html>
