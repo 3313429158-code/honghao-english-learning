@@ -56,7 +56,7 @@
   }
 
   function makeMeshes() {
-    const box = [], plane = [], cylinder = [], sphere = [], torus = [];
+    const box = [], plane = [], cylinder = [], sphere = [], torus = [], sleeve = [];
     function quad(list, vertices, normals) {
       for (const i of [0, 1, 2, 0, 2, 3]) list.push(...vertices[i], ...normals[i]);
     }
@@ -104,7 +104,25 @@
         quad(torus, points.map(p => p[0]), points.map(p => p[1]));
       }
     }
-    return { box, plane, cylinder, sphere, torus };
+    // Expose the inside of the cylinder without hiding the piston or rod.
+    for (let i = 0; i < 24; i++) {
+      const shell = (j, radius, y) => {
+        const a = Math.PI + j * Math.PI / 24;
+        return [radius * Math.cos(a), y, radius * Math.sin(a)];
+      };
+      for (const [radius, direction] of [[.5, 1], [.439, -1]]) {
+        const outer = [shell(i, radius, -.5), shell(i + 1, radius, -.5), shell(i + 1, radius, .5), shell(i, radius, .5)];
+        const norms = outer.map(([x, , z]) => [direction * x / radius, 0, direction * z / radius]);
+        quad(sleeve, outer, norms);
+      }
+      for (const y of [-.5, .5]) {
+        flat(sleeve, [shell(i, .5, y), shell(i + 1, .5, y), shell(i + 1, .439, y), shell(i, .439, y)], [0, Math.sign(y), 0]);
+      }
+    }
+    for (const side of [-1, 1]) {
+      flat(sleeve, [[side * .439, -.5, 0], [side * .5, -.5, 0], [side * .5, .5, 0], [side * .439, .5, 0]], [0, 0, 1]);
+    }
+    return { box, plane, cylinder, sphere, torus, sleeve };
   }
 
   const vertex = `
@@ -492,7 +510,221 @@
     bench.text(591, 185, `绳端移动 ${Math.round(height * t * (moving ? 2 : 1))} cm`, 16, palette.cyan);
   }
 
-  const scenes = { cart, kinetic, lever, pulley };
+  const copper = color(221, 137, 73, .54);
+  const enamel = color(216, 142, 82, .55);
+  const magnetRed = color(172, 72, 68, .26);
+  const magnetBlue = color(66, 133, 170, .29);
+  const porcelain = color(236, 227, 201, .20);
+  const inflow = color(128, 218, 226, .23);
+  const hotGas = color(243, 138, 81, .29);
+  const exhaust = color(165, 178, 181, .17);
+
+  function engine(bench, { t, stroke }) {
+    const x = -139;
+    const crankY = 54, crankRadius = 24, rodLength = 80;
+    const a = (stroke + t) * Math.PI;
+    const pin = [x + crankRadius * Math.sin(a), crankY + crankRadius * Math.cos(a), 9];
+    const wristY = pin[1] + Math.sqrt(rodLength ** 2 - (pin[0] - x) ** 2);
+    const crownY = wristY + 11;
+    const intakeOpen = stroke === 0, exhaustOpen = stroke === 3;
+    bench.floor();
+    bench.shade([x, .7, 0], 224, 104);
+    bench.box([x, 9, 0], [157, 18, 86], iron);
+    bench.box([x, 21, -12], [128, 8, 67], steel);
+    bench.disk([x, crankY, -19], 76, 13, iron, faceAxis);
+    for (let j = 0; j < 6; j++) {
+      const spoke = -a + j * TAU / 6;
+      bench.rod([x, crankY, -10], [x + 34 * Math.cos(spoke), crankY + 34 * Math.sin(spoke), -10], 7, steel);
+    }
+    bench.rod([x, crankY, -30], [x, crankY, 27], 17, steel);
+    bench.rod([x, crankY, 9], pin, 15, brass);
+    bench.rod(pin, [x, wristY, 9], 11, aluminum);
+    bench.disk(pin, 16, 11, iron, faceAxis);
+    bench.disk([x, crankY, 19], 19, 10, iron, faceAxis);
+    bench.renderer.mesh('sleeve', [x, 131, 0], [103, 104, 103], iron);
+    for (const side of [-1, 1]) {
+      bench.box([x + side * 49, 128, 4], [7, 108, 8], aluminum);
+      bench.box([x + side * 56, 103, -11], [15, 11, 34], steel);
+      bench.box([x + side * 56, 126, -11], [15, 11, 34], steel);
+      bench.box([x + side * 56, 149, -11], [15, 11, 34], steel);
+    }
+    bench.disk([x, wristY + 1, 0], 92, 20, steel);
+    for (const offset of [4, 8]) bench.disk([x, wristY + offset, 0], 94, 2, iron);
+    bench.disk([x, crownY, 0], 91, 2.5, aluminum);
+    bench.disk([x, wristY - 2, 43], 13, 8, brass, faceAxis);
+    bench.box([x, 193, -20], [125, 16, 36], aluminum);
+    bench.box([x, 182, -22], [110, 8, 31], iron);
+
+    for (const side of [-1, 1]) {
+      const isOpen = side < 0 ? intakeOpen : exhaustOpen;
+      const valveX = x + side * 26;
+      const seat = 184;
+      const valveY = seat - (isOpen ? 10 : 0);
+      const port = [[x + side * 105, 211, 1], [x + side * 64, 211, 1],
+        [valveX, 202, 1], [valveX, 190, 1]];
+      bench.tether(port, 22, steel);
+      bench.ring(port[0], 29, 25, aluminum, [[0, 1, 0], [1, 0, 0], [0, 0, 1]]);
+      bench.ring([valveX, seat + 1, 1], 27, 20, iron);
+      bench.rod([valveX, valveY + 2, 1], [valveX, valveY + 40, 1], 4.5, steel);
+      bench.disk([valveX, valveY, 1], 25, 5, isOpen ? gold : brass);
+      if (isOpen) {
+        for (let j = 0; j < 5; j++) {
+          const phase = (.19 * j + .84 * t) % 1;
+          const d = side < 0 ? phase : 1 - phase;
+          const particle = d < .63
+            ? [x + side * (102 - d * 112), 211, 14]
+            : [valveX, 208 - (d - .63) * 104, 13];
+          bench.ball(particle, 3.5, side < 0 ? inflow : exhaust);
+        }
+      }
+    }
+    bench.disk([x, 208, 7], 14, 29, porcelain);
+    bench.disk([x, 193, 7], 20, 9, brass);
+    bench.rod([x, 195, 7], [x, 181, 7], 4, steel);
+    if (stroke === 2 && t < .21) {
+      const flash = 1 - t / .21;
+      bench.ball([x, 176, 13], 9 + 7 * flash, gold);
+      for (let j = 0; j < 5; j++) {
+        const q = j * TAU / 5;
+        bench.rod([x, 176, 14], [x + Math.cos(q) * 13 * flash, 176 + Math.sin(q) * 13 * flash, 14], 2.2, gold);
+      }
+    }
+    for (let i = 0; i < 24; i++) {
+      const u = (i * .618) % 1, v = (i * .381 + .16) % 1;
+      const openFraction = intakeOpen ? .12 + .88 * t : exhaustOpen ? 1 - .85 * t : 1;
+      if (u >= openFraction) continue;
+      const y = crownY + 5 + (176 - crownY - 5) * v;
+      const z = 28 + 7 * ((i % 3) - 1);
+      bench.ball([x - 36 + 72 * ((i * .414 + t * .27) % 1), y, z], 3.2, stroke === 2 ? hotGas : exhaustOpen ? exhaust : inflow);
+    }
+
+    bench.text(127, 27, '进气', 14, palette.cyan);
+    bench.text(369, 27, '排气', 14, palette.axis);
+    const [labelX, labelY] = screen([x + 34, wristY, 47]);
+    bench.line(labelX + 20, labelY, labelX + 90, labelY);
+    bench.text(labelX + 96, labelY + 5, '活塞', 15, palette.text, 'start');
+    const [crankX, crankLevel] = screen([x, crankY, 24]);
+    bench.line(crankX + 22, crankLevel, crankX + 82, crankLevel);
+    bench.text(crankX + 88, crankLevel + 5, '曲轴', 15, palette.text, 'start');
+    bench.text(596, 66, ['吸气冲程', '压缩冲程', '做功冲程', '排气冲程'][stroke], 23);
+    bench.text(596, 109, '进气门　' + (intakeOpen ? '开' : '关'), 17, intakeOpen ? palette.cyan : palette.axis);
+    bench.text(596, 145, '排气门　' + (exhaustOpen ? '开' : '关'), 17, exhaustOpen ? palette.gold : palette.axis);
+    bench.text(596, 190, '曲轴转过 ' + Math.round(t * 180) + '°', 17);
+  }
+
+  function arcOnShaft(bench, at, radius, start, end, thickness, material) {
+    const vertices = Array.from({ length: 13 }, (_, i) => {
+      const a = start + i * (end - start) / 12;
+      return [at[0] + radius * Math.cos(a), at[1] + radius * Math.sin(a), at[2]];
+    });
+    bench.tether(vertices, thickness, material);
+  }
+
+  function rotaryRig(bench, { x, y, angle, reversed, generator }) {
+    bench.floor();
+    const bed = generator ? 290 : 360;
+    bench.shade([x, .6, 0], bed + 62, 124);
+    bench.box([x, 8, 0], [bed, 16, 103], iron);
+    bench.box([x, 19, -4], [bed - 13, 6, 100], steel);
+    const magnetOffset = generator ? 103 : 123;
+    const axleEnd = generator ? 102 : 83;
+    for (const side of [-1, 1]) {
+      const isNorth = (side < 0) !== Boolean(reversed);
+      const mx = x + side * magnetOffset;
+      const material = isNorth ? magnetRed : magnetBlue;
+      bench.box([mx, 31, -11], [57, 19, 83], iron);
+      bench.box([mx, y + 3, -8], [43, 124, 84], material);
+      bench.box([mx - side * 21, y + 3, -8], [8, 113, 83], material);
+      for (const dy of [-43, 43]) bench.disk([mx, y + dy, 36], 8, 4, iron, faceAxis);
+      const [sx, sy] = screen([mx, y + 7, 36]);
+      bench.text(sx, sy + 6, isNorth ? 'N' : 'S', 25);
+    }
+    bench.rod([x, y, -68], [x, y, axleEnd + 6], 10, steel);
+    bench.box([x, (21 + y) / 2, -54], [20, y - 21, 15], iron);
+    bench.disk([x, y, -54], 28, 18, aluminum, faceAxis);
+    const basis = zBasis(angle);
+    const origin = [x, y, 0];
+    const at = p => shift(origin, basis, p);
+    const winding = [];
+    for (let j = 0; j < 5; j++) {
+      const w = (generator ? 47 : 58) - j * 2.2, z = 35 - j * 2.2;
+      winding.push([-w + 5, 0, z], [-w, 0, z - 5], [-w, 0, -z + 5], [-w + 5, 0, -z],
+        [w - 5, 0, -z], [w, 0, -z + 5], [w, 0, z - 5], [w - 5, 0, z]);
+    }
+    bench.tether(winding.map(at), 2.7, copper);
+    bench.ball(at([(generator ? 47 : 58), 0, 29]), 8, gold);
+    for (const [sign, terminal] of [[-1, winding[0]], [1, winding.at(-1)]]) {
+      const z = generator ? 48 + sign * 7 : 52;
+      bench.tether([at(terminal), at([sign * 9, 0, z - 6]), at([sign * 11, 0, z])], 3, enamel);
+    }
+    if (generator) {
+      for (const z of [41, 55]) bench.ring([x, y, z], 25, 30, brass, faceAxis);
+    } else {
+      for (const side of [0, Math.PI]) {
+        arcOnShaft(bench, [x, y, 52], 12, angle + side + .13, angle + side + Math.PI - .13, 6, copper);
+      }
+    }
+    for (const side of [-1, 1]) {
+      const z = generator ? 48 + side * 7 : 52;
+      bench.box([x + side * 19, y, z], [15, 10, 8], rubber);
+      bench.box([x + side * 26, y, z], [8, 13, 10], brass);
+      bench.tether([[x + side * 27, y, z], [x + side * 41, y - 18, z],
+        [x + side * 44, 34, z], [x + side * 80, 26, 58]], 3.6, side < 0 ? magnetRed : magnetBlue);
+      bench.disk([x + side * 80, 25, 58], 13, 9, aluminum);
+    }
+    if (generator) {
+      const end = at([27, 0, axleEnd]);
+      bench.rod([x, y, axleEnd], end, 8, steel);
+      bench.rod(end, [end[0], end[1], end[2] + 18], 10, rubber);
+    } else {
+      bench.disk([x, y, axleEnd], 19, 10, aluminum, faceAxis);
+    }
+  }
+
+  function motor(bench, { t, reversed, direction }) {
+    const angle = Math.PI / 2 - .34 - direction * t * TAU * 1.35;
+    rotaryRig(bench, { x: -107, y: 124, angle, reversed, generator: false });
+    const start = reversed ? 388 : 184, end = reversed ? 184 : 388;
+    bench.line(start, 50, end, 50, palette.cyan);
+    bench.line(end, 50, end + (reversed ? 8 : -8), 45, palette.cyan);
+    bench.line(end, 50, end + (reversed ? 8 : -8), 55, palette.cyan);
+    bench.text(284, 34, '磁场方向', 15, palette.cyan);
+    bench.text(603, 74, '从轴端观察', 22);
+    bench.text(603, 117, '跟踪金色标记判断转向', 17, palette.gold);
+    bench.text(603, 162, '铜线圈 · 电刷 · 换向器', 16, palette.axis);
+    const [cx, cy] = screen([-107, 124, 54]);
+    bench.line(cx + 29, cy + 39, cx + 110, cy + 65, palette.axis);
+    bench.text(cx + 114, cy + 71, '换向器', 15, palette.text, 'start');
+  }
+
+  function generator(bench, { t, speed }) {
+    const angle = Math.PI / 2 - t * TAU * speed;
+    rotaryRig(bench, { x: -171, y: 125, angle, reversed: false, generator: true });
+    const left = 476, width = 245, mid = 141, units = 23;
+    bench.labels.push('<rect x="429" y="48" width="309" height="197" rx="13" fill="#0b2331" stroke="#3b5f6d"/>');
+    for (let j = -3; j <= 3; j++) {
+      const y = mid - j * units;
+      bench.line(left, y, left + width, y, j === 0 ? palette.axis : '#345363');
+      bench.text(left - 13, y + 4, j, 12, palette.axis, 'end');
+    }
+    for (const time of [0, .5, 1]) {
+      const x = left + time * width;
+      bench.line(x, mid - 69, x, mid + 69, '#345363');
+      bench.text(x, 234, time + ' s', 12, palette.axis);
+    }
+    const voltage = f => speed * Math.sin(TAU * speed * f);
+    const path = Array.from({ length: 97 }, (_, i) => {
+      const rate = t * i / 96;
+      return `${left + rate * width},${mid - units * voltage(rate)}`;
+    }).join(' ');
+    bench.labels.push(`<polyline points="${path}" fill="none" stroke="${palette.cyan}" stroke-width="2.4"/>`);
+    bench.labels.push(`<circle cx="${left + t * width}" cy="${mid - units * voltage(t)}" r="3.7" fill="${palette.gold}"/>`);
+    bench.text(585, 67, '输出电压 / V', 16);
+    bench.text(220, 46, `转子 · 每秒 ${speed} 转`, 17);
+    bench.text(220, 278, '手柄带动线圈 · 滑环接入测量回路', 14, palette.axis);
+  }
+
+  const scenes = { cart, kinetic, lever, pulley, engine, motor, generator };
 
   function mount(stage, kind, fallback) {
     const canvas = document.createElement('canvas');
