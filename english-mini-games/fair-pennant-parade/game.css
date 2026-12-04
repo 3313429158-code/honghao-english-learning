@@ -30,3 +30,5 @@ body[data-mode=pennant]{--paper:#f8e8c6;--shell:#fff5d9;--ink:#343325;--accent:#
 @keyframes flap{0%,100%{transform:skewY(0)}35%{transform:skewY(18deg)}70%{transform:skewY(-12deg)}}
 @media(max-width:760px){[data-mode=pennant] .workspace{grid-template-columns:1fr}[data-mode=pennant] .hero{min-height:149px}.fair-board{padding:8px}}
 @media(max-width:365px){.pennant-palette{grid-template-columns:repeat(3,minmax(0,1fr));}.fair-stalls .market-stall{min-height:89px;}}
+.flagpole .little-flag{display:inline-flex;align-items:center;padding-inline-start:3px;color:#fff;font-size:.7rem;font-weight:750;line-height:1}
+.flagpole .little-flag[data-color=gold]{color:#2e2515}

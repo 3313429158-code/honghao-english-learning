@@ -1,7 +1,9 @@
 import {node as h,button,english as en} from '../forward-32-41-runtime/player.js';
 import {colors} from './game.js';
 
-const flag=(color)=>h('span',{class:'little-flag','data-color':color||'empty','aria-hidden':'true'});
+const flag=(color,label)=>h('span',{
+  class:'little-flag','data-color':color||'empty','aria-hidden':'true'
+},label);
 const supplies=[...colors,{id:'remove',en:'',cn:'收旗'}];
 
 export default {
@@ -18,12 +20,15 @@ export default {
     const palette=h('div',{class:'pennant-palette',role:'group','aria-label':'旗色工具'},supplies.map(({id,cn,en:english},i)=>button([
       flag(id),h('strong',{},cn),english?en(english):null
     ],()=>ctx.change(s=>{s.selected=i;}),{'class':'supplier','data-focus':'supply'+i,'aria-pressed':d.selected===i?'true':'false'})));
-    const stalls=h('div',{class:'fair-stalls',role:'group','aria-label':'庙会摊位'},t.stalls.map(([name,cn],i)=>button([
-      h('span',{class:'flagpole'},flag(d.flags[i])),h('strong',{},cn),en(name+' stall')
-    ],()=>ctx.change(s=>{
-      const choice=supplies[s.selected]?.id;
-      if(choice)s.flags[i]=choice==='remove'?null:choice;
-    }),{class:'market-stall','data-focus':'stall'+i,'aria-label':cn+' '+(d.flags[i]||'无旗'),disabled:d.selected===null})));
+    const stalls=h('div',{class:'fair-stalls',role:'group','aria-label':'庙会摊位'},t.stalls.map(([name,cn],i)=>{
+      const color=colors.find(item=>item.id===d.flags[i]);
+      return button([
+        h('span',{class:'flagpole'},flag(color?.id,color?.cn.slice(-1))),h('strong',{},cn),en(name+' stall')
+      ],()=>ctx.change(s=>{
+        const choice=supplies[s.selected]?.id;
+        if(choice)s.flags[i]=choice==='remove'?null:choice;
+      }),{class:'market-stall','data-focus':'stall'+i,'aria-label':cn+'，'+(color?color.cn+'旗':'无旗'),disabled:d.selected===null});
+    }));
     const counts=h('div',{class:'pennant-counts'},colors.map(color=>
       h('span',{},flag(color.id),color.cn+' '+d.flags.filter(value=>value===color.id).length)));
     return h('div',{class:'fair-board'},

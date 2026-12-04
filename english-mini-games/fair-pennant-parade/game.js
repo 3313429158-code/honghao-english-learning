@@ -9,17 +9,17 @@ const markets = [
   [['Soup','汤摊'],['Wool','毛线摊'],['Pear','梨子摊'],['Puppet','木偶摊'],['Seed','种子摊'],['Bun','包子摊']]
 ];
 const all = 'Give every stall a flag.';
+const flagPhrase = color => (color === 'indigo' ? 'an ' : 'a ') + color + ' flag';
 const flagCount = (flags,color)=>flags.filter(flag=>flag===color).length;
 const allFlags = flags=>flags.every(Boolean);
 const only = (flags,...palette)=>flags.every(flag=>!flag||palette.includes(flag));
 const rule=(english,hint,passes)=>({english,hint,passes});
 const named=name=>'the '+name.toLowerCase()+' stall';
-const cap=sentence=>sentence.charAt(0).toUpperCase()+sentence.slice(1);
 const numeral={1:'one',2:'two',3:'three',4:'four'};
 const allRule = () => rule(all,'每个摊位都得挂旗，检查有没有空摊位。',allFlags);
 const exact=(color,n)=>rule('Use exactly '+numeral[n]+' '+color+' '+(n===1?'flag.':'flags.'),
   'exactly '+numeral[n]+' 是恰好 '+n+' 面。检查 '+color+' 旗的数量。',flags=>flagCount(flags,color)===n);
-const least=(color,n)=>rule('Use at least '+numeral[n]+' '+color+' flags.',
+const least=(color,n)=>rule('Use at least '+numeral[n]+' '+color+' '+(n===1?'flag.':'flags.'),
   'at least '+numeral[n]+' 是至少 '+n+' 面。检查 '+color+' 旗的数量。',flags=>flagCount(flags,color)>=n);
 const most=(color,n)=>rule('Use at most '+numeral[n]+' '+color+' '+(n===1?'flag.':'flags.'),
   'at most '+numeral[n]+' 是至多 '+n+' 面。检查 '+color+' 旗的数量。',flags=>flagCount(flags,color)<=n);
@@ -28,11 +28,11 @@ const onlyRule=(a,b)=>rule('The only colors you may use are '+a+' and '+b+'.',
 const no=color=>rule('Use no '+color+' flags.','no '+color+' flags 表示一面 '+color+' 旗也不能挂。',flags=>flagCount(flags,color)===0);
 const leave=(names,index)=>rule('Give every stall except '+named(names[index])+' a flag. Leave that stall without a flag.',
   'except 把 '+names[index]+' 摊排除在外。这个摊位留空，其他摊位都挂旗。',flags=>flags.every((flag,i)=>i===index?!flag:Boolean(flag)));
-const fixed=(names,index,color)=>rule('Give '+named(names[index])+' a '+color+' flag.',
+const fixed=(names,index,color)=>rule('Give '+named(names[index])+' '+flagPhrase(color)+'.',
   '核对摊名和颜色。'+names[index]+' 摊需要 '+color+' 旗。',flags=>flags[index]===color);
-const mustDiffer=(names,i,j)=>rule(cap(named(names[i]))+' and '+named(names[j])+' must have different colors.',
+const mustDiffer=(names,i,j)=>rule('The flags at '+named(names[i])+' and '+named(names[j])+' must be different colors.',
   'different colors 表示这两个摊位的旗色要不同。',flags=>Boolean(flags[i]&&flags[j]&&flags[i]!==flags[j]));
-const either=(names,i,j,color)=>rule('Give a '+color+' flag to either '+named(names[i])+' or '+named(names[j])+', but not both.',
+const either=(names,i,j,color)=>rule('Give '+flagPhrase(color)+' to either '+named(names[i])+' or '+named(names[j])+', but not both.',
   'either…or… but not both 表示点名的两个摊位中，恰好一个挂这种旗。',flags=>(flags[i]===color)!==(flags[j]===color));
 
 const cases=[
@@ -57,7 +57,7 @@ const cases=[
 export default {
   no:47,mode:'pennant',title:'庙会挂旗令',style:'民俗装饰漫画',
   skill:'英语数量限定词 · 读告示布置六个摊位',
-  help:'选一面旗，再点摊位挂上。可以改颜色或收起旗子。满足告示上的每条条件，就能开场。',
+  help:'先选旗色，再点摊位挂旗。同一种旗色可以用多次。可以改颜色或收起旗子。满足告示上的每条条件，就能开场。',
   pairs:cases,
   make(build,variant,id){
     const stalls=markets[variant];
