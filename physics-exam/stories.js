@@ -454,12 +454,12 @@ export function reading(parent,id){
     }else{
       const cx=360,cy=167,second=a%60,minute=Math.floor(a/60);
       dot(c,cx,cy,133,"#eeefe5");
-      for(let i=0;i<60;i++){
-        const a=i*Math.PI/30;
-        line(c,cx+117*Math.sin(a),cy-117*Math.cos(a),cx+(i%5===0?104:110)*Math.sin(a),cy-(i%5===0?104:110)*Math.cos(a),C.ink,1.4);
-        if(i%5===0)text(c,i,cx+89*Math.sin(a),cy-89*Math.cos(a)+5,C.ink,13);
+      for(let i=0;i<300;i++){
+        const a=i*Math.PI/150,r=i%25===0?105:i%5===0?110:114;
+        line(c,cx+119*Math.sin(a),cy-119*Math.cos(a),cx+r*Math.sin(a),cy-r*Math.cos(a),C.ink,i%5===0?1.4:.7);
+        if(i%25===0)text(c,i/5,cx+89*Math.sin(a),cy-89*Math.cos(a)+5,C.ink,13);
       }
-      const theta=second*Math.PI/30,angle=minute*Math.PI/5;
+      const theta=second*Math.PI/30,angle=(minute+second/60)*Math.PI/5;
       dot(c,cx,cy-48,29,"#ceddd3");
       for(let i=0;i<10;i++){
         const aa=i*Math.PI/5;

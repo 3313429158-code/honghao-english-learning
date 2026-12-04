@@ -75,11 +75,12 @@ export function thermal(parent,id){
   if(id===7){phase(parent);return;}
   const p=station(parent,"水沸腾手描图","调好温度计，按半分钟取样。读出示数后在坐标纸上点出数据，再判断哪一段是平台。");
   const vessel=figure("烧杯和温度计",740,303),chart=figure("手工描点的水温与时间坐标纸",740,304);
-  const pressure=select("气压",[["100","标准大气压"],["98","略低于标准大气压（示例）"]],"100",reset);
+  const pressure=select("气压",[["100","标准大气压"],["99","略低气压（示例一）"],["98","略低于标准大气压（示例）"]],"100",reset);
   const power=select("加热功率",[["2","较低"],["4","较高"]],"2",reset);
   const probe=range("玻璃泡位置",0,10,1,1,render," 格");
   const sample=numberField("读温度计 / ℃",85,105,1,"");
-  const pointT=numberField("描点时间 / min",0,5,.5,""),pointC=numberField("描点温度 / ℃",85,105,1,"");
+  const lastMinute=7;
+  const pointT=numberField("描点时间 / min",0,lastMinute,.5,""),pointC=numberField("描点温度 / ℃",85,105,1,"");
   const light=action("观察下一次读数",tick,"primary");
   const record=action("记录温度",capture),add=action("添加坐标点",()=>mark(pointT.input.valueAsNumber,pointC.input.valueAsNumber));
   const log=table(["时间 / min","我读出的温度 / ℃"]);
@@ -108,7 +109,7 @@ export function thermal(parent,id){
   function tick(){
     if(!goodProbe()){p.status.textContent="先让玻璃泡完全浸没，同时避开杯底。";return;}
     if(!readAt){p.status.textContent="先记录当前时刻 "+minute+" min 的示数。";return;}
-    if(minute>=5){p.status.textContent="已取样到 5 min。补齐坐标点并观察首次进入平台的时刻。";return;}
+    if(minute>=lastMinute){p.status.textContent="已取样到 "+lastMinute+" min。比较平台上连续的读数，补齐坐标点。";return;}
     minute+=.5;readAt=false;sample.input.value="";render();
     p.status.textContent="当前时间 "+minute+" min。";
   }
@@ -136,9 +137,12 @@ export function thermal(parent,id){
     line(c,101,95,101,265,C.white,2);line(c,101,265,365,265,C.white,2);line(c,365,265,365,95,C.white,2);line(c,102,146,363,146,C.cyan,3);
     const bottom=118+probe.input.valueAsNumber*15;
     line(c,230,43,230,bottom,C.white,8);dot(c,230,bottom,11,C.coral);
-    for(let j=0;j<(actual()===Number(pressure.input.value)?17:3);j++){
+    const boiling=actual()===Number(pressure.input.value);
+    for(let j=0;j<(boiling?17:5);j++){
       const x=118+(j*79)%234,y=245-(j*31+minute*34)%97;
-      c.beginPath();c.arc(x,y,3+j%4,0,Math.PI*2);c.strokeStyle=C.muted;c.stroke();
+      const rise=(245-y)/97;
+      if(!boiling&&rise>.72)continue;
+      c.beginPath();c.arc(x,y,boiling?2+rise*7:6-rise*7,0,Math.PI*2);c.strokeStyle=C.muted;c.stroke();
     }
     c.fillStyle="#d87d3d";c.fillRect(143,272,178,9);
     text(c,"计时 "+minute+" min",231,56,C.gold,20);
@@ -152,7 +156,7 @@ export function thermal(parent,id){
       if(i%5===0)text(c,i,608,Y(i)+6,C.white,16);
     }
     text(c,"℃",644,51,C.muted,16);
-    axes=plot(chart,{xmax:5,ymin:85,ymax:105,xstep:1,ystep:5,xLabel:"时间 / min",yLabel:"温度 / ℃"},[{points,color:C.gold}]);
+    axes=plot(chart,{xmax:lastMinute,ymin:85,ymax:105,xstep:1,ystep:5,xLabel:"时间 / min",yLabel:"温度 / ℃"},[{points,color:C.gold}]);
   }
 }
 

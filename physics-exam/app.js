@@ -1,9 +1,12 @@
-import {experiments} from "./manifest.js";
+import {experiments} from "./manifest.js?v=3";
 import {node,action,save,recall} from "./ui.js";
-import {questions,measurements} from "./questions.js";
-import {electric,house} from "./electric.js";
-import {pressure,thermal,lever,density,force} from "./mechanics.js";
-import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js";
+import {questions,measurements} from "./questions.js?v=3";
+import {electric,house} from "./electric.js?v=3";
+import {pressure,thermal,lever,density,force} from "./mechanics.js?v=3";
+import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=3";
+import {timing,resistanceMotion,equilibrium,frictionCases,rampEfficiency,streamSlope} from "./motion-labs.js";
+import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,overflow,hydrometer,heatCompare,boilingReview} from "./matter-labs.js";
+import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
 
 const units = {
   electric:["电学接线与排故","自己连导线、选量程、判滑片方向，再用两表读数找故障。",61,electric],
@@ -12,7 +15,8 @@ const units = {
   lever:["杠杆调平与力臂","先空载调平，再挂钩码或用斜拉的测力计找平衡。",37,lever],
   density:["天平、排水与误差","实际读数，分段排水并判断带水、砝码磨损的后果。",19,density],
   optics:["成像、反射与作图","独立调光具座、标记镜后像点，或在图上画反射光。",14,optics],
-  force:["控制变量与浮力","纠正不公平的对照，区分浸入过程与完全浸没之后。",28,force],
+  force:["运动、控制变量与浮力","比较运动记录、发现不公平的对照，再用数据写结论。",24,force],
+  machines:["斜面机械效率","换坡度和表面，读拉力，分别计算有用功和总功。",41,rampEfficiency],
   house:["家庭电路图","在模拟图上处理三孔插座、地线和串联开关。",72,house],
   reading:["仪表读数","练非零起点、负温、机械电能表和分段时间。",1,reading],
   magnetic:["磁场方向与感应","用磁针判方向，比较切割和沿磁感线运动。",81,magnetic],
@@ -20,6 +24,14 @@ const units = {
   pinhole:["光的直线传播与小孔成像","改变物距、屏距和孔径，看不同位置的光线如何落到屏上。",93,pinhole],
   flow:["流体压强与流速","用透明管比较宽、窄段的流速和测压管水柱。",94,flow],
 };
+const primary = {22:resistanceMotion,23:equilibrium,29:overflow,31:hydrometer,42:heatCompare};
+const extra = {
+  3:[timing],8:[boilingReview],16:[balanceWorkflow],18:[balanceWorkflow],19:[densityAlternatives],24:[frictionCases],
+  26:[differentialPressure],28:[buoyantPairs],29:[force],42:[thermal],60:[rheostatChoice,contactFault],
+  61:[circuitPlot,contactFault],62:[resistanceRange],63:[singleMeter,resistorRecords],
+  64:[rheostatChoice],68:[rheostatChoice],94:[streamSlope],
+};
+const priority = [3,8,16,18,19,22,23,24,26,28,29,31,41,42,60,61,62,63,64,68,94];
 const root=document.querySelector("#root");
 const params=new URLSearchParams(location.search);
 const byPath=new Map(Object.entries(experiments).filter(([,e])=>e[1]).map(([n,e])=>[e[1],Number(n)]));
@@ -35,6 +47,10 @@ function title(eyebrow,heading,description){
 function overview(){
   document.title="深圳中考物理实验 · 专项训练";
   title("2022—2026 深圳题型对照","中考实验专项","按考点选实验。先独立操作，提交后再看证据和结论。");
+  const next=node("details","panel"),quick=node("div","open-list");
+  next.append(node("summary","","模拟卷重点练习（"+priority.length+" 项）"),quick);
+  priority.forEach(id=>quick.append(link(formatId(id)+"　"+experiments[id][0],url(id,"practice"),"")));
+  root.append(next);
   const grid=node("div","unit-grid");
   for(const [key,[name,description,id]] of Object.entries(units)){
     const card=node("article","unit-card");
@@ -74,6 +90,7 @@ function taskBank(id,key,parent){
   const task=measurements[id]||questions[key];
   if(!task)return;
   const p=node("section","panel");
+  p.id="exam-answers";
   const form=node("form","quiz-list");
   const result=node("p","notice");result.setAttribute("role","status");
   const widgets=[];
@@ -182,7 +199,21 @@ function lesson(id,mode){
     nav.append(demo,exam);root.append(nav);
   }
   if(practice&&unit){
-    unit[3](root,id);
+    const supplements=extra[id]||[];
+    if(supplements.length){
+      const jumps=node("nav","tabs");
+      jumps.setAttribute("aria-label","练习导航");
+      jumps.append(link("跳到模拟卷变式","#mock-practice"),
+        link("跳到独立作答","#exam-answers"));
+      root.append(jumps);
+    }
+    (primary[id]||unit[3])(root,id);
+    if(supplements.length){
+      const group=node("div","supplemental");
+      group.id="mock-practice";
+      supplements.forEach(render=>render(group,id));
+      root.append(group);
+    }
     taskBank(id,key,root);
   }else if(file)guided(id,file);
   if(unit){

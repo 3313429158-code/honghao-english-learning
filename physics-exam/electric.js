@@ -54,7 +54,7 @@ export function electric(parent,id) {
   if([51,54,55,57,58].includes(id)){network(parent,id);return;}
   const variable=id===62;
   const lamp=id===50||id===64||id===68;
-  const source=variable?6:3;
+  const source=variable||id===68?6:3;
   const exercise=station(parent,"实物接线台","点两个接线柱接一根导线。在下方可删除错线。确认线路后选择量程，把滑片移到接入阻值最大的位置再试触。");
   const {box,controls,tools,status}=exercise;
   const [wireList,meters]=[node("div","wires"),node("div","meters")];
@@ -216,6 +216,7 @@ export function electric(parent,id) {
     state.records.push([condition,recordV,recordA,Number(result.toFixed(3))]);
     steps.set(state.records);
     status.textContent="已记录 "+state.records.length+" 组。"+(state.records.length>=2?"用表中的读数支持你的结论。":"再改一个条件，记录下一组。");
+    if(id===68&&Math.abs(v-3.8)<.07)status.textContent+=" 这是接近 3.8 V 额定电压的一组。";
     paint();
   }
   function paint(){
@@ -247,7 +248,7 @@ export function electric(parent,id) {
       dot(c,482,108,42,glow);
     }
     drawDevice(c,lamp?"灯":"R","rect",482,108);
-    text(c,lamp?"小灯泡":(variable?resistor.input.value:"10")+" Ω",482,154,C.muted,15);
+    text(c,lamp?(id===68?"3.8 V 小灯泡":"小灯泡"):(variable?resistor.input.value:"10")+" Ω",482,154,C.muted,15);
     line(c,430,253,536,253,C.white,2);drawDevice(c,"V","circle",483,253);
     c.fillStyle="#3c5367";c.fillRect(579,212,118,14);
     line(c,579,219,697,219,C.white,1.5);
