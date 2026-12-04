@@ -3,8 +3,7 @@ import {node,action,select,range,numberField,station,figure,colors as C,line,tex
 
 export function optics(parent,id){
   if(id===9){reflection(parent);return;}
-  if(id===10){mirror(parent);return;}
-  lens(parent);
+  mirror(parent);
 }
 function reflection(parent){
   const p=station(parent,"光的反射作图","在图上选法线点和反射光线上一点，再核对三线的位置与角度。也可在下方填写反射角作图。");
@@ -122,138 +121,6 @@ function mirror(parent){
     }
     if(marked!==null){const a=O-10*marked,b=O+10*marked;line(c,a,247,b,247,"#386474",2,[5,4]);dot(c,a,247,5,C.ink);dot(c,b,247,5,C.ink);text(c,"O",370,267,C.ink,15);}
     text(c,"烛光在玻璃板前反射；虚像位置用虚线表示",370,304,C.muted,15);
-  }
-}
-
-function lens(parent){
-  const p=station(parent,"凸透镜独立操作台","先用平行光找到焦点，再切换发光物体。调整三器材同高，移动光屏，自己判读清晰像。");
-  const fig=figure("光具座上的发光物、凸透镜、屏幕与刻度",760,338);
-  const stage=select("任务阶段",[["focus","平行光找焦距"],["image","物距与成像"]],"focus",draw);
-  const u=range("物距 u",4,30,.5,17,draw," cm");
-  const screen=range("屏到透镜",4,38,.5,19,draw," cm");
-  const size=range("发光物大小",2,6,1,4,draw," 格");
-  const height=range("发光物中心高度",0,10,.5,5,draw," cm");
-  const heightScreen=range("光屏中心高度",0,10,.5,3,draw," cm");
-  const predictor=select("我的预测",[["","请选择"],["small","倒立缩小实像"],["equal","倒立等大实像"],["large","倒立放大实像"],["parallel","出射光平行，有限处无像"],["virtual","正立放大虚像"]],"",()=>{});
-  const focal=select("更换凸透镜",[[8,"透镜 A"],[10,"透镜 B"],[12,"透镜 C"]],10,resetFocal);
-  let unlocked=false,showGuide=false,removed=false,rows=[];
-  const lamp=action("移走光屏观察",()=>{
-    removed=!removed;lamp.textContent=removed?"放回光屏":"移走光屏观察";draw();
-  });
-  const axes=action("核对后显示参考光路",()=>{
-    if(!unlocked){p.status.textContent="先找到焦点并记录焦距。";return;}
-    showGuide=!showGuide;draw();
-  });
-  const records=table(["f / cm","u / cm","v / cm","观察与判断"]);
-  p.controls.append(focal.wrap,stage.wrap,u.wrap,screen.wrap,size.wrap,height.wrap,heightScreen.wrap,predictor.wrap);
-  p.box.append(fig.wrap,records.wrap);
-  p.tools.append(action("记录本次观察",record,"primary"),lamp,axes);
-  p.finish();draw();
-  function resetFocal(){
-    unlocked=false;showGuide=false;removed=false;
-    lamp.textContent="移走光屏观察";
-    stage.input.value="focus";predictor.input.value="";
-    p.status.textContent="已更换透镜，先移动光屏重新测定焦距。";
-    draw();
-  }
-  function result(){
-    const distance=u.input.valueAsNumber,originalF=Number(focal.input.value);
-    if(distance===originalF)return {kind:"parallel",distance,v:Infinity,m:0,title:"有限处无像"};
-    const v=originalF*distance/(distance-originalF),m=-v/distance;
-    const kind=v<0?"virtual":Math.abs(m)===1?"equal":Math.abs(m)>1?"large":"small";
-    return {kind,distance,v,m,title:{"virtual":"正立放大虚像","equal":"倒立等大实像","large":"倒立放大实像","small":"倒立缩小实像"}[kind]};
-  }
-  function record(){
-    const fMode=stage.input.value==="focus",originalF=Number(focal.input.value);
-    if(fMode){
-      if(removed||Math.abs(screen.input.valueAsNumber-originalF)>.55){
-        p.status.textContent="移动光屏，找平行光会聚的最小光斑，再记录焦距。";return;
-      }
-      unlocked=true;stage.input.value="image";draw();
-      p.status.textContent="焦点观察完成，记录 f＝"+originalF+" cm。现在选择物距并先作预测。";return;
-    }
-    if(!unlocked){p.status.textContent="先用平行光确定焦距。";return;}
-    if(height.input.valueAsNumber!==5||heightScreen.input.valueAsNumber!==5){
-      p.status.textContent="发光物、镜心和光屏中心高度还未对齐。";return;
-    }
-    if(!predictor.input.value){p.status.textContent="先填你预计的像的性质。";return;}
-    const {kind,distance,v,title}=result();
-    if(kind!==predictor.input.value){
-      p.status.textContent="预测与观察不符。用已测焦距比较物距，再检查屏与透镜的位置。";return;
-    }
-    if(v>0&&Number.isFinite(v)&&(removed||Math.abs(v-screen.input.valueAsNumber)>1)){
-      if(v>38){p.status.textContent="这一档像距超出光具座，稍增物距再观察这一类实像。";return;}
-      p.status.textContent="继续移动白屏，让像达到清晰，再记录屏离透镜的距离。";return;
-    }
-    if(kind==="virtual"&&!removed){p.status.textContent="先检验屏上无法承接，再撤屏从镜的另一侧观察。";return;}
-    const row=[originalF,distance,Number.isFinite(v)?+Math.abs(v).toFixed(1):"—",title];
-    if(!rows.some(x=>x[0]===originalF&&x[1]===distance))rows.push(row);
-    records.set(rows);predictor.input.value="";
-    p.status.textContent="记录完成。当前透镜已观察 "+new Set(rows.filter(r=>r[0]===originalF).map(r=>r[3])).size+" / 5 种物距情形。";
-  }
-  function objectArrow(c,x,y,size,color){
-    arrow(c,x,y,x,y-size,color,Math.abs(size)>20?4:2);
-    text(c,"F",x+12,y-size*.65,color,16,"left");
-  }
-  function draw(){
-    const fMode=stage.input.value==="focus",originalF=Number(focal.input.value);
-    const objectSize=size.input.valueAsNumber*10;
-    u.wrap.hidden=fMode;size.wrap.hidden=fMode;predictor.wrap.hidden=fMode;height.wrap.hidden=fMode;heightScreen.wrap.hidden=fMode;
-    fig.clear();const c=fig.picture,X=361,base=183,unit=8;
-    const {v,m,distance,kind}=result();
-    const sx=X+screen.input.valueAsNumber*unit;
-    const hx=base+(5-height.input.valueAsNumber)*11;
-    const sy=base+(5-heightScreen.input.valueAsNumber)*11;
-    line(c,31,base,729,base,C.muted,1,[7,5]);
-    line(c,34,302,724,302,C.muted,2);
-    for(let i=-40;i<=40;i+=5){
-      const x=X+i*unit;
-      line(c,x,302,x,291,C.white,1);
-      text(c,i===0?"O":Math.abs(i),x,328,C.muted,14);
-    }
-    c.beginPath();c.ellipse(X,base,13,72,0,0,Math.PI*2);c.fillStyle="#5cbacb88";c.fill();c.strokeStyle=C.cyan;c.stroke();
-    line(c,X,253,X,302,C.muted,2);
-    if(!removed){c.fillStyle="#dae0d6";c.fillRect(sx-7,sy-65,14,130);line(c,sx,sy+65,sx,302,C.muted,2);text(c,"白屏",sx,90,C.white,15);}
-    if(fMode){
-      for(const y of [-49,-24,24,49]){
-        arrow(c,84,base+y,X,base+y,C.gold);
-        const end=base+y*(1-(sx-X)/(originalF*unit));
-        if(!removed)line(c,X,base+y,sx,end,C.gold,2);
-        if(!removed)dot(c,sx,end,2.8,C.gold);
-      }
-      if(!removed&&Math.abs(screen.input.valueAsNumber-originalF)<.6)dot(c,sx,base,5,C.gold);
-      text(c,"平行光源",85,101,C.gold,16);
-      return;
-    }
-    const ox=X-distance*unit;
-    objectArrow(c,ox,hx,objectSize,C.gold);
-    line(c,ox,hx,ox,302,C.muted,2);
-    if(unlocked&&showGuide){
-      for(const mult of [-2,-1,1,2]){
-        dot(c,X+mult*unit*originalF,base,4,C.cyan);
-        text(c,Math.abs(mult)===1?"F":"2F",X+mult*unit*originalF,base+22,C.cyan,15);
-      }
-      const top=hx-objectSize;
-      line(c,ox,top,X,top,C.gold,1.6);
-      const imageX=Number.isFinite(v)?X+v*unit:727,imageY=Number.isFinite(v)?base+(top-base)*m:base;
-      line(c,X,top,X+2*unit*originalF,2*base-top,C.gold,1.6);
-      if(v>0&&Number.isFinite(v)&&imageX<=729)line(c,ox,top,imageX,imageY,C.cyan,1.6);
-      if(v<0){line(c,X,top,imageX,imageY,C.cyan,1.3,[6,5]);line(c,ox,top,X,base,C.cyan,1.6);}
-    }
-    if(kind==="virtual"&&removed&&unlocked){
-      const ix=X+v*unit;
-      if(ix>28)objectArrow(c,ix,base,Math.min(83,m*objectSize),C.coral);
-      else text(c,"虚像在物体侧，模拟像距超出当前光具座",360,54,C.coral,16);
-    }
-    if(v>0&&Number.isFinite(v)&&!removed){
-      const delta=Math.abs(screen.input.valueAsNumber-v),iy=base+(hx-base)*m;
-      const aligned=Math.abs(iy-sy)<30;
-      if(delta<2.5&&aligned){
-        c.save();if(delta>1)c.globalAlpha=.35;
-        objectArrow(c,sx,iy,Math.max(-78,Math.min(78,objectSize*m)),"#263d49");
-        c.restore();
-      }
-    }
   }
 }
 

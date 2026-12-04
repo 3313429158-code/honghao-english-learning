@@ -27,6 +27,7 @@ h1{font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.03;letter-spacing:-.055em;ma
 .screen{width:100%;aspect-ratio:2.25;position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);border-bottom:1px solid #19374b}
 .film-still,.cover-video{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .film-still{background-image:url("physics-cover-stills.webp");background-size:700% 1300%;background-position:calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12);background-repeat:no-repeat}
+.lens-film-still{background-image:url("physics-exam/lens-cover.webp?v=5"),url("physics-cover-stills.webp");background-size:100% 100%,700% 1300%;background-position:center,calc(var(--col) * 100% / 6) calc(var(--row) * 100% / 12)}
 .cover-video{border:0;opacity:0;object-fit:fill}.cover-video.ready{opacity:1}
 .caption{padding:11px 13px 14px;flex:1;display:flex;flex-direction:column;gap:6px}
 .meta{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:650;color:var(--blue);min-height:23px}.number{padding:2px 6px;font-size:.83rem;letter-spacing:.04em;line-height:1.2;background:#dcebf1;border-radius:3px;color:#1e5371;font-variant-numeric:tabular-nums}
@@ -161,9 +162,9 @@ h3{font-size:clamp(.96rem,1.26vw,1.16rem);line-height:1.38;margin:0;overflow-wra
 </a></article>
 <article class="cell" data-chapter="5" data-original="08" data-topic="凸透镜成像的规律">
 <a class="experiment" id="lab-14" href="physics-exam/?id=14&amp;mode=demo">
-  <div class="screen" style="--col:6;--row:1" aria-hidden="true"><span class="film-still"></span></div>
+  <div class="screen" style="--col:6;--row:1" aria-hidden="true"><span class="film-still lens-film-still"></span></div>
   <div class="caption"><div class="meta"><span class="number">14</span><span>5.3 · 透镜及其应用</span></div>
-  <h3>探究凸透镜成像的规律</h3><p>多条光线会聚，在白屏上形成倒像</p></div>
+  <h3>探究凸透镜成像的规律</h3><p>移动光屏找清晰像，比较三组记录</p></div>
 </a></article>
 <article class="cell" data-chapter="5" data-original="89" data-topic="眼睛和眼镜">
 <a class="experiment" id="lab-15" href="physics-exam/?id=15&amp;mode=demo">
@@ -754,6 +755,14 @@ function startScreen(screen) {
     if (active.get(screen) === session) stopScreen(screen);
   },{once:true});
 
+  if(number===14){
+    video.src="physics-exam/lens-cover.mp4?v=5";
+    screen.append(video);
+    video.play().catch(() => {
+      if(active.get(screen)===session)stopScreen(screen);
+    });
+    return;
+  }
   loadPreviewPack(pack).then(bytes => {
     if (active.get(screen) !== session) return;
     if (end > bytes.byteLength) throw Error('封面动画资源不完整');

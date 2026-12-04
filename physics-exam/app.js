@@ -3,7 +3,7 @@ import {node,action,save,recall} from "./ui.js";
 import {questions,measurements} from "./questions.js?v=3";
 import {electric,house} from "./electric.js?v=4";
 import {pressure,thermal,lever,density,force} from "./mechanics.js?v=4";
-import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=4";
+import {optics,sound,pinhole,flow,reading,magnetic} from "./stories.js?v=5";
 import {timing,resistanceMotion,equilibrium,frictionCases,rampEfficiency,streamSlope} from "./motion-labs.js?v=4";
 import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,overflow,hydrometer,heatCompare,boilingReview} from "./matter-labs.js";
 import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
@@ -194,13 +194,21 @@ function guided(id, file){
   });
   root.append(frame);
 }
-function lesson(id,mode){
+async function lesson(id,mode){
   const [name,file,section,key]=experiments[id];
   const unit=units[key];
   const model=variableModels[id];
   const comparing=mode==="variables"&&model;
   const practice=!comparing&&(mode==="practice"||!file);
   document.title=name+" · 物理实验室";
+  if(id===14){
+    const stylesheet=node("link");
+    stylesheet.rel="stylesheet";stylesheet.href="lens.css?v=5";document.head.append(stylesheet);
+    const {renderLensLesson}=await import("./lens-lesson.js?v=5");
+    renderLensLesson(root,practice);
+    if(practice)taskBank(id,key,root);
+    return;
+  }
   title("实验 "+formatId(id)+" · 课本 "+section,name,practice&&unit?unit[1]:"");
   if(file&&(unit||model)){
     const nav=node("nav","tabs");
