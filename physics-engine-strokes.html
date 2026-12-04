@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>观察四冲程汽油机</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
+textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><main><small>宏浩的物理实验室　·　实验 37　·　九年级 · 内能的利用</small><h1>观察四冲程汽油机</h1><p>选择一个冲程，转动曲轴，观察活塞方向和两个气门的开闭。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>用气门状态和活塞方向区分四个冲程。哪一程把内能转化为机械能？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-engine-efficiency.html">38 比较热机的效率</a> <a href="physics-charge-interaction.html">39 探究电荷间的相互作用</a> <a href="physics-electroscope-contact.html">40 用验电器观察接触带电</a> <a href="physics-simple-circuit.html">41 使小灯泡形成通路</a></details></main><script>
+const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
+const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
+function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
+function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
+function show(){box.innerHTML=defs+scene;scene=''}
+function control(html){$('tools').innerHTML=html}
+function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
+function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
+function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
+function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
+function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
+$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
+const key='physics-note-'+document.title;
+try{$('note').value=localStorage.getItem(key)||''}catch{}
+$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
+$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"吸气时进气门开、活塞下行；压缩时两门关闭、活塞上行；做功时两门关闭、燃气推动活塞下行；排气时排气门开、活塞上行。一个循环中曲轴转两周，做功一次。":'请先记录自己的观察。'};
+function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
+function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
+function wrong(msg){$('tip').textContent=msg}
+function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
+function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
+let phase, samples=[], anim=0, frameId=0, observed=false;
+function menu(id,title,items){return '<label>'+title+' <select id="'+id+'">'+items.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>'}
+function val(k){return +$(k).value}
+function base(){rect(40,267,700,9,'url(#steel)',3);line(40,278,740,278,'#556a7c',2)}
+function label(x,y,s){text(x,y,s,ink,16)}
+function startLab(){init();if(lab.words)$('num').inputMode='text';samples=[];observed=false;anim=0;control(lab.controls);for(const e of $('tools').querySelectorAll('select,input'))e.oninput=prepare;prepare()}
+let secondReading=false;
+function prepare(){secondReading=false;cancelAnimationFrame(frameId);observed=false;anim=0;$('num').value='';if(lab.sync)lab.sync();feedback(lab.prompt(),lab.action||'开始操作');drawScene()}
+function drawScene(){base();lab.draw(anim);show()}
+function keysLocked(on){for(const e of $('tools').querySelectorAll('select,input'))e.disabled=on}
+$('act').onclick=()=>{
+ if(phase==='done'){startLab();return}
+ if(!observed){keysLocked(true);$('act').disabled=true;const then=performance.now();function tick(now){anim=Math.min(1,(now-then)/(lab.duration?lab.duration():1250));drawScene();if(anim<1)frameId=requestAnimationFrame(tick);else{observed=true;keysLocked(false);$('act').disabled=false;if(lab.ready&&!lab.ready()){observed=false;feedback(lab.retry(),lab.action);return}feedback(lab.question(),'记录结果',lab.unit)}}frameId=requestAnimationFrame(tick);return}
+ if(lab.first&&!secondReading){
+  if(!valid(lab.first())){wrong('用物块在空气中的重力减去左侧测力计的示数。');return}
+  secondReading=true;keysLocked(true);$('num').value='';feedback('再用右侧接液后的总重减去空杯重，算出排开液体的重力。','记录并比较','N');return
+ }
+ const row=lab.row();if(!(lab.correct?lab.correct():valid(lab.answer(),lab.tolerance||.015))){wrong(lab.hint);return}
+ if(!samples.some(v=>JSON.stringify(v)===JSON.stringify(row))){samples.push(row);record(lab.head,row)}
+ const pending=lab.pending(samples);if(!pending){keysLocked(true);finish('观察记录已齐。请引用表格中的数据，写下自己的发现。')}else{keysLocked(false);prepare();wrong(pending)}
+};
+function missingPair(rows,factor,others){return !rows.some((r,i)=>rows.slice(i+1).some(s=>r[factor]!==s[factor]&&others.every(j=>r[j]===s[j])))}
+const names=['吸气','压缩','做功','排气'],kind=()=>val('kind'),down=()=>kind()%2===0;
+const lab={controls:menu('kind','起始冲程',names.map((x,i)=>[i,x]))+menu('speed','曲轴速度',[[1,'慢速'],[2,'常速']]),words:true,unit:'（上行或下行）',action:'转过半圈',duration:()=>2200/val('speed'),head:['冲程','进气门','排气门','活塞方向'],prompt:()=>'看左侧进气门、右侧排气门和活塞，比较每次半圈的变化。',question:()=>'刚才这个冲程，活塞上行还是下行？',hint:'观察活塞离气缸顶部的距离如何变化。',correct:()=>$('num').value.trim()===(down()?'下行':'上行'),row:()=>[names[kind()],kind()===0?'开':'关',kind()===3?'开':'关',down()?'下行':'上行'],pending:r=>r.length<4?'选择另一个尚未记录的冲程。':'',
+draw(t){let a=(kind()+t)*Math.PI,px=305+35*Math.sin(a),py=208-35*Math.cos(a),y=py-Math.sqrt(95**2-(px-305)**2);rect(244,32,122,y-32,['#486578','#827766','#a75f3e','#797c79'][kind()]);line(243,32,243,174,ink,6);line(368,32,368,174,ink,6);line(243,32,368,32,ink,4);for(const [x,open] of [[270,kind()===0],[341,kind()===3]]){let yy=open?43:32;line(x,13,x,yy,gold,3);line(x-10,yy,x+10,yy,gold,4)}rect(246,y-6,119,15,'url(#steel)');dot(305,208,38,'#38516a');line(305,208,px,py,gold,6);line(px,py,305,y,'#a8bdc4',6);dot(px,py,5,ink);if(kind()===0)ray(262,48,282,65,blue);if(kind()===3)ray(328,68,344,46,gold);label(550,78,'进气门　'+(kind()===0?'开启':'关闭'));label(550,115,'排气门　'+(kind()===3?'开启':'关闭'));label(550,168,'本程转角 '+Math.round(180*t)+'°');$('read').textContent='左侧为进气门，右侧为排气门。画面按教材理想冲程显示气门状态。'}};
+
+startLab();
+</script></html>
