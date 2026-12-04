@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>观察电流的磁效应（奥斯特实验）</title><style>
+*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
+textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><main><small>宏浩的物理实验室　·　实验 66　·　九年级 · 电与磁</small><h1>观察电流的磁效应（奥斯特实验）</h1><p>让直导线沿南北方向位于磁针正上方。先断电观察，再接通并改变电流方向。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>哪组对照说明电流周围存在磁场？反接后红色 N 端向哪侧偏转？为什么断电后会回到原来的方向？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-home-branches.html">62 观察家庭电路各支路独立工作</a> <a href="physics-home-load.html">63 探究总功率与干路电流</a> <a href="physics-magnet-poles.html">64 探究磁极间的相互作用</a> <a href="physics-compass-field.html">65 用小磁针探测条形磁体周围的磁场</a></details></main><script>
+const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
+const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
+function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
+function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
+function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
+function show(){box.innerHTML=defs+scene;scene=''}
+function control(html){$('tools').innerHTML=html}
+function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
+function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
+function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
+function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
+function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
+function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
+$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
+const key='physics-note-'+document.title;
+try{$('note').value=localStorage.getItem(key)||''}catch{}
+$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
+$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"电流能够产生磁场，磁场方向与电流方向有关。通电时磁针沿导线磁场与地磁场的合磁场方向偏转；断电后导线磁场消失，磁针重新沿地磁场方向。":'请先记录自己的观察。'};
+function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
+function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
+function wrong(msg){$('tip').textContent=msg}
+function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
+function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
+let phase, samples=[], anim=0, frameId=0, observed=false;
+function menu(id,title,items){return '<label>'+title+' <select id="'+id+'">'+items.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>'}
+function val(k){return +$(k).value}
+function base(){rect(40,267,700,9,'url(#steel)',3);line(40,278,740,278,'#556a7c',2)}
+function label(x,y,s){text(x,y,s,ink,16)}
+function startLab(){init();if(lab.words)$('num').inputMode='text';samples=[];observed=false;anim=0;control(lab.controls);for(const e of $('tools').querySelectorAll('select,input'))e.oninput=prepare;prepare()}
+let secondReading=false;
+function prepare(){secondReading=false;cancelAnimationFrame(frameId);observed=false;anim=0;$('num').value='';if(lab.sync)lab.sync();feedback(lab.prompt(),lab.action||'开始操作');drawScene()}
+function drawScene(){base();lab.draw(anim);show()}
+function keysLocked(on){for(const e of $('tools').querySelectorAll('select,input'))e.disabled=on}
+$('act').onclick=()=>{
+ if(phase==='done'){startLab();return}
+ if(!observed){keysLocked(true);$('act').disabled=true;const then=performance.now();function tick(now){anim=Math.min(1,(now-then)/(lab.duration?lab.duration():1250));drawScene();if(anim<1)frameId=requestAnimationFrame(tick);else{observed=true;keysLocked(false);$('act').disabled=false;if(lab.ready&&!lab.ready()){observed=false;feedback(lab.retry(),lab.action);return}feedback(lab.question(),'记录结果',lab.unit)}}frameId=requestAnimationFrame(tick);return}
+ const row=lab.row();if(!(lab.correct?lab.correct():valid(lab.answer(),lab.tolerance||.015))){wrong(lab.hint);return}
+ if(!samples.some(v=>JSON.stringify(v)===JSON.stringify(row))){samples.push(row);record(lab.head,row)}
+ const pending=lab.pending(samples);if(!pending){drawScene();keysLocked(true);finish('观察记录已齐。请引用表格中的数据，写下自己的发现。')}else{keysLocked(false);prepare();wrong(pending)}
+};
+function missingPair(rows,factor,others){return !rows.some((r,i)=>rows.slice(i+1).some(s=>r[factor]!==s[factor]&&others.every(j=>r[j]===s[j])))}
+const wire=(x,y,u,v)=>line(x,y,u,v,'#b8cbd8',3);
+const toggle=(id,name)=>menu(id,name,[[1,'闭合'],[0,'断开']]);
+function contact(x,y,closed){dot(x,y,3,ink);dot(x+29,y,3,ink);line(x,y,x+29,closed?y:y-15,gold,3)}
+function magnet(x,y,w,leftN){let h=w*.29;rect(x-w/2,y-h/2,w/2,h,leftN?'#c55e53':'#538bb1',3);rect(x,y-h/2,w/2,h,leftN?'#538bb1':'#c55e53',3);text(x-w/4,y+5,leftN?'N':'S',ink,15);text(x+w/4,y+5,leftN?'S':'N',ink,15)}
+function compass(x,y,angle,r){dot(x,y,r+4,'url(#brass)');dot(x,y,r,'#e5e6d6');for(let i=0;i<8;i++){let a=i*Math.PI/4;line(x+Math.cos(a)*(r-5),y+Math.sin(a)*(r-5),x+Math.cos(a)*r,y+Math.sin(a)*r,navy,1)}scene+='<g transform="translate('+x+' '+y+') rotate('+angle+')"><path d="M0 '+(5-r)+' L6 0 L0 4 L-6 0Z" fill="#b84339"/><path d="M0 '+(r-5)+' L6 0 L0 -4 L-6 0Z" fill="#436d88"/></g>';dot(x,y,2.5,navy)}
+const dir=()=>val('dir'),mag=()=>val('strength'),answer=()=>dir()===0?'北':dir()===1?'西':'东';
+const lab={controls:menu('dir','导线中的电流',[[0,'断电'],[1,'向北'],[-1,'向南']])+menu('strength','通电电流大小',[[1,'较小'],[2,'较大']]),action:'释放磁针',words:true,unit:'（北、西或东）',head:['电流方向','相对大小','N 端观察'],prompt:()=>'俯视导线和磁针：图上北、下南。导线在磁针正上方，电流方向用箭头表示。',question:()=>'断电时填「北」，通电时填红色 N 端相对北向偏向的侧面「西」或「东」。',correct:()=>$('num').value.trim()===answer(),hint:'地磁场指向北方。看红色针尖落在南北虚线的哪一侧。',row:()=>[dir()===0?'断电':dir()===1?'向北':'向南',dir()===0?'—':mag(),dir()===0?'指北':'偏'+answer()],pending:r=>!r.some(x=>x[0]==='断电')?'断开电流作对照。':![1,2].some(m=>['向北','向南'].every(d=>r.some(x=>x[0]===d&&x[1]===m)))?'保持电流大小相同，分别观察电流向北和向南。':'',draw(t){let cx=326,cy=151;compass(cx,cy,-dir()*Math.atan(mag()*.65)*180/Math.PI*t,65);line(cx,55,cx,250,'#cc9358',3);text(cx,37,'北',ink);text(223,157,'西',ink);text(429,157,'东',ink);text(363,251,'南',ink);if(dir()&&t)ray(cx,dir()>0?96:61,cx,dir()>0?61:96,gold);label(589,110,'直导线在上');label(589,146,'小磁针在下');$('read').textContent='细铜色线是南北向导线，红色针尖是磁针 N 极。通电时同时受到地磁场与导线磁场影响。'}};
+
+startLab();
+</script></html>
