@@ -6,29 +6,51 @@
   <meta name="theme-color" content="#e9e2ff">
   <meta name="description" content="喵桑的学习小游戏合集。按序号、名称查找英语和数学小游戏。">
   <title>喵桑的学习小游戏</title>
-  <link rel="stylesheet" href="catalog.css">
-  <script src="catalog.js" defer></script>
+  <link rel="stylesheet" href="catalog.css?v=2">
+  <script src="catalog.js?v=2" defer></script>
 </head>
 <body>
   <header class="masthead">
-    <img src="catalog-art/miaosang.webp" alt="" width="90" height="72">
-    <h1>喵桑的学习小游戏</h1>
-    <p>点一张封面，开始玩。</p>
+    <div class="masthead-inner">
+      <img src="catalog-art/miaosang.webp" alt="" width="90" height="72">
+      <div class="masthead-copy">
+        <h1>喵桑的学习小游戏</h1>
+        <p>英语与数学游戏合集</p>
+      </div>
+      <p class="total" id="catalog-total" hidden></p>
+    </div>
   </header>
   <main>
-    <div class="toolbar" hidden>
-      <div class="filters" role="group" aria-label="按科目筛选">
-        <button type="button" data-filter="all" aria-pressed="true">全部</button>
-        <button type="button" data-filter="english" aria-pressed="false">英语</button>
-        <button type="button" data-filter="math" aria-pressed="false">数学</button>
-        <span class="count" id="game-count" aria-live="polite"></span>
-      </div>
+    <section class="toolbar" aria-label="查找小游戏" hidden>
       <div class="search-wrap">
-        <label class="visually-hidden" for="game-search">搜索名称或序号</label>
-        <input id="game-search" type="search" placeholder="搜名称或序号" autocomplete="off">
+        <label for="game-search">查找游戏</label>
+        <input id="game-search" type="search" placeholder="输入名称、知识点、合集序号或画风号" aria-describedby="search-help" autocomplete="off">
+        <p id="search-help">搜 58 找合集第 58 款，搜「画风58」找同画风的作品。</p>
       </div>
+      <div class="toolbar-row">
+        <div class="filters" role="group" aria-label="按科目筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="english" aria-pressed="false">英语</button>
+          <button type="button" data-filter="math" aria-pressed="false">数学</button>
+        </div>
+        <label class="sort-wrap" for="game-sort">
+          排序
+          <select id="game-sort">
+            <option value="catalog">合集号升序</option>
+            <option value="reverse">合集号降序</option>
+            <option value="style">画风号升序</option>
+          </select>
+        </label>
+      </div>
+    </section>
+    <div class="results-header">
+      <h2 id="results-title" tabindex="-1">游戏列表</h2>
+      <p class="count" id="game-count" role="status" hidden></p>
     </div>
-    <p class="empty" id="no-games" hidden>没有找到这款游戏，换个名称或序号试试。</p>
+    <div class="empty" id="no-games" hidden>
+      <p>没找到匹配的游戏。可以换个关键词或查看全部游戏。</p>
+      <button class="secondary" type="button" id="reset-search">查看全部</button>
+    </div>
     <ol class="games" aria-label="小游戏列表" role="list">
       <li data-subject="english" data-keywords="拼写 · 制作 · 装扮 听单词、拼字母，做一杯冰淇淋。完成订单获得宝石，兑换小店装扮。">
         <a class="card" href="icecream/">
@@ -666,7 +688,7 @@
           <span class="caption"><span class="number">106</span><span class="name">单词密库·破译与收藏</span></span>
         </a>
       </li>
-      <li data-subject="math" data-keywords="数学 百分数 应用题 数量关系">
+      <li data-subject="math" data-style="49" data-keywords="数学 百分数 应用题 数量关系">
         <a class="card" href="../percent-detective/">
           <span class="cover"><img src="../percent-detective/detective.webp" alt="" width="440" height="330" loading="lazy" decoding="async"><span class="play" aria-hidden="true"></span></span>
           <span class="caption"><span class="number">107</span><span class="name">百分数侦探社</span></span>
@@ -823,6 +845,11 @@
         </a>
       </li>
     </ol>
+    <nav class="pager" id="game-pages" aria-label="小游戏列表分页" hidden>
+      <button class="secondary" type="button" id="prev-page">上一页</button>
+      <span id="page-number"></span>
+      <button class="secondary" type="button" id="next-page">下一页</button>
+    </nav>
   </main>
 </body>
 </html>
