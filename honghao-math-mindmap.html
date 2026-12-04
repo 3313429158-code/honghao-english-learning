@@ -491,7 +491,7 @@ function renderUpperChapterBank(code) {
     host.textContent = '正在加载本章题库…';
     loading = true;
     try {
-      upperChapterModule ??= import('./study-math-nine/practice.js?v=20261204-sourced');
+      upperChapterModule ??= import('./study-math-nine/practice.js?v=20261204-audit');
       const {createChapterPractice} = await upperChapterModule;
       if (!bank.isConnected) return;
       practice = createChapterPractice(() => {

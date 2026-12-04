@@ -430,7 +430,7 @@ async function openDeskNine(button, chapter) {
   markActive(chapter);
   if (!deskNinePractice) host.innerHTML = '<p class="muted" role="status">正在加载九上题库…</p>';
   try {
-    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204-sourced');
+    deskNineModule ??= import('./study-math-nine/practice.js?v=20261204-audit');
     const {createChapterPractice} = await deskNineModule;
     if (request !== deskNineRequest || !host.isConnected) return;
     deskNinePractice ??= createChapterPractice(() => {

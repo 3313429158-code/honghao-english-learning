@@ -48,9 +48,15 @@
 .nine-diagram-svg polygon{fill:#e0ebdd}
 .nine-diagram-svg .nine-dot{fill:#627e64}
 .nine-diagram-svg .nine-dashed{stroke-dasharray:5 4}
+.nine-diagram-svg .nine-emphasis{stroke:#26634d;stroke-width:2.3}
+.nine-diagram-svg .nine-fold{stroke:#965036;stroke-width:2.5;stroke-dasharray:6 4}
+.nine-diagram-svg .nine-sector,.nine-diagram-svg .nine-block{stroke:#3f6953;stroke-width:1.4;fill:#dcebdc}
+.nine-diagram-svg .nine-upper-cube{fill:#c1ddc7}
+.nine-diagram-svg .nine-empty-block{stroke:#9cad9f;stroke-width:1;stroke-dasharray:3 2;fill:none}
 .nine-diagram-svg text{font:14px system-ui,sans-serif;fill:var(--nine-ink)}
 .nine-small-table table{border-collapse:collapse;width:auto;min-width:0;max-width:100%}
 .nine-small-table th,.nine-small-table td{padding:.34rem .57rem;border:1px solid var(--nine-border);text-align:center;position:static}
+.nine-small-table .nine-even{background:#dcebdc;font-weight:700}
 .nine-small-table caption{font-size:.86rem;font-weight:650}
 .nine-small-table thead{position:static!important;clip-path:none!important;width:auto!important;height:auto!important}
 .nine-practice [tabindex="-1"]{scroll-margin-top:90px}

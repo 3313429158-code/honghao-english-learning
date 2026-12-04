@@ -1,7 +1,7 @@
 import {chapters, typeNames, levelNames, sourceNames, sources} from './chapters.js';
-import {questions as originalQuestions} from './questions.js';
-import {papers, sourcedQuestions} from './sourced-questions.js';
-import {renderFigure} from './figures.js';
+import {questions as originalQuestions} from './questions.js?v=20261204-audit';
+import {papers, sourcedQuestions} from './sourced-questions.js?v=20261204-audit';
+import {renderFigure} from './figures.js?v=20261204-audit';
 
 const storageKey = 'honghao-math-9a.v1';
 const statusNames = {review: '待重练', done: '已掌握'};
@@ -40,7 +40,7 @@ function questionSource(question) {
 
 const isPass = question => question.difficulty === 1 || passPractice.has(question.id);
 const allQuestions = Object.values(questions).flat();
-const cssUrl = new URL('./practice.css?v=20261204-sourced', import.meta.url).href;
+const cssUrl = new URL('./practice.css?v=20261204-audit', import.meta.url).href;
 let sessionRecords;
 
 function loadStyles() {
@@ -158,7 +158,7 @@ export function createChapterPractice(close, {showChapters = false, onChapterCha
       + button('看完整解析', 'answer', '', {active:answerStep === 2}) + '</div>'
       + '<p class="nine-result" data-nine-result role="status">' + escape(resultMessage) + '</p>'
       + (answerStep === 1 ? '<div class="nine-solution"><strong>先做这一步</strong><p>' + escape(question.steps[0]) + '</p></div>' : '')
-      + (answerStep === 2 ? '<div class="nine-solution"><strong>分步解析</strong><ol>'
+      + (answerStep === 2 ? '<div class="nine-solution"><strong>分步解析</strong>' + renderFigure(question.solutionFigure) + '<ol>'
         + question.steps.map(step=>'<li>' + escape(step) + '</li>').join('')
         + '</ol><p><strong>答案</strong> ' + escape(question.answer) + '</p></div>' : '')
       + '<footer class="nine-footer"><div class="nine-controls">'
