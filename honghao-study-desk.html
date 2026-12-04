@@ -1105,7 +1105,12 @@ function renderSubject(subject) {
       + '<div class="action-row"><a class="button primary" href="honghao-math-mindmap.html">数学思维导图</a>'
       + '<a class="button secondary" href="honghao-math-mindmap.html#score-route">60–65 分路线</a></div></section>'
     : '';
-  return mathResources + englishLesson + '<div class="subject-summary">' + [
+  const physicsResources = subject === 'physics'
+    ? '<section class="panel">' + heading('3D 物理实验室', 'book')
+      + '<p class="panel-subtitle">94 项可操作的实验演示</p>'
+      + '<div class="action-row"><a class="button primary" href="physics-catalog.html?v=14">打开实验目录</a></div></section>'
+    : '';
+  return mathResources + englishLesson + physicsResources + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
     ['已掌握',count.complete + ' 题'], ['掌握率',count.total ? percent(count.complete,count.total) + '%' : '—']
   ].map(([label,value]) => '<div class="stat"><span class="stat-top">' + label + '</span><strong class="stat-value">' + value + '</strong></div>').join('') + '</div>'
