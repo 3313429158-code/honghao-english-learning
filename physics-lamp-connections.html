@@ -2,7 +2,7 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f2ec;color:#21382f;font:16px/1.5 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:12px clamp(10px,3vw,40px)}nav,a{color:#456354}nav{font-size:14px}h1{font-size:clamp(24px,3vw,38px);margin:5px 0}p{margin:5px 0 12px}button,textarea{font:inherit}button{padding:7px 12px;border:1px solid #a6b4a5;border-radius:8px;background:#fffdf6;color:#21382f;cursor:pointer}button[aria-pressed=true]{background:#265b4a;color:white}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.bar strong{margin-right:4px}#status{background:#e2ece3;padding:8px 12px;border-radius:7px;min-height:40px}#board{touch-action:none;overflow-anchor:none;-webkit-user-select:none;display:block;width:100%;border-radius:12px;border:1px solid #bca589;background:repeating-linear-gradient(1deg,#d9bf9c 0px,#e6cfb1 3px,#e4ccad 5px,#dec4a3 6px);user-select:none}.device,.pin,.lead{cursor:pointer;touch-action:none}.flow{stroke-dasharray:2 17;animation:flow 1.5s linear infinite;pointer-events:none}@keyframes flow{to{stroke-dashoffset:-38}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}details{background:white;border-radius:8px;padding:12px;margin-top:10px}textarea{width:100%;padding:8px}iframe{border:0;width:100%;height:720px}summary{cursor:pointer}svg text{font-family:system-ui,sans-serif}.device:focus,.pin:focus{outline:2px solid teal}
 .journal{margin-top:12px;background:#fffefa;border:1px solid #ced6cb;border-radius:10px;padding:14px}.journalTop{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.journal h2{font-size:20px;margin:0}.journalTop button{background:#265b4a;color:white}.journal p{margin:7px 0;color:#44574c}.tableScroll{overflow-x:auto}.journal table{border-collapse:collapse;width:100%;min-width:660px;font-size:15px}.journal th,.journal td{border:1px solid #ccd6cb;padding:7px;text-align:left;white-space:pre-line;vertical-align:top}.journal th{background:#edf3e9}.journal td textarea{font:inherit;min-width:110px;box-sizing:border-box;padding:5px;border:1px solid #b4c0b2;border-radius:5px}.journal label{display:block;margin-top:12px}.journal #notes{border:1px solid #abb9aa;border-radius:6px}.journal button:focus-visible{outline:3px solid teal}</style><main><nav><a href="physics-catalog.html">‹ 物理实验室</a>　 /　九年级 · 实验 51</nav><h1>串联与并联接线实验台</h1><p>点两个接线柱连接一根导线。同一个接线柱可接多根线。拖动器材可整理位置，轻点开关可通断，轻点灯泡可取下或装回。</p>
 <div class="bar" id="shelf"><strong>添加器材</strong><button data-add="battery">＋ 3 V 电源</button><button data-add="switch">＋ 开关</button><button data-add="lamp">＋ 灯泡</button><button data-add="meter">＋ 电流表</button></div><div class="bar"><button id="connect" aria-pressed="true">连导线</button><button id="erase" aria-pressed="false">拆线 / 移除器材</button><button id="undo">撤销</button></div><div id="status" role="status"></div><svg id="board" aria-label="自由接线实验台"></svg>
-<section class="journal" aria-labelledby="recordTitle"><div class="journalTop"><h2 id="recordTitle">实验数据记录</h2><button type="button" id="capture">＋ 记录当前实验</button></div><p>每次接线后记录一组，再填上接法、测量位置和看到的亮度。</p>
+<section class="journal" aria-labelledby="recordTitle"><div class="journalTop"><h2 id="recordTitle">实验数据记录</h2><button type="button" id="capture">＋ 记录当前实验</button></div><p>点击记录，表格自动填写接法、测量位置和读数。你只需描述看到的现象。</p>
 <div class="tableScroll"><table><thead><tr><th>组次</th><th>接法与测量位置</th><th>器材状态</th><th>电流表读数</th><th>灯泡亮度观察</th><th>操作</th></tr></thead><tbody id="trials"></tbody></table></div><p id="recMsg" role="status"></p>
 <label for="notes"><b>我的实验总结</b></label><p>选两组数据作比较：你改变了哪一处接线？通过同一只灯的电流怎样变？灯泡亮度有什么变化？</p><textarea id="notes" rows="3" placeholder="比较第　组和第　组，我发现……我的数据依据是……"></textarea></section>
 <details><summary>怎样比较串联与并联？</summary><p>用同一组 3 V 电源、两只相同的灯泡。先把电源、开关、两只灯和电流表依次接成一个圈，闭合开关，观察亮度、记录电流。</p><p>断开开关，把两只灯改接在同一对接线点之间，再合上。把电流表串入某一只灯的支路，读出通过这只灯的电流。把表移到干路，则读到两条支路的电流之和。</p><p>模型中每只灯的电阻取 15 Ω。相同灯泡通过的电流越大，发光功率越大，灯越亮。</p></details><details id="old"><summary>原有练习 · 取下灯泡并记录结果</summary></details></main><script>
@@ -63,7 +63,7 @@ function render(){board.replaceChildren();lightGradients();let h=Math.max(boardH
 }
  let caption=p.type==='meter'?I.toFixed(2).replace('-0.00','0.00')+' A':p.type==='switch'?(p.on?'闭合':'断开'):p.type==='lamp'&&!p.on?'已取下':'';
  if(p.type==='meter'){svg('rect',{x:-39,y:-40,width:78,height:42,rx:5,fill:'#e8ecdb'},body);label(body,0,-14,caption,'#142f28',17)}
- label(body,0,54,tag+(p.type==='battery'?' · 3 V':caption&&p.type!=='meter'?' · '+caption:''));activate(body,()=>use(p));
+ label(body,0,54,tag+(p.type==='lamp'?' · 15 Ω':'')+(p.type==='battery'?' · 3 V':caption&&p.type!=='meter'?' · '+caption:''));activate(body,()=>use(p));
  body.onpointerdown=e=>{
   if(drag||!e.isPrimary||e.button!==0)return;
   e.preventDefault();e.stopPropagation();board.setPointerCapture(e.pointerId);
@@ -111,6 +111,41 @@ const trialKey='physics51-trials-v1';
 let trials=[];
 try{const saved=JSON.parse(localStorage.getItem(trialKey)||'[]');if(Array.isArray(saved))trials=saved.filter(r=>r&&typeof r.meters==='string'&&typeof r.setup==='string')}catch{}
 function persistTrials(){try{localStorage.setItem(trialKey,JSON.stringify(trials))}catch{$('recMsg').textContent='本次记录已显示，浏览器未能保存到本机。'}}
+function describeCircuit(parts,wires,fault){
+ const parent=new Map();
+ function node(k){if(!parent.has(k))parent.set(k,k);let root=k;while(parent.get(root)!==root)root=parent.get(root);parent.set(k,root);return root}
+ for(const [a,b] of wires)parent.set(node(a),node(b));
+ const counts={},adj=new Map();
+ const items=parts.map(p=>{counts[p.type]=(counts[p.type]||0)+1;return {...p,name:names[p.type]+counts[p.type],a:node(p.id+'a'),b:node(p.id+'b')}});
+ const sources=items.filter(p=>p.type==='battery'),meters=items.filter(p=>p.type==='meter');
+ for(const p of items)for(const end of ['a','b']){const k=p[end];if(!adj.has(k))adj.set(k,[]);adj.get(k).push(p)}
+ function neighbours(p,k){return [...new Set((adj.get(k)||[]).filter(q=>q!==p).map(q=>q.name))].join('、')||'悬空'}
+ function connections(p){return p.name+'两端分别接 '+neighbours(p,p.a)+' / '+neighbours(p,p.b)}
+ if(fault)return ['电源保护：短接或电源冲突',...meters.map(connections)].join('\n');
+ if(sources.length!==1)return [sources.length?'多电源接线':'未接电源',...items.filter(p=>p.type==='lamp'||p.type==='meter').map(connections)].join('\n');
+ const src=sources[0],paths=[],path=[],visited=new Set([src.a]);let steps=0;
+ function walk(k){
+  if(++steps>6000||paths.length>=64)return;
+  if(k===src.b){paths.push(path.slice());return}
+  for(const p of adj.get(k)||[]){if(p===src)continue;const next=p.a===k?p.b:p.a;if(visited.has(next))continue;visited.add(next);path.push(p);walk(next);path.pop();visited.delete(next)}
+ }
+ walk(src.a);
+ if(steps>6000||paths.length>=64)return ['多支路接线',...items.filter(p=>p.type==='lamp'||p.type==='meter').map(connections)].join('\n');
+ if(!paths.length)return ['尚未接成完整回路',...meters.map(connections)].join('\n');
+ const lamps=items.filter(p=>p.type==='lamp'), used=lamps.filter(p=>paths.some(r=>r.includes(p)));
+ const common=used.filter(p=>paths.every(r=>r.includes(p)));
+ const branches=paths.map(r=>r.filter(p=>p.type==='lamp'&&!common.includes(p)));
+ const disjoint=branches.every(g=>g.every(p=>branches.filter(h=>h.includes(p)).length===1));
+ const chain=g=>g.map(p=>p.name).join('、')+(g.length>1?'串联':'');
+ let lines=[];
+ if(paths.length===1)lines.push(chain(paths[0].filter(p=>p.type==='lamp'))||'回路中无灯泡');
+ else if(disjoint&&branches.every(g=>g.length)){lines.push((common.length?chain(common)+'与并联部分串联；':'')+branches.map((g,i)=>'支路'+(i+1)+'（'+chain(g)+'）').join(' 与 ')+'并联')}
+ else{lines.push('分支接线');paths.forEach((r,i)=>lines.push('路径'+(i+1)+'：'+r.map(p=>p.name).join(' → ')))}
+ for(const m of meters){const indexes=paths.map((r,i)=>r.includes(m)?i+1:0).filter(Boolean);lines.push(m.name+'：'+(!indexes.length?'未串入有效测量路径':indexes.length===paths.length?(paths.length===1?'测整个回路电流':'测干路电流'):'测'+(disjoint?'支路':'路径')+indexes.join('、')+'电流'))}
+ const inactive=lamps.filter(p=>!used.includes(p));if(inactive.length)lines.push('未串入电源路径：'+inactive.map(p=>p.name).join('、'));
+ const breaks=items.filter(p=>!p.on&&paths.some(r=>r.includes(p)));if(breaks.length)lines.push('当前断口：'+breaks.map(p=>p.name).join('、')+'（以上按连接位置识别）');
+ return lines.join('\n')
+}
 function snapshot(){
  const {pi,fault}=solve(parts,wires), counts={},states=[],readings=[];
  for(let i=0;i<parts.length;i++){
@@ -119,8 +154,8 @@ function snapshot(){
   if(p.type==='switch')states.push(name+(p.on?'闭合':'断开'));
   if(p.type==='lamp'&&!p.on)states.push(name+'已取下')
  }
- const setup=[(counts.battery||0)+' 组 3 V 电源，'+(counts.lamp||0)+' 只灯',...states].join('\n');
- return {setup,meters:readings.join('\n')||'未接入电流表',wiring:'',observation:''}
+ const setup=[(counts.battery||0)+' 组 3 V 电源，'+(counts.lamp||0)+' 只灯（每只 15 Ω）',...states].join('\n');
+ return {setup,meters:readings.join('\n')||'未接入电流表',wiring:describeCircuit(parts,wires,fault),observation:''}
 }
 function drawTrials(){
  const body=$('trials');body.replaceChildren();
@@ -128,7 +163,7 @@ function drawTrials(){
  trials.forEach((r,i)=>{
   const row=body.insertRow();row.insertCell().textContent=i+1;
   function field(key,hint){const input=document.createElement('textarea');input.rows=2;input.value=r[key]||'';input.placeholder=hint;input.setAttribute('aria-label','第'+(i+1)+'组 '+hint);input.oninput=()=>{r[key]=input.value;persistTrials()};row.insertCell().append(input)}
-  field('wiring','如：两灯并联，表1测干路');row.insertCell().textContent=r.setup;row.insertCell().textContent=r.meters;field('observation','哪盏较亮、较暗或熄灭？');
+  row.insertCell().textContent=r.wiring||'旧记录未保存接线信息';row.insertCell().textContent=r.setup;row.insertCell().textContent=r.meters;field('observation','哪盏较亮、较暗或熄灭？');
   const del=document.createElement('button');del.textContent='移除';del.onclick=()=>{trials.splice(i,1);drawTrials();persistTrials()};row.insertCell().append(del)
  })
 }
