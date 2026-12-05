@@ -29,7 +29,15 @@ function setMode(m){mode=m;selected=null;$('connect').setAttribute('aria-pressed
 function pin(key){if(mode==='erase')return;if(!selected){selected=key;render();return}let a=selected;selected=null;if(a!==key&&!wires.some(w=>w.includes(a)&&w.includes(key))){save();wires.push([a,key])}render()}
 function activate(e,fn){e.setAttribute('role','button');e.setAttribute('tabindex','0');e.onkeydown=k=>{if(k.key==='Enter'||k.key===' '){k.preventDefault();fn()}}}
 function use(p){if(mode==='erase'){save();parts=parts.filter(q=>q!==p);wires=wires.filter(w=>!w.some(k=>Number(k.slice(0,-1))===p.id));selected=null}else if(['lamp','switch'].includes(p.type)){save();p.on=!p.on}render()}
-function render(){board.replaceChildren();let h=Math.max(300,...parts.map(p=>p.y+75));board.setAttribute('viewBox','0 0 '+W+' '+h);board.style.aspectRatio=W+'/'+h;
+function lightGradients(){
+ const defs=svg('defs',{});
+ const gradients={benchLight:[[0,'#ffdc85',.94],[.5,'#ffb447',.65],[1,'#ffab3b',0]],bulbHalo:[[0,'#fffbd1',1],[.23,'#fff39e',.98],[.42,'#ffdd71',.84],[.68,'#ffbc43',.40],[1,'#ffac39',0]],bulbCore:[[0,'#ffffff',1],[.32,'#fffdec',1],[.64,'#fff4a5',.92],[1,'#ffc65a',0]]};
+ for(const [id,stops] of Object.entries(gradients)){
+  const gradient=svg('radialGradient',{id},defs);
+  for(const [offset,color,opacity] of stops)svg('stop',{offset,'stop-color':color,'stop-opacity':opacity},gradient)
+ }
+}
+function render(){board.replaceChildren();lightGradients();let h=Math.max(300,...parts.map(p=>p.y+75));board.setAttribute('viewBox','0 0 '+W+' '+h);board.style.aspectRatio=W+'/'+h;
  const {pi,wi,fault}=solve(parts,wires);$('status').textContent=fault?'电源保护已断电。检查是否用导线、电流表或闭合开关直接连通电源两端，或电源接法冲突。':mode==='erase'?'点击要拆掉的导线或器材。':selected?'已选接线柱，再点另一接线柱。':pi.some(v=>Math.abs(v)>.002)?'电路已通电。观察灯丝、导线上的电流标记和电流表示数。':'点两个圆形接线柱连线，接好后轻点开关闭合。';
  wires.forEach(([a,b],i)=>{const [x,y]=position(a),[u,v]=position(b),bend=Math.min(52,17+Math.abs(x-u)*.1)+(i%3)*6,d='M'+x+' '+y+' Q'+((x+u)/2)+' '+((y+v)/2+bend)+' '+u+' '+v;
  svg('path',{d,fill:'none',stroke:'#49392e','stroke-width':5});if(!fault&&Math.abs(wi[i])>.002){let f=svg('path',{d,fill:'none',stroke:'#96ffff','stroke-width':3,class:'flow'});f.style.animationDirection=wi[i]>0?'normal':'reverse'}
@@ -37,7 +45,17 @@ function render(){board.replaceChildren();let h=Math.max(300,...parts.map(p=>p.y
  parts.forEach((p,i)=>{const g=svg('g',{transform:'translate('+p.x+' '+p.y+')'}),body=svg('g',{class:'device','aria-label':names[p.type]+p.id},g),I=fault?0:pi[i],lit=p.type==='lamp'&&p.on&&Math.abs(I)>.002;
  const tag=names[p.type]+(parts.filter(q=>q.type===p.type).indexOf(p)+1);
  svg('image',{href:assets[p.type+(p.type==='switch'&&p.on?'11':'01')],x:-52,y:-45,width:104,height:76,opacity:p.type==='lamp'&&!p.on?.32:1},body);
- if(lit){let intensity=Math.min(1,(Math.abs(I)/.2)**1.7);svg('image',{href:assets.lamp11,x:-52,y:-45,width:104,height:76,opacity:intensity,'pointer-events':'none'},body);for(let r of [22,15,9])svg('circle',{cx:0,cy:-24,r,fill:r===9?'#fff8ab':'#ffc42b',opacity:intensity*(r===22?.32:r===15?.65:1),'pointer-events':'none'},body)}
+ if(lit){
+ const relativePower=(Math.abs(I)/.2)**2;
+ const level=Math.min(1,relativePower);
+ const glow=Math.min(1.22,relativePower**1.45);
+ const light=(kind,x,y,rx,ry,opacity)=>svg('ellipse',{cx:x,cy:y,rx,ry,fill:'url(#'+kind+')',opacity,'pointer-events':'none'},body);
+ svg('image',{href:assets.lamp11,x:-52,y:-45,width:104,height:76,opacity:level**2,'pointer-events':'none'},body);
+ light('benchLight',0,7,30+22*glow,10+13*glow,.64*glow);
+ light('bulbHalo',0,-23,12+30*glow,13+28*glow,Math.min(1,glow));
+ light('bulbCore',0,-23,5+13*level,4+15*level,.22+.78*level);
+ svg('path',{d:'M-7 -22 l2 -2 2 2 2 -2 2 2 2 -2 2 1',fill:'none',stroke:level>.65?'#ffffe8':'#ff9a39','stroke-width':1.2+2*level,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'},body)
+}
  let caption=p.type==='meter'?I.toFixed(2).replace('-0.00','0.00')+' A':p.type==='switch'?(p.on?'闭合':'断开'):p.type==='lamp'&&!p.on?'已取下':'';
  if(p.type==='meter'){svg('rect',{x:-39,y:-40,width:78,height:42,rx:5,fill:'#e8ecdb'},body);label(body,0,-14,caption,'#142f28',17)}
  label(body,0,54,tag+(p.type==='battery'?' · 3 V':caption&&p.type!=='meter'?' · '+caption:''));activate(body,()=>use(p));
