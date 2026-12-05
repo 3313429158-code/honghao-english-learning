@@ -1,43 +1,15 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>测量小石块的密度</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
-textarea{width:100%;padding:10px;font:inherit}.ops{margin:0 0 12px;color:#415a6d}#compare{margin-top:6px}</style><link rel="stylesheet" href="physics-exam/observation-book.css?v=1"><main><small>宏浩的物理实验室　·　实验 19　·　人教八上第 150 页</small><h1>测量小石块的密度</h1><p class="ops"><strong>可以动手调什么？</strong>　换石块，调量筒初始水量，上下移动石块。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>列出两次液面读数、石块质量和密度算式。为什么要完全浸没？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="我的数据是……，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-spring-force.html">20 用弹簧测力计测量力</a> <a href="physics-gravity-mass.html">21 探究重力的大小跟质量的关系</a> <a href="physics-two-force-balance.html">23 探究二力平衡的条件</a> <a href="physics-sliding-friction.html">24 探究影响滑动摩擦力大小的因素</a></details></main><script>
-const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
-const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="cylinderWater" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
-function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
-function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
-function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
-function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
-function show(){box.innerHTML=defs+scene;scene=''}
-function control(html){$('tools').innerHTML=html}
-function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
-function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
-function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
-function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
-function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
-function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
-$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
-const key='physics-note-'+document.title;
-try{$('note').value=localStorage.getItem(key)||''}catch{}
-$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
-$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"完整浸没且没有溢水时，石块体积等于水面读数的增加量。先称干石块的质量，再用质量除以石块体积。":'请先记录自己的观察。'};
-function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
-function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
-function wrong(msg){$('tip').textContent=msg}
-function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
-function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
-control('<label>石块 <select id="stone"><option>A</option><option>B</option></select></label><label>初始水量 <input id="water" type="range" min="20" max="50" step="5" value="30"></label><label>放下石块 <input id="depth" type="range" min="0" max="100" value="0"></label>');
-let phase,v0,m,stoneV;
-function draw(){let d=+$('depth').value/100,mass=$('stone').value==='A'?54:72,vol=$('stone').value==='A'?20:30,w=+$('water').value;
-rect(95,217,170,42,'url(#steel)');rect(115,225,130,24,'#c3d2b0');text(180,243,(phase==='setup'?mass:0).toFixed(1)+' g',navy);line(472,40,472,244);line(538,40,538,244);line(472,244,538,244);rect(457,245,95,9,'url(#steel)');let base=244-2*w;
-let r=16,h=phase==='setup'?0:Math.max(0,Math.min(32,(d-.25)*80)),part=h*h*(3*r-h)/(4*r*r*r),level=base-2*vol*part;
-let cy=phase==='setup'?200:level-r+h+(d<.25?(d-.25)*90:Math.max(0,d-.65)*55);
-rect(474,level,62,244-level,'url(#cylinderWater)',0);line(474,level,536,level,blue);for(let v=0;v<=100;v+=2){let y=244-v*2;line(538,y,v%10?545:552,y,ink,1);if(v%10===0)text(573,y+4,v,ink,12)}text(580,27,'mL');let sx=phase==='setup'?180:503;if(phase!=='setup')line(sx,15,sx,cy,'#d4d7c4',1);dot(sx,cy,16,'#b2a495');dot(sx-4,cy-5,5,'#cbbdac');show();$('read').textContent='量筒最小刻度为 2 mL，视线与液面相平。'}
-function reset(){init();$('depth').value=0;disable('stone water',false);disable('depth',true);feedback('先称干石块，读电子秤。','记录质量','g');draw()}
-$('act').onclick=()=>{if(phase==='done'){reset();return}m=$('stone').value==='A'?54:72;stoneV=$('stone').value==='A'?20:30;v0=+$('water').value;
-if(phase==='setup'){if(!valid(m))return wrong('读取左侧电子秤示数。');disable('stone water',true);phase='initial';feedback('石块移到水面上方，先读初始水量。','记录初始体积','mL')}
-else if(phase==='initial'){if(!valid(v0))return wrong('先读未放入石块时的液面。');phase='immerse';disable('depth',false);feedback('放下石块直到完全浸没，再读量筒。','记录末体积','mL')}
-else if(phase==='immerse'){if(+$('depth').value<65||!valid(v0+stoneV))return wrong('确认石块完全浸没，再读液面。');disable('depth',true);phase='calc';record(['质量 / g','初始 / mL','浸没后 / mL'],[m,v0,v0+stoneV]);feedback('用石块的质量和排开水的体积计算密度。','核对密度','g/cm³')}
-else{if(!valid(m/stoneV,.005))return wrong('用质量除以两次量筒读数的差。');finish('本次测得密度为 '+(m/stoneV).toFixed(2)+' g/cm³。请解释为什么要用两次读数之差。')}$('num').value='';draw()};$('water').oninput=$('depth').oninput=$('stone').onchange=draw;reset();
-
-</script><script src="physics-exam/observation-book.js?v=1" data-lab="19" data-prev="physics-salt-density.html" data-next="physics-spring-force.html" data-task="记录石块质量和浸没前后液面。同一石块若换一个初始水位，排开的体积会变吗？"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测量小石块的密度</title>
+  <link rel="stylesheet" href="physics-exam/optics-bench.css?v=2">
+  <link rel="stylesheet" href="physics-exam/measurement-bench.css?v=1">
+</head>
+<body data-measurement-lab="19">
+  <main id="measurement-lab"></main>
+  <noscript>实验操作需要开启 JavaScript。</noscript>
+  <script type="module" src="physics-exam/measurement-bench.js?v=1"></script>
+</body>
+</html>

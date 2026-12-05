@@ -30,7 +30,7 @@ a { color: #00675d; text-underline-offset: 3px; }
 .optical-bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 29%); border: 1px solid #233b43; border-radius: 15px; overflow: hidden; }
 .optical-view { margin: 0; min-width: 0; background: #0a1724; color: var(--ink-light); }
 .optical-view svg { display: block; width: 100%; height: auto; aspect-ratio: 740 / 344; }
-.optical-view svg text { font-family: inherit; font-size: 21px; font-weight: 650; paint-order: stroke; stroke: #142b3899; stroke-width: 2px; }
+body[data-optics-lab] .optical-view svg text { font-family: inherit; font-size: 21px; font-weight: 650; paint-order: stroke; stroke: #142b3899; stroke-width: 2px; }
 .optical-view .lens-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1160 / 510; touch-action: pan-y; }
 .optical-view .lens-canvas[data-grab] { cursor: grab; }
 .optical-view .lens-canvas[data-dragging] { cursor: grabbing; }

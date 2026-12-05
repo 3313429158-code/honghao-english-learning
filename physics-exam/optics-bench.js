@@ -1,6 +1,8 @@
-import {node, save, recall} from "./ui.js";
+import {node, recall} from "./ui.js";
 import {cm, waterRays, prismRays, mixedLight, eyeRays} from "./optics-models.js?v=1";
 import {drawWater, drawPrism, drawMix, drawEye} from "./optics-apparatus.js?v=1";
+
+import {button, slider, control, journal, summary, nav, readout} from "./lab-bench-ui.js?v=1";
 
 const labs = {
   11: {
@@ -49,6 +51,8 @@ const labs = {
   14: {
     title: "探究凸透镜成像的规律",
     file: "physics-convex-lens.html",
+    noteKey: "hh-lab-note-convex-lens",
+    legacyRecords: oldLensRecords,
     question: "为什么移一移光屏，倒着的字母 F 会从模糊变清晰？",
     steps: "先固定发光体和透镜，记录现在的白屏。只拖光屏或移动滑条，找到最清晰处，再记录。",
     columns: ["物距 u", "焦距 f", "镜屏距", "透镜刻度", "屏上结果", "清晰像距 v"],
@@ -76,211 +80,19 @@ const labs = {
   },
 };
 
-function button(label, handler, className = "") {
-  const element = node("button", className, label);
-  element.type = "button";
-  element.addEventListener("click", handler);
-  return element;
-}
-
-function slider(label, {min, max, step, unit}, emit) {
-  const field = node("label", "control-field");
-  const caption = node("span", "", label);
-  const output = node("output"), input = node("input");
-  Object.assign(input, {type: "range", min, max, step});
-  input.setAttribute("aria-label", label);
-  input.addEventListener("input", () => emit(input.valueAsNumber));
-  field.append(caption, output, input);
-  return {field, input, update(value, limit = max, disabled = false) {
-    input.max = limit;
-    input.value = value;
-    input.disabled = disabled;
-    output.value = input.value + unit;
-  }};
-}
-
-function control(spec, read, write) {
-  const {label, options, on, off} = spec;
-  if (options) {
-    const field = node("label", "control-field", label), input = node("select");
-    input.setAttribute("aria-label", label);
-    for (const [value, caption] of Object.entries(options)) input.append(new Option(caption, value));
-    input.addEventListener("change", () => write(input.value));
-    field.append(input);
-    return {field, update() {input.value = read();}};
-  }
-  if ("min" in spec) {
-    const range = slider(label, spec, write);
-    return {field: range.field, update() {range.update(read());}};
-  }
-  const field = button(label, () => write(!read()));
-  field.setAttribute("aria-label", label);
-  return {field, update() {
-    const value = read();
-    field.setAttribute("aria-pressed", String(value));
-    field.textContent = value ? on || label : off || label;
-  }};
-}
-
-function tableData(columns, rows, onNote) {
-  const table = node("table"), head = table.createTHead().insertRow(), body = table.createTBody();
-  ["组次", ...columns, "我的观察"].forEach(label => {
-    const header = node("th", "", label);
-    header.scope = "col";
-    head.append(header);
-  });
-  rows.forEach((row, i) => {
-    const cells = body.insertRow();
-    const number = cells.insertCell();
-    number.textContent = "第 " + (i + 1) + " 组";
-    row.values.forEach((value, j) => {
-      const cell = cells.insertCell();
-      cell.dataset.label = columns[j];
-      cell.textContent = value ?? "旧记录未注明";
-    });
-    const observation = cells.insertCell();
-    observation.dataset.label = "我的观察";
-    if (!onNote) {
-      observation.textContent = row.note || "—";
-      return;
-    }
-    const input = node("textarea");
-    input.rows = 2;
-    input.placeholder = "我看到……";
-    input.setAttribute("aria-label", "第 " + (i + 1) + " 组观察");
-    input.value = row.note || "";
-    input.addEventListener("input", () => onNote(row, input.value));
-    observation.append(input);
-  });
-  return table;
-}
-
-function olderRecords(lab, id) {
-  let oldRows;
-  try { oldRows = JSON.parse(localStorage.getItem("hh-observations-1-" + lab.file)); } catch {}
-  const old = Array.isArray(oldRows) ? oldRows.filter(r => Array.isArray(r?.head) && Array.isArray(r?.values)) : [];
+function oldLensRecords() {
   const historical = [];
-  if (old.length) {
-    const columns = [...new Set(old.flatMap(row => row.head))];
-    const rows = old.map(row => ({note: row.note, values: columns.map(column => row.values[row.head.indexOf(column)])}));
-    historical.push({title: "原网页记录", columns, rows});
-  }
-  if (id === 14) {
-    const lens = recall("lens-observations", []);
-    if (Array.isArray(lens) && lens.length) historical.push({
-      title: "课堂与独立练习记录",
-      columns: ["焦距", "物距", "原记录像距", "原记录结果"],
-      rows: lens.filter(Boolean).map(row => ({values: [
-        typeof row.f === "number" ? cm(row.f) : null,
-        typeof row.u === "number" ? cm(row.u) : null,
-        typeof row.v === "number" ? cm(row.v) : "—", row.label,
-      ]})),
-    });
-  }
+  const lens = recall("lens-observations", []);
+  if (Array.isArray(lens) && lens.length) historical.push({
+    title: "课堂与独立练习记录",
+    columns: ["焦距", "物距", "原记录像距", "原记录结果"],
+    rows: lens.filter(Boolean).map(row => ({values: [
+      typeof row.f === "number" ? cm(row.f) : null,
+      typeof row.u === "number" ? cm(row.u) : null,
+      typeof row.v === "number" ? cm(row.v) : "—", row.label,
+    ]})),
+  });
   return historical;
-}
-
-function journal(parent, id, lab, currentReadings) {
-  const key = "optics-bench/" + id;
-  const previous = recall(key, []);
-  let rows = Array.isArray(previous) ? previous : [];
-  const box = node("section", "bench-journal"), heading = node("header", "journal-head");
-  const status = node("p", "book-status", "记录后，表格会自动填写条件和结果。只需写下你看到的现象。");
-  status.setAttribute("role", "status");
-  const table = node("div", "book-scroll");
-  heading.append(node("h2", "", "实验数据记录"), button("记录当前实验", capture, "capture"));
-  box.append(heading, status, table);
-  parent.append(box);
-  render();
-
-  function refreshRows() {
-    const saved = recall(key, []);
-    if (Array.isArray(saved)) {
-      const combined = new Map(rows.map(row => [row.id, row]));
-      saved.forEach(row => combined.set(row.id, row));
-      rows = [...combined.values()];
-    }
-  }
-  function write() {
-    save(key, rows);
-    const saved = recall(key, null);
-    return JSON.stringify(saved) === JSON.stringify(rows);
-  }
-  function capture() {
-    refreshRows();
-    rows.push({id: crypto.randomUUID(), values: [...currentReadings()], note: ""});
-    render();
-    status.textContent = "已记录第 " + rows.length + " 组。请在本组写下你的观察。";
-    if (!write()) status.textContent += " 浏览器暂时无法保存。";
-  }
-  function render() {
-    table.replaceChildren(rows.length ? tableData(lab.columns, rows, (row, draft) => {
-      refreshRows();
-      rows.find(candidate => candidate.id === row.id).note = draft;
-      if (!write()) status.textContent = "当前浏览器无法保存，观察仍显示在本页。";
-    }) : node("p", "empty-record", "暂无记录"));
-  }
-}
-
-function summary(parent, id, lab) {
-  const box = node("section", "bench-summary"), label = node("label", "", "我的实验总结");
-  const draft = node("textarea");
-  draft.id = "bench-summary";
-  draft.rows = 3;
-  draft.placeholder = "我比较了第　组和第　组。只改变了……，我看到……，所以……";
-  label.htmlFor = draft.id;
-  const key = id === 14 ? "hh-lab-note-convex-lens" : "physics-note-" + lab.title;
-  const flag = node("p", "book-status");flag.setAttribute("role", "status");
-  try { draft.value = localStorage.getItem(key) || ""; }
-  catch { flag.textContent = "浏览器暂时无法读取旧总结。"; }
-  draft.addEventListener("input", () => {
-    try {localStorage.setItem(key, draft.value);flag.textContent = "";}
-    catch {flag.textContent = "当前浏览器无法保存，总结仍显示在本页。";}
-  });
-  box.append(label, node("p", "", lab.prompt), draft, flag);
-  parent.append(box);
-  const details = node("details", "bench-detail");
-  details.append(node("summary", "", "写好后对照"), node("p", "", lab.hint));
-  parent.append(details);
-
-  const archived = olderRecords(lab, id);
-  if (!archived.length) return;
-  const history = node("details", "bench-detail");
-  history.append(node("summary", "", "查看之前的实验记录"));
-  archived.forEach(({title, columns, rows}) => {
-    const scroll = node("div", "book-scroll");
-    scroll.append(node("h3", "", title), tableData(columns, rows));
-    history.append(scroll);
-  });
-  parent.append(history);
-}
-
-const demo = id => "physics-exam/?id=" + id + "&mode=demo";
-function nav(parent, id) {
-  const bar = node("nav", "bench-links");
-  bar.setAttribute("aria-label", "实验导航");
-  const links = [["上一项", demo(id - 1)], ["实验目录", "physics-catalog.html"], ["下一项", demo(id + 1)]];
-  if (id === 14) links.push(["独立练习", "physics-exam/?id=14&mode=practice"], ["分步投屏", "physics-exam/?id=14&mode=classroom"]);
-  for (const [text, href] of links) {
-    const link = node("a", "", text);
-    link.href = href;
-    link.target = "_top";
-    bar.append(link);
-  }
-  parent.append(bar);
-}
-
-function readout(parent) {
-  const board = node("dl", "live-readings");
-  board.setAttribute("aria-label", "当前读数");
-  parent.append(board);
-  return (labels, values) => {
-    board.replaceChildren(...labels.map((label, i) => {
-      const group = node("div");
-      group.append(node("dt", "", label), node("dd", "", values[i]));
-      return group;
-    }));
-  };
 }
 
 async function mountLens(visual, side, state, updateReadings) {
@@ -365,8 +177,12 @@ async function mount(parent, id) {
     currentReadings = () => model.readings;
   }
   journal(parent, id, lab, currentReadings);
-  summary(parent, id, lab);
-  nav(parent, id);
+  summary(parent, lab);
+  const links = id === 14 ? [
+    ["独立练习", "physics-exam/?id=14&mode=practice"],
+    ["分步投屏", "physics-exam/?id=14&mode=classroom"],
+  ] : [];
+  nav(parent, id, links);
 }
 
 const parent = document.querySelector("#optics-lab");

@@ -807,7 +807,7 @@
     frontLabel(bench, [x, y + 1, z + 14], reading, width < 75 ? 15 : 19, '#203436');
   }
 
-  function balance(bench, { nut, load, slider, weighing, difference }) {
+  function balance(bench, { nut, load, weights, slider, weighing, difference }) {
     const x = -64, center = [x, 129, 0];
     const angle = clamp(-difference * .018, -.085, .085);
     const basis = zBasis(angle), at = v => shift(center, basis, v);
@@ -836,8 +836,8 @@
       }
       if (side > 0) {
         let rest = load, j = 0;
-        for (const grams of [50,20,20,10,5]) {
-          if (rest < grams) continue;
+        for (const grams of weights ?? [50,20,20,10,5]) {
+          if (!weights && rest < grams) continue;
           rest -= grams;
           const dx = (j % 3 - 1) * 24, dz = Math.floor(j / 3) * -21 + 13;
           const h = grams >= 20 ? 15 : 10, d = grams >= 20 ? 23 : 18;

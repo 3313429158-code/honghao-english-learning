@@ -1,0 +1,16 @@
+.measurement-bench .measurement-scene svg { aspect-ratio: auto; }
+.measurement-bench .measurement-scene svg text { paint-order: normal; stroke: none; }
+.measurement-controls { display: grid; gap: 8px; min-width: 0; }
+.measurement-controls > button, .measurement-actions > button { min-width: 0; }
+.measurement-actions { display: grid; gap: 6px; }
+.measurement-weights { min-width: 0; display: flex; flex-wrap: wrap; gap: 5px; border: 1px solid #526e7a; border-radius: 9px; margin: 0; padding: 3px 6px 7px; }
+.measurement-weights legend { padding-inline: 4px; }
+.measurement-weights button { flex: 1 0 auto; padding: 4px 8px; font-size: .87rem; }
+.measurement-weights button[aria-pressed="true"] { background: #ffe0a7; border-color: #e2ab54; color: #513714; }
+.measurement-message { font-size: .88rem; }
+.measurement-scene[data-adjustable="true"] [data-hook-hit] { touch-action: none; cursor: ns-resize; }
+.measurement-scene { position: relative; }
+@media (max-width: 720px) {
+  .measurement-controls .control-field output { margin-left: auto; }
+  .measurement-controls > button, .measurement-actions > button { width: 100%; }
+}

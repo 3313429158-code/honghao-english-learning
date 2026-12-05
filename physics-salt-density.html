@@ -1,33 +1,15 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>测量盐水的密度</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
-</style><link rel="stylesheet" href="physics-exam/observation-book.css?v=1"><main><small>宏浩的物理实验室　·　实验 18　·　人教八上第 149 页</small><h1>测量盐水的密度</h1><p style="margin:0 0 12px;color:#334f62"><strong>可以动手调什么？</strong>　换盐水样品，用滑块控制倒入量筒的体积，分别记录倒前和倒后的质量。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details><summary>同册实验</summary><a href="physics-reflection.html">9 探究光的反射定律</a> <a href="physics-mirror.html">10 探究平面镜成像的特点</a> <a href="physics-convex-lens.html">14 探究凸透镜成像的规律</a> <a href="physics-balance.html">16 用托盘天平测量物体的质量</a> <a href="physics-mass-volume.html">17 探究物质的质量与体积的关系</a></details><details id="labReview" style="margin-top:12px;background:white;color:#20364a;padding:12px 16px;border-radius:10px"><summary style="cursor:pointer;font-weight:650">实验后 · 我的总结</summary><p>用自己的两次质量读数和倒出体积写出密度算式。为什么要称两次？</p><textarea id="reflectionNote" aria-label="我的实验总结" placeholder="我观察到……，由此得出……" rows="3" style="display:block;width:100%;box-sizing:border-box;padding:9px;font:inherit"></textarea><button id="reviewCompare" type="button" style="margin-top:8px">写好后对照</button><p id="reviewResult" aria-live="polite"></p> <a href="physics-stone-density.html">继续 19　测量小石块的密度 →</a></details></main><script>
-const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
-const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
-function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
-function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
-function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
-function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
-function show(){box.innerHTML=defs+scene;scene=''}
-function control(html){$('tools').innerHTML=html}
-function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
-function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
-function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
-function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
-function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
-function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
-$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
-control('<label>水样 <select id="sample"><option value="1.08">盐水 A</option><option value="1.12">盐水 B</option></select></label><label>倒入量筒 <input id="pour" type="range" min="0" max="70" step="5" value="0"></label>');
-let phase=0,first=0,amount=0,remain=0;
-function draw(){const v=+$('pour').value,d=+$('sample').value;let x=190;rect(x-77,204,154,12,'url(#steel)');rect(x-87,216,174,41,'#899da6');rect(x-50,222,100,25,'#c3d4b0');text(x,241,(42+(100-v)*d).toFixed(1)+' g','#253d3d');if(phase===1){scene+='<g transform="translate(265 -83) rotate(27 190 150)">'}rect(x-48,194-(100-v)*.82,96,(100-v)*.82,'url(#water)',0);line(x-50,88,x-50,195);line(x-50,195,x+50,195);line(x+50,195,x+50,88);if(phase===1){scene+='</g>';rect(x-50,222,100,25,'#c3d4b0');text(x,241,'0.0 g','#253d3d')}else text(x,65,'烧杯与盐水');
-const bottom=241,level=bottom-v*1.9;rect(477,level,53,bottom-level,'url(#water)',0);if(v){scene+='<path d="M477 '+(level-3)+' Q503 '+(level+3)+' 530 '+(level-3)+'" stroke="#8ee5ef" fill="none" stroke-width="2"/>'}
-line(476,42,476,bottom);line(531,42,531,bottom);line(476,bottom,531,bottom);rect(461,244,85,7,'url(#steel)');for(let n=0;n<=100;n+=2){let y=bottom-n*1.9;line(532,y,n%10?539:546,y,ink,1);if(n%10===0)text(565,y+4,n,ink,13)}text(515,28,'量筒 / mL');show();$('read').textContent=phase===1?'沿滑块缓慢调整倒入的量。读数时视线与凹液面最低处相平。':'电子秤显示烧杯与杯内盐水的总质量。'}
-function reset(){phase=0;clearLog();$('sample').disabled=false;$('pour').disabled=true;$('pour').value=0;feedback('第一步：称烧杯和盐水的总质量，填入秤上读数。','记录总质量','g');draw()}
-$('sample').onchange=draw;$('pour').oninput=draw;$('act').onclick=()=>{if(phase===4){reset();return}const v=+$('pour').value,d=+$('sample').value;
-if(phase===0){if(!valid(42+100*d)){$('tip').textContent='先读取装有全部盐水的烧杯总质量。';return}first=42+100*d;phase=1;$('sample').disabled=true;$('pour').disabled=false;feedback('移动滑块，倒出一部分盐水，读取量筒示数。','记录体积','mL')}
-else if(phase===1){if(v===0||!valid(v)){$('tip').textContent='先倒入盐水，再读量筒液面最低处。每小格是 2 mL。';return}amount=v;phase=2;$('pour').disabled=true;feedback('再称烧杯和剩余盐水，读取电子秤示数。','记录剩余质量','g')}
-else if(phase===2){remain=42+(100-v)*d;if(!valid(remain)){$('tip').textContent='读取倒出盐水后电子秤的新示数。';return}phase=3;record(['倒前 / g','倒后 / g','倒出体积 / mL'],[first.toFixed(1),remain.toFixed(1),amount]);feedback('用两次称量的差求倒出盐水的质量，再除以它的体积。','核对密度','g/cm³')}
-else{if(!valid((first-remain)/amount,.005)){$('tip').textContent='密度 =（倒前总质量 − 倒后总质量）÷ 倒出体积。1 mL = 1 cm³。';return}phase=4;feedback('倒出的盐水质量为 '+(first-remain).toFixed(1)+' g，密度为 '+d.toFixed(2)+' g/cm³。换个倒出量可以再验证。','重新测量')}
-$('num').value='';draw()};reset();
-
-</script><script>(()=>{const panel=document.getElementById('labReview'),note=document.getElementById('reflectionNote'),result=document.getElementById('reviewResult'),key='hh-lab-note-salt-density';try{note.value=localStorage.getItem(key)||''}catch{}let was=false;function check(){const finished=(phase===4);if(finished&&!was)panel.open=true;was=finished}for(const ev of ['click','keydown','input','change'])document.addEventListener(ev,()=>requestAnimationFrame(check));note.oninput=()=>{result.textContent='';try{localStorage.setItem(key,note.value)}catch{}};document.getElementById('reviewCompare').onclick=()=>{if(!note.value.trim()){result.textContent='先记下一条自己的观察，再对照参考总结。';note.focus();return}result.textContent='参考总结：两次称量的差就是进入量筒的盐水质量。ρ＝（倒前总质量－倒后总质量）÷倒出体积；质量用 g、体积用 mL 时，密度单位为 g/cm³。'};})();</script><script src="physics-exam/observation-book.js?v=1" data-lab="18" data-prev="physics-mass-volume.html" data-next="physics-stone-density.html" data-task="称量同一种盐水，改变倒入量筒的体积。哪两个质量相减得到倒出盐水的质量？"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>测量盐水的密度</title>
+  <link rel="stylesheet" href="physics-exam/optics-bench.css?v=2">
+  <link rel="stylesheet" href="physics-exam/measurement-bench.css?v=1">
+</head>
+<body data-measurement-lab="18">
+  <main id="measurement-lab"></main>
+  <noscript>实验操作需要开启 JavaScript。</noscript>
+  <script type="module" src="physics-exam/measurement-bench.js?v=1"></script>
+</body>
+</html>
