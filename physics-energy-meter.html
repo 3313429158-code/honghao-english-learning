@@ -1,8 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>用电能表测量用电量</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
-textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><main><small>宏浩的物理实验室　·　实验 57　·　九年级 · 电功率</small><h1>用电能表测量用电量</h1><p>选择用电器和运行时间，比较开机前后的累计示数。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>各找一对记录：同一用电器工作更久，用电量怎样变？相同时间换大功率用电器呢？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-meter-pulse-power.html">58 用电能表脉冲测电功率</a> <a href="physics-lamp-power.html">59 测量小灯泡的实际功率和额定功率</a> <a href="physics-joule-heat-resistance.html">60 探究电热与电阻的关系</a> <a href="physics-joule-heat-current.html">61 探究电热与电流的关系</a></details></main><script>
-const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
-const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}
+body{background:#f4f3ec;color:#1e3831}main{width:min(1180px,100%);max-width:none;margin:0 auto;padding:18px}section,details,.record{background:#fffefa;color:#243e34;border:1px solid #d7d8cc;box-shadow:none}section{border-radius:13px}.tools,footer{background:#fffefa;color:#223d34}h1{line-height:1.2;margin:8px 0}.tools select{background:#f1f3eb;color:#243d33;border:1px solid #99aa9f;padding:7px}button{background:#275b48;color:white;padding:9px 14px}.read{color:#304a3c;padding:10px 16px 0}.viewport{overflow:auto;background:#d9bd95 url(data:image/webp;base64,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) center/cover;border-block:3px solid #947b5c}.viewport svg{width:100%;height:auto;touch-action:pan-x pan-y}.viewport.zoom svg{min-width:800px}th{background:#e9f0e7}td textarea{min-width:9em}#log th{white-space:nowrap}#log h2,details h2{font-size:20px;margin:0 0 8px}#log table{font-size:15px}.table-scroll{overflow:auto}a{color:#205f49}button:disabled{opacity:.55}.zoom-button{background:#edf1ea;color:#315542;margin-left:auto}details summary{font-weight:700}svg text{font-family:system-ui,sans-serif}input[type=range]{accent-color:#285e48}#entry{display:none}@media(max-width:620px){main{padding:10px}.viewport svg{min-width:530px}.viewport{scrollbar-width:thin}.read{font-size:15px}.tools{gap:8px}footer{align-items:stretch}.zoom-button{font-size:14px}.tools label{flex-wrap:wrap}main>p{margin:8px 0}}
+</style><main><small>宏浩的物理实验室　·　实验 66　·　九年级 · 电功率</small><h1>用电能表测量用电量</h1><p>选择用电器和运行时间，比较开机前后的累计示数。</p><section><div class="tools" id="tools"></div><div class="viewport" id="viewport"><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg></div><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button class="zoom-button" id="zoom" aria-pressed="false">放大器材</button><button id="act"></button></footer></section><div class="record" id="log" hidden><h2>实验数据记录</h2><div class="table-scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></div><details id="review"><summary>实验后 · 我的总结</summary><p>各找一对记录：同一用电器工作更久，用电量怎样变？相同时间换大功率用电器呢？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><nav><a href="physics-equivalent-resistance.html">← 实验 65</a>　<a href="physics-meter-pulse-power.html">实验 67 →</a></nav></main><script>
+const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#253b32';let scene='';
+const defs='<defs><radialGradient id="glow"><stop stop-color="#fffbe5"/><stop offset=".32" stop-color="#ffe277"/><stop offset="1" stop-color="#ffb323" stop-opacity="0"/></radialGradient><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
 function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
 function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
 function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
@@ -70,5 +72,104 @@ return {controls:menu('second',byCurrent?'乙杯电流':'乙杯电阻',byCurrent
 const p=()=>val('p'),hours=()=>val('time'),energy=()=>p()*hours();
 const lab={controls:menu('p','用电器',[[.5,'500 W 电热器'],[1,'1000 W 电热器']])+menu('time','运行时间',[[.5,'30 分钟'],[1,'60 分钟']]),unit:'kW·h',action:'启动计量',head:['功率 / kW','时间 / h','初示数','末示数','耗电 / kW·h'],prompt:()=>'每轮从同一初始表数开始。运行后读末示数，算出本次耗电。',question:()=>'这段时间消耗了多少千瓦时？',hint:'从末示数中减去起始的 128.350 kW·h。',answer:energy,row:()=>[p(),hours(),'128.350',(128.35+energy()).toFixed(3),energy()],pending:r=>missingPair(r,0,[1])?'保持时间相同，换一台用电器。':missingPair(r,1,[0])?'保持功率相同，换一个运行时间。':'',draw(t){counter(128.35,128.35+energy(),t);label(558,91,'起始 128.350 kW·h');label(558,137,'已运行 '+Math.round(60*hours()*t)+' 分钟');label(558,181,'功率 '+p()*1000+' W');$('read').textContent='加速模拟。表窗显示累计电能，单次用电量需要用两次示数相减。'}};
 
-startLab();
+const number=66;const photos={};
+// Photo assets, vector instruments and readings share a single scene.
+function photo(id,x,y,w,h){scene+='<image href="'+photos[id]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'}
+function path(d,c,w){scene+='<path d="'+d+'" fill="none" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round" stroke-linejoin="round"/>'}
+function lead(d){path(d,'#453b31',6);path(d,'#847666',1.6)}
+function resistor(x,y,title){rect(x-40,y-12,80,24,'#594636',5);rect(x-40,y-15,80,24,'url(#brass)',5);for(let n=-29;n<=29;n+=6)line(x+n,y-11,x+n+3,y+5,'#967041',1.4);text(x,y+32,title,ink,17)}
+function dial(x,y,v,max,unit){
+ rect(x,y,156,104,'#47534e',9);rect(x+4,y+4,148,96,'url(#steel)',8);rect(x+12,y+10,132,78,'#f9f5e6',8);
+ const polar=(a,r)=>[x+78+r*Math.sin(a),y+74-r*Math.cos(a)];
+ for(let k=0;k<=30;k++){let a=(k/30-.5)*1.9;line(...polar(a,k%5?48:44),...polar(a,52),'#454c48',k%5?1:2)}
+ const a=(Math.min(1,v/max)-.5)*1.9;line(x+78,y+74,...polar(a,49),'#ad382b',2.4);dot(x+78,y+74,3,'#434944');
+ text(x+26,y+64,'0',navy,12);text(x+126,y+64,max,navy,12);text(x+78,y+93,v.toFixed(unit==='A'?3:2)+' '+unit,navy,16)
+}
+function apparatus(t){
+ if(number===65){
+ lead('M119 183 Q79 202 80 141 V79 H190');lead('M390 79 H515 V202 H222');photo('battery01',116,154,110,65);text(169,241,'＋  3 V  −',ink,18);
+ if(combo()&&!series()){lead('M165 79 V128 H411 V79');lead('M165 79 H411');resistor(290,79,'10 Ω');resistor(290,128,'20 Ω')}
+ else{lead('M165 79 H411');if(combo()){resistor(230,79,'10 Ω');resistor(350,79,'20 Ω')}else resistor(290,79,$('sub').selectedOptions[0].text)}
+ dial(456,98,i(),.6,'A');text(534,231,'干路电流',ink,18);$('read').textContent='电源保持 3 V。记录原组合，再换一个电阻，比较两次电流表读数。';return
+ }
+ if(number===68){
+ const amps=i(),volts=u(),ratio=volts*amps/.625;
+ lead('M90 166 V89 H464 V202 H193');photo('battery01',85,151,113,70);text(141,238,'＋  3 V  −',ink,18);
+ rect(155,75,120,25,'url(#brass)');for(let j=0;j<24;j++)line(156+j*5,76,159+j*5,99,'#845f36',2);
+ let sx=160+val('slide')*3.6;line(151,65,281,65,'#6d7572',4);rect(sx-5,58,12,23,'#39403c');text(218,132,'滑动变阻器',ink,17);
+ lead('M306 90 V39 H388 V90');dot(347,39,13,'#eee8d7');text(347,45,'V',navy,17);
+ photo('lamp01',301,47,94,78);scene+='<ellipse cx="348" cy="74" rx="'+(13+ratio*12)+'" ry="'+(14+ratio*10)+'" fill="url(#glow)" opacity="'+Math.min(1,.16+ratio*.73)+'"/>';text(348,144,'小灯泡 2.5 V',ink,17);
+ dot(464,123,14,'#eee8d7');text(464,129,'A',navy,18);dial(545,8,volts,3,'V');dial(545,122,amps,.3,'A');$('read').textContent='灯两端 '+volts.toFixed(2)+' V，流过灯丝 '+amps.toFixed(3)+' A。观察同一只灯的亮度。';return
+ }
+ if(number===69){
+ const elapsed=val('time')*t;
+ for(let k=0;k<2;k++){
+ let x=166+k*294,R=k?val('second'):5,temp=20+.25*R*elapsed/20;
+ rect(x,84,132,130,'url(#steel)',17);rect(x+8,91,116,115,'#cde0dc',12);rect(x+9,123,114,77,'url(#water)',8);
+ lead('M'+(x+24)+' 67 v100 h72 v-100');for(let j=0;j<12;j++)line(x+26+j*5.7,165+(j%2)*7,x+32+j*5.7,172-(j%2)*7,'#8b512d',3);
+ rect(x+58,55,15,102,'#f4efda',6);rect(x+63,145-(temp-20)*7,5,10+(temp-20)*7,'#bd4537',2);dot(x+65,154,5,'#bd4537');for(let j=0;j<=10;j++)line(x+69,145-7*j,x+75,145-7*j,'#463f37',1);
+ text(x+60,46,(k?'乙杯':'甲杯')+' · '+R+' Ω',ink,19);text(x+65,240,temp.toFixed(2)+' °C',ink,20)
+ }
+ lead('M262 67 Q361 48 484 67');lead('M190 67 H119 V266 H274');lead('M556 67 H620 V266 H455');rect(273,250,183,30,'#384b43');text(365,271,'恒流源  0.50 A','#fff',17);
+ $('read').textContent='已加热 '+Math.round(elapsed)+' s。两杯串联，初温均为 20 °C，总热容均为 20 J/°C，忽略散热。';return
+ }
+ const pulse=number===67,seconds=pulse?sec():hours()*3600,kw=pulse?p()/1000:p(),elapsed=seconds*t,n=Math.floor(kw*elapsed+1e-8);
+ rect(120,33,280,197,'#536158',15);rect(125,28,270,193,'url(#steel)',15);rect(143,45,235,155,'#eeeee0',10);
+ for(let x of [135,383])for(let y of [40,209]){dot(x,y,4,'#717770');line(x-2,y+1,x+2,y-1,'#343832',1)}
+ text(260,70,'单相电子式电能表',navy,18);rect(162,81,199,51,'#bcc9aa',6);text(261,115,(128.35+kw*elapsed/3600).toFixed(3),navy,29);
+ text(260,153,'kW·h',navy,16);dot(170,175,6,pulse&&n>0&&kw*elapsed-n<.18?'#ff522e':'#754e40');text(276,182,'3600 imp/(kW·h)',navy,16);
+ rect(426,64,206,112,'#46534b',10);rect(433,71,192,98,'#f6f0dc',6);text(530,103,pulse?'模拟秒表':'运行时间',navy,18);
+ text(530,144,pulse?elapsed.toFixed(1)+' s':Math.round(elapsed/60)+' min',navy,27);
+ text(529,207,pulse?n+' 次脉冲':kw*1000+' W 电热器',ink,21);
+ $('read').textContent=pulse?'只接入用电器'+(p()===200?'甲':'乙')+'，每次脉冲代表 1/3600 kW·h。':'本轮初示数 128.350 kW·h。表窗显示累计电能。'
+}
+const live=number===65||number===68;
+const prompts={
+65:'串联和并联各做一对记录。换成多少欧的单个电阻，干路电流能恢复原值？',
+66:'先让同一台电热器工作 30 分钟、60 分钟，再固定时间换另一台。哪两次读数可以直接比较？',
+67:'先用甲计时 10 秒，再改成 20 秒。脉冲数和算出的功率各有什么变化？',
+68:'移动滑片，让电压表依次低于、等于和高于 2.50 V，分别记录灯的亮度。',
+69:'先用两只 5 Ω 电阻同时加热，再把乙杯换成 10 Ω，保持加热时间相同。哪杯升温更多？'
+};
+const transfer={
+65:'暖菜板接通第二条并联电热丝后，总电阻和干路电流分别怎样变化？',
+66:'同一台暖菜板工作半小时和一小时，电能表增加的示数有什么关系？',
+67:'用同一块表给暖菜板计时，高温挡和低温挡各运行一分钟，哪一挡脉冲更多？',
+68:'同一个小灯泡接在电压较低的电源上，它的实际功率和亮度会怎样变化？',
+69:'电饭锅的两根发热丝串联时，通电时间相同，哪根产生的热量更多？'
+};
+const recordKey='physics-lab-v2-'+number;
+let trials=[],running=false;
+try{trials=JSON.parse(localStorage.getItem(recordKey)||'[]');if(!Array.isArray(trials))trials=[]}catch{trials=[]}
+function save(){try{localStorage.setItem(recordKey,JSON.stringify(trials))}catch{}}
+function table(){
+ $('rows').replaceChildren();$('log').hidden=false;$('head').innerHTML='<tr>'+['组次',...lab.head,'我的观察'].map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ for(let [j,item] of trials.entries()){
+ const tr=$('rows').insertRow();for(let v of [j+1,...item.values])tr.insertCell().textContent=v;
+ const note=document.createElement('textarea');note.rows=2;note.placeholder='我观察到……';note.setAttribute('aria-label','第 '+(j+1)+' 组观察');note.value=item.note;note.oninput=()=>{item.note=note.value;save()};tr.insertCell().append(note)
+ }
+}
+function capture(){
+ const values=lab.row();if(number===65&&!combo())values[2]=$('sub').selectedOptions[0].text.replace(' Ω','');
+ trials.push({values,note:''});save();table();let msg='已记录第 '+trials.length+' 组。';
+ if(number===65&&!combo()){let orig=trials.slice().reverse().find(row=>row.values[0]===name()&&row.values[1]==='组合');msg+=orig?(orig.values[3]===values[3]?'电流与原组合相同。':'电流与原组合不同，再换一个阻值试试。'):'再测本接法的原组合，比较干路电流。'}
+ $('tip').textContent=msg
+}
+function paint(t){apparatus(t);show()}
+function resetRun(){
+ observed=live;anim=live?1:0;if(lab.sync)lab.sync();paint(anim);
+ feedback(prompts[number],live?'记录当前实验':lab.action);$('act').disabled=false
+}
+function run(){
+ if(running)return;
+ if(observed){capture();if(!live){observed=false;$('act').textContent='重新测量'}return}
+ running=true;keysLocked(true);$('act').disabled=true;const start=performance.now(),duration=number===67?sec()*260:2200;
+ const frame=now=>{anim=Math.min(1,(now-start)/duration);paint(anim);if(anim<1)requestAnimationFrame(frame);else{running=false;keysLocked(false);observed=true;$('act').disabled=false;feedback('测量结束，可以记录本次条件和读数。','记录当前实验')}};requestAnimationFrame(frame)
+}
+control(lab.controls);for(const e of $('tools').querySelectorAll('input,select'))e.oninput=resetRun;
+$('act').onclick=run;$('review').open=true;table();resetRun();
+
+ $('zoom').onclick=()=>{const on=$('viewport').classList.toggle('zoom');$('zoom').textContent=on?'恢复大小':'放大器材';$('zoom').setAttribute('aria-pressed',String(on))};
+ const question=document.createElement('p');question.textContent='回到题目：'+transfer[number];$('review').append(question);
+ 
 </script></html>
