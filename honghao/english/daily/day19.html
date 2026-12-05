@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b67">
+  <meta name="description" content="宏浩英语课堂 Day 19：沪教版九年级上册第一、二单元复习">
+  <title>宏浩英语课堂 · Day 19</title>
+  <link rel="stylesheet" href="day19.css">
+  <script>
+    if(location.hostname==="htmlpreview.github.io"){
+      document.currentScript.previousElementSibling.href="https://cdn.jsdelivr.net/gh/yuan17377374946-cpu/honghao-english-learning@86ee48103bc60a654086a436a4710525a61bf01b/day19.css";
+    }
+  </script>
+</head>
+<body>
+  <main class="shell">
+    <a class="home" href="../../../index.html">← 返回课程记录</a>
+    <header class="hero">
+      <p class="eyebrow">宏浩英语课堂 · DAY 19</p>
+      <h1>第一、二单元复习闯关</h1>
+      <p>先通过消消乐认熟单词和词组，再完成完形填空、语法填空，最后用选择题知识清单查漏补缺。</p>
+      <div class="hero-stats">
+        <span><strong>47</strong>组教材词汇</span>
+        <span><strong>24</strong>组重点词组</span>
+        <span><strong>112</strong>题知识清单</span>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="课程模块">
+      <button class="tab active" type="button" data-tab="games">① 单词词组</button>
+      <button class="tab" type="button" data-tab="cloze">② 完形填空</button>
+      <button class="tab" type="button" data-tab="grammar">③ 语法填空</button>
+      <button class="tab" type="button" data-tab="checklist">④ 课后知识清单</button>
+    </nav>
+
+    <section class="panel game-panel" id="games">
+      <div id="gameHome">
+        <p class="section-kicker">WORD MATCH</p>
+        <h2>选择一个复习关卡</h2>
+        <p class="muted">中英文卡片会完全随机混排。点击英文卡片可以听发音。</p>
+        <div class="level-grid" id="gameLevelGrid"></div>
+      </div>
+      <div id="gamePlay" hidden>
+        <button class="back-button" id="gameBack" type="button">← 返回关卡</button>
+        <div class="game-head">
+          <div><p class="section-kicker" id="gameLabel"></p><h2 id="gameTitle"></h2><p class="muted">找出英文和中文的正确搭配</p></div>
+          <div class="score-board"><span>已完成 <strong id="doneCount">0 / 0</strong></span><span>错误 <strong id="errorCount">0</strong></span></div>
+        </div>
+        <div class="game-feedback" id="gameFeedback" aria-live="polite">请选择任意两张卡片</div>
+        <div class="card-board" id="cardBoard"></div>
+        <div class="game-actions"><button class="primary" id="shuffleBtn" type="button">🔀 重新洗牌</button><button class="secondary" id="restartBtn" type="button">↻ 重新开始</button></div>
+      </div>
+    </section>
+
+    <section class="panel" id="cloze" hidden>
+      <div class="section-heading"><div><p class="section-kicker">UNIT 1 · GREAT PEOPLE</p><h2>完形填空 · A Young Scholar</h2><p class="muted">10个空，每空从A、B、C中选择最合适的答案。</p></div><span class="badge">课堂练习</span></div>
+      <div class="reading-layout">
+        <article class="passage" id="clozePassage"></article>
+        <aside class="question-sheet"><div class="sticky-title"><strong id="clozeProgress">已完成 0 / 10</strong><span>选择后自动填入文章</span></div><div id="clozeQuestions"></div><div class="submit-area"><button id="clozeSubmit" type="button" disabled>提交答案</button><p id="clozeResult" aria-live="polite"></p></div></aside>
+      </div>
+    </section>
+
+    <section class="panel" id="grammar" hidden>
+      <div class="section-heading"><div><p class="section-kicker">UNIT 2 · GREAT IDEAS</p><h2>语法填空 · A Clever Test</h2><p class="muted">10个空，重点判断词形、时态、语态和固定搭配。</p></div><span class="badge">课堂练习</span></div>
+      <div class="reading-layout">
+        <article class="passage" id="grammarPassage"></article>
+        <aside class="question-sheet"><div class="sticky-title"><strong id="grammarProgress">已完成 0 / 10</strong><span>选择后自动填入文章</span></div><div id="grammarQuestions"></div><div class="submit-area"><button id="grammarSubmit" type="button" disabled>提交答案</button><p id="grammarResult" aria-live="polite"></p></div></aside>
+      </div>
+    </section>
+
+    <section class="panel checklist-panel" id="checklist" hidden>
+      <div id="checklistHome">
+        <div class="section-heading"><div><p class="section-kicker">HOMEWORK · KNOWLEDGE CHECKLIST</p><h2>第一、二单元选择题知识清单</h2><p class="muted">共10个小关卡，每关6～15题。每个单词、词组和语法点都会覆盖。</p></div><div class="total-progress"><strong id="totalProgress">0 / 112</strong><span>已完成题目</span></div></div>
+        <div class="checklist-summary" id="checklistSummary"></div>
+        <div class="quiz-level-grid" id="quizLevelGrid"></div>
+      </div>
+      <div id="quizPlay" hidden>
+        <button class="back-button" id="quizBack" type="button">← 返回知识清单</button>
+        <div class="quiz-head"><div><p class="section-kicker" id="quizKicker"></p><h2 id="quizTitle"></h2><p class="muted" id="quizDescription"></p></div><div class="total-progress"><strong id="quizCounter"></strong><span>当前关卡</span></div></div>
+        <div class="quiz-list" id="quizList"></div>
+        <div class="quiz-actions"><button class="primary" id="quizSubmit" type="button" disabled>提交本关</button><button class="secondary" id="retryWrong" type="button" hidden>只重做错题</button><p id="quizResult" aria-live="polite"></p></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="clear-modal" id="gameClearModal" hidden>
+    <section class="clear-card" role="dialog" aria-modal="true" aria-labelledby="clearTitle">
+      <div class="clear-star">⭐</div><p class="section-kicker">LEVEL CLEAR!</p><h2 id="clearTitle">闯关成功</h2>
+      <div class="clear-stats" id="clearStats"></div><div class="review-list" id="gameReviewList"></div>
+      <div class="clear-actions"><button class="primary" id="practiceLastBtn" type="button">只练最后10组</button><button class="secondary" id="playAgainBtn" type="button">再玩一次</button><button class="secondary" id="gameHomeBtn" type="button">返回关卡</button></div>
+    </section>
+  </div>
+
+  <script>
+    const app=document.createElement("script");
+    app.async=false;
+    app.src=location.hostname==="htmlpreview.github.io"?"https://cdn.jsdelivr.net/gh/yuan17377374946-cpu/honghao-english-learning@86ee48103bc60a654086a436a4710525a61bf01b/day19.js":"day19.js";
+    document.body.append(app);
+    const cloud=document.createElement("script");
+    cloud.async=false;
+    cloud.src=location.hostname==="htmlpreview.github.io"?"https://cdn.jsdelivr.net/gh/yuan17377374946-cpu/honghao-english-learning@main/cloud-sync.js?v=6":"../../../shared/cloud-sync.js";
+    document.body.append(cloud);
+  </script>
+</body>
+</html>

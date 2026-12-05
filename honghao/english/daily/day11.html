@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="宏浩英语课堂辅助工具：长句理解、生词标记、句子结构划分与课堂记录。">
+  <meta name="theme-color" content="#173b67">
+  <title>宏浩英语课堂</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23173b67'/%3E%3Cpath d='M17 17h22a8 8 0 0 1 8 8v22H25a8 8 0 0 1-8-8V17Z' fill='%23fff'/%3E%3Cpath d='M25 25h14M25 32h14M25 39h9' stroke='%23f0b429' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --navy:#173b67; --deep:#0d294a; --blue:#2f70b7; --sky:#eaf4ff;
+      --ink:#172434; --muted:#657386; --line:#dce5ef; --page:#f4f7fb;
+      --yellow:#ffe37a; --red:#ff9292; --green:#2f8f68;
+      font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    }
+    *{box-sizing:border-box} body{margin:0;min-width:320px;color:var(--ink);background:radial-gradient(circle at 8% 0%,rgba(47,112,183,.11),transparent 28rem),var(--page)}
+    button{font:inherit;cursor:pointer} button:focus-visible{outline:3px solid rgba(47,112,183,.35);outline-offset:2px}
+    h1,h2,h3,p{margin-top:0}.shell{width:min(1320px,calc(100% - 40px));margin:auto;padding:28px 0 52px}
+    .topbar,.overview-main,.card-head,.toolbar,.assessment,.reading-head,.history-head{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .eyebrow,.small-label{margin:0 0 6px;color:var(--blue);font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+    h1{margin:0;color:var(--deep);font-size:clamp(1.8rem,3vw,2.6rem)} h2{margin-bottom:8px;color:var(--deep);font-size:1.35rem} h3{margin-bottom:8px;font-size:1rem}
+    .timer{display:grid;grid-template-columns:auto auto;align-items:center;gap:8px 18px;min-width:310px;padding:14px 16px;border:1px solid var(--line);border-radius:18px;background:#ffffffdf;box-shadow:0 10px 24px rgba(27,57,91,.06)}
+    .timer span{color:var(--muted);font-size:.82rem;font-weight:700}.timer strong{grid-row:span 2;color:var(--navy);font-size:1.75rem;font-variant-numeric:tabular-nums}.timer-actions{display:flex;gap:8px}
+    .btn{min-height:40px;padding:9px 15px;border:1px solid transparent;border-radius:11px;font-weight:750;transition:.15s}.btn:hover{transform:translateY(-1px)}
+    .primary{background:var(--navy);color:#fff}.primary:hover{background:var(--deep)}.quiet{background:#edf2f7;color:var(--muted)}.outline{border-color:var(--line);background:#fff;color:var(--navy)}.full{width:100%;margin-top:9px}
+    .overview{margin-top:24px;padding:24px;border-radius:24px;background:linear-gradient(120deg,var(--deep),var(--navy));color:#fff;box-shadow:0 18px 45px rgba(27,57,91,.12)}
+    .overview h2{margin:9px 0 6px;color:#fff}.overview p{margin:0;color:#dceaff;font-size:.9rem}.demo{display:inline-flex;padding:5px 9px;border:1px solid #ffffff3d;border-radius:999px;background:#ffffff18;font-size:.74rem;font-weight:800}
+    .progress-copy{text-align:right}.progress-copy strong,.progress-copy span{display:block}.progress-copy strong{font-size:1.7rem}.progress-copy span{color:#c8dcf7;font-size:.75rem}
+    .track{height:8px;margin:20px 0 18px;overflow:hidden;border-radius:999px;background:#ffffff29}.track i{display:block;width:0;height:100%;border-radius:inherit;background:linear-gradient(90deg,#ffdd68,#fff1b6);transition:width .25s}
+    .metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric{padding:10px 12px;border:1px solid #ffffff1f;border-radius:12px;background:#ffffff12}.metric span,.metric strong{display:block}.metric span{color:#c8dcf7;font-size:.73rem}.metric strong{font-size:1.05rem}
+    .tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:20px 0}.tab{min-height:58px;padding:10px;border:1px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:800;text-align:left}.tab span{display:block;margin-top:3px;color:var(--muted);font-size:.72rem;font-weight:650}.tab.active{border-color:var(--blue);background:var(--sky);color:var(--navy)}
+    .workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:20px;align-items:start}.lesson-card,.side-card,.word-trees,.reading,.history{border:1px solid var(--line);background:#fff;box-shadow:0 12px 32px rgba(27,57,91,.06)}
+    .lesson-card{min-height:590px;padding:clamp(22px,4vw,42px);border-radius:24px}.tag{display:inline-flex;padding:4px 8px;border-radius:8px;background:#edf4fb;color:var(--blue);font-size:.73rem;font-weight:750}
+    .sentence{display:block;min-height:155px;margin:34px 0 20px;padding:28px;border:1px solid #e5ebf2;border-radius:18px;background:#fbfdff;font:clamp(1.55rem,3vw,2.35rem)/1.75 Georgia,"Times New Roman",serif}
+    .segment{position:relative;display:inline;margin-right:.18em;padding:3px 4px;border-radius:7px}.segment[data-label]::after{content:attr(data-label);position:absolute;left:6px;bottom:-17px;color:var(--muted);font:700 .6rem/1 Inter,"PingFang SC",sans-serif;white-space:nowrap}
+    .subject{background:#e7f1ff}.verb{background:#e7f8ef}.object{background:#fff1da}.detail{background:#f2eaff}
+    .word{display:inline;padding:1px 2px;border:0;border-radius:4px;background:transparent;color:inherit;font:inherit}.word:hover{background:#eaf1f8}.word.uncertain{background:var(--yellow)!important;box-shadow:inset 0 -2px #d7a900}.word.unknown{background:var(--red)!important;box-shadow:inset 0 -2px #c74343}
+    .legend{display:flex;flex-wrap:wrap;gap:13px;margin:-2px 0 20px;color:var(--muted);font-size:.75rem}.legend[hidden]{display:none}.legend span{display:flex;align-items:center;gap:6px}.legend i{width:12px;height:12px;border-radius:4px}
+    .toolbar{padding:16px 18px;border-radius:16px;background:#f4f7fa}.toolbar strong,.toolbar small{display:block}.toolbar small{margin-top:3px;color:var(--muted)}.marker-buttons,.assessment-buttons{display:flex;flex-wrap:wrap;gap:7px}
+    .marker,.assessment-buttons button{min-height:38px;padding:8px 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:.76rem;font-weight:750}.marker.active,.assessment-buttons button.selected{border-color:var(--blue);background:var(--sky);color:var(--navy);box-shadow:0 0 0 2px rgba(47,112,183,.08)}
+    .marker i{display:inline-block;width:12px;height:12px;margin-right:6px;border-radius:4px;vertical-align:-1px}.yellow{background:var(--yellow)}.red{background:var(--red)}
+    .assessment{margin:22px 0}.assessment>span{font-size:.85rem;font-weight:750}.nav{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:16px;padding-top:18px;border-top:1px solid var(--line)}
+    .dots{display:flex;justify-content:center;gap:8px}.dot{width:12px;height:12px;padding:0;border:0;border-radius:50%;background:#dbe3ec}.dot.current{background:var(--blue);box-shadow:0 0 0 4px rgba(47,112,183,.12)}.dot.done{background:var(--green)}
+    .side{display:grid;gap:14px}.side-card{padding:18px;border-radius:18px}.side-title{display:flex;align-items:center;justify-content:space-between;gap:12px}.side-title span{padding:4px 8px;border-radius:8px;background:#edf4fb;color:var(--blue);font-size:.72rem;font-weight:750}.side-card p,.reading p{margin-bottom:0;color:var(--muted);font-size:.8rem;line-height:1.55}
+    .stars{display:flex;justify-content:space-between;margin-top:14px}.stars button{padding:2px;border:0;background:transparent;color:#d7dfe8;font-size:1.65rem}.stars button.filled{color:#f0b429}
+    .marked{display:flex;flex-wrap:wrap;gap:7px;max-height:175px;margin-top:12px;overflow:auto}.chip{padding:5px 8px;border-radius:8px;font-size:.73rem;font-weight:750}.chip.uncertain{background:#fff6cc;color:#745b00}.chip.unknown{background:#ffe1e1;color:#922f2f}.empty{color:#8c98a8;font-size:.8rem}.notice{display:block;min-height:20px;margin-top:8px;color:var(--green);font-size:.74rem;text-align:center}
+    .word-trees,.reading,.history{padding:clamp(22px,4vw,38px);border-radius:24px}.word-trees[hidden],.reading[hidden],.workspace[hidden]{display:none}.tree-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:20px}.tree-head h2{margin-bottom:5px}.tree-selector{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.tree-selector button{padding:9px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);font-weight:750}.tree-selector button.active{border-color:var(--blue);background:var(--sky);color:var(--navy)}.tree-stage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr);gap:22px;align-items:stretch}.tree-canvas,.tree-detail,.tree-quiz{border:1px solid var(--line);border-radius:20px;background:#fbfdff}.tree-canvas{min-height:355px;padding:28px;background:radial-gradient(circle at 50% 50%,#edf7ff 0 17%,transparent 18%),#fbfdff}.tree-center{display:block;width:170px;margin:0 auto 42px;padding:20px 12px;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 12px 25px rgba(23,59,103,.2);font:800 1.35rem/1 Inter,sans-serif;text-align:center}.tree-center em,.tree-node em{margin-left:4px;font-size:.7em;font-style:normal;font-weight:750;opacity:.72}.tree-center.selected,.tree-node.selected{box-shadow:0 0 0 4px rgba(47,112,183,.2),0 12px 25px rgba(23,59,103,.15)}.tree-branches{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tree-branches::before{content:"";position:absolute;top:-23px;left:16.66%;right:16.66%;height:2px;background:#b6cce3}.tree-node{position:relative;min-height:92px;padding:15px 10px;border:1px solid #b9cee4;border-radius:15px;background:#fff;color:var(--navy);font-size:1rem;font-weight:800}.tree-node::before{content:"";position:absolute;top:-23px;left:50%;width:2px;height:22px;background:#b6cce3}.tree-detail{padding:24px;background:#fff}.tree-detail h3{margin:6px 0 8px;color:var(--deep);font-size:1.65rem}.tree-detail .meaning{color:var(--blue);font-weight:800}.word-build{display:inline-flex;margin:16px 0 12px;padding:7px 10px;border-radius:9px;background:#edf4fb;color:var(--navy);font-weight:800}.tree-detail p{color:var(--muted);line-height:1.65}.reveal-prompt{display:grid;min-height:250px;place-content:center;text-align:center}.reveal-prompt h3{margin-bottom:10px}.reveal-prompt p{max-width:300px;margin:0 auto}.example{margin-top:16px;padding:13px 15px;border-left:4px solid var(--yellow);border-radius:0 12px 12px 0;background:#fff9df;color:var(--ink)!important}.translation-toggle{width:100%;margin-top:10px}.example-translation{margin:10px 0 0;padding:11px 14px;border-radius:10px;background:#edf7f1;color:#176344!important;font-weight:750}.tree-quiz{margin-top:22px;padding:22px;background:#fff}.tree-quiz-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}.tree-quiz-head h3{margin:0}.tree-quiz-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.tree-question{padding:15px;border:1px solid var(--line);border-radius:14px}.tree-question p{min-height:42px;margin:0 0 10px;color:var(--ink);font-size:.86rem;font-weight:750}.tree-options{display:grid;gap:7px}.tree-option{min-height:38px;padding:8px;border:1px solid var(--line);border-radius:9px;background:#fff;color:var(--ink);font-size:.78rem;font-weight:700;text-align:left}.tree-option.selected{border-color:var(--blue);background:var(--sky);color:var(--navy)}.tree-option.correct{border-color:#62a987;background:#e8f7ef;color:#176344}.tree-option.wrong{border-color:#d87979;background:#ffeded;color:#922f2f}.tree-quiz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}.tree-result{color:var(--muted);font-size:.82rem}.reading-head{align-items:flex-end;margin-bottom:24px}.reading-head h2{margin-bottom:5px}.cloze-layout{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.92fr);gap:24px;align-items:start}.passage-panel,.questions-panel{border:1px solid var(--line);border-radius:20px;background:#fbfdff}.passage-panel{position:sticky;top:18px;padding:26px}.passage-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}.passage-meta strong{color:var(--navy)}.passage-meta span{color:var(--muted);font-size:.78rem}.passage-text{font:1.12rem/2 Georgia,"Times New Roman",serif}.passage-text p{margin:0 0 1.2em}.passage-text p:last-child{margin-bottom:0}.cloze-blank{display:inline-block;min-width:94px;margin:0 .12em;padding:0 .35em;border-bottom:2px solid #8ea9c6;color:var(--navy);font:800 .92rem/1.8 Inter,"PingFang SC",sans-serif;text-align:center;vertical-align:.06em}.questions-panel{overflow:hidden;background:#fff}.questions-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line);background:#f7faff}.questions-head h3{margin:0;color:var(--deep);font-size:1.05rem}.questions-head span{color:var(--muted);font-size:.78rem}.question-list{display:grid}.quiz-question{padding:18px 20px;border-bottom:1px solid var(--line)}.quiz-question:last-child{border-bottom:0}.quiz-question h4{margin:0 0 11px;color:var(--ink);font-size:.88rem}.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.quiz-option{min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-size:.8rem;font-weight:700;text-align:left}.quiz-option:hover{border-color:#9bb9da;background:#f7fbff}.quiz-option.selected{border-color:var(--blue);background:var(--sky);color:var(--navy);box-shadow:0 0 0 2px rgba(47,112,183,.08)}.quiz-option.correct{border-color:#62a987;background:#e8f7ef;color:#176344}.quiz-option.wrong{border-color:#d87979;background:#ffeded;color:#922f2f}.answer-note{display:none;margin:11px 0 0;padding:10px 12px;border-radius:10px;background:#f4f7fa;color:var(--muted);font-size:.78rem;line-height:1.55}.answer-note.show{display:block}.quiz-actions{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-top:1px solid var(--line);background:#fffffff2;backdrop-filter:blur(8px)}.quiz-result strong,.quiz-result span{display:block}.quiz-result strong{color:var(--navy)}.quiz-result span{margin-top:3px;color:var(--muted);font-size:.75rem}.quiz-buttons{display:flex;gap:8px}.btn:disabled{cursor:not-allowed;opacity:.48;transform:none}.reading-foot{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
+    .tree-branches.four{grid-template-columns:repeat(4,1fr)}.tree-branches.four::before{left:12.5%;right:12.5%}
+    .history{margin-top:20px}.history-head{margin-bottom:16px}.history-head h2{margin-bottom:0}.text-btn{padding:4px;border:0;background:transparent;color:var(--muted);font-size:.76rem;text-decoration:underline}.history-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.record{padding:15px;border:1px solid var(--line);border-radius:14px;background:#fbfdff}.record time,.record strong,.record span{display:block}.record time{margin-bottom:9px;color:var(--muted);font-size:.72rem}.record strong{margin-bottom:4px;color:var(--navy)}.record span{color:var(--muted);font-size:.76rem}
+    @media(max-width:980px){.workspace{grid-template-columns:1fr}.side{grid-template-columns:repeat(3,1fr)}.tree-stage,.cloze-layout{grid-template-columns:1fr}.passage-panel{position:static}.tree-quiz-list{grid-template-columns:1fr}}
+    @media(max-width:760px){.shell{width:calc(100% - 24px);padding-top:18px}.topbar,.overview-main,.toolbar,.assessment,.reading-head,.tree-head{align-items:stretch;flex-direction:column}.topbar{display:flex}.timer{min-width:0}.metrics{grid-template-columns:repeat(2,1fr)}.tabs{display:flex;overflow-x:auto;padding-bottom:5px}.tab{min-width:118px}.sentence{min-height:180px;margin-top:24px;padding:20px;font-size:1.45rem}.side,.history-list{grid-template-columns:1fr}.marker-buttons,.assessment-buttons{width:100%}.marker,.assessment-buttons button{flex:1 1 auto}.tree-canvas{min-height:0;padding:22px 16px}.tree-branches,.tree-branches.four{grid-template-columns:1fr}.tree-branches::before,.tree-node::before{display:none}.tree-center{margin-bottom:16px}.tree-quiz-foot{align-items:stretch;flex-direction:column}.tree-quiz-foot .btn{width:100%}.passage-panel{padding:20px}.passage-text{font-size:1.05rem;line-height:1.95}.questions-panel{border-radius:16px}.quiz-actions{align-items:stretch;flex-direction:column}.quiz-buttons{width:100%}.quiz-buttons .btn{flex:1}}
+    @media(max-width:480px){.lesson-card{padding:20px 16px;border-radius:18px}.card-head{align-items:flex-start;flex-direction:column}.nav{grid-template-columns:1fr 1fr}.dots{grid-column:1/-1;grid-row:1}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+    .course-home-link{display:inline-flex;margin:0 0 14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--navy);font-size:.82rem;font-weight:800;text-decoration:none}
+    .day11 .tab[data-view="0"],.day11 .tab[data-view="1"],.day11 .tab[data-view="2"],.day11 .tab[data-view="3"]{display:none}.day11 .tabs{grid-template-columns:repeat(2,1fr)}.day11 .track,.day11 .metrics{display:none}.day11 .overview{padding-bottom:24px}
+  </style>
+</head>
+<body class="day11">
+  <div class="shell">
+    <a class="course-home-link" href="../../../index.html">← 返回课程记录</a>
+    <header class="topbar">
+      <div><p class="eyebrow">学生 01 · 课堂辅助</p><h1>宏浩英语课堂</h1></div>
+      <div class="timer" aria-label="本次课堂计时">
+        <span>本次有效用时</span><strong id="timer">00:00</strong>
+        <div class="timer-actions"><button id="timerToggle" class="btn primary">开始</button><button id="timerReset" class="btn quiet">归零</button></div>
+      </div>
+    </header>
+
+    <section class="overview">
+      <div class="overview-main">
+        <div><span class="demo">课程存档</span><h2>Day 11 · 单词树 + 主题完形填空</h2><p>用10棵单词树认识词根、词缀、合成词和词性变化，再完成屠呦呦主题完形填空。</p></div>
+        <div class="progress-copy"><strong>2项</strong><span>学习任务</span></div>
+      </div>
+      <div class="track"><i id="progressBar"></i></div>
+      <div class="metrics">
+        <div class="metric"><span>生词率</span><strong id="rate">0%</strong></div>
+        <div class="metric"><span>模糊词</span><strong id="uncertain">0</strong></div>
+        <div class="metric"><span>不认识</span><strong id="unknown">0</strong></div>
+        <div class="metric"><span>已评句子</span><strong id="assessed">0</strong></div>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="课程关卡">
+      <button class="tab active" data-view="0">第1关<span>句子 1–5</span></button>
+      <button class="tab" data-view="1">第2关<span>句子 6–10</span></button>
+      <button class="tab" data-view="2">第3关<span>句子 11–15</span></button>
+      <button class="tab" data-view="3">第4关<span>句子 16–20</span></button>
+      <button class="tab" data-view="wordtree">单词树<span>10棵树 · 41词</span></button>
+      <button class="tab" data-view="reading">完形填空<span id="readingCount">约150词 · 10题</span></button>
+    </nav>
+
+    <main>
+      <section id="workspace" class="workspace">
+        <article class="lesson-card">
+          <div class="card-head">
+            <div><p id="sentenceNo" class="small-label">句子 1 / 20</p><span id="focus" class="tag">基础主干</span></div>
+            <button id="structure" class="btn outline">显示句子结构</button>
+          </div>
+          <div id="sentence" class="sentence" aria-label="英文句子"></div>
+          <div id="legend" class="legend" hidden>
+            <span><i style="background:#cfe4ff"></i>主语</span><span><i style="background:#ccefdc"></i>动作/状态</span><span><i style="background:#ffe2b5"></i>对象/补充</span><span><i style="background:#dfcdf9"></i>时间、地点或从句</span>
+          </div>
+          <div class="toolbar">
+            <div><strong>生词荧光笔</strong><small>选择颜色，再点击句中的单词</small></div>
+            <div class="marker-buttons">
+              <button class="marker active" data-marker="uncertain"><i class="yellow"></i>有点模糊</button>
+              <button class="marker" data-marker="unknown"><i class="red"></i>不认识</button>
+              <button class="marker" data-marker="erase">清除标记</button>
+            </div>
+          </div>
+          <div class="assessment"><span>这句话理解得怎么样？</span><div class="assessment-buttons">
+            <button data-assess="understood">能独立理解</button><button data-assess="prompted">提醒后理解</button><button data-assess="review">需要再讲</button>
+          </div></div>
+          <footer class="nav"><button id="prev" class="btn outline">上一句</button><div id="dots" class="dots"></div><button id="next" class="btn primary">下一句</button></footer>
+        </article>
+        <aside class="side">
+          <section class="side-card"><div class="side-title"><h3>本关评价</h3><span id="levelLabel">第1关</span></div><p>完成5个句子后，记录本关整体表现。</p><div class="stars" id="stars"><button data-star="1">★</button><button data-star="2">★</button><button data-star="3">★</button><button data-star="4">★</button><button data-star="5">★</button></div></section>
+          <section class="side-card"><div class="side-title"><h3>本次生词</h3><span id="markedTotal">0个</span></div><div id="markedWords" class="marked empty">还没有标记生词</div></section>
+          <section class="side-card"><h3>课堂记录</h3><p>保存后可以对比不同日期的用时、进度和生词率。</p><button id="save" class="btn primary full">保存本次记录</button><button id="copy" class="btn outline full">复制课堂小结</button><span id="notice" class="notice"></span></section>
+        </aside>
+      </section>
+
+      <section id="wordTrees" class="word-trees" hidden>
+        <div class="tree-head">
+          <div><p class="small-label">词汇规律 · 可分两组学习</p><h2>一个中心词，长出一组新单词</h2><p>前5棵复习基础构词，后5棵学习九年级第一单元词族。点击分支可查看词性、拆词说明和例句。</p></div>
+          <button id="toReading" class="btn primary">学完去做完形填空</button>
+        </div>
+        <div id="treeSelector" class="tree-selector" aria-label="选择单词树"></div>
+        <div class="tree-stage">
+          <div id="treeCanvas" class="tree-canvas" aria-label="单词树"></div>
+          <aside id="treeDetail" class="tree-detail" aria-live="polite"></aside>
+        </div>
+        <section class="tree-quiz" aria-label="单词树快速判断">
+          <div class="tree-quiz-head"><h3>6道快速判断</h3><span class="tag">看懂规律再答</span></div>
+          <div id="treeQuiz" class="tree-quiz-list"></div>
+          <div class="tree-quiz-foot"><div id="treeResult" class="tree-result">完成6题后检查答案。</div><button id="treeSubmit" class="btn primary" disabled>检查答案</button></div>
+        </section>
+      </section>
+
+      <section id="reading" class="reading" hidden>
+        <div class="reading-head"><div><p class="small-label">第一单元主题 · 完形填空</p><h2>Tu Youyou: A Great Chinese Scientist</h2><p>先通读文章，再完成右侧10道题。少量主题词已直接标注中文。</p></div><div class="marker-buttons"><button class="marker active" data-marker="uncertain"><i class="yellow"></i>有点模糊</button><button class="marker" data-marker="unknown"><i class="red"></i>不认识</button><button class="marker" data-marker="erase">清除标记</button></div></div>
+        <div class="cloze-layout">
+          <article class="passage-panel">
+            <div class="passage-meta"><strong>完形填空正文</strong><span>约150词 · 共10空</span></div>
+            <div id="passageText" class="passage-text" aria-label="完形填空正文"></div>
+          </article>
+          <section class="questions-panel" aria-label="完形填空选项">
+            <div class="questions-head"><h3>选择最合适的答案</h3><span id="quizProgress">已选 0 / 10</span></div>
+            <div id="questionList" class="question-list"></div>
+            <div class="quiz-actions">
+              <div id="quizResult" class="quiz-result"><strong>完成全部题目后交卷</strong><span>交卷后显示得分和逐题解析</span></div>
+              <div class="quiz-buttons"><button id="quizReset" class="btn outline" hidden>重新作答</button><button id="quizSubmit" class="btn primary" disabled>提交答案</button></div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <section class="history"><div class="history-head"><div><p class="small-label">学习记录</p><h2>最近课堂对比</h2></div><button id="clearHistory" class="text-btn">清空学习记录</button></div><div id="historyList" class="history-list empty">保存一次课堂记录后，这里会显示对比。</div></section>
+    </main>
+  </div>
+
+  <script>
+    const lessons = [
+      ["第1关 · 找出that介绍的事物",[["The bus","subject","主语"],["that stops near our school","detail","介绍bus"],["is","verb","状态"],["always full.","object","补充说明"]]],
+      ["第1关 · 找出that介绍的事物",[["The book","subject","主语"],["that is on the desk","detail","介绍book"],["is","verb","状态"],["Lily's.","object","所属关系"]]],
+      ["第1关 · 找出that介绍的人",[["The boy","subject","主语"],["that wears a blue coat","detail","介绍boy"],["is","verb","状态"],["my cousin.","object","身份"]]],
+      ["第1关 · 找出that介绍的事物",[["The shop","subject","主语"],["that sells fresh fruit","detail","介绍shop"],["opens","verb","动作"],["at eight.","object","时间"]]],
+      ["第1关 · 找出that介绍的动物",[["The dog","subject","主语"],["that follows me every morning","detail","介绍dog"],["lives","verb","动作"],["next door.","object","地点"]]],
+      ["第2关 · that后面有新主语",[["I","subject","主语"],["like","verb","动作"],["the picture","object","对象"],["that my sister drew yesterday.","detail","介绍picture"]]],
+      ["第2关 · that后面有新主语",[["We","subject","主语"],["took","verb","动作"],["the train","object","对象"],["that Dad told us about.","detail","介绍train"]]],
+      ["第2关 · that后面有新主语",[["She","subject","主语"],["found","verb","动作"],["the key","object","对象"],["that she lost in the park.","detail","介绍key"]]],
+      ["第2关 · that后面有新主语",[["The salad","subject","主语"],["that my mother made for dinner","detail","介绍salad"],["was","verb","状态"],["very fresh.","object","补充说明"]]],
+      ["第2关 · that后面有新主语",[["The teacher","subject","主语"],["checked","verb","动作"],["the homework","object","对象"],["that the students finished after class.","detail","介绍homework"]]],
+      ["第3关 · 加入地点和时间",[["The restaurant","subject","主语"],["that is next to the hospital","detail","介绍restaurant"],["is","verb","状态"],["busy at lunchtime.","object","补充 + 时间"]]],
+      ["第3关 · when + that",[["When we arrived at the station,","detail","发生时间"],["the bus","subject","主语"],["that goes to the city center","detail","介绍bus"],["was","verb","状态"],["already there.","object","补充说明"]]],
+      ["第3关 · because + that",[["Because the road","detail","原因从句"],["that leads to the market","detail","介绍road"],["was busy,","verb","从句状态"],["we","subject","主句主语"],["left","verb","主句动作"],["home early.","object","地点 + 时间"]]],
+      ["第3关 · that从句里有地点",[["The red bike","subject","主语"],["that my brother rides to school","detail","介绍bike"],["needs","verb","动作"],["a new seat.","object","对象"]]],
+      ["第3关 · while + that",[["While Grandma was cooking,","detail","同时发生"],["I","subject","主句主语"],["washed","verb","主句动作"],["the vegetables","object","对象"],["that we bought at the market.","detail","介绍vegetables"]]],
+      ["第4关 · if + that",[["If you see the girl","detail","条件从句"],["that carries a yellow bag,","detail","介绍girl"],["please give","verb","主句动作"],["this book to her.","object","对象"]]],
+      ["第4关 · 两个that定语从句",[["The library","subject","主语"],["that we visited after school","detail","介绍library"],["had","verb","动作"],["many easy books","object","对象"],["that young students could understand.","detail","介绍books"]]],
+      ["第4关 · that + because",[["The boy","subject","主语"],["that helped the old man at the bus stop","detail","介绍boy"],["missed","verb","动作"],["the first class","object","对象"],["because he arrived late.","detail","原因"]]],
+      ["第4关 · that + after",[["The vegetable soup","subject","主语"],["that my father made last night","detail","介绍soup"],["tasted","verb","状态"],["better","object","补充说明"],["after he added some salt.","detail","时间"]]],
+      ["第4关 · after + that",[["After we finished the project","detail","发生时间"],["that our science teacher gave us,","detail","介绍project"],["everyone in the group","subject","主句主语"],["felt","verb","主句状态"],["tired but happy.","object","补充说明"]]]
+    ];
+    const clozeParagraphs = [
+      ["Tu Youyou is a Chinese scientist. She was born in Ningbo in 1930. As a child, she liked science and medicine（医学）. Later, she joined a team that wanted to help sick people."],
+      ["Many people were ill because of malaria（疟疾）. Tu and her team read Chinese books and did tests. The work was not ",{q:1},", and they failed again. However, Tu did not ",{q:2}," up. She believed they could find a useful medicine（药物）. She got an idea from an old book. After more tests, her team ",{q:3}," artemisinin（青蒿素）, a medicine that could save lives."],
+      ["In 2015, Tu Youyou ",{q:4}," the Nobel Prize（诺贝尔奖）in Medicine. She said the prize belonged to（属于）her whole ",{q:5},". Her story shows that hard work and hope can help us ",{q:6}," difficulties（困难）. Tu is a scientist ",{q:7}," makes China proud（自豪的）. She is also a good example ",{q:8}," young people. We should learn ",{q:9}," her and try to help ",{q:10},"."]
+    ];
+    const clozeQuestions = [
+      {n:1,answer:"B",reason:"后面说他们又失败了，说明研究工作并不容易。not easy 表示“不容易”。",options:{A:"long",B:"easy",C:"young",D:"warm"}},
+      {n:2,answer:"D",reason:"give up 是固定搭配，表示“放弃”；did not give up 表示她没有放弃。",options:{A:"look",B:"come",C:"get",D:"give"}},
+      {n:3,answer:"A",reason:"经过多次试验后，团队找到了青蒿素。found 是 find 的过去式。",options:{A:"found",B:"lost",C:"bought",D:"carried"}},
+      {n:4,answer:"C",reason:"won the Nobel Prize 是“获得诺贝尔奖”的常用表达。",options:{A:"read",B:"made",C:"won",D:"took"}},
+      {n:5,answer:"B",reason:"前文多次提到她和团队共同研究，因此奖项属于整个 team。",options:{A:"school",B:"team",C:"city",D:"room"}},
+      {n:6,answer:"A",reason:"face difficulties 是常用搭配，表示“面对困难”。",options:{A:"face",B:"close",C:"wash",D:"draw"}},
+      {n:7,answer:"C",reason:"空格后的内容介绍前面的 scientist，that 引导定语从句。",options:{A:"what",B:"when",C:"that",D:"where"}},
+      {n:8,answer:"D",reason:"an example for young people 表示“年轻人的榜样”。",options:{A:"at",B:"on",C:"from",D:"for"}},
+      {n:9,answer:"B",reason:"learn from somebody 是固定搭配，表示“向某人学习”。",options:{A:"with",B:"from",C:"after",D:"about"}},
+      {n:10,answer:"A",reason:"文章强调帮助病人和其他人，help others 符合全文主题。",options:{A:"others",B:"nothing",C:"herself",D:"books"}}
+    ];
+    const wordTrees = [
+      {name:"help 家族",base:{word:"help",pos:"v. / n.",posName:"动词 / 名词",meaning:"帮助",build:"中心词 help",note:"help既可以作动词“帮助”，也可以作名词“帮助”。",example:"We help sick people."},branches:[
+        {word:"helper",pos:"n.",posName:"名词",meaning:"帮手；助手",build:"help + -er",note:"-er常表示“做这件事的人”。",example:"The helper carried the box."},
+        {word:"helpful",pos:"adj.",posName:"形容词",meaning:"有帮助的",build:"help + -ful",note:"-ful常表示“有……的”。",example:"This book is helpful."},
+        {word:"helpless",pos:"adj.",posName:"形容词",meaning:"无助的",build:"help + -less",note:"-less常表示“没有……的”。",example:"The small bird looked helpless."}
+      ]},
+      {name:"care 家族",base:{word:"care",pos:"v. / n.",posName:"动词 / 名词",meaning:"关心；小心",build:"中心词 care",note:"care可以表示“关心”，也和“小心、在意”有关。",example:"We care about our family."},branches:[
+        {word:"careful",pos:"adj.",posName:"形容词",meaning:"小心的；仔细的",build:"care + -ful",note:"有小心、在意的态度，所以是“仔细的”。",example:"Please be careful."},
+        {word:"careless",pos:"adj.",posName:"形容词",meaning:"粗心的",build:"care + -less",note:"缺少小心和在意，所以是“粗心的”。",example:"A careless driver is dangerous."},
+        {word:"carefully",pos:"adv.",posName:"副词",meaning:"小心地；仔细地",build:"careful + -ly",note:"-ly常把形容词变成副词，说明动作怎样进行。",example:"She checked her work carefully."}
+      ]},
+      {name:"use 家族",base:{word:"use",pos:"v. / n.",posName:"动词 / 名词",meaning:"使用；用途",build:"中心词 use",note:"use作动词时表示“使用”，作名词时可以表示“用途”。",example:"We use English in class."},branches:[
+        {word:"user",pos:"n.",posName:"名词",meaning:"使用者；用户",build:"use + -r",note:"use末尾已有e，只加-r，也表示“做这件事的人”。",example:"The user opened the website."},
+        {word:"useful",pos:"adj.",posName:"形容词",meaning:"有用的",build:"use + -ful",note:"-ful表示“有……的”，所以是“有用的”。",example:"This book is useful."},
+        {word:"useless",pos:"adj.",posName:"形容词",meaning:"无用的",build:"use + -less",note:"-less表示“没有……的”，所以是“没有用的”。",example:"The broken pen is useless."}
+      ]},
+      {name:"hope 家族",base:{word:"hope",pos:"v. / n.",posName:"动词 / 名词",meaning:"希望",build:"中心词 hope",note:"hope可以表示“希望”这个想法，也可以表示“希望某事发生”。",example:"We hope for good news."},branches:[
+        {word:"hopeful",pos:"adj.",posName:"形容词",meaning:"充满希望的",build:"hope + -ful",note:"-ful表示“有……的”，所以是“有希望的”。",example:"We are hopeful about the future."},
+        {word:"hopeless",pos:"adj.",posName:"形容词",meaning:"没有希望的",build:"hope + -less",note:"-less表示“没有……的”，所以是“没有希望的”。",example:"The task is hard, but not hopeless."},
+        {word:"hopefully",pos:"adv.",posName:"副词",meaning:"有希望地；但愿",build:"hopeful + -ly",note:"-ly把hopeful变成副词，常用来表达“但愿”。",example:"Hopefully, we can finish today."}
+      ]},
+      {name:"work 家族",base:{word:"work",pos:"v. / n.",posName:"动词 / 名词",meaning:"工作；学习任务",build:"中心词 work",note:"work是中心词；这一组还会看到“两个词合在一起”的合成词。",example:"They work hard every day."},branches:[
+        {word:"worker",pos:"n.",posName:"名词",meaning:"工人；工作者",build:"work + -er",note:"-er表示“做这件事的人”。",example:"The worker fixed the machine."},
+        {word:"homework",pos:"n.",posName:"名词",meaning:"家庭作业",build:"home + work",note:"这是合成词：home和work两个完整单词合在一起。",example:"He finished his homework."},
+        {word:"housework",pos:"n.",posName:"名词",meaning:"家务劳动",build:"house + work",note:"这是合成词：house和work合在一起，表示家里需要完成的清洁、整理等工作。",example:"We share the housework."},
+        {word:"teamwork",pos:"n.",posName:"名词",meaning:"团队合作",build:"team + work",note:"这是合成词：team和work合在一起，表示团队合作。",example:"Teamwork helped us win."}
+      ]},
+      {name:"class 家族",base:{word:"class",pos:"n.",posName:"名词",meaning:"班级；课",build:"中心词 class",note:"class是这一组的中心词。它既可以表示“班级”，也可以表示“一节课”。",example:"We are in the same class."},branches:[
+        {word:"classic",pos:"adj. / n.",posName:"形容词 / 名词",meaning:"经典的；经典作品",build:"class + -ic",note:"-ic常构成形容词。classic强调经久不衰、具有代表性。",example:"This is a classic story."},
+        {word:"classical",pos:"adj.",posName:"形容词",meaning:"古典的；经典的",build:"classic + -al",note:"-al常构成形容词。classical常用于古典音乐、古典艺术等。",example:"She likes classical music."},
+        {word:"classmate",pos:"n.",posName:"名词",meaning:"同班同学",build:"class + mate",note:"这是合成词：class和mate合在一起，表示同班同学。",example:"My classmate helped me."}
+      ]},
+      {name:"convince 家族",base:{word:"convince",pos:"v.",posName:"动词",meaning:"使相信；说服",build:"中心词 convince",note:"convince常用于 convince somebody to do something，表示“说服某人做某事”。",example:"I convinced him to try again."},branches:[
+        {word:"convinced",pos:"adj.",posName:"形容词",meaning:"确信的；深信的",build:"convince + -d",note:"convinced描述人的感受，表示某人已经相信或确信。",example:"I am convinced that he is right."},
+        {word:"convincing",pos:"adj.",posName:"形容词",meaning:"令人信服的",build:"convince + -ing",note:"convincing描述让别人相信的人、理由或说法。",example:"Her answer sounds convincing."},
+        {word:"unconvinced",pos:"adj.",posName:"形容词",meaning:"不信服的",build:"un- + convinced",note:"前缀un-表示“不”，所以unconvinced表示“没有被说服的”。",example:"He remained unconvinced."}
+      ]},
+      {name:"manage 家族",base:{word:"manage",pos:"v.",posName:"动词",meaning:"设法完成；管理",build:"中心词 manage",note:"manage既可以表示“管理”，也常表示虽然困难但最终设法做成。",example:"She managed to finish the work."},branches:[
+        {word:"manager",pos:"n.",posName:"名词",meaning:"经理；管理者",build:"manage + -r",note:"-er或-r常表示“做这件事的人”。",example:"The manager spoke to us."},
+        {word:"management",pos:"n.",posName:"名词",meaning:"管理；经营",build:"manage + -ment",note:"-ment常把动词变成名词，management表示管理这件事。",example:"Good time management is important."},
+        {word:"manageable",pos:"adj.",posName:"形容词",meaning:"可处理的；能应付的",build:"manage + -able",note:"-able表示“能够……的”，manageable就是能够处理或应付的。",example:"The task is manageable."}
+      ]},
+      {name:"true 家族",base:{word:"true",pos:"adj.",posName:"形容词",meaning:"真实的；正确的",build:"中心词 true",note:"true是形容词，可以描述事情真实，也可以表示答案正确。",example:"The story is true."},branches:[
+        {word:"truth",pos:"n.",posName:"名词",meaning:"事实；真相",build:"true → truth",note:"true变成名词truth时拼写发生变化，不是直接添加后缀。",example:"Please tell me the truth."},
+        {word:"truly",pos:"adv.",posName:"副词",meaning:"真正地；确实",build:"true - e + -ly",note:"true去掉末尾e再加-ly，变成副词truly。",example:"I am truly sorry."},
+        {word:"truthful",pos:"adj.",posName:"形容词",meaning:"诚实的；真实的",build:"truth + -ful",note:"truth加-ful构成形容词，表示说真话的或真实的。",example:"He gave a truthful answer."}
+      ]},
+      {name:"believe 家族",base:{word:"believe",pos:"v.",posName:"动词",meaning:"相信；认为",build:"中心词 believe",note:"believe是动词，表示相信某人、某事或认为某件事是真的。",example:"I believe you."},branches:[
+        {word:"belief",pos:"n.",posName:"名词",meaning:"信念；相信",build:"believe → belief",note:"believe变为名词belief时，词尾-ve变成-f。",example:"Her belief gave her strength."},
+        {word:"believable",pos:"adj.",posName:"形容词",meaning:"可信的",build:"believe - e + -able",note:"-able表示“能够……的”，believable就是能够让人相信的。",example:"The story is believable."},
+        {word:"unbelievable",pos:"adj.",posName:"形容词",meaning:"难以置信的",build:"un- + believable",note:"前缀un-表示“不”，所以unbelievable表示难以让人相信。",example:"The result was unbelievable."}
+      ]}
+    ];
+    const exampleTranslations = {
+      help:"我们帮助病人。",helper:"那位帮手搬了箱子。",helpful:"这本书很有帮助。",helpless:"那只小鸟看起来很无助。",
+      care:"我们关心家人。",careful:"请小心。",careless:"粗心的司机很危险。",carefully:"她仔细地检查了作业。",
+      use:"我们在课堂上使用英语。",user:"那名用户打开了网页。",useful:"这本书很有用。",useless:"这支坏掉的钢笔没有用了。",
+      hope:"我们希望有好消息。",hopeful:"我们对未来充满希望。",hopeless:"这项任务很难，但并非毫无希望。",hopefully:"希望我们今天能完成。",
+      work:"他们每天努力工作。",worker:"工人修好了机器。",homework:"他完成了家庭作业。",housework:"我们分担家务。",teamwork:"团队合作帮助我们获胜。",
+      class:"我们在同一个班。",classic:"这是一个经典故事。",classical:"她喜欢古典音乐。",classmate:"我的同班同学帮助了我。",
+      convince:"我说服他再试一次。",convinced:"我确信他是对的。",convincing:"她的回答听起来很有说服力。",unconvinced:"他仍然不信服。",
+      manage:"她设法完成了这项工作。",manager:"经理和我们交谈了。",management:"良好的时间管理很重要。",manageable:"这项任务是可以处理的。",
+      true:"这个故事是真的。",truth:"请告诉我真相。",truly:"我真的很抱歉。",truthful:"他给出了诚实的回答。",
+      believe:"我相信你。",belief:"她的信念给了她力量。",believable:"这个故事是可信的。",unbelievable:"这个结果令人难以置信。"
+    };
+    const treeQuestions = [
+      {q:"后缀 -ful 通常表示什么？",options:["有……的","没有……的"],answer:0},
+      {q:"careless 的意思是哪一个？",options:["仔细的","粗心的"],answer:1},
+      {q:"worker 主要表示什么？",options:["做工作的人","工作这件事"],answer:0},
+      {q:"management 是什么词性？",options:["名词","形容词"],answer:0},
+      {q:"描述“令人信服的理由”应该用哪个词？",options:["convinced","convincing"],answer:1},
+      {q:"believe 变成名词后是哪一个？",options:["belief","believable"],answer:0}
+    ];
+    const KEY="honghao-day11-that-v1", HKEY="honghao-history-v1";
+    const base={view:"wordtree",index:0,marker:"uncertain",structure:false,marks:{},assess:{},ratings:{},readingAssess:"",treeIndex:0,treeWord:"help",treeAnswers:{},treeSubmitted:false,treeQuizVersion:2,clozeAnswers:{},clozeSubmitted:false,seconds:0};
+    const savedState=JSON.parse(localStorage.getItem(KEY)||"{}");
+    let state={...base,...savedState}, timerId=null, treeRevealed=false, exampleRevealed=false;
+    if(savedState.treeQuizVersion!==2){state.treeAnswers={};state.treeSubmitted=false;state.treeQuizVersion=2}
+    const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+    const saveState=()=>localStorage.setItem(KEY,JSON.stringify(state));
+    const words=t=>t.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g)||[];
+    const tokens=t=>t.match(/[A-Za-z]+(?:'[A-Za-z]+)?|[^A-Za-z]+/g)||[];
+    const fmt=s=>`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;
+
+    function tokenText(host,text,prefix,start=0){let i=start;tokens(text).forEach(token=>{if(/^[A-Za-z]/.test(token)){const b=document.createElement("button"),key=`${prefix}-${i}`;b.className=`word ${state.marks[key]||""}`;b.textContent=token;b.dataset.key=key;b.dataset.word=token.toLowerCase();b.onclick=()=>mark(key);host.append(b);i++}else host.append(document.createTextNode(token))});return i}
+    function mark(key){state.marker==="erase"?delete state.marks[key]:state.marks[key]=state.marker;saveState();render();metrics();markedWords()}
+    function current(){return lessons[state.view*5+state.index]}
+    function sentenceRender(){const item=current(),id=state.view*5+state.index+1;$("#sentenceNo").textContent=`句子 ${id} / 20`;$("#focus").textContent=item[0];$("#sentence").innerHTML="";let n=0;item[1].forEach(([text,type,label])=>{const span=document.createElement("span");span.className="segment";if(state.structure){span.classList.add(type);span.dataset.label=label}n=tokenText(span,text,`s${id}`,n);$("#sentence").append(span)});$("#structure").textContent=state.structure?"隐藏句子结构":"显示句子结构";$("#legend").hidden=!state.structure;$("#levelLabel").textContent=`第${state.view+1}关`;assessRender();dotsRender();starsRender()}
+    function assessRender(){const id=state.view*5+state.index+1;$$('[data-assess]').forEach(b=>b.classList.toggle("selected",state.assess[`s${id}`]===b.dataset.assess))}
+    function dotsRender(){$("#dots").innerHTML="";for(let i=0;i<5;i++){const b=document.createElement("button"),id=state.view*5+i+1;b.className=`dot ${i===state.index?"current":""} ${state.assess[`s${id}`]?"done":""}`;b.ariaLabel=`本关第${i+1}句`;b.onclick=()=>{state.index=i;state.structure=false;saveState();render()};$("#dots").append(b)}}
+    function starsRender(){const r=Number(state.ratings[state.view]||0);$$('[data-star]').forEach(b=>b.classList.toggle("filled",Number(b.dataset.star)<=r))}
+    function selectedTreeWord(){const tree=wordTrees[state.treeIndex]||wordTrees[0];return [tree.base,...tree.branches].find(item=>item.word===state.treeWord)||tree.base}
+    function treeRender(){
+      const selector=$("#treeSelector"),canvas=$("#treeCanvas"),detail=$("#treeDetail"),quiz=$("#treeQuiz"),tree=wordTrees[state.treeIndex]||wordTrees[0],selected=selectedTreeWord();selector.innerHTML="";canvas.innerHTML="";detail.innerHTML="";quiz.innerHTML="";
+      wordTrees.forEach((item,i)=>{const b=document.createElement("button");b.className=i===state.treeIndex?"active":"";b.textContent=item.name;b.onclick=()=>{state.treeIndex=i;state.treeWord=wordTrees[i].base.word;treeRevealed=false;exampleRevealed=false;saveState();treeRender()};selector.append(b)});
+      const center=document.createElement("button"),branches=document.createElement("div");center.className=`tree-center ${treeRevealed&&selected.word===tree.base.word?"selected":""}`;center.innerHTML=`${tree.base.word} <em>${tree.base.pos}</em>`;center.onclick=()=>{state.treeWord=tree.base.word;treeRevealed=true;exampleRevealed=false;saveState();treeRender()};branches.className=`tree-branches ${tree.branches.length===4?"four":""}`;tree.branches.forEach(item=>{const b=document.createElement("button");b.className=`tree-node ${treeRevealed&&selected.word===item.word?"selected":""}`;b.innerHTML=`${item.word} <em>${item.pos}</em>`;b.onclick=()=>{state.treeWord=item.word;treeRevealed=true;exampleRevealed=false;saveState();treeRender()};branches.append(b)});canvas.append(center,branches);
+      if(!treeRevealed){const prompt=document.createElement("div"),label=document.createElement("span"),title=document.createElement("h3"),copy=document.createElement("p");prompt.className="reveal-prompt";label.className="tag";label.textContent="先猜一猜";title.textContent="点击左侧单词揭晓答案";copy.textContent="先根据中心词、词缀和词性猜意思，再点击单词查看中文和拆词说明。";prompt.append(label,title,copy);detail.append(prompt)}else{const label=document.createElement("span"),title=document.createElement("h3"),meaning=document.createElement("div"),build=document.createElement("div"),note=document.createElement("p"),example=document.createElement("p"),toggle=document.createElement("button");label.className="tag";label.textContent=selected.word===tree.base.word?"中心词 / 词干":"点击后的拆词说明";title.textContent=`${selected.word}  ${selected.pos}`;meaning.className="meaning";meaning.textContent=`${selected.meaning} · ${selected.posName}`;build.className="word-build";build.textContent=selected.build;note.textContent=selected.note;example.className="example";example.textContent=`例句：${selected.example}`;toggle.className="btn outline translation-toggle";toggle.textContent=exampleRevealed?"隐藏中文翻译":"查看中文翻译";toggle.onclick=()=>{exampleRevealed=!exampleRevealed;treeRender()};detail.append(label,title,meaning,build,note,example,toggle);if(exampleRevealed){const translation=document.createElement("p");translation.className="example-translation";translation.textContent=`中文：${exampleTranslations[selected.word]}`;detail.append(translation)}}
+      treeQuestions.forEach((item,i)=>{const card=document.createElement("article"),q=document.createElement("p"),opts=document.createElement("div");card.className="tree-question";q.textContent=`${i+1}. ${item.q}`;opts.className="tree-options";item.options.forEach((option,j)=>{const b=document.createElement("button"),picked=Number(state.treeAnswers[i])===j;b.className=`tree-option ${picked?"selected":""}`;b.textContent=option;b.disabled=state.treeSubmitted;if(state.treeSubmitted){if(j===item.answer)b.classList.add("correct");else if(picked)b.classList.add("wrong")}b.onclick=()=>{state.treeAnswers[i]=j;saveState();treeRender()};opts.append(b)});card.append(q,opts);quiz.append(card)});
+      const answered=Object.keys(state.treeAnswers).length,score=treeQuestions.filter((q,i)=>Number(state.treeAnswers[i])===q.answer).length;$("#treeSubmit").disabled=answered<treeQuestions.length&&!state.treeSubmitted;$("#treeSubmit").textContent=state.treeSubmitted?"重新作答":"检查答案";$("#treeResult").textContent=state.treeSubmitted?`答对 ${score} / ${treeQuestions.length} 题。${score===treeQuestions.length?"已经看懂这些构词规律。":"再点一遍上面的单词树看看。"}`:`已完成 ${answered} / ${treeQuestions.length} 题。`;
+    }
+    function readingWords(){return clozeParagraphs.flatMap(p=>p.filter(x=>typeof x==="string").flatMap(words))}
+    function readingRender(){
+      const passage=$("#passageText"),list=$("#questionList");passage.innerHTML="";list.innerHTML="";let wordIndex=0;
+      clozeParagraphs.forEach(parts=>{const p=document.createElement("p");parts.forEach(part=>{if(typeof part==="string")wordIndex=tokenText(p,part,"r",wordIndex);else{const blank=document.createElement("span");blank.className="cloze-blank";blank.textContent=`(${part.q}) ______`;p.append(blank)}});passage.append(p)});
+      clozeQuestions.forEach(q=>{const card=document.createElement("article"),title=document.createElement("h4"),grid=document.createElement("div"),note=document.createElement("p");card.className="quiz-question";title.textContent=`第 ${q.n} 题`;grid.className="option-grid";Object.entries(q.options).forEach(([letter,label])=>{const b=document.createElement("button"),selected=state.clozeAnswers[q.n]===letter;b.className=`quiz-option ${selected?"selected":""}`;b.textContent=`${letter}. ${label}`;b.disabled=state.clozeSubmitted;if(state.clozeSubmitted){if(letter===q.answer)b.classList.add("correct");else if(selected)b.classList.add("wrong")}b.onclick=()=>{state.clozeAnswers[q.n]=letter;saveState();readingRender()};grid.append(b)});note.className=`answer-note ${state.clozeSubmitted?"show":""}`;note.textContent=`答案：${q.answer}. ${q.options[q.answer]}。${q.reason}`;card.append(title,grid,note);list.append(card)});
+      const answered=Object.keys(state.clozeAnswers).filter(n=>state.clozeAnswers[n]).length,score=clozeQuestions.filter(q=>state.clozeAnswers[q.n]===q.answer).length;$("#quizProgress").textContent=`已选 ${answered} / 10`;$("#quizSubmit").disabled=answered<10||state.clozeSubmitted;$("#quizSubmit").hidden=state.clozeSubmitted;$("#quizReset").hidden=!state.clozeSubmitted;if(state.clozeSubmitted){$("#quizResult").innerHTML=`<strong>得分 ${score} / 10</strong><span>${score===10?"全部正确，完成得很好。":"向下查看每题答案和解析。"}</span>`}else{$("#quizResult").innerHTML=`<strong>${answered===10?"已经全部完成，可以交卷":"完成全部题目后交卷"}</strong><span>${answered===10?"交卷后显示得分和逐题解析":`还剩 ${10-answered} 题未完成`}</span>`}
+    }
+    function render(){const read=state.view==="reading",tree=state.view==="wordtree",lesson=!read&&!tree;$("#workspace").hidden=!lesson;$("#wordTrees").hidden=!tree;$("#reading").hidden=!read;$$('.tab').forEach(b=>b.classList.toggle("active",b.dataset.view===String(state.view)));if(read)readingRender();else if(tree)treeRender();else sentenceRender();$$('[data-marker]').forEach(b=>b.classList.toggle("active",b.dataset.marker===state.marker))}
+    const allCount=()=>lessons.flatMap(x=>x[1].flatMap(y=>words(y[0]))).length+readingWords().length;
+    function entries(){return Object.entries(state.marks).filter(x=>["uncertain","unknown"].includes(x[1]))}
+    function metrics(){const e=entries(),u=e.filter(x=>x[1]==="uncertain").length,k=e.filter(x=>x[1]==="unknown").length,a=Object.keys(state.assess).length;$("#uncertain").textContent=u;$("#unknown").textContent=k;$("#assessed").textContent=a;$("#rate").textContent=`${Math.round(e.length/allCount()*100)}%`;const progressText=$("#progressText");if(progressText)progressText.textContent=`${a} / 20`;$("#progressBar").style.width=`${a/20*100}%`;$("#markedTotal").textContent=`${e.length}个`}
+    function findWord(key){const [prefix,raw]=key.split("-"),i=Number(raw);if(prefix==="r")return readingWords()[i]||"";const id=Number(prefix.slice(1));return lessons[id-1][1].flatMap(x=>words(x[0]))[i]||""}
+    function markedWords(){const map=new Map;entries().forEach(([k,s])=>{const w=findWord(k).toLowerCase(),old=map.get(w);if(w)map.set(w,old==="unknown"||s==="unknown"?"unknown":"uncertain")});const host=$("#markedWords");if(!map.size){host.className="marked empty";host.textContent="还没有标记生词";return}host.className="marked";host.innerHTML="";[...map].sort().forEach(([w,s])=>{const c=document.createElement("span");c.className=`chip ${s}`;c.textContent=w;host.append(c)})}
+    function timerRender(){$("#timer").textContent=fmt(state.seconds);$("#timerToggle").textContent=timerId?"暂停":"开始"}
+    function toggleTimer(){if(timerId){clearInterval(timerId);timerId=null;saveState()}else timerId=setInterval(()=>{state.seconds++;timerRender();if(state.seconds%5===0)saveState()},1000);timerRender()}
+    function history(){try{return JSON.parse(localStorage.getItem(HKEY)||"[]")}catch{return[]}}
+    function historyRender(){const h=history(),host=$("#historyList");if(!h.length){host.className="history-list empty";host.textContent="保存一次课堂记录后，这里会显示对比。";return}host.className="history-list";host.innerHTML="";h.slice(0,3).forEach(r=>{const a=document.createElement("article");a.className="record";a.innerHTML=`<time>${r.date}</time><strong>完成 ${r.assessed}/20 句 · 用时 ${fmt(r.seconds)}</strong><span>生词率 ${r.rate}% · 平均 ${r.rating} 星</span>`;host.append(a)})}
+    function summary(){const e=entries(),treeScore=treeQuestions.filter((q,i)=>Number(state.treeAnswers[i])===q.answer).length,clozeScore=clozeQuestions.filter(q=>state.clozeAnswers[q.n]===q.answer).length;return [`宏浩英语课堂记录（Day 11 · 单词树 + 主题完形填空）`,`有效用时：${fmt(state.seconds)}`,`单词树判断：${state.treeSubmitted?`${treeScore}/${treeQuestions.length}`:"未提交"}`,`完形填空：${state.clozeSubmitted?`${clozeScore}/10`:"未提交"}`,`生词标记：模糊${e.filter(x=>x[1]==="uncertain").length}个，不认识${e.filter(x=>x[1]==="unknown").length}个`].join("\n")}
+    function notice(t){$("#notice").textContent=t;setTimeout(()=>$("#notice").textContent="",2200)}
+    $$('.tab').forEach(b=>b.onclick=()=>{const view=b.dataset.view;state.view=["reading","wordtree"].includes(view)?view:Number(view);if(view==="wordtree"){treeRevealed=false;exampleRevealed=false}state.index=0;state.structure=false;saveState();render()});
+    $$('[data-marker]').forEach(b=>b.onclick=()=>{state.marker=b.dataset.marker;saveState();render()});
+    $$('[data-assess]').forEach(b=>b.onclick=()=>{const id=state.view*5+state.index+1;state.assess[`s${id}`]=b.dataset.assess;saveState();render();metrics()});
+    $$('[data-reading]').forEach(b=>b.onclick=()=>{state.readingAssess=b.dataset.reading;saveState();readingRender()});
+    $$('[data-star]').forEach(b=>b.onclick=()=>{state.ratings[state.view]=Number(b.dataset.star);saveState();starsRender()});
+    $("#structure").onclick=()=>{state.structure=!state.structure;saveState();sentenceRender()};
+    $("#prev").onclick=()=>{if(state.index>0)state.index--;else if(state.view>0){state.view--;state.index=4}state.structure=false;saveState();render()};
+    $("#next").onclick=()=>{if(state.index<4)state.index++;else if(state.view<3){state.view++;state.index=0}else{state.view="wordtree";state.index=0;treeRevealed=false;exampleRevealed=false}state.structure=false;saveState();render()};
+    $("#timerToggle").onclick=toggleTimer;$("#timerReset").onclick=()=>{if(!confirm("确定把本次有效用时归零吗？其他标记不会清除。"))return;if(timerId){clearInterval(timerId);timerId=null}state.seconds=0;saveState();timerRender()};
+    $("#save").onclick=()=>{const h=history(),ratings=Object.values(state.ratings).map(Number).filter(Boolean);h.unshift({date:new Date().toLocaleString("zh-CN",{hour12:false}),seconds:state.seconds,assessed:Object.keys(state.assess).length,rate:Math.round(entries().length/allCount()*100),rating:ratings.length?(ratings.reduce((a,b)=>a+b,0)/ratings.length).toFixed(1):"—"});localStorage.setItem(HKEY,JSON.stringify(h.slice(0,12)));notice("已保存；登录后会自动同步到云端");historyRender()};
+    $("#copy").onclick=async()=>{try{await navigator.clipboard.writeText(summary());notice("课堂小结已复制")}catch{notice("复制失败，请检查浏览器权限")}};
+    $("#clearHistory").onclick=()=>{if(confirm("确定清空这台设备里的学习记录吗？")){localStorage.removeItem(HKEY);historyRender()}};
+    $("#quizSubmit").onclick=()=>{if(Object.keys(state.clozeAnswers).filter(n=>state.clozeAnswers[n]).length<10)return;state.clozeSubmitted=true;saveState();readingRender();$("#questionList").scrollIntoView({behavior:"smooth",block:"start"})};
+    $("#quizReset").onclick=()=>{state.clozeAnswers={};state.clozeSubmitted=false;saveState();readingRender();$("#passageText").scrollIntoView({behavior:"smooth",block:"start"})};
+    $("#treeSubmit").onclick=()=>{if(state.treeSubmitted){state.treeAnswers={};state.treeSubmitted=false}else{if(Object.keys(state.treeAnswers).length<treeQuestions.length)return;state.treeSubmitted=true}saveState();treeRender()};
+    $("#toReading").onclick=()=>{state.view="reading";saveState();render();window.scrollTo({top:$(".tabs").offsetTop-12,behavior:"smooth"})};
+    $("#readingCount").textContent=`约150词 · 10题`;
+    if(!["reading","wordtree"].includes(state.view))state.view="wordtree";
+    render();metrics();markedWords();timerRender();historyRender();
+  </script>
+  <script>
+    if(location.hostname==="htmlpreview.github.io"){
+      const source=decodeURIComponent(location.search.slice(1));
+      document.querySelector(".course-home-link").href=`${location.origin}${location.pathname}?${source.replace(/\/[^/]+(?:\?.*)?$/,"/index.html")}`;
+    }
+  </script>
+  <script>(function(){const s=document.createElement("script");s.src=location.hostname==="htmlpreview.github.io"?"https://cdn.jsdelivr.net/gh/yuan17377374946-cpu/honghao-english-learning@main/cloud-sync.js?v=2":"../../../shared/cloud-sync.js";document.body.append(s)})();</script>
+</body>
+</html>

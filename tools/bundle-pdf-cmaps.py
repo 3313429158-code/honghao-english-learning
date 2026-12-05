@@ -1,7 +1,7 @@
 """Bundle the unmodified PDF.js binary character maps for static hosting."""
 from pathlib import Path
 import base64,gzip,json
-root=Path(__file__).resolve().parents[1]/'study-assets'/'pdfjs5'
+root=Path(__file__).resolve().parents[1]/'honghao'/'study-desk'/'study-assets'/'pdfjs5'
 maps=sorted((root/'cmaps').glob('*.bcmap'))
 out=root/'cmap-bundles'
 out.mkdir(exist_ok=True)

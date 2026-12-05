@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const vm=require('node:vm');
 const {webcrypto}=require('node:crypto');
-const root=path.resolve(__dirname,'..');
+const root=path.resolve(__dirname,'../honghao/study-desk');
 function setup(saved=null){
   const values=new Map(saved?[['honghao-study-desk.v1',saved]]:[]);
   const node=()=>({append(){},setAttribute(){},addEventListener(){},classList:{toggle(){},add(){}},querySelector(){return node();},querySelectorAll(){return []},focus(){},hidden:false,textContent:''});

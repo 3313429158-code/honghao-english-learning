@@ -2,9 +2,11 @@
 import html, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-OUT = ROOT / 'study-data'
+OUT = ROOT / 'honghao' / 'study-desk' / 'study-data'
 OUT.mkdir(exist_ok=True)
-def read(p): return (ROOT / p).read_text(encoding='utf-8')
+def read(p):
+    subject = 'math' if p.startswith('geometry-weekend-20261130/') else 'english'
+    return (ROOT / 'honghao' / subject / p).read_text(encoding='utf-8')
 def js_json(p, prefix): return json.JSONDecoder().raw_decode(read(p).split(prefix, 1)[1])[0]
 def plain(s):
     s = re.sub(r'<span class=["\']frac["\']><span>(.*?)</span><span>(.*?)</span></span>', r'(\1)/(\2)', s)

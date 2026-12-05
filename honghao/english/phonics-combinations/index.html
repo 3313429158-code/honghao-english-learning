@@ -1,0 +1,6560 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#285d4a"><title>宏浩自然拼读 · 字母组合与单词集合</title><meta name="description" content="常见自然拼读字母组合、英式音标、发音提示与配套单词，支持例词朗读、慢速、遮词、课堂选词与打印。"><style>:root{--ink:#203b35;--muted:#798a7f;--green:#285d4a;--paper:#f6f7f1;--line:#dde5d9;--pale:#e9f0e3;--gold:#d8a843;--word:32px;font-family:Inter,'PingFang SC','Microsoft YaHei',Arial,sans-serif;color:var(--ink);background:var(--paper)}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer;border:0}button:disabled{opacity:.4;cursor:default}a{color:var(--green)}button,a,input,select{outline-offset:4px}.app{display:grid;grid-template-columns:228px minmax(0,1fr);min-height:100vh}.sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#edf2e6;border-right:1px solid var(--line);padding:30px 20px;gap:30px}.brand{display:flex;align-items:center;gap:10px;background:none;text-align:left;color:var(--ink);padding:0}.brand-icon{font:25px Georgia,serif;width:41px;height:43px;border-radius:11px;background:var(--green);color:#fff;display:grid;place-items:center}.brand strong{display:block;font-size:17px}.brand small{display:block;font-size:9px;letter-spacing:1.8px;color:#7f8f7b;margin-top:5px}.eyebrow{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:600}.categories{display:flex;flex-direction:column;gap:5px;margin-top:15px}.nav-btn{display:flex;justify-content:space-between;align-items:center;border-radius:9px;padding:12px 11px;text-align:left;background:none;color:#5f735f;font-size:13px}.nav-btn:hover{background:#e0e9d8}.nav-btn.active{color:#fff;background:var(--green)}.nav-btn small{font-size:10px;opacity:.65}.side-foot{margin-top:auto;border-top:1px solid #d7e2d0;padding:20px 7px 0;font-size:11px;line-height:1.9;color:#81917b}.side-foot strong{font-size:12px;color:#617959}.side-foot a{display:block;margin-top:9px;text-decoration:none}.main{padding:0 40px 30px;min-width:0}.topbar{height:80px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);margin-bottom:29px;gap:20px}.breadcrumb{color:var(--muted);font-size:12px}.top-actions{display:flex;gap:7px;align-items:center}.quiet{background:none;border:1px solid var(--line);border-radius:9px;padding:9px 12px;color:#597052;font-size:12px;white-space:nowrap}.quiet:hover{background:var(--pale)}.primary{background:var(--green);color:white;padding:12px 18px;border-radius:10px;font-size:13px;display:inline-flex;gap:10px;align-items:center}.primary:hover{background:#1c4c3b}.pill{display:inline-flex;gap:6px;align-items:center;padding:6px 9px;border-radius:6px;background:#e8efdf;color:#5b7850;font-size:10px;font-weight:600}.pill:before{content:'';width:4px;height:4px;border-radius:50%;background:#7a9a60}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:25px;margin:24px 0 28px}h1{font-size:35px;letter-spacing:-1px;line-height:1.3;margin:13px 0 11px;font-weight:650}.subtitle{font-size:13px;line-height:1.9;color:var(--muted);margin:0;max-width:680px}.stat-list{display:flex;gap:25px;white-space:nowrap;padding-bottom:4px}.stat b{font-size:27px;font-weight:550}.stat small{display:block;font-size:10px;color:var(--muted);margin-top:5px}.toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.search{position:relative;flex:1;max-width:440px}.search input{width:100%;padding:13px 16px 13px 38px;border:1px solid var(--line);background:#fff;border-radius:10px;font-size:12px;color:var(--ink)}.search span{position:absolute;left:15px;top:12px;color:#90a087;font-size:17px}.view-filters{display:flex;gap:5px;background:#e8eee1;border-radius:8px;padding:4px}.view-filters button{padding:8px 11px;border-radius:5px;font-size:11px;color:#788b6d;background:none;white-space:nowrap}.view-filters button.active{color:var(--ink);background:white;box-shadow:0 1px 4px #20422b0a}.sectionbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;gap:12px}.sectionbar h2{font-size:16px;font-weight:600;margin:0}.sectionbar span{font-size:11px;color:#8b9a80}.group-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.group-card{background:white;border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-align:left;color:var(--ink);transition:transform .15s,border-color .15s;min-height:179px;display:flex;flex-direction:column;align-items:stretch}.group-card:hover{transform:translateY(-2px);border-color:#95ae85}.card-top{display:flex;justify-content:space-between;color:#89977f;font-size:10px;align-items:center}.group-sound{display:flex;align-items:baseline;justify-content:space-between;margin:15px 0 13px;gap:8px}.group-sound strong{font-size:48px;font-weight:550;letter-spacing:-2px;line-height:1}.group-sound span{font-size:20px;font-family:Arial,sans-serif;color:#809476}.group-card p{font-family:Georgia,serif;font-size:15px;line-height:1.7;margin:0;color:#6c8060}.card-bottom{display:flex;justify-content:space-between;align-items:center;color:#92a087;font-size:10px;margin-top:auto;padding-top:17px}.card-bottom b{font-size:17px;color:#8a9d7f;font-weight:400}.priority-tag{color:#9b7c36;background:#fbf2d9;padding:3px 6px;border-radius:4px;font-size:9px}.target{color:var(--green);background:#eaf0d8;border-radius:4px;padding:0 1px}.detail-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:21px}.detail-head .left{display:flex;align-items:center;gap:13px;flex-wrap:wrap}.detail-head h1{margin:0;font-size:24px;letter-spacing:0}.detail-head .quiet{font-size:11px}.sound-panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:26px 32px;display:grid;grid-template-columns:230px 1fr;gap:36px;margin-bottom:23px}.sound-display{border-right:1px solid var(--line);padding-right:30px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}.big-letters{font-size:92px;letter-spacing:-4px;line-height:1.05;font-weight:500}.ipa{font-family:Arial,sans-serif;color:#76906b;font-size:33px;margin:12px 0 18px}.sound-display .primary{font-size:11px;padding:10px 13px}.tip-title{font-size:11px;letter-spacing:1px;color:#7d9071;margin:3px 0 9px}.rule{font-size:20px;font-weight:550;line-height:1.75;margin:0 0 12px}.mouth{font-size:14px;color:#6f8067;line-height:1.85;margin:0}.note{border-top:1px solid var(--line);margin-top:17px;padding-top:13px;font-size:12px;line-height:1.8;color:#8e794c}.variants{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:16px}.variants span{font-size:11px;color:var(--muted);margin-right:4px}.variant{background:#f1f4e9;color:#6b7e5e;font-size:12px;border:1px solid #e2e8d9;border-radius:7px;padding:8px 10px}.variant.active{color:white;background:var(--green);border-color:var(--green)}.word-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 17px;flex-wrap:wrap}.word-tools h2{font-size:16px;font-weight:550;margin:0}.word-tools .controls{display:flex;gap:6px;flex-wrap:wrap}.word-tools .quiet{font-size:11px;padding:8px 10px}.word-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.word-card{border:1px solid var(--line);background:white;border-radius:14px;padding:21px 23px;position:relative;display:flex;flex-direction:column;min-width:0}.word-card.selected{border-color:#aabf98;background:#fcfdf8}.word-top{display:flex;align-items:center;justify-content:space-between;gap:7px;margin-bottom:15px}.word-top small{font-size:10px;color:#97a58c}.add-word{background:#f1f5e9;border:1px solid #e4eadc;padding:5px 8px;border-radius:6px;font-size:10px;color:#718363}.add-word.in{background:#e0ead6;color:#39622d;border-color:#c9d8bc}.word{font:500 var(--word)/1.3 Georgia,'Times New Roman',serif;margin:0 0 10px;overflow-wrap:anywhere}.meaning{font-size:13px;line-height:1.6;color:#829277;min-height:22px;margin-bottom:18px}.meaning.hidden{color:#b0b9a9;user-select:none}.word-audio{display:flex;gap:7px;margin-top:auto}.word-audio button{padding:8px 11px;border-radius:7px;background:#eef3e5;font-size:11px;color:#567549}.word-audio .slow{background:#f7f8f2;color:#899b7d}.word-audio button:hover{background:#e0ead4}.audio-settings{display:flex;align-items:center;gap:11px;flex-wrap:wrap;margin:23px 0 12px;font-size:11px;color:#839477}.audio-settings select{padding:6px 8px;background:#fff;border:1px solid var(--line);border-radius:7px;color:#5b7350;font-size:11px;max-width:270px}.voice-note{font-size:11px;color:#8e9b83;line-height:1.75;margin:0}.source-note{margin-top:28px;padding-top:19px;border-top:1px solid var(--line);font-size:10px;color:#9aa58e;line-height:1.9;display:flex;justify-content:space-between;gap:20px}.source-note a{text-decoration:none;color:#809071}.source-note button{background:none;color:#809071;padding:0;font-size:10px}.footer{display:flex;justify-content:space-between;align-items:center;gap:20px;font-size:10px;color:#9ba58f;margin-top:30px;line-height:1.9}.footer button{font-size:10px;color:#839874;background:none;padding:0}.session-empty{background:white;border:1px dashed #cddbc0;border-radius:15px;padding:60px 30px;text-align:center}.session-empty h2{font-size:19px;font-weight:500}.session-empty p{font-size:13px;color:var(--muted);line-height:1.9}.session-actions{display:flex;gap:7px;margin:0 0 20px;flex-wrap:wrap}.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:13px 20px;background:#2d5b42;color:white;box-shadow:0 7px 28px #2f563b22;border-radius:10px;font-size:13px;z-index:10;max-width:90vw}.modal-backdrop{position:fixed;inset:0;background:#17372766;z-index:20;display:grid;place-items:center;padding:20px}.modal{background:var(--paper);border-radius:18px;padding:30px;max-width:540px;width:100%}.modal h2{font-size:23px;margin:0 0 16px}.modal p{font-size:14px;line-height:1.95;color:#6c8061}.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:24px}.focus.app{grid-template-columns:1fr}.focus .sidebar{display:none}.focus .main{padding:0 35px 25px}.focus .topbar{height:64px;margin-bottom:22px}.focus .word-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.focus .sound-panel{grid-template-columns:210px 1fr}.focus .word-card{padding:25px 28px}.mask{color:#829b71;border-bottom:2px solid #acc195;padding:0 4px;letter-spacing:2px;font-family:Arial,sans-serif}.group-card.learned{border-color:#b1c3a2}.completed{color:#60824e}.all-word-table{border-collapse:collapse;width:100%;font-size:17px}.all-word-table td,.all-word-table th{padding:13px;border:1px solid var(--line);text-align:left}.all-word-table th{background:var(--pale)}.word-card:focus-within{border-color:#8ca87b}.print-title{display:none}.print-only{display:none}@media(min-width:1600px){.main{padding:0 60px 35px}.group-card{padding:24px 27px;min-height:192px}.group-grid{gap:18px}.word-card{padding:27px 29px}.word{font-size:calc(var(--word) + 3px)}}@media(max-width:1100px){.app{grid-template-columns:190px minmax(0,1fr)}.sidebar{padding:26px 14px}.main{padding:0 25px 25px}.brand strong{font-size:15px}.hero{display:block}.stat-list{margin-top:20px;gap:30px}.group-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.group-card{padding:17px 15px;min-height:173px}.group-sound strong{font-size:41px}.group-sound span{font-size:17px}.word-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sound-panel{grid-template-columns:185px 1fr;padding:23px;gap:23px}.big-letters{font-size:77px}.sound-display{padding-right:20px}.toolbar{flex-wrap:wrap}.search{min-width:200px}.rule{font-size:18px}}@media(max-width:760px){.app,.focus.app{display:block}.sidebar{height:auto;position:relative;display:block;padding:18px;border-right:0;border-bottom:1px solid var(--line)}.side-foot,.sidebar .eyebrow{display:none}.categories{flex-direction:row;overflow-x:auto;margin-top:16px;gap:5px}.nav-btn{white-space:nowrap;padding:9px 11px;gap:7px;font-size:11px}.nav-btn small{display:none}.main,.focus .main{padding:0 16px 25px}.topbar{height:auto;min-height:65px;margin-bottom:22px;padding:12px 0;flex-wrap:wrap}.top-actions{gap:5px;flex-wrap:wrap}.quiet{font-size:11px;padding:8px 10px}.primary{font-size:12px;padding:11px 14px}h1{font-size:29px}.hero{margin:20px 0}.subtitle{font-size:12px}.stat-list{gap:32px}.stat b{font-size:24px}.toolbar{display:block}.search{max-width:none;margin-bottom:12px}.view-filters{display:inline-flex}.view-filters button{font-size:10px;padding:8px 9px}.group-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.group-card{min-height:166px;padding:16px}.group-sound strong{font-size:42px}.group-sound span{font-size:18px}.group-card p{font-size:14px}.sound-panel,.focus .sound-panel{display:block;padding:22px}.sound-display{border-right:0;border-bottom:1px solid var(--line);padding:0 0 20px;margin-bottom:20px;display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center}.big-letters{font-size:68px}.ipa{font-size:28px;margin:0}.sound-display .primary{grid-column:1/-1;justify-content:center;margin-top:10px}.word-grid,.focus .word-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.word-card,.focus .word-card{padding:17px 15px}.word{font-size:calc(var(--word) - 3px)}.meaning{font-size:12px}.word-audio button{font-size:10px;padding:8px}.word-tools{gap:14px}.word-tools .controls{gap:5px}.word-tools .quiet{font-size:10px;padding:8px}.detail-head{flex-wrap:wrap}.detail-head h1{font-size:20px}.rule{font-size:18px}.mouth{font-size:13px}.source-note,.footer{flex-direction:column;align-items:flex-start;gap:9px}.focus .sidebar{display:none}.sound-display .eyebrow{display:none}.audio-settings select{max-width:210px}}@media print{.sidebar,.topbar,.toolbar,.word-tools .controls,.word-audio,.add-word,.session-actions,.source-note,.footer,.detail-head,.audio-settings,.voice-note,.variants,.sound-display .primary,.group-grid{display:none!important}.app{display:block}.main{padding:0}.sound-panel{border:0;padding:0}.word-grid,.focus .word-grid{grid-template-columns:repeat(3,1fr);gap:12px}.word-card{break-inside:avoid;min-height:110px;padding:15px}.word{font-size:27px}.meaning{font-size:13px;margin-bottom:0}.word-top{margin-bottom:7px}.hero{margin:0 0 15px}.hero h1{font-size:25px}.stat-list{display:none}.print-only{display:block}.meaning.hidden{visibility:hidden}.mask{border-bottom:1px solid black}.sound-panel{grid-template-columns:170px 1fr}.big-letters{font-size:70px}.rule{font-size:18px}}
+
+.extension-note{font-size:12px;line-height:1.85;color:#7a8a6b;margin:12px 0 0}
+.dictation-entry{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;margin:0 0 26px;border:1px solid #cad9bf;border-radius:14px;background:#e9f0e3}.dictation-entry strong{display:block;font-size:25px;line-height:1.4}.dictation-entry p{margin:7px 0 0;font-size:15px;line-height:1.7;color:#597052}.dictation-entry a{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;padding:15px 24px;border-radius:10px;background:var(--green);color:#fff;font-size:19px;font-weight:650;text-decoration:none}.dictation-entry a:hover{background:#1c4c3b}@media(max-width:700px){.dictation-entry{align-items:stretch;flex-direction:column;padding:20px}.dictation-entry strong{font-size:22px}.dictation-entry a{font-size:18px}}@media print{.dictation-entry{display:none!important}}</style></head><body><div id="root"></div><script id="phonics-data" type="application/json">[
+  {
+    "id": "sh",
+    "letters": "sh",
+    "sound": "ʃ",
+    "category": "辅音组合",
+    "tip": "这两个字母在以下词里合起来发一个音。",
+    "mouth": "双唇略向前，舌尖靠近齿龈后方，持续送气；后面不要加“呃”。",
+    "words": [
+      {
+        "word": "ship",
+        "meaning": "轮船"
+      },
+      {
+        "word": "shop",
+        "meaning": "商店"
+      },
+      {
+        "word": "fish",
+        "meaning": "鱼"
+      },
+      {
+        "word": "wish",
+        "meaning": "希望"
+      },
+      {
+        "word": "dish",
+        "meaning": "盘子"
+      },
+      {
+        "word": "sheep",
+        "meaning": "绵羊"
+      },
+      {
+        "word": "shoe",
+        "meaning": "鞋"
+      },
+      {
+        "word": "shirt",
+        "meaning": "衬衫"
+      },
+      {
+        "word": "short",
+        "meaning": "短的；矮的"
+      },
+      {
+        "word": "sharp",
+        "meaning": "锋利的"
+      },
+      {
+        "word": "share",
+        "meaning": "分享"
+      },
+      {
+        "word": "shut",
+        "meaning": "关闭"
+      },
+      {
+        "word": "shell",
+        "meaning": "贝壳"
+      },
+      {
+        "word": "shelf",
+        "meaning": "架子"
+      },
+      {
+        "word": "shadow",
+        "meaning": "影子"
+      },
+      {
+        "word": "shark",
+        "meaning": "鲨鱼"
+      },
+      {
+        "word": "shake",
+        "meaning": "摇动"
+      },
+      {
+        "word": "shine",
+        "meaning": "照耀"
+      },
+      {
+        "word": "shower",
+        "meaning": "淋浴"
+      },
+      {
+        "word": "shoulder",
+        "meaning": "肩膀"
+      },
+      {
+        "word": "fresh",
+        "meaning": "新鲜的"
+      },
+      {
+        "word": "finish",
+        "meaning": "完成"
+      },
+      {
+        "word": "brush",
+        "meaning": "刷子；刷"
+      },
+      {
+        "word": "flash",
+        "meaning": "闪光"
+      }
+    ],
+    "note": "",
+    "priority": true
+  },
+  {
+    "id": "ch",
+    "letters": "ch",
+    "sound": "tʃ",
+    "category": "辅音组合",
+    "tip": "先学 chip 这一类常见读音。",
+    "mouth": "先短暂阻住气流，再迅速放开；不要把 c、h 的字母名逐个念出来。",
+    "words": [
+      {
+        "word": "chip",
+        "meaning": "薯条；碎片"
+      },
+      {
+        "word": "chat",
+        "meaning": "聊天"
+      },
+      {
+        "word": "chin",
+        "meaning": "下巴"
+      },
+      {
+        "word": "much",
+        "meaning": "许多"
+      },
+      {
+        "word": "lunch",
+        "meaning": "午餐"
+      },
+      {
+        "word": "teacher",
+        "meaning": "老师"
+      },
+      {
+        "word": "cheese",
+        "meaning": "奶酪"
+      },
+      {
+        "word": "chair",
+        "meaning": "椅子"
+      },
+      {
+        "word": "chicken",
+        "meaning": "鸡；鸡肉"
+      },
+      {
+        "word": "child",
+        "meaning": "孩子"
+      },
+      {
+        "word": "church",
+        "meaning": "教堂"
+      },
+      {
+        "word": "cheap",
+        "meaning": "便宜的"
+      },
+      {
+        "word": "check",
+        "meaning": "检查"
+      },
+      {
+        "word": "cheek",
+        "meaning": "脸颊"
+      },
+      {
+        "word": "chess",
+        "meaning": "国际象棋"
+      },
+      {
+        "word": "beach",
+        "meaning": "海滩"
+      },
+      {
+        "word": "teach",
+        "meaning": "教"
+      },
+      {
+        "word": "rich",
+        "meaning": "富有的"
+      },
+      {
+        "word": "reach",
+        "meaning": "到达"
+      },
+      {
+        "word": "speech",
+        "meaning": "演讲"
+      },
+      {
+        "word": "peach",
+        "meaning": "桃子"
+      },
+      {
+        "word": "choose",
+        "meaning": "选择"
+      },
+      {
+        "word": "change",
+        "meaning": "改变"
+      },
+      {
+        "word": "charge",
+        "meaning": "收费；充电"
+      }
+    ],
+    "note": "也有其他读音：school 中的 ch 发 /k/，machine 中的 ch 发 /ʃ/。",
+    "priority": true
+  },
+  {
+    "id": "th-clear",
+    "letters": "th",
+    "sound": "θ",
+    "category": "辅音组合",
+    "tip": "thin 中的 th 是清辅音。",
+    "mouth": "舌尖轻碰上下齿之间，让气流擦过；喉咙不振动。",
+    "words": [
+      {
+        "word": "thin",
+        "meaning": "瘦的；薄的"
+      },
+      {
+        "word": "thick",
+        "meaning": "厚的"
+      },
+      {
+        "word": "think",
+        "meaning": "想；认为"
+      },
+      {
+        "word": "three",
+        "meaning": "三"
+      },
+      {
+        "word": "teeth",
+        "meaning": "牙齿（复数）"
+      },
+      {
+        "word": "mouth",
+        "meaning": "嘴"
+      },
+      {
+        "word": "thank",
+        "meaning": "感谢"
+      },
+      {
+        "word": "tooth",
+        "meaning": "牙齿"
+      },
+      {
+        "word": "bath",
+        "meaning": "洗澡"
+      },
+      {
+        "word": "path",
+        "meaning": "小路"
+      },
+      {
+        "word": "north",
+        "meaning": "北方"
+      },
+      {
+        "word": "south",
+        "meaning": "南方"
+      },
+      {
+        "word": "maths",
+        "meaning": "数学"
+      },
+      {
+        "word": "both",
+        "meaning": "两者都"
+      },
+      {
+        "word": "earth",
+        "meaning": "地球"
+      },
+      {
+        "word": "fourth",
+        "meaning": "第四"
+      },
+      {
+        "word": "fifth",
+        "meaning": "第五"
+      },
+      {
+        "word": "sixth",
+        "meaning": "第六"
+      },
+      {
+        "word": "thirteen",
+        "meaning": "十三"
+      },
+      {
+        "word": "thirty",
+        "meaning": "三十"
+      },
+      {
+        "word": "thumb",
+        "meaning": "拇指"
+      },
+      {
+        "word": "thunder",
+        "meaning": "雷声"
+      },
+      {
+        "word": "cloth",
+        "meaning": "布"
+      },
+      {
+        "word": "athlete",
+        "meaning": "运动员"
+      },
+      {
+        "word": "author",
+        "meaning": "作者"
+      }
+    ],
+    "note": "与 this 中的 /ð/ 对比：口型相近，声带是否振动不同。",
+    "priority": false
+  },
+  {
+    "id": "th-voice",
+    "letters": "th",
+    "sound": "ð",
+    "category": "辅音组合",
+    "tip": "this 中的 th 是浊辅音。",
+    "mouth": "舌尖轻放上下齿之间，边送气边让声带振动。",
+    "words": [
+      {
+        "word": "this",
+        "meaning": "这个"
+      },
+      {
+        "word": "that",
+        "meaning": "那个"
+      },
+      {
+        "word": "these",
+        "meaning": "这些"
+      },
+      {
+        "word": "those",
+        "meaning": "那些"
+      },
+      {
+        "word": "them",
+        "meaning": "他们（宾格）"
+      },
+      {
+        "word": "mother",
+        "meaning": "妈妈"
+      },
+      {
+        "word": "father",
+        "meaning": "爸爸"
+      },
+      {
+        "word": "brother",
+        "meaning": "兄弟"
+      },
+      {
+        "word": "other",
+        "meaning": "其他的"
+      },
+      {
+        "word": "another",
+        "meaning": "另一个"
+      },
+      {
+        "word": "weather",
+        "meaning": "天气"
+      },
+      {
+        "word": "together",
+        "meaning": "一起"
+      },
+      {
+        "word": "they",
+        "meaning": "他们"
+      },
+      {
+        "word": "their",
+        "meaning": "他们的"
+      },
+      {
+        "word": "there",
+        "meaning": "在那里"
+      },
+      {
+        "word": "then",
+        "meaning": "然后"
+      },
+      {
+        "word": "than",
+        "meaning": "比"
+      },
+      {
+        "word": "the",
+        "meaning": "这个；那个（定冠词）"
+      },
+      {
+        "word": "either",
+        "meaning": "两者之一"
+      },
+      {
+        "word": "neither",
+        "meaning": "两者都不"
+      },
+      {
+        "word": "leather",
+        "meaning": "皮革"
+      },
+      {
+        "word": "feather",
+        "meaning": "羽毛"
+      },
+      {
+        "word": "rather",
+        "meaning": "相当；宁愿"
+      },
+      {
+        "word": "gather",
+        "meaning": "聚集"
+      },
+      {
+        "word": "bother",
+        "meaning": "打扰"
+      },
+      {
+        "word": "breathe",
+        "meaning": "呼吸"
+      },
+      {
+        "word": "bathe",
+        "meaning": "洗澡"
+      },
+      {
+        "word": "smooth",
+        "meaning": "光滑的"
+      },
+      {
+        "word": "soothe",
+        "meaning": "安抚"
+      }
+    ],
+    "note": "用手轻摸喉咙，对比 thin 与 this。",
+    "priority": false
+  },
+  {
+    "id": "ph",
+    "letters": "ph",
+    "sound": "f",
+    "category": "辅音组合",
+    "tip": "ph 在以下词中发 /f/。",
+    "mouth": "上门牙轻触下唇，让气流擦过，声带不振动。",
+    "words": [
+      {
+        "word": "phone",
+        "meaning": "电话"
+      },
+      {
+        "word": "photo",
+        "meaning": "照片"
+      },
+      {
+        "word": "elephant",
+        "meaning": "大象"
+      },
+      {
+        "word": "dolphin",
+        "meaning": "海豚"
+      },
+      {
+        "word": "alphabet",
+        "meaning": "字母表"
+      },
+      {
+        "word": "graph",
+        "meaning": "图表"
+      },
+      {
+        "word": "phrase",
+        "meaning": "短语"
+      },
+      {
+        "word": "pharmacy",
+        "meaning": "药店"
+      },
+      {
+        "word": "physics",
+        "meaning": "物理"
+      },
+      {
+        "word": "physical",
+        "meaning": "身体的"
+      },
+      {
+        "word": "photograph",
+        "meaning": "照片；拍照"
+      },
+      {
+        "word": "photographer",
+        "meaning": "摄影师"
+      },
+      {
+        "word": "photography",
+        "meaning": "摄影"
+      },
+      {
+        "word": "photocopy",
+        "meaning": "复印"
+      },
+      {
+        "word": "telephone",
+        "meaning": "电话"
+      },
+      {
+        "word": "microphone",
+        "meaning": "麦克风"
+      },
+      {
+        "word": "headphone",
+        "meaning": "耳机（单只）"
+      },
+      {
+        "word": "megaphone",
+        "meaning": "扩音器"
+      },
+      {
+        "word": "paragraph",
+        "meaning": "段落"
+      },
+      {
+        "word": "autograph",
+        "meaning": "亲笔签名"
+      },
+      {
+        "word": "trophy",
+        "meaning": "奖杯"
+      },
+      {
+        "word": "geography",
+        "meaning": "地理"
+      },
+      {
+        "word": "biography",
+        "meaning": "传记"
+      },
+      {
+        "word": "symphony",
+        "meaning": "交响乐"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "wh",
+    "letters": "wh",
+    "sound": "w",
+    "category": "辅音组合",
+    "tip": "以下常用词的 wh 常读 /w/。",
+    "mouth": "双唇先收圆，再向后面的元音滑动，不要另加一个 h 音。",
+    "words": [
+      {
+        "word": "what",
+        "meaning": "什么"
+      },
+      {
+        "word": "when",
+        "meaning": "什么时候"
+      },
+      {
+        "word": "where",
+        "meaning": "在哪里"
+      },
+      {
+        "word": "which",
+        "meaning": "哪一个"
+      },
+      {
+        "word": "white",
+        "meaning": "白色的"
+      },
+      {
+        "word": "whale",
+        "meaning": "鲸"
+      },
+      {
+        "word": "wheel",
+        "meaning": "轮子"
+      },
+      {
+        "word": "while",
+        "meaning": "当……时；一会儿"
+      },
+      {
+        "word": "why",
+        "meaning": "为什么"
+      },
+      {
+        "word": "wheat",
+        "meaning": "小麦"
+      },
+      {
+        "word": "whistle",
+        "meaning": "口哨；吹口哨"
+      },
+      {
+        "word": "whisper",
+        "meaning": "低声说"
+      },
+      {
+        "word": "whether",
+        "meaning": "是否"
+      },
+      {
+        "word": "whip",
+        "meaning": "鞭子"
+      },
+      {
+        "word": "whisk",
+        "meaning": "搅拌；打蛋器"
+      },
+      {
+        "word": "whisker",
+        "meaning": "动物的须"
+      },
+      {
+        "word": "whine",
+        "meaning": "哀鸣；抱怨"
+      },
+      {
+        "word": "whiz",
+        "meaning": "嗖地移动"
+      },
+      {
+        "word": "whirl",
+        "meaning": "旋转"
+      },
+      {
+        "word": "wharf",
+        "meaning": "码头"
+      },
+      {
+        "word": "whiff",
+        "meaning": "一股气味"
+      }
+    ],
+    "note": "who、whose 中的 wh 常读 /h/；部分口音会保留 /hw/，本页先按常见 /w/ 学。",
+    "priority": false
+  },
+  {
+    "id": "ck",
+    "letters": "ck",
+    "sound": "k",
+    "category": "辅音组合",
+    "tip": "ck 常出现在短元音之后，合起来发一个 /k/。",
+    "mouth": "舌后部先贴住软腭，再放开气流；发音短促，不加额外元音。",
+    "words": [
+      {
+        "word": "back",
+        "meaning": "后面；回来"
+      },
+      {
+        "word": "black",
+        "meaning": "黑色的"
+      },
+      {
+        "word": "duck",
+        "meaning": "鸭子"
+      },
+      {
+        "word": "neck",
+        "meaning": "脖子"
+      },
+      {
+        "word": "sick",
+        "meaning": "生病的"
+      },
+      {
+        "word": "clock",
+        "meaning": "钟"
+      },
+      {
+        "word": "kick",
+        "meaning": "踢"
+      },
+      {
+        "word": "pick",
+        "meaning": "挑选；采摘"
+      },
+      {
+        "word": "pack",
+        "meaning": "收拾；包"
+      },
+      {
+        "word": "lock",
+        "meaning": "锁"
+      },
+      {
+        "word": "luck",
+        "meaning": "运气"
+      },
+      {
+        "word": "rock",
+        "meaning": "岩石"
+      },
+      {
+        "word": "sock",
+        "meaning": "袜子"
+      },
+      {
+        "word": "thick",
+        "meaning": "厚的"
+      },
+      {
+        "word": "quick",
+        "meaning": "快的"
+      },
+      {
+        "word": "snack",
+        "meaning": "零食"
+      },
+      {
+        "word": "stick",
+        "meaning": "棍子；粘贴"
+      },
+      {
+        "word": "truck",
+        "meaning": "卡车"
+      },
+      {
+        "word": "ticket",
+        "meaning": "票"
+      },
+      {
+        "word": "pocket",
+        "meaning": "口袋"
+      },
+      {
+        "word": "jacket",
+        "meaning": "夹克"
+      },
+      {
+        "word": "chicken",
+        "meaning": "鸡；鸡肉"
+      }
+    ],
+    "note": "",
+    "priority": true
+  },
+  {
+    "id": "ng",
+    "letters": "ng",
+    "sound": "ŋ",
+    "category": "辅音组合",
+    "tip": "这些例词的 ng 发鼻音 /ŋ/，也包括常见的 -ing 词形。",
+    "mouth": "舌后部抬起，声音从鼻腔出来；sing 末尾不要再加 /ɡ/。",
+    "words": [
+      {
+        "word": "sing",
+        "meaning": "唱歌"
+      },
+      {
+        "word": "king",
+        "meaning": "国王"
+      },
+      {
+        "word": "ring",
+        "meaning": "戒指；铃声"
+      },
+      {
+        "word": "long",
+        "meaning": "长的"
+      },
+      {
+        "word": "song",
+        "meaning": "歌曲"
+      },
+      {
+        "word": "wing",
+        "meaning": "翅膀"
+      },
+      {
+        "word": "thing",
+        "meaning": "东西"
+      },
+      {
+        "word": "bring",
+        "meaning": "带来"
+      },
+      {
+        "word": "spring",
+        "meaning": "春天；弹簧"
+      },
+      {
+        "word": "strong",
+        "meaning": "强壮的"
+      },
+      {
+        "word": "wrong",
+        "meaning": "错误的"
+      },
+      {
+        "word": "young",
+        "meaning": "年轻的"
+      },
+      {
+        "word": "hang",
+        "meaning": "悬挂"
+      },
+      {
+        "word": "bang",
+        "meaning": "砰的一声"
+      },
+      {
+        "word": "gang",
+        "meaning": "一伙人"
+      },
+      {
+        "word": "sting",
+        "meaning": "刺痛"
+      },
+      {
+        "word": "swing",
+        "meaning": "秋千；摆动"
+      },
+      {
+        "word": "string",
+        "meaning": "细绳"
+      },
+      {
+        "word": "belong",
+        "meaning": "属于"
+      },
+      {
+        "word": "among",
+        "meaning": "在……之中"
+      },
+      {
+        "word": "morning",
+        "meaning": "早晨"
+      },
+      {
+        "word": "evening",
+        "meaning": "傍晚"
+      },
+      {
+        "word": "reading",
+        "meaning": "阅读"
+      },
+      {
+        "word": "writing",
+        "meaning": "写作"
+      },
+      {
+        "word": "swimming",
+        "meaning": "游泳"
+      },
+      {
+        "word": "running",
+        "meaning": "跑步"
+      }
+    ],
+    "note": "finger 这样的词还会有后续 /ɡ/ 音，先不要套用词尾 sing 的读法。",
+    "priority": false
+  },
+  {
+    "id": "tch",
+    "letters": "tch",
+    "sound": "tʃ",
+    "category": "辅音组合",
+    "tip": "tch 在以下词中合起来发 /tʃ/。",
+    "mouth": "读法与 chip 开头的 /tʃ/ 相同，三字母合起来辨认。",
+    "words": [
+      {
+        "word": "watch",
+        "meaning": "手表；观看"
+      },
+      {
+        "word": "match",
+        "meaning": "比赛；匹配"
+      },
+      {
+        "word": "catch",
+        "meaning": "抓住"
+      },
+      {
+        "word": "kitchen",
+        "meaning": "厨房"
+      },
+      {
+        "word": "switch",
+        "meaning": "开关；切换"
+      },
+      {
+        "word": "fetch",
+        "meaning": "取来"
+      },
+      {
+        "word": "patch",
+        "meaning": "补丁；小块"
+      },
+      {
+        "word": "pitch",
+        "meaning": "投掷；音高"
+      },
+      {
+        "word": "stitch",
+        "meaning": "缝一针"
+      },
+      {
+        "word": "stretch",
+        "meaning": "伸展"
+      },
+      {
+        "word": "scratch",
+        "meaning": "抓；划痕"
+      },
+      {
+        "word": "sketch",
+        "meaning": "素描"
+      },
+      {
+        "word": "ditch",
+        "meaning": "沟"
+      },
+      {
+        "word": "witch",
+        "meaning": "女巫"
+      },
+      {
+        "word": "batch",
+        "meaning": "一批"
+      },
+      {
+        "word": "hatch",
+        "meaning": "孵化"
+      },
+      {
+        "word": "clutch",
+        "meaning": "紧抓"
+      },
+      {
+        "word": "notch",
+        "meaning": "刻痕"
+      },
+      {
+        "word": "crutch",
+        "meaning": "拐杖"
+      },
+      {
+        "word": "twitch",
+        "meaning": "抽动"
+      },
+      {
+        "word": "snatch",
+        "meaning": "一把夺走"
+      },
+      {
+        "word": "latch",
+        "meaning": "门闩"
+      },
+      {
+        "word": "butcher",
+        "meaning": "肉贩"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "dge",
+    "letters": "dge",
+    "sound": "dʒ",
+    "category": "辅音组合",
+    "tip": "dge 在以下词里读 /dʒ/。",
+    "mouth": "先短暂阻住气流再放开，同时让声带振动。",
+    "words": [
+      {
+        "word": "bridge",
+        "meaning": "桥"
+      },
+      {
+        "word": "fridge",
+        "meaning": "冰箱"
+      },
+      {
+        "word": "badge",
+        "meaning": "徽章"
+      },
+      {
+        "word": "edge",
+        "meaning": "边缘"
+      },
+      {
+        "word": "judge",
+        "meaning": "法官；判断"
+      },
+      {
+        "word": "hedge",
+        "meaning": "树篱"
+      },
+      {
+        "word": "fudge",
+        "meaning": "软糖"
+      },
+      {
+        "word": "lodge",
+        "meaning": "小屋；暂住"
+      },
+      {
+        "word": "dodge",
+        "meaning": "躲开"
+      },
+      {
+        "word": "ledge",
+        "meaning": "窄平台"
+      },
+      {
+        "word": "wedge",
+        "meaning": "楔子"
+      },
+      {
+        "word": "pledge",
+        "meaning": "承诺"
+      },
+      {
+        "word": "ridge",
+        "meaning": "山脊"
+      },
+      {
+        "word": "nudge",
+        "meaning": "轻推"
+      },
+      {
+        "word": "budge",
+        "meaning": "挪动"
+      },
+      {
+        "word": "smudge",
+        "meaning": "污迹"
+      },
+      {
+        "word": "grudge",
+        "meaning": "怨恨"
+      },
+      {
+        "word": "porridge",
+        "meaning": "粥"
+      },
+      {
+        "word": "knowledge",
+        "meaning": "知识"
+      },
+      {
+        "word": "cartridge",
+        "meaning": "墨盒；弹药筒"
+      },
+      {
+        "word": "acknowledge",
+        "meaning": "承认"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "ee",
+    "letters": "ee",
+    "sound": "iː",
+    "category": "元音组合",
+    "tip": "先用 see、tree 记住 ee 的常见长元音。",
+    "mouth": "嘴角略向两侧，舌面靠前抬高，声音拉长。",
+    "words": [
+      {
+        "word": "see",
+        "meaning": "看见"
+      },
+      {
+        "word": "tree",
+        "meaning": "树"
+      },
+      {
+        "word": "green",
+        "meaning": "绿色的"
+      },
+      {
+        "word": "three",
+        "meaning": "三"
+      },
+      {
+        "word": "feet",
+        "meaning": "脚（复数）"
+      },
+      {
+        "word": "sheep",
+        "meaning": "绵羊"
+      },
+      {
+        "word": "bee",
+        "meaning": "蜜蜂"
+      },
+      {
+        "word": "meet",
+        "meaning": "遇见"
+      },
+      {
+        "word": "need",
+        "meaning": "需要"
+      },
+      {
+        "word": "week",
+        "meaning": "星期"
+      },
+      {
+        "word": "feel",
+        "meaning": "感觉"
+      },
+      {
+        "word": "keep",
+        "meaning": "保持"
+      },
+      {
+        "word": "sleep",
+        "meaning": "睡觉"
+      },
+      {
+        "word": "deep",
+        "meaning": "深的"
+      },
+      {
+        "word": "sweet",
+        "meaning": "甜的"
+      },
+      {
+        "word": "street",
+        "meaning": "街道"
+      },
+      {
+        "word": "free",
+        "meaning": "自由的；免费的"
+      },
+      {
+        "word": "cheese",
+        "meaning": "奶酪"
+      },
+      {
+        "word": "knee",
+        "meaning": "膝盖"
+      },
+      {
+        "word": "teeth",
+        "meaning": "牙齿（复数）"
+      },
+      {
+        "word": "seed",
+        "meaning": "种子"
+      },
+      {
+        "word": "speed",
+        "meaning": "速度"
+      },
+      {
+        "word": "agree",
+        "meaning": "同意"
+      },
+      {
+        "word": "between",
+        "meaning": "在两者之间"
+      },
+      {
+        "word": "sixteen",
+        "meaning": "十六"
+      },
+      {
+        "word": "nineteen",
+        "meaning": "十九"
+      },
+      {
+        "word": "seventeen",
+        "meaning": "十七"
+      }
+    ],
+    "note": "",
+    "priority": true
+  },
+  {
+    "id": "ea-long",
+    "letters": "ea",
+    "sound": "iː",
+    "category": "元音组合",
+    "tip": "ea 的一类常见读音与 ee 相同。",
+    "mouth": "保持与 see 中 /iː/ 相同的口型。",
+    "words": [
+      {
+        "word": "sea",
+        "meaning": "海"
+      },
+      {
+        "word": "tea",
+        "meaning": "茶"
+      },
+      {
+        "word": "meat",
+        "meaning": "肉"
+      },
+      {
+        "word": "eat",
+        "meaning": "吃"
+      },
+      {
+        "word": "leaf",
+        "meaning": "树叶"
+      },
+      {
+        "word": "clean",
+        "meaning": "干净的"
+      },
+      {
+        "word": "team",
+        "meaning": "队伍"
+      },
+      {
+        "word": "dream",
+        "meaning": "梦想；梦"
+      },
+      {
+        "word": "speak",
+        "meaning": "说话"
+      },
+      {
+        "word": "teacher",
+        "meaning": "老师"
+      },
+      {
+        "word": "beach",
+        "meaning": "海滩"
+      },
+      {
+        "word": "each",
+        "meaning": "每一个"
+      },
+      {
+        "word": "reach",
+        "meaning": "到达"
+      },
+      {
+        "word": "weak",
+        "meaning": "虚弱的"
+      },
+      {
+        "word": "mean",
+        "meaning": "意思是"
+      },
+      {
+        "word": "cheap",
+        "meaning": "便宜的"
+      },
+      {
+        "word": "easy",
+        "meaning": "容易的"
+      },
+      {
+        "word": "east",
+        "meaning": "东方"
+      },
+      {
+        "word": "meal",
+        "meaning": "一餐"
+      },
+      {
+        "word": "seat",
+        "meaning": "座位"
+      },
+      {
+        "word": "heat",
+        "meaning": "热；加热"
+      },
+      {
+        "word": "leave",
+        "meaning": "离开"
+      },
+      {
+        "word": "repeat",
+        "meaning": "重复"
+      },
+      {
+        "word": "reason",
+        "meaning": "原因"
+      },
+      {
+        "word": "season",
+        "meaning": "季节"
+      },
+      {
+        "word": "please",
+        "meaning": "请"
+      },
+      {
+        "word": "peace",
+        "meaning": "和平"
+      }
+    ],
+    "note": "ea 还可读 /e/，如 bread；或 /eɪ/，如 break、steak。read 的现在式 /riːd/ 与过去式 /red/ 也不同。",
+    "priority": false
+  },
+  {
+    "id": "ea-short",
+    "letters": "ea",
+    "sound": "e",
+    "category": "元音组合",
+    "tip": "bread、head 这类词的 ea 读短元音 /e/。",
+    "mouth": "嘴比 /iː/ 张得稍开，发音短促。",
+    "words": [
+      {
+        "word": "bread",
+        "meaning": "面包"
+      },
+      {
+        "word": "head",
+        "meaning": "头"
+      },
+      {
+        "word": "ready",
+        "meaning": "准备好的"
+      },
+      {
+        "word": "heavy",
+        "meaning": "重的"
+      },
+      {
+        "word": "weather",
+        "meaning": "天气"
+      },
+      {
+        "word": "breakfast",
+        "meaning": "早餐"
+      },
+      {
+        "word": "dead",
+        "meaning": "死的"
+      },
+      {
+        "word": "death",
+        "meaning": "死亡"
+      },
+      {
+        "word": "health",
+        "meaning": "健康"
+      },
+      {
+        "word": "wealth",
+        "meaning": "财富"
+      },
+      {
+        "word": "breath",
+        "meaning": "呼吸（名词）"
+      },
+      {
+        "word": "spread",
+        "meaning": "传播；展开"
+      },
+      {
+        "word": "thread",
+        "meaning": "线"
+      },
+      {
+        "word": "sweat",
+        "meaning": "汗"
+      },
+      {
+        "word": "threat",
+        "meaning": "威胁"
+      },
+      {
+        "word": "instead",
+        "meaning": "代替；反而"
+      },
+      {
+        "word": "meant",
+        "meaning": "意思是（过去式）"
+      },
+      {
+        "word": "pleasant",
+        "meaning": "令人愉快的"
+      },
+      {
+        "word": "weapon",
+        "meaning": "武器"
+      },
+      {
+        "word": "feather",
+        "meaning": "羽毛"
+      },
+      {
+        "word": "leather",
+        "meaning": "皮革"
+      },
+      {
+        "word": "jealous",
+        "meaning": "嫉妒的"
+      },
+      {
+        "word": "measure",
+        "meaning": "测量"
+      },
+      {
+        "word": "heaven",
+        "meaning": "天堂"
+      },
+      {
+        "word": "steady",
+        "meaning": "稳定的"
+      },
+      {
+        "word": "ahead",
+        "meaning": "在前面"
+      },
+      {
+        "word": "deaf",
+        "meaning": "聋的"
+      },
+      {
+        "word": "treasure",
+        "meaning": "宝藏"
+      }
+    ],
+    "note": "对比 sea /iː/ 与 head /e/，不要把所有 ea 都拉成长音。",
+    "priority": false
+  },
+  {
+    "id": "ai",
+    "letters": "ai",
+    "sound": "eɪ",
+    "category": "元音组合",
+    "tip": "以下词的 ai 常在词中。",
+    "mouth": "从 /e/ 向 /ɪ/ 滑动，合成一个双元音。",
+    "words": [
+      {
+        "word": "rain",
+        "meaning": "雨"
+      },
+      {
+        "word": "train",
+        "meaning": "火车"
+      },
+      {
+        "word": "mail",
+        "meaning": "邮件"
+      },
+      {
+        "word": "wait",
+        "meaning": "等待"
+      },
+      {
+        "word": "paint",
+        "meaning": "画；油漆"
+      },
+      {
+        "word": "tail",
+        "meaning": "尾巴"
+      },
+      {
+        "word": "paid",
+        "meaning": "付款（过去式）"
+      },
+      {
+        "word": "main",
+        "meaning": "主要的"
+      },
+      {
+        "word": "fail",
+        "meaning": "失败"
+      },
+      {
+        "word": "sail",
+        "meaning": "航行"
+      },
+      {
+        "word": "nail",
+        "meaning": "指甲；钉子"
+      },
+      {
+        "word": "rail",
+        "meaning": "栏杆；铁轨"
+      },
+      {
+        "word": "gain",
+        "meaning": "获得"
+      },
+      {
+        "word": "brain",
+        "meaning": "大脑"
+      },
+      {
+        "word": "chain",
+        "meaning": "链子"
+      },
+      {
+        "word": "plain",
+        "meaning": "朴素的；平原"
+      },
+      {
+        "word": "afraid",
+        "meaning": "害怕的"
+      },
+      {
+        "word": "explain",
+        "meaning": "解释"
+      },
+      {
+        "word": "remain",
+        "meaning": "仍然是；留下"
+      },
+      {
+        "word": "contain",
+        "meaning": "包含"
+      },
+      {
+        "word": "aim",
+        "meaning": "目标；瞄准"
+      },
+      {
+        "word": "claim",
+        "meaning": "声称"
+      },
+      {
+        "word": "stain",
+        "meaning": "污渍"
+      }
+    ],
+    "note": "said 等词不按这一读法，遇到新词仍要核对。",
+    "priority": true
+  },
+  {
+    "id": "ay",
+    "letters": "ay",
+    "sound": "eɪ",
+    "category": "元音组合",
+    "tip": "ay 在这些词中读 /eɪ/，常出现在词尾。",
+    "mouth": "与 rain 中的 ai 读音相同，注意拼写不同。",
+    "words": [
+      {
+        "word": "day",
+        "meaning": "一天；白天"
+      },
+      {
+        "word": "play",
+        "meaning": "玩；演奏"
+      },
+      {
+        "word": "stay",
+        "meaning": "停留"
+      },
+      {
+        "word": "say",
+        "meaning": "说"
+      },
+      {
+        "word": "way",
+        "meaning": "路；方法"
+      },
+      {
+        "word": "pay",
+        "meaning": "付款"
+      },
+      {
+        "word": "may",
+        "meaning": "可能；可以"
+      },
+      {
+        "word": "lay",
+        "meaning": "放置"
+      },
+      {
+        "word": "ray",
+        "meaning": "光线"
+      },
+      {
+        "word": "hay",
+        "meaning": "干草"
+      },
+      {
+        "word": "bay",
+        "meaning": "海湾"
+      },
+      {
+        "word": "clay",
+        "meaning": "黏土"
+      },
+      {
+        "word": "gray",
+        "meaning": "灰色的"
+      },
+      {
+        "word": "away",
+        "meaning": "离开；在远处"
+      },
+      {
+        "word": "today",
+        "meaning": "今天"
+      },
+      {
+        "word": "Sunday",
+        "meaning": "星期日"
+      },
+      {
+        "word": "Monday",
+        "meaning": "星期一"
+      },
+      {
+        "word": "Tuesday",
+        "meaning": "星期二"
+      },
+      {
+        "word": "Wednesday",
+        "meaning": "星期三"
+      },
+      {
+        "word": "Thursday",
+        "meaning": "星期四"
+      },
+      {
+        "word": "Friday",
+        "meaning": "星期五"
+      },
+      {
+        "word": "Saturday",
+        "meaning": "星期六"
+      },
+      {
+        "word": "holiday",
+        "meaning": "假日"
+      },
+      {
+        "word": "birthday",
+        "meaning": "生日"
+      },
+      {
+        "word": "always",
+        "meaning": "总是"
+      },
+      {
+        "word": "yesterday",
+        "meaning": "昨天"
+      },
+      {
+        "word": "maybe",
+        "meaning": "也许"
+      },
+      {
+        "word": "hallway",
+        "meaning": "走廊"
+      },
+      {
+        "word": "everyday",
+        "meaning": "日常的"
+      }
+    ],
+    "note": "says 通常读 /sez/，不能直接照 say 加 /s/ 来读。",
+    "priority": true
+  },
+  {
+    "id": "oa",
+    "letters": "oa",
+    "sound": "əʊ",
+    "category": "元音组合",
+    "tip": "oa 在这些词中读 /əʊ/。",
+    "mouth": "英式读法从中央位置向圆唇的 /ʊ/ 滑动。",
+    "words": [
+      {
+        "word": "boat",
+        "meaning": "小船"
+      },
+      {
+        "word": "coat",
+        "meaning": "外套"
+      },
+      {
+        "word": "road",
+        "meaning": "道路"
+      },
+      {
+        "word": "soap",
+        "meaning": "肥皂"
+      },
+      {
+        "word": "goat",
+        "meaning": "山羊"
+      },
+      {
+        "word": "toast",
+        "meaning": "烤面包片"
+      },
+      {
+        "word": "load",
+        "meaning": "装载；负荷"
+      },
+      {
+        "word": "float",
+        "meaning": "漂浮"
+      },
+      {
+        "word": "goal",
+        "meaning": "目标；球门"
+      },
+      {
+        "word": "coal",
+        "meaning": "煤"
+      },
+      {
+        "word": "oak",
+        "meaning": "橡树"
+      },
+      {
+        "word": "foam",
+        "meaning": "泡沫"
+      },
+      {
+        "word": "coach",
+        "meaning": "教练；长途汽车"
+      },
+      {
+        "word": "coast",
+        "meaning": "海岸"
+      },
+      {
+        "word": "roast",
+        "meaning": "烤"
+      },
+      {
+        "word": "throat",
+        "meaning": "喉咙"
+      },
+      {
+        "word": "loaf",
+        "meaning": "一条面包"
+      },
+      {
+        "word": "cloak",
+        "meaning": "斗篷"
+      },
+      {
+        "word": "loan",
+        "meaning": "贷款"
+      },
+      {
+        "word": "roadside",
+        "meaning": "路边"
+      },
+      {
+        "word": "raincoat",
+        "meaning": "雨衣"
+      },
+      {
+        "word": "sailboat",
+        "meaning": "帆船"
+      },
+      {
+        "word": "oatmeal",
+        "meaning": "燕麦粥"
+      }
+    ],
+    "note": "美式常写 /oʊ/；这是口音差异。",
+    "priority": true
+  },
+  {
+    "id": "ow-long",
+    "letters": "ow",
+    "sound": "əʊ",
+    "category": "元音组合",
+    "tip": "snow 中的 ow 与 boat 中的 oa 是一类读音。",
+    "mouth": "从 /ə/ 向圆唇的 /ʊ/ 滑动。",
+    "words": [
+      {
+        "word": "snow",
+        "meaning": "雪"
+      },
+      {
+        "word": "show",
+        "meaning": "展示；节目"
+      },
+      {
+        "word": "grow",
+        "meaning": "生长"
+      },
+      {
+        "word": "slow",
+        "meaning": "慢的"
+      },
+      {
+        "word": "yellow",
+        "meaning": "黄色的"
+      },
+      {
+        "word": "window",
+        "meaning": "窗户"
+      },
+      {
+        "word": "low",
+        "meaning": "低的"
+      },
+      {
+        "word": "blow",
+        "meaning": "吹"
+      },
+      {
+        "word": "bowl",
+        "meaning": "碗"
+      },
+      {
+        "word": "below",
+        "meaning": "在下面"
+      },
+      {
+        "word": "borrow",
+        "meaning": "借入"
+      },
+      {
+        "word": "follow",
+        "meaning": "跟随"
+      },
+      {
+        "word": "pillow",
+        "meaning": "枕头"
+      },
+      {
+        "word": "shadow",
+        "meaning": "影子"
+      },
+      {
+        "word": "elbow",
+        "meaning": "肘"
+      },
+      {
+        "word": "throw",
+        "meaning": "扔"
+      },
+      {
+        "word": "flow",
+        "meaning": "流动"
+      },
+      {
+        "word": "know",
+        "meaning": "知道"
+      },
+      {
+        "word": "own",
+        "meaning": "自己的；拥有"
+      },
+      {
+        "word": "mow",
+        "meaning": "割草"
+      },
+      {
+        "word": "tow",
+        "meaning": "拖"
+      },
+      {
+        "word": "glow",
+        "meaning": "发光"
+      },
+      {
+        "word": "crow",
+        "meaning": "乌鸦"
+      },
+      {
+        "word": "rainbow",
+        "meaning": "彩虹"
+      },
+      {
+        "word": "tomorrow",
+        "meaning": "明天"
+      },
+      {
+        "word": "snowman",
+        "meaning": "雪人"
+      },
+      {
+        "word": "snowfall",
+        "meaning": "降雪"
+      },
+      {
+        "word": "snowball",
+        "meaning": "雪球"
+      }
+    ],
+    "note": "ow 另一类读 /aʊ/，见 cow。不能只凭字母就认定一种读音。",
+    "priority": true
+  },
+  {
+    "id": "ow-mouth",
+    "letters": "ow",
+    "sound": "aʊ",
+    "category": "元音组合",
+    "tip": "cow 中的 ow 读 /aʊ/。",
+    "mouth": "先张口，再逐渐收圆嘴唇。",
+    "words": [
+      {
+        "word": "cow",
+        "meaning": "奶牛"
+      },
+      {
+        "word": "now",
+        "meaning": "现在"
+      },
+      {
+        "word": "how",
+        "meaning": "怎样"
+      },
+      {
+        "word": "town",
+        "meaning": "城镇"
+      },
+      {
+        "word": "down",
+        "meaning": "向下"
+      },
+      {
+        "word": "brown",
+        "meaning": "棕色的"
+      },
+      {
+        "word": "owl",
+        "meaning": "猫头鹰"
+      },
+      {
+        "word": "crown",
+        "meaning": "王冠"
+      },
+      {
+        "word": "clown",
+        "meaning": "小丑"
+      },
+      {
+        "word": "crowd",
+        "meaning": "人群"
+      },
+      {
+        "word": "flower",
+        "meaning": "花"
+      },
+      {
+        "word": "power",
+        "meaning": "力量；电力"
+      },
+      {
+        "word": "towel",
+        "meaning": "毛巾"
+      },
+      {
+        "word": "shower",
+        "meaning": "淋浴"
+      },
+      {
+        "word": "tower",
+        "meaning": "塔"
+      },
+      {
+        "word": "allow",
+        "meaning": "允许"
+      },
+      {
+        "word": "frown",
+        "meaning": "皱眉"
+      },
+      {
+        "word": "powder",
+        "meaning": "粉末"
+      },
+      {
+        "word": "downtown",
+        "meaning": "市中心"
+      },
+      {
+        "word": "somehow",
+        "meaning": "以某种方式"
+      },
+      {
+        "word": "however",
+        "meaning": "然而"
+      },
+      {
+        "word": "eyebrow",
+        "meaning": "眉毛"
+      },
+      {
+        "word": "vow",
+        "meaning": "誓言"
+      }
+    ],
+    "note": "把 snow /əʊ/ 和 cow /aʊ/ 放在一起对比。",
+    "priority": false
+  },
+  {
+    "id": "igh",
+    "letters": "igh",
+    "sound": "aɪ",
+    "category": "元音组合",
+    "tip": "igh 三个字母在以下词里合起来表示 /aɪ/。",
+    "mouth": "先张口，再向 /ɪ/ 滑动；不把 g、h 单独发出来。",
+    "words": [
+      {
+        "word": "high",
+        "meaning": "高的"
+      },
+      {
+        "word": "night",
+        "meaning": "夜晚"
+      },
+      {
+        "word": "light",
+        "meaning": "光；灯"
+      },
+      {
+        "word": "right",
+        "meaning": "正确的；右边"
+      },
+      {
+        "word": "bright",
+        "meaning": "明亮的"
+      },
+      {
+        "word": "flight",
+        "meaning": "飞行；航班"
+      },
+      {
+        "word": "might",
+        "meaning": "可能；力量"
+      },
+      {
+        "word": "sight",
+        "meaning": "视力；景象"
+      },
+      {
+        "word": "tight",
+        "meaning": "紧的"
+      },
+      {
+        "word": "fight",
+        "meaning": "打架；斗争"
+      },
+      {
+        "word": "slight",
+        "meaning": "轻微的"
+      },
+      {
+        "word": "fright",
+        "meaning": "惊吓"
+      },
+      {
+        "word": "tonight",
+        "meaning": "今晚"
+      },
+      {
+        "word": "midnight",
+        "meaning": "午夜"
+      },
+      {
+        "word": "sunlight",
+        "meaning": "阳光"
+      },
+      {
+        "word": "daylight",
+        "meaning": "日光"
+      },
+      {
+        "word": "highlight",
+        "meaning": "突出；亮点"
+      },
+      {
+        "word": "lightning",
+        "meaning": "闪电"
+      },
+      {
+        "word": "lighthouse",
+        "meaning": "灯塔"
+      },
+      {
+        "word": "nightmare",
+        "meaning": "噩梦"
+      }
+    ],
+    "note": "",
+    "priority": true
+  },
+  {
+    "id": "ie",
+    "letters": "ie",
+    "sound": "aɪ",
+    "category": "元音组合",
+    "tip": "pie 这一类 ie 发 /aɪ/。",
+    "mouth": "口型与 high 中的 /aɪ/ 相同。",
+    "words": [
+      {
+        "word": "pie",
+        "meaning": "馅饼"
+      },
+      {
+        "word": "tie",
+        "meaning": "领带；系"
+      },
+      {
+        "word": "lie",
+        "meaning": "躺；说谎"
+      },
+      {
+        "word": "die",
+        "meaning": "死亡"
+      },
+      {
+        "word": "cried",
+        "meaning": "哭（过去式）"
+      },
+      {
+        "word": "tried",
+        "meaning": "尝试（过去式）"
+      },
+      {
+        "word": "dried",
+        "meaning": "使变干（过去式）",
+        "extension": true
+      },
+      {
+        "word": "fried",
+        "meaning": "油炸的",
+        "extension": true
+      },
+      {
+        "word": "spied",
+        "meaning": "窥探（过去式）",
+        "extension": true
+      },
+      {
+        "word": "untie",
+        "meaning": "解开",
+        "extension": true
+      },
+      {
+        "word": "retie",
+        "meaning": "重新系好",
+        "extension": true
+      },
+      {
+        "word": "belied",
+        "meaning": "与……不符（过去式）",
+        "extension": true
+      },
+      {
+        "word": "defied",
+        "meaning": "反抗（过去式）",
+        "extension": true
+      },
+      {
+        "word": "denied",
+        "meaning": "否认（过去式）",
+        "extension": true
+      },
+      {
+        "word": "replied",
+        "meaning": "回答（过去式）",
+        "extension": true
+      },
+      {
+        "word": "applied",
+        "meaning": "申请；应用（过去式）",
+        "extension": true
+      },
+      {
+        "word": "supplied",
+        "meaning": "提供（过去式）",
+        "extension": true
+      },
+      {
+        "word": "implied",
+        "meaning": "暗示（过去式）",
+        "extension": true
+      },
+      {
+        "word": "multiplied",
+        "meaning": "乘；增加（过去式）",
+        "extension": true
+      },
+      {
+        "word": "satisfied",
+        "meaning": "满意的",
+        "extension": true
+      },
+      {
+        "word": "terrified",
+        "meaning": "极害怕的",
+        "extension": true
+      }
+    ],
+    "note": "ie 也可发 /iː/，如 field、piece；friend 中读 /e/。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "oo-long",
+    "letters": "oo",
+    "sound": "uː",
+    "category": "元音组合",
+    "tip": "moon、food 这一类 oo 读长音 /uː/。",
+    "mouth": "嘴唇收圆，舌后部抬高，把声音拉长。",
+    "words": [
+      {
+        "word": "moon",
+        "meaning": "月亮"
+      },
+      {
+        "word": "food",
+        "meaning": "食物"
+      },
+      {
+        "word": "room",
+        "meaning": "房间"
+      },
+      {
+        "word": "school",
+        "meaning": "学校"
+      },
+      {
+        "word": "spoon",
+        "meaning": "勺子"
+      },
+      {
+        "word": "zoo",
+        "meaning": "动物园"
+      },
+      {
+        "word": "too",
+        "meaning": "也；太"
+      },
+      {
+        "word": "soon",
+        "meaning": "很快"
+      },
+      {
+        "word": "cool",
+        "meaning": "凉爽的"
+      },
+      {
+        "word": "pool",
+        "meaning": "水池"
+      },
+      {
+        "word": "boot",
+        "meaning": "靴子"
+      },
+      {
+        "word": "tooth",
+        "meaning": "牙齿"
+      },
+      {
+        "word": "smooth",
+        "meaning": "光滑的"
+      },
+      {
+        "word": "choose",
+        "meaning": "选择"
+      },
+      {
+        "word": "loose",
+        "meaning": "松的"
+      },
+      {
+        "word": "goose",
+        "meaning": "鹅"
+      },
+      {
+        "word": "broom",
+        "meaning": "扫帚"
+      },
+      {
+        "word": "balloon",
+        "meaning": "气球"
+      },
+      {
+        "word": "shampoo",
+        "meaning": "洗发水"
+      },
+      {
+        "word": "afternoon",
+        "meaning": "下午"
+      },
+      {
+        "word": "bamboo",
+        "meaning": "竹子"
+      },
+      {
+        "word": "noodle",
+        "meaning": "面条"
+      },
+      {
+        "word": "tool",
+        "meaning": "工具"
+      },
+      {
+        "word": "fool",
+        "meaning": "傻瓜"
+      },
+      {
+        "word": "stool",
+        "meaning": "凳子"
+      },
+      {
+        "word": "root",
+        "meaning": "根"
+      },
+      {
+        "word": "shoot",
+        "meaning": "射击；拍摄"
+      },
+      {
+        "word": "roof",
+        "meaning": "屋顶"
+      },
+      {
+        "word": "mood",
+        "meaning": "心情"
+      },
+      {
+        "word": "proof",
+        "meaning": "证据"
+      }
+    ],
+    "note": "room 在部分口音中也可读 /rʊm/。blood、flood 的 oo 读 /ʌ/，另记。",
+    "priority": false
+  },
+  {
+    "id": "oo-short",
+    "letters": "oo",
+    "sound": "ʊ",
+    "category": "元音组合",
+    "tip": "book、good 这一类 oo 读短音 /ʊ/。",
+    "mouth": "嘴唇较放松，声音短，不要拉成 /uː/。",
+    "words": [
+      {
+        "word": "book",
+        "meaning": "书"
+      },
+      {
+        "word": "look",
+        "meaning": "看"
+      },
+      {
+        "word": "cook",
+        "meaning": "烹饪；厨师"
+      },
+      {
+        "word": "good",
+        "meaning": "好的"
+      },
+      {
+        "word": "foot",
+        "meaning": "脚"
+      },
+      {
+        "word": "wood",
+        "meaning": "木头"
+      },
+      {
+        "word": "wool",
+        "meaning": "羊毛",
+        "extension": true
+      },
+      {
+        "word": "hood",
+        "meaning": "兜帽",
+        "extension": true
+      },
+      {
+        "word": "stood",
+        "meaning": "站立（过去式）",
+        "extension": true
+      },
+      {
+        "word": "took",
+        "meaning": "拿；带（过去式）",
+        "extension": true
+      },
+      {
+        "word": "shook",
+        "meaning": "摇动（过去式）",
+        "extension": true
+      },
+      {
+        "word": "understood",
+        "meaning": "理解（过去式）",
+        "extension": true
+      },
+      {
+        "word": "wooden",
+        "meaning": "木制的",
+        "extension": true
+      },
+      {
+        "word": "cookie",
+        "meaning": "饼干",
+        "extension": true
+      },
+      {
+        "word": "booklet",
+        "meaning": "小册子",
+        "extension": true
+      },
+      {
+        "word": "notebook",
+        "meaning": "笔记本",
+        "extension": true
+      },
+      {
+        "word": "football",
+        "meaning": "足球",
+        "extension": true
+      },
+      {
+        "word": "goodbye",
+        "meaning": "再见",
+        "extension": true
+      },
+      {
+        "word": "childhood",
+        "meaning": "童年",
+        "extension": true
+      },
+      {
+        "word": "textbook",
+        "meaning": "课本",
+        "extension": true
+      },
+      {
+        "word": "bookshop",
+        "meaning": "书店",
+        "extension": true
+      },
+      {
+        "word": "cookbook",
+        "meaning": "食谱",
+        "extension": true
+      },
+      {
+        "word": "footstep",
+        "meaning": "脚步",
+        "extension": true
+      }
+    ],
+    "note": "对比 food /uː/ 与 foot /ʊ/；两类分开记。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "ou",
+    "letters": "ou",
+    "sound": "aʊ",
+    "category": "元音组合",
+    "tip": "以下词的 ou 读 /aʊ/。",
+    "mouth": "先张口，再把嘴唇收圆，连贯滑动。",
+    "words": [
+      {
+        "word": "out",
+        "meaning": "在外面"
+      },
+      {
+        "word": "about",
+        "meaning": "关于；大约"
+      },
+      {
+        "word": "house",
+        "meaning": "房子"
+      },
+      {
+        "word": "mouth",
+        "meaning": "嘴"
+      },
+      {
+        "word": "cloud",
+        "meaning": "云"
+      },
+      {
+        "word": "sound",
+        "meaning": "声音"
+      },
+      {
+        "word": "round",
+        "meaning": "圆的"
+      },
+      {
+        "word": "ground",
+        "meaning": "地面"
+      },
+      {
+        "word": "found",
+        "meaning": "找到（过去式）"
+      },
+      {
+        "word": "loud",
+        "meaning": "大声的"
+      },
+      {
+        "word": "proud",
+        "meaning": "骄傲的"
+      },
+      {
+        "word": "count",
+        "meaning": "数；计数"
+      },
+      {
+        "word": "shout",
+        "meaning": "喊叫"
+      },
+      {
+        "word": "south",
+        "meaning": "南方"
+      },
+      {
+        "word": "mouse",
+        "meaning": "老鼠"
+      },
+      {
+        "word": "mountain",
+        "meaning": "山"
+      },
+      {
+        "word": "couch",
+        "meaning": "长沙发"
+      },
+      {
+        "word": "bounce",
+        "meaning": "弹起"
+      },
+      {
+        "word": "pound",
+        "meaning": "英镑；磅"
+      },
+      {
+        "word": "surround",
+        "meaning": "包围"
+      },
+      {
+        "word": "account",
+        "meaning": "账户；叙述"
+      },
+      {
+        "word": "amount",
+        "meaning": "数量"
+      },
+      {
+        "word": "fountain",
+        "meaning": "喷泉"
+      },
+      {
+        "word": "scout",
+        "meaning": "侦察；童子军"
+      }
+    ],
+    "note": "ou 还有其他读法：young /ʌ/、soup /uː/，不要全部按 /aʊ/ 读。",
+    "priority": false
+  },
+  {
+    "id": "oi",
+    "letters": "oi",
+    "sound": "ɔɪ",
+    "category": "元音组合",
+    "tip": "oi 在这些词中读 /ɔɪ/。",
+    "mouth": "先把嘴唇收圆，再向 /ɪ/ 滑动。",
+    "words": [
+      {
+        "word": "oil",
+        "meaning": "油"
+      },
+      {
+        "word": "coin",
+        "meaning": "硬币"
+      },
+      {
+        "word": "join",
+        "meaning": "加入"
+      },
+      {
+        "word": "point",
+        "meaning": "点；指向"
+      },
+      {
+        "word": "noise",
+        "meaning": "噪声"
+      },
+      {
+        "word": "boil",
+        "meaning": "煮沸"
+      },
+      {
+        "word": "soil",
+        "meaning": "土壤"
+      },
+      {
+        "word": "choice",
+        "meaning": "选择"
+      },
+      {
+        "word": "voice",
+        "meaning": "声音"
+      },
+      {
+        "word": "moist",
+        "meaning": "潮湿的"
+      },
+      {
+        "word": "joint",
+        "meaning": "关节；共同的"
+      },
+      {
+        "word": "avoid",
+        "meaning": "避免"
+      },
+      {
+        "word": "appoint",
+        "meaning": "任命；约定"
+      },
+      {
+        "word": "rejoice",
+        "meaning": "欢喜"
+      },
+      {
+        "word": "disappoint",
+        "meaning": "使失望"
+      },
+      {
+        "word": "poison",
+        "meaning": "毒药；使中毒"
+      },
+      {
+        "word": "spoil",
+        "meaning": "破坏；宠坏"
+      },
+      {
+        "word": "toilet",
+        "meaning": "厕所"
+      },
+      {
+        "word": "noisy",
+        "meaning": "吵闹的"
+      },
+      {
+        "word": "foil",
+        "meaning": "箔；挫败"
+      },
+      {
+        "word": "coil",
+        "meaning": "线圈"
+      },
+      {
+        "word": "toil",
+        "meaning": "辛苦工作"
+      },
+      {
+        "word": "broil",
+        "meaning": "烤"
+      },
+      {
+        "word": "embroider",
+        "meaning": "刺绣"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "oy",
+    "letters": "oy",
+    "sound": "ɔɪ",
+    "category": "元音组合",
+    "tip": "oy 与 oi 可表示同一个双元音，oy 常见于词尾。",
+    "mouth": "口型与 coin 中 /ɔɪ/ 相同。",
+    "words": [
+      {
+        "word": "boy",
+        "meaning": "男孩"
+      },
+      {
+        "word": "toy",
+        "meaning": "玩具"
+      },
+      {
+        "word": "joy",
+        "meaning": "快乐"
+      },
+      {
+        "word": "enjoy",
+        "meaning": "享受；喜欢"
+      },
+      {
+        "word": "royal",
+        "meaning": "王室的"
+      },
+      {
+        "word": "annoy",
+        "meaning": "使烦恼"
+      },
+      {
+        "word": "loyal",
+        "meaning": "忠诚的"
+      },
+      {
+        "word": "joyful",
+        "meaning": "快乐的"
+      },
+      {
+        "word": "oyster",
+        "meaning": "牡蛎"
+      },
+      {
+        "word": "cowboy",
+        "meaning": "牛仔"
+      },
+      {
+        "word": "destroy",
+        "meaning": "摧毁"
+      },
+      {
+        "word": "employ",
+        "meaning": "雇用"
+      },
+      {
+        "word": "employer",
+        "meaning": "雇主"
+      },
+      {
+        "word": "employee",
+        "meaning": "雇员"
+      },
+      {
+        "word": "employment",
+        "meaning": "就业"
+      },
+      {
+        "word": "enjoyment",
+        "meaning": "乐趣"
+      },
+      {
+        "word": "annoying",
+        "meaning": "令人烦恼的"
+      },
+      {
+        "word": "toyshop",
+        "meaning": "玩具店"
+      },
+      {
+        "word": "boyhood",
+        "meaning": "少年时期"
+      },
+      {
+        "word": "royalty",
+        "meaning": "王室成员；版税"
+      },
+      {
+        "word": "loyalty",
+        "meaning": "忠诚"
+      },
+      {
+        "word": "joyous",
+        "meaning": "欢乐的"
+      },
+      {
+        "word": "voyage",
+        "meaning": "航行"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "aw",
+    "letters": "aw",
+    "sound": "ɔː",
+    "category": "元音组合",
+    "tip": "aw 在以下词中读 /ɔː/。",
+    "mouth": "嘴唇微圆，下颌放松，发一个较长的后元音。",
+    "words": [
+      {
+        "word": "saw",
+        "meaning": "看见（过去式）；锯"
+      },
+      {
+        "word": "draw",
+        "meaning": "画"
+      },
+      {
+        "word": "law",
+        "meaning": "法律"
+      },
+      {
+        "word": "paw",
+        "meaning": "动物的爪子"
+      },
+      {
+        "word": "straw",
+        "meaning": "吸管；稻草"
+      },
+      {
+        "word": "yawn",
+        "meaning": "打哈欠"
+      },
+      {
+        "word": "raw",
+        "meaning": "生的；未加工的"
+      },
+      {
+        "word": "jaw",
+        "meaning": "下巴"
+      },
+      {
+        "word": "claw",
+        "meaning": "爪子"
+      },
+      {
+        "word": "dawn",
+        "meaning": "黎明"
+      },
+      {
+        "word": "lawn",
+        "meaning": "草坪"
+      },
+      {
+        "word": "awful",
+        "meaning": "糟糕的"
+      },
+      {
+        "word": "awesome",
+        "meaning": "令人惊叹的"
+      },
+      {
+        "word": "awkward",
+        "meaning": "尴尬的"
+      },
+      {
+        "word": "crawl",
+        "meaning": "爬行"
+      },
+      {
+        "word": "shawl",
+        "meaning": "披肩"
+      },
+      {
+        "word": "hawk",
+        "meaning": "鹰"
+      },
+      {
+        "word": "fawn",
+        "meaning": "幼鹿"
+      },
+      {
+        "word": "flaw",
+        "meaning": "缺点"
+      },
+      {
+        "word": "withdraw",
+        "meaning": "撤回；取款"
+      },
+      {
+        "word": "drawing",
+        "meaning": "绘画"
+      },
+      {
+        "word": "sawdust",
+        "meaning": "锯末"
+      },
+      {
+        "word": "jigsaw",
+        "meaning": "拼图"
+      },
+      {
+        "word": "seesaw",
+        "meaning": "跷跷板"
+      },
+      {
+        "word": "outlaw",
+        "meaning": "逃犯；禁止"
+      }
+    ],
+    "note": "美式部分口音的音质可能不同；本页音标按常见英式。",
+    "priority": false
+  },
+  {
+    "id": "au",
+    "letters": "au",
+    "sound": "ɔː",
+    "category": "元音组合",
+    "tip": "这些词的 au 与 aw 是同一类英式读音。",
+    "mouth": "保持与 saw 中 /ɔː/ 相同的口型。",
+    "words": [
+      {
+        "word": "autumn",
+        "meaning": "秋天"
+      },
+      {
+        "word": "August",
+        "meaning": "八月"
+      },
+      {
+        "word": "author",
+        "meaning": "作者"
+      },
+      {
+        "word": "sauce",
+        "meaning": "酱汁"
+      },
+      {
+        "word": "pause",
+        "meaning": "暂停"
+      },
+      {
+        "word": "cause",
+        "meaning": "原因；引起"
+      },
+      {
+        "word": "fault",
+        "meaning": "错误；缺点"
+      },
+      {
+        "word": "caught",
+        "meaning": "抓住（过去式）"
+      },
+      {
+        "word": "taught",
+        "meaning": "教（过去式）"
+      },
+      {
+        "word": "daughter",
+        "meaning": "女儿"
+      },
+      {
+        "word": "naughty",
+        "meaning": "淘气的"
+      },
+      {
+        "word": "laundry",
+        "meaning": "洗衣；待洗衣物"
+      },
+      {
+        "word": "launch",
+        "meaning": "发射；推出"
+      },
+      {
+        "word": "haunted",
+        "meaning": "闹鬼的"
+      },
+      {
+        "word": "audience",
+        "meaning": "观众"
+      },
+      {
+        "word": "auction",
+        "meaning": "拍卖"
+      },
+      {
+        "word": "automatic",
+        "meaning": "自动的"
+      },
+      {
+        "word": "authority",
+        "meaning": "权威；当局"
+      },
+      {
+        "word": "audio",
+        "meaning": "声音的；音频"
+      },
+      {
+        "word": "saucer",
+        "meaning": "茶碟"
+      },
+      {
+        "word": "applause",
+        "meaning": "掌声"
+      },
+      {
+        "word": "astronaut",
+        "meaning": "宇航员"
+      },
+      {
+        "word": "dinosaur",
+        "meaning": "恐龙"
+      }
+    ],
+    "note": "because 的常见英式读音不能简单照这一组套用。",
+    "priority": false
+  },
+  {
+    "id": "ue",
+    "letters": "ue",
+    "sound": "uː",
+    "category": "元音组合",
+    "tip": "blue、glue 这一类 ue 读 /uː/。",
+    "mouth": "收圆嘴唇，把 /uː/ 适当拉长。",
+    "words": [
+      {
+        "word": "blue",
+        "meaning": "蓝色的"
+      },
+      {
+        "word": "true",
+        "meaning": "真实的；正确的"
+      },
+      {
+        "word": "glue",
+        "meaning": "胶水"
+      },
+      {
+        "word": "clue",
+        "meaning": "线索"
+      },
+      {
+        "word": "flue",
+        "meaning": "烟道",
+        "extension": true
+      },
+      {
+        "word": "rue",
+        "meaning": "后悔",
+        "extension": true
+      },
+      {
+        "word": "sue",
+        "meaning": "起诉",
+        "extension": true
+      },
+      {
+        "word": "bluebird",
+        "meaning": "蓝鸲；蓝色小鸟",
+        "extension": true
+      },
+      {
+        "word": "bluebell",
+        "meaning": "风铃草",
+        "extension": true
+      },
+      {
+        "word": "blueberry",
+        "meaning": "蓝莓",
+        "extension": true
+      },
+      {
+        "word": "blueprint",
+        "meaning": "蓝图",
+        "extension": true
+      },
+      {
+        "word": "bluegrass",
+        "meaning": "早熟禾；蓝草音乐",
+        "extension": true
+      },
+      {
+        "word": "bluebottle",
+        "meaning": "丽蝇；蓝色瓶子",
+        "extension": true
+      },
+      {
+        "word": "gluey",
+        "meaning": "黏稠的",
+        "extension": true
+      },
+      {
+        "word": "rueful",
+        "meaning": "懊悔的",
+        "extension": true
+      },
+      {
+        "word": "bluer",
+        "meaning": "更蓝的",
+        "extension": true
+      },
+      {
+        "word": "bluest",
+        "meaning": "最蓝的",
+        "extension": true
+      },
+      {
+        "word": "blues",
+        "meaning": "忧郁；布鲁斯音乐",
+        "extension": true
+      },
+      {
+        "word": "glued",
+        "meaning": "粘牢的；粘贴（过去式）",
+        "extension": true
+      },
+      {
+        "word": "clues",
+        "meaning": "线索（复数）",
+        "extension": true
+      }
+    ],
+    "note": "rescue、argue 等词中的 ue 常带 /j/，读 /juː/。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "ew-yoo",
+    "letters": "ew",
+    "sound": "juː",
+    "category": "元音组合",
+    "tip": "few、new 的这一类英式读音先有 /j/，再接 /uː/。",
+    "mouth": "先快速滑过 /j/，接圆唇长元音 /uː/。",
+    "words": [
+      {
+        "word": "few",
+        "meaning": "很少；不多的"
+      },
+      {
+        "word": "new",
+        "meaning": "新的"
+      },
+      {
+        "word": "news",
+        "meaning": "新闻"
+      },
+      {
+        "word": "knew",
+        "meaning": "知道（过去式）"
+      },
+      {
+        "word": "dew",
+        "meaning": "露水",
+        "extension": true
+      },
+      {
+        "word": "dewy",
+        "meaning": "带露水的",
+        "extension": true
+      },
+      {
+        "word": "newt",
+        "meaning": "蝾螈",
+        "extension": true
+      },
+      {
+        "word": "newly",
+        "meaning": "新近；最近",
+        "extension": true
+      },
+      {
+        "word": "newer",
+        "meaning": "更新的",
+        "extension": true
+      },
+      {
+        "word": "newest",
+        "meaning": "最新的",
+        "extension": true
+      },
+      {
+        "word": "newborn",
+        "meaning": "新生的；新生儿",
+        "extension": true
+      },
+      {
+        "word": "newcomer",
+        "meaning": "新来的人",
+        "extension": true
+      },
+      {
+        "word": "newspaper",
+        "meaning": "报纸",
+        "extension": true
+      },
+      {
+        "word": "newsletter",
+        "meaning": "简报",
+        "extension": true
+      },
+      {
+        "word": "newsroom",
+        "meaning": "新闻编辑室",
+        "extension": true
+      },
+      {
+        "word": "newsreader",
+        "meaning": "新闻播音员",
+        "extension": true
+      },
+      {
+        "word": "newsstand",
+        "meaning": "报刊亭",
+        "extension": true
+      },
+      {
+        "word": "nephew",
+        "meaning": "侄子；外甥",
+        "extension": true
+      },
+      {
+        "word": "pew",
+        "meaning": "教堂长椅",
+        "extension": true
+      },
+      {
+        "word": "hew",
+        "meaning": "砍；劈",
+        "extension": true
+      },
+      {
+        "word": "yew",
+        "meaning": "紫杉",
+        "extension": true
+      },
+      {
+        "word": "mew",
+        "meaning": "猫叫声",
+        "extension": true
+      }
+    ],
+    "note": "new、news、knew 的常见美式读音省去 /j/；本页按英式分组。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "ew-oo",
+    "letters": "ew",
+    "sound": "uː",
+    "category": "元音组合",
+    "tip": "flew、grew 这一类 ew 不另外加 /j/。",
+    "mouth": "收圆嘴唇，直接读长元音 /uː/。",
+    "words": [
+      {
+        "word": "blew",
+        "meaning": "吹（过去式）"
+      },
+      {
+        "word": "flew",
+        "meaning": "飞（过去式）"
+      },
+      {
+        "word": "grew",
+        "meaning": "生长（过去式）"
+      },
+      {
+        "word": "drew",
+        "meaning": "画（过去式）"
+      },
+      {
+        "word": "threw",
+        "meaning": "扔（过去式）"
+      },
+      {
+        "word": "chew",
+        "meaning": "咀嚼"
+      },
+      {
+        "word": "crew",
+        "meaning": "全体工作人员",
+        "extension": true
+      },
+      {
+        "word": "brew",
+        "meaning": "冲泡；酿造",
+        "extension": true
+      },
+      {
+        "word": "screw",
+        "meaning": "螺丝钉",
+        "extension": true
+      },
+      {
+        "word": "shrew",
+        "meaning": "鼩鼱",
+        "extension": true
+      },
+      {
+        "word": "shrewd",
+        "meaning": "精明的",
+        "extension": true
+      },
+      {
+        "word": "chewy",
+        "meaning": "耐嚼的",
+        "extension": true
+      },
+      {
+        "word": "chewed",
+        "meaning": "咀嚼（过去式）",
+        "extension": true
+      },
+      {
+        "word": "chewing",
+        "meaning": "咀嚼（进行形式）",
+        "extension": true
+      },
+      {
+        "word": "chews",
+        "meaning": "咀嚼（第三人称单数）",
+        "extension": true
+      },
+      {
+        "word": "brewed",
+        "meaning": "酿造；冲泡（过去式）",
+        "extension": true
+      },
+      {
+        "word": "brewing",
+        "meaning": "酿造（进行形式）",
+        "extension": true
+      },
+      {
+        "word": "brewer",
+        "meaning": "酿酒者",
+        "extension": true
+      },
+      {
+        "word": "brewery",
+        "meaning": "酿酒厂",
+        "extension": true
+      },
+      {
+        "word": "screws",
+        "meaning": "螺丝钉（复数）",
+        "extension": true
+      },
+      {
+        "word": "screwed",
+        "meaning": "拧（过去式）",
+        "extension": true
+      },
+      {
+        "word": "screwdriver",
+        "meaning": "螺丝刀",
+        "extension": true
+      },
+      {
+        "word": "withdrew",
+        "meaning": "撤回（过去式）",
+        "extension": true
+      },
+      {
+        "word": "overthrew",
+        "meaning": "推翻（过去式）",
+        "extension": true
+      }
+    ],
+    "note": "",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "ar",
+    "letters": "ar",
+    "sound": "ɑː",
+    "category": "r相关组合",
+    "tip": "以下词的 ar 在常见英式读法中读 /ɑː/。",
+    "mouth": "嘴自然张开，舌位偏后，声音拉长。",
+    "words": [
+      {
+        "word": "car",
+        "meaning": "汽车"
+      },
+      {
+        "word": "park",
+        "meaning": "公园；停车"
+      },
+      {
+        "word": "farm",
+        "meaning": "农场"
+      },
+      {
+        "word": "star",
+        "meaning": "星星"
+      },
+      {
+        "word": "hard",
+        "meaning": "困难的；硬的"
+      },
+      {
+        "word": "arm",
+        "meaning": "手臂"
+      },
+      {
+        "word": "far",
+        "meaning": "远的"
+      },
+      {
+        "word": "art",
+        "meaning": "艺术"
+      },
+      {
+        "word": "dark",
+        "meaning": "黑暗的"
+      },
+      {
+        "word": "card",
+        "meaning": "卡片"
+      },
+      {
+        "word": "start",
+        "meaning": "开始"
+      },
+      {
+        "word": "smart",
+        "meaning": "聪明的"
+      },
+      {
+        "word": "sharp",
+        "meaning": "锋利的"
+      },
+      {
+        "word": "shark",
+        "meaning": "鲨鱼"
+      },
+      {
+        "word": "garden",
+        "meaning": "花园"
+      },
+      {
+        "word": "party",
+        "meaning": "聚会"
+      },
+      {
+        "word": "large",
+        "meaning": "大的"
+      },
+      {
+        "word": "march",
+        "meaning": "行进"
+      },
+      {
+        "word": "scarf",
+        "meaning": "围巾"
+      },
+      {
+        "word": "market",
+        "meaning": "市场"
+      }
+    ],
+    "note": "常见美式读法会带 /r/；warm、war 等词不按这一组读。",
+    "priority": false
+  },
+  {
+    "id": "or",
+    "letters": "or",
+    "sound": "ɔː",
+    "category": "r相关组合",
+    "tip": "以下词重读时，or 常读 /ɔː/。",
+    "mouth": "双唇微圆，发较长的后元音。",
+    "words": [
+      {
+        "word": "for",
+        "meaning": "为了"
+      },
+      {
+        "word": "fork",
+        "meaning": "叉子"
+      },
+      {
+        "word": "corn",
+        "meaning": "玉米"
+      },
+      {
+        "word": "short",
+        "meaning": "短的；矮的"
+      },
+      {
+        "word": "sport",
+        "meaning": "运动"
+      },
+      {
+        "word": "morning",
+        "meaning": "早晨"
+      },
+      {
+        "word": "north",
+        "meaning": "北方"
+      },
+      {
+        "word": "born",
+        "meaning": "出生的"
+      },
+      {
+        "word": "storm",
+        "meaning": "暴风雨"
+      },
+      {
+        "word": "form",
+        "meaning": "形式；表格"
+      },
+      {
+        "word": "sort",
+        "meaning": "种类；分类"
+      },
+      {
+        "word": "corner",
+        "meaning": "角落"
+      },
+      {
+        "word": "pork",
+        "meaning": "猪肉"
+      },
+      {
+        "word": "fort",
+        "meaning": "堡垒"
+      },
+      {
+        "word": "horse",
+        "meaning": "马"
+      },
+      {
+        "word": "order",
+        "meaning": "顺序；命令"
+      },
+      {
+        "word": "normal",
+        "meaning": "正常的"
+      },
+      {
+        "word": "important",
+        "meaning": "重要的"
+      },
+      {
+        "word": "afford",
+        "meaning": "买得起"
+      },
+      {
+        "word": "airport",
+        "meaning": "机场"
+      },
+      {
+        "word": "portable",
+        "meaning": "便携的"
+      },
+      {
+        "word": "report",
+        "meaning": "报告"
+      },
+      {
+        "word": "support",
+        "meaning": "支持"
+      }
+    ],
+    "note": "for 在句中可弱读；word、work 中的 or 常读 /ɜː/（英式），另记。",
+    "priority": false
+  },
+  {
+    "id": "er-stress",
+    "letters": "er",
+    "sound": "ɜː",
+    "category": "r相关组合",
+    "tip": "her、term 里重读的 er 发 /ɜː/。",
+    "mouth": "舌位在中间，嘴唇放松，把声音拉长。",
+    "words": [
+      {
+        "word": "her",
+        "meaning": "她的；她（宾格）"
+      },
+      {
+        "word": "term",
+        "meaning": "学期；术语"
+      },
+      {
+        "word": "verb",
+        "meaning": "动词"
+      },
+      {
+        "word": "person",
+        "meaning": "人"
+      },
+      {
+        "word": "serve",
+        "meaning": "服务；提供"
+      },
+      {
+        "word": "fern",
+        "meaning": "蕨类植物"
+      },
+      {
+        "word": "germ",
+        "meaning": "细菌"
+      },
+      {
+        "word": "nerve",
+        "meaning": "神经；勇气"
+      },
+      {
+        "word": "herd",
+        "meaning": "兽群"
+      },
+      {
+        "word": "certain",
+        "meaning": "确定的"
+      },
+      {
+        "word": "concern",
+        "meaning": "关心；担忧"
+      },
+      {
+        "word": "prefer",
+        "meaning": "更喜欢"
+      },
+      {
+        "word": "refer",
+        "meaning": "提到；参考"
+      },
+      {
+        "word": "deserve",
+        "meaning": "值得"
+      },
+      {
+        "word": "preserve",
+        "meaning": "保护；保存"
+      },
+      {
+        "word": "reserve",
+        "meaning": "预订；保留"
+      },
+      {
+        "word": "reverse",
+        "meaning": "倒转"
+      },
+      {
+        "word": "service",
+        "meaning": "服务"
+      },
+      {
+        "word": "servant",
+        "meaning": "仆人"
+      },
+      {
+        "word": "nervous",
+        "meaning": "紧张的"
+      }
+    ],
+    "note": "不要与 teacher 词尾弱读的 er 混为一组。",
+    "priority": false
+  },
+  {
+    "id": "ir",
+    "letters": "ir",
+    "sound": "ɜː",
+    "category": "r相关组合",
+    "tip": "ir 在这些词中读 /ɜː/。",
+    "mouth": "与 her 中的重读 er 保持相近口型。",
+    "words": [
+      {
+        "word": "bird",
+        "meaning": "鸟"
+      },
+      {
+        "word": "girl",
+        "meaning": "女孩"
+      },
+      {
+        "word": "shirt",
+        "meaning": "衬衫"
+      },
+      {
+        "word": "first",
+        "meaning": "第一"
+      },
+      {
+        "word": "third",
+        "meaning": "第三"
+      },
+      {
+        "word": "dirty",
+        "meaning": "脏的"
+      },
+      {
+        "word": "sir",
+        "meaning": "先生"
+      },
+      {
+        "word": "skirt",
+        "meaning": "裙子"
+      },
+      {
+        "word": "birthday",
+        "meaning": "生日"
+      },
+      {
+        "word": "thirsty",
+        "meaning": "口渴的"
+      },
+      {
+        "word": "thirty",
+        "meaning": "三十"
+      },
+      {
+        "word": "thirteen",
+        "meaning": "十三"
+      },
+      {
+        "word": "circle",
+        "meaning": "圆"
+      },
+      {
+        "word": "circus",
+        "meaning": "马戏团"
+      },
+      {
+        "word": "stir",
+        "meaning": "搅拌"
+      },
+      {
+        "word": "firm",
+        "meaning": "公司；牢固的"
+      },
+      {
+        "word": "birth",
+        "meaning": "出生"
+      },
+      {
+        "word": "twirl",
+        "meaning": "快速旋转"
+      },
+      {
+        "word": "whirl",
+        "meaning": "旋转"
+      },
+      {
+        "word": "chirp",
+        "meaning": "鸟鸣"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "ur",
+    "letters": "ur",
+    "sound": "ɜː",
+    "category": "r相关组合",
+    "tip": "ur 在这些词中读 /ɜː/。",
+    "mouth": "口型与 bird 的 /ɜː/ 相同，辨认不同拼写。",
+    "words": [
+      {
+        "word": "turn",
+        "meaning": "转动；轮次"
+      },
+      {
+        "word": "burn",
+        "meaning": "燃烧"
+      },
+      {
+        "word": "nurse",
+        "meaning": "护士"
+      },
+      {
+        "word": "hurt",
+        "meaning": "受伤；疼"
+      },
+      {
+        "word": "purple",
+        "meaning": "紫色的"
+      },
+      {
+        "word": "Thursday",
+        "meaning": "星期四"
+      },
+      {
+        "word": "fur",
+        "meaning": "毛皮"
+      },
+      {
+        "word": "purse",
+        "meaning": "钱包"
+      },
+      {
+        "word": "church",
+        "meaning": "教堂"
+      },
+      {
+        "word": "curve",
+        "meaning": "曲线"
+      },
+      {
+        "word": "curtain",
+        "meaning": "窗帘"
+      },
+      {
+        "word": "return",
+        "meaning": "返回"
+      },
+      {
+        "word": "turtle",
+        "meaning": "海龟；龟"
+      },
+      {
+        "word": "turkey",
+        "meaning": "火鸡"
+      },
+      {
+        "word": "surface",
+        "meaning": "表面"
+      },
+      {
+        "word": "burger",
+        "meaning": "汉堡包"
+      },
+      {
+        "word": "burst",
+        "meaning": "爆裂"
+      },
+      {
+        "word": "further",
+        "meaning": "更远；进一步"
+      },
+      {
+        "word": "urgent",
+        "meaning": "紧急的"
+      },
+      {
+        "word": "disturb",
+        "meaning": "打扰"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "er-weak",
+    "letters": "er",
+    "sound": "ə",
+    "category": "r相关组合",
+    "tip": "teacher、mother 这类词末尾的 er 常弱读。",
+    "mouth": "嘴唇、舌头放松，声音轻短；末尾不重读。",
+    "words": [
+      {
+        "word": "teacher",
+        "meaning": "老师"
+      },
+      {
+        "word": "mother",
+        "meaning": "妈妈"
+      },
+      {
+        "word": "father",
+        "meaning": "爸爸"
+      },
+      {
+        "word": "sister",
+        "meaning": "姐妹"
+      },
+      {
+        "word": "brother",
+        "meaning": "兄弟"
+      },
+      {
+        "word": "water",
+        "meaning": "水"
+      },
+      {
+        "word": "summer",
+        "meaning": "夏天"
+      },
+      {
+        "word": "winter",
+        "meaning": "冬天"
+      },
+      {
+        "word": "dinner",
+        "meaning": "晚餐"
+      },
+      {
+        "word": "letter",
+        "meaning": "信；字母"
+      },
+      {
+        "word": "number",
+        "meaning": "数字"
+      },
+      {
+        "word": "under",
+        "meaning": "在……下面"
+      },
+      {
+        "word": "after",
+        "meaning": "在……之后"
+      },
+      {
+        "word": "over",
+        "meaning": "在……上方"
+      },
+      {
+        "word": "never",
+        "meaning": "从不"
+      },
+      {
+        "word": "better",
+        "meaning": "更好的"
+      },
+      {
+        "word": "clever",
+        "meaning": "聪明的"
+      },
+      {
+        "word": "paper",
+        "meaning": "纸"
+      },
+      {
+        "word": "river",
+        "meaning": "河流"
+      },
+      {
+        "word": "computer",
+        "meaning": "电脑"
+      }
+    ],
+    "note": "按常见英式音标记 /ə/，美式通常带卷舌。",
+    "priority": false
+  },
+  {
+    "id": "air",
+    "letters": "air",
+    "sound": "eə",
+    "category": "r相关组合",
+    "tip": "air 在以下词中常记作 /eə/。",
+    "mouth": "先张口，再向中央轻元音过渡。",
+    "words": [
+      {
+        "word": "air",
+        "meaning": "空气"
+      },
+      {
+        "word": "hair",
+        "meaning": "头发"
+      },
+      {
+        "word": "chair",
+        "meaning": "椅子"
+      },
+      {
+        "word": "pair",
+        "meaning": "一对"
+      },
+      {
+        "word": "fair",
+        "meaning": "公平的"
+      },
+      {
+        "word": "stairs",
+        "meaning": "楼梯"
+      },
+      {
+        "word": "unfair",
+        "meaning": "不公平的"
+      },
+      {
+        "word": "repair",
+        "meaning": "修理"
+      },
+      {
+        "word": "airport",
+        "meaning": "机场"
+      },
+      {
+        "word": "airline",
+        "meaning": "航空公司"
+      },
+      {
+        "word": "airplane",
+        "meaning": "飞机"
+      },
+      {
+        "word": "haircut",
+        "meaning": "理发；发型"
+      },
+      {
+        "word": "hairy",
+        "meaning": "多毛的"
+      },
+      {
+        "word": "fairy",
+        "meaning": "仙女"
+      },
+      {
+        "word": "upstairs",
+        "meaning": "在楼上"
+      },
+      {
+        "word": "downstairs",
+        "meaning": "在楼下"
+      },
+      {
+        "word": "airbag",
+        "meaning": "安全气囊"
+      },
+      {
+        "word": "aircraft",
+        "meaning": "飞机"
+      },
+      {
+        "word": "armchair",
+        "meaning": "扶手椅"
+      },
+      {
+        "word": "wheelchair",
+        "meaning": "轮椅"
+      }
+    ],
+    "note": "部分现代英式口音接近长的 /ɛː/，美式常带 /r/。",
+    "priority": false
+  },
+  {
+    "id": "ear",
+    "letters": "ear",
+    "sound": "ɪə",
+    "category": "r相关组合",
+    "tip": "ear、near 这一类 ear 常记作 /ɪə/。",
+    "mouth": "从 /ɪ/ 向中央轻元音过渡。",
+    "words": [
+      {
+        "word": "ear",
+        "meaning": "耳朵"
+      },
+      {
+        "word": "hear",
+        "meaning": "听见"
+      },
+      {
+        "word": "near",
+        "meaning": "在附近"
+      },
+      {
+        "word": "dear",
+        "meaning": "亲爱的"
+      },
+      {
+        "word": "year",
+        "meaning": "年"
+      },
+      {
+        "word": "clear",
+        "meaning": "清楚的"
+      },
+      {
+        "word": "fear",
+        "meaning": "害怕"
+      },
+      {
+        "word": "gear",
+        "meaning": "齿轮；装备"
+      },
+      {
+        "word": "rear",
+        "meaning": "后部"
+      },
+      {
+        "word": "spear",
+        "meaning": "矛"
+      },
+      {
+        "word": "beard",
+        "meaning": "胡须"
+      },
+      {
+        "word": "earring",
+        "meaning": "耳环"
+      },
+      {
+        "word": "earphone",
+        "meaning": "耳机（单只）"
+      },
+      {
+        "word": "earache",
+        "meaning": "耳痛"
+      },
+      {
+        "word": "hearing",
+        "meaning": "听力"
+      },
+      {
+        "word": "nearly",
+        "meaning": "几乎"
+      },
+      {
+        "word": "yearly",
+        "meaning": "每年的"
+      },
+      {
+        "word": "clearly",
+        "meaning": "清楚地"
+      },
+      {
+        "word": "appear",
+        "meaning": "出现"
+      },
+      {
+        "word": "disappear",
+        "meaning": "消失"
+      }
+    ],
+    "note": "bear、wear 中 ear 常读 /eə/；learn、earth 中常读 /ɜː/。",
+    "priority": false
+  },
+  {
+    "id": "a-e",
+    "letters": "a-e",
+    "sound": "eɪ",
+    "category": "词尾e规律",
+    "tip": "a 与词尾不发音的 e 配合，常让 a 发 /eɪ/。",
+    "mouth": "把中间的辅音保留；末尾 e 不另读一声。",
+    "words": [
+      {
+        "word": "name",
+        "meaning": "名字"
+      },
+      {
+        "word": "game",
+        "meaning": "游戏"
+      },
+      {
+        "word": "cake",
+        "meaning": "蛋糕"
+      },
+      {
+        "word": "make",
+        "meaning": "制作"
+      },
+      {
+        "word": "late",
+        "meaning": "迟的"
+      },
+      {
+        "word": "same",
+        "meaning": "相同的"
+      },
+      {
+        "word": "take",
+        "meaning": "拿；带"
+      },
+      {
+        "word": "lake",
+        "meaning": "湖"
+      },
+      {
+        "word": "face",
+        "meaning": "脸"
+      },
+      {
+        "word": "place",
+        "meaning": "地方"
+      },
+      {
+        "word": "race",
+        "meaning": "比赛"
+      },
+      {
+        "word": "space",
+        "meaning": "空间"
+      },
+      {
+        "word": "plane",
+        "meaning": "飞机"
+      },
+      {
+        "word": "snake",
+        "meaning": "蛇"
+      },
+      {
+        "word": "gate",
+        "meaning": "大门"
+      },
+      {
+        "word": "date",
+        "meaning": "日期"
+      },
+      {
+        "word": "plate",
+        "meaning": "盘子"
+      },
+      {
+        "word": "skate",
+        "meaning": "滑冰"
+      },
+      {
+        "word": "brave",
+        "meaning": "勇敢的"
+      },
+      {
+        "word": "save",
+        "meaning": "节省；挽救"
+      },
+      {
+        "word": "wave",
+        "meaning": "波浪；挥手"
+      },
+      {
+        "word": "shape",
+        "meaning": "形状"
+      },
+      {
+        "word": "shade",
+        "meaning": "阴凉处"
+      },
+      {
+        "word": "scale",
+        "meaning": "规模；刻度"
+      },
+      {
+        "word": "frame",
+        "meaning": "框架"
+      },
+      {
+        "word": "grade",
+        "meaning": "年级；成绩"
+      }
+    ],
+    "note": "不是所有词尾 e 都按这一规律：have、give 要另记。",
+    "priority": false
+  },
+  {
+    "id": "i-e",
+    "letters": "i-e",
+    "sound": "aɪ",
+    "category": "词尾e规律",
+    "tip": "i 与词尾不发音的 e 配合，常读 /aɪ/。",
+    "mouth": "先读 /aɪ/，接中间辅音，末尾 e 不单独发音。",
+    "words": [
+      {
+        "word": "bike",
+        "meaning": "自行车"
+      },
+      {
+        "word": "like",
+        "meaning": "喜欢"
+      },
+      {
+        "word": "time",
+        "meaning": "时间"
+      },
+      {
+        "word": "five",
+        "meaning": "五"
+      },
+      {
+        "word": "nine",
+        "meaning": "九"
+      },
+      {
+        "word": "white",
+        "meaning": "白色的"
+      },
+      {
+        "word": "ride",
+        "meaning": "骑；乘坐"
+      },
+      {
+        "word": "side",
+        "meaning": "一边"
+      },
+      {
+        "word": "nice",
+        "meaning": "好的"
+      },
+      {
+        "word": "fine",
+        "meaning": "好的；晴朗的"
+      },
+      {
+        "word": "line",
+        "meaning": "线；队伍"
+      },
+      {
+        "word": "mine",
+        "meaning": "我的；矿"
+      },
+      {
+        "word": "rice",
+        "meaning": "米饭"
+      },
+      {
+        "word": "kite",
+        "meaning": "风筝"
+      },
+      {
+        "word": "ice",
+        "meaning": "冰"
+      },
+      {
+        "word": "life",
+        "meaning": "生活；生命"
+      },
+      {
+        "word": "wife",
+        "meaning": "妻子"
+      },
+      {
+        "word": "smile",
+        "meaning": "微笑"
+      },
+      {
+        "word": "drive",
+        "meaning": "开车"
+      },
+      {
+        "word": "prize",
+        "meaning": "奖品"
+      },
+      {
+        "word": "slide",
+        "meaning": "滑动；滑梯"
+      },
+      {
+        "word": "write",
+        "meaning": "写"
+      },
+      {
+        "word": "shine",
+        "meaning": "照耀"
+      },
+      {
+        "word": "while",
+        "meaning": "当……时"
+      },
+      {
+        "word": "quite",
+        "meaning": "相当"
+      }
+    ],
+    "note": "对比 bit 与 bite、kit 与 kite，注意元音发生变化。",
+    "priority": false
+  },
+  {
+    "id": "o-e",
+    "letters": "o-e",
+    "sound": "əʊ",
+    "category": "词尾e规律",
+    "tip": "o 与词尾不发音的 e 配合，常读 /əʊ/。",
+    "mouth": "元音向圆唇滑动，末尾 e 不单独读。",
+    "words": [
+      {
+        "word": "home",
+        "meaning": "家"
+      },
+      {
+        "word": "nose",
+        "meaning": "鼻子"
+      },
+      {
+        "word": "note",
+        "meaning": "笔记；便条"
+      },
+      {
+        "word": "rose",
+        "meaning": "玫瑰"
+      },
+      {
+        "word": "hope",
+        "meaning": "希望"
+      },
+      {
+        "word": "rope",
+        "meaning": "绳子"
+      },
+      {
+        "word": "bone",
+        "meaning": "骨头"
+      },
+      {
+        "word": "phone",
+        "meaning": "电话"
+      },
+      {
+        "word": "stone",
+        "meaning": "石头"
+      },
+      {
+        "word": "close",
+        "meaning": "关闭；近的"
+      },
+      {
+        "word": "those",
+        "meaning": "那些"
+      },
+      {
+        "word": "hole",
+        "meaning": "洞"
+      },
+      {
+        "word": "joke",
+        "meaning": "笑话"
+      },
+      {
+        "word": "smoke",
+        "meaning": "烟；吸烟"
+      },
+      {
+        "word": "broke",
+        "meaning": "打破（过去式）"
+      },
+      {
+        "word": "spoke",
+        "meaning": "说话（过去式）"
+      },
+      {
+        "word": "woke",
+        "meaning": "醒来（过去式）"
+      },
+      {
+        "word": "vote",
+        "meaning": "投票"
+      },
+      {
+        "word": "globe",
+        "meaning": "地球仪"
+      },
+      {
+        "word": "alone",
+        "meaning": "独自的"
+      },
+      {
+        "word": "cone",
+        "meaning": "圆锥；甜筒"
+      },
+      {
+        "word": "stove",
+        "meaning": "炉子"
+      },
+      {
+        "word": "robe",
+        "meaning": "长袍"
+      },
+      {
+        "word": "scope",
+        "meaning": "范围"
+      },
+      {
+        "word": "slope",
+        "meaning": "斜坡"
+      },
+      {
+        "word": "whole",
+        "meaning": "整个的"
+      }
+    ],
+    "note": "come、some、love 的读法不同，不能只看词尾 e 就套规则。",
+    "priority": false
+  },
+  {
+    "id": "u-e-yoo",
+    "letters": "u-e",
+    "sound": "juː",
+    "category": "词尾e规律",
+    "tip": "cute、cube 这一类 u-e 读 /juː/。",
+    "mouth": "先滑过 /j/，再读 /uː/，末尾 e 不另读。",
+    "words": [
+      {
+        "word": "use",
+        "meaning": "使用"
+      },
+      {
+        "word": "cute",
+        "meaning": "可爱的"
+      },
+      {
+        "word": "cube",
+        "meaning": "立方体"
+      },
+      {
+        "word": "huge",
+        "meaning": "巨大的"
+      },
+      {
+        "word": "mule",
+        "meaning": "骡子"
+      },
+      {
+        "word": "fuse",
+        "meaning": "保险丝；熔合"
+      },
+      {
+        "word": "fume",
+        "meaning": "烟；气"
+      },
+      {
+        "word": "perfume",
+        "meaning": "香水"
+      },
+      {
+        "word": "volume",
+        "meaning": "音量；体积"
+      },
+      {
+        "word": "excuse",
+        "meaning": "借口；原谅"
+      },
+      {
+        "word": "refuse",
+        "meaning": "拒绝"
+      },
+      {
+        "word": "abuse",
+        "meaning": "虐待；滥用"
+      },
+      {
+        "word": "accuse",
+        "meaning": "指责"
+      },
+      {
+        "word": "confuse",
+        "meaning": "使困惑"
+      },
+      {
+        "word": "amuse",
+        "meaning": "使愉快"
+      },
+      {
+        "word": "refute",
+        "meaning": "反驳"
+      },
+      {
+        "word": "compute",
+        "meaning": "计算"
+      },
+      {
+        "word": "commute",
+        "meaning": "通勤"
+      },
+      {
+        "word": "mute",
+        "meaning": "无声的；使静音"
+      },
+      {
+        "word": "dispute",
+        "meaning": "争论"
+      },
+      {
+        "word": "acute",
+        "meaning": "严重的；敏锐的"
+      }
+    ],
+    "note": "与 rule、flute 的 /uː/ 分开辨认。",
+    "priority": false
+  },
+  {
+    "id": "u-e-oo",
+    "letters": "u-e",
+    "sound": "uː",
+    "category": "词尾e规律",
+    "tip": "rule、flute 这一类 u-e 读 /uː/。",
+    "mouth": "直接读圆唇长元音 /uː/，不额外加 /j/。",
+    "words": [
+      {
+        "word": "rule",
+        "meaning": "规则"
+      },
+      {
+        "word": "June",
+        "meaning": "六月"
+      },
+      {
+        "word": "rude",
+        "meaning": "粗鲁的"
+      },
+      {
+        "word": "flute",
+        "meaning": "长笛"
+      },
+      {
+        "word": "prune",
+        "meaning": "西梅干；修剪",
+        "extension": true
+      },
+      {
+        "word": "brute",
+        "meaning": "粗野的人",
+        "extension": true
+      },
+      {
+        "word": "crude",
+        "meaning": "粗糙的；原油的",
+        "extension": true
+      },
+      {
+        "word": "truce",
+        "meaning": "休战",
+        "extension": true
+      },
+      {
+        "word": "spruce",
+        "meaning": "云杉",
+        "extension": true
+      },
+      {
+        "word": "include",
+        "meaning": "包括",
+        "extension": true
+      },
+      {
+        "word": "exclude",
+        "meaning": "排除",
+        "extension": true
+      },
+      {
+        "word": "conclude",
+        "meaning": "得出结论",
+        "extension": true
+      },
+      {
+        "word": "intrude",
+        "meaning": "闯入",
+        "extension": true
+      },
+      {
+        "word": "protrude",
+        "meaning": "突出",
+        "extension": true
+      },
+      {
+        "word": "elude",
+        "meaning": "逃避",
+        "extension": true
+      },
+      {
+        "word": "delude",
+        "meaning": "欺骗；使误信",
+        "extension": true
+      },
+      {
+        "word": "allude",
+        "meaning": "暗指",
+        "extension": true
+      },
+      {
+        "word": "absolute",
+        "meaning": "绝对的",
+        "extension": true
+      },
+      {
+        "word": "fluke",
+        "meaning": "侥幸；偶然事件",
+        "extension": true
+      },
+      {
+        "word": "plume",
+        "meaning": "羽毛",
+        "extension": true
+      }
+    ],
+    "note": "",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "e-e",
+    "letters": "e-e",
+    "sound": "iː",
+    "category": "词尾e规律",
+    "tip": "these、theme 的 e-e 常表示 /iː/。",
+    "mouth": "读长元音 /iː/，中间辅音照常发，末尾 e 不另读。",
+    "words": [
+      {
+        "word": "these",
+        "meaning": "这些"
+      },
+      {
+        "word": "theme",
+        "meaning": "主题"
+      },
+      {
+        "word": "complete",
+        "meaning": "完成；完整的"
+      },
+      {
+        "word": "compete",
+        "meaning": "比赛；竞争"
+      },
+      {
+        "word": "extreme",
+        "meaning": "极端的"
+      },
+      {
+        "word": "delete",
+        "meaning": "删除"
+      },
+      {
+        "word": "gene",
+        "meaning": "基因",
+        "extension": true
+      },
+      {
+        "word": "scene",
+        "meaning": "场景",
+        "extension": true
+      },
+      {
+        "word": "concrete",
+        "meaning": "混凝土；具体的",
+        "extension": true
+      },
+      {
+        "word": "precede",
+        "meaning": "在……之前",
+        "extension": true
+      },
+      {
+        "word": "concede",
+        "meaning": "承认；让步",
+        "extension": true
+      },
+      {
+        "word": "recede",
+        "meaning": "后退；减弱",
+        "extension": true
+      },
+      {
+        "word": "secede",
+        "meaning": "脱离组织",
+        "extension": true
+      },
+      {
+        "word": "intercede",
+        "meaning": "调解；说情",
+        "extension": true
+      },
+      {
+        "word": "impede",
+        "meaning": "阻碍",
+        "extension": true
+      },
+      {
+        "word": "accede",
+        "meaning": "同意；就任",
+        "extension": true
+      },
+      {
+        "word": "supersede",
+        "meaning": "取代",
+        "extension": true
+      },
+      {
+        "word": "stampede",
+        "meaning": "蜂拥；惊跑",
+        "extension": true
+      },
+      {
+        "word": "serene",
+        "meaning": "平静的",
+        "extension": true
+      },
+      {
+        "word": "trapeze",
+        "meaning": "高空秋千；吊架",
+        "extension": true
+      }
+    ],
+    "note": "这些词中的 e-e 读 /iː/。部分补充词明显较难，作为拼读拓展使用，不要求全部背诵。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "kn",
+    "letters": "kn",
+    "sound": "n",
+    "category": "不发音字母",
+    "tip": "以下词开头的 kn 中，k 不发音。",
+    "mouth": "直接从鼻音 /n/ 起音，不在前面加 /k/。",
+    "words": [
+      {
+        "word": "knee",
+        "meaning": "膝盖"
+      },
+      {
+        "word": "know",
+        "meaning": "知道"
+      },
+      {
+        "word": "knife",
+        "meaning": "刀"
+      },
+      {
+        "word": "knock",
+        "meaning": "敲"
+      },
+      {
+        "word": "knot",
+        "meaning": "结"
+      },
+      {
+        "word": "knit",
+        "meaning": "编织"
+      },
+      {
+        "word": "knight",
+        "meaning": "骑士",
+        "extension": true
+      },
+      {
+        "word": "kneel",
+        "meaning": "跪下",
+        "extension": true
+      },
+      {
+        "word": "knead",
+        "meaning": "揉面",
+        "extension": true
+      },
+      {
+        "word": "knowledge",
+        "meaning": "知识",
+        "extension": true
+      },
+      {
+        "word": "knack",
+        "meaning": "诀窍",
+        "extension": true
+      },
+      {
+        "word": "knuckle",
+        "meaning": "指关节",
+        "extension": true
+      },
+      {
+        "word": "knapsack",
+        "meaning": "背包",
+        "extension": true
+      },
+      {
+        "word": "kneecap",
+        "meaning": "膝盖骨",
+        "extension": true
+      },
+      {
+        "word": "kneepad",
+        "meaning": "护膝",
+        "extension": true
+      },
+      {
+        "word": "knees",
+        "meaning": "膝盖（复数）",
+        "extension": true
+      },
+      {
+        "word": "knowing",
+        "meaning": "知道的；知情的",
+        "extension": true
+      },
+      {
+        "word": "known",
+        "meaning": "已知的",
+        "extension": true
+      },
+      {
+        "word": "knitted",
+        "meaning": "编织的",
+        "extension": true
+      },
+      {
+        "word": "knitting",
+        "meaning": "编织（名词）；编织中",
+        "extension": true
+      },
+      {
+        "word": "knockout",
+        "meaning": "击倒；淘汰",
+        "extension": true
+      }
+    ],
+    "note": "",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "wr",
+    "letters": "wr",
+    "sound": "r",
+    "category": "不发音字母",
+    "tip": "以下词开头的 wr 中，w 不发音。",
+    "mouth": "直接从 /r/ 起音，不加 /w/。",
+    "words": [
+      {
+        "word": "write",
+        "meaning": "写"
+      },
+      {
+        "word": "wrong",
+        "meaning": "错误的"
+      },
+      {
+        "word": "wrist",
+        "meaning": "手腕"
+      },
+      {
+        "word": "wrap",
+        "meaning": "包裹"
+      },
+      {
+        "word": "wrote",
+        "meaning": "写（过去式）"
+      },
+      {
+        "word": "wreck",
+        "meaning": "残骸；破坏"
+      },
+      {
+        "word": "writer",
+        "meaning": "作家",
+        "extension": true
+      },
+      {
+        "word": "writing",
+        "meaning": "写作",
+        "extension": true
+      },
+      {
+        "word": "written",
+        "meaning": "写（过去分词）",
+        "extension": true
+      },
+      {
+        "word": "wristwatch",
+        "meaning": "手表",
+        "extension": true
+      },
+      {
+        "word": "wrinkle",
+        "meaning": "皱纹",
+        "extension": true
+      },
+      {
+        "word": "wreath",
+        "meaning": "花环",
+        "extension": true
+      },
+      {
+        "word": "wrench",
+        "meaning": "扳手；猛拧",
+        "extension": true
+      },
+      {
+        "word": "wrestle",
+        "meaning": "摔跤",
+        "extension": true
+      },
+      {
+        "word": "wring",
+        "meaning": "拧；榨",
+        "extension": true
+      },
+      {
+        "word": "wrung",
+        "meaning": "拧（过去式）",
+        "extension": true
+      },
+      {
+        "word": "wry",
+        "meaning": "挖苦的；啼笑皆非的",
+        "extension": true
+      },
+      {
+        "word": "wrath",
+        "meaning": "愤怒",
+        "extension": true
+      },
+      {
+        "word": "wrapper",
+        "meaning": "包装纸",
+        "extension": true
+      },
+      {
+        "word": "wrapping",
+        "meaning": "包装材料",
+        "extension": true
+      }
+    ],
+    "note": "",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "mb",
+    "letters": "mb",
+    "sound": "m",
+    "category": "不发音字母",
+    "tip": "这些词中的 mb，b 不发音；词族形式也保留这一特点。",
+    "mouth": "双唇闭合，发鼻音 /m/，不要再爆破一个 /b/。",
+    "words": [
+      {
+        "word": "lamb",
+        "meaning": "小羊"
+      },
+      {
+        "word": "comb",
+        "meaning": "梳子"
+      },
+      {
+        "word": "thumb",
+        "meaning": "拇指"
+      },
+      {
+        "word": "climb",
+        "meaning": "攀爬"
+      },
+      {
+        "word": "bomb",
+        "meaning": "炸弹"
+      },
+      {
+        "word": "dumb",
+        "meaning": "愚蠢的"
+      },
+      {
+        "word": "limb",
+        "meaning": "肢体；树枝",
+        "extension": true
+      },
+      {
+        "word": "numb",
+        "meaning": "麻木的",
+        "extension": true
+      },
+      {
+        "word": "crumb",
+        "meaning": "碎屑",
+        "extension": true
+      },
+      {
+        "word": "tomb",
+        "meaning": "坟墓",
+        "extension": true
+      },
+      {
+        "word": "womb",
+        "meaning": "子宫",
+        "extension": true
+      },
+      {
+        "word": "plumber",
+        "meaning": "水管工",
+        "extension": true
+      },
+      {
+        "word": "climber",
+        "meaning": "攀登者",
+        "extension": true
+      },
+      {
+        "word": "climbing",
+        "meaning": "攀登；攀爬中",
+        "extension": true
+      },
+      {
+        "word": "bombing",
+        "meaning": "轰炸",
+        "extension": true
+      },
+      {
+        "word": "thumbprint",
+        "meaning": "拇指指纹",
+        "extension": true
+      },
+      {
+        "word": "breadcrumb",
+        "meaning": "面包屑",
+        "extension": true
+      },
+      {
+        "word": "honeycomb",
+        "meaning": "蜂巢",
+        "extension": true
+      },
+      {
+        "word": "lambskin",
+        "meaning": "小羊皮",
+        "extension": true
+      },
+      {
+        "word": "numbness",
+        "meaning": "麻木",
+        "extension": true
+      }
+    ],
+    "note": "这里讲的是所列词的词尾 mb；number 中的 b 会发音。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "gh-silent",
+    "letters": "gh",
+    "sound": "∅",
+    "category": "不发音字母",
+    "tip": "这些词中的 gh 不单独发音。",
+    "mouth": "看完整拼写：igh 常表示 /aɪ/，eigh 在 eight、weight 中表示 /eɪ/。",
+    "words": [
+      {
+        "word": "high",
+        "meaning": "高的"
+      },
+      {
+        "word": "night",
+        "meaning": "夜晚"
+      },
+      {
+        "word": "light",
+        "meaning": "灯；光"
+      },
+      {
+        "word": "right",
+        "meaning": "正确的；右边"
+      },
+      {
+        "word": "eight",
+        "meaning": "八"
+      },
+      {
+        "word": "weight",
+        "meaning": "重量"
+      },
+      {
+        "word": "bright",
+        "meaning": "明亮的"
+      },
+      {
+        "word": "flight",
+        "meaning": "航班"
+      },
+      {
+        "word": "fight",
+        "meaning": "打架；斗争"
+      },
+      {
+        "word": "sight",
+        "meaning": "视力；景象"
+      },
+      {
+        "word": "might",
+        "meaning": "可能"
+      },
+      {
+        "word": "tight",
+        "meaning": "紧的"
+      },
+      {
+        "word": "tonight",
+        "meaning": "今晚"
+      },
+      {
+        "word": "midnight",
+        "meaning": "午夜"
+      },
+      {
+        "word": "daylight",
+        "meaning": "日光"
+      },
+      {
+        "word": "sunlight",
+        "meaning": "阳光"
+      },
+      {
+        "word": "height",
+        "meaning": "高度"
+      },
+      {
+        "word": "straight",
+        "meaning": "直的"
+      },
+      {
+        "word": "though",
+        "meaning": "虽然"
+      },
+      {
+        "word": "through",
+        "meaning": "穿过"
+      },
+      {
+        "word": "daughter",
+        "meaning": "女儿"
+      },
+      {
+        "word": "taught",
+        "meaning": "教（过去式）"
+      },
+      {
+        "word": "caught",
+        "meaning": "抓住（过去式）"
+      },
+      {
+        "word": "bought",
+        "meaning": "买（过去式）"
+      },
+      {
+        "word": "brought",
+        "meaning": "带来（过去式）"
+      },
+      {
+        "word": "thought",
+        "meaning": "思考（过去式）；想法"
+      }
+    ],
+    "note": "gh 不发音不等于把所有 gh 词读成同一个元音；laugh、cough 中 gh 读 /f/。",
+    "priority": true
+  },
+  {
+    "id": "gh-f",
+    "letters": "gh",
+    "sound": "f",
+    "category": "不发音字母",
+    "tip": "这些词中的 gh 会发音，读 /f/。",
+    "mouth": "上门牙轻触下唇，送气摩擦。",
+    "words": [
+      {
+        "word": "laugh",
+        "meaning": "笑"
+      },
+      {
+        "word": "cough",
+        "meaning": "咳嗽"
+      },
+      {
+        "word": "rough",
+        "meaning": "粗糙的"
+      },
+      {
+        "word": "enough",
+        "meaning": "足够的"
+      },
+      {
+        "word": "tough",
+        "meaning": "艰难的；坚韧的"
+      },
+      {
+        "word": "laughter",
+        "meaning": "笑声",
+        "extension": true
+      },
+      {
+        "word": "laughing",
+        "meaning": "笑（进行形式）",
+        "extension": true
+      },
+      {
+        "word": "laughed",
+        "meaning": "笑（过去式）",
+        "extension": true
+      },
+      {
+        "word": "laughs",
+        "meaning": "笑（第三人称单数）",
+        "extension": true
+      },
+      {
+        "word": "coughing",
+        "meaning": "咳嗽（进行形式）",
+        "extension": true
+      },
+      {
+        "word": "coughed",
+        "meaning": "咳嗽（过去式）",
+        "extension": true
+      },
+      {
+        "word": "coughs",
+        "meaning": "咳嗽（第三人称单数）",
+        "extension": true
+      },
+      {
+        "word": "rougher",
+        "meaning": "更粗糙的",
+        "extension": true
+      },
+      {
+        "word": "roughest",
+        "meaning": "最粗糙的",
+        "extension": true
+      },
+      {
+        "word": "roughly",
+        "meaning": "大约；粗略地",
+        "extension": true
+      },
+      {
+        "word": "roughness",
+        "meaning": "粗糙",
+        "extension": true
+      },
+      {
+        "word": "tougher",
+        "meaning": "更坚韧的",
+        "extension": true
+      },
+      {
+        "word": "toughest",
+        "meaning": "最艰难的",
+        "extension": true
+      },
+      {
+        "word": "toughen",
+        "meaning": "使坚强",
+        "extension": true
+      },
+      {
+        "word": "toughness",
+        "meaning": "韧性；坚韧",
+        "extension": true
+      },
+      {
+        "word": "draught",
+        "meaning": "穿堂风；一口（英式拼写）",
+        "extension": true
+      },
+      {
+        "word": "draughty",
+        "meaning": "有穿堂风的",
+        "extension": true
+      }
+    ],
+    "note": "这是与 gh 不发音不同的一组，需把例词分开记。",
+    "priority": false,
+    "extensionNote": "本组补充例词含较长单词、复合词或词形变化，已标注“补充”。先练熟前面的词，再按需要扩展。"
+  },
+  {
+    "id": "bl",
+    "letters": "bl",
+    "sound": "bl",
+    "category": "辅音连缀",
+    "tip": "b 和 l 的声音都保留，连着读。",
+    "mouth": "先短促 /b/，马上接 /l/；中间不要插入元音。",
+    "words": [
+      {
+        "word": "black",
+        "meaning": "黑色的"
+      },
+      {
+        "word": "blue",
+        "meaning": "蓝色的"
+      },
+      {
+        "word": "blow",
+        "meaning": "吹"
+      },
+      {
+        "word": "blank",
+        "meaning": "空白的"
+      },
+      {
+        "word": "block",
+        "meaning": "街区；阻挡"
+      },
+      {
+        "word": "blood",
+        "meaning": "血"
+      },
+      {
+        "word": "blanket",
+        "meaning": "毯子"
+      },
+      {
+        "word": "blind",
+        "meaning": "盲的"
+      },
+      {
+        "word": "blame",
+        "meaning": "责备"
+      },
+      {
+        "word": "blend",
+        "meaning": "混合"
+      },
+      {
+        "word": "blink",
+        "meaning": "眨眼"
+      },
+      {
+        "word": "blossom",
+        "meaning": "花；开花"
+      },
+      {
+        "word": "blog",
+        "meaning": "博客"
+      },
+      {
+        "word": "blouse",
+        "meaning": "女式衬衫"
+      },
+      {
+        "word": "blade",
+        "meaning": "刀刃"
+      },
+      {
+        "word": "bleach",
+        "meaning": "漂白剂；漂白"
+      },
+      {
+        "word": "bless",
+        "meaning": "祝福"
+      },
+      {
+        "word": "blister",
+        "meaning": "水疱"
+      },
+      {
+        "word": "blizzard",
+        "meaning": "暴风雪"
+      },
+      {
+        "word": "blueberry",
+        "meaning": "蓝莓"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "br",
+    "letters": "br",
+    "sound": "br",
+    "category": "辅音连缀",
+    "tip": "b 和 r 都发音，连成一组。",
+    "mouth": "从 /b/ 很快过渡到 /r/，不要分成两拍。",
+    "words": [
+      {
+        "word": "bread",
+        "meaning": "面包"
+      },
+      {
+        "word": "brown",
+        "meaning": "棕色的"
+      },
+      {
+        "word": "bring",
+        "meaning": "带来"
+      },
+      {
+        "word": "brush",
+        "meaning": "刷子；刷"
+      },
+      {
+        "word": "brother",
+        "meaning": "兄弟"
+      },
+      {
+        "word": "bright",
+        "meaning": "明亮的"
+      },
+      {
+        "word": "bridge",
+        "meaning": "桥"
+      },
+      {
+        "word": "branch",
+        "meaning": "树枝；分支"
+      },
+      {
+        "word": "break",
+        "meaning": "打破；休息"
+      },
+      {
+        "word": "brain",
+        "meaning": "大脑"
+      },
+      {
+        "word": "breath",
+        "meaning": "呼吸（名词）"
+      },
+      {
+        "word": "brave",
+        "meaning": "勇敢的"
+      },
+      {
+        "word": "brick",
+        "meaning": "砖"
+      },
+      {
+        "word": "broad",
+        "meaning": "宽的"
+      },
+      {
+        "word": "brand",
+        "meaning": "品牌"
+      },
+      {
+        "word": "breeze",
+        "meaning": "微风"
+      },
+      {
+        "word": "breakfast",
+        "meaning": "早餐"
+      },
+      {
+        "word": "broom",
+        "meaning": "扫帚"
+      },
+      {
+        "word": "bronze",
+        "meaning": "青铜"
+      },
+      {
+        "word": "brief",
+        "meaning": "简短的"
+      },
+      {
+        "word": "bracelet",
+        "meaning": "手链"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "cl",
+    "letters": "cl",
+    "sound": "kl",
+    "category": "辅音连缀",
+    "tip": "这里 c 发 /k/，再接 /l/。",
+    "mouth": "从 /k/ 直接过渡到 /l/，中间不加“呃”。",
+    "words": [
+      {
+        "word": "class",
+        "meaning": "班级；课"
+      },
+      {
+        "word": "clean",
+        "meaning": "干净的"
+      },
+      {
+        "word": "clock",
+        "meaning": "钟"
+      },
+      {
+        "word": "clap",
+        "meaning": "拍手"
+      },
+      {
+        "word": "close",
+        "meaning": "关闭；近的"
+      },
+      {
+        "word": "clear",
+        "meaning": "清楚的"
+      },
+      {
+        "word": "cloud",
+        "meaning": "云"
+      },
+      {
+        "word": "climb",
+        "meaning": "攀爬"
+      },
+      {
+        "word": "club",
+        "meaning": "俱乐部"
+      },
+      {
+        "word": "clothes",
+        "meaning": "衣服"
+      },
+      {
+        "word": "clam",
+        "meaning": "蛤蜊"
+      },
+      {
+        "word": "claw",
+        "meaning": "爪子"
+      },
+      {
+        "word": "clay",
+        "meaning": "黏土"
+      },
+      {
+        "word": "clip",
+        "meaning": "夹子；夹住"
+      },
+      {
+        "word": "cliff",
+        "meaning": "悬崖"
+      },
+      {
+        "word": "clown",
+        "meaning": "小丑"
+      },
+      {
+        "word": "clue",
+        "meaning": "线索"
+      },
+      {
+        "word": "claim",
+        "meaning": "声称"
+      },
+      {
+        "word": "clever",
+        "meaning": "聪明的"
+      },
+      {
+        "word": "click",
+        "meaning": "点击"
+      },
+      {
+        "word": "client",
+        "meaning": "客户"
+      },
+      {
+        "word": "climate",
+        "meaning": "气候"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "cr",
+    "letters": "cr",
+    "sound": "kr",
+    "category": "辅音连缀",
+    "tip": "这里 c 发 /k/，再接 /r/。",
+    "mouth": "/k/ 后马上接 /r/，连贯读出。",
+    "words": [
+      {
+        "word": "cry",
+        "meaning": "哭"
+      },
+      {
+        "word": "cross",
+        "meaning": "穿过；十字形"
+      },
+      {
+        "word": "crab",
+        "meaning": "螃蟹"
+      },
+      {
+        "word": "cream",
+        "meaning": "奶油"
+      },
+      {
+        "word": "crack",
+        "meaning": "裂缝；裂开"
+      },
+      {
+        "word": "crop",
+        "meaning": "庄稼"
+      },
+      {
+        "word": "crash",
+        "meaning": "碰撞"
+      },
+      {
+        "word": "crown",
+        "meaning": "王冠"
+      },
+      {
+        "word": "crow",
+        "meaning": "乌鸦"
+      },
+      {
+        "word": "creep",
+        "meaning": "缓慢移动"
+      },
+      {
+        "word": "crew",
+        "meaning": "全体工作人员"
+      },
+      {
+        "word": "cruel",
+        "meaning": "残忍的"
+      },
+      {
+        "word": "crisp",
+        "meaning": "脆的"
+      },
+      {
+        "word": "craft",
+        "meaning": "工艺"
+      },
+      {
+        "word": "crane",
+        "meaning": "起重机；鹤"
+      },
+      {
+        "word": "crayon",
+        "meaning": "蜡笔"
+      },
+      {
+        "word": "critic",
+        "meaning": "评论家"
+      },
+      {
+        "word": "crime",
+        "meaning": "犯罪"
+      },
+      {
+        "word": "create",
+        "meaning": "创造"
+      },
+      {
+        "word": "credit",
+        "meaning": "信用；赞扬"
+      },
+      {
+        "word": "crystal",
+        "meaning": "水晶"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "dr",
+    "letters": "dr",
+    "sound": "dr",
+    "category": "辅音连缀",
+    "tip": "d 与 r 连读，不是把两个字母念成名字。",
+    "mouth": "两个音紧接；自然口语里 /d/ 可能带塞擦色彩。",
+    "words": [
+      {
+        "word": "draw",
+        "meaning": "画"
+      },
+      {
+        "word": "dress",
+        "meaning": "连衣裙；穿衣"
+      },
+      {
+        "word": "drink",
+        "meaning": "喝；饮料"
+      },
+      {
+        "word": "drive",
+        "meaning": "开车"
+      },
+      {
+        "word": "drop",
+        "meaning": "落下；一滴"
+      },
+      {
+        "word": "dream",
+        "meaning": "梦；梦想"
+      },
+      {
+        "word": "dry",
+        "meaning": "干燥的"
+      },
+      {
+        "word": "drum",
+        "meaning": "鼓"
+      },
+      {
+        "word": "drag",
+        "meaning": "拖；拽"
+      },
+      {
+        "word": "drill",
+        "meaning": "钻头；训练"
+      },
+      {
+        "word": "drip",
+        "meaning": "滴落"
+      },
+      {
+        "word": "draft",
+        "meaning": "草稿"
+      },
+      {
+        "word": "drain",
+        "meaning": "排水；下水道"
+      },
+      {
+        "word": "drawer",
+        "meaning": "抽屉"
+      },
+      {
+        "word": "drift",
+        "meaning": "漂流；偏移"
+      },
+      {
+        "word": "dragon",
+        "meaning": "龙"
+      },
+      {
+        "word": "drama",
+        "meaning": "戏剧"
+      },
+      {
+        "word": "dressing",
+        "meaning": "穿衣；调味汁"
+      },
+      {
+        "word": "driving",
+        "meaning": "开车"
+      },
+      {
+        "word": "dreadful",
+        "meaning": "可怕的"
+      },
+      {
+        "word": "drug",
+        "meaning": "药物"
+      },
+      {
+        "word": "drone",
+        "meaning": "无人机"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "fl",
+    "letters": "fl",
+    "sound": "fl",
+    "category": "辅音连缀",
+    "tip": "f 与 l 都保留。",
+    "mouth": "先送气摩擦 /f/，马上接 /l/。",
+    "words": [
+      {
+        "word": "flag",
+        "meaning": "旗帜"
+      },
+      {
+        "word": "fly",
+        "meaning": "飞"
+      },
+      {
+        "word": "floor",
+        "meaning": "地板"
+      },
+      {
+        "word": "flower",
+        "meaning": "花"
+      },
+      {
+        "word": "flat",
+        "meaning": "平坦的；公寓"
+      },
+      {
+        "word": "flow",
+        "meaning": "流动"
+      },
+      {
+        "word": "flame",
+        "meaning": "火焰"
+      },
+      {
+        "word": "flash",
+        "meaning": "闪光"
+      },
+      {
+        "word": "float",
+        "meaning": "漂浮"
+      },
+      {
+        "word": "flood",
+        "meaning": "洪水"
+      },
+      {
+        "word": "flight",
+        "meaning": "航班"
+      },
+      {
+        "word": "flip",
+        "meaning": "翻转"
+      },
+      {
+        "word": "fluff",
+        "meaning": "绒毛"
+      },
+      {
+        "word": "flesh",
+        "meaning": "肉；肌肤"
+      },
+      {
+        "word": "flock",
+        "meaning": "一群鸟或羊"
+      },
+      {
+        "word": "flute",
+        "meaning": "长笛"
+      },
+      {
+        "word": "flour",
+        "meaning": "面粉"
+      },
+      {
+        "word": "fluid",
+        "meaning": "液体；流动的"
+      },
+      {
+        "word": "flaw",
+        "meaning": "缺点"
+      },
+      {
+        "word": "flavour",
+        "meaning": "味道（英式拼写）"
+      },
+      {
+        "word": "fluent",
+        "meaning": "流利的"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "fr",
+    "letters": "fr",
+    "sound": "fr",
+    "category": "辅音连缀",
+    "tip": "f 与 r 都保留。",
+    "mouth": "从 /f/ 快速转到 /r/，不插入元音。",
+    "words": [
+      {
+        "word": "frog",
+        "meaning": "青蛙"
+      },
+      {
+        "word": "free",
+        "meaning": "自由的；免费的"
+      },
+      {
+        "word": "friend",
+        "meaning": "朋友"
+      },
+      {
+        "word": "fresh",
+        "meaning": "新鲜的"
+      },
+      {
+        "word": "from",
+        "meaning": "来自"
+      },
+      {
+        "word": "front",
+        "meaning": "前面"
+      },
+      {
+        "word": "fruit",
+        "meaning": "水果"
+      },
+      {
+        "word": "Friday",
+        "meaning": "星期五"
+      },
+      {
+        "word": "fry",
+        "meaning": "油炸"
+      },
+      {
+        "word": "freeze",
+        "meaning": "冻结"
+      },
+      {
+        "word": "fridge",
+        "meaning": "冰箱"
+      },
+      {
+        "word": "frame",
+        "meaning": "框架"
+      },
+      {
+        "word": "fright",
+        "meaning": "惊吓"
+      },
+      {
+        "word": "frown",
+        "meaning": "皱眉"
+      },
+      {
+        "word": "frost",
+        "meaning": "霜"
+      },
+      {
+        "word": "fringe",
+        "meaning": "边缘；刘海"
+      },
+      {
+        "word": "fragile",
+        "meaning": "易碎的"
+      },
+      {
+        "word": "frank",
+        "meaning": "坦率的"
+      },
+      {
+        "word": "freedom",
+        "meaning": "自由"
+      },
+      {
+        "word": "frozen",
+        "meaning": "冰冻的"
+      },
+      {
+        "word": "fraction",
+        "meaning": "分数；少量"
+      },
+      {
+        "word": "French",
+        "meaning": "法语；法国的"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "gr",
+    "letters": "gr",
+    "sound": "ɡr",
+    "category": "辅音连缀",
+    "tip": "g 在这些词里读 /ɡ/，再接 /r/。",
+    "mouth": "短促 /ɡ/ 后直接连 /r/。",
+    "words": [
+      {
+        "word": "green",
+        "meaning": "绿色的"
+      },
+      {
+        "word": "grow",
+        "meaning": "生长"
+      },
+      {
+        "word": "grass",
+        "meaning": "草"
+      },
+      {
+        "word": "grape",
+        "meaning": "葡萄"
+      },
+      {
+        "word": "grand",
+        "meaning": "宏伟的"
+      },
+      {
+        "word": "grade",
+        "meaning": "年级；成绩"
+      },
+      {
+        "word": "great",
+        "meaning": "很好的；伟大的"
+      },
+      {
+        "word": "grey",
+        "meaning": "灰色的（英式拼写）"
+      },
+      {
+        "word": "grain",
+        "meaning": "谷物"
+      },
+      {
+        "word": "group",
+        "meaning": "小组"
+      },
+      {
+        "word": "grab",
+        "meaning": "抓取"
+      },
+      {
+        "word": "grin",
+        "meaning": "咧嘴笑"
+      },
+      {
+        "word": "grill",
+        "meaning": "烤架；烧烤"
+      },
+      {
+        "word": "ground",
+        "meaning": "地面"
+      },
+      {
+        "word": "greet",
+        "meaning": "打招呼"
+      },
+      {
+        "word": "grocery",
+        "meaning": "食品杂货"
+      },
+      {
+        "word": "greed",
+        "meaning": "贪婪"
+      },
+      {
+        "word": "grace",
+        "meaning": "优雅"
+      },
+      {
+        "word": "grip",
+        "meaning": "紧握"
+      },
+      {
+        "word": "grind",
+        "meaning": "磨碎"
+      },
+      {
+        "word": "granny",
+        "meaning": "奶奶；外婆"
+      },
+      {
+        "word": "grave",
+        "meaning": "坟墓；严肃的"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "pl",
+    "letters": "pl",
+    "sound": "pl",
+    "category": "辅音连缀",
+    "tip": "p 和 l 的声音都发出来。",
+    "mouth": "从 /p/ 很快接到 /l/，不分成两拍。",
+    "words": [
+      {
+        "word": "play",
+        "meaning": "玩"
+      },
+      {
+        "word": "plane",
+        "meaning": "飞机"
+      },
+      {
+        "word": "plant",
+        "meaning": "植物；种植"
+      },
+      {
+        "word": "plate",
+        "meaning": "盘子"
+      },
+      {
+        "word": "place",
+        "meaning": "地方"
+      },
+      {
+        "word": "plan",
+        "meaning": "计划"
+      },
+      {
+        "word": "plus",
+        "meaning": "加；加上"
+      },
+      {
+        "word": "please",
+        "meaning": "请"
+      },
+      {
+        "word": "plum",
+        "meaning": "李子"
+      },
+      {
+        "word": "plug",
+        "meaning": "插头"
+      },
+      {
+        "word": "plot",
+        "meaning": "情节；小块地"
+      },
+      {
+        "word": "plenty",
+        "meaning": "大量"
+      },
+      {
+        "word": "plastic",
+        "meaning": "塑料"
+      },
+      {
+        "word": "planet",
+        "meaning": "行星"
+      },
+      {
+        "word": "player",
+        "meaning": "运动员；玩家"
+      },
+      {
+        "word": "plank",
+        "meaning": "木板"
+      },
+      {
+        "word": "plain",
+        "meaning": "朴素的；平原"
+      },
+      {
+        "word": "plough",
+        "meaning": "犁（英式拼写）"
+      },
+      {
+        "word": "platform",
+        "meaning": "站台；平台"
+      },
+      {
+        "word": "pleasant",
+        "meaning": "令人愉快的"
+      },
+      {
+        "word": "plumage",
+        "meaning": "鸟的全身羽毛"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "pr",
+    "letters": "pr",
+    "sound": "pr",
+    "category": "辅音连缀",
+    "tip": "p 和 r 连贯读。",
+    "mouth": "短促 /p/ 后马上接 /r/，不要加额外元音。",
+    "words": [
+      {
+        "word": "pray",
+        "meaning": "祈祷"
+      },
+      {
+        "word": "print",
+        "meaning": "打印；印刷"
+      },
+      {
+        "word": "price",
+        "meaning": "价格"
+      },
+      {
+        "word": "prize",
+        "meaning": "奖品"
+      },
+      {
+        "word": "pretty",
+        "meaning": "漂亮的"
+      },
+      {
+        "word": "proud",
+        "meaning": "骄傲的"
+      },
+      {
+        "word": "press",
+        "meaning": "按压；新闻界"
+      },
+      {
+        "word": "present",
+        "meaning": "礼物；目前的"
+      },
+      {
+        "word": "promise",
+        "meaning": "承诺"
+      },
+      {
+        "word": "prepare",
+        "meaning": "准备"
+      },
+      {
+        "word": "protect",
+        "meaning": "保护"
+      },
+      {
+        "word": "practice",
+        "meaning": "练习（名词）；实践"
+      },
+      {
+        "word": "problem",
+        "meaning": "问题"
+      },
+      {
+        "word": "project",
+        "meaning": "项目"
+      },
+      {
+        "word": "produce",
+        "meaning": "生产；农产品"
+      },
+      {
+        "word": "program",
+        "meaning": "程序"
+      },
+      {
+        "word": "prefer",
+        "meaning": "更喜欢"
+      },
+      {
+        "word": "private",
+        "meaning": "私人的"
+      },
+      {
+        "word": "prove",
+        "meaning": "证明"
+      },
+      {
+        "word": "precious",
+        "meaning": "珍贵的"
+      },
+      {
+        "word": "prince",
+        "meaning": "王子"
+      },
+      {
+        "word": "prison",
+        "meaning": "监狱"
+      },
+      {
+        "word": "progress",
+        "meaning": "进步"
+      },
+      {
+        "word": "property",
+        "meaning": "财产"
+      }
+    ],
+    "note": "",
+    "priority": false
+  },
+  {
+    "id": "st",
+    "letters": "st",
+    "sound": "st",
+    "category": "辅音连缀",
+    "tip": "s 与 t 都保留。",
+    "mouth": "先读 /s/，再直接接 /t/；这是连缀，不是一个新的单独音素。",
+    "words": [
+      {
+        "word": "stop",
+        "meaning": "停止"
+      },
+      {
+        "word": "stay",
+        "meaning": "停留"
+      },
+      {
+        "word": "star",
+        "meaning": "星星"
+      },
+      {
+        "word": "stand",
+        "meaning": "站立"
+      },
+      {
+        "word": "step",
+        "meaning": "步；台阶"
+      },
+      {
+        "word": "still",
+        "meaning": "仍然；静止的"
+      },
+      {
+        "word": "start",
+        "meaning": "开始"
+      },
+      {
+        "word": "story",
+        "meaning": "故事"
+      },
+      {
+        "word": "strong",
+        "meaning": "强壮的"
+      },
+      {
+        "word": "street",
+        "meaning": "街道"
+      },
+      {
+        "word": "stone",
+        "meaning": "石头"
+      },
+      {
+        "word": "stick",
+        "meaning": "棍子；粘贴"
+      },
+      {
+        "word": "storm",
+        "meaning": "暴风雨"
+      },
+      {
+        "word": "stairs",
+        "meaning": "楼梯"
+      },
+      {
+        "word": "student",
+        "meaning": "学生"
+      },
+      {
+        "word": "study",
+        "meaning": "学习"
+      },
+      {
+        "word": "strange",
+        "meaning": "奇怪的"
+      },
+      {
+        "word": "stamp",
+        "meaning": "邮票；盖章"
+      },
+      {
+        "word": "steak",
+        "meaning": "牛排"
+      },
+      {
+        "word": "steel",
+        "meaning": "钢"
+      },
+      {
+        "word": "stomach",
+        "meaning": "胃"
+      },
+      {
+        "word": "store",
+        "meaning": "商店"
+      },
+      {
+        "word": "station",
+        "meaning": "车站"
+      },
+      {
+        "word": "stiff",
+        "meaning": "僵硬的"
+      },
+      {
+        "word": "steady",
+        "meaning": "稳定的"
+      }
+    ],
+    "note": "st 开头的 /t/ 通常不送气，不需要另外把它改记成字母 d。",
+    "priority": false
+  },
+  {
+    "id": "tr",
+    "letters": "tr",
+    "sound": "tr",
+    "category": "辅音连缀",
+    "tip": "t 与 r 连读。",
+    "mouth": "两个音紧接；自然口语里 /t/ 可能带塞擦色彩。",
+    "words": [
+      {
+        "word": "tree",
+        "meaning": "树"
+      },
+      {
+        "word": "train",
+        "meaning": "火车"
+      },
+      {
+        "word": "try",
+        "meaning": "尝试"
+      },
+      {
+        "word": "trip",
+        "meaning": "旅行"
+      },
+      {
+        "word": "true",
+        "meaning": "真实的；正确的"
+      },
+      {
+        "word": "truck",
+        "meaning": "卡车"
+      },
+      {
+        "word": "track",
+        "meaning": "轨道；追踪"
+      },
+      {
+        "word": "trap",
+        "meaning": "陷阱"
+      },
+      {
+        "word": "travel",
+        "meaning": "旅行"
+      },
+      {
+        "word": "trick",
+        "meaning": "把戏；诀窍"
+      },
+      {
+        "word": "treat",
+        "meaning": "对待；治疗"
+      },
+      {
+        "word": "trust",
+        "meaning": "相信；信任"
+      },
+      {
+        "word": "trouble",
+        "meaning": "麻烦"
+      },
+      {
+        "word": "trend",
+        "meaning": "趋势"
+      },
+      {
+        "word": "trace",
+        "meaning": "痕迹；追溯"
+      },
+      {
+        "word": "tray",
+        "meaning": "托盘"
+      },
+      {
+        "word": "trim",
+        "meaning": "修剪"
+      },
+      {
+        "word": "trout",
+        "meaning": "鳟鱼"
+      },
+      {
+        "word": "triangle",
+        "meaning": "三角形"
+      },
+      {
+        "word": "traffic",
+        "meaning": "交通"
+      },
+      {
+        "word": "trunk",
+        "meaning": "树干；象鼻"
+      },
+      {
+        "word": "trolley",
+        "meaning": "手推车"
+      }
+    ],
+    "note": "",
+    "priority": false
+  }
+]</script><script>'use strict';
+const DATA=JSON.parse(document.getElementById('phonics-data').textContent);
+const CATS=['辅音组合','元音组合','r相关组合','词尾e规律','易错与不发音','辅音连缀'];
+DATA.forEach(g=>{if(g.category==='不发音字母')g.category='易错与不发音'});
+const KEY='honghao-phonics-v1';let loaded={};try{loaded=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+let state={category:'all',filter:'priority',words:[],learned:[],showMeaning:true,mask:false,font:32,voiceURI:'',rate:1,...loaded};
+if(!Array.isArray(state.words))state.words=[];if(!Array.isArray(state.learned))state.learned=[];
+let page='overview',current=DATA.find(g=>g.id===location.hash.slice(1))||null,search='',step=Infinity,focusMode=false,toastId=null,voices=[],sequence=0,speakingWord='';
+if(current)page='detail';
+const root=document.getElementById('root');const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const find=id=>DATA.find(g=>g.id===id);const wordKey=w=>w.toLowerCase();const hasWord=w=>state.words.some(x=>wordKey(x.word)===wordKey(w));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{toast('浏览器暂时无法保存记录，可以先导出本节单词。')}}
+function toast(text){document.querySelector('.toast')?.remove();const el=document.createElement('div');el.className='toast';el.setAttribute('role','status');el.textContent=text;document.body.append(el);clearTimeout(toastId);toastId=setTimeout(()=>el.remove(),3000)}
+function stopAudio(){sequence++;speakingWord='';if('speechSynthesis'in window)speechSynthesis.cancel()}
+function loadVoices(){if(!('speechSynthesis'in window))return;voices=speechSynthesis.getVoices().filter(v=>/^en(?:-|_)/i.test(v.lang));updateVoiceUI()}
+function voice(){return voices.find(v=>v.voiceURI===state.voiceURI)||voices.find(v=>v.lang.toLowerCase()==='en-gb')||voices.find(v=>v.lang.toLowerCase().startsWith('en-gb'))||voices[0]}
+function updateVoiceUI(){const el=document.querySelector('#voice-select');if(el)el.innerHTML=voiceOptions();const text=document.getElementById('voice-info');if(text)text.textContent=voice()?`当前：${voice().name} · ${voice().lang}。音标按常见英式，设备朗读口音可能不同。`:'此浏览器暂未提供英语语音；可在有英语语音的设备上朗读，或由老师示范。'}
+function voiceOptions(){const chosen=voice()?.voiceURI;return voices.length?voices.map(v=>`<option value="${esc(v.voiceURI)}" ${v.voiceURI===chosen?'selected':''}>${esc(v.lang+' · '+v.name)}</option>`).join(''):'<option value="">设备英语语音</option>'}
+function speakOne(text,rate=state.rate,done){if(!('speechSynthesis'in window)){toast('当前浏览器不支持语音朗读。');done?.();return}if(!voices.length)loadVoices();const selected=voice();if(!selected){toast('设备暂未提供英语语音，请检查系统英语语音设置，或由老师示范。');done?.();return}const u=new SpeechSynthesisUtterance(text);u.voice=selected;u.lang=selected.lang;u.rate=rate;u.onstart=()=>{speakingWord=text;document.querySelectorAll('[data-action="listen"]').forEach(b=>{if(b.dataset.word===text)b.textContent='正在朗读…'})};u.onend=()=>{speakingWord='';document.querySelectorAll('[data-action="listen"]').forEach(b=>{b.textContent='▷ 听单词'});done?.()};u.onerror=(event)=>{speakingWord='';document.querySelectorAll('[data-action="listen"]').forEach(b=>b.textContent='▷ 听单词');if(!['canceled','interrupted'].includes(event.error))toast('语音未能播放，可重试或换一个英语声音。');done?.()};speechSynthesis.speak(u)}
+function listen(text,slow=false){stopAudio();speakOne(text,slow?.65:state.rate)}
+function readGroup(words){stopAudio();if(!voices.length)loadVoices();if(!voice()){toast('设备暂未提供英语语音，请检查系统英语语音设置，或由老师示范。');return}const my=sequence;let i=0;function next(){if(my!==sequence||i>=words.length)return;const w=words[i++];speakOne(w,Math.min(state.rate,.9),()=>{if(my===sequence)setTimeout(next,650)})}next();toast('开始逐词带读，可随时点“停止朗读”。')}
+function mark(word,g,mask=state.mask){const s=word.toLowerCase(),pat=g.letters;let ranges=[];if(pat.includes('-')){const a=pat[0],i=s.lastIndexOf(a,s.length-2);if(i>=0)ranges=[[i,i+1],[s.length-1,s.length]]}else{const i=s.indexOf(pat);if(i>=0)ranges=[[i,i+pat.length]]}let result='',at=0;for(const [a,b]of ranges){result+=esc(word.slice(at,a));result+=mask?`<span class="mask">${'_'.repeat(b-a)}</span>`:`<span class="target">${esc(word.slice(a,b))}</span>`;at=b}return result+esc(word.slice(at))}
+function navTo(g){stopAudio();current=g;page='detail';step=Infinity;history.replaceState(null,'','#'+g.id);render();window.scrollTo(0,0)}
+function overview(){stopAudio();page='overview';current=null;history.replaceState(null,'',location.pathname+location.search);render()}
+function render(){document.documentElement.style.setProperty('--word',state.font+'px');root.innerHTML=`<div class="app ${focusMode?'focus':''}"><aside class="sidebar"><button class="brand" data-action="overview"><span class="brand-icon">H.</span><span><strong>宏浩的拼读词库</strong><small>PHONICS WORD COLLECTION</small></span></button><div><div class="eyebrow">按拼写规律查找</div><nav class="categories"><button class="nav-btn ${page==='overview'&&state.category==='all'?'active':''}" data-action="category" data-cat="all">全部组合 <small>${DATA.length}</small></button>${CATS.map(c=>`<button class="nav-btn ${page==='overview'&&state.category===c?'active':''}" data-action="category" data-cat="${c}">${c}<small>${DATA.filter(g=>g.category===c).length}</small></button>`).join('')}</nav></div><button class="nav-btn ${page==='session'?'active':''}" data-action="session">本节课的单词 <small>${state.words.length} / 20</small></button><div class="side-foot"><strong>课堂选词建议</strong><br>从2—3个组合入手，<br>选出本节要练的20个词。<a href="../../../">← 回到课程首页</a></div></aside><main class="main"><header class="topbar"><span class="breadcrumb">自然拼读 <span style="padding:0 9px;color:#b4c0a9">/</span> ${page==='session'?'本节20词':page==='detail'?esc(current.letters)+' · '+esc(current.category):'字母组合与单词集合'}</span><div class="top-actions"><button class="quiet" data-action="font-down" aria-label="缩小单词字号">A−</button><button class="quiet" data-action="font-up" aria-label="放大单词字号">A＋</button><button class="quiet" data-action="focus">${focusMode?'退出课堂模式':'课堂模式'}</button><button class="primary" data-action="session">本节20词 <span>${state.words.length}</span></button></div></header><section class="dictation-entry" aria-label="11月20日听写"><div><strong>11月20日听写 · ar / or / ir</strong><p>三组共12词 · 听音拼写、句子听写、错词回练；可复习已学的 ee / ea / oo。</p></div><a href="../honghao-dictation-20261120/?v=ar-or-ir">进入听写 →</a></section>${page==='detail'?detail():page==='session'?session():home()}<footer class="footer"><span>学习单与已复习分组保存在当前浏览器 · 本词库供选词使用，不代表单词都已学会</span><span><button data-action="stop">停止朗读</button> · <button data-action="help">使用说明</button> · <button data-action="export">导出本节词表</button> · <button data-action="export-all">完整词库</button> · <button data-action="overview">组合总览</button></span></footer></main></div>`;updateVoiceUI()}
+function home(){const list=DATA.filter(g=>(state.category==='all'||g.category===state.category)&&(state.filter==='all'||state.filter==='priority'&&g.priority||state.filter==='review'&&state.learned.includes(g.id))&&(!search||[g.letters,g.sound,g.tip,g.category,...g.words.flatMap(w=>[w.word,w.meaning])].join(' ').toLowerCase().includes(search.toLowerCase())));return `<div class="hero"><div><span class="pill">发音规律 · 例词集合 · 课堂选词</span><h1>自然拼读字母组合</h1><p class="subtitle">每组至少20个例词。先认组合，再听例词；相同拼写的不同读音分开学。</p></div><div class="stat-list"><div class="stat"><b>${new Set(DATA.map(g=>g.letters)).size}</b><small>种常见拼写</small></div><div class="stat"><b>${DATA.length}</b><small>个发音分组</small></div><div class="stat"><b>${new Set(DATA.flatMap(g=>g.words.map(w=>w.word.toLowerCase()))).size}</b><small>个不同单词</small></div></div></div><div class="toolbar"><label class="search"><span>⌕</span><input id="search" aria-label="搜索字母组合、英文或中文" placeholder="搜索组合、单词或中文，例如 ow、train、雨" value="${esc(search)}"></label><div class="view-filters"><button class="${state.filter==='priority'?'active':''}" data-action="filter" data-filter="priority">优先复习</button><button class="${state.filter==='all'?'active':''}" data-action="filter" data-filter="all">全部分组</button><button class="${state.filter==='review'?'active':''}" data-action="filter" data-filter="review">已复习</button></div></div><div class="sectionbar"><h2>${search?'搜索结果':state.filter==='priority'?'优先复习这'+list.length+'组':state.category==='all'?'常见组合总览':state.category}</h2><span>${list.length} 组 · 点击查看读音与单词</span></div><div class="group-grid">${list.map(g=>`<button class="group-card ${state.learned.includes(g.id)?'learned':''}" data-action="group" data-id="${g.id}"><div class="card-top"><span>${g.category}</span>${g.priority?'<span class="priority-tag">优先复习</span>':''}</div><div class="group-sound"><strong>${esc(g.letters)}</strong><span>${g.sound==='∅'?'不发音':'/'+esc(g.sound)+'/'}</span></div><p>${g.words.slice(0,3).map(w=>mark(w.word,g,false)).join(' · ')}</p><div class="card-bottom"><span class="${state.learned.includes(g.id)?'completed':''}">${state.learned.includes(g.id)?'✓ 已复习':g.words.length+' 个例词'}</span><b>↗</b></div></button>`).join('')}</div>${!list.length?'<div class="session-empty"><p>没有找到相符的组合。试试“全部分组”，或换一个关键词。</p></div>':''}${sources()}`}
+function detail(){const g=current,variants=DATA.filter(x=>x.letters===g.letters);return `<div class="detail-head"><div class="left"><button class="quiet" data-action="overview">← 返回组合总览</button><h1>${esc(g.letters)} <span style="color:#99a78c;font-weight:400">· ${g.category}</span></h1></div><button class="quiet" data-action="learned">${state.learned.includes(g.id)?'✓ 已复习，点此取消':'标记本组已复习'}</button></div><section class="sound-panel"><div class="sound-display"><div class="big-letters">${esc(g.letters)}</div><div class="ipa">${g.sound==='∅'?'此处不发音':'/'+esc(g.sound)+'/'}</div><button class="primary" data-action="demo">▷ 听三个示范词</button></div><div><div class="tip-title">这一组怎么读</div><p class="rule">${esc(g.tip)}</p><p class="mouth">${esc(g.mouth)}</p>${g.note?`<p class="note">${esc(g.note)}</p>`:''}${g.extensionNote?`<p class="extension-note">${esc(g.extensionNote)}</p>`:''}${variants.length>1?`<div class="variants"><span>同一拼写的不同读法</span>${variants.map(v=>`<button class="variant ${v.id===g.id?'active':''}" data-action="group" data-id="${v.id}">${esc(v.letters)} ${v.sound==='∅'?'不发音':'/'+esc(v.sound)+'/'}</button>`).join('')}</div>`:''}</div></section><div class="word-tools"><h2>配套单词 <span style="font-size:11px;color:#94a386;margin-left:8px">${g.words.length} 个</span></h2><div class="controls"><button class="quiet" data-action="meaning">${state.showMeaning?'遮住中文':'显示中文'}</button><button class="quiet" data-action="mask">${state.mask?'显示组合拼写':'遮住字母组合'}</button><button class="quiet" data-action="step">${step===Infinity?'逐词显示':'显示下一个词'}</button><button class="quiet" data-action="show-all">显示全部</button><button class="quiet" data-action="add-group">加入本节词表</button></div></div><div class="word-grid">${g.words.slice(0,step).map((w,i)=>wordCard(w,g,i)).join('')}</div>${step<g.words.length?`<div style="text-align:center;margin-top:20px"><button class="quiet" data-action="step">＋ 显示下一个词（${step}/${g.words.length}）</button></div>`:''}${audioSettings()}<p class="voice-note">朗读按钮播放完整例词；上方音标与口型提示用于示范组合音。字母组合的读音不等于字母名称。</p>`}
+function wordCard(w,g,i){const selected=hasWord(w.word);return `<article class="word-card ${selected?'selected':''}"><div class="word-top"><small>${String(i+1).padStart(2,'0')} ${page==='session'?' · '+esc(g.letters):''}${w.extension?' · 补充':''}</small><button class="add-word ${selected?'in':''}" data-action="add" data-word="${esc(w.word)}" data-id="${g.id}">${selected?'✓ 已加入':'＋ 本节'}</button></div><h3 class="word">${mark(w.word,g)}</h3><div class="meaning ${state.showMeaning?'':'hidden'}">${state.showMeaning?esc(w.meaning):'中文已遮住'}</div><div class="word-audio"><button data-action="listen" data-word="${esc(w.word)}" aria-label="朗读第${i+1}个单词">▷ 听单词</button><button class="slow" data-action="slow" data-word="${esc(w.word)}" aria-label="慢速朗读第${i+1}个单词">慢速</button></div></article>`}
+function audioSettings(){return `<div class="audio-settings"><span>英语声音</span><select id="voice-select" aria-label="选择英语朗读声音">${voiceOptions()}</select><button class="quiet" data-action="read-group">▷ 逐词带读</button><button class="quiet" data-action="stop">停止朗读</button></div><p class="voice-note" id="voice-info"></p>`}
+function session(){return `<div class="hero"><div><span class="pill">课堂选词 · 每次最多20个</span><h1>本节课的单词</h1><p class="subtitle">从组合词库中挑选，听音、辨认组合，再遮住拼写练一遍。相同单词只收录一次。</p></div><div class="stat-list"><div class="stat"><b>${state.words.length}<span style="color:#a4b199;font-size:17px"> / 20</span></b><small>已选择的单词</small></div></div></div><div class="session-actions"><button class="quiet" data-action="overview">＋ 继续选词</button><button class="quiet" data-action="meaning">${state.showMeaning?'遮住中文':'显示中文'}</button><button class="quiet" data-action="mask">${state.mask?'显示组合拼写':'遮住字母组合'}</button><button class="quiet" data-action="export">导出词表 ↓</button><button class="quiet" data-action="print">打印词表</button><button class="quiet" data-action="clear">清空本节</button></div>${state.words.length?`<div class="word-grid">${state.words.map((w,i)=>wordCard(w,find(w.group),i)).join('')}</div>${audioSettings()}`:'<div class="session-empty"><h2>先选几个要练的单词</h2><p>打开一个组合，点单词右上角“＋ 本节”。<br>也可以把整组例词加入，再调整到最多20个。</p><button class="primary" data-action="overview">去组合词库选词 →</button></div>'}`}
+function sources(){return `<div class="source-note"><span>英式读音参考 · “发音分组”不等于不同音素数量；辅音连缀保留多个声音。词汇难度有差异，可按课堂情况选用。</span><span><a href="https://home.oxfordowl.co.uk/reading/what-is-letters-and-sounds/" target="_blank" rel="noopener">Oxford Owl 拼读指南 ↗</a> · <a href="https://home.oxfordowl.co.uk/phonics-videos/" target="_blank" rel="noopener">纯音示范指南 ↗</a></span></div>`}
+function addWord(w,g){const i=state.words.findIndex(x=>wordKey(x.word)===wordKey(w.word));if(i>=0){state.words.splice(i,1);save();render();return}if(state.words.length>=20){toast('本节已经选了20个词，先移除一个再加入。');return}state.words.push({...w,group:g.id});save();render()}
+function exportWords(){if(!state.words.length){toast('先加入几个本节要练的单词。');return}const lines=['宏浩自然拼读 本节词表','日期：'+new Date().toLocaleDateString('zh-CN'),''];state.words.forEach((w,i)=>{const g=find(w.group);lines.push(`${i+1}. ${w.word}  ${w.meaning}  [${g.letters} ${g.sound==='∅'?'此处不发音':'/'+g.sound+'/'}]`)});const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='宏浩_自然拼读本节词表.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function exportLibrary(){const lines=['宏浩自然拼读 常见字母组合与单词集合','英式音标参考；同一拼写的不同读法分组列出。',''];for(const g of DATA){lines.push(g.category+' | '+g.letters+' '+(g.sound==='∅'?'此处不发音':'/'+g.sound+'/'),g.tip,g.words.map(w=>w.word+' '+w.meaning).join('；'));if(g.note)lines.push('注意：'+g.note);if(g.extensionNote)lines.push(g.extensionNote);lines.push('')}const url=URL.createObjectURL(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='宏浩_自然拼读完整词库.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1500)}
+function modal(title,text,buttons){const el=document.createElement('div');el.className='modal-backdrop';el.innerHTML=`<div class="modal" role="dialog" aria-modal="true" aria-label="${esc(title)}"><h2>${esc(title)}</h2><p>${text}</p><div class="modal-actions">${buttons}</div></div>`;document.body.append(el);el.querySelector('button')?.focus()}
+function closeModal(){document.querySelector('.modal-backdrop')?.remove()}
+root.addEventListener('input',e=>{if(e.target.id==='search'){const start=e.target.selectionStart;search=e.target.value;if(search&&state.filter==='priority')state.filter='all';render();const el=document.getElementById('search');el?.focus();el?.setSelectionRange(start,start)}});
+root.addEventListener('change',e=>{if(e.target.id==='voice-select'){state.voiceURI=e.target.value;stopAudio();save();updateVoiceUI()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(!b||b.disabled)return;const a=b.dataset.action;switch(a){case'overview':overview();break;case'category':state.category=b.dataset.cat;state.filter='all';search='';overview();save();break;case'filter':state.filter=b.dataset.filter;save();render();break;case'group':navTo(find(b.dataset.id));break;case'session':stopAudio();page='session';history.replaceState(null,'',location.pathname+location.search);render();window.scrollTo(0,0);break;case'font-up':state.font=Math.min(48,state.font+3);save();render();break;case'font-down':state.font=Math.max(25,state.font-3);save();render();break;case'focus':focusMode=!focusMode;render();break;case'learned':if(state.learned.includes(current.id))state.learned=state.learned.filter(x=>x!==current.id);else state.learned.push(current.id);save();render();break;case'meaning':state.showMeaning=!state.showMeaning;save();render();break;case'mask':state.mask=!state.mask;save();render();break;case'step':step=step===Infinity?1:Math.min(current.words.length,step+1);render();break;case'show-all':step=Infinity;render();break;case'add':{const g=find(b.dataset.id),w=g.words.find(x=>x.word===b.dataset.word);addWord(w,g);break}case'add-group':{let count=0;for(const w of current.words){if(state.words.length>=20)break;if(!hasWord(w.word)){state.words.push({...w,group:current.id});count++}}save();render();toast(count?`已加入 ${count} 个词，本节共 ${state.words.length} 个。`:'本组已加入，或本节已选满20个词。');break}case'listen':listen(b.dataset.word);break;case'slow':listen(b.dataset.word,true);break;case'demo':readGroup(current.words.slice(0,3).map(w=>w.word));break;case'read-group':readGroup((page==='session'?state.words:current.words.slice(0,step)).map(w=>w.word));break;case'stop':stopAudio();document.querySelectorAll('[data-action="listen"]').forEach(b=>b.textContent='▷ 听单词');break;case'export':exportWords();break;case'export-all':exportLibrary();break;case'print':if(!state.words.length){toast('先选择本节要练的单词。');return}window.print();break;case'clear':if(!state.words.length)return;modal('清空本节词表','清空后可以重新选择本节要练的20个词。已复习分组会保留。','<button class="quiet" data-action="close">取消</button><button class="primary" data-action="confirm-clear">清空本节</button>');break;case'confirm-clear':state.words=[];save();closeModal();render();break;case'close':closeModal();break;case'help':modal('课堂怎么用','① 默认先展示优先复习的10组，点“全部分组”查看完整词库。<br>② 先看音标和发音提示，再听示范词；朗读播放的是完整单词。<br>③ 用“逐词显示”带读，再遮住中文或字母组合练习。<br>④ 点“＋ 本节”选择最多20个词，可打印或导出词表。<br>⑤ 音标按常见英式。声音取自设备提供的英语语音，优先选 en-GB。<br>⑥ 一种拼写可能有多种读音；连缀里多个辅音都要保留，不能把连缀都当作一个音。','<button class="primary" data-action="close">知道了</button>');break}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeModal();stopAudio()}});
+window.addEventListener('hashchange',()=>{const g=find(location.hash.slice(1));if(g){current=g;page='detail';step=Infinity}else{page='overview';current=null}render()});
+render();loadVoices();if('speechSynthesis'in window)speechSynthesis.addEventListener('voiceschanged',loadVoices);
+</script></body></html>
