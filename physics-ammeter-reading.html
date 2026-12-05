@@ -27,11 +27,12 @@ function wire(d,color){return '<path class="wire" d="'+d+'" style="stroke:'+colo
 function image(name,x,y,w,h){return '<image href="'+assets[name]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>'}
 function render(){
  const pos=range===3?520:455,neg=367,entry=reversed?neg:pos,exit=reversed?pos:neg;
- let s=wire('M52 70 C23 80 23 129 62 144','#91442e')+wire('M135 144 C172 149 171 202 197 224','#423c34')+wire('M266 224 C303 272 348 282 '+entry+' 214','#934a34')+wire('M'+exit+' 214 C320 223 325 84 289 59 S195 43 151 70','#3c403d');
+ let s=wire('M52 70 C23 80 23 129 62 144','#91442e')+wire('M135 144 C172 149 171 202 197 224','#423c34')+wire('M266 224 C303 272 348 282 '+entry+' 242 V214','#934a34')+wire('M'+exit+' 214 V235 C300 251 314 214 300 125 S214 38 151 70','#3c403d');
  s+=image('battery01',43,21,119,58)+label(55,95,'＋ 正极',13)+label(151,95,'− 负极',13)+label(102,18,'3 V',14);
  s+='<g class="pin" data-act="toggle"><title>拨动开关</title><rect x="52" y="103" width="96" height="76" fill="transparent"/>'+image(closed?'switch11':'switch01',52,103,95,54)+label(102,177,'开关 · '+(closed?'闭合':'断开'))+'</g>';
  s+=image(closed?'lamp11':'lamp01',183,160,96,78)+label(228,258,(R===10?'甲灯':'乙灯')+' · '+R+' Ω');
  s+='<rect x="310" y="160" width="256" height="68" rx="10" fill="#c9baa0" stroke="#817862"/><g class="pin" data-act="zoom" transform="translate(308,32)"><title>放大表盘</title>'+dial()+'</g>';
+ s+=wire('M'+entry+' 241 V214','#934a34')+wire('M'+exit+' 214 V235','#3c403d');
  for(const [x,t] of [[neg,'− 公共'],[455,'＋ 0.6 A'],[520,'＋ 3 A']]){
  const color=x===neg?'#34423d':'#a4452d';s+='<circle cx="'+x+'" cy="214" r="10" fill="'+color+'" stroke="#b49a69" stroke-width="3"/>'+label(x,194,t,13);
  if(x===pos||x===neg)s+='<circle cx="'+x+'" cy="214" r="4" fill="#ddd2ae"/>'}
