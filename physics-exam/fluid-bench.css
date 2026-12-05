@@ -1,0 +1,8 @@
+.fluid-bench .measurement-scene > svg { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+.fluid-bench .measurement-scene svg text { font-family: inherit; font-weight: 670; }
+.fluid-controls { display: grid; gap: 8px; }
+.fluid-controls > button { width: 100%; }
+.fluid-controls > button:disabled { opacity: .72; }
+.fluid-controls .fluid-status { min-height: 2em; font-size: .93rem; }
+.probe-handle, .block-handle { touch-action: none; cursor: ns-resize; }
+.fluid-bench .fill-indicator { font-variant-numeric: tabular-nums; }

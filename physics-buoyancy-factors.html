@@ -1,58 +1,16 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探究浮力大小与哪些因素有关</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
-textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><link rel="stylesheet" href="physics-exam/observation-book.css?v=1"><main><small>宏浩的物理实验室　·　实验 28　·　八年级下册 · 浮力</small><h1>探究浮力大小与哪些因素有关</h1><p>换液体，逐步放下测力计下方的金属块，观察从刚入水到完全浸没的示数。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>找三组对照，分别解释排开液体的体积、液体密度和浸没后的深度。</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-pressure-effect.html">25 探究压力的作用效果</a> <a href="physics-liquid-pressure.html">26 探究液体内部的压强</a> <a href="physics-air-pressure.html">27 用注射器估测大气压</a> <a href="physics-archimedes.html">29 验证阿基米德原理</a></details></main><script>
-const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
-const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
-function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
-function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
-function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
-function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
-function show(){box.innerHTML=defs+scene;scene=''}
-function control(html){$('tools').innerHTML=html}
-function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
-function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
-function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
-function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
-function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
-function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
-$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
-const key='physics-note-'+document.title;
-try{$('note').value=localStorage.getItem(key)||''}catch{}
-$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
-$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"浮力等于空气中重力读数减去液中拉力。排开体积相同时，液体密度越大，浮力越大。同种液体中，排开体积越大，浮力越大。完全浸没后继续下沉，排开体积不变，浮力也不变。":'请先记录自己的观察。'};
-function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
-function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
-function wrong(msg){$('tip').textContent=msg}
-function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
-function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
-let phase, samples=[], anim=0, frameId=0, observed=false;
-function menu(id,title,items){return '<label>'+title+' <select id="'+id+'">'+items.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>'}
-function val(k){return +$(k).value}
-function base(){rect(40,267,700,9,'url(#steel)',3);line(40,278,740,278,'#556a7c',2)}
-function label(x,y,s){text(x,y,s,ink,16)}
-function startLab(){init();samples=[];observed=false;anim=0;control(lab.controls);for(const e of $('tools').querySelectorAll('select'))e.onchange=prepare;prepare()}
-let secondReading=false;
-function prepare(){secondReading=false;cancelAnimationFrame(frameId);observed=false;anim=0;$('num').value='';feedback(lab.prompt(),'开始操作');drawScene()}
-function drawScene(){base();lab.draw(anim);show()}
-function keysLocked(on){for(const e of $('tools').querySelectorAll('select'))e.disabled=on}
-$('act').onclick=()=>{
- if(phase==='done'){startLab();return}
- if(!observed){keysLocked(true);$('act').disabled=true;const then=performance.now();function tick(now){anim=Math.min(1,(now-then)/850);drawScene();if(anim<1)frameId=requestAnimationFrame(tick);else{observed=true;keysLocked(false);$('act').disabled=false;feedback(lab.question(),'记录结果',lab.unit)}}frameId=requestAnimationFrame(tick);return}
- if(lab.first&&!secondReading){
-  if(!valid(lab.first())){wrong('用物块在空气中的重力减去左侧测力计的示数。');return}
-  secondReading=true;keysLocked(true);$('num').value='';feedback('再用右侧接液后的总重减去空杯重，算出排开液体的重力。','记录并比较','N');return
- }
- const row=lab.row();if(!valid(lab.answer(),lab.tolerance||.015)){wrong(lab.hint);return}
- if(!samples.some(v=>JSON.stringify(v)===JSON.stringify(row))){samples.push(row);record(lab.head,row)}
- const pending=lab.pending(samples);if(!pending){keysLocked(true);finish('观察记录已齐。请引用表格中的数据，写下自己的发现。')}else{keysLocked(false);prepare();wrong(pending)}
-};
-function missingPair(rows,factor,others){return !rows.some((r,i)=>rows.slice(i+1).some(s=>r[factor]!==s[factor]&&others.every(j=>r[j]===s[j])))}
-function vessel(x,y,w,h,level){rect(x+3,level,w-6,y+h-level,'url(#water)',0);line(x+3,level,x+w-3,level,blue);line(x,y,x,y+h);line(x,y+h,x+w,y+h);line(x+w,y+h,x+w,y)}
-function forceDisplay(x,y,reading){rect(x,y,108,50,'url(#steel)',8);rect(x+9,y+8,90,32,'#cfdec1');text(x+54,y+31,reading.toFixed(2)+' N',navy,17)}
-const pos=()=>val('position'),rho=()=>val('rho'),displaced=()=>[0,50,100,100][pos()],up=()=>rho()/1000*displaced()*.01;
-const lab={controls:menu('position','物块位置',[[0,'空气中'],[1,'半浸入'],[2,'刚浸没'],[3,'浸没后再下降']])+menu('rho','液体',[[1000,'水'],[1200,'盐水']]),head:['液体','位置','排开体积 / cm³','拉力 / N','浮力 / N'],unit:'N',prompt:()=>'保持物块不碰底，记录同一金属块在不同位置的示数。',question:()=>'物块重 3.00 N，此时浮力是多少？',hint:'浮力＝3.00 N－挂着物块时的测力计示数。',answer:up,row:()=>[rho()===1000?'水':'盐水',pos(),displaced(),(3-up()).toFixed(2),up().toFixed(2)],pending:r=>{let has=(i,j)=>r.some(v=>v[0]===i&&v[1]===j);for(const [i,j] of [['水',0],['水',1],['水',2],['水',3],['盐水',2]])if(!has(i,j))return '再测'+i+'中「'+['空气中','半浸入','刚浸没','浸没后再下降'][j]+'」的位置。';return ''},
-draw(t){const y=100+([100,159,176,215][pos()]-100)*t,surf=164-10*(displaced()/100)*t;vessel(224,108,256,152,surf);let submerged=Math.max(0,Math.min(1,(y+20-surf)/40));forceDisplay(298,19,3-submerged*rho()/1000);line(352,69,352,y-20);rect(314,y-20,76,40,'url(#brass)');if(submerged>0){let a=Math.max(surf,y-20);rect(314,a,76,y+20-a,'#55bcc455',0)}label(590,130,'物块重 3.00 N');label(590,165,'总体积 100 cm³');$('read').textContent='液体密度：水 1.00 g/cm³，盐水 1.20 g/cm³。本组取 g＝10 N/kg。'}};
-
-startLab();
-</script><script src="physics-exam/observation-book.js?v=1" data-lab="28" data-prev="physics-air-pressure.html" data-next="physics-archimedes.html" data-task="先保持液体相同，改变排开液体的体积，再保持体积相同换液体。"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探究浮力大小与哪些因素有关</title>
+  <link rel="stylesheet" href="physics-exam/optics-bench.css?v=2">
+  <link rel="stylesheet" href="physics-exam/measurement-bench.css?v=1">
+  <link rel="stylesheet" href="physics-exam/fluid-bench.css?v=1">
+</head>
+<body data-fluid-lab="28">
+  <main id="fluid-lab"></main>
+  <noscript>实验操作需要开启 JavaScript。</noscript>
+  <script type="module" src="physics-exam/fluid-bench.js?v=1"></script>
+</body>
+</html>
