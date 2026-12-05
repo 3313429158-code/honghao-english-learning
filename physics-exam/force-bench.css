@@ -1,0 +1,9 @@
+.force-bench .measurement-scene > svg { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+.force-bench .measurement-scene svg text { font-family: inherit; font-weight: 680; }
+.force-controls { display: grid; gap: 8px; }
+.force-controls > button { width: 100%; }
+.force-controls > button:disabled { opacity: .76; cursor: wait; }
+.force-controls .force-status { min-height: 2.6em; font-size: .93rem; }
+@media (max-width: 720px) {
+  .force-bench .channel-buttons { grid-column: 1 / -1; }
+}

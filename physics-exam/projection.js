@@ -42,7 +42,7 @@ export function fitExperiment(frame,doc,id){
     stage.setAttribute("viewBox","96 0 448 306");
   }
   doc.head.append(style);
-  if (!doc.body.matches("[data-optics-lab],[data-measurement-lab]") && !doc.querySelector("canvas[data-apparatus]")) {
+  if (!doc.body.matches("[data-optics-lab],[data-measurement-lab],[data-force-lab]") && !doc.querySelector("canvas[data-apparatus]")) {
     const load = file => new Promise(resolve => {
       const script=doc.createElement("script");
       script.src=new URL(file,import.meta.url).href;
