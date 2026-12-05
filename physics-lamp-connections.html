@@ -70,7 +70,13 @@ function render(){board.replaceChildren();lightGradients();let h=Math.max(boardH
   const pt=boardPoint(e.clientX,e.clientY);
   drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,ox:p.x-pt.x,oy:p.y-pt.y,moved:false}
  };
- for(const k of ['a','b']){const key=p.id+k,x=k==='a'?-53:53;let t=svg('g',{class:'pin','aria-label':tag+(k==='a'?'左接线柱':'右接线柱')},g);svg('circle',{cx:x,cy:24,r:19,fill:'transparent'},t);svg('circle',{cx:x,cy:24,r:selected===key?10:7,fill:selected===key?'#ffe564':k==='a'?'#b63b24':'#253b41',stroke:'white','stroke-width':2.5},t);if(p.type==='battery'||p.type==='meter')label(t,x,11,k==='a'?'＋':'−');t.onclick=()=>pin(key);activate(t,()=>pin(key))}
+ for(const k of ['a','b']){const key=p.id+k,x=k==='a'?-53:53;let t=svg('g',{class:'pin','aria-label':tag+(k==='a'?'左接线柱':'右接线柱')},g);svg('circle',{cx:x,cy:24,r:19,fill:'transparent'},t);svg('circle',{cx:x,cy:24,r:selected===key?10:7,fill:selected===key?'#ffe564':k==='a'?'#b63b24':'#253b41',stroke:'white','stroke-width':2.5},t);if(p.type==='battery'){
+   const plus=k==='a',polarity=plus?'＋ 正极':'− 负极';
+   const center=x+(plus?16:-16);
+   t.setAttribute('aria-label',tag+' '+polarity);
+   svg('rect',{x:center-28,y:-9,width:56,height:24,rx:5,fill:plus?'#9c331e':'#263f4a',stroke:'#fff','stroke-width':1},t);
+   label(t,center,8,polarity,'#fff',15)
+  }else if(p.type==='meter')label(t,x,11,k==='a'?'＋':'−');t.onclick=()=>pin(key);activate(t,()=>pin(key))}
  });}
 function boardPoint(x,y){return new DOMPoint(x,y).matrixTransform(board.getScreenCTM().inverse())}
 let scrollFrame=0,pan=null;
