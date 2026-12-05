@@ -1,8 +1,10 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>探究电磁铁磁性强弱的影响因素</title><style>
 *{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
-textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><main><small>宏浩的物理实验室　·　实验 68　·　九年级 · 电与磁</small><h1>探究电磁铁磁性强弱的影响因素</h1><p>改变线圈电流、匝数，或抽出铁芯，数一数同样距离下被吸起的铁夹。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>用三对只改一个条件的记录，分别说明电流、匝数和铁芯的影响。</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-solenoid-poles.html">67 探究通电螺线管的磁极</a> <a href="physics-relay-control.html">69 观察电磁继电器的工作过程</a> <a href="physics-magnetic-force.html">70 探究通电导体在磁场中的受力方向</a> <a href="physics-induced-current.html">71 探究产生感应电流的条件</a></details></main><script src="physics-exam/solid-lab.js?v=3"></script><script>
-const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
-const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}
+body{background:#f4f3ec;color:#1e3831}main{width:min(1180px,100%);max-width:none;margin:0 auto;padding:18px}section,details,.record{background:#fffefa;color:#243e34;border:1px solid #d7d8cc;box-shadow:none}section{border-radius:13px}.tools,footer{background:#fffefa;color:#223d34}h1{line-height:1.2;margin:8px 0}.tools select{background:#f1f3eb;color:#243d33;border:1px solid #99aa9f;padding:7px}button{background:#275b48;color:white;padding:9px 14px}.read{color:#304a3c;padding:10px 16px 0}.viewport{overflow:auto;background:#d9bd95 url(data:image/webp;base64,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) center/cover;border-block:3px solid #947b5c}.viewport svg{width:100%;height:auto;touch-action:pan-x pan-y}.viewport.zoom svg{width:150%;min-width:650px}th{background:#e9f0e7}td textarea{min-width:9em}#log th{white-space:nowrap}#log h2,details h2{font-size:20px;margin:0 0 8px}#log table{font-size:15px}.table-scroll{overflow:auto}a{color:#205f49}button:disabled{opacity:.55}.zoom-button{background:#edf1ea;color:#315542;margin-left:auto}details summary{font-weight:700}svg text{font-family:system-ui,sans-serif}input[type=range]{accent-color:#285e48}#entry{display:none}@media(max-width:620px){main{padding:10px}.viewport svg{min-width:0}.viewport{scrollbar-width:thin}.read{font-size:15px}.tools{gap:8px}footer{align-items:stretch}.zoom-button{font-size:14px}.tools label{flex-wrap:wrap}main>p{margin:8px 0}}
+</style><main><small>宏浩的物理实验室　·　实验 77　·　九年级 · 电与磁</small><h1>探究电磁铁磁性强弱的影响因素</h1><p>改变线圈电流、匝数，或抽出铁芯，数一数同样距离下被吸起的铁夹。</p><section><div class="tools" id="tools"></div><div class="viewport" id="viewport"><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg></div><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button class="zoom-button" id="zoom" aria-pressed="false">放大器材</button><button id="act"></button></footer></section><div class="record" id="log" hidden><h2>实验数据记录</h2><div class="table-scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></div><details id="review"><summary>实验后 · 我的总结</summary><p>用三对只改一个条件的记录，分别说明电流、匝数和铁芯的影响。</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><nav><a href="physics-solenoid-poles.html">← 实验 76</a>　<a href="physics-relay-control.html">实验 78 →</a></nav></main><script src="physics-exam/solid-lab.js?v=3"></script><script>
+const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#253b32';let scene='';
+const defs='<defs><linearGradient id="northPaint" x2="0" y2="1"><stop stop-color="#ec9281"/><stop offset=".4" stop-color="#b85247"/><stop offset="1" stop-color="#94463d"/></linearGradient><linearGradient id="southPaint" x2="0" y2="1"><stop stop-color="#94b6ce"/><stop offset=".45" stop-color="#5281a4"/><stop offset="1" stop-color="#395c78"/></linearGradient><radialGradient id="glow"><stop stop-color="#fffbe5"/><stop offset=".32" stop-color="#ffe277"/><stop offset="1" stop-color="#ffb323" stop-opacity="0"/></radialGradient><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
 function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
 function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
 function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
@@ -39,7 +41,6 @@ function drawScene(){
     solidScene({ t: anim, current: i(), turns: n(), core: core(), count: count() });
     $('read').textContent = '铁夹数量是本模拟的比较读数，不代表磁力与个数严格成正比。';
   } else {
-    base();
     lab.draw(anim);
     show();
   }
@@ -68,5 +69,83 @@ let solidScene = window.solidLab?.mount(box, 'electromagnet', () => {
   solidScene = null;
   drawScene();
 });
-startLab();
+const number=77;const photos={};
+const prompts={
+75:'先断电，记下红针尖的方向。保持电流大小相同，分别让电流向北、向南，再释放磁针。',
+76:'先把磁针放在右端外侧，从右端看电流逆时针绕行。再只反接电流，看红针尖转向哪里。',
+77:'先用 1 A、50 匝和软铁芯吸一次。回到这组条件，每次只改电流、匝数或铁芯中的一项。',
+78:'先同时接通两个回路，再只断开工作电源。衔铁还吸合吗？灯还亮吗？',
+79:'先断电观察原位，再固定磁场向右，分别让电流出纸面、入纸面。看导线偏向虚线的哪一边。'};
+const transfer={
+75:'导线仍在磁针上方，电流反向后，红针尖会偏向原来那一侧吗？',
+76:'从右端看，电流改为顺时针。把小磁针移到右端外侧，它的 N 极朝向还是背离螺线管？',
+77:'要判断线圈匝数是否影响磁性，哪两组记录适合比较？指出保持相同的两个条件。',
+78:'控制线圈已通电，指示灯却灭着。你能从自己的记录中找出一种解释吗？',
+79:'如果把电流和磁场同时反向，导线偏移的方向会怎样？找两组记录验证。'};
+const live=false;
+function paint(t){
+ if(number===76){
+ const x=181,y=146,w=193;
+ rect(x-5,y-24,w+10,49,'url(#steel)',10);
+ for(let k=0;k<13;k++){const xx=x+k*14.4;scene+='<path d="M'+xx+' '+(y+24)+' Q'+(xx+14)+' '+(y+6)+' '+(xx+9)+' '+(y-23)+'" fill="none" stroke="#774526" stroke-width="6"/>';line(xx+2,y+21,xx+10,y-20,'#dca064',2)}
+ compass(right()?433:120,y,(ccw()?90:-90)*t,32);text(275,220,'螺线管侧视',ink,18);
+ dot(588,y,47,'url(#brass)');dot(588,y,38,'#f1dfc2');
+ if(t){const sign=ccw()?-1:1;ray(588-18*sign,y-42,588+18*sign,y-42,'#9c382e')}
+ text(588,y+6,'右端',ink,17);text(588,220,ccw()?'从右端看：逆时针':'从右端看：顺时针',ink,16);
+ $('read').textContent='红针尖是 N 极。把它与线圈端面相比较，观察针尖朝向还是背离线圈。';show();return
+ }
+ if(number===79){
+ const cy=150-47*t*t*i()*b();
+ for(const [x,north] of [[142,b()>0],[453,b()<0]]){
+ rect(x+4,84,62,143,north?'#813b33':'#304f68',5);rect(x,79,62,143,north?'url(#northPaint)':'url(#southPaint)',6);
+ text(x+31,157,north?'N':'S','#fff',25)}
+ for(const y of [89,208])ray(b()>0?223:432,y,b()>0?432:223,y,'#307995');
+ line(215,150,438,150,'#6a6154',1.5,'4 5');
+ dot(325,cy,20,'#8c6942');dot(325,cy-2,17,'url(#brass)');text(325,cy+5,i()===0?'0':i()>0?'⊙':'⊗',navy,24);
+ text(606,133,'导线横截面',ink,18);text(606,167,i()===0?'断电':i()>0?'⊙ 朝向你':'⊗ 背离你',ink,17);
+ $('read').textContent='蓝箭头表示磁场方向，虚线标出断电时导线的中心。比较导线释放后的初始偏移。';show();return
+ }
+ if(number===77){drawScene();return}
+ lab.draw(t);
+ if(number===78){const light=on()&&supply()&&t>.98;scene+='<image href="'+photos[light?'lamp11':'lamp01']+'" x="548" y="83" width="65" height="66"/>'}
+ show()
+}
+if(number===75)lab.head.push('相对北向偏角 / °');
+if(number===76)lab.head.push('磁针 N 端');
+if(number===78)lab.head.push('衔铁状态');
+const recordKey='physics-lab-v2-'+number;
+let trials=[],running=false;
+try{trials=JSON.parse(localStorage.getItem(recordKey)||'[]');if(!Array.isArray(trials))trials=[]}catch{trials=[]}
+function save(){try{localStorage.setItem(recordKey,JSON.stringify(trials))}catch{}}
+function table(){
+ $('rows').replaceChildren();$('log').hidden=false;$('head').innerHTML='<tr>'+['组次',...lab.head,'我的观察'].map(v=>'<th>'+v+'</th>').join('')+'</tr>';
+ for(let [j,item] of trials.entries()){
+ const tr=$('rows').insertRow();for(let v of [j+1,...item.values])tr.insertCell().textContent=v;
+ const note=document.createElement('textarea');note.rows=2;note.placeholder='我观察到……';note.setAttribute('aria-label','第 '+(j+1)+' 组观察');note.value=item.note;note.oninput=()=>{item.note=note.value;save()};tr.insertCell().append(note)
+ }
+}
+function capture(){
+ const values=lab.row();
+ if(number===75 && dir())values[1]=mag()===1?'较小':'较大';
+ if(number===75)values.push(dir()?Math.round(Math.atan(mag()*.65)*180/Math.PI):0);
+ if(number===76)values.push(pole()==='N'?'背离线圈':'朝向线圈');
+ if(number===78)values.push(on()?'吸合':'释放');
+ trials.push({values,note:''});save();table();$('tip').textContent='已记录第 '+trials.length+' 组。可以填写观察，或改变一个条件再测。'
+}
+function resetRun(){
+ observed=live;anim=live?1:0;if(lab.sync)lab.sync();paint(anim);
+ feedback(prompts[number],live?'记录当前实验':lab.action);$('act').disabled=false
+}
+function run(){
+ if(running)return;
+ if(observed){capture();if(!live){observed=false;$('act').textContent='重新测量'}return}
+ running=true;keysLocked(true);$('act').disabled=true;const start=performance.now(),duration=1350;
+ const frame=now=>{anim=matchMedia("(prefers-reduced-motion: reduce)").matches?1:Math.min(1,(now-start)/duration);paint(anim);if(anim<1)requestAnimationFrame(frame);else{running=false;keysLocked(false);observed=true;$('act').disabled=false;feedback('测量结束，可以记录本次条件和读数。','记录当前实验')}};requestAnimationFrame(frame)
+}
+control(lab.controls);for(const e of $('tools').querySelectorAll('input,select'))e.oninput=resetRun;
+$('act').onclick=run;$('review').open=true;table();resetRun();
+
+ $('zoom').onclick=()=>{const on=$('viewport').classList.toggle('zoom');$('zoom').textContent=on?'恢复大小':'放大器材';$('zoom').setAttribute('aria-pressed',String(on))};
+ const question=document.createElement('p');question.textContent='回到题目：'+transfer[number];$('review').append(question);
+ 
 </script></html>
