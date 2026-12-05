@@ -24,6 +24,12 @@
   const key='hh-observations-1-'+location.pathname.split('/').pop();
   let history=[];
   try { const stored=JSON.parse(localStorage.getItem(key));if(Array.isArray(stored))history=stored.filter(r=>r&&Array.isArray(r.values)&&Array.isArray(r.head)); } catch {}
+  const timingMethod = number===3 && byId('timingMode');
+  if(timingMethod){
+    for(const row of history){
+      if(row.head.length===5){row.head.push('计时方式');row.values.push('旧记录未注明')}
+    }
+  }
   function persist(){
     try {localStorage.setItem(key,JSON.stringify(history));return true} catch {status.textContent='当前浏览器未能保存，记录仍在本页。';return false}
   }
@@ -67,7 +73,13 @@
         return result(['左端 / cm','右端 / cm','长度 / cm'],[left.toFixed(2),(left+size/50).toFixed(2),(size/50).toFixed(2)])
       }
       case 2:return ['read','done'].includes(state)?result(['小盘 / 整分','大盘 / s','总时间 / s'],[Math.floor(ticks/300),((ticks%300)/5).toFixed(1),(ticks/5).toFixed(1)]):'先开始计时，再按停止，让两根指针定格。';
-      case 3:return mid>0&&total>mid?result(['坡角 / °','AB / s','BC / s','全程 / s','全程平均速度 / (m/s)'],[value('angle'),...times().map(n=>n.toFixed(2)),(.60/total).toFixed(2)]):'先释放小车，在 B、C 两点分别记时。';
+      case 3:{
+        if(!(mid>0&&total>mid))return '先释放小车，在 B、C 两点分别记时。';
+        const head=['坡角 / °','AB / s','BC / s','全程 / s','全程平均速度 / (m/s)'];
+        const values=[value('angle'),...times().map(n=>n.toFixed(2)),(.60/total).toFixed(2)];
+        if(timingMethod){head.push('计时方式');values.push(selected('timingMode'))}
+        return result(head,values)
+      }
       case 6:return stable&&!issue()&&Math.abs(eye-topY())<=5?result(['水样','温度 / ℃'],[selected('sample'),temp]):'先将玻璃泡完全浸入水中，等液柱稳定，再把眼睛移到液柱顶端的高度。';
       case 8:return state==='run'?'等这个模拟分钟结束再读表。':result(['时刻 / min','温度 / ℃','热源'],[minute,temp.toFixed(1),minute===0?'初温':mode==='on'?'加热':'已撤去']);
       case 9:return result(['入射角 / °','纸板','反射光在纸板上','反射角 / °'],[value('angle'),byId('fold').checked?'折起':'展平',byId('fold').checked?'不可见':'可见',byId('fold').checked?'无法在板上读出':value('angle')]);
