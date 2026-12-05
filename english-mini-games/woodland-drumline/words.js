@@ -117,3 +117,272 @@ export const review = [
     {"word": "basketball", "zh": "篮球", "count": 3, "stress": 0, "cue": [117.475, 1.285]},
   ],
 ];
+
+main.push([
+  {
+    "word": "laptop",
+    "zh": "笔记本电脑",
+    "count": 2,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      0.2,
+      1.13
+    ]
+  },
+  {
+    "word": "envelope",
+    "zh": "信封",
+    "count": 3,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      1.53,
+      1.095
+    ]
+  },
+  {
+    "word": "April",
+    "zh": "四月",
+    "count": 2,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      2.825,
+      0.925
+    ]
+  },
+  {
+    "word": "asleep",
+    "zh": "睡着的",
+    "count": 2,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      3.9501,
+      0.85
+    ]
+  },
+  {
+    "word": "mistake",
+    "zh": "错误",
+    "count": 2,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      5.0001,
+      1.06
+    ]
+  },
+  {
+    "word": "riverbank",
+    "zh": "河岸",
+    "count": 3,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      6.2601,
+      1.135
+    ]
+  },
+  {
+    "word": "discovery",
+    "zh": "发现",
+    "count": 4,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      7.5951,
+      1.14
+    ]
+  },
+  {
+    "word": "fantastic",
+    "zh": "极好的",
+    "count": 3,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      8.9351,
+      1.27
+    ]
+  },
+  {
+    "word": "Japanese",
+    "zh": "日语",
+    "count": 3,
+    "stress": 2,
+    "audio": "encore",
+    "cue": [
+      10.4051,
+      1.18
+    ]
+  },
+  {
+    "word": "recommend",
+    "zh": "推荐",
+    "count": 3,
+    "stress": 2,
+    "audio": "encore",
+    "cue": [
+      11.7851,
+      0.985
+    ]
+  },
+  {
+    "word": "overcome",
+    "zh": "克服",
+    "count": 3,
+    "stress": 2,
+    "audio": "encore",
+    "cue": [
+      12.9702,
+      1.12
+    ]
+  },
+  {
+    "word": "adventure",
+    "zh": "冒险",
+    "count": 3,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      14.2902,
+      1.055
+    ]
+  }
+]);
+review.push([
+  {
+    "word": "pocket",
+    "zh": "口袋",
+    "count": 2,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      15.5452,
+      0.78
+    ]
+  },
+  {
+    "word": "notebook",
+    "zh": "笔记本",
+    "count": 2,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      16.5252,
+      0.975
+    ]
+  },
+  {
+    "word": "August",
+    "zh": "八月",
+    "count": 2,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      17.7002,
+      0.8
+    ]
+  },
+  {
+    "word": "across",
+    "zh": "横过",
+    "count": 2,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      18.7002,
+      1.1
+    ]
+  },
+  {
+    "word": "report",
+    "zh": "报告",
+    "count": 2,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      20.0002,
+      1.16
+    ]
+  },
+  {
+    "word": "sandwich",
+    "zh": "三明治",
+    "count": 2,
+    "stress": 0,
+    "audio": "encore",
+    "cue": [
+      21.3602,
+      0.925
+    ]
+  },
+  {
+    "word": "December",
+    "zh": "十二月",
+    "count": 3,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      22.4852,
+      1.015
+    ]
+  },
+  {
+    "word": "another",
+    "zh": "又一个",
+    "count": 3,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      23.7002,
+      0.825
+    ]
+  },
+  {
+    "word": "overlook",
+    "zh": "俯瞰",
+    "count": 3,
+    "stress": 2,
+    "audio": "encore",
+    "cue": [
+      24.7253,
+      1.045
+    ]
+  },
+  {
+    "word": "referee",
+    "zh": "裁判",
+    "count": 3,
+    "stress": 2,
+    "audio": "encore",
+    "cue": [
+      25.9703,
+      1.175
+    ]
+  },
+  {
+    "word": "interfere",
+    "zh": "干扰",
+    "count": 3,
+    "stress": 2,
+    "audio": "encore",
+    "cue": [
+      27.3453,
+      1.075
+    ]
+  },
+  {
+    "word": "assistant",
+    "zh": "助手",
+    "count": 3,
+    "stress": 1,
+    "audio": "encore",
+    "cue": [
+      28.6203,
+      1.005
+    ]
+  }
+]);

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102d38">
-<meta name="description" content="读懂英文报时口令，亲手拨动时针和分针，给童话钟庭准点敲钟。">
+<meta name="description" content="装饰性童话 · 英语报时 · 20 道口令。拨动或拖动钟针，可每次微调 5 分钟，练 five past、twenty to 和跨整点报时。">
 <title>金叶钟楼 · 英语报时游戏</title>
 <style>
 :root {
@@ -133,6 +133,7 @@ dialog::backdrop {background:#091d2bd4}
   .stage.ringing .beam {animation:none}
 }
 </style>
+<style>.practice-jump{margin:.35rem 0;padding:7px 12px;min-height:42px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.practice-jump:disabled{opacity:.5}.minute-steps button{min-height:42px;padding:4px 12px;border-radius:8px;border:1px solid currentColor;background:transparent;color:inherit;font:inherit}.minute-steps button:disabled{opacity:.5}#hour-hand,#minute-hand{pointer-events:auto;touch-action:none;cursor:grab}#hour-hand::before,#minute-hand::before{content:"";position:absolute;inset:0 -10px;pointer-events:auto}#face{touch-action:none}.face.dragging .hand{transition:none}</style>
 </head>
 <body>
 <header class="top"><div class="wrap nav"><div class="brand"><span aria-hidden="true" class="emblem">✦</span>金叶钟庭</div><div class="nav-buttons"><button class="btn" id="sound" type="button" aria-pressed="true">音效开</button><button class="btn" id="album-open" type="button">徽章 <span id="album-count">0/3</span></button></div></div></header>
@@ -157,7 +158,8 @@ dialog::backdrop {background:#091d2bd4}
     </section>
     <section class="story" aria-labelledby="story-title">
       <div class="story-head"><p class="chapter" id="chapter"></p><p class="progress" id="progress"></p></div>
-      <div class="progress-line" id="progress-line" aria-hidden="true"></div>
+      <button id="extra-start" class="practice-jump" type="button">进入分钟接力</button>
+<div class="progress-line" id="progress-line" aria-hidden="true"></div>
       <h2 id="story-title" tabindex="-1">读报时口令</h2>
       <p class="prompt" id="prompt" lang="en"></p>
       <div class="toolbar" id="toolbar"><button class="btn" id="read" type="button">听英文</button><button class="btn" id="slow" type="button">慢速听</button><button class="btn" id="hint-button" type="button" aria-expanded="false" aria-controls="hint">中文提示</button></div>
@@ -170,7 +172,7 @@ dialog::backdrop {background:#091d2bd4}
         <div class="dial-controls" aria-label="选择时针或分针">
           <button class="btn hand-pick" id="hour" type="button" aria-pressed="true">时针</button>
           <button class="btn hand-pick minute" id="minute" type="button" aria-pressed="false">分针</button>
-          <p class="readout" aria-label="钟面当前读数"><span class="note">当前</span><b id="reading">12:00</b></p>
+          <p class="readout" aria-label="钟面当前读数"><span class="note">当前</span><div class="minute-steps" aria-label="微调分针"><button type="button" data-adjust="-5">−5 分钟</button> <button type="button" data-adjust="5">+5 分钟</button></div><b id="reading">12:00</b></p>
         </div>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
         <div class="submit-row">
@@ -208,6 +210,10 @@ const chapters=[
   {name:'花园庆典', badge:'花庭', symbol:'❧', story:'花庭的灯笼依次亮起，小兔园丁在花拱门下迎接游行队伍。'},
   {name:'夜间值守', badge:'夜钟', symbol:'☾', story:'最后一声夜钟落下，守钟人把金叶钥匙交给了今晚的小小值守员。'}
 ];
+chapters.push(
+  {name:'分钟接力',badge:'分针',symbol:'✦',story:'分针走过钟面，镇上的小贩准时送来了午餐。'},
+  {name:'跨点值班',badge:'双铃',symbol:'✶',story:'两道铃声越过整点，守钟人终于把最后一班接好了。'}
+);
 const orders=[
   ['hour',3,'The first bell rings at','第一声钟在{time}响',0],
   ['half',7,'The garden opens at','花园在{time}开门',0],
@@ -222,6 +228,25 @@ const orders=[
   ['to',12,'The show starts at','演出在{time}开始',20],
   ['past',12,'The tower closes at','钟楼在{time}关闭',-20]
 ];
+orders.push(
+ ['fivePast',4,'The bread comes out at','面包在{time}出炉',0],
+ ['twentyTo',9,'The story begins at','故事在{time}开始',0],
+ ['tenPast',11,'The bells practice starts at','练习在{time}开始',0],
+ ['fiveTo',12,'The market closes at','集市在{time}关闭',0],
+ ['fiveTo',6,'The doors open at','大门在{time}打开',15],
+ ['tenPast',1,'The lanterns go on at','灯笼在{time}点亮',-15],
+ ['twentyTo',12,'The last bus comes at','末班车在{time}到站',25],
+ ['fivePast',12,'Breakfast begins at','早餐在{time}开始',-15]
+);
+for(const [kind,delta,label] of [
+  ['fivePast',5,'five'],['tenPast',10,'ten'],['fiveTo',-5,'five'],['twentyTo',-20,'twenty']
+]) {
+  kinds[kind]={
+    say:hour=>label+(delta<0?' to ':' past ')+words[hour],
+    meaning:hour=>delta<0?'差'+(-delta)+'分到'+hourLabel(hour)+'点':hourLabel(hour)+'点过'+delta+'分',
+    minutes:delta,focus:delta<0?'to 表示离下一个整点还差几分钟。':'past 表示从整点过去了几分钟。'
+  };
+}
 const startingTimes=[0,395,125,265,55,645,180,510,365,30,145,620];
 const key='goldenleaf-clocktower-v1';
 const validId=id=>Number.isInteger(id)&&id>=0&&id<orders.length;
@@ -229,7 +254,7 @@ const byId=id=>document.getElementById(id);
 const ids='sound album-open album-count stage face hour-hand minute-hand chapter progress progress-line story-title prompt toolbar read slow hint-button hint voice-note play hour minute reading feedback reset submit finish finish-title stats restart review save-note album album-close awards award-story';
 const ui=Object.fromEntries(ids.split(' ').map(id=>[id,byId(id)]));
 const faceNumbers=[];
-const minuteWord={10:'ten',20:'twenty'};
+const minuteWord={10:'ten',15:'fifteen',20:'twenty',25:'twenty-five'};
 
 function hourLabel(hour) {return hour%12||12;}
 function normalize(time) {return (time%720+720)%720;}
@@ -265,6 +290,7 @@ function load() {
     const saved=JSON.parse(localStorage.getItem(key));
     if (!saved||!['main','review'].includes(saved.mode)||!Array.isArray(saved.deck)||!saved.deck.every(validId)||
         !Number.isInteger(saved.index)||saved.index<0||saved.index>(saved.mode==='main'?orders.length:saved.deck.length)) return base;
+    if(saved.mode==='main'&&saved.index===12&&saved.turn?.id===11&&saved.turn.solved)saved.turn=freshTurn(12);
     const t=saved.turn, expected=saved.mode==='main'?saved.index:saved.deck[saved.index];
     if (!validId(t?.id)||(validId(expected)&&expected!==t.id)||
         !Number.isInteger(t.variant)||t.variant<0||!['hour','minute'].includes(t.hand)||
@@ -305,7 +331,7 @@ function pickHand(hand) {
   if (ringing||state.turn.solved||ended()) return;
   state.turn.hand=hand;
   paintDial();
-  guidance(hand==='hour'?'先点钟面上的数字，设时针。':'点钟面上的数字，设分针。每格是 5 分钟。');
+  guidance(hand==='hour'?'点数字或拖动钟面，设时针。':'点数字或拖动钟面，设分针。每格 5 分钟。');
   save();
 }
 
@@ -334,6 +360,8 @@ function paintDial() {
   ui.hour.setAttribute('aria-pressed',hand==='hour');
   ui.minute.setAttribute('aria-pressed',hand==='minute');
   ui.hour.disabled=ui.minute.disabled=ui.reset.disabled=locked;
+  document.querySelectorAll('[data-adjust]').forEach(b=>b.disabled=locked);
+  document.getElementById('extra-start').disabled=ringing;
   ui.submit.disabled=ringing;
   ui.submit.textContent=ringing?'钟声响起…':state.turn.solved?(validId(nextId())?'下一道口令':'查看报时结果'):'敲钟检查';
   const selected=hand==='hour'?Math.floor(time/60):((time%60)/5);
@@ -349,7 +377,7 @@ function paintDial() {
 function paintHeader() {
   ui.sound.textContent=state.sound?'音效开':'音效关';
   ui.sound.setAttribute('aria-pressed',state.sound);
-  ui['album-count'].textContent=chapters.filter((_,index)=>unlocked(index)).length+'/3';
+  ui['album-count'].textContent=chapters.filter((_,index)=>unlocked(index)).length+'/'+chapters.length;
   ui['album-open'].disabled=ringing;
 }
 
@@ -367,6 +395,7 @@ function render() {
   const turn=state.turn,done=ended();
   const task=questionFor(turn.id,turn.variant);
   paintHeader();paintProgress();
+  document.getElementById('extra-start').textContent=state.mode==='main'&&state.index>=12?'返回晨间报时':'进入分钟接力';
   ui.chapter.textContent=done?'报时结束':state.mode==='review'?'换一张口令回练':chapters[Math.floor(turn.id/4)].name;
   ui['story-title'].textContent=done?'钟庭任务完成':'读报时口令';
   ui.play.hidden=done;ui.finish.hidden=!done;ui.toolbar.hidden=done;
@@ -512,6 +541,35 @@ for(let number=1;number<=12;number++) {
   button.style.setProperty('--y',(50-Math.cos(angle)*40.4)+'%');
   button.addEventListener('click',()=>choose(number));faceNumbers.push(button);ui.face.append(button);
 }
+let gesture=null;
+function finishDrag(event) {
+  if(gesture?.pointer!==event.pointerId)return;
+  gesture=null;ui.face.classList.remove('dragging');save();paintDial();
+}
+ui.face.addEventListener('pointerdown',event=>{
+  if(ringing||state.turn.solved||ended()||event.button!==0)return;
+  if(event.target.closest('button'))return;
+  const hand=event.target.closest('#hour-hand,#minute-hand');
+  gesture={pointer:event.pointerId,hand:hand?hand.id==='hour-hand'?'hour':'minute':state.turn.hand};
+  ui.face.setPointerCapture(event.pointerId);
+  ui.face.classList.add('dragging');
+  event.preventDefault();
+});
+ui.face.addEventListener('pointermove',event=>{
+  if(gesture?.pointer!==event.pointerId)return;
+  const box=ui.face.getBoundingClientRect(), x=event.clientX-box.x-box.width/2,y=event.clientY-box.y-box.height/2;
+  const tick=(Math.round(Math.atan2(x,-y)*6/Math.PI)+12)%12;
+  const t=state.turn;t.hand=gesture.hand;
+  t.reading=gesture.hand==='hour'?tick*60+t.reading%60:Math.floor(t.reading/60)*60+tick*5;
+  paintDial();guidance('钟面时间已调整，核对英文口令再敲钟。');
+});
+ui.face.addEventListener('pointerup',finishDrag);
+ui.face.addEventListener('pointercancel',finishDrag);
+for(const button of document.querySelectorAll('[data-adjust]'))button.onclick=()=>{
+  if(ringing||state.turn.solved||ended())return;
+  state.turn.reading=normalize(state.turn.reading+Number(button.dataset.adjust));
+  save();paintDial();guidance('分针每步走 5 分钟，过 12 时钟时针也会跟着走。');
+};
 ui.hour.addEventListener('click',()=>pickHand('hour'));
 ui.minute.addEventListener('click',()=>pickHand('minute'));
 ui.reset.addEventListener('click',()=>{
@@ -535,6 +593,15 @@ ui['album-open'].addEventListener('click',openAlbum);
 ui['album-close'].addEventListener('click',()=>ui.album.close());
 ui.restart.addEventListener('click',()=>restart('main'));
 ui.review.addEventListener('click',()=>restart('review'));
+
+const extraStart=document.getElementById('extra-start');
+extraStart.addEventListener('click',()=>{
+  if(ringing)return;
+  const target=state.mode==='main'&&state.index>= 12?0:12;
+  state.mode='main';state.deck=[];state.index=target;state.turn=freshTurn(target);
+  hintOpen=false;stopVoice();
+  save();render();
+});
 render();
 </script>
 </body>

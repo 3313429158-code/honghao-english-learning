@@ -26,7 +26,7 @@ h1 { font: 850 clamp(1.83rem,3.2vw,2.7rem)/1.07 "STSong","Songti SC","Noto Serif
 }
 .utility button:hover,.reading button:hover,.undo:hover:not(:disabled),dialog button:hover { background: #f9dfad; }
 #total { color: #833e27; margin-inline-start: 2px; }
-.chapters { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
+.chapters { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin-bottom: 12px; }
 .chapter {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px;
   min-height: 46px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 8px;
@@ -179,3 +179,5 @@ dialog::backdrop { background: #172b34a8; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+@media(max-width:560px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}

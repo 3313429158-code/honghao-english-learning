@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123f3a">
-<meta name="description" content="读懂英文动作口令，选一条路线，追上跑掉的面包篮。">
+<meta name="description" content="经典追逐喜剧 · 英语动作口令 · 24 关。读懂 over、under、around、behind；双步追逐要先按 before、after、then 排好路线，再让小鼬跑。">
 <title>追追面包篮 · 英语动作口令游戏</title>
 <style>
 :root {
@@ -123,6 +123,7 @@ dialog::backdrop {background:#1c302cd4}
 }
 @media(prefers-reduced-motion:reduce) {* {scroll-behavior:auto !important}}
 </style>
+<style>.practice-jump{margin:.35rem 0;padding:7px 12px;min-height:42px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.practice-jump:disabled{opacity:.5}.route-plan{padding:.7rem;background:#fff3df;border:1px solid #d08f53;border-radius:12px;margin-bottom:10px}.route-plan[hidden]{display:none}.route-plan button{min-height:42px;border:1px solid #ac7952;border-radius:7px;background:#fff9ed;color:#492b22;font:inherit;padding:5px 11px}.route-plan button:disabled{opacity:.55}.stage[data-area="3"]::after{content:"";position:absolute;inset:0;pointer-events:none;background:#525f9a20}</style>
 </head>
 <body>
 <header><div class="wrap nav"><div class="brand"><b lang="en">B</b>麦芽面包房</div><div><button class="btn" id="effects" type="button" aria-pressed="true">音效开</button> <button class="btn" id="album-open" type="button">动作册 <span id="album-count">0/4</span></button></div></div></header>
@@ -153,9 +154,10 @@ dialog::backdrop {background:#1c302cd4}
       <p class="notice" id="voice-note" role="status" hidden></p>
     </section>
     <section class="controls" aria-labelledby="controls-title">
-      <div id="turn">
+      <button id="extra-start" class="practice-jump" type="button">玩双步追逐</button>
+<div id="turn">
         <div class="control-head"><h2 id="controls-title">选一条路线</h2><p class="notice">点路线，小鼬就会动</p></div>
-        <div class="routes" id="routes"></div>
+        <div id="route-plan" class="route-plan" hidden><p id="route-steps" aria-live="polite"></p><button id="route-undo" type="button">撤回一步</button> <button id="route-test" type="button">按这个顺序出发</button></div><div class="routes" id="routes"></div>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
         <div class="advance"><button class="btn primary" id="next" type="button" hidden>继续追</button></div>
       </div>
@@ -186,7 +188,7 @@ const moves = {
   around:{label:'从旁绕过', phrase:'go around', word:'around'},
   behind:{label:'躲到后面', phrase:'hide behind', word:'behind'}
 };
-const areas = ['揉面间','烤盘走廊','出餐口'];
+const areas = ['揉面间','烤盘走廊','出餐口','装车月台'];
 const missions = [
   [0,'over','Jump over the low bench.','从矮长凳上方跳过去。'],
   [0,'under','Slide under the wooden bench.','从木长凳底下滑过去。'],
@@ -201,6 +203,21 @@ const missions = [
   [2,'over','Jump right over the counter to reach the basket.','从出餐台上方跳过去，追上篮子。'],
   [2,'under','There is space below the counter. Slide under it.','出餐台下有空隙，从底下滑过去。']
 ];
+missions.push(
+  [0,['over','under'],'Jump over the bench, then slide under the rack.','先跳过长凳，再滑过架子底下。'],
+  [1,['behind','around'],'Hide behind the rack first. Then run around the counter.','先藏到架子后面，再绕过柜台。'],
+  [2,['under','over'],'Slide under the counter before you jump over the bench.','在跳过长凳之前，先滑过柜台底下。'],
+  [3,['around','behind'],'Hide behind the trolley after you go around the rack.','绕过架子后，再躲到推车后面。'],
+  [3,['under','around'],'First slide under the trolley. Next go around the crates.','先从推车下滑过，再绕过木箱。'],
+  [3,['over','behind'],'Before you hide behind the trolley, jump over a crate.','在躲到推车后面之前，先跳过木箱。'],
+  [3,['behind','under'],'Slide under the rack after hiding behind the trolley.','躲到推车后面后，再从架子下滑过。'],
+  [3,['around','over'],'Go around the crates, and then jump over the trolley ramp.','先绕木箱，再跳过推车坡道。'],
+  [0,['over','around'],'Go around the flour sack after you hop over the bench.','跳过长凳后，再绕过面粉袋。'],
+  [1,['under','behind'],'Before you get behind the shelf, slide under a rack.','在躲到架子后面之前，先滑过烤盘架底下。'],
+  [2,['behind','over'],'First hide behind the counter. Finally leap over the bench.','先躲在柜台后，最后跳过长凳。'],
+  [3,['around','under'],'Before you slide under the trailer, go around the crates.','在从拖车下滑过之前，先绕过木箱。']
+);
+const legs=[[0,1],[1,2],[2,0],[1,3],[3,3],[3,3],[3,1],[3,3],[0,0],[1,1],[2,0],[3,3]];
 const variants = {
   over:[
     ['Hop over the wooden bench.','从木长凳上方轻跳过去。'],
@@ -242,7 +259,7 @@ function shuffled() {
 }
 
 function newTurn(id,visit=0) {
-  return {id,visit,order:shuffled(),assisted:false,solved:false};
+  return {id,visit,order:shuffled(),assisted:false,solved:false,picked:[]};
 }
 
 function unique(list,predicate) {
@@ -256,6 +273,10 @@ function load() {
     if (!saved || !['chase','review'].includes(saved.mode) || !Array.isArray(saved.deck) ||
         !saved.deck.every(validId) || !Number.isInteger(saved.idx) || saved.idx < 0 ||
         saved.idx > (saved.mode === 'chase' ? missions.length : saved.deck.length)) return fresh;
+    if(saved.mode==='chase' && saved.idx===12 && saved.turn?.id===11 && saved.turn.solved) saved.turn=newTurn(12);
+    if(!Array.isArray(saved.turn?.picked)||saved.turn.picked.length>2||!saved.turn.picked.every(validMove)){
+      if (saved.turn) saved.turn.picked=[];
+    }
     const expected = saved.mode === 'chase' ? saved.idx : saved.deck[saved.idx];
     if (!validId(saved.turn?.id) || (validId(expected) && expected !== saved.turn.id) ||
         !Number.isInteger(saved.turn.visit) || saved.turn.visit < 0 || !Array.isArray(saved.turn.order) ||
@@ -281,8 +302,17 @@ function save() {
 
 function taskFor(turn) {
   const [area,move,text,hint] = missions[turn.id];
+  if (Array.isArray(move)) {
+    if(!turn.visit)return {area:legs[turn.id-12][0],move,text,hint,legs:legs[turn.id-12]};
+    const nextArea=(area+1+(turn.visit-1)%3)%areas.length;
+    const group=['the flour sacks','the wooden rack','the counter','the trolley'][nextArea];
+    const cn=['面粉袋','木架','柜台','推车'][nextArea];
+    const verbs={over:'jump over',under:'slide under',around:'go around',behind:'hide behind'};
+    return {area:nextArea,move,legs:[nextArea,(nextArea+1)%areas.length],text:'Before you '+verbs[move[1]]+' the low barrier, '+verbs[move[0]]+' '+group+'.',
+      hint:'先'+moves[move[0]].label+'（'+cn+'），再'+moves[move[1]].label+'（矮护栏）。'};
+  }
   if (!turn.visit) return {area,move,text,hint};
-  const newArea = (area + 1 + (turn.visit-1)%2) % areas.length;
+  const newArea = (area + 1 + (turn.visit-1)%2) % 3;
   const [newText,newHint] = variants[move][newArea];
   return {area:newArea,move,text:newText,hint:newHint};
 }
@@ -333,7 +363,11 @@ function drawObstacle(area) {
   ink('M14 55 L61 33 L217 48 L200 72 L16 73 Z',frame);
   ink('M16 63 L200 62 L217 50 L217 62 L201 78 L16 78 Z',shadow);
   ink('M25 58 L73 42 L198 51 M79 70 L124 69 M145 68 L173 68',null,1.7);
-  if (area===1) {
+  if (area===3) {
+    ink('M37 20 H158 V58 H37 Z','#be8355');
+    ink('M41 25 L151 53 M151 25 L41 53',null,2);
+    ink('M36 118 A10 10 0 1 0 56 118 A10 10 0 1 0 36 118 M170 118 A10 10 0 1 0 190 118 A10 10 0 1 0 170 118','#4d5264');
+  } else if (area===1) {
     ink('M39 52 L54 27 L146 25 L161 48 L143 54 Z','#436e64');
     ink('M55 31 L133 29 L147 42 L69 44 Z','#accfc0');
     ink('M68 38 L129 35 M92 42 L138 39',null,1.4);
@@ -447,6 +481,7 @@ function updateHeader() {
   ui.effects.setAttribute('aria-pressed',state.effects);
   ui['album-count'].textContent=state.collected.length+'/4';
   ui['album-open'].disabled=busy;
+  const jump=document.getElementById('extra-start');jump.disabled=busy;jump.textContent=state.mode==='chase'&&state.idx>=12?'返回单步追逐':'玩双步追逐';
 }
 
 function maxTurns() {return state.mode==='chase'?missions.length:state.deck.length;}
@@ -461,16 +496,28 @@ function placeSolvedScene(final) {
 
 function renderChoices() {
   const current = state.turn;
+  const q=taskFor(current), sequence=Array.isArray(q.move);
+  const run=document.getElementById('route-test'), undo=document.getElementById('route-undo');
+  document.getElementById('route-plan').hidden=!sequence;
+  document.getElementById('route-steps').textContent=sequence ?
+    [0,1].map(i=>(i+1)+'. '+(moves[current.picked[i]]?.label??'待安排')).join('   →   ') : '';
+  run.disabled=busy||current.solved||current.picked.length!==2;
+  undo.disabled=busy||current.solved||!current.picked.length;
   ui.routes.replaceChildren(...current.order.map(move=>{
     const button=document.createElement('button');
     button.type='button';
     button.className='route';
     button.dataset.route=move;
-    button.disabled=busy||current.solved;
-    button.classList.toggle('correct',current.solved&&taskFor(current).move===move);
+    button.disabled=busy||current.solved||(sequence&&current.picked.length===2);
+    button.classList.toggle('correct',current.solved&&(sequence?q.move.includes(move):q.move===move));
     button.classList.toggle('wrong',wrongChoice===move&&!current.solved);
     button.append(makeIcon(move),document.createTextNode(moves[move].label));
-    button.addEventListener('click',()=>{void attempt(move);});
+    button.addEventListener('click',()=>{
+      if(sequence) {
+        current.picked.push(move);wrongChoice='';save();renderChoices();
+        feedback('已安排 '+current.picked.length+' 步。核对英文，再出发。');
+      } else void attempt(move);
+    });
     return button;
   }));
   ui.next.hidden=!current.solved||busy;
@@ -520,14 +567,18 @@ function render() {
   ui.prompt.lang='en';ui.prompt.textContent=question.text;
   if (current.solved) placeSolvedScene(state.mode==='chase'&&!validId(nextId()));
   renderChoices();
-  feedback(current.solved?'路线选对了！':'先读英文，再帮小鼬选路线。',current.solved);
+  feedback(current.solved?'路线选对了！':Array.isArray(question.move)?'先排两步，再让小鼬跑一遍。':'先读英文，再帮小鼬选路线。',current.solved);
 }
 
 async function attempt(move) {
   if (busy||state.turn.solved||atEnd()) return;
-  const current=state.turn, question=taskFor(current), ok=question.move===move;
+  const current=state.turn, question=taskFor(current);
+  const choices=Array.isArray(question.move)?current.picked:[move];
+  const expected=Array.isArray(question.move)?question.move:[question.move];
+  const failure=expected.findIndex((wanted,i)=>wanted!==choices[i]);
+  const ok=choices.length===expected.length&&failure===-1;
   const final=state.mode==='chase'&&!validId(nextId());
-  busy=true;wrongChoice=ok?'':move;
+  busy=true;wrongChoice=ok?'':choices[failure];
   stopVoice();
   if (ok) {
     current.solved=true;
@@ -537,13 +588,21 @@ async function attempt(move) {
     } else {
       state.pending=state.pending.filter(id=>id!==current.id);
       if (!state.mastered.includes(current.id)) state.mastered.push(current.id);
-      if (!state.collected.includes(question.move)) state.collected.push(question.move);
+      for(const step of expected)if(!state.collected.includes(step))state.collected.push(step);
     }
-  } else current.assisted=true;
+  } else {current.assisted=true;if(!state.pending.includes(current.id))state.pending.push(current.id);}
   save();renderChoices();
   feedback(ok?'路线选对了，小鼬追上去啦！':'小鼬试了这条路，先退回来。',true);
   sound(ok);
-  await chase(move,ok,final);
+  for(let i=0;i<choices.length&&(ok||i<=failure);i++){
+    if(question.legs){
+      const area=question.legs[i];
+      ui.stage.dataset.area=area;
+      ui['stage-label'].textContent='第 '+(i+1)+' 步 · '+areas[area];
+      drawObstacle(area);
+    }
+    await chase(choices[i],ok||i<failure,final&&i===choices.length-1);
+  }
   clearMotion();
   busy=false;
   if (ok) placeSolvedScene(final);
@@ -551,6 +610,10 @@ async function attempt(move) {
   if (ok) {
     feedback(current.assisted?'路线选对了。稍后会换个障碍再练一次。':(final?'追到面包篮了！':'路线选对了，独立完成！'),true);
     ui.next.focus({preventScroll:true});
+  } else if(expected.length>1) {
+    ui.stage.dataset.area=question.area;drawObstacle(question.area);ui['stage-label'].textContent=areas[question.area];
+    feedback('第 '+(failure+1)+' 步的顺序或路线不对。再读 before、after 或 then，撤回后重新排。',true);
+    document.getElementById('route-undo').focus({preventScroll:true});
   } else {
     const words = question.text.match(new RegExp('\\b'+moves[question.move].word+'\\b','i'));
     feedback('你选了「'+moves[move].label+'」。再看看英文里的 '+(words?words[0]:moves[question.move].word)+'，试试另一条路。',true);
@@ -558,6 +621,11 @@ async function attempt(move) {
   }
 }
 
+document.getElementById('route-test').addEventListener('click',()=>void attempt());
+document.getElementById('route-undo').addEventListener('click',()=>{
+  if(busy||state.turn.solved||!state.turn.picked.length)return;
+  state.turn.picked.pop();wrongChoice='';save();renderChoices();feedback('已撤回最后一步。');
+});
 function stepForward() {
   if (busy||!state.turn.solved||atEnd()) return;
   const id=nextId();
@@ -622,6 +690,15 @@ ui.review.addEventListener('click',()=>restart('review'));
 ui['album-open'].addEventListener('click',showAlbum);
 ui['album-close'].addEventListener('click',()=>ui.album.close());
 ui.album.addEventListener('close',stopVoice);
+
+const extraStart=document.getElementById('extra-start');
+extraStart.addEventListener('click',()=>{
+  if(busy)return;
+  const target=state.mode==='chase'&&state.idx>= 12?0:12;
+  state.mode='chase';state.deck=[];state.idx=target;state.turn=newTurn(target);
+  wrongChoice='';hintVisible=false;stopVoice();
+  save();render();
+});
 render();
 </script>
 </body>

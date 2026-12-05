@@ -1,11 +1,12 @@
-import { main, review } from "./words.js";
+import { main, review } from "./words.js?v=2";
 
 const stages = [
   { title: "短词数拍", mode: "count" },
   { title: "长词数拍", mode: "count" },
   { title: "两拍找重音", mode: "accent" },
   { title: "三拍找重音", mode: "accent" },
-  { title: "鼓队合奏", mode: "both" }
+  { title: "鼓队合奏", mode: "both" },
+  { title:"盲听指挥", mode:"both" }
 ];
 const ui = Object.fromEntries([
   "sections","effect","album","score","scene-score","badger","track","round","paper-title","hear","word","meaning","guide",
@@ -19,8 +20,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 let status = "";
 let statusKind = "";
 let audio;
-let voice;
-let pendingVoice;
+const voiceBuffers=new Map();
 let sounds = [];
 let timers = [];
 let sequence = 0;
@@ -38,7 +38,10 @@ function roundFor(id, alternate = null) {
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(key));
-    if (saved?.version === 1 && saved.rounds?.length === stages.length) return saved;
+    if(saved?.version===1&&(saved.rounds?.length===5||saved.rounds?.length===stages.length)) {
+      if(saved.rounds.length<stages.length)saved.rounds.push(roundFor(60));
+      return saved;
+    }
   } catch {}
   return {
     version: 1, active: 0, rounds: stages.map((_, index) => roundFor(index * size)),
@@ -114,8 +117,14 @@ function render() {
   }));
   ui.round.textContent = game.review ? "换词回练" : `第 ${round.id % size + 1} 词 · 共 ${size} 词`;
   ui["paper-title"].textContent = stage.title;
-  ui.word.textContent = item.word;
-  ui.meaning.textContent = item.zh;
+  const blind=round.id>=60&&!round.hint&&!round.done;
+  ui.word.textContent = blind ? "先听再敲" : item.word;
+  ui.meaning.textContent = blind ? "核对后显示单词和含义" : item.zh;
+  if(blind)ui.word.removeAttribute("lang");
+  else ui.word.lang="en";
+  const undo=document.getElementById("undo-beat");
+  undo.hidden=stage.mode==="accent";
+  undo.disabled=round.done||!round.taps.length;
   ui.guide.textContent = stage.mode === "count" ? "听到几个音节，就敲几下。" :
     stage.mode === "accent" ? "拍数已经摆好。点一格，把听起来最重的那拍标出来。" :
       "敲出单词的拍数，再点一格标重音。也可以直接「加重一拍」。";
@@ -259,17 +268,15 @@ function playRhythm() {
     }).catch(() => { if (start === sequence) indicate(); });
   } catch { indicate(); }
 }
-function getVoice(ctx) {
-  if (voice) return Promise.resolve(voice);
-  pendingVoice ??= fetch("assets/words.mp3")
-    .then(r => {
-      if (!r.ok) throw new Error("Audio unavailable");
+function getVoice(ctx,track) {
+  if(!voiceBuffers.has(track)) {
+    const p=fetch("assets/"+track+".mp3").then(r=>{
+      if(!r.ok)throw new Error("Audio unavailable");
       return r.arrayBuffer();
-    })
-    .then(bytes => ctx.decodeAudioData(bytes))
-    .then(buffer => { voice = buffer; return buffer; })
-    .catch(error => { pendingVoice = null; throw error; });
-  return pendingVoice;
+    }).then(bytes=>ctx.decodeAudioData(bytes)).catch(error=>{voiceBuffers.delete(track);throw error;});
+    voiceBuffers.set(track,p);
+  }
+  return voiceBuffers.get(track);
 }
 function deviceVoice(item, failure) {
   if (!("speechSynthesis" in window)) { failure(); return; }
@@ -285,7 +292,7 @@ async function hear(item) {
   const failure = () => announce("这次没能播放发音，请再点一次「听单词」。", "error");
   try {
     const { audio, ready } = context();
-    const [, buffer] = await Promise.all([ready, getVoice(audio)]);
+    const [, buffer] = await Promise.all([ready, getVoice(audio,item.audio??"words")]);
     if (run !== sequence) return;
     const source = audio.createBufferSource();
     source.buffer = buffer;
@@ -343,7 +350,8 @@ function beginReview() {
   const returnTo = game.review?.returnTo ?? game.active;
   game.active = Math.floor(id / size);
   const mark = game.due[id];
-  const alternate = (id + mark.attempts++) % review[game.active].length;
+  const alternate = game.active===5 ? (id%size+mark.attempts++)%review[game.active].length :
+    (id + mark.attempts++) % review[game.active].length;
   game.review = { returnTo, round: roundFor(id, alternate) };
   resetView();
 }
@@ -400,6 +408,11 @@ ui.hint.addEventListener("click", () => {
   save();
   render();
 });
+document.getElementById("undo-beat").onclick=()=>{
+  const round=current();
+  if(round.done||stages[game.active].mode==="accent"||!round.taps.length)return;
+  stopAudio();round.taps.pop();announce("已撤去最后一拍。");save();render();
+};
 ui.check.addEventListener("click", check);
 ui.review.addEventListener("click", () => game.review ? exitReview() : beginReview());
 ui.effect.addEventListener("click", () => { game.effects = !game.effects; stopAudio(); save(); render(); });

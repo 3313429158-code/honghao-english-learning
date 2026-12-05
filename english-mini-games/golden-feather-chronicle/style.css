@@ -23,7 +23,7 @@ h1 { font: 830 clamp(1.8rem,3.28vw,2.66rem)/1.13 "STSong","Songti SC","Noto Seri
 .top-actions button { min-height: 44px; padding: 0 11px; border: 1px solid #a58455; border-radius: 6px; background: #382720; color: #f6ddb0; font-size: .84rem; font-weight: 740; white-space: nowrap; }
 .top-actions button:hover { background: #544031; }
 #count { color: #ffd892; margin-inline-start: 3px; }
-.sections { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 8px; margin-bottom: 11px; }
+.sections { display: grid; grid-template-columns: repeat(8,minmax(0,1fr)); gap: 8px; margin-bottom: 11px; }
 .tab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px; min-height: 45px; padding: 4px 12px; border: 1px solid #967446; border-radius: 6px; color: #f5deae; background: #39281f; font-size: .91rem; font-weight: 770; }
 .tab[aria-pressed="true"] { background: #326052; color: #fff1cc; border-color: #c6ad73; }
 .tab:hover:not([aria-pressed="true"]) { background: #52392a; }
@@ -119,3 +119,5 @@ dialog::backdrop { background: #1b100cd1; }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+.time-evidence{margin:9px 0;padding:10px;border-radius:10px;background:#fff4d7;color:#6c431d}.time-evidence [id=evidence-picks]{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}.time-evidence button{min-height:42px;border:1px solid #b6894a;border-radius:8px;background:#fff9e9;color:#4f2f20;font:inherit;padding:6px 11px}.time-evidence button[aria-pressed=true]{background:#f3d887;border-color:#7d5428}

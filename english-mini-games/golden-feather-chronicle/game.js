@@ -1,4 +1,4 @@
-import { sections, ornaments, lesson, sentence, sectionFor, questionCount } from "./lessons.js?v=2";
+import { sections, ornaments, lesson, sentence, sectionFor, questionCount } from "./lessons.js?v=3";
 
 const ui = Object.fromEntries([
   "sound", "album", "count", "sections", "chapter-count", "feathers", "progress", "vignette", "sentence",
@@ -41,7 +41,10 @@ function migrate(saved) {
 function load() {
   try {
     const saved = JSON.parse(localStorage.getItem(storeKey) ?? localStorage.getItem(legacyKey));
-    if (saved?.version === 2 && saved.rounds?.length === sections.length) return saved;
+    if(saved?.version===2&&(saved.rounds?.length===7||saved.rounds?.length===sections.length)){
+      if(saved.rounds.length<sections.length)saved.rounds.push(continuedRound(sections.at(-1),saved.album));
+      return saved;
+    }
     if (saved?.version === 1 && saved.rounds?.length === 3) return migrate(saved);
   } catch {}
   return {
@@ -135,6 +138,7 @@ function render() {
     (remaining ? "继续回练" : "返回章节") : position < ids.length - 1 ? "下一句" : game.active < sections.length - 1 ? "去下一章" : "重玩本章";
   renderFeathers(ids, position);
   renderSentence(r, q);
+  renderEvidence(r,q);
   renderChoice(r, q);
   if (focus) document.querySelector(`[data-focus-id="${focus}"]`)?.focus({ preventScroll: true });
   feedback();
@@ -163,6 +167,25 @@ function renderSentence(r, q) {
   });
   ui.sentence.replaceChildren(...items);
 }
+function renderEvidence(r,q) {
+  const panel=document.getElementById("evidence-panel");
+  panel.hidden=!q.evidence;
+  if(!q.evidence)return;
+  const picks=document.getElementById("evidence-picks");
+  picks.replaceChildren(...q.evidence.map(text=>{
+    const control=button("",text);
+    control.lang="en";
+    control.disabled=r.solved||r.evidence;
+    control.setAttribute("aria-pressed",String(Boolean(r.evidence)&&text===q.time));
+    control.onclick=()=>{
+      if(text===q.time){r.evidence=true;announce("线索找对了。根据时间和主语，把句子补完整。","success");}
+      else {r.mistakes++;flag(r);announce("这部分描述人物或动作。再找一找表示时间的短语。","error");}
+      save();render();
+      if(r.evidence)ui.choices.querySelector("button:not(:disabled)")?.focus({preventScroll:true});
+    };
+    return control;
+  }));
+}
 function renderChoice(r, q) {
   ui.choices.replaceChildren(...q.choices.map((options, index) => {
     const row = element("div", "choice-row");
@@ -175,7 +198,7 @@ function renderChoice(r, q) {
       control.lang = "en";
       control.dataset.focusId = `choice-${index}-${option}`;
       control.setAttribute("aria-pressed", String(r.picked[index] === choice));
-      control.disabled = r.solved;
+      control.disabled = r.solved||Boolean(q.evidence&&!r.evidence);
       control.addEventListener("click", () => {
         r.picked[index] = r.picked[index] === choice ? "" : choice;
         r.wrong = null;
@@ -252,6 +275,7 @@ function submit() {
     next();
     return;
   }
+  if(scene().evidence&&!r.evidence){announce("先点出句子里的时间线索。","error");return;}
   const empty = r.picked.findIndex(choice => !choice);
   if (empty >= 0) {
     announce(`第 ${empty + 1} 空还没选词。`, "error");

@@ -5,7 +5,8 @@ export const sections = [
   { title: "过去时否定", ids: [6, 7, 30, 31, 32, 33, 34, 35] },
   { title: "Do / Does 问句", ids: [8, 9, 36, 37, 38, 39, 40, 41] },
   { title: "Did 问句", ids: [10, 11, 42, 43, 44, 45, 46, 47] },
-  { title: "综合挑战", ids: [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] }
+  { title: "综合挑战", ids: [48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59] },
+  { title:"时间侦探", ids:[60,61,62,63,64,65,66,67,68,69,70,71] }
 ];
 export const questionCount = sections.reduce((sum, section) => sum + section.ids.length, 0);
 export const sectionFor = id => sections.findIndex(section => section.ids.includes(id));
@@ -170,6 +171,20 @@ const reviews = [
   ["ask", "yesterday morning", "Amy and Max", "leave", "their bags at the gate", "昨天早上，艾米和马克斯把书包留在门边了吗？", 8]
 ];
 
+extra.push(
+  ["say","Every Friday","the keeper","pack","lunch for the hikers","每周五，守卷人为徒步者准备午餐。",1],
+  ["say","Yesterday","Amy","write","a note to the gardener","昨天，艾米给园丁写了一张便条。",4],
+  ["say","On Sundays","the twins","go","to the bird garden","每周日，双胞胎都去鸟园。",7],
+  ["say","Last weekend","the children","make","paper lanterns","上周末，孩子们做了纸灯笼。",2],
+  ["no","Every night","Max","leave","the gate open","每天晚上，马克斯都不会让门开着。",6],
+  ["no","Yesterday afternoon","the keeper","take","a basket to the market","昨天下午，守卷人没带篮子去市场。",3],
+  ["no","On Mondays","the young birds","fly","over the river","每周一，小鸟们都不会飞过河。",4],
+  ["no","Last Sunday","the children","ride","their bikes to the lake","上周日，孩子们没骑车去湖边。",8],
+  ["ask","every morning","Amy","feed","the birds","艾米每天早晨都喂鸟吗？",5],
+  ["ask","on Saturdays","the keepers","open","the west gate","守卷人每周六都打开西门吗？",8],
+  ["ask","last night","Max","hear","the night bell","马克斯昨晚听见夜钟了吗？",6],
+  ["ask","yesterday","Amy and Max","see","the silver boat","昨天艾米和马克斯看见银色小船了吗？",1]
+);
 const pluralSubjects = new Set(["the twins", "the young birds", "the birds", "the keepers", "the children", "Amy and Max"]);
 const pastTime = /^(last|yesterday)\b|\bago$/i;
 const shuffled = (words, seed) => {
@@ -223,7 +238,8 @@ export function lesson(id, variant = 0) {
   }
   return {
     id, parts, keys, choices: choices.map((options, index) => shuffled(options, 121 + 31 * id + 47 * index + variant * 539)),
-    meaning, motif, rules, time, subject, action
+    meaning, motif, rules, time, subject, action,
+    evidence:id>=60?shuffled([time,subject,object],id*77+variant*313):null
   };
 }
 export function sentence(question, answers) {

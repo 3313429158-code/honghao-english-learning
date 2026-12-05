@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f0e5ce">
-  <meta name="description" content="听读英文订单，装水果、分野餐篮和茶点篮，再按顾客的新要求改单。">
+  <meta name="description" content="浮世绘动画 · 英语订单 · 四章 16 单。练数量、双篮分装和临时改单，还要读 from ... to ...，把已有的水果从一篮挪到另一篮。">
   <title>秋日果摊 · Autumn Fruit Stall</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="game.js"></script>
+  <link rel="stylesheet" href="style.css?v=11-20">
+  <script type="module" src="game.js?v=11-20"></script>
 </head>
 <body>
 <main class="shell">
@@ -49,7 +49,7 @@
     <section class="fruit-panel" aria-labelledby="fruits-title">
       <header class="fruit-head">
         <div><h2 id="fruits-title">选水果</h2><p id="destination"></p></div>
-        <div class="mode" id="mode" role="group" aria-label="水果操作">
+        <div class="mode" id="mode" role="group" aria-label="水果操作"><button type="button" data-mode="transfer" hidden>篮间挪动</button>
           <button type="button" data-mode="add" aria-pressed="true">装入</button>
           <button type="button" data-mode="remove" aria-pressed="false">取出</button>
         </div>

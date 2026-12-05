@@ -4,7 +4,7 @@ export const fruits = [
   { en: "persimmon", plural: "persimmons", zh: "柿子", article: "a" },
   { en: "plum", plural: "plums", zh: "李子", article: "a" }
 ];
-export const chapters = ["按数装篮", "双篮分装", "顾客改单"];
+export const chapters = ["按数装篮", "双篮分装", "顾客改单", "双篮调货"];
 export const basketNames = ["水果篮", "野餐篮", "茶点篮"];
 const numbers = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight"];
 const orders = [
@@ -12,6 +12,14 @@ const orders = [
   [[1, 2, 0, 0], [0, 0, 0, 2]], [[0, 0, 2, 1], [2, 0, 0, 0]],
   [[0, 1, 0, 2], [1, 0, 1, 0]], [[2, 0, 0, 1], [0, 1, 2, 0]],
   [[0, 1, 0, 2]], [[2, 1, 0, 0]], [[1, 0, 2, 0]], [[0, 3, 0, 2]]
+];
+orders.push(
+  [[2,1,0,0],[0,0,1,1]], [[0,2,0,1],[1,0,2,0]],
+  [[1,0,2,0],[0,2,0,1]], [[2,0,0,1],[0,1,1,0]]
+);
+const moves = [
+  [[0,1,0,1]], [[1,0,2,1],[0,1,1,1]],
+  [[0,1,2,2],[1,0,1,1]], [[1,0,1,1],[0,1,0,1]]
 ];
 export const capacity = 8;
 export const zero = () => Array(fruits.length).fill(0);
@@ -75,6 +83,18 @@ function change(id, rotate, start) {
   return { want: [final], en, zh, words };
 }
 
+function transferOrder(id,shift,start) {
+  const want=start.map(basket=>[...basket]);
+  const basketEn=["picnic basket","tea basket"], basketZh=["野餐篮","茶点篮"];
+  const steps=moves[id-12].map(([from,to,key,count])=>{
+    const fruit=(key+shift)%fruits.length;
+    want[from][fruit]-=count; want[to][fruit]+=count;
+    return [`Move ${phrase(fruit,count)} from the ${basketEn[from]} to the ${basketEn[to]}.`,
+      `从${basketZh[from]}挪 ${count} 个${fruits[fruit].zh}到${basketZh[to]}。`];
+  });
+  return {want,en:steps.map(row=>row[0]).join(" "),zh:steps.map(row=>row[1]).join(" "),
+    words:[["from ... to ...","从一个篮子挪到另一个篮子"]]};
+}
 export function order(id, variant = 0) {
   const shift = variant ? 1 + (variant - 1) % 3 : 0;
   const swap = Boolean(variant && id >= 4 && id < 8 && variant % 2);
@@ -95,5 +115,5 @@ export function order(id, variant = 0) {
   }
   const first = { want, en, zh, words: want.length === 2 ?
     [["picnic basket", "野餐篮"], ["tea basket", "茶点篮"]] : [] };
-  return { first, next: id >= 8 ? change(id, shift, want[0]) : null, basketIds };
+  return { first, next: id>=12 ? transferOrder(id,shift,want) : id>=8 ? change(id,shift,want[0]) : null, basketIds };
 }

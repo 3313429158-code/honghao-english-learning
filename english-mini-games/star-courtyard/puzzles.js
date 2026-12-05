@@ -10,10 +10,10 @@ export const motifs = [
   { en: "fountain", zh: "喷泉" }
 ];
 
-export const chapters = ["一排花砖", "四格庭院", "星庭拼图"];
+export const chapters = ["一排花砖", "四格庭院", "星庭拼图", "月门辨纹"];
 export const patternNames = [
   "初开的玫瑰", "蓝鸟掠过", "月下花带", "晚风铃", "花砖小庭", "对影窗",
-  "灯火水榭", "静谧长廊", "夜色花园", "池畔星语", "星图回廊", "星庭百花"
+  "灯火水榭", "静谧长廊", "夜色花园", "池畔星语", "星图回廊", "星庭百花", "镜湖月门", "六窗花廊", "喷泉夜色", "花庭灯影"
 ];
 
 const layouts = [
@@ -31,6 +31,12 @@ const layouts = [
   { rows: 2, cols: 3, fixed: 0, rules: [["level", 3, 0], ["side", 1, 0], ["side", 2, 1], ["between", 4, 3, 5], ["level", 5, 2]], colors: [2, 7, 5, 6, 0, 4] }
 ];
 
+layouts.push(
+  { rows:2,cols:3,fixed:1,colors:[2,3,6,7,0,5],rules:[["side",0,1],["side",2,1],["diag",3,1],["level",4,1],["side",5,4]],spares:2 },
+  { rows:2,cols:3,fixed:4,colors:[6,4,1,3,5,0],rules:[["level",1,4],["diag",0,4],["side",2,1],["side",3,4],["side",5,4]],spares:2 },
+  { rows:2,cols:3,colors:[0,7,2,6,5,8],rules:[["at",5],["side",4,5],["side",3,4],["diag",1,5],["level",2,5],["between",1,0,2],["side",0,1]],spares:2 },
+  { rows:2,cols:3,fixed:2,colors:[4,2,5,8,6,3],rules:[["diag",4,2],["side",3,4],["side",5,4],["between",1,0,2],["side",0,1]],spares:2 }
+);
 const row = (position, cols) => Math.floor(position / cols);
 const col = (position, cols) => position % cols;
 const name = (id, lang) => motifs[id][lang];
@@ -75,6 +81,17 @@ function clue(type, positions, solution, rows, cols) {
         col(x, cols) > Math.min(col(y, cols), col(z, cols)) && col(x, cols) < Math.max(col(y, cols), col(z, cols));
     }
   };
+  if (type === "diag") {
+    const dx=col(a,cols)-col(b,cols), dy=row(a,cols)-row(b,cols);
+    return {
+      en:head + `diagonally ${dy<0?"above":"below"} and to the ${dx<0?"left":"right"} of the ${name(anchor,"en")}.`,
+      zh:`${subject}在${name(anchor,"zh")}的斜${dx<0?"左":"右"}${dy<0?"上":"下"}方。`,
+      test: board => {
+        const x=where(board), y=board.indexOf(anchor);
+        return x>=0&&y>=0&&row(x,cols)-row(y,cols)===dy&&col(x,cols)-col(y,cols)===dx;
+      }
+    };
+  }
   if (type === "side") {
     const difference = col(a, cols) - col(b, cols);
     const near = Math.abs(difference) === 1;
@@ -112,7 +129,7 @@ function mix(values, seed) {
 }
 
 export function puzzle(id, variant = 0) {
-  const { rows, cols, rules, colors, fixed } = layouts[id];
+  const { rows, cols, rules, colors, fixed, spares = 0 } = layouts[id];
   const flip = index => {
     if (!variant) return index;
     const y = row(index, cols), x = col(index, cols);
@@ -124,7 +141,8 @@ export function puzzle(id, variant = 0) {
   const offset = variant ? 1 + ((variant - 1) % (motifs.length - 1)) : 0;
   colors.forEach((color, index) => { solution[flip(index)] = (color + offset) % motifs.length; });
   const locked = Number.isInteger(fixed) ? flip(fixed) : null;
-  const tray = mix(solution.filter((_, index) => index !== locked), 197 + id * 29 + variant * 3457);
+  const extra=motifs.map((_,index)=>index).filter(index=>!solution.includes(index)).slice(0,spares);
+  const tray = mix([...solution.filter((_,index)=>index!==locked),...extra],197+id*29+variant*3457);
   return {
     id, rows, cols, locked, solution, tray,
     board: solution.map((color, index) => index === locked ? color : null),

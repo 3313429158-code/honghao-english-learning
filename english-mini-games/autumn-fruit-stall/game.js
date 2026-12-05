@@ -1,4 +1,4 @@
-import { fruits, chapters, basketNames, capacity, zero, order, compare, zhList } from "./orders.js";
+import { fruits, chapters, basketNames, capacity, zero, order, compare, zhList } from "./orders.js?v=2";
 
 const ui = Object.fromEntries([
   "sound", "book", "total", "chapters", "stage-label", "baskets", "round", "original", "request", "translation",
@@ -25,10 +25,13 @@ function fresh(id, variant = 0) {
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(key));
-    if (data?.version === 1 && data.rounds?.length === 3) return data;
+    if(data?.version===1&&(data.rounds?.length===3||data.rounds?.length===chapters.length)) {
+      if(data.rounds.length<chapters.length)data.rounds.push(fresh(12));
+      return data;
+    }
   } catch {}
   return {
-    version: 1, active: 0, rounds: [fresh(0), fresh(4), fresh(8)],
+    version: 1, active: 0, rounds: chapters.map((_,i)=>fresh(i*4)),
     archive: {}, due: {}, serial: 0, practice: null, sound: true
   };
 }
@@ -80,7 +83,7 @@ chapters.forEach((title, i) => {
 function showStatus() {
   const r = current();
   const p = model();
-  const next = r.solved ? "订单已完成，可以继续下一张。"
+  const next = mode==="transfer"&&!r.solved?"点篮里的水果，直接挪到另一个篮子。":r.solved ? "订单已完成，可以继续下一张。"
     : mode === "remove" ? "点下方对应的水果，就能从当前篮里取出一个。"
       : p.basketIds.length > 1 ? "先选篮子，再点要放进去的水果。点篮里的水果可以取出。"
         : "读订单，点水果装篮。点篮里的水果可以取出。";
@@ -96,6 +99,8 @@ function render() {
   const r = current();
   const p = model();
   const ask = r.phase ? p.next : p.first;
+  if(r.id>=12&&r.phase===1)mode="transfer";
+  else if(mode==="transfer")mode="add";
   const focus = document.activeElement?.dataset.restore;
   tabs.forEach(({ control, count }, i) => {
     control.setAttribute("aria-pressed", String(game.active === i));
@@ -117,12 +122,13 @@ function render() {
   ui.undo.disabled = r.solved || !r.history.length;
   ui.submit.textContent = !r.solved ? (r.phase ? "确认改单" : "交付订单") :
     game.practice ? (Object.keys(game.due).length ? "继续回练" : "返回果摊")
-      : r.id % 4 < 3 ? "下一张订单" : game.active < 2 ? "去下一章" : "重玩本章";
+      : r.id % 4 < 3 ? "下一张订单" : game.active < chapters.length-1 ? "去下一章" : "重玩本章";
   const due = Object.keys(game.due).length;
   ui.review.hidden = !game.practice && !due;
   ui.review.textContent = game.practice ? "退出回练" : `待回练（${due}）`;
   ui.mode.querySelectorAll("button").forEach(control => {
-    control.disabled = r.solved;
+    control.hidden=control.dataset.mode==="transfer"&&!(r.id>=12&&r.phase===1);
+    control.disabled = r.solved||(r.id>=12&&r.phase===1&&control.dataset.mode!=="transfer");
     control.setAttribute("aria-pressed", String(control.dataset.mode === mode));
   });
   renderBaskets(p, r);
@@ -145,9 +151,9 @@ function renderBaskets(p, r) {
       face.style.setProperty("--y", spots[position][1] + "%");
       face.disabled = r.solved;
       face.dataset.restore = `packed-${i}-${position}`;
-      face.setAttribute("aria-label", `从${basketNames[id]}取出${fruits[fruit].zh}`);
+      face.setAttribute("aria-label", mode==="transfer"?`挪走${basketNames[id]}的${fruits[fruit].zh}`:`从${basketNames[id]}取出${fruits[fruit].zh}`);
       face.append(tile(fruit));
-      face.addEventListener("click", () => removeFruit(i, position));
+      face.addEventListener("click",()=>mode==="transfer"?transferFruit(i,position):removeFruit(i,position));
       contents.append(face);
     });
     art.append(tile(4), contents);
@@ -172,7 +178,7 @@ function renderFruit(r) {
     const control = button("fruit");
     control.setAttribute("aria-label", (mode === "add" ? "装入" : "取出") + fruit.zh);
     control.dataset.restore = "fruit-" + id;
-    control.disabled = r.solved;
+    control.disabled = r.solved||mode==="transfer";
     control.append(tile(id), element("span", "", fruit.zh));
     control.addEventListener("click", () => {
       const index = r.selected;
@@ -186,6 +192,16 @@ function renderFruit(r) {
     });
     return control;
   }));
+}
+function transferFruit(source,position) {
+  const r=current(),target=1-source;
+  if(r.solved||r.id<12||r.phase!==1||r.packed[target].length>=capacity)return;
+  remember();
+  const [fruit]=r.packed[source].splice(position,1);
+  r.packed[target].push(fruit);
+  r.selected=target;landing={basket:target,position:r.packed[target].length-1};
+  announce(`已把 1 个${fruits[fruit].zh}挪到另一个篮子。`);
+  save();render();
 }
 function remember() {
   const r = current();
@@ -305,7 +321,7 @@ function submit() {
     r.phase = 1;
     r.hint = false;
     r.history = [];
-    mode = "add";
+    mode = r.id>=12?"transfer":"add";
     stopSpeech();
     announce("顾客刚改了订单。从已经装好的篮子上调整。");
   } else {
@@ -357,8 +373,8 @@ function nextRound() {
     return;
   }
   if (r.id % 4 < 3) game.rounds[game.active] = fresh(r.id + 1);
-  else if (game.active < 2) game.active++;
-  else game.rounds[game.active] = fresh(8);
+  else if (game.active < chapters.length-1) game.active++;
+  else game.rounds[game.active] = fresh(game.active*4);
   resetView();
 }
 
@@ -409,7 +425,7 @@ function showBook() {
       ...reading(p.next ? p.first.en + " " + p.next.en : p.first.en, "重听订单"));
     return card;
   });
-  openDialog("秋日订单簿", ids.length ? `已收藏 ${ids.length} / 12 张。可以回看篮子里的水果，重听订单。` :
+  openDialog("秋日订单簿", ids.length ? `已收藏 ${ids.length} / ${chapters.length*4} 张。可以回看篮子里的水果，重听订单。` :
     "独立或借助提示完成订单后，都能在这里回看。", cards);
   render();
 }

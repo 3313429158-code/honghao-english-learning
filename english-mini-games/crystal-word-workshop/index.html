@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#e8e5fb">
-<meta name="description" content="读英文句子，判断括号词需要的形式，再拼写成词形水晶。五章60关，另配60道换词回练。">
+<meta name="description" content="粉彩宝石幻想 · 英语词形 · 六章 72 关和 72 道换词回练。前缀侦探读语境判肯定或否定，再用字母盘拼 un-、im-、in-、ir-、il- 词。">
 <title>水晶词形工坊 · 英语词形闯关</title>
 <style>
 :root{--ink:#30294a;--muted:#59536c;--lav:#eae6fa;--paper:#fffaf2;--purple:#624981;--deep:#473160;--teal:#295951;--line:#c4b4d3;--mint:#d2e8da;--pink:#edd5e4;--gold:#e7bd77;background:#efebf9;color:var(--ink);font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
@@ -124,6 +124,7 @@ dialog::backdrop{background:#302941ae}
 }
 @media(prefers-reduced-motion:reduce){.stage.crafted canvas,.stage.crafted .crystal-slot::before{animation:none}}
 </style>
+<style>.letter-board{margin:8px 0;border:1px solid #b8c0ef;background:#eff1ff;color:#413666;padding:9px;border-radius:11px}.letter-board[hidden]{display:none}#letter-buttons{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}#letter-buttons button{min-width:42px;min-height:42px;font-size:1.12rem;font-weight:700}#letter-buttons button:disabled{opacity:.42}</style>
 </head>
 <body>
 <header><div class="shell nav"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span>海崖水晶温室</div><div><button class="btn" id="sound" type="button" aria-pressed="true">音效开</button> <button class="btn" id="album-open" type="button">晶石册 <span id="album-count">0/60</span></button></div></div></header>
@@ -156,7 +157,7 @@ dialog::backdrop{background:#302941ae}
         <div class="form-area"><div class="kinds" id="kinds" role="group" aria-label="选择词形"></div></div>
         <label class="input-label" for="answer">写出完整答案</label>
         <div class="input-row"><input id="answer" class="answer" type="text" lang="en" placeholder="在这里填词" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" enterkeyhint="done"><button class="btn" id="use-root" type="button">填入原词</button></div>
-        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <section id="letter-board" class="letter-board" hidden><strong>字母盘</strong><div id="letter-buttons"></div><button class="btn" id="letter-back" type="button">退一字母</button> <button class="btn" id="letter-clear" type="button">清空拼写</button></section><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
         <div class="submit"><button class="btn primary" id="forge-submit" type="submit">检验并成晶</button></div>
       </form>
       <div id="finish" hidden>
@@ -196,7 +197,9 @@ const forms={
   comparative:['比较级','comparative'],
   superlative:['最高级','superlative'],
   noun:['名词','noun'],
-  verb:['动词','verb']
+  verb:['动词','verb'],
+  affirmative:['肯定形容词','positive meaning'],
+  opposite:['否定形容词','opposite meaning']
 };
 
 // Each pair uses a new sentence and a new base word in review.
@@ -289,6 +292,24 @@ const units=[
 ];
 
 
+units.push({
+  name:'前缀侦探',detail:'看语境判断意思相反，拼出 un-、in-、im-、ir-、il- 开头的词',gem:'暮蓝晶',
+  options:['affirmative','opposite'],
+  pairs:[
+    ['opposite',['happy','Leo was | when he lost his favourite cap.','unhappy','帽子丢了，心情不愉快。happy 前面加 un-。'],['fair','It is | to give one team a head start.','unfair','某队提前出发不公平。fair 前面加 un-。']],
+    ['affirmative',['safe','The path is dry, clear and | to walk on.','safe','小路干燥且没有障碍，安全。'],['usual','The train arrived at its | time, just as it does every day.','usual','每天都在这个时刻到，是一贯的时间。']],
+    ['opposite',['possible','With no boat, it was | for us to reach the island that day.','impossible','没有船，去岛上不可能。possible 前面加 im-。'],['patient','The long wait made Nina |; she kept asking how much longer.','impatient','一直问还要多久，说明不耐烦。patient 前面加 im-。']],
+    ['opposite',['correct','The answer was |: two plus two is four, not five.','incorrect','把 2+2 算成 5 是错的。correct 前面加 in-。'],['complete','The model is |; it is still missing its roof.','incomplete','缺了屋顶，模型不完整。complete 前面加 in-。']],
+    ['affirmative',['ready','We are | to leave because every bag is packed.','ready','行李都装好了，说明准备好了。'],['kind','Our neighbour was | and carried the heavy bag for us.','kind','邻居帮忙拿重包，表现友善。']],
+    ['opposite',['regular','The buses came at | times, with a different gap each time.','irregular','每趟间隔都不一样。regular 前面加 ir-。'],['responsible','It was | to leave a fire burning and walk away.','irresponsible','火还烧着就离开是不负责任的。responsible 前面加 ir-。']],
+    ['opposite',['legal','Parking here is |. The sign says it is against the law.','illegal','against the law 提示违法。legal 前面加 il-。'],['logical','That conclusion is | because it does not follow from the facts.','illogical','结论无法从事实推出。logical 前面加 il-。']],
+    ['affirmative',['lucky','We were | to find the lost key right before the shop closed.','lucky','关门前找到了钥匙，运气好。'],['clear','Her directions were |: everyone found the classroom easily.','clear','每个人都找到了，说明指路清楚。']],
+    ['opposite',['known','The writer of the unsigned letter is still |.','unknown','信没署名，作者仍未知。known 前面加 un-。'],['necessary','A second coat is | today; it is warm outside.','unnecessary','天气暖，再穿一件外套没必要。necessary 前面加 un-。']],
+    ['opposite',['polite','It is | to interrupt someone while they are speaking.','impolite','打断别人讲话不礼貌。polite 前加 im-。'],['accurate','The scale was |; it showed three kilos for an empty plate.','inaccurate','空盘子称出 3 千克，说明不准。accurate 前加 in-。']],
+    ['affirmative',['comfortable','The soft seat was so | that Moss fell asleep.','comfortable','软椅子坐起来舒适。'],['visible','The bright yellow sign was | from the far end of the road.','visible','从很远的地方都能看到，说明看得见。']],
+    ['opposite',['certain','Fern was | which path led home, so she checked the map.','uncertain','需要查地图，说明不确定。certain 前加 un-。'],['perfect','The circle was |. One side was a little flat.','imperfect','一边有点平，说明不够完美。perfect 前加 im-。']]
+  ]
+});
 const unitSize=12;
 const lessons=units.flatMap(unit=>unit.pairs);
 const totalLessons=lessons.length;
@@ -309,6 +330,8 @@ const tones=[
   ['#ab9ae8','#efe6ff','#cfc3fb','#664b9e','#8c6fc7']
 ];
 
+tones.push(tones[2]);
+
 function getTask(id,review=false) {
   const [form,main,variant]=lessons[id];
   const [base,line,answers,reason]=review?variant:main;
@@ -325,6 +348,7 @@ function load() {
     const data=JSON.parse(localStorage.getItem(key));
     if(!data||!['main','unit','review'].includes(data.mode)||!Array.isArray(data.deck)||!data.deck.every(idValid)||
       !Number.isInteger(data.index)||data.index<0||data.index>(data.mode==='main'?totalLessons:data.deck.length))return clean;
+    if(data.mode==='main'&&data.index===60&&data.turn?.id===59&&data.turn.solved)data.turn=newTurn(60);
     const turn=data.turn,next=data.mode==='main'?data.index:data.deck[data.index];
     if(!idValid(turn?.id)||(idValid(next)&&turn.id!==next)||turn.review!==(data.mode==='review')||
       (turn.form!==''&&!units[unitOf(turn.id)].options.includes(turn.form))||typeof turn.entry!=='string'||turn.entry.length>32)return clean;
@@ -335,7 +359,7 @@ function load() {
 }
 
 let state=load(),working=false,hintOpen=false,voiceEpoch=0;
-let audio;
+let audio, letterCache="";
 const kindButtons=new Map();
 
 function save() {
@@ -416,12 +440,44 @@ function paintPrompt() {
   ui.prompt.replaceChildren(document.createTextNode(lesson.before),blank,document.createTextNode(lesson.after));
 }
 function ready() {return Boolean(state.turn.form&&normalize(state.turn.entry));}
+function paintLetters(locked) {
+  const t=state.turn, panel=document.getElementById('letter-board');
+  panel.hidden=t.id<60||isDone();
+  if(panel.hidden)return;
+  const box=document.getElementById('letter-buttons'), token=t.id+'-'+t.review;
+  if(token!==letterCache){
+    const answer=lessonNow().answers[0], distractors=[...'abxyzq'].filter(ch=>!answer.includes(ch)).slice(0,3);
+    const letters=[...answer,...distractors];
+    let seed=997+t.id*173+Number(t.review)*39;
+    for(let i=letters.length-1;i>0;i--){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const j=seed%(i+1);[letters[i],letters[j]]=[letters[j],letters[i]];
+    }
+    box.replaceChildren(...letters.map(letter=>{
+      const b=document.createElement('button');b.type='button';b.className='btn';
+      b.dataset.letter=letter;b.textContent=letter;b.lang='en';
+      b.onclick=()=>updateEntry(state.turn.entry+letter);
+      return b;
+    }));
+    letterCache=token;
+  }
+  const used=Object.create(null);
+  for(const letter of normalize(t.entry))used[letter]=(used[letter]??0)+1;
+  for(const b of box.children){
+    const letter=b.dataset.letter;
+    b.disabled=locked||Boolean(used[letter]>0);
+    if(used[letter]>0)used[letter]--;
+  }
+  document.getElementById('letter-back').disabled=locked||!t.entry;
+  document.getElementById('letter-clear').disabled=locked||!t.entry;
+}
 function paintSelection() {
   const t=state.turn,locked=working||t.solved||isDone(),options=units[unitOf(t.id)].options;
   ui.kinds.style.setProperty('--form-count',options.length);
   for(const [kind,button] of kindButtons) {
     button.hidden=!options.includes(kind);button.disabled=locked;button.setAttribute('aria-pressed',kind===t.form);
   }
+  paintLetters(locked);
   ui.answer.readOnly=locked;
   if(ui.answer.value!==t.entry)ui.answer.value=t.entry;
   ui['use-root'].disabled=locked;ui['hint-open'].disabled=locked;
@@ -442,7 +498,7 @@ function render() {
   if(done){
     ui.prompt.lang='zh-CN';
     ui.prompt.textContent=state.pending.length?'用新的词和句子，把还不熟的词形再练一次。':'打开晶石册，回看练过的词形和句子。';
-    ui['finish-title'].textContent=state.mode==='review'?'这一轮回练完成':state.mode==='unit'?'本章水晶做好啦！':'五章水晶都做好啦！';
+    ui['finish-title'].textContent=state.mode==='review'?'这一轮回练完成':state.mode==='unit'?'本章水晶做好啦！':'六章水晶都做好啦！';
     ui.review.disabled=!state.pending.length;
     ui.stats.replaceChildren(...[[state.completed.length,'已成晶'],[state.mastered.length,'曾独立完成'],[state.pending.length,'待巩固']].map(([value,label])=>{
       const tile=document.createElement('div'),n=document.createElement('b'),caption=document.createElement('span');
@@ -509,7 +565,7 @@ function check(event) {
   }
   const formCorrect=t.form===lesson.form;
   if(!formCorrect||!correct(lesson,t.entry)){
-    t.assisted=true;save();
+    t.assisted=true;if(!state.pending.includes(t.id))state.pending.push(t.id);save();
     message(formCorrect?'词形判断对了。再对照原词，检查拼写和词尾。':'先看看空格前后的词，再判断需要哪种形式。',true);return;
   }
   t.entry=normalize(t.entry);t.solved=true;
@@ -587,6 +643,8 @@ for(const [kind,[label,english]] of Object.entries(forms)){
 units.forEach((unit,index)=>{
   const option=document.createElement('option');option.value=String(index);option.textContent=unit.name;ui['album-unit'].append(option);
 });
+document.getElementById('letter-back').onclick=()=>updateEntry(state.turn.entry.slice(0,-1));
+document.getElementById('letter-clear').onclick=()=>updateEntry('');
 ui.answer.addEventListener('input',event=>updateEntry(event.target.value));
 ui['use-root'].addEventListener('click',()=>{updateEntry(lessonNow().base);ui.answer.focus();});
 ui.forge.addEventListener('submit',check);

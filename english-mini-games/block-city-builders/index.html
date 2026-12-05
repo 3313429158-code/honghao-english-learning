@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffe45a">
-<meta name="description" content="读懂英文施工单，给三座彩色小楼加层拆层，拼出自己的波普城市。">
+<meta name="description" content="波普几何卡通 · 英语比较级 · 20 张施工单。加层、拆层和在楼之间搬层，练 taller than、as tall as、层数差与总量约束。">
 <title>方块城建造局 · 英语比较级游戏</title>
 <style>
 :root {
@@ -143,6 +143,7 @@ dialog::backdrop{background:#282240b0}
 }
 @media(prefers-reduced-motion:reduce){.floor.new,.stage.done .impact{animation:none}.stage.done .impact{visibility:hidden}}
 </style>
+<style>.practice-jump{margin:.35rem 0;padding:7px 12px;min-height:42px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.practice-jump:disabled{opacity:.5}.floor-move{margin:6px 0}.floor-move[hidden]{display:none}.floor-move button{min-height:42px}.floor-move button[aria-pressed=true]{outline:3px solid #ff516f;outline-offset:1px}</style>
 </head>
 <body>
 <header><div class="shell nav"><div class="wordmark"><span class="logo" aria-hidden="true">▧</span>方块城工程队</div><div><button class="btn" id="sound" type="button" aria-pressed="true">音效开</button> <button class="btn" id="archive-open" type="button">图鉴 <span id="archive-count">0/12</span></button></div></div></header>
@@ -161,7 +162,8 @@ dialog::backdrop{background:#282240b0}
     </section>
     <section class="orders" aria-labelledby="order-title">
       <div class="order-head"><p class="chapter" id="chapter"></p><p class="progress" id="progress"></p></div>
-      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <button id="extra-start" class="practice-jump" type="button">进入楼块搬家</button>
+<div class="ticks" id="ticks" aria-hidden="true"></div>
       <h2 id="order-title" tabindex="-1">读英文施工单</h2>
       <div class="clues" id="clues" lang="en"></div>
       <div class="toolbar" id="toolbar">
@@ -175,7 +177,7 @@ dialog::backdrop{background:#282240b0}
     <section class="controls" aria-label="施工操作和结果">
       <div id="play">
         <div class="control-head"><h2>调整楼层</h2><p class="total">共 <span id="floor-total"></span> 层</p></div>
-        <div class="build" id="build"></div>
+        <div class="floor-move" id="floor-move" hidden><button class="btn" data-tower="pink" type="button">粉楼</button> <button class="btn" data-tower="yellow" type="button">黄楼</button> <button class="btn" data-tower="blue" type="button">蓝楼</button></div><div class="build" id="build"></div>
         <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
         <div class="submit"><button class="btn" id="reset" type="button">复位</button><button class="btn primary" id="check" type="button">检查竣工</button></div>
       </div>
@@ -198,7 +200,7 @@ dialog::backdrop{background:#282240b0}
 
 const colors=['pink','yellow','blue'];
 const labels={pink:'粉楼',yellow:'黄楼',blue:'蓝楼'};
-const chapters=['比高矮','选最高和最矮','楼层挑战'];
+const chapters=['比高矮','选最高和最矮','楼层挑战','楼块搬家','固定总层数'];
 const orders=[
   {start:[1,2,2],rules:[['taller','pink','yellow']]},
   {start:[2,2,1],rules:[['shorter','yellow','blue']]},
@@ -213,13 +215,23 @@ const orders=[
   {start:[3,1,3],rules:[['twice','yellow','blue'],['same','pink','yellow']]},
   {start:[3,3,3],rules:[['total',9],['tallest','blue'],['more','pink','yellow',1]]}
 ];
+orders.push(
+  {start:[2,4,3],rules:[['taller','pink','yellow'],['same','yellow','blue']]},
+  {start:[5,2,2],rules:[['same','pink','yellow'],['same','yellow','blue']]},
+  {start:[2,4,5],rules:[['more','yellow','pink',2],['same','pink','blue']]},
+  {start:[3,5,1],rules:[['middle','yellow','pink','blue']]},
+  {start:[6,3,2],rules:[['total',11],['twice','blue','pink'],['tallest','yellow']]},
+  {start:[5,2,5],rules:[['total',12],['fewer','pink','yellow',2],['middle','blue','yellow','pink']]},
+  {start:[4,3,4],rules:[['total',11],['twice','pink','blue'],['shortest','yellow']]},
+  {start:[4,5,3],rules:[['total',12],['middle','pink','yellow','blue'],['more','yellow','blue',2]]}
+);
 const key='block-city-builders-v1';
 const byId=id=>document.getElementById(id);
 const ids='stage towers chapter progress ticks order-title clues toolbar read slow hint-toggle hints speech-note play floor-total build feedback reset check finish finish-title stats restart review save-note sound archive-open archive-count archive archive-close archive-copy plans plan-details';
 const ui=Object.fromEntries(ids.split(' ').map(id=>[id,byId(id)]));
 const validId=id=>Number.isInteger(id)&&id>=0&&id<orders.length;
 const validFloors=floors=>colors.every(color=>Number.isInteger(floors?.[color])&&floors[color]>=1&&floors[color]<=6);
-const numberWord={1:'one',2:'two',9:'nine'};
+const numberWord={1:'one',2:'two',9:'nine',11:'eleven',12:'twelve'};
 const tower=color=>'the '+color+' tower';
 const name=color=>'The '+color+' tower';
 const floorTotal=floors=>colors.reduce((sum,color)=>sum+floors[color],0);
@@ -241,6 +253,7 @@ function cue([type,a,b,n]) {
   if(type==='same')return [name(a)+' is as tall as '+tower(b)+'.',labels[a]+'和'+labels[b]+'一样高。'];
   if(type==='tallest')return [name(a)+' is the tallest. It is taller than both other towers.',labels[a]+'最高，要比另外两栋都高。'];
   if(type==='shortest')return [name(a)+' is the shortest. It is shorter than both other towers.',labels[a]+'最矮，要比另外两栋都矮。'];
+  if(type==='middle')return [name(a)+' is shorter than '+tower(b)+' but taller than '+tower(n)+'.',labels[a]+'比'+labels[b]+'矮，但比'+labels[n]+'高。'];
   if(type==='twice')return [name(a)+' has twice as many floors as '+tower(b)+'.',labels[a]+'的层数是'+labels[b]+'的两倍。'];
   const amount=numberWord[n]+' '+type+' '+(n===1?'floor':'floors');
   return [name(a)+' has '+amount+' than '+tower(b)+'.',labels[a]+'比'+labels[b]+(type==='more'?'多':'少')+n+'层。'];
@@ -255,6 +268,7 @@ function matches(floors,[type,a,b,n]) {
   if(type==='taller')return x>y;
   if(type==='shorter')return x<y;
   if(type==='twice')return x===2*y;
+  if(type==='middle')return x<y&&x>floors[n];
   return x===y+(type==='more'?n:-n);
 }
 
@@ -269,6 +283,7 @@ function load() {
     const saved=JSON.parse(localStorage.getItem(key));
     if(!saved||!['main','review'].includes(saved.mode)||!Array.isArray(saved.deck)||!saved.deck.every(validId)||
         !Number.isInteger(saved.index)||saved.index<0||saved.index>(saved.mode==='main'?orders.length:saved.deck.length))return base;
+    if(saved.mode==='main'&&saved.index===12&&saved.turn?.id===11&&saved.turn.solved)saved.turn=newTurn(12);
     const turn=saved.turn,expected=saved.mode==='main'?saved.index:saved.deck[saved.index];
     if(!validId(turn?.id)||(validId(expected)&&expected!==turn.id)||!Number.isInteger(turn.variant)||turn.variant<0||
         !validFloors(turn.floors)||(turn.solved&&!planFor(turn.id,turn.variant).rules.every(rule=>matches(turn.floors,rule))))return base;
@@ -280,7 +295,7 @@ function load() {
 
 let state=load();
 let checking=false,hintOpen=false,voiceEpoch=0;
-let audio;
+let audio, movingFrom='';
 
 function save() {
   try{localStorage.setItem(key,JSON.stringify(state));}
@@ -322,7 +337,15 @@ function makeTower(color) {
 }
 function paintTowers(moved='') {
   const active=state.turn;
-  const locked=active.solved||checking||ended();
+  const locked=active.solved||checking||ended(), transfer=active.id>=12;
+  const container=document.getElementById('floor-move');
+  container.hidden=!transfer||ended();
+  for(const control of container.querySelectorAll('button')){
+    const color=control.dataset.tower;
+    control.setAttribute('aria-pressed',String(movingFrom===color));
+    control.disabled=locked||(movingFrom?movingFrom!==color&&active.floors[color]>=6:active.floors[color]<=1);
+  }
+  document.getElementById('extra-start').disabled=checking;
   for(const color of colors){
     const towerUi=putTowers[color],floors=active.floors[color];
     const previous=towerUi.rooms.children.length;
@@ -334,8 +357,8 @@ function paintTowers(moved='') {
       while(towerUi.rooms.children.length>floors)towerUi.rooms.firstElementChild.remove();
     }
     towerUi.count.textContent=labels[color]+' '+floors+' 层';
-    towerUi.minus.disabled=locked||floors===1;
-    towerUi.plus.disabled=locked||floors===6;
+    towerUi.minus.disabled=transfer||locked||floors===1;
+    towerUi.plus.disabled=transfer||locked||floors===6;
   }
   ui['floor-total'].textContent=floorTotal(active.floors);
   ui.check.disabled=checking;
@@ -358,7 +381,7 @@ function adjust(color,delta) {
 function paintHeader() {
   ui.sound.textContent=state.sound?'音效开':'音效关';
   ui.sound.setAttribute('aria-pressed',state.sound);
-  ui['archive-count'].textContent=Object.keys(state.finished).length+'/12';
+  ui['archive-count'].textContent=Object.keys(state.finished).length+'/'+orders.length;
   ui['archive-open'].disabled=checking;
 }
 function paintProgress() {
@@ -372,6 +395,8 @@ function paintProgress() {
 }
 function render() {
   const t=state.turn,done=ended();
+  movingFrom='';
+  document.getElementById('extra-start').textContent=state.mode==='main'&&state.index>=12?'返回比高矮':'进入楼块搬家';
   paintHeader();paintProgress();paintTowers();clearMarks();
   ui.chapter.textContent=done?'建造结束':state.mode==='review'?'换栋楼再练':chapters[Math.floor(t.id/4)];
   ui['order-title'].textContent=done?'建造结果':'读英文施工单';
@@ -394,7 +419,7 @@ function render() {
   [ui.clues,ui.hints].forEach((element,i)=>element.replaceChildren(...lines.map(line=>{
     const row=document.createElement('p');row.textContent=line[i];return row;
   })));
-  feedback(t.solved?'验收通过！':'每栋楼可盖 1 到 6 层。点加号或减号调整。',t.solved);
+  feedback(t.solved?'验收通过！':t.id>=12?'楼块总数固定。点一栋楼取一层，再点另一栋楼放进去。':'每栋楼可盖 1 到 6 层。点加号或减号调整。',t.solved);
 }
 function stopVoice() {
   voiceEpoch++;
@@ -432,7 +457,7 @@ function diagnose([type,a,b],index) {
     taller:'taller than 要比较哪栋楼更高。',shorter:'shorter than 要比较哪栋楼更矮。',
     same:'as tall as 表示两栋楼一样高。',tallest:'the tallest 要比另外两栋都高。',
     shortest:'the shortest 要比另外两栋都矮。',more:'more floors 要比较多出来的楼层。',
-    fewer:'fewer floors 要比较少掉的楼层。',twice:'twice 表示两倍。',total:'in all 指三栋楼加起来的总层数。'
+    fewer:'fewer floors 要比较少掉的楼层。',twice:'twice 表示两倍。',middle:'同时核对 taller than 和 shorter than。',total:'in all 指三栋楼加起来的总层数。'
   };
   return '再看第 '+(index+1)+' 条。'+notes[type];
 }
@@ -451,7 +476,7 @@ function check() {
   const rules=planFor(t.id,t.variant).rules,wrong=rules.findIndex(rule=>!matches(t.floors,rule));
   clearMarks();
   if(wrong>=0){
-    t.assisted=true;save();feedback(diagnose(rules[wrong],wrong),true);return;
+    t.assisted=true;if(!state.pending.includes(t.id))state.pending.push(t.id);save();feedback(diagnose(rules[wrong],wrong),true);return;
   }
   t.solved=true;
   if(state.mode==='main')state.finished[t.id]={...t.floors};
@@ -503,6 +528,19 @@ function showArchive() {
 }
 
 for(const color of colors)putTowers[color]=makeTower(color);
+document.getElementById('floor-move').addEventListener('click',event=>{
+  const color=event.target.closest('[data-tower]')?.dataset.tower,t=state.turn;
+  if(!color||checking||t.solved||ended()||t.id<12)return;
+  if(!movingFrom||movingFrom===color){
+    movingFrom=movingFrom?'':color;
+    paintTowers();feedback(movingFrom?'已选'+labels[color]+'，再选一栋接收楼。':'已取消搬动。');return;
+  }
+  if(t.floors[movingFrom]<=1||t.floors[color]>=6)return;
+  const source=movingFrom;
+  t.floors[source]--;t.floors[color]++;movingFrom='';
+  clearMarks();save();paintTowers(color);
+  feedback('把一层从'+labels[source]+'搬到'+labels[color]+'。总层数不变。');
+});
 ui.read.addEventListener('click',()=>speak(.95));
 ui.slow.addEventListener('click',()=>speak(.73));
 ui['hint-toggle'].addEventListener('click',()=>{
@@ -512,6 +550,7 @@ ui['hint-toggle'].addEventListener('click',()=>{
 });
 ui.reset.addEventListener('click',()=>{
   if(checking||state.turn.solved)return;
+  movingFrom='';
   state.turn.floors=planFor(state.turn.id,state.turn.variant).start;
   clearMarks();save();paintTowers();feedback('楼层已回到这张施工单的起点。');
 });
@@ -524,6 +563,15 @@ ui.sound.addEventListener('click',()=>{
 });
 ui['archive-open'].addEventListener('click',showArchive);
 ui['archive-close'].addEventListener('click',()=>ui.archive.close());
+
+const extraStart=document.getElementById('extra-start');
+extraStart.addEventListener('click',()=>{
+  if(checking)return;
+  const target=state.mode==='main'&&state.index>= 12?0:12;
+  state.mode='main';state.deck=[];state.index=target;state.turn=newTurn(target);
+  hintOpen=false;stopVoice();
+  save();render();
+});
 render();
 </script>
 </body>

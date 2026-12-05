@@ -1,4 +1,4 @@
-import { chapters, motifs, patternNames, placeTile, positionLabel, puzzle } from "./puzzles.js";
+import { chapters, motifs, patternNames, placeTile, positionLabel, puzzle } from "./puzzles.js?v=2";
 
 const ui = Object.fromEntries([
   "sound", "gallery", "total", "chapters", "tile-count", "board", "round", "clues", "fixed-note", "read", "slow", "hint",
@@ -22,10 +22,13 @@ function newRound(id, variant = 0) {
 function load() {
   try {
     const data = JSON.parse(localStorage.getItem(storageKey));
-    if (data?.version === 1 && data.rounds?.length === 3) return data;
+    if (data?.version === 1 && (data.rounds?.length===3||data.rounds?.length===chapters.length)) {
+      if(data.rounds.length<chapters.length)data.rounds.push(newRound(12));
+      return data;
+    }
   } catch {}
   return {
-    version: 1, active: 0, rounds: [0, 4, 8].map(id => newRound(id)),
+    version: 1, active: 0, rounds: chapters.map((_,i)=>newRound(i*4)),
     albums: {}, due: {}, review: null, serial: 0, sound: true
   };
 }
@@ -93,7 +96,8 @@ function render() {
   });
   ui.total.textContent = Object.keys(game.albums).length;
   ui.round.textContent = game.review ? "变式回练" : `第 ${round.id % 4 + 1} 幅 · 共 4 幅`;
-  ui["fixed-note"].hidden = p.locked === null;
+  ui["fixed-note"].hidden = p.locked===null&&round.id<12;
+  ui["fixed-note"].textContent=round.id>=12?'辨认题目点名的纹样，托盘有两块用不到。':'已有一块固定花砖，其他位置看英文线索。';
   ui.hint.textContent = round.hinted ? "收起中文" : "中文提示";
   ui.hint.setAttribute("aria-expanded", String(round.hinted));
   ui.sound.textContent = game.sound ? "音效开" : "音效关";
@@ -102,7 +106,7 @@ function render() {
   ui.undo.disabled = !round.history.length || round.solved;
   ui.check.textContent = !round.solved ? "检查拼图" : game.review ?
     (Object.keys(game.due).length ? "继续回练" : "返回工作台") : round.id % 4 !== 3 ?
-      "下一幅拼图" : game.active < 2 ? "去下一章" : "重玩本章";
+      "下一幅拼图" : game.active < chapters.length-1 ? "去下一章" : "重玩本章";
   ui.review.hidden = !game.review && !Object.keys(game.due).length;
   ui.review.textContent = game.review ? "退出回练" : `待回练（${Object.keys(game.due).length}）`;
   renderClues(p, round);
@@ -140,6 +144,10 @@ function renderTiles(p, round) {
     else cell.append(icon(id));
     if (locked) cell.append(make("small", "tile-caption", "固定"));
     cell.addEventListener("click", () => chooseCell(index));
+    if(!cell.disabled) {
+      cell.addEventListener("dragover",event=>{if(held!==null)event.preventDefault();});
+      cell.addEventListener("drop",event=>{event.preventDefault();chooseCell(index);});
+    }
     return cell;
   }));
 }
@@ -152,6 +160,11 @@ function renderTray(p, round) {
     el.setAttribute("aria-label", `花砖：${motifs[id].zh}${used ? "，已铺" : ""}`);
     el.dataset.keepFocus = "tray-" + id;
     el.disabled = round.solved;
+    el.draggable=!round.solved;
+    el.addEventListener("dragstart",event=>{
+      held=id;event.dataTransfer.setData("text/plain",String(id));
+    });
+    el.addEventListener("dragend",()=>{held=null;render();});
     el.append(icon(id), make("span", "", motifs[id].zh));
     el.addEventListener("click", event => {
       held = held === id ? null : id;
@@ -314,8 +327,8 @@ function goNext() {
     return;
   }
   if (round.id % 4 !== 3) game.rounds[game.active] = newRound(round.id + 1);
-  else if (game.active < 2) game.active++;
-  else game.rounds[game.active] = newRound(8);
+  else if (game.active < chapters.length-1) game.active++;
+  else game.rounds[game.active] = newRound(game.active*4);
   clearTransient();
 }
 function beginReview() {
@@ -379,7 +392,7 @@ function showGallery() {
     card.append(make("strong", "", patternNames[id]), panel, ...makeListen(p.clues.map(item => item.en).join(" "), "重听线索"));
     return card;
   });
-  showDialog("星庭图册", ids.length ? `已收录 ${ids.length} / 12 幅，可以看看拼好的花纹，重听英文线索。` :
+  showDialog("星庭图册", ids.length ? `已收录 ${ids.length} / ${patternNames.length} 幅，可以看看拼好的花纹，重听英文线索。` :
     "每拼好一幅，就能在这里收藏花纹。", items);
   render();
 }

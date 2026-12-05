@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#d8efdd">
-<meta name="description" content="读英文拍摄单，安排两位机器人表演，拍下太空合影。">
+<meta name="description" content="复古未来主义 · 机器人合影 · 20 张拍摄单。安排动作、试镜、互换姿势再拍照，练现在进行时和 different、the same、at least one。">
 <title>零重力照相馆 · 英语动作合影游戏</title>
 <style>
 :root {
@@ -138,6 +138,7 @@ dialog::backdrop {background:#142c31af}
 }
 @media(prefers-reduced-motion:reduce) {.stage.snap .shutter {animation:none}}
 </style>
+<style>.practice-jump{margin:.35rem 0;padding:7px 12px;min-height:42px;border:1px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer}.practice-jump:disabled{opacity:.5}.shot-tools{margin:8px 0;display:flex;gap:7px}.shot-tools button{min-height:42px}.stage[data-chapter="3"],.stage[data-chapter="4"]{background-color:#27415e}</style>
 </head>
 <body>
 <header class="top"><div class="shell nav"><div class="brand"><span aria-hidden="true" class="mark">✦</span>月轨照相馆</div><div><button class="btn" id="sound" type="button" aria-pressed="true">音效开</button> <button class="btn" id="album-open" type="button">相册 <span id="album-count">0/12</span></button></div></div></header>
@@ -159,7 +160,8 @@ dialog::backdrop {background:#142c31af}
     </section>
     <section class="order" aria-labelledby="order-title">
       <div class="order-top"><p class="chapter" id="chapter"></p><p class="progress" id="progress"></p></div>
-      <div class="ticks" id="ticks" aria-hidden="true"></div>
+      <button id="extra-start" class="practice-jump" type="button">进入动作对照</button>
+<div class="ticks" id="ticks" aria-hidden="true"></div>
       <h2 id="order-title" tabindex="-1">读拍摄单</h2>
       <div class="clues" id="clues" lang="en"></div>
       <div class="toolbar" id="toolbar">
@@ -178,7 +180,7 @@ dialog::backdrop {background:#142c31af}
           <button class="btn person" data-person="ringo" id="person-ringo" type="button"><span lang="en">Ringo</span> <span class="person-value" id="ringo-value"></span></button>
         </div>
         <div class="actions" id="actions" aria-label="可选动作"></div>
-        <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+        <div class="shot-tools"><button class="btn" id="rehearse" type="button">双人试镜</button> <button class="btn" id="swap-poses" type="button">互换动作</button></div><p class="feedback" id="feedback" role="status" aria-live="polite"></p>
         <div class="submit-row"><button class="btn" id="clear" type="button">重摆</button><button class="btn primary" id="snap" type="button">拍照</button></div>
       </div>
       <div class="finish" id="finish" hidden>
@@ -207,7 +209,7 @@ const actions={
   star:{label:'拿星星',one:'holding a star',many:'holding stars'}
 };
 const actionIds=Object.keys(actions);
-const chapters=['单人动作','合照口令','条件加拍'];
+const chapters=['单人动作','合照口令','条件加拍','动作对照','同台彩排'];
 const orders=[
   [['is','pip','wave'],['is','ringo','star']],
   [['is','pip','read'],['is','ringo','jump']],
@@ -222,6 +224,16 @@ const orders=[
   [['while','pip','star','ringo','read']],
   [['neither','star'],['only','ringo','wave']]
 ];
+orders.push(
+  [['different'],['is','pip','star']],
+  [['same'],['is','ringo','wave']],
+  [['neither','read'],['one','jump'],['is','ringo','star']],
+  [['same'],['not','pip','jump','star'],['neither','wave']],
+  [['atLeast','wave'],['different'],['not','pip','wave','star']],
+  [['while','pip','jump','ringo','star'],['different']],
+  [['atLeast','read'],['only','ringo','star']],
+  [['neither','jump'],['same'],['is','pip','read']]
+);
 const key='zero-g-photo-booth-v1';
 const byId=id=>document.getElementById(id);
 const ids='stage studio-art stage-pip stage-ringo pip-art ringo-art chapter progress ticks order-title clues toolbar read slow hint-toggle hint voice-note play person-pip person-ringo pip-value ringo-value actions feedback clear snap finish finish-title stats restart review save-note sound album-open album-count album album-close album-copy photos photo-detail';
@@ -241,6 +253,9 @@ function rulesFor(id,variant=0) {
 }
 
 function cue([type,p,a,q,b]) {
+  if(type==='same')return ['The robots are doing the same thing.','两位机器人正在做一样的动作。'];
+  if(type==='different')return ['The robots are doing different things.','两位机器人正在做不同的动作。'];
+  if(type==='atLeast')return ['At least one robot is '+actions[p].one+'.','至少有一位机器人在'+actions[p].label+'。'];
   const subject=names[p],subject2=names[q], action=actions[a], second=actions[q], both=actions[p];
   if(type==='is') return [subject+' is '+action.one+'.',subject+'正在'+action.label+'。'];
   if(type==='both') return ['Both robots are '+both.many+'.','两位机器人都在'+both.label+'。'];
@@ -253,6 +268,9 @@ function cue([type,p,a,q,b]) {
 
 function matches(poses,[type,p,a,q,b]) {
   const [pip,ringo]=actors.map(person=>poses[person]);
+  if(type==='same')return pip===ringo;
+  if(type==='different')return pip!==ringo;
+  if(type==='atLeast')return pip===p||ringo===p;
   if(type==='is') return poses[p]===a;
   if(type==='both') return pip===p&&ringo===p;
   if(type==='only') return poses[p]===a&&poses[other(p)]!==a;
@@ -274,6 +292,7 @@ function load() {
     const saved=JSON.parse(localStorage.getItem(key));
     if(!saved||!['main','review'].includes(saved.mode)||!Array.isArray(saved.deck)||!saved.deck.every(validId)||
       !Number.isInteger(saved.index)||saved.index<0||saved.index>(saved.mode==='main'?orders.length:saved.deck.length)) return clean;
+    if(saved.mode==='main'&&saved.index===12&&saved.turn?.id===11&&saved.turn.solved)saved.turn=newTurn(12);
     const turn=saved.turn, expected=saved.mode==='main'?saved.index:saved.deck[saved.index];
     if(!validId(turn?.id)||(validId(expected)&&expected!==turn.id)||!validPerson(turn.active)||
       !Number.isInteger(turn.variant)||turn.variant<0||
@@ -443,7 +462,7 @@ function message(text,active=false) {
 function paintHeader() {
   ui.sound.textContent=state.sound?'音效开':'音效关';
   ui.sound.setAttribute('aria-pressed',state.sound);
-  ui['album-count'].textContent=Object.keys(state.photos).length+'/12';
+  ui['album-count'].textContent=Object.keys(state.photos).length+'/'+orders.length;
   ui['album-open'].disabled=busy;
 }
 function paintTicks() {
@@ -472,6 +491,9 @@ function paintControls() {
     controls[action].setAttribute('aria-pressed',t.poses[t.active]===action);
   }
   ui.clear.disabled=locked||(!t.poses.pip&&!t.poses.ringo);
+  for(const id of ['swap-poses','rehearse'])document.getElementById(id).disabled=locked||actors.some(p=>!t.poses[p]);
+  document.getElementById('extra-start').disabled=busy;
+  document.getElementById('extra-start').textContent=state.mode==='main'&&state.index>=12?'返回单人动作':'进入动作对照';
   ui.snap.disabled=busy||actors.some(person=>!t.poses[person]);
   ui.snap.textContent=busy?'拍摄中…':t.solved?(validId(nextId())?'下一张拍摄单':'看拍摄结果'):'拍照';
   ui['hint-toggle'].disabled=locked;
@@ -557,7 +579,7 @@ function feedbackFor(rule,poses,index){
     ui['stage-'+who].setAttribute('aria-invalid','true');
     return '再看第 '+(index+1)+' 条，检查 '+names[who]+' 的动作。';
   }
-  const hints={both:'both 是两位都做同一个指定动作。',only:'only 表示只有点名的那位做这个动作。',neither:'neither 表示两位都没有做这个动作。',one:'exactly one 表示两位里正好有一位做这个动作。'};
+  const hints={same:'the same 表示动作相同。',different:'different 表示两个动作不同。',atLeast:'at least one 表示做这个动作的机器人至少有一位。',both:'both 是两位都做同一个指定动作。',only:'only 表示只有点名的那位做这个动作。',neither:'neither 表示两位都没有做这个动作。',one:'exactly one 表示两位里正好有一位做这个动作。'};
   return '再看第 '+(index+1)+' 条。'+hints[type];
 }
 function check() {
@@ -576,6 +598,7 @@ function check() {
   const rules=rulesFor(t.id,t.variant),error=rules.findIndex(rule=>!matches(t.poses,rule));
   removeErrors();
   if(error>=0){
+    if(!state.pending.includes(t.id))state.pending.push(t.id);
     t.assisted=true;save();message(feedbackFor(rules[error],t.poses,error),true);return;
   }
   t.solved=true;
@@ -664,6 +687,17 @@ ui.clear.addEventListener('click',()=>{
   if(busy||state.turn.solved)return;
   state.turn.poses={pip:'',ringo:''};state.turn.active='pip';save();render();
 });
+document.getElementById('swap-poses').onclick=()=>{
+  const t=state.turn;
+  if(busy||t.solved||isDone()||actors.some(p=>!t.poses[p]))return;
+  [t.poses.pip,t.poses.ringo]=[t.poses.ringo,t.poses.pip];
+  removeErrors();paintControls();save();previewMotion();
+  message('两人的动作已互换，看看 only 点名的是谁。');
+};
+document.getElementById('rehearse').onclick=()=>{
+  if(busy||state.turn.solved||isDone()||actors.some(p=>!state.turn.poses[p]))return;
+  previewMotion();message('试镜完成。核对两人的动作，再正式拍照。');
+};
 ui.snap.addEventListener('click',check);
 ui.restart.addEventListener('click',()=>restart('main'));
 ui.review.addEventListener('click',()=>restart('review'));
@@ -673,6 +707,15 @@ ui.sound.addEventListener('click',()=>{
 });
 ui['album-open'].addEventListener('click',showAlbum);
 ui['album-close'].addEventListener('click',()=>ui.album.close());
+
+const extraStart=document.getElementById('extra-start');
+extraStart.addEventListener('click',()=>{
+  if(busy)return;
+  const target=state.mode==='main'&&state.index>= 12?0:12;
+  state.mode='main';state.deck=[];state.index=target;state.turn=newTurn(target);
+  hintOpen=false;stopVoice();
+  save();render();
+});
 render();
 </script>
 </body>

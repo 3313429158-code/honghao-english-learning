@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#f1e7cf">
-  <meta name="description" content="听 60 个英语单词，把音节和重音敲成鼓点，跟着木刻版画里的鼓队过桥。">
+  <meta name="description" content="木刻版画动画 · 英语音节重音 · 六章 72 个主练词和 46 个换词回练词。盲听关先听再敲，能重播鼓谱、撤回一拍，核对后显示单词。">
   <title>山谷鼓队 · Woodland Drumline</title>
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="game.js"></script>
+  <link rel="stylesheet" href="style.css?v=11-20">
+  <script type="module" src="game.js?v=11-20"></script>
 </head>
 <body>
 <main class="shell">
@@ -45,7 +45,7 @@
       </div>
       <div class="helpers">
         <button type="button" id="play">播放鼓点</button>
-        <button type="button" id="clear">清空</button>
+        <button id="undo-beat" class="tool" type="button">撤一拍</button><button type="button" id="clear">清空</button>
         <button type="button" id="hint" aria-expanded="false" aria-controls="tip">提示</button>
       </div>
       <p id="tip" class="tip" hidden></p>
