@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>51 · 串联与并联接线实验台</title><style>
-*{box-sizing:border-box}body{margin:0;background:#f3f2ec;color:#21382f;font:16px/1.5 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:12px clamp(10px,3vw,40px)}nav,a{color:#456354}nav{font-size:14px}h1{font-size:clamp(24px,3vw,38px);margin:5px 0}p{margin:5px 0 12px}button,textarea{font:inherit}button{padding:7px 12px;border:1px solid #a6b4a5;border-radius:8px;background:#fffdf6;color:#21382f;cursor:pointer}button[aria-pressed=true]{background:#265b4a;color:white}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.bar strong{margin-right:4px}#status{background:#e2ece3;padding:8px 12px;border-radius:7px;min-height:40px}#board{display:block;width:100%;border-radius:12px;border:1px solid #bca589;background:repeating-linear-gradient(1deg,#d9bf9c 0px,#e6cfb1 3px,#e4ccad 5px,#dec4a3 6px);user-select:none}.device,.pin,.lead{cursor:pointer;touch-action:none}.flow{stroke-dasharray:2 17;animation:flow 1.5s linear infinite;pointer-events:none}@keyframes flow{to{stroke-dashoffset:-38}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}details{background:white;border-radius:8px;padding:12px;margin-top:10px}textarea{width:100%;padding:8px}iframe{border:0;width:100%;height:720px}summary{cursor:pointer}svg text{font-family:system-ui,sans-serif}.device:focus,.pin:focus{outline:2px solid teal}
+*{box-sizing:border-box}body{margin:0;background:#f3f2ec;color:#21382f;font:16px/1.5 system-ui,sans-serif}main{max-width:1440px;margin:auto;padding:12px clamp(10px,3vw,40px)}nav,a{color:#456354}nav{font-size:14px}h1{font-size:clamp(24px,3vw,38px);margin:5px 0}p{margin:5px 0 12px}button,textarea{font:inherit}button{padding:7px 12px;border:1px solid #a6b4a5;border-radius:8px;background:#fffdf6;color:#21382f;cursor:pointer}button[aria-pressed=true]{background:#265b4a;color:white}.bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:8px 0}.bar strong{margin-right:4px}#status{background:#e2ece3;padding:8px 12px;border-radius:7px;min-height:40px}#board{touch-action:none;overflow-anchor:none;-webkit-user-select:none;display:block;width:100%;border-radius:12px;border:1px solid #bca589;background:repeating-linear-gradient(1deg,#d9bf9c 0px,#e6cfb1 3px,#e4ccad 5px,#dec4a3 6px);user-select:none}.device,.pin,.lead{cursor:pointer;touch-action:none}.flow{stroke-dasharray:2 17;animation:flow 1.5s linear infinite;pointer-events:none}@keyframes flow{to{stroke-dashoffset:-38}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}details{background:white;border-radius:8px;padding:12px;margin-top:10px}textarea{width:100%;padding:8px}iframe{border:0;width:100%;height:720px}summary{cursor:pointer}svg text{font-family:system-ui,sans-serif}.device:focus,.pin:focus{outline:2px solid teal}
 </style><main><nav><a href="physics-catalog.html">‹ 物理实验室</a>　 /　九年级 · 实验 51</nav><h1>串联与并联接线实验台</h1><p>点两个接线柱连接一根导线。同一个接线柱可接多根线。拖动器材可整理位置，轻点开关可通断，轻点灯泡可取下或装回。</p>
 <div class="bar" id="shelf"><strong>添加器材</strong><button data-add="battery">＋ 3 V 电源</button><button data-add="switch">＋ 开关</button><button data-add="lamp">＋ 灯泡</button><button data-add="meter">＋ 电流表</button></div><div class="bar"><button id="connect" aria-pressed="true">连导线</button><button id="erase" aria-pressed="false">拆线 / 移除器材</button><button id="undo">撤销</button></div><div id="status" role="status"></div><svg id="board" aria-label="自由接线实验台"></svg>
 <details><summary>怎样比较串联与并联？</summary><p>用同一组 3 V 电源、两只相同的灯泡。先把电源、开关、两只灯和电流表依次接成一个圈，闭合开关，观察亮度、记录电流。</p><p>断开开关，把两只灯改接在同一对接线点之间，再合上。把电流表串入某一只灯的支路，读出通过这只灯的电流。把表移到干路，则读到两条支路的电流之和。</p><p>模型中每只灯的电阻取 15 Ω。相同灯泡通过的电流越大，发光功率越大，灯越亮。</p><textarea id="notes" placeholder="我的观察：串联时……并联时……"></textarea></details><details id="old"><summary>原有练习 · 取下灯泡并记录结果</summary></details></main><script>
@@ -37,7 +37,8 @@ function lightGradients(){
   for(const [offset,color,opacity] of stops)svg('stop',{offset,'stop-color':color,'stop-opacity':opacity},gradient)
  }
 }
-function render(){board.replaceChildren();lightGradients();let h=Math.max(300,...parts.map(p=>p.y+75));board.setAttribute('viewBox','0 0 '+W+' '+h);board.style.aspectRatio=W+'/'+h;
+let boardHeight=Math.max(450,...parts.map(p=>p.y+190));
+function render(){board.replaceChildren();lightGradients();let h=Math.max(boardHeight, ...parts.map(p=>p.y+100));boardHeight=h;board.setAttribute('viewBox','0 0 '+W+' '+h);board.style.aspectRatio=W+'/'+h;
  const {pi,wi,fault}=solve(parts,wires);$('status').textContent=fault?'电源保护已断电。检查是否用导线、电流表或闭合开关直接连通电源两端，或电源接法冲突。':mode==='erase'?'点击要拆掉的导线或器材。':selected?'已选接线柱，再点另一接线柱。':pi.some(v=>Math.abs(v)>.002)?'电路已通电。观察灯丝、导线上的电流标记和电流表示数。':'点两个圆形接线柱连线，接好后轻点开关闭合。';
  wires.forEach(([a,b],i)=>{const [x,y]=position(a),[u,v]=position(b),bend=Math.min(52,17+Math.abs(x-u)*.1)+(i%3)*6,d='M'+x+' '+y+' Q'+((x+u)/2)+' '+((y+v)/2+bend)+' '+u+' '+v;
  svg('path',{d,fill:'none',stroke:'#49392e','stroke-width':5});if(!fault&&Math.abs(wi[i])>.002){let f=svg('path',{d,fill:'none',stroke:'#96ffff','stroke-width':3,class:'flow'});f.style.animationDirection=wi[i]>0?'normal':'reverse'}
@@ -59,11 +60,47 @@ function render(){board.replaceChildren();lightGradients();let h=Math.max(300,..
  let caption=p.type==='meter'?I.toFixed(2).replace('-0.00','0.00')+' A':p.type==='switch'?(p.on?'闭合':'断开'):p.type==='lamp'&&!p.on?'已取下':'';
  if(p.type==='meter'){svg('rect',{x:-39,y:-40,width:78,height:42,rx:5,fill:'#e8ecdb'},body);label(body,0,-14,caption,'#142f28',17)}
  label(body,0,54,tag+(p.type==='battery'?' · 3 V':caption&&p.type!=='meter'?' · '+caption:''));activate(body,()=>use(p));
- body.onpointerdown=e=>{e.preventDefault();board.setPointerCapture(e.pointerId);drag={p,x:e.clientX,y:e.clientY,px:p.x,py:p.y,moved:false}};
+ body.onpointerdown=e=>{
+  if(drag||!e.isPrimary||e.button!==0)return;
+  e.preventDefault();e.stopPropagation();board.setPointerCapture(e.pointerId);
+  const pt=boardPoint(e.clientX,e.clientY);
+  drag={p,id:e.pointerId,x:e.clientX,y:e.clientY,lastX:e.clientX,lastY:e.clientY,ox:p.x-pt.x,oy:p.y-pt.y,moved:false}
+ };
  for(const k of ['a','b']){const key=p.id+k,x=k==='a'?-53:53;let t=svg('g',{class:'pin','aria-label':tag+(k==='a'?'左接线柱':'右接线柱')},g);svg('circle',{cx:x,cy:24,r:19,fill:'transparent'},t);svg('circle',{cx:x,cy:24,r:selected===key?10:7,fill:selected===key?'#ffe564':k==='a'?'#b63b24':'#253b41',stroke:'white','stroke-width':2.5},t);if(p.type==='battery'||p.type==='meter')label(t,x,11,k==='a'?'＋':'−');t.onclick=()=>pin(key);activate(t,()=>pin(key))}
  });}
-board.onpointermove=e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<6)return;if(!drag.moved){save();drag.moved=true}let scale=W/board.getBoundingClientRect().width;drag.p.x=Math.max(65,Math.min(W-65,drag.px+dx*scale));drag.p.y=Math.max(58,drag.py+dy*scale);render()};
-board.onpointerup=()=>{if(!drag)return;let d=drag;drag=null;if(!d.moved)use(d.p)};board.onpointercancel=()=>drag=null;
+function boardPoint(x,y){return new DOMPoint(x,y).matrixTransform(board.getScreenCTM().inverse())}
+let scrollFrame=0,pan=null;
+function movePart(){
+ const pt=boardPoint(drag.lastX,drag.lastY);
+ drag.p.x=Math.max(65,Math.min(W-65,pt.x+drag.ox));drag.p.y=Math.max(58,pt.y+drag.oy);
+ render()
+}
+function scrollAtEdge(){
+ scrollFrame=0;if(!drag||!drag.moved)return;
+ const y=drag.lastY,step=y>innerHeight-50?9:y<48?-9:0;
+ if(!step)return;
+ const prev=window.scrollY;window.scrollBy(0,step);
+ if(prev!==window.scrollY){movePart();scrollFrame=requestAnimationFrame(scrollAtEdge)}
+}
+board.onpointerdown=e=>{
+ if(!e.isPrimary||e.pointerType!=='touch'||drag||e.target.closest('.device,.pin,.lead'))return;
+ pan={id:e.pointerId,y:e.clientY,scroll:window.scrollY};board.setPointerCapture(e.pointerId)
+};
+board.onpointermove=e=>{
+ if(pan&&pan.id===e.pointerId){window.scrollTo(0,pan.scroll+pan.y-e.clientY);return}
+ if(!drag||e.pointerId!==drag.id)return;
+ if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<5)return;
+ if(!drag.moved){save();drag.moved=true}
+ drag.lastX=e.clientX;drag.lastY=e.clientY;movePart();
+ if(!scrollFrame)scrollFrame=requestAnimationFrame(scrollAtEdge)
+};
+function endDrag(e,allowTap){
+ if(pan&&e.pointerId===pan.id)pan=null;
+ if(!drag||e.pointerId!==drag.id)return;
+ cancelAnimationFrame(scrollFrame);scrollFrame=0;const d=drag;drag=null;
+ if(allowTap&&!d.moved)use(d.p)
+}
+board.onpointerup=e=>endDrag(e,true);board.onpointercancel=board.onlostpointercapture=e=>endDrag(e,false);
 $('shelf').onclick=e=>{if(e.target.dataset.add){save();add(e.target.dataset.add);setMode('connect')}};
 $('connect').onclick=()=>setMode('connect');$('erase').onclick=()=>setMode('erase');$('undo').onclick=()=>{if(history.length){[parts,wires]=JSON.parse(history.pop());selected=null;render()}};
 try{$('notes').value=localStorage.getItem('physics51-comparison')||''}catch{}$('notes').oninput=()=>{try{localStorage.setItem('physics51-comparison',$('notes').value)}catch{}};
