@@ -52,7 +52,8 @@ function tank(x,y,w,h,surface,fluid){
     p(`M${x} ${y}l24 -15h${w}l-24 15Z`,"#a1dbe536","#c0edf181")+
     p(`M${right} ${y}l24 -15v${h}l-24 15Z`,"#8fd2d343","#c0edf181")+
     r(x,y,w,h,"url(#glass)",5,'stroke="#bfe4e9" stroke-opacity=".75" stroke-width="2"');
-  const liquid=r(x+2,surface,w-4,bottom-surface-2,fluidFill(fluid),2)+
+  if(surface>=bottom)return {back,liquid:""};
+  const liquid=r(x+2,surface,w-4,Math.max(0,bottom-surface-2),fluidFill(fluid),2)+
     p(`M${x+2} ${surface}l22 -12h${w-2}l-22 12Z`,"#83e2e740","#b5f4f28b")+
     l(x,surface,right,surface,"#a9f5ee",2)+l(x+7,y+11,x+7,bottom-7,"#daf2f19c",2.6)+
     l(x+2,bottom-1,right-2,bottom-1,"#bddee1",2);

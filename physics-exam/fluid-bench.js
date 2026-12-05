@@ -2,7 +2,7 @@ import {node} from "./ui.js";
 import {button, slider, control, journal, summary, nav, readout} from "./lab-bench-ui.js?v=1";
 import {liquidPressure, atmosphere, buoyancyTest, archimedes, floatSink, positionForDepth, depthForPosition, probeScale,
   clamp, force, cm, kpa, volume, decimal, blockWeight, emptyCupWeight} from "./fluid-models.js?v=1";
-import {manometerScene, syringeScene, buoyancyScene, overflowScene, floatScene} from "./fluid-apparatus.js?v=1";
+import {manometerScene, syringeScene, buoyancyScene, overflowScene, floatScene} from "./fluid-apparatus.js?v=2";
 
 const labs={
   26:{
