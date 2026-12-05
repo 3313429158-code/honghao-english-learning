@@ -1,59 +1,16 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>给简易密度计标刻度</title><style>
-*{box-sizing:border-box}body{margin:0;background:#edf1f4;color:#192f43;font:16px/1.55 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1060px;margin:3vh auto;padding:16px}small,a{color:#53697a}h1{margin:3px 0 15px;font-size:clamp(23px,3.4vw,39px)}section{background:radial-gradient(ellipse at 50% 42%,#29445c,#09192d 82%);color:#ecf4f8;border-radius:17px;overflow:hidden;box-shadow:0 8px 24px #21364a26}.tools,footer{padding:12px 18px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:#10253a}.tools label{display:flex;align-items:center;gap:8px;font-size:15px}input[type=range]{accent-color:#ffda93;width:clamp(80px,15vw,160px)}button,select,input[type=text]{font:inherit;border:0;border-radius:7px;padding:6px 10px}button{cursor:pointer;font-weight:650;background:#ffdc99}button:disabled{opacity:.6}footer p{margin:0;flex:1}svg{width:100%;display:block;touch-action:none}.read{padding:0 18px 10px;color:#d5e5ee;min-height:30px}.record,details{padding:12px 16px;margin-top:12px;border-radius:11px;background:white}table{width:100%;text-align:center;border-collapse:collapse}td,th{border-bottom:1px solid #dfe5e9;padding:5px}summary{cursor:pointer}a{display:inline-block;margin:7px}#num{width:82px}[hidden]{display:none!important}svg text{font-family:system-ui,sans-serif}svg [data-drag]{cursor:grab}@media(max-width:620px){main{padding:9px}.tools,footer{padding:9px;gap:8px}footer p{flex-basis:100%}}
-textarea{display:block;width:100%;font:inherit;margin:8px 0;padding:10px;border:1px solid #8d9eac;border-radius:8px}.read{line-height:1.65}.tools{min-height:62px}#log{overflow-x:auto}#log table{min-width:280px}button:focus-visible,select:focus-visible{outline:3px solid #50bccc}</style><link rel="stylesheet" href="physics-exam/observation-book.css?v=1"><main><small>宏浩的物理实验室　·　实验 31　·　八年级下册 · 浮力</small><h1>给简易密度计标刻度</h1><p>用三种已知密度的液体给同一支直管标定，再用它测未知液体。</p><section><div class="tools" id="tools"></div><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button id="act"></button></footer></section><div class="record" id="log" hidden><table><thead id="head"></thead><tbody id="rows"></tbody></table></div><details id="review"><summary>实验后 · 我的总结</summary><p>比较三条刻线的位置和间距。密度大的数应该标在靠近配重的一端，还是远离配重的一端？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><details><summary>本组实验</summary><a href="physics-float-sink.html">30 探究物体的浮沉条件</a> <a href="physics-lifting-work.html">32 测量提升物体所做的功</a> <a href="physics-lifting-power.html">33 比较提升物体的功率</a> <a href="physics-kinetic-energy.html">34 探究动能大小与哪些因素有关</a></details></main><script>
-const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#e6f1f7';let scene='';
-const defs='<defs><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
-function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
-function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
-function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
-function dot(x,y,r,c){scene+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
-function ray(x,y,a,b,c){line(x,y,a,b,c,3);let t=Math.atan2(b-y,a-x),m=(x+a)/2,n=(y+b)/2;scene+='<path transform="translate('+m+' '+n+') rotate('+t*180/Math.PI+')" d="M9 0L-8 -6L-5 0L-8 6Z" fill="'+c+'"/>'}
-function show(){box.innerHTML=defs+scene;scene=''}
-function control(html){$('tools').innerHTML=html}
-function feedback(msg,label,unit=''){$('tip').textContent=msg;$('act').textContent=label;$('entry').hidden=!unit;$('unit').textContent=unit}
-function valid(n,tol=.001){const s=$('num').value.trim();return s!==''&&Number.isFinite(Number(s))&&Math.abs(Number(s)-n)<tol}
-function record(head,row){$('log').hidden=false;$('head').innerHTML='<tr>'+head.map(s=>'<th>'+s+'</th>').join('')+'</tr>';let r=$('rows').insertRow();row.forEach(v=>r.insertCell().textContent=v)}
-function clearLog(){$('log').hidden=true;$('rows').replaceChildren();$('num').value=''}
-function point(e){return new DOMPoint(e.clientX,e.clientY).matrixTransform(box.getScreenCTM().inverse())}
-function drag(fn){let held=false;box.onpointerdown=e=>{held=true;box.setPointerCapture(e.pointerId);fn(point(e))};box.onpointermove=e=>{if(held)fn(point(e))};box.onpointerup=box.onpointercancel=()=>held=false}
-$('num').onkeydown=e=>{if(e.key==='Enter'&&!$('entry').hidden)$('act').click()};
-const key='physics-note-'+document.title;
-try{$('note').value=localStorage.getItem(key)||''}catch{}
-$('note').oninput=()=>{try{localStorage.setItem(key,$('note').value)}catch{}$('reference').textContent=''};
-$('compare').onclick=()=>{$('reference').textContent=$('note').value.trim()?'参考总结：'+"同一支密度计竖直漂浮时，浮力始终等于自身重力。液体密度越大，需要排开的体积越小，浸入越浅。靠近底端的刻线数值较大，等密度差对应的刻度间距不相等。":'请先记录自己的观察。'};
-function finish(msg){feedback(msg,'重新实验');$('review').open=true;phase='done'}
-function init(){clearLog();$('review').open=false;$('act').disabled=false;phase='setup'}
-function wrong(msg){$('tip').textContent=msg}
-function meter(force,zero=0){rect(315,18,150,202,'url(#steel)',12);rect(332,32,116,173,'#e5e8dc',8);let x=356,y=52;for(let i=0;i<=25;i++){let yy=y+5.4*i;line(x,yy,x+(i%5?8:16),yy,'#273b4c',1);if(i%5===0)text(x+33,yy+4,i/5,'#20354b',13)}text(429,58,'N','#283746',15);let yy=y+(force+zero)*27;line(337,yy,361,yy,'#b44232',3);line(342,yy,342,206,'#657787',2);let stretch=22+force*3;line(389,220,389,220+stretch,'#c4d4df',3);return 220+stretch}
-function disable(ids,flag){ids.split(' ').forEach(id=>$(id).disabled=flag)}
-let phase, samples=[], anim=0, frameId=0, observed=false;
-function menu(id,title,items){return '<label>'+title+' <select id="'+id+'">'+items.map(([v,name])=>'<option value="'+v+'">'+name+'</option>').join('')+'</select></label>'}
-function val(k){return +$(k).value}
-function base(){rect(40,267,700,9,'url(#steel)',3);line(40,278,740,278,'#556a7c',2)}
-function label(x,y,s){text(x,y,s,ink,16)}
-function startLab(){init();samples=[];observed=false;anim=0;control(lab.controls);for(const e of $('tools').querySelectorAll('select'))e.onchange=prepare;prepare()}
-let secondReading=false;
-function prepare(){secondReading=false;cancelAnimationFrame(frameId);observed=false;anim=0;$('num').value='';feedback(lab.prompt(),lab.action||'开始操作');drawScene()}
-function drawScene(){base();lab.draw(anim);show()}
-function keysLocked(on){for(const e of $('tools').querySelectorAll('select'))e.disabled=on}
-$('act').onclick=()=>{
- if(phase==='done'){startLab();return}
- if(!observed){keysLocked(true);$('act').disabled=true;const then=performance.now();function tick(now){anim=Math.min(1,(now-then)/(lab.duration?lab.duration():1250));drawScene();if(anim<1)frameId=requestAnimationFrame(tick);else{observed=true;keysLocked(false);$('act').disabled=false;feedback(lab.question(),'记录结果',lab.unit)}}frameId=requestAnimationFrame(tick);return}
- if(lab.first&&!secondReading){
-  if(!valid(lab.first())){wrong('用物块在空气中的重力减去左侧测力计的示数。');return}
-  secondReading=true;keysLocked(true);$('num').value='';feedback('再用右侧接液后的总重减去空杯重，算出排开液体的重力。','记录并比较','N');return
- }
- const row=lab.row();if(!(lab.correct?lab.correct():valid(lab.answer(),lab.tolerance||.015))){wrong(lab.hint);return}
- if(!samples.some(v=>JSON.stringify(v)===JSON.stringify(row))){samples.push(row);record(lab.head,row)}
- const pending=lab.pending(samples);if(!pending){keysLocked(true);finish('观察记录已齐。请引用表格中的数据，写下自己的发现。')}else{keysLocked(false);prepare();wrong(pending)}
-};
-function missingPair(rows,factor,others){return !rows.some((r,i)=>rows.slice(i+1).some(s=>r[factor]!==s[factor]&&others.every(j=>r[j]===s[j])))}
-function vessel(x,y,w,h,level){rect(x+3,level,w-6,y+h-level,'url(#water)',0);line(x+3,level,x+w-3,level,blue);line(x,y,x,y+h);line(x,y+h,x+w,y+h);line(x+w,y+h,x+w,y)}
-function forceDisplay(x,y,reading){rect(x,y,108,50,'url(#steel)',8);rect(x+9,y+8,90,32,'#cfdec1');text(x+54,y+31,reading.toFixed(2)+' N',navy,17)}
-function hoist(t,weight,height){let floor=255,yy=floor-height*56*t;rect(166,22,298,10,'url(#steel)');rect(286,32,70,28,'url(#steel)');dot(321,60,15,'url(#brass)');line(321,63,321,yy-43,ink,3);rect(293,yy-43,56,42,'url(#brass)',4);text(321,yy-18,weight+' N',navy,14);for(let i=0;i<=6;i++){let y=floor-i*28;line(400,y,i%2?410:417,y,ink,1);if(i%2===0)text(439,y+5,i/2,ink,14)}line(350,yy,400,yy,blue,1,'3 3');label(438,56,'m')}
-const liquids=[.8,1,1.2,1],idx=()=>val('liquid'),rho=()=>liquids[idx()],depth=r=>12/r;
-const lab={controls:menu('liquid','样品',[[0,'标准液 0.80'],[1,'标准液 1.00'],[2,'标准液 1.20'],[3,'待测液 A']]),action:'轻放密度计',get unit(){return idx()===3?'g/cm³':'cm'},head:['液体','浸入长度 / cm','刻度 / (g/cm³)'],prompt:()=>'先用标准液标出三个液面位置，再测未知样品。',question:()=>idx()===3?'将液面对准已经标好的刻线，读出密度。':'从管底量起，液面对应多少厘米？',get hint(){return idx()===3&&samples.length<3?'先回到标准液，标出全部三条密度刻线。':'标准液读左侧长度尺，未知液读管壁上已标出的密度。'},answer:()=>idx()===3?rho():depth(rho()),correct:()=>valid(lab.answer())&&(idx()!==3||samples.length>=3),row:()=>[idx()===3?'待测液 A':'标准液 '+rho().toFixed(2),depth(rho()),rho().toFixed(2)],pending:r=>r.length<3?'换另一种标准液，继续给管壁标刻度。':r.length<4?'三条刻线已齐，选择待测液 A。':'',
-draw(t){let y=92+depth(rho())*7-26*(1-t);vessel(160,70,365,192,92);rect(317,y-135,24,135,'url(#steel)',7);rect(319,y-18,20,16,'#a97c46',5);for(let i=0;i<=18;i++){let yy=y-i*7;line(280,yy,i%2?287:292,yy,ink,1);if(i%2===0)text(265,yy+4,i,ink,12)}for(const v of samples.filter(v=>v[0]!=='待测液 A')){let yy=y-v[1]*7;line(318,yy,356,yy,gold,2);text(383,yy+4,v[2],gold,13)}line(175,92,498,92,blue,1,'4 4');label(602,140,'管底为 0 cm');$('read').textContent='深色端装有配重。标准液密度单位为 g/cm³。先测完三种标准液，才能用刻度测待测液。'}};
-
-startLab();
-</script><script src="physics-exam/observation-book.js?v=1" data-lab="31" data-prev="physics-float-sink.html" data-next="physics-lifting-work.html" data-task="依次标出三种标准液的液面，再测未知液。液体越密，密度计浸入越深还是越浅？"></script></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>给简易密度计标刻度</title>
+  <link rel="stylesheet" href="physics-exam/optics-bench.css?v=2">
+  <link rel="stylesheet" href="physics-exam/measurement-bench.css?v=1">
+  <link rel="stylesheet" href="physics-exam/energy-bench.css?v=1">
+</head>
+<body data-energy-lab="31">
+  <main id="energy-lab"></main>
+  <noscript>实验操作需要开启 JavaScript。</noscript>
+  <script type="module" src="physics-exam/energy-bench.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+.energy-bench .measurement-scene > svg { display: block; width: 100%; height: auto; aspect-ratio: auto; }
+.energy-bench .measurement-scene svg text { font-family: inherit; font-weight: 680; }
+.energy-controls { display: grid; gap: 8px; }
+.energy-controls > button { width: 100%; }
+.energy-controls > button:disabled { opacity: .72; }
+.energy-status { min-height: 2em; font-size: .93rem; }
