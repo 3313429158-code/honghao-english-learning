@@ -47,15 +47,16 @@ function render(){board.replaceChildren();lightGradients();let h=Math.max(boardH
  const tag=names[p.type]+(parts.filter(q=>q.type===p.type).indexOf(p)+1);
  svg('image',{href:assets[p.type+(p.type==='switch'&&p.on?'11':'01')],x:-52,y:-45,width:104,height:76,opacity:p.type==='lamp'&&!p.on?.32:1},body);
  if(lit){
- const relativePower=(Math.abs(I)/.2)**2;
- const level=Math.min(1,relativePower);
- const glow=Math.min(1.22,relativePower**1.45);
+ // Keep a visible warm core at low current on the light wood background.
+ const fraction=Math.min(1,Math.abs(I)/.2);
+ const level=.30+.70*fraction;
+ const glow=.23+.77*fraction**1.2;
  const light=(kind,x,y,rx,ry,opacity)=>svg('ellipse',{cx:x,cy:y,rx,ry,fill:'url(#'+kind+')',opacity,'pointer-events':'none'},body);
- svg('image',{href:assets.lamp11,x:-52,y:-45,width:104,height:76,opacity:level**2,'pointer-events':'none'},body);
+ svg('image',{href:assets.lamp11,x:-52,y:-45,width:104,height:76,opacity:level,'pointer-events':'none'},body);
  light('benchLight',0,7,30+22*glow,10+13*glow,.64*glow);
  light('bulbHalo',0,-23,12+30*glow,13+28*glow,Math.min(1,glow));
  light('bulbCore',0,-23,5+13*level,4+15*level,.22+.78*level);
- svg('path',{d:'M-7 -22 l2 -2 2 2 2 -2 2 2 2 -2 2 1',fill:'none',stroke:level>.65?'#ffffe8':'#ff9a39','stroke-width':1.2+2*level,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'},body)
+ svg('path',{d:'M-7 -22 l2 -2 2 2 2 -2 2 2 2 -2 2 1',fill:'none',stroke:level>.85?'#ffffe8':level>.59?'#fff2a0':'#ffd072','stroke-width':1.2+2*level,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'},body)
 }
  let caption=p.type==='meter'?I.toFixed(2).replace('-0.00','0.00')+' A':p.type==='switch'?(p.on?'闭合':'断开'):p.type==='lamp'&&!p.on?'已取下':'';
  if(p.type==='meter'){svg('rect',{x:-39,y:-40,width:78,height:42,rx:5,fill:'#e8ecdb'},body);label(body,0,-14,caption,'#142f28',17)}
