@@ -1,5 +1,0 @@
-body[data-reef=kelp]{background-image:url('assets/route-kelp.webp')}
-body[data-reef=cove]{background-color:#287d9e;background-position:68% center}
-body[data-reef=kelp] .glass{background:#103b7180}
-#reef{min-height:44px}
-@media(max-width:390px){.topline{flex-wrap:wrap;justify-content:center}}

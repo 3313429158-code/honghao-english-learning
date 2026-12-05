@@ -1,4 +1,0 @@
-body[data-station="3"] .valley-art,body[data-station="4"] .valley-art{background-image:url('assets/route-snow.webp')}
-body[data-station="3"] .cell:not(.blocked):not(.is-start):not(.is-destination),body[data-station="4"] .cell:not(.blocked):not(.is-start):not(.is-destination){background-color:#51858f}
-#compassRose{padding:2px 6px;letter-spacing:.05em;color:#fcf5d7}
-.grid .cell.is-tip{touch-action:none}

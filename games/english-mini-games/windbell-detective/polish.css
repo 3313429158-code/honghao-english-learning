@@ -1,6 +1,0 @@
-.evening-scene{position:relative;min-height:120px;margin:0 0 9px;border-radius:9px;background:#364259 url('assets/route-rain.webp') center 49% / cover}
-.evening-scene span{position:absolute;bottom:8px;left:9px;border-radius:5px;padding:4px 8px;color:#fff5dd;background:#293643de;font-weight:700}
-.evidence{display:block;text-align:left;width:100%;min-height:44px;margin:4px 0;padding:5px 8px;border:1px solid #a8bac4;border-radius:7px;background:#f7fbff;color:#263d56;font:inherit;font-weight:650}
-.evidence[aria-pressed=true]{border-color:#735c80;background:#f5e3f4;box-shadow:inset 3px 0 #96749e}
-
-.board:has(#eveningScene:not([hidden])) .map{background-image:linear-gradient(135deg,#2e25455c,#3e506d21 52%,#3a42635e),url(assets/town.webp)}

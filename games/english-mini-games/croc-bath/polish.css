@@ -1,8 +1,0 @@
-.lesson-pack{display:flex;align-items:center;gap:8px;margin:8px 0;font-weight:700}
-.lesson-pack select{min-height:44px;font:inherit;border:2px solid #9fc6ae;border-radius:10px;background:#f5fff6;color:#1b5544;padding:4px;max-width:76%}
-body[data-room=pool] .scene svg>path[fill="url(#wall)"]{fill:#b5e9ff}
-body[data-room=spring] .scene{background:#dcbf82 url('assets/route-spring.webp') center/cover}
-body[data-room=spring] .scene svg>path[fill="url(#wall)"],body[data-room=spring] .scene svg>path[fill="url(#tiles)"]{opacity:.15}
-.bath-steps button{font:inherit;font-weight:800;min-height:44px;padding:5px 10px;border:2px solid #89bca7;border-radius:10px;background:#f7fff5;color:#2b6755}
-.bath-steps button[data-done=true]{background:#d7efce}
-.bath-steps button:disabled:not([data-done=true]){opacity:.6}

@@ -1,4 +1,0 @@
-.brook[data-route=mixed]{background-image:url('assets/route-willow.webp')}
-.trails{flex-wrap:wrap}
-.trails button{min-height:44px}
-@media(max-width:392px){.trails button{flex:1 1 43%}}

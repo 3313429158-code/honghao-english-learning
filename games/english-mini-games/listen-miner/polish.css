@@ -1,6 +1,0 @@
-.mine-routes{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 9px}
-.mine-routes button{min-height:44px;font:inherit;font-weight:750;color:#eafcff;background:#294b68;border:1px solid #83b7c5;padding:5px 10px;border-radius:9px}
-.mine-routes button[aria-pressed=true]{color:#172841;background:#cbefdf;border-color:#bbefec}
-body[data-mine=violet] .mine{background:#25334d url('assets/route-violet.webp') center/cover}
-body[data-mine=violet] .mine-art>path[fill="url(#cave)"]{opacity:.2}
-body[data-mine=violet] .mine-art>path[fill="#0d1c36"]{opacity:.48}
