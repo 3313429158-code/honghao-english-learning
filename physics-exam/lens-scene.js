@@ -23,14 +23,14 @@ function railPositions(state){
   const lens=state.lensPosition??0;
   return {a:lens-state.u,b:lens,c:lens+state.screen};
 }
-export function slideApparatus(state,part,position){
+export function slideApparatus(state,part,position,{lensLimit=rail.edge}={}){
   const {edge,gap,objectLimit,screenLimit}=rail;
   const {a,b,c}=railPositions(state);
   const clamp=(min,max)=>Math.max(min,Math.min(max,Math.round(position*2)/2));
   if(part==="a"){
     state.u=b-clamp(Math.max(-edge,b-objectLimit),b-gap);
   }else if(part==="b"){
-    const lens=clamp(Math.max(a+gap,c-screenLimit),Math.min(c-gap,a+objectLimit));
+    const lens=clamp(Math.max(a+gap,c-screenLimit,-lensLimit),Math.min(c-gap,a+objectLimit,lensLimit));
     state.lensPosition=lens;state.u=lens-a;state.screen=c-lens;
   }else if(part==="c"){
     state.screen=clamp(b+gap,Math.min(edge,b+screenLimit))-b;
@@ -74,6 +74,31 @@ function figure(c,pattern,x,y,scale,color,{blur=0,glow=false,alpha=1}={}){
   outline.slice(1).forEach(([px,py])=>c.lineTo(px+offset,py));
   c.closePath();c.fill();c.restore();
 }
+export function screenProjection(state, result=lensResult(state.f,state.u)){
+  const ratio=state.screen/state.u;
+  const blur=Math.min(42,74*Math.abs(1-state.screen/result.v));
+  const clear=Number.isFinite(result.v)&&result.v>0&&Math.abs(state.screen-result.v)<=.65;
+  return {ratio,blur,clear,visible:!state.off&&result.v>0&&Number.isFinite(result.v)};
+}
+
+export function drawScreenCamera(canvas,state,result){
+  const c=canvas.getContext("2d"),{width,height}=canvas;
+  const {ratio,blur,clear,visible}=screenProjection(state,result);
+  c.clearRect(0,0,width,height);
+  const paper=c.createLinearGradient(0,0,width,height);
+  paper.addColorStop(0,"#fff");paper.addColorStop(1,"#e5ebed");
+  c.fillStyle=paper;c.fillRect(0,0,width,height);
+  if(state.off)return;
+  if(visible){
+    figure(c,state.pattern,width/2,height/2,-ratio*state.size/4*1.12,"#8c3b13",
+      {blur:clear?0:Math.max(1,blur),alpha:clear?.94:.64});
+  }else{
+    const light=c.createRadialGradient(width/2,height/2,3,width/2,height/2,width*.53);
+    light.addColorStop(0,"#edb24e77");light.addColorStop(1,"#edb24e00");
+    c.fillStyle=light;c.fillRect(0,0,width,height);
+  }
+}
+
 function vector(c,x,y,x1,y1,color){
   const angle=Math.atan2(y1-y,x1-x),mx=x+(x1-x)*.66,my=y+(y1-y)*.66;
   c.fillStyle=color;c.beginPath();c.moveTo(mx+6*Math.cos(angle),my+6*Math.sin(angle));
@@ -92,7 +117,7 @@ function trace(c,coords,color,part,weight=2.7){
   }
 }
 
-export function createLensScene(onMove){
+export function createLensScene(onMove,{bench=false}={}){
   const canvas=node("canvas","lens-canvas");
   canvas.setAttribute("role","img");
   const view=node("div","lens-scene");
@@ -183,7 +208,7 @@ export function createLensScene(onMove){
     for(let d=-Math.floor(510/scale/tick)*tick;d<=Math.floor(510/scale/tick)*tick;d+=tick){
       const x=pos(d);
       line(c,x,445,x,455,"#d7dfd4a5",1.2);
-      label(c,Math.abs(d),x,480,{size:15,color:tint.white});
+      label(c,bench?d:Math.abs(d),x,480,{size:15,color:tint.white});
     }
     label(c,"cm",1121,480,{size:14,color:tint.ice});
     if(phase==="focus")label(c,"平行光",104,198,{color:tint.amber});
@@ -207,7 +232,7 @@ export function createLensScene(onMove){
       const textX=x+(nearbyAfter?-30:nearbyBefore?30:0);
       const textY=nearbyBefore&&nearbyAfter?57:82;
       line(c,textX,textY+14,x,y-77*sprScale,"#9cbdcf79",1.2);
-      label(c,names[key],textX,textY,{size:18,color:drag?.part===key?tint.amber:tint.white});
+      label(c,names[key],textX,textY,{size:bench?30:18,color:drag?.part===key?tint.amber:tint.white});
     }
     if(phase==="focus"){
       const normResult=axis;
@@ -218,12 +243,18 @@ export function createLensScene(onMove){
       }
     }else{
       figure(c,pattern,ox,oy,mark,tint.amber,{glow:true});
+      if(bench&&!off){
+        const paper=c.createLinearGradient(sx-57*sprScale,sy-66*sprScale,sx+57*sprScale,sy+66*sprScale);
+        paper.addColorStop(0,"#fbfdf9");paper.addColorStop(1,"#dce4e6");
+        c.fillStyle=paper;c.fillRect(sx-55*sprScale,sy-64*sprScale,110*sprScale,128*sprScale);
+      }
       if(observe&&!off&&result.v>0&&Number.isFinite(result.v)){
         const mismatch=Math.abs(screen-result.v),observedY=axis+(oy-axis)*(-screen/u);
+        const image=screenProjection(state,result);
         const projection=-screen/u*mark;
-        if(mismatch<Math.max(13,result.v*.45)||screen>=result.v*.5){
-          c.save();c.beginPath();c.rect(sx-67*sprScale,sy-78*sprScale,134*sprScale,154*sprScale);c.clip();
-          figure(c,pattern,sx,observedY,projection,"#c25616",{blur:Math.min(13,mismatch*1.8),alpha:mismatch<.65?1:.62});
+        if(bench||mismatch<Math.max(13,result.v*.45)||screen>=result.v*.5){
+          c.save();c.beginPath();c.rect(sx-(bench?55:67)*sprScale,sy-(bench?64:78)*sprScale,(bench?110:134)*sprScale,(bench?128:154)*sprScale);c.clip();
+          figure(c,pattern,sx,observedY,projection,"#c25616",{blur:bench?(image.clear?0:image.blur):Math.min(13,mismatch*1.8),alpha:mismatch<.65?1:.62});
           c.restore();
         }
       }
@@ -232,7 +263,7 @@ export function createLensScene(onMove){
           const x=lx+d*scale;
           if(x<27||x>width-27)continue;
           point(c,x,axis,tint.cyan,4);line(c,x,axis+6,x,axis+19,"#8fe0df77");
-          label(c,d===0?"O":Math.abs(d)===f?"F":"2F",x,axis+39,{size:18,color:tint.cyan});
+          label(c,d===0?"O":Math.abs(d)===f?"F":"2F",x,axis+(bench?50:39),{size:bench?33:18,color:tint.cyan});
         }
         const imageX=lx+result.v*scale;
         const exit=off?width-58:sx;
@@ -244,7 +275,7 @@ export function createLensScene(onMove){
           if(travel)point(c,ox,y,color,3);
           hits.forEach((hit,j)=>{
             const slope=slopeFor(hit),endY=hit+(exit-lx)*slope;
-            trace(c,[[ox,y],[lx,hit],[exit,endY]],color,travel,j===1?2.5:1.7);
+            trace(c,[[ox,y],[lx,hit],[exit,endY]],color,travel,j===1||bench?2.5:1.7);
             if(virtual&&travel===1)line(c,lx,hit,imageX,axis+(y-axis)*result.m,color,1.4,[6,6]);
           });
           if(virtual&&travel===1)point(c,imageX,axis+(y-axis)*result.m,color,3.2);

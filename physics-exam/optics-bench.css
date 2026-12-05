@@ -1,0 +1,93 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color: #172b36;
+  background: #edf1f0;
+  --line: #dce6e5;
+  --ink-light: #eaf7fa;
+  --bench: #101f2b;
+  --accent: #00766f;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1500px; margin: 0 auto; padding: 14px clamp(10px, 2.6vw, 36px) 22px; }
+main > small { color: #37625e; font-weight: 690; }
+h1 { font-size: clamp(1.55rem, 3.2vw, 2.5rem); line-height: 1.2; margin: 4px 0 8px; }
+h2, h3, p { margin: 0; }
+h2 { font-size: 1.18rem; }
+h3 { font-size: 1rem; }
+main > p:first-of-type { margin-bottom: 10px; font-size: clamp(1rem, 1.4vw, 1.22rem); font-weight: 720; }
+button, textarea, input, select { font: inherit; }
+button, select { color: #203943; cursor: pointer; }
+button, select, textarea { border: 1px solid #a9bebd; border-radius: 8px; background: #fff; }
+button, select { min-height: 42px; padding: 6px 12px; }
+button { font-weight: 680; }
+button:hover { background: #e4f4ed; }
+button[aria-pressed="true"] { background: #d9f2e8; border-color: #59a694; color: #15473d; }
+:focus-visible { outline: 3px solid #dd8934; outline-offset: 2px; }
+a { color: #00675d; text-underline-offset: 3px; }
+[hidden] { display: none !important; }
+.optical-bench { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 29%); border: 1px solid #233b43; border-radius: 15px; overflow: hidden; }
+.optical-view { margin: 0; min-width: 0; background: #0a1724; color: var(--ink-light); }
+.optical-view svg { display: block; width: 100%; height: auto; aspect-ratio: 740 / 344; }
+.optical-view svg text { font-family: inherit; font-size: 21px; font-weight: 650; paint-order: stroke; stroke: #142b3899; stroke-width: 2px; }
+.optical-view .lens-canvas { display: block; width: 100%; height: auto; aspect-ratio: 1160 / 510; touch-action: pan-y; }
+.optical-view .lens-canvas[data-grab] { cursor: grab; }
+.optical-view .lens-canvas[data-dragging] { cursor: grabbing; }
+.optical-view figcaption { padding: 6px 12px 9px; color: #cbe1e7; font-size: .9rem; }
+.bench-side { display: grid; align-content: start; gap: 10px; min-width: 0; padding: clamp(11px, 1.4vw, 20px); color: var(--ink-light); background: var(--bench); }
+.bench-side p { color: #d2e5e9; }
+.control-stack { display: grid; gap: 8px; }
+.control-field { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 2px 10px; font-weight: 650; }
+.control-field select { min-width: 70px; max-width: 100%; }
+.control-field input { display: block; width: 100%; min-height: 34px; margin: 0; accent-color: #74e1c9; cursor: pointer; }
+.control-field output { color: #a8f4db; font-variant-numeric: tabular-nums; }
+.channel-buttons { display: flex; flex-wrap: wrap; gap: 6px; }
+.channel-buttons button { flex: 1; white-space: nowrap; }
+.live-readings { display: grid; gap: 2px; margin: 0; padding: 8px 10px; border: 1px solid #3c545e; border-radius: 9px; background: #162d3a; }
+.live-readings div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 8px; }
+.live-readings dt { color: #c6dce1; }
+.live-readings dd { margin: 0; font-weight: 730; color: #f5fbfc; font-variant-numeric: tabular-nums; }
+.screen-camera { display: grid; grid-template-columns: minmax(94px, 132px) minmax(0, 1fr); align-items: center; gap: 9px; }
+.screen-camera canvas { width: 100%; height: auto; display: block; border: 4px solid #7e8b8f; border-radius: 4px; }
+.screen-camera p { font-size: .88rem; }
+.bench-journal, .bench-summary, .bench-detail { padding: 12px clamp(12px, 2vw, 22px); margin-top: 10px; border: 1px solid var(--line); border-radius: 12px; background: #fffefa; }
+.journal-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; justify-content: space-between; }
+.capture { background: var(--accent); border-color: var(--accent); color: #fff; }
+.capture:hover { background: #005d57; }
+.book-status { color: #49635e; font-size: .91rem; margin: 5px 0 7px; }
+.book-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+th, td { padding: 6px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+th { background: #edf6f2; color: #2d5449; }
+td { vertical-align: middle; }
+textarea { width: 100%; padding: 7px 9px; resize: vertical; color: #213944; }
+td textarea { display: block; min-width: 132px; }
+.bench-summary { display: grid; gap: 6px; }
+.bench-summary label { font-size: 1.15rem; font-weight: 740; }
+.bench-summary p { color: #405950; }
+.bench-detail summary { cursor: pointer; color: #31574d; font-weight: 720; }
+.bench-detail p, .bench-detail .book-scroll { margin-top: 8px; }
+.empty-record { color: #49635e; padding: 8px; }
+.bench-links { display: flex; flex-wrap: wrap; gap: 8px 18px; padding-top: 12px; }
+.bench-links a { display: inline-flex; min-height: 38px; align-items: center; }
+@media (min-width: 900px) {
+  .projection-document .optical-view svg { max-height: max(250px, calc(var(--projection-room, 540px) - 58px)); }
+}
+@media (max-width: 720px) {
+  .optical-bench { grid-template-columns: minmax(0, 1fr); }
+  .bench-side { gap: 8px; }
+  .control-stack:has(.control-field:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .live-readings { grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr)); gap: 5px 13px; }
+  .live-readings div { display: flex; flex-wrap: wrap; column-gap: 5px; }
+  .live-readings dd { overflow-wrap: anywhere; }
+  .optical-view figcaption { font-size: .82rem; }
+  .screen-camera { order: -1; grid-template-columns: 106px minmax(0, 1fr); }
+  .control-stack > .channel-buttons { grid-column: 1 / -1; }
+  .bench-journal table, .bench-journal tbody { display: block; }
+  .bench-journal thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .bench-journal tbody tr { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 5px 0; border-bottom: 1px solid var(--line); }
+  .bench-journal td { border: 0; padding: 4px 5px; overflow-wrap: anywhere; }
+  .bench-journal td[data-label]::before { content: attr(data-label); display: block; color: #426658; font-size: .82rem; font-weight: 680; }
+  .bench-journal td:last-child, .bench-journal td:first-child { grid-column: 1 / -1; }
+}
