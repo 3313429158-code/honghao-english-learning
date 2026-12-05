@@ -174,7 +174,7 @@ function makeStockRecipe(group,index,variant,solid,liquid,n,m) {
   const leave = 1 + (index + Number(variant)) % 2;
   const solidName = ingredients[solid].plural;
   const liquidName = ingredients[liquid].food;
-  const dose = index >= 6 ? 1 + (index + Number(variant)) % 2 : 1;
+  const dose = index >= 6 ? 1 + (index + Number(variant)) % 2 : index >= 4 ? 2 : 1;
   const max = stock[solid] - leave;
   const limits = [
     [max,max, `Leave ${amount(solid,leave)} in the jar and use the rest.`,

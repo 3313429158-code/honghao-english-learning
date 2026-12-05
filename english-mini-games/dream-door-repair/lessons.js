@@ -162,7 +162,7 @@ chapters.push({
   name: '星桥换轨站', english: 'The Star Bridge Junction', focus: 'before / after · only then',
   backdrop: 'tower.webp', imageAlt: '云上的风塔和青绿色梦门。',
   guide: '先找出哪一步必须先做，再操作磁栓、雾阀和月轨。可以重置顺序再试。',
-  orders: ['101','010','110','001','100','011','111','000','100','011','001','110'],
+  orders: ['101','010','110','001','100','011','111','000','100','011','001','111'],
 });
 
 const bridgeMechanisms = [
