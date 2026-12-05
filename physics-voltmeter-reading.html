@@ -30,13 +30,14 @@ function render(){
  const redStart=reversed?229:149,blackStart=reversed?149:229;
  let s='<defs><linearGradient id="case" x2="0" y2="1"><stop stop-color="#e0dfd4"/><stop offset="1" stop-color="#979f94"/></linearGradient><radialGradient id="glow"><stop stop-color="#ffffde"/><stop offset=".45" stop-color="#ffda75" stop-opacity=".85"/><stop offset="1" stop-color="#ffc54c" stop-opacity="0"/></radialGradient></defs>';
  s+=wire('M132 73 C102 62 68 63 49 105 Q40 124 50 147','#91442e')+wire('M122 147 C149 151 111 197 149 215','#46433c')+wire('M229 215 C294 224 279 125 242 73','#403d38');
- s+='<rect x="112" y="19" width="150" height="64" rx="8" fill="url(#case)" stroke="#626b60"/><rect x="136" y="25" width="102" height="26" rx="4" fill="#1e392f"/>'+label(187,45,voltage.toFixed(1)+' V',18,'#e6f0c6')+label(131,101,'＋ 正极',14)+label(244,101,'− 负极',14);
+ s+='<rect x="112" y="19" width="150" height="64" rx="8" fill="url(#case)" stroke="#626b60"/><rect x="136" y="25" width="102" height="26" rx="4" fill="#1e392f"/>'+label(187,45,voltage.toFixed(1)+' V',18,'#e6f0c6')+label(131,101,'＋ 正极',14)+label(223,101,'− 负极',14);
+ s+=line(112,68,132,73,'#91442e',5)+line(249,83,242,73,'#403d38',5);
  for(const [x,col] of [[132,'#a03e2c'],[242,'#2f3733']])s+='<circle cx="'+x+'" cy="73" r="8" fill="'+col+'" stroke="#bca674" stroke-width="2"/>';
  s+='<g class="pin" data-act="toggle"><title>拨动开关</title>'+image(closed?'switch11':'switch01',39,105,96,58)+label(86,183,'开关 · '+(closed?'闭合':'断开'),14)+'</g>';
  s+=image(closed?'lamp11':'lamp01',137,151,104,80);
  if(closed)s+='<circle cx="189" cy="177" r="'+(voltage===3?22:13)+'" fill="url(#glow)"/>';
  for(const [x,post] of [[149,147],[229,231]])s+=line(x,215,post,202,'#6e593b',3)+'<circle cx="'+post+'" cy="202" r="3" fill="#c2a472"/>';
- s+=label(187,252,'灯泡 · 15 Ω',15);
+ s+=label(193,144,'灯泡 · 15 Ω',15);
  s+='<rect x="310" y="155" width="256" height="80" rx="10" fill="#c9baa0" stroke="#817862"/><g class="pin" data-act="zoom" transform="translate(308,25)"><title>放大表盘</title>'+dial()+'</g>';
  function probe(x,end,bottom,col){
   const d='M'+x+' 215 C'+x+' '+bottom+' '+(end-40)+' '+bottom+' '+end+' '+(bottom-12)+' Q'+(end+6)+' '+(bottom-20)+' '+end+' 215';
