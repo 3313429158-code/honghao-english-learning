@@ -30,6 +30,14 @@
       if(row.head.length===5){row.head.push('计时方式');row.values.push('旧记录未注明')}
     }
   }
+  const extraColumns=typeof observationExtras==='function'?observationExtras(true):null;
+  if(extraColumns){
+    for(const row of history){
+      if(!row.head.includes(extraColumns[0])){
+        row.head.push(...extraColumns);row.values.push(...extraColumns.map(()=> '旧记录未注明'))
+      }
+    }
+  }
   function persist(){
     try {localStorage.setItem(key,JSON.stringify(history));return true} catch {status.textContent='当前浏览器未能保存，记录仍在本页。';return false}
   }
@@ -49,11 +57,12 @@
   function capture(){
     const observation=generic?readModel():readInstrument();
     if(typeof observation==='string'){status.textContent=observation;return}
-    const {head,values}=observation;
+    const head=[...observation.head],values=[...observation.values];
+    if(extraColumns){head.push(...extraColumns);values.push(...observationExtras(false))}
     history.push({head:[...head],values:[...values],note:''});render(head);
     if(persist())status.textContent='已记录第 '+history.length+' 组。';
     if(generic && phase!=='done'){
-      if(!samples.some(r=>JSON.stringify(r)===JSON.stringify(values)))samples.push([...values]);
+      if(!samples.some(r=>JSON.stringify(r)===JSON.stringify(observation.values)))samples.push([...observation.values]);
       const next=lab.pending(samples);
       if(!next){keysLocked(true);finish('对照已完成。请用两组记录说明你观察到的变化。')}
       else {prepare();status.textContent+=' '+next}
@@ -83,7 +92,7 @@
       case 6:return stable&&!issue()&&Math.abs(eye-topY())<=5?result(['水样','温度 / ℃'],[selected('sample'),temp]):'先将玻璃泡完全浸入水中，等液柱稳定，再把眼睛移到液柱顶端的高度。';
       case 8:return state==='run'?'等这个模拟分钟结束再读表。':result(['时刻 / min','温度 / ℃','热源'],[minute,temp.toFixed(1),minute===0?'初温':mode==='on'?'加热':'已撤去']);
       case 9:return result(['入射角 / °','纸板','反射光在纸板上','反射角 / °'],[value('angle'),byId('fold').checked?'折起':'展平',byId('fold').checked?'不可见':'可见',byId('fold').checked?'无法在板上读出':value('angle')]);
-      case 10:return result(['物距 / cm','镜后蜡烛距镜 / cm','重合'],[value('u'),value('v'),value('u')===value('v')?'是':'否']);
+      case 10:if(typeof screenInPlace==='function'&&screenInPlace())return result(['物距 / cm','镜后蜡烛距镜 / cm','重合'],[value('u'),'已移开','—']);return result(['物距 / cm','镜后蜡烛距镜 / cm','重合'],[value('u'),value('v'),value('u')===value('v')?'是':'否']);
       case 14:{const {u,d}=optics();return result(['焦距 / cm','物距 / cm','镜屏距离 / cm','屏上或透镜中所见'],[s.f,u,off?'已撤屏':d,byId('msg').textContent])}
       case 16:{const w=value('weights'),r=value('rider');return phase>0&&Math.abs(w+r-unknown[trial])<.001?result(['砝码 / g','游码 / g','物体质量 / g'],[w,r,(w+r).toFixed(1)]):'先空载调平，再增减砝码和移动游码，使横梁平衡。'}
       case 17:return loaded?result(['材料','体积 / cm³','质量 / g'],[selected('mat'),value('vol'),(value('vol')*value('mat')).toFixed(1)]):'把选好的样品放上电子秤。';
