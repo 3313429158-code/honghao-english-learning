@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f3eb;color:#19382f;font:16px/1.55 system-ui,sans-serif}main{max-width:1020px;margin:auto;padding:14px}h1{font-size:clamp(22px,4vw,32px);margin:.25em 0}p{margin:.4em 0}a{color:#215e4d}section,details{margin:12px 0;padding:14px;border:1px solid #cdd6ca;border-radius:14px;background:#fffefa}button,textarea{font:inherit}button{border:1px solid #7c9688;border-radius:8px;background:white;color:#204939;padding:8px 13px;cursor:pointer}button.primary{background:#225c49;color:white}.bench{background:repeating-linear-gradient(2deg,#e6cfab 0,#efdcbe 6px,#ecd7b8 14px);border-radius:12px;margin-top:8px}svg{display:block;margin:auto;width:100%;max-height:54vh;min-height:240px}.endpoint,.socket{cursor:pointer}.endpoint:focus{outline:2px solid #246248}#connectionHint{font-size:14px;color:#4e6558}.bench{overflow:hidden}.socket:focus{outline:2px solid #246248}svg text{text-anchor:middle;fill:#21372e;font-weight:700;font-size:15px}.lead{fill:none;stroke:#443c33;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.flow{fill:none;stroke:#9fe7da;stroke-width:2.8;stroke-dasharray:2 11;animation:run .8s linear infinite;pointer-events:none}@keyframes run{to{stroke-dashoffset:-26}}@media(prefers-reduced-motion:reduce){.flow{animation:none}}.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}h2{font-size:19px;margin:0}textarea{display:block;width:100%;border:1px solid #a8b9ac;border-radius:6px;padding:8px;background:white;color:#18352d}table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:7px;border-bottom:1px solid #dbe2d7}th{background:#edf1e7}td:last-child{width:40%}.scroll{overflow:auto}summary{cursor:pointer}small{color:#4e6558}@media(max-width:520px){main{padding:8px}section,details{padding:10px}th,td{padding:4px;font-size:13px}svg{min-height:0;max-height:none}.bar{gap:6px}}
 .bench{background:#d1b491 url(data:image/webp;base64,UklGRugIAABXRUJQVlA4INwIAADwlgCdASqEAwgCPolEn0wlI6KlIAgAoBEJaW7//2wCgfGvQZfGP9rf/SP//x/+OJjn5YV/9z/uPvOr//5GIDJPyALc0fojrJtsBVk22AqybbAVZIoEdZNtgKsm2wFWTbYCmapVdOXtKBVk22AqxbknVZNtTo5e2p1WLzYCOXtJwq6MAsMc9Q9feZ5Va7Lc+3U4r4DxsGLXgNDTZMOL4N2Wfi8Bn+iptJc/c1cUjuGsKvYTaUs83S8M5e2p1U9FtDd4DCIsc6KoCOsm2B15zxpiqVGrhQ+vvOqWfx/Lvd0cvaQxZztyBVkw2INk22AtLj7aNFI0WYDVUPeuyyHbo2TZ9zewh4IS54c9Q8WM09Kpi3R3qyXn7+pHjay4Gq/arH3Hb7WTbYCOTQ9deQ9Rjwln1ozRjCJO4oAL6ba7xknoWxqqzgK/+XtKBU53JOpmv5XSwn5PFkxKAqc+SgVYvxZw8Ry7Le7nOLt0bJtsBVi81+WqWfTxX6WESxP8uKn7z0gaHcdTD7HtI5Zx0TgQ9CO0Lh02TEoCOTtwX34jxDrJtqdU01fwOYVW3V48Omaa1PE721OqyYk2TRP/zYIMoIs2hryO86o9bqxo9fYenWf0R1i0VciI8ZUQn0UPjKm0kVw5kVDDNXZQc0NDnULfLz0bP2EAiKnhm/Ir7wGFvl56ip4c9QAcS2smJPy2TPZy594OseIZ9NpMstGgB6+5wCp4c9Jc8E2n/OOdQiA/Nf7qlVrnCvvPSRGVNVKexz0lz9Tah6+89Jb2M4EUmYzRtGgw3aXP3npBF3npLnhz1FET0Dk7wGFz951Sph/dqz/LhctxJ+TxYvNTo+mnHjerhwRD1wTHlT950Y4SVH453W3P+XmvslUxg8uKpYjrJtmZrJhsZpadCNGHPUPX3nUHJ8ujGRADuZ5I2sgVVJG7kd56iny5qyp+8EJc/U1UqfvPRs/XK4Jl/YXjGWAI6yYlATlHxd0zuKBHWTEk6rF5qdUuGLtgi0ueHBEURQDaXP1NqLMwxInJQ/4meOfydygKsm0hi2LyUCrFuUBTO+vgXkfokAvJQs6vr7z1FT4to+XcR4h0524MWyYlAVZNtgKneBoKsm2vx8nzYCPltx8smdOeDPptqdFhEsR0722Aqyba+/Gifw+S4dQfHh0znYbdye+QVO9tffYqWoRGj8rtYfQOC+k1erc9Jda6yamgwd0eljrFuT8s72zM05UkbwPBBtDXkd4Iip+89JYemGcdTgSeidrJiT8fJ3JOqc7bEDKBbH7SVyOmax4y8ERUahrN0HiHkGAAHPusuReIRGjbtTtA3Ss/L22AiwT4fbKbBFfU2ooxB9MSgKneHB1TvbUxbF5IYs581OjfEofHI0xJ+iOsW3AsjR6J2smHB1WTbUxZcSiGyGHy9tTkjR45pasSaG7wNfGot20b0aIoibkA19U3D7QBGQ3U2op8vBCRW4dKaYin8vPUPGW7NhU7SXP3giKn7wGFz9Szgkyn5+Lz0lj5U1JjxnLLonsqfo1sCjdbYxhEZeeoqfvOoBoqaqVP3nVKewmqFvlTahrTcu+brhCrm+HS0RCTtYlB+7lxCVfLTXic1Lkd51R4rDQuK7pnPe1AAP7gnd8//iL8ofk9Uf528reUuZIJZn0je1pgxuoK44jnd281QCZ4vwSvAfGjeuIBY+LOWWhEQE/csU6jrMCUQCV5Mtpv4BXieVTe+TIkW2eifswLeHpIjnkYmXUJLqtd/5ls/ewt+vd7G5aI1jawADQwGNGtJlRZNSb4142t0VfpAhHdFyCmh90iVVbR7iwXZsbQuHbg70cj1XaFlNqr/DWsji7PEHxGV1pqwoeuhrcXCY+/ZAG3WjHeOXUH7ZFq3A0pNxmiou90RMykMcLA8oCG1sktEYdHMDeOB4XuItoxj5+1ioqSchm0xFR3rNnyhvpDPw+nuBesNYOLp6i9X3OoqSIgCK62y2PE1WdTNl6E+GxgEIm/EliYT156tdeteC31hYwch48LzTrWsomFDWP633u2TYfYt+jg1JXs1EYtwOujgfbDTaf3JGC9Dr6cVhwnKs0mTon35i7QmsksgvL0CSFkCRQA4nfhpiJcYfZv20qjW6LhbQpUiG6uK16116vbvr1ruQJrUzLq769XrbyEYs+1RduPqpz8+8wtm0fOWKRUlcrOrwYDRcijW2i1ixwOkB77pACv9Wtsu0rdd5/LGEtPR5vk2fb6BFVarV8i2x2GUY4Bf3mIt/W75NTZStW1iyywa4z0NowhpamTjwEw0ulKAzTf5LJLXaAR3LmEB7hW566vMHGsi3N3iFtAiNUEWoCeMhEoIVKUt2HkOpvRAHDI9YpOZ/axtybfEJmp3W1Zv5g8HdboUeDkmt6egUz4b+IIgujOP4KcV8ZAzmLu8mgKO4gy4YCDn7IEu1WOo70SDRSfVB7rLVU8lwRQQK9oVrnYdlXJLjJuAuZ57BzHpjguRLEqSX6c6qw7sFmqrGUiprPDw2zkayJism2CkVSMWo/sWsfuA5Yr+sk/dAYGJQQe0p33MtXVNtke49Wg0Zc1Lq3BXGzz0Yik2AjtsBG0QF9ClIZZwubZq+wEUbJ3NzmdjOCBxJg9BE1DRmDnAiId019DzRtUIV6OiVBXZaBch0YraQtu3KpM8uo17toqrC1EvlldTverO7wDAd2COwbPZKqoQktab//FQf4ZGwh1ljxMkGk0NA/jSyJ2CTMazJV8dafAcjDoN5R/wzAyhMRPWc4cgoEAYioHtp/A5qt6fnL0DtMCn9X9XQFWVWvivchtrjuZleruK1m4uQKUi7F7diBB59RPvbfaxoYeK/Ocvc93N3RCD8WSZ7CZWx/MijiwdL5JyhYChK4ud76DH/NLMWgc+1+k2Ojae/sUTLALxn0jDI1wh7GygUDaFBVL58LgqHBrv8qjok5ru024+FQohxSeYKjckLLc+D/AIJkvPS9Uly33NQ8LOQYoFUmMhqxz1/dlnmlHjiJT+o25Nmk6PKUSxRgAAAA=) center/cover;border:5px solid #795f45;box-shadow:inset 0 0 18px #73563250,0 4px 8px #40322428}#board{max-height:65vh}.bench image{filter:drop-shadow(1px 3px 2px #44362266)}.wireShade,.wireSheen{fill:none;stroke-linecap:round;stroke-linejoin:round}.wireShade{stroke:#503b2e;stroke-width:6;opacity:.25}.lead{stroke:#322e2c;stroke-width:5.5}.wireSheen{stroke:#887c71;stroke-width:1.1}.flow{stroke:#b7ffde;stroke-width:1.9}.bench svg text{paint-order:stroke;stroke:#e1c6a2;stroke-width:2.5;stroke-linejoin:round}.bench .endpoint text{stroke:none}@media(max-width:520px){.bench{border-width:3px}#board{max-height:none}}#locations button[aria-pressed="true"]{background:#254f42;color:white}#locations{padding-bottom:10px;border-bottom:1px solid #d6dfd5;margin-bottom:10px}</style><main><small><a href="physics-catalog.html">物理实验室</a>　·　实验 52</small><h1>探究并联电路中开关的作用</h1><p>把同一个开关换个位置。断开它，哪盏灯还能亮？</p>
-<section><div class="bar" id="locations" role="group" aria-label="给开关换位置"><strong>把开关移到</strong><button data-location="0">干路</button><button data-location="1">甲灯支路</button><button data-location="2">乙灯支路</button></div><div class="bar"><button id="toggle" class="primary"></button><strong id="status" aria-live="polite"></strong></div><p>点上方按钮换位置，再点开关两端的 ①、② 接好线头，最后闭合开关。</p><p id="connectionHint" role="status"></p><div class="bench"><svg id="board" viewBox="0 0 510 385" aria-label="并联电路实验台"></svg></div></section>
+<section><div class="bar" id="locations" role="group" aria-label="给开关换位置"><strong>把开关移到</strong><button data-location="0">干路</button><button data-location="1">甲灯支路</button><button data-location="2">乙灯支路</button></div><div class="bar"><button id="toggle" class="primary"></button><strong id="status" aria-live="polite"></strong></div><p>换位置时两端导线会自动接好。闭合、断开开关，观察甲灯和乙灯。</p><div class="bench"><svg id="board" viewBox="0 0 510 385" aria-label="并联电路实验台"></svg></div></section>
 <section><div class="bar"><h2>实验数据记录</h2><button id="record">＋ 记录当前实验</button></div><p id="notice" role="status">先记录两灯都亮时的情形，再做断开开关的对照。</p><div class="scroll"><table><thead><tr><th>组次</th><th>开关位置</th><th>开关与接线</th><th>我的观察</th></tr></thead><tbody id="rows"></tbody></table></div></section>
 <section><h2>我的总结</h2><p>比较你记录的两组。开关在哪个位置能控制两盏灯？哪个位置只控制一盏？</p><textarea id="note" rows="3" aria-label="我的总结"></textarea><details><summary>写完后对照</summary>从电源正极沿每条路走回负极。两条路都要经过干路开关；支路开关只在其中一条路上。再想想暖菜板：要让第二根电热丝单独接通，它的开关应放在哪里？</details></section><details><summary>本组实验</summary><a href="physics-lamp-connections.html">51 串联与并联</a> · <a href="physics-ammeter-reading.html">53 用电流表测量电流</a> · <a href="physics-series-current.html">54 串联电流</a> · <a href="physics-parallel-current.html">55 并联电流</a></details></main>
 <script>
@@ -11,23 +11,18 @@ const el=id=>document.getElementById(id);
 const names=['干路','甲灯支路','乙灯支路'];
 const sites=[[76,267],[193,72],[193,181]];
 const key='physics-52-records-v1', noteKey='physics-note-'+document.title;
-let site=0,closed=true,leads=[true,true],records=[];
+let site=0,closed=true,records=[];
 try{records=JSON.parse(localStorage.getItem(key)||'[]');el('note').value=localStorage.getItem(noteKey)||''}catch{}
 function save(k,v){try{localStorage.setItem(k,v)}catch{el('notice').textContent='当前浏览器无法保存到下次打开。'}}
 const pic=(name,x,y,w,h)=>'<image href="'+assets[name]+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'"/>';
 const txt=(x,y,t)=>'<text x="'+x+'" y="'+y+'">'+t+'</text>';
 function wire(d,on){return '<path class="wireShade" transform="translate(1,3)" d="'+d+'"/><path class="lead" d="'+d+'"/><path class="wireSheen" transform="translate(0,-1)" d="'+d+'"/>'+(on?'<path class="flow" d="'+d+'"/>':'')}
 function circuit(){
- const conducting=closed && leads.every(Boolean);
- const pass=n=>n!==site || conducting;
+ const pass=n=>n!==site || closed;
  return [pass(0)&&pass(1),pass(0)&&pass(2)];
 }
 function socketPoint(i,end){
  const [x,y]=sites[i];return i===0?[x,y+(end===0?32:-32)]:[x+(end===0?-32:32),y];
-}
-function endButton(i,end){
- const [x,y]=socketPoint(i,end),wired=leads[end],label='线头 '+(end+1);
- return '<g role="button" tabindex="0" class="endpoint" data-end="'+end+'" aria-label="'+label+'，'+(wired?'已接，点按拔开':'待接，点按接好')+'"><circle cx="'+x+'" cy="'+y+'" r="17" fill="#ffffff" fill-opacity="0"/><circle cx="'+x+'" cy="'+y+'" r="'+(wired?6:11)+'" fill="'+(wired?'#876849':'#fff5d9')+'" stroke="'+(wired?'#624a38':'#b24921')+'" stroke-width="2"/>'+(wired?'':'<text x="'+x+'" y="'+(y+5)+'">'+(end+1)+'</text>')+'</g>';
 }
 function render(){
  for(const button of el('locations').querySelectorAll('button'))button.setAttribute('aria-pressed',String(Number(button.dataset.location)===site));
@@ -52,13 +47,8 @@ function render(){
  s+='<g class="socket" tabindex="0" role="button" data-site="'+i+'" aria-label="'+names[i]+(selected?'开关，点击切换通断':'接入位')+'">'+title(selected?'拨动开关':'把开关移到'+names[i]);
  s+='<rect x="'+(x-40)+'" y="'+(y-40)+'" width="80" height="80" rx="10" fill="'+(selected?'#fff3d9':'#fff9ec')+'" fill-opacity="0"/>';
  if(selected){
- // Orient the knife switch along the wire. The two removable leads touch the
- // switch terminals only while attached.
  s+='<g transform="translate('+x+' '+y+') rotate('+(i===0?-90:0)+')">';
- for(let k=0;k<2;k++){
- const sign=k===0?-1:1;
- s+=wire('M'+(32*sign)+' 0 L'+(leads[k]?23*sign:30*sign)+' '+(leads[k]?0:9),false);
- }
+ for(const sign of [-1,1])s+=wire('M'+(32*sign)+' 0 L'+(19*sign)+' 0',false);
  const bladeY=closed?-2:-23;
  s+='<rect x="-28" y="-13" width="56" height="28" rx="4" fill="#756854"/><rect x="-28" y="-16" width="56" height="28" rx="4" fill="url(#porcelain)" stroke="#a99983"/>';
  for(const post of [-19,19])s+='<ellipse cx="'+post+'" cy="3" rx="5" ry="3" fill="#9e7542"/><rect x="'+(post-4)+'" y="-4" width="8" height="7" fill="url(#brass)"/><ellipse cx="'+post+'" cy="-4" rx="4" ry="2.3" fill="#ead290"/>';
@@ -66,30 +56,28 @@ function render(){
  }else{s+=wire('M'+a+' '+b+' L'+c+' '+d,i===0?any:on[i-1])}
  s+='</g>';
  s+=i===0?txt(x+61,y+4,names[i]+(selected?' · S':'')):txt(x,y+29,names[i]+(selected?' · S':''));
- if(selected)s+=endButton(i,0)+endButton(i,1);
+
 
  }
  function arrow(x,y,angle){return '<path transform="translate('+x+' '+y+') rotate('+angle+')" d="M-4 -3 L2 0 L-4 3" fill="none" stroke="#b7fff0" stroke-width="2"/>'}
  if(any)s+=arrow(76,321,-90)+arrow(415,258,90);
  for(let i=0;i<2;i++)if(on[i])s+=arrow(262,sites[i+1][1],0)+arrow(389,sites[i+1][1],0);
  for(const x of [76,415])s+='<circle cx="'+x+'" cy="181" r="5.5" fill="url(#brass)" stroke="#584a38" stroke-width="1.2"/>';
- el('connectionHint').textContent=leads.every(Boolean)?'两个线头已接好。点开关手柄观察通断，也可以点接线柱拔开线头。':'请点开关旁带数字的圆点接好线头。还差 '+leads.filter(v=>!v).length+' 个。';
  el('board').innerHTML='<defs><linearGradient id="porcelain" x2=".25" y2="1"><stop stop-color="#fffdf5"/><stop offset=".65" stop-color="#eee6d4"/><stop offset="1" stop-color="#c7bba2"/></linearGradient><linearGradient id="brass"><stop stop-color="#95672d"/><stop offset=".4" stop-color="#f6df9c"/><stop offset="1" stop-color="#aa7837"/></linearGradient><radialGradient id="bulbHalo"><stop offset="0" stop-color="#ffffe5"/><stop offset=".2" stop-color="#fff29a" stop-opacity=".92"/><stop offset=".55" stop-color="#ffc54c" stop-opacity=".50"/><stop offset="1" stop-color="#ffc54c" stop-opacity="0"/></radialGradient></defs>'+s;el('toggle').textContent=closed?'断开开关':'闭合开关';el('status').textContent=names[site]+'开关已'+(closed?'闭合':'断开');
 }
-function moveSwitch(n){if(n===site)return;site=n;closed=false;leads=[false,false]}
+function moveSwitch(n){if(n===site)return;site=n;closed=false}
 el('locations').onclick=e=>{const button=e.target.closest('[data-location]');if(button){moveSwitch(Number(button.dataset.location));render()}};
 function use(e){
- const terminal=e.target.closest('[data-end]'),slot=e.target.closest('[data-site]');
- if(!terminal&&!slot)return;
- let focus;
- if(terminal){const k=Number(terminal.dataset.end);leads[k]=!leads[k];focus='[data-end="'+k+'"]'}
- else{const n=Number(slot.dataset.site);if(n===site){closed=!closed}else{moveSwitch(n)}focus='[data-site="'+n+'"]'}
- render();if(e.type==='keydown')el('board').querySelector(focus).focus();
+ const slot=e.target.closest('[data-site]');
+ if(!slot)return;
+ const n=Number(slot.dataset.site);
+ if(n===site)closed=!closed;else moveSwitch(n);
+ render();if(e.type==='keydown')el('board').querySelector('[data-site="'+n+'"]').focus();
 }
 el('board').onclick=use;el('board').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();use(e)}};
 el('toggle').onclick=()=>{closed=!closed;render()};
 function addRow(r,i){const tr=el('rows').insertRow();for(const v of [i+1,r.place,[r.state,r.connection].filter(Boolean).join(" · ")])tr.insertCell().textContent=v;const field=document.createElement('textarea');field.rows=1;field.placeholder='甲灯……乙灯……';field.setAttribute('aria-label','第'+(i+1)+'组观察');field.value=r.obs;field.oninput=()=>{r.obs=field.value;save(key,JSON.stringify(records))};tr.insertCell().append(field)}
-el('record').onclick=()=>{const r={place:names[site],state:closed?'闭合':'断开',connection:leads.every(Boolean)?'两端接好':leads.map((v,i)=>v?'':'线头'+(i+1)+'脱开').filter(Boolean).join('、'),obs:''};records.push(r);addRow(r,records.length-1);save(key,JSON.stringify(records));el('notice').textContent='第 '+records.length+' 组已记录，请写下两盏灯的状态。'};
+el('record').onclick=()=>{const r={place:names[site],state:closed?'闭合':'断开',connection:'两端接好',obs:''};records.push(r);addRow(r,records.length-1);save(key,JSON.stringify(records));el('notice').textContent='第 '+records.length+' 组已记录，请写下两盏灯的状态。'};
 el('note').oninput=()=>save(noteKey,el('note').value);
 records.forEach(addRow);render();
 </script></html>
