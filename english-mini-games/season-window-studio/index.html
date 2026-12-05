@@ -6,16 +6,16 @@
   <meta name="theme-color" content="#344e43">
   <meta name="description" content="读懂英文图纸，把彩玻璃转到正确方向，修好四季花窗。">
   <title>四季花窗工坊 · 英语图纸小游戏</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="puzzles.js" defer></script>
-  <script src="glass.js" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=challenge-21-30">
+  <script src="puzzles.js?v=challenge-21-30" defer></script>
+  <script src="glass.js?v=challenge-21-30" defer></script>
+  <script src="game.js?v=challenge-21-30" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="top-inner">
       <a class="back" href="../"><span aria-hidden="true">‹</span> 英语小游戏</a>
-      <button id="album-button" type="button">花窗记录 <strong id="completed">0 / 48</strong></button>
+      <button id="album-button" type="button">花窗记录 <strong id="completed">0 / 60</strong></button>
     </div>
   </header>
   <main>
@@ -59,6 +59,7 @@
             <div id="preview-wrap">
               <canvas id="preview" width="148" height="148" hidden aria-hidden="true"></canvas>
               <p id="preview-label">先选玻璃</p>
+              <button id="reset-glass" type="button" hidden>还原样片方向</button>
             </div>
             <div class="turns">
               <button type="button" id="left" aria-label="逆时针旋转九十度" title="逆时针旋转 90°"><span aria-hidden="true">↶</span> 逆转</button>

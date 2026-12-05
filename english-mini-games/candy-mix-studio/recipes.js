@@ -55,6 +55,7 @@ function makeRecipe(group, index, variant = false) {
   const n = 1 + (index + group + Number(variant)) % 3;
   const m = 2 + (Math.floor(index / 3) + group + Number(variant)) % 3;
   const mode = Math.floor(index / 2);
+  if (group === 5) return makeStockRecipe(group,index,variant,c1,l1,n,m);
   const exact = (x) => [x, x];
   const start = {};
   const bounds = {};
@@ -159,4 +160,39 @@ function makeRecipe(group, index, variant = false) {
     start[id] ??= 0;
   }
   return { group, index, variant, ids: items, start, bounds, text, hint };
+}
+
+chapterList.push({
+  name: "原料补给台", short: "留料", focus: "leave · save · use the rest",
+  location: "星夜观测台", backdrop: "night", ticket: "补给台徽章",
+  example: "Leave at least two strawberries in the jar.", color: "#ded2fa",
+});
+
+function makeStockRecipe(group,index,variant,solid,liquid,n,m) {
+  const stock = { [solid]: n + 3, [liquid]: m + 1 };
+  const start = { [solid]: 0, [liquid]: 0 };
+  const leave = 1 + (index + Number(variant)) % 2;
+  const solidName = ingredients[solid].plural;
+  const liquidName = ingredients[liquid].food;
+  const dose = index >= 6 ? 1 + (index + Number(variant)) % 2 : 1;
+  const max = stock[solid] - leave;
+  const limits = [
+    [max,max, `Leave ${amount(solid,leave)} in the jar and use the rest.`,
+      "leave in the jar 是留在罐里，use the rest 是把剩下的用掉。"],
+    [2,max, `Use at least two ${solidName}, but save at least ${amount(solid,leave)} in the jar.`,
+      "at least 指下限，要同时核对用量和罐中剩余。"],
+    [max,max, `Keep exactly ${amount(solid,leave)} for the next batch. Use the rest now.`,
+      "exactly 表示必须留这么多。把剩余部分用到这杯。" ],
+    [1,max, `Add some ${solidName}. Leave at least ${amount(solid,leave)} for tomorrow.`,
+      "some 表示至少加一份。罐里还要为明天留够。"],
+  ];
+  const mode = (index + Number(variant)) % limits.length;
+  const [low,high,line,tip] = limits[mode];
+  const liquidLeft = stock[liquid] - dose;
+  const liquidLine = index >= 6
+    ? `Leave ${amount(liquid,liquidLeft)} for the next batch and use the rest of the ${liquidName}.`
+    : `Add ${amount(liquid,dose)}.`;
+  return { group,index,variant,ids:[solid,liquid],start,stock,bounds:{ [solid]:[low,high], [liquid]:[dose,dose] },
+    text: line + " " + liquidLine,
+    hint: tip + (index >= 6 ? " 液体也要按库存减去留量。" : "") };
 }

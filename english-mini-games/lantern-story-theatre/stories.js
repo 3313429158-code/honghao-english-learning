@@ -126,3 +126,52 @@ const acts = [
     ],
   },
 ];
+
+const finaleScenes = [
+  ['excited','Milo has waited all week for the puppet parade. He cannot sit still now that it is about to start.',
+    'Milo is eager to try the new shadow puppets. His feet keep tapping as the curtain rises.','期待的表演马上开始，他很兴奋。'],
+  ['nervous','Milo is opening the show alone. His hands shake as he thinks about forgetting his words.',
+    'Milo has to read a part he has never seen. What if he makes a mistake in front of everyone?','怕自己在台上出错，他很紧张。'],
+  ['disappointed','Milo hoped his drawing would be on the programme, but there was no room for it.',
+    'Milo wanted to perform his dance tonight. The director says it will have to wait until next week.','期待做的事这次没能实现，他很失望。'],
+  ['relieved','Milo thought the bell was broken. Then the site keeper tests it and the bell rings perfectly.',
+    'Milo was afraid he had lost his script. His sister finds it safe in his bag.','原先担心的事解决了，他松了口气。'],
+  ['proud','Milo built a shadow theatre from old boxes. The audience claps for the work he did on his own.',
+    'Milo practised every day until he could say all the lines. He is pleased with the work he has put in.','自己的努力有了成果，他感到自豪。'],
+  ['surprised','Milo expects a bird puppet. A dragon pops out of the box instead and his eyes go wide.',
+    'Milo thought the show was over. A second curtain opens and reveals a whole new stage.','发生了意料之外的事，他感到惊讶。'],
+  ['excited','Milo has been looking forward to the costume race. He grins as his team is called.',
+    'The director picks Milo for his favourite part. He can hardly wait to start.','马上就能参加期待的活动，他很兴奋。'],
+  ['nervous','The stage is much bigger than Milo expected. His knees shake as he waits to enter.',
+    'Milo hears his name and worries that he might start singing at the wrong time.','要上场时担心出错，他很紧张。'],
+  ['disappointed','Milo made a paper boat for the show, but it tore just before he could use it.',
+    'Milo hoped to share the stage with his friend, but his friend is too ill to come.','他盼的事没成，所以很失望。'],
+  ['relieved','Milo fears that the rain will cancel the show. A helper tells him they can perform inside.',
+    'Milo cannot find a younger actor. She waves to him from a safe spot beside the stage.','知道情况平安或有办法解决，他松了口气。'],
+  ['proud','Milo finishes the hardest song without missing a note. He smiles at what he has managed to do.',
+    'Milo helps the new cast learn every cue. He feels pleased when the group performs the whole scene.','练习或帮助伙伴有了成果，他感到自豪。'],
+  ['surprised','Milo opens what he thinks is an empty box. Bright ribbons spring out and he gasps.',
+    'Milo expects the hall to be quiet. Suddenly everyone stands and starts to clap.','突然出现没想到的事，他很惊讶。'],
+];
+
+function finaleRow(index, variant) {
+  const [feeling, main, review, hint] = finaleScenes[index];
+  const usable = ['forward','back','jump','turn','bow','up','scan','breathe'];
+  const first = usable[(index + variant * 3) % usable.length];
+  const second = usable[(index + 1 + index % 4 + variant * 3) % usable.length];
+  const a = moves[first].word.toLowerCase(), b = moves[second].word.toLowerCase();
+  const directions = [
+    'The stage note says: “First, ' + a + '. Then, ' + b + '.”',
+    'The director says: “Before you ' + b + ', ' + a + '.”',
+    'The stage note says: “After you ' + a + ', ' + b + '.”',
+  ][(index + variant) % 3];
+  return [feeling,first,(variant ? review : main) + ' ' + directions,
+    hint + ' 他先' + moves[first].meaning + '，再' + moves[second].meaning + '。', second];
+}
+
+acts.push({
+  title: '双动作谢幕', english: 'The Two-Cue Finale', asset: 'stage',
+  imageAlt: '纸灯笼照亮的童话舞台。',
+  main: finaleScenes.map((_,index) => finaleRow(index,0)),
+  review: finaleScenes.map((_,index) => finaleRow(index,1)),
+});

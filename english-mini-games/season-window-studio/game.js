@@ -154,7 +154,11 @@ function showWork(puzzle,record) {
   }
   $('preview').hidden = !piece;
   if (piece) paintGlass($('preview'),piece,record.turn,record.flip,puzzle.flip);
-  $('preview-label').textContent = piece ? '尖端朝' + directions[visualDirection(record)].chinese : '先选玻璃';
+  $('preview-label').textContent = piece
+    ? '尖端朝' + directions[visualDirection(record)].chinese + (record.flip ? ' · 已翻面' : '')
+    : '先选玻璃';
+  $('reset-glass').hidden = game.current.season !== 4;
+  $('reset-glass').disabled = !piece || record.done || (record.turn === puzzle.start && !record.flip && record.cell === null);
   $('left').disabled = !piece || record.done;
   $('right').disabled = !piece || record.done;
   $('flip').disabled = !piece || record.done;
@@ -383,6 +387,11 @@ function speak() {
 $('left').addEventListener('click',()=>turn(false));
 $('right').addEventListener('click',()=>turn(true));
 $('flip').addEventListener('click',()=>edit(record=>{ record.flip = !record.flip; }));
+$('reset-glass').addEventListener('click',()=>edit((record,puzzle)=>{
+  record.turn = puzzle.start;
+  record.flip = false;
+  record.cell = null;
+}));
 $('fit').addEventListener('click',fit);
 $('next').addEventListener('click',next);
 $('scene-next').addEventListener('click',next);

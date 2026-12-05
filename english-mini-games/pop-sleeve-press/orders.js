@@ -51,6 +51,7 @@ function buildOrder(chapter,index,version = 0) {
   const [cnA,cnB,cnC] = [base,second,extra].map(chineseFor);
   const first = (index + Math.floor(index / 4) + version) % 4;
   const other = (first + 1 + index % 3) % 4;
+  if (chapter === 4) return reprintOrder(index,version,base,second,extra,first,other);
   const goal = emptyDesign();
   let instruction, hint;
 
@@ -124,4 +125,40 @@ function checkDesign(order,design) {
     }
     return [{pos,reason:'再看一看颜色、形状和重复规律。'}];
   });
+}
+
+rooms.push({
+  name: '退样返工台', english: 'The Reprint Bench', asset: 'ink',
+  focus: 'remove / replace / keep / move', alt: '压印机和滚筒墨架组成的返工台。',
+});
+
+function reprintOrder(index,version,base,second,extra,first,other) {
+  const spare = [0,1,2,3].find(cell => cell !== first && cell !== other);
+  const start = emptyDesign();
+  start[first] = [base,second];
+  start[other] = [extra];
+  const goal = start.map(panel => panel.slice());
+  const a = nameFor(base), top = nameFor(second), third = nameFor(extra);
+  const from = ordinals[first], to = ordinals[other], empty = ordinals[spare];
+  let instruction, hint;
+  switch ((index + Number(Boolean(version))) % 3) {
+    case 0:
+      goal[first] = [base,extra];
+      instruction = `Replace the ${top} in the ${from} panel with a ${third}. Keep the ${a} underneath. Leave the other panels as they are.`;
+      hint = 'replace A with B 是拿 B 替换 A。只改指定格的上层，下面那层保持原样。';
+      break;
+    case 1:
+      goal[first] = [base];
+      goal[spare] = [second];
+      instruction = `Move the ${top} from the ${from} panel to the ${empty} panel. Leave everything else as it is.`;
+      hint = 'from 是从哪一格擦掉，to 是在哪一格重新盖上。';
+      break;
+    default:
+      goal[first] = [base];
+      goal[other] = [second];
+      goal[spare] = [extra];
+      instruction = `Move the ${third} from the ${to} panel to the ${empty} panel. Then move the ${top} from the ${from} panel to the ${to} panel. Keep the ${a} where it is.`;
+      hint = '先搬第一枚印记，空出一格，再搬第二枚。keep where it is 表示留在原位。';
+  }
+  return { start, goal, instruction, hint };
 }

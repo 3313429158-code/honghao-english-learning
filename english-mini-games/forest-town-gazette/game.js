@@ -8,7 +8,11 @@ const newDraft = (report) => ({ values: original(report), slot: 0, assisted: fal
 function loadState() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
-    if (saved && chapters[saved.chapter] && saved.main?.length === chapters.length && saved.pending) return saved;
+    if (saved && chapters[saved.chapter] && Array.isArray(saved.main) &&
+        (saved.main.length === 5 || saved.main.length === chapters.length) && saved.pending) {
+      while (saved.main.length < chapters.length) saved.main.push({ index: 0, draft: null });
+      return saved;
+    }
   } catch {
     // The game stays playable if the browser blocks local storage.
   }
@@ -181,6 +185,14 @@ function renderDraft(turn) {
     else delete node.dataset.state;
     slotIndex += 1;
   }
+  if (report.evidence) {
+    [...$("source-choices").children].forEach((source,index) => {
+      source.disabled = draft.printed;
+      source.setAttribute("aria-pressed", String(draft.source === index));
+      source.dataset.state = draft.printed && draft.source === index ? "right" :
+        draft.sourceWrong && draft.source === index ? "wrong" : "";
+    });
+  }
   $("draft-count").textContent = draft.printed ? "已核对" : `可改 ${report.slots.length} 处`;
   $("replacement").hidden = draft.printed;
   $("hint").setAttribute("aria-expanded", String(draft.hint));
@@ -199,11 +211,26 @@ function renderReport(turn) {
   const { report, draft } = turn;
   $("turn-label").textContent = state.view === "main" ? `第 ${report.index + 1} / ${chapterSize} 条公告` :
     `回练 ${state.review.index + 1} / ${state.review.queue.length}`;
-  $("turn-title").textContent = "目击记录";
-  $("evidence").textContent = report.source;
+  $("turn-title").textContent = report.evidence ? "哪条消息可以刊登？" : "目击记录";
+  $("evidence").hidden = Boolean(report.evidence);
+  $("evidence").textContent = report.evidence ? "" : report.source;
+  $("sources").hidden = !report.evidence;
+  $("source-choices").replaceChildren(...(report.evidence ?? []).map((line,index) => {
+    const source = button(line, "source-note", () => {
+      draft.source = index;
+      draft.sourceWrong = false;
+      feedback = null;
+      save();
+      renderDraft(turn);
+    });
+    source.lang = "en";
+    return source;
+  }));
   $("hint-text").textContent = report.hint;
   if (!feedback && draft.printed) {
     feedback = ["right", draft.assisted ? "公告已刊印。这条稿件已加入换稿回练。" : "事实核对无误，公告已刊印！"];
+  } else if (!feedback && draft.sourceWrong) {
+    feedback = ["wrong", "这条是推测或旧计划。找找后来真正发生的事。"];
   } else if (!feedback && draft.checked) {
     feedback = ["wrong", "草稿保留了你刚才改过的词。再核对标出的部分。"];
   }
@@ -247,6 +274,7 @@ function render() {
   renderOverview(turn);
   for (const id of ["evidence", "audio", "editing"]) $(id).hidden = !turn;
   $("end").hidden = Boolean(turn);
+  $("sources").hidden = !turn?.report.evidence;
   if (turn) renderReport(turn);
   else renderEnd();
 }
@@ -314,6 +342,19 @@ function handlePrint(event) {
     progress.index += 1;
     progress.draft = null;
     advanceView();
+    return;
+  }
+  if (report.evidence && draft.source !== report.confirmed) {
+    if (draft.source == null) feedback = ["wrong", "先选一句可以用作证据的记录，再核对稿件。"];
+    else {
+      draft.sourceWrong = true;
+      draft.assisted = true;
+      state.pending[reportKey(report)] = report.variant;
+      feedback = ["wrong", "这条是推测或旧计划。找找后来真正发生的事。"];
+    }
+    save();
+    renderOverview(turn);
+    renderDraft(turn);
     return;
   }
   const wrong = report.slots.findIndex((slot, index) => slot.answer !== draft.values[index]);

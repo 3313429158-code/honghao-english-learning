@@ -84,6 +84,7 @@ function kindFor(room, seed) {
 }
 
 function makeOrder(chapter, index, version = 0) {
+  if (chapter === 4) return makeTransferOrder(index, version);
   const area = districts[chapter];
   const seed = index + chapter * 2 + version * 5;
   const toIndex = seed % area.stops.length;
@@ -181,9 +182,55 @@ function makeOrder(chapter, index, version = 0) {
 
 function problems(order, route) {
   const issues = [];
+  if (order.via && route.viaName !== order.via[0]) issues.push('第一站要经停' + order.via[1] + '。');
+  else if (order.via && route.atVia > order.viaBy) issues.push('第一站已经晚于 ' + clock(order.viaBy) + '。');
   if (route.name !== order.place[0]) issues.push('这辆车去' + route.place + '，订单要送到' + order.place[1] + '。');
   if (order.ready !== null && route.leave < order.ready) issues.push('出发时包裹还没备好。');
   if (route.room < order.room) issues.push('车上只剩 ' + route.room + ' 箱的空间，装不下全部 ' + order.room + ' 箱。');
   if (!rules[order.rule].check(route.arrival, order.time, order.upper)) issues.push('它会在 ' + clock(route.arrival) + ' 到达，核对一下订单的送达时间。');
   return issues;
+}
+
+districts.push({
+  name: '双站联运', english: 'Two-Stop Dispatch', asset: 'river',
+  alt: '河畔道路连接城中的多个送货站。',
+  focus: 'via / before / by / instead of',
+  stops: [districts[0].stops[2], districts[1].stops[1], districts[2].stops[0], districts[3].stops[2]],
+});
+
+function makeTransferOrder(index, version) {
+  const stops = districts[4].stops;
+  const seed = index + version * 3;
+  const via = stops[seed % stops.length];
+  const place = stops[(seed + 1) % stops.length];
+  const former = stops[(seed + 2) % stops.length];
+  const time = 600 + shifts[(index + version * 7) % shifts.length] + version % 3 * 10;
+  const viaBy = time - 18;
+  const rule = index % 2 ? 'before' : 'by';
+  const room = 2 + seed % 3;
+  const late = rule === 'before' ? time : time + 4;
+  const good = rule === 'before' ? time - 4 : time;
+  const viaName = via[0];
+  const prompt = [
+    `Drop off one box at ${viaName} by ${clock(viaBy)} Go on to ${place[0]} and arrive ${rules[rule].phrase(time)}`,
+    `Take the ${quantities[room]} boxes via ${viaName}, where the first box is due by ${clock(viaBy)} Deliver the rest to ${place[0]} instead of ${former[0]}, ${rules[rule].phrase(time)}`,
+    `Leave one box at ${viaName} by ${clock(viaBy)} The other boxes must reach ${place[0]} ${rules[rule].phrase(time)}`,
+  ][index % 3] + ` The vehicle needs room for ${quantities[room]} boxes at the start.`;
+  const route = (stop, mid, atVia, arrival, capacity, ordinal) => ({
+    arrival, leave: atVia - 12, travel: arrival - atVia + 12, name: stop[0], place: stop[1],
+    room: capacity, kind: kindFor(capacity, seed + ordinal), viaName: mid[0], atVia,
+  });
+  const routes = [
+    route(place, via, viaBy - 2, good, room, 0),
+    index % 3 === 0 ? route(place, via, viaBy + 2, good, room, 1)
+      : index % 3 === 1 ? route(former, via, viaBy - 2, good, room, 1)
+      : route(place, former, viaBy - 2, good, room, 1),
+    index % 2 ? route(place, via, viaBy - 2, late, room, 2)
+      : route(place, via, viaBy - 2, good, room - 1, 2),
+  ];
+  return {
+    place, time, upper: null, ready: null, room, rule, prompt, via, viaBy,
+    tip: 'via 是途经的第一站，by 包括准点。两站的时间分别核对。' + rules[rule].note,
+    options: reorder[seed % reorder.length].map(choice => routes[choice]),
+  };
 }

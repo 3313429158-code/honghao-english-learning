@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#201826">
-  <meta name="description" content="读英文故事，给纸偶演员选对情绪和动作。四幕童话剧，适合小学英语阅读练习。">
+  <meta name="description" content="读英文故事，给纸偶演员选对情绪和动作。五幕童话剧，适合小学英语阅读练习。">
   <title>歪灯童话剧场 · 英语情绪与动作</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="stories.js" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=challenge-21-30">
+  <script src="stories.js?v=challenge-21-30" defer></script>
+  <script src="game.js?v=challenge-21-30" defer></script>
 </head>
 <body>
   <header class="topbar">
     <div class="top-inner">
       <a class="back" href="../"><span aria-hidden="true">‹</span> 英语小游戏</a>
-      <button class="records-button" id="records-button" type="button">演出记录 <strong id="progress">0 / 48</strong></button>
+      <button class="records-button" id="records-button" type="button">演出记录 <strong id="progress">0 / 60</strong></button>
     </div>
   </header>
 
@@ -62,8 +62,12 @@
           <div class="choices" id="feeling-choices"></div>
         </fieldset>
         <fieldset id="moves">
-          <legend>他接下来做什么？</legend>
+          <legend id="move-legend">他接下来做什么？</legend>
           <div class="choices" id="move-choices"></div>
+        </fieldset>
+        <fieldset id="second-group" hidden>
+          <legend>第二个动作</legend>
+          <div class="choices" id="second-choices"></div>
         </fieldset>
         <p class="feedback" id="feedback" role="status"></p>
         <button class="primary" id="check" type="button">让米洛演出来 <span aria-hidden="true">→</span></button>

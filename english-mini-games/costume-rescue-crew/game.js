@@ -9,7 +9,10 @@ function readState() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
     if (saved && chapters[saved.chapter] && Array.isArray(saved.progress) &&
-        saved.progress.length === chapters.length && saved.pending) return saved;
+        (saved.progress.length === 5 || saved.progress.length === chapters.length) && saved.pending) {
+      while (saved.progress.length < chapters.length) saved.progress.push({ cursor: 0, attempt: freshAttempt() });
+      return saved;
+    }
   } catch {
     // The game remains playable when storage is unavailable.
   }
@@ -51,7 +54,7 @@ function complete(turn) {
 
 function count(group) {
   const { cursor, attempt } = state.progress[group];
-  return cursor === roundSize ? cursor : cursor + Number(attempt.step === (group === 4 ? 2 : 1));
+  return cursor === roundSize ? cursor : cursor + Number(attempt.step === (group >= 4 ? group - 2 : 1));
 }
 
 const earned = () => chapters.filter((_, index) => count(index) === roundSize).length;
@@ -176,8 +179,12 @@ function renderActions(turn) {
   const steps = mission.delivery.map((_, index) => {
     const chip = document.createElement("span");
     chip.className = "step";
-    chip.textContent = index === 0 ? "第 1 次交接" : "第 2 次交接";
-    if (index < attempt.step) chip.textContent += " ✓";
+    chip.textContent = "第 " + (index + 1) + " 次交接";
+    if (index < attempt.step) {
+      const item = delivered[index];
+      chip.textContent = item.prop + " → " + cast.find(actor => actor.id === item.actor).name + " ✓";
+      chip.lang = "en";
+    }
     chip.dataset.state = index < attempt.step ? "done" : index === attempt.step ? "active" : "";
     return chip;
   });
@@ -369,7 +376,7 @@ function deliver(actor) {
     attempt.assisted = true;
     addPending(mission);
     const clue = mission.delivery.slice(attempt.step + 1).some((item) => item.prop === prop && item.actor === actor)
-      ? "这组是下一步。先找便条里要先交哪一件。"
+      ? "这组排在后面。先找便条里要先交哪一件。"
       : propMatches ? "道具选对了。再看看这件要交给谁。" : "再看便条里道具的名称和颜色。";
     feedback = ["wrong", clue];
   } else {
@@ -380,7 +387,7 @@ function deliver(actor) {
       delete state.pending[missionKey(mission)];
       state.review.clean += 1;
     }
-    feedback = ["right", done ? (attempt.assisted ? "交接完成。稍后换张便条再练。" : "交接完成，可以继续啦！") : "第一件送到了！照便条再送下一件。"];
+    feedback = ["right", done ? (attempt.assisted ? "交接完成。稍后换张便条再练。" : "交接完成，可以继续啦！") : "送达第 " + attempt.step + " 件。照便条再送下一件。"];
   }
   persist();
   renderOverview(turn);

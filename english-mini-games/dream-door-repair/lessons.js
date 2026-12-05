@@ -67,6 +67,7 @@ function makeTask(chapter, index, review = false) {
   const bits = original.map(value => review ? 1 - value : value);
   const order = review ? [(index + 1) % 3, (index + 2) % 3, index % 3]
     : [index % 3, (index + 1) % 3, (index + 2) % 3];
+  if (chapter === 5) return bridgeTask(bits, order, index, review);
   const [a, b, c] = order;
   const act = key => actions[key][bits[key]];
   const say = key => chineseActions[key][bits[key]];
@@ -155,4 +156,35 @@ function makeTask(chapter, index, review = false) {
   }
 
   return { clue, hint, weather, bits };
+}
+
+chapters.push({
+  name: '星桥换轨站', english: 'The Star Bridge Junction', focus: 'before / after · only then',
+  backdrop: 'tower.webp', imageAlt: '云上的风塔和青绿色梦门。',
+  guide: '先找出哪一步必须先做，再操作磁栓、雾阀和月轨。可以重置顺序再试。',
+  orders: ['101','010','110','001','100','011','111','000','100','011','001','110'],
+});
+
+const bridgeMechanisms = [
+  { word: 'Moon rail', chinese: '月轨', labels: ['Lowered', 'Raised'], states: ['降下', '升起'], symbol: '☾' },
+  { word: 'Mist valve', chinese: '雾阀', labels: ['Closed', 'Open'], states: ['关闭', '打开'], symbol: '◈' },
+  { word: 'Magnetic bolt', chinese: '磁栓', labels: ['Released', 'Locked'], states: ['松开', '锁定'], symbol: '↔' },
+];
+
+function bridgeTask(bits, order, index, review) {
+  const [a,b,c] = order;
+  const verbs = [['lower the moon rail','raise the moon rail'], ['close the mist valve','open the mist valve'],
+    ['release the magnetic bolt','lock the magnetic bolt']];
+  const act = key => verbs[key][bits[key]];
+  const clue = [
+    () => 'Before you ' + act(b) + ', ' + act(a) + '. Only then should you ' + act(c) + '.',
+    () => 'After you ' + act(a) + ', ' + act(b) + '. Finish by ' + [
+      ['lowering the moon rail','raising the moon rail'], ['closing the mist valve','opening the mist valve'],
+      ['releasing the magnetic bolt','locking the magnetic bolt'],
+    ][c][bits[c]] + '.',
+    () => sentence(act(c) + ' last') + ' First, ' + act(a) + '. Next, ' + act(b) + '.',
+  ][(index + Number(review)) % 3]();
+  const hint = order.map((key, step) => ['先','再','最后'][step] + bridgeMechanisms[key].states[bits[key]] +
+    bridgeMechanisms[key].chinese).join('，') + '。';
+  return { clue, hint, bits, sequence: order };
 }

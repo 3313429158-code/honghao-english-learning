@@ -3,8 +3,10 @@
 const storageKey = 'lantern-story-theatre-91-v1';
 const $ = id => document.getElementById(id);
 const total = acts.reduce((sum, act) => sum + act.main.length, 0);
-const chapters = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ'];
-const groups = ['feeling', 'move'];
+const chapters = ['Ⅰ', 'Ⅱ', 'Ⅲ', 'Ⅳ', 'Ⅴ'];
+const groups = ['feeling', 'move', 'second'];
+const activeGroups = row => row[4] ? groups : groups.slice(0, 2);
+let secondCue;
 const mobile = window.matchMedia('(max-width: 690px)');
 
 function restore() {
@@ -53,9 +55,10 @@ function currentQuestion() {
   const { act, index, review } = game.position;
   const row = acts[act].main[index];
   if (!review) return { row, act };
+  if (row[4]) return { row: finaleRow((index + (game.reviews[currentKey()]?.round ?? 0) * 5) % finaleScenes.length, 1), act };
   const original = game.main[currentKey()];
   const moveOnly = original?.mistakes.length === 1 && original.mistakes[0] === 'move';
-  const related = reviewPool.filter(example => moveOnly ? example.row[1] === row[1] : example.row[0] === row[0]);
+  const related = reviewPool.filter(example => !example.row[4] && (moveOnly ? example.row[1] === row[1] : example.row[0] === row[0]));
   const variants = related.some(example => example.act === act)
     ? [...related.filter(example => example.act === act), ...related.filter(example => example.act !== act)]
     : related;
@@ -105,7 +108,10 @@ function buildOptions(row) {
   const lists = [
     optionsFor(Object.keys(feelings), row[0], row[2] + 'feeling'),
     optionsFor(Object.keys(moves), row[1], row[2] + 'move'),
+    row[4] ? optionsFor(Object.keys(moves), row[4], row[2] + 'second') : [],
   ];
+  $('second-group').hidden = !row[4];
+  $('move-legend').textContent = row[4] ? '第一个动作' : '他接下来做什么？';
   for (const [index, group] of groups.entries()) {
     const buttons = lists[index].map(value => {
       const button = document.createElement('button');
@@ -131,9 +137,9 @@ function renderChoices(answer) {
       button.disabled = answer.done;
     }
   }
-  $('check').disabled = !answer.feeling || !answer.move;
+  $('check').disabled = !activeGroups(currentQuestion().row).every(group => answer[group]);
   $('actor').dataset.face = answer.feeling || 'idle';
-  $('stage-status').textContent = answer.done ? '演出成功' : answer.feeling ? '米洛在排练' : '米洛待上场';
+  if (!answer.done) $('stage-status').textContent = answer.feeling ? '米洛在排练' : '米洛待上场';
 }
 
 function feedback(value, tone = '') {
@@ -144,10 +150,11 @@ function feedback(value, tone = '') {
 function showPrompt(answer) {
   const messages = {
     feeling: '再找一找描述米洛心情的线索。',
-    move: '再读一遍他最后做了什么。',
+    move: currentQuestion().row[4] ? '再看哪个动作先做。' : '再读一遍他最后做了什么。',
+    second: '再核对第二个动作。',
   };
   if (answer.wrong.length) feedback(answer.wrong.map(group => messages[group]).join(''), 'wrong');
-  else feedback(answer.feeling && answer.move ? '两个都选好了，让米洛试演吧。' : '各选一项，再让米洛演出来。');
+  else feedback($('check').disabled ? '各选一项，再让米洛演出来。' : '都选好了，让米洛试演吧。');
 }
 
 function playMove(move) {
@@ -155,6 +162,17 @@ function playMove(move) {
   delete actor.dataset.move;
   void actor.offsetWidth;
   actor.dataset.move = move;
+}
+
+function playPerformance(answer) {
+  clearTimeout(secondCue);
+  playMove(answer.move);
+  if (!answer.second) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    playMove(answer.second);
+    return;
+  }
+  secondCue = setTimeout(() => playMove(answer.second), 1200);
 }
 
 function showSuccess(answer) {
@@ -166,17 +184,20 @@ function showSuccess(answer) {
   $('next').firstChild.textContent = label + ' ';
   $('stage-next').textContent = label + ' →';
   $('stage').dataset.done = 'yes';
-  $('stage-status').textContent = '演出成功';
+  $('stage-status').textContent = answer.second
+    ? moves[answer.move].word + ' → ' + moves[answer.second].word : '演出成功';
   $('replay').hidden = false;
   $('stage-next').hidden = false;
   $('next').hidden = false;
   $('check').hidden = true;
-  const explanation = '米洛' + feelings[answer.feeling].replace(/的$/, '') + '，接着' + moves[answer.move].meaning + '。';
+  const explanation = '米洛' + feelings[answer.feeling].replace(/的$/, '') + '，接着' + moves[answer.move].meaning +
+    (answer.second ? '，再' + moves[answer.second].meaning : '') + '。';
   const reviewText = answer.mistakes.length || answer.usedHint ? '这题留在回练里。' : '独立答对，已移出回练。';
   feedback(explanation + (review ? reviewText : ''), 'success');
 }
 
 function render() {
+  clearTimeout(secondCue);
   const question = currentQuestion();
   const answer = currentAnswer();
   const [,, story, explanation] = question.row;
@@ -223,9 +244,11 @@ function select(group, value) {
 
 function check() {
   const answer = currentAnswer();
-  if (answer.done || !answer.feeling || !answer.move) return;
   const { row } = currentQuestion();
-  answer.wrong = groups.filter((group, index) => answer[group] !== row[index]);
+  const fields = activeGroups(row);
+  if (answer.done || !fields.every(group => answer[group])) return;
+  const expected = { feeling: row[0], move: row[1], second: row[4] };
+  answer.wrong = fields.filter(group => answer[group] !== expected[group]);
   if (answer.wrong.length) {
     answer.mistakes = [...new Set([...answer.mistakes, ...answer.wrong])];
     showPrompt(answer);
@@ -239,7 +262,7 @@ function check() {
     } else {
       $('next').focus({ preventScroll: true });
     }
-    playMove(answer.move);
+    playPerformance(answer);
   }
   renderChoices(answer);
   counts();
@@ -356,7 +379,7 @@ $('hint').addEventListener('click', () => {
 $('check').addEventListener('click', check);
 $('next').addEventListener('click', next);
 $('stage-next').addEventListener('click', next);
-$('replay').addEventListener('click', () => playMove(currentAnswer().move));
+$('replay').addEventListener('click', () => playPerformance(currentAnswer()));
 $('review-button').addEventListener('click', beginReview);
 $('review-dialog').addEventListener('click', beginReview);
 $('records-button').addEventListener('click', openRecords);

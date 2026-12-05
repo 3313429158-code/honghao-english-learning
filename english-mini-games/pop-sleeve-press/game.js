@@ -36,14 +36,14 @@ function currentKey() {
   return keyFor(work.current.room,work.current.index);
 }
 
-function blankProof(round = 0) {
-  return { ink:null,mark:null,erase:false,design:emptyDesign(),history:[],faults:[],
+function blankProof(spec, round = 0) {
+  return { ink:null,mark:null,erase:false,design:spec.start ?? emptyDesign(),history:[],faults:[],
     hadMistake:false,usedTip:false,done:false,round };
 }
 
 function proof() {
   const rows = work.current.review ? work.review : work.main;
-  return rows[currentKey()] ??= blankProof();
+  return rows[currentKey()] ??= blankProof(order());
 }
 
 function order() {
@@ -145,7 +145,9 @@ function redrawProof(record) {
   const hasMarks = record.design.some(panel=>panel.length);
   $('print').disabled = !hasMarks;
   $('undo').disabled = record.done || record.history.length === 0;
-  $('clear').disabled = record.done || !hasMarks;
+  const start = order().start;
+  $('clear').disabled = record.done || (start ? JSON.stringify(start) === JSON.stringify(record.design) : !hasMarks);
+  $('clear').textContent = start ? '恢复原样张' : '清空样稿';
   $('erase').disabled = record.done;
   $('erase').setAttribute('aria-pressed',String(record.erase));
   $('tool-note').textContent = record.erase ? '点格子擦掉最上面一层' : '点格子盖章，每格可叠两层';
@@ -291,7 +293,7 @@ function openRoom(room) {
 function reviewAt(key) {
   const [room,index] = key.split('-').map(Number);
   const previous = work.review[key];
-  if (previous?.done && !work.cleared[key]) work.review[key] = blankProof(previous.round + 1);
+  if (previous?.done && !work.cleared[key]) work.review[key] = blankProof(buildOrder(room,index,previous.round + 2), previous.round + 1);
   jump(room,index,true);
 }
 
@@ -393,9 +395,9 @@ $('erase').addEventListener('click',()=>{
 });
 $('clear').addEventListener('click',()=>{
   const record = proof();
-  if (record.done || !record.design.some(panel=>panel.length)) return;
+  if (record.done) return;
   remember(record);
-  record.design = emptyDesign();
+  record.design = order().start ?? emptyDesign();
   changed(record);
 });
 $('tip').addEventListener('click',()=>{

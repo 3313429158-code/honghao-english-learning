@@ -99,6 +99,7 @@ function textWithSlots(chunks,letters) {
 }
 
 function makeJob(station,index,version = 0) {
+  if (station === 4) return makeBulletin(index,version);
   const offset = version > 1 ? (version - 1) * (station === 3 ? 7 : 5) : 0;
   const item = orders[station][(index + offset) % lengthPerStation];
   const seed = station * 395 + index * 37 + version * 137;
@@ -118,4 +119,33 @@ function makeJob(station,index,version = 0) {
 
 function brokenSlots(job,answer) {
   return job.targets.flatMap((target,index)=>target === answer[index] ? [] : [index]);
+}
+
+stations.push({
+  name:'手打广播台', english:'Type the Bulletin', asset:'broadcast',
+  focus:'拼写同音词 · 两句对照', alt:'广播站在深紫夜色中发出青色信号。',
+});
+
+const bulletinPairs = [
+  [['brake','break'],['Press the _ to slow the bike.','Glass can _ if you drop it.'],['The car needs a new _.','Please take a short _ before the next class.'],'brake 和刹车有关，break 可以表示弄碎或休息。'],
+  [['mail','male'],['We will _ the card tomorrow.','The zoo has one _ tiger.'],['I checked the _ after lunch.','A rooster is a _ chicken.'],'mail 指邮件或寄送，male 表示雄性的。'],
+  [['plain','plane'],['I want _ yogurt with no fruit.','The _ landed at noon.'],['Write the reply on _ paper.','She folded a paper _.'],'plain 表示朴素、原味或无图案，plane 表示飞机。'],
+  [['steal','steel'],['It is wrong to _ someone’s bag.','The bridge is made of _.'],['The fox tried to _ an egg.','The spoon is made from _.'],'steal 是偷，steel 是钢。'],
+  [['paws','pause'],['The puppy has muddy _.','Let’s _ the video here.'],['The cat washed its _.','Please _ before you answer.'],'paws 是动物的爪，pause 表示暂停。'],
+  [['scent','sent'],['The flowers have a sweet _.','We _ you a postcard.'],['The dog followed the fox’s _.','Mia _ the files yesterday.'],'scent 指气味，sent 是 send 的过去式。'],
+  [['board','bored'],['Write the date on the _.','The children got _ in the long queue.'],['We used a wooden _ to cover the hole.','Leo felt _ with the same game every day.'],'board 指板子，bored 表示感到无聊。'],
+  [['waist','waste'],['Tie the apron around your _.','Turn off the tap. Don’t _ water.'],['The belt goes around your _.','Reuse the bag so we make less _.'],'waist 是腰，waste 是浪费或废弃物。'],
+  [['flour','flower'],['Add some _ to the bowl.','A pink _ grew by the gate.'],['The baker bought a bag of _.','She put a _ in the vase.'],'flour 是面粉，flower 是花。'],
+  [['weather','whether'],['The _ will be sunny tomorrow.','I wonder _ the shop is open.'],['Bad _ delayed the match.','Check _ the door is locked.'],'weather 是天气，whether 引出“是否”。'],
+  [['quite','quiet'],['That puzzle was _ difficult.','Please be _ in the library.'],['The chair is _ comfortable.','The room became _ when the music stopped.'],'quite 是“相当”，quiet 是“安静”。这一组是形近易混词。'],
+  [['loose','lose'],['Your shoelace is _.','Don’t _ your ticket.'],['One of the screws is _.','Keep your place in line or you might _ it.'],'loose 表示松的，lose 表示丢失。这一组是形近易混词。'],
+];
+
+function makeBulletin(index,version) {
+  const row = bulletinPairs[(index + Math.max(0,version - 1) * 5) % bulletinPairs.length];
+  const [pair,main,review,hint] = row;
+  const order = (index + version) % 2 ? [1,0] : [0,1];
+  const targets = order.map(key => pair[key]);
+  const lines = order.map(key => (version ? review : main)[key]);
+  return { homophone:true, typing:true, targets, lines, hint, options:[[],[]] };
 }

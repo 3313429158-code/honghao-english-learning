@@ -22,8 +22,11 @@ function newGame() {
 function readGame() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
-    if (saved && Array.isArray(saved.main) && saved.main.length === chapters.length &&
-        chapters[saved.chapter] && saved.pending && saved.lastVersion) return saved;
+    if (saved && Array.isArray(saved.main) && (saved.main.length === 5 || saved.main.length === chapters.length) &&
+        chapters[saved.chapter] && saved.pending && saved.lastVersion) {
+      while (saved.main.length < chapters.length) saved.main.push({ index: 0, attempt: newAttempt() });
+      return saved;
+    }
   } catch {
     // A fresh game remains playable if storage is blocked or invalid.
   }
@@ -88,6 +91,7 @@ function navButtons() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "chapter-tab";
+    button.setAttribute("aria-label", title);
     const number = document.createElement("span");
     number.className = "chapter-number";
     number.setAttribute("aria-hidden", "true");
@@ -148,7 +152,7 @@ function renderQuestion(current) {
   $("task-label").textContent = state.view === "main"
     ? `第 ${task.index + 1} / ${taskCount} 位访客`
     : `回练 · 第 ${session.cursor + 1} / ${session.queue.length} 位访客`;
-  $("task-heading").textContent = "你会怎么回复？";
+  $("task-heading").textContent = task.operation === null ? "你会怎么回复？" : "先办理哪项业务？";
   $("context").textContent = task.context;
   $("visitor-line").textContent = task.line;
   $("hint-content").textContent = task.hint;
@@ -181,6 +185,26 @@ function renderOptions(current) {
 }
 
 function renderAttempt({ task, attempt }) {
+  const desk = $("desk-actions");
+  const ready = task.operation === null || attempt.operation === task.operation;
+  desk.hidden = task.operation === null;
+  $("options").hidden = !ready;
+  if (!desk.hidden) {
+    if (!desk.childElementCount) desk.replaceChildren(...deskActions.map((action, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = action;
+      button.lang = "en";
+      button.className = "option";
+      button.addEventListener("click", () => useDeskAction(index));
+      return button;
+    }));
+    [...desk.children].forEach((button, index) => {
+      button.disabled = ready;
+      button.setAttribute("aria-pressed", String(attempt.operation === index));
+    });
+  }
+  $("task-heading").textContent = ready ? "你会怎么回复？" : "先办理哪项业务？";
   Array.from($("options").children).forEach((button, index) => {
     const selected = attempt.selection === index;
     button.disabled = attempt.done || attempt.wrong.includes(index);
@@ -193,22 +217,45 @@ function renderAttempt({ task, attempt }) {
   $("hint").setAttribute("aria-expanded", String(attempt.hintShown));
   $("hint-content").hidden = !attempt.hintShown;
   $("hint").textContent = attempt.hintShown ? "收起提示" : "中文提示";
-  $("submit").disabled = attempt.selection === null || (!attempt.done && attempt.wrong.includes(attempt.selection));
+  $("submit").disabled = !ready || attempt.selection === null || (!attempt.done && attempt.wrong.includes(attempt.selection));
   $("submit").firstElementChild.textContent = attempt.done ? "继续" : "递出回复";
   if (!feedback) {
     if (attempt.done) {
-      const note = attempt.usedHint || attempt.wrong.length
+      const note = attempt.usedHint || attempt.wrong.length || attempt.wrongOperation
         ? "办理成功，稍后换个情境再练一次。"
         : "办理成功！";
       feedback = ["right", `${note} ${task.hint}`];
     } else if (attempt.wrong.length) {
       feedback = ["wrong", `再看看。 ${task.hint}`];
+    } else if (!ready && attempt.wrongOperation) {
+      feedback = ["wrong", "这项业务和访客的请求不一致。再看一眼访客的话。"];
     }
   }
   showFeedback();
 }
 
+function useDeskAction(index) {
+  const current = activeQuestion();
+  if (!current || current.attempt.done || current.task.operation === null) return;
+  const { task, attempt } = current;
+  attempt.operation = index;
+  if (index === task.operation) feedback = ["right", "业务选对了。再选一句合适的柜台回复。"];
+  else {
+    const key = keyFor(task.group, task.index);
+    attempt.wrongOperation = true;
+    state.pending[key] = true;
+    state.lastVersion[key] = task.version;
+    feedback = ["wrong", "这项业务和访客的请求不一致。再看一眼访客的话。"];
+  }
+  save();
+  renderAttempt(current);
+  renderOverview(task.group);
+  if (index === task.operation) $("options").firstElementChild.focus({ preventScroll: true });
+}
+
 function resultPanel(heading, copy, actions) {
+  $("desk-actions").hidden = true;
+  $("options").hidden = false;
   $("task-heading").textContent = heading;
   const paragraph = document.createElement("p");
   paragraph.textContent = copy;
@@ -432,7 +479,7 @@ $("submit").addEventListener("click", (event) => {
     nextQuestion();
     return;
   }
-  if (attempt.selection === null) return;
+  if (attempt.selection === null || (task.operation !== null && attempt.operation !== task.operation)) return;
   const key = keyFor(task.group, task.index);
   state.lastVersion[key] = task.version;
   if (choicesFor(task)[attempt.selection] !== task.answer) {
@@ -441,7 +488,7 @@ $("submit").addEventListener("click", (event) => {
     feedback = ["wrong", `再看看。 ${task.hint}`];
   } else {
     attempt.done = true;
-    const clean = !attempt.usedHint && !attempt.wrong.length;
+    const clean = !attempt.usedHint && !attempt.wrong.length && !attempt.wrongOperation;
     if (state.view === "review" && clean) {
       delete state.pending[key];
       state.session.clean += 1;

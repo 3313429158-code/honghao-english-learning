@@ -30,7 +30,7 @@ main { max-width:1390px; padding:23px 26px 30px; margin:auto; }
 .title-row { display:flex; align-items:end; justify-content:space-between; gap:8px; }
 h1 { font:850 clamp(2.2rem,5vw,3.8rem)/1.08 "Songti SC","Noto Serif CJK SC",SimSun,serif; letter-spacing:.07em; color:#304c3e; }
 .title-row p { color:var(--muted); font-size:.91rem; margin-top:8px; }
-#seasons { margin:19px 0 10px; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; }
+#seasons { margin:19px 0 10px; display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; }
 .season { min-height:56px; border:1px solid var(--edge); padding:7px 10px; background:#faf8ed; border-radius:9px 9px 2px 2px; text-align:left; display:grid; align-content:center; gap:4px; }
 .season strong { font-size:.88rem; }
 .season small { font-size:.7rem; color:var(--muted); line-height:1.18; }
@@ -134,4 +134,11 @@ dialog::backdrop { background:#193427b0; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::after,*::before { animation:none !important; transition:none !important; }
+}
+
+#reset-glass { min-height: 44px; }
+
+@media (max-width: 610px) {
+  #seasons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #seasons button { min-height: 44px; }
 }

@@ -31,7 +31,7 @@ main { max-width: 1360px; margin: auto; padding: 26px 32px 28px; }
 h1, h2, p, figure { margin: 0; }
 h1 { font-family: "Songti SC", "Noto Serif CJK SC", SimSun, serif; font-size: clamp(2rem, 4.6vw, 3.65rem); line-height: 1.1; letter-spacing: .045em; }
 .intro { color: var(--subtle); margin-top: 9px; font-size: .98rem; }
-.chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 21px 0 13px; }
+.chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 21px 0 13px; }
 .chapter { text-align: left; background: var(--paper); border: 1px solid var(--line); border-radius: 8px 8px 2px 2px; padding: 8px 11px; min-height: 57px; display: grid; align-content: center; gap: 3px; }
 .chapter span { font-weight: 750; font-size: .86rem; }
 .chapter small { color: var(--subtle); line-height: 1.2; font-size: .73rem; }
@@ -151,4 +151,14 @@ dialog::backdrop { background: #0c2339a6; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.sequence:not([hidden]) { display: grid; gap: .35rem; padding: .75rem; border: 1px solid currentColor; border-radius: .75rem; }
+.sequence p { margin: 0; }
+.sequence button { justify-self: start; min-height: 44px; }
+.object.bridge-symbol { display: grid; place-items: center; font-size: 2rem; line-height: 1; }
+
+@media (max-width: 610px) {
+  .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chapters button { min-height: 44px; }
 }

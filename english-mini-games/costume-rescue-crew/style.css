@@ -31,7 +31,7 @@ p, h1, h2 { margin: 0; }
 h1 { font-size: clamp(28px, 4.5vw, 49px); line-height: 1.15; font-weight: 950; letter-spacing: -.055em; }
 .topline p { margin-top: 4px; font-weight: 700; color: #50405c; }
 .replay-button[aria-pressed="true"] { background: #ded1ff; }
-.chapters { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 7px; margin-bottom: 16px; }
+.chapters { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 7px; margin-bottom: 16px; }
 .chapter { min-width: 0; min-height: 46px; display: flex; justify-content: center; align-items: center; gap: 7px; padding: 4px; border: 2px solid var(--line); border-radius: 10px; background: #fff8dd; font-size: 15px; font-weight: 850; }
 .chapter[aria-current="step"], .chapter:hover { background: var(--chapter-color); }
 .chapter[aria-current="step"] { box-shadow: 0 3px var(--line); }
@@ -168,3 +168,8 @@ summary.pass-line { cursor: pointer; }
   .actor img, .actor.reacting img { animation: none; transition: none; }
 }
 .actor-badge.awaiting-flight { opacity: 0; }
+
+@media (max-width: 610px) {
+  .chapters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .chapters button { min-height: 44px; }
+}

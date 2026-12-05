@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#112f47">
   <meta name="description" content="读懂英文线索，操作灯、窗帘和铃铛，修好梦境车站里的门。">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=challenge-21-30">
   <title>梦门修理局 · 小学英语互动游戏</title>
-  <script src="lessons.js?v=chapter-scenes" defer></script>
-  <script src="game.js?v=chapter-scenes" defer></script>
+  <script src="lessons.js?v=challenge-21-30" defer></script>
+  <script src="game.js?v=challenge-21-30" defer></script>
 </head>
 <body>
   <header class="mast">
     <div class="mast-inner">
       <a class="home" href="../" aria-label="返回英语小游戏合集"><span class="brand-mark" aria-hidden="true"></span><span>梦门修理局</span></a>
-      <button id="shelf-button" type="button">修理记录 <span id="total-count">0 / 60</span></button>
+      <button id="shelf-button" type="button">修理记录 <span id="total-count">0 / 72</span></button>
     </div>
   </header>
   <main>
@@ -52,6 +52,11 @@
           <legend>调整装置<span>点一下切换状态</span></legend>
           <div class="mechanisms" id="mechanisms"></div>
         </fieldset>
+        <div id="sequence" class="sequence" hidden>
+          <strong>操作顺序</strong>
+          <p id="sequence-steps" aria-live="polite"></p>
+          <button type="button" id="reset-sequence">重置顺序</button>
+        </div>
         <p id="feedback" role="status" class="feedback"></p>
         <button id="check" class="primary" type="button">试开梦门 <span aria-hidden="true">→</span></button>
         <button id="next" class="primary" type="button" hidden>下一扇门 <span aria-hidden="true">→</span></button>

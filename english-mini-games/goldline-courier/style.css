@@ -28,7 +28,7 @@ main { max-width: 1420px; padding: 22px 27px 30px; margin: auto; }
 .intro { display: flex; align-items: end; justify-content: space-between; gap: 9px; }
 h1 { color: #ffdda2; font: 800 clamp(2.15rem,5vw,4rem)/1.06 "Songti SC","Noto Serif CJK SC",SimSun,serif; letter-spacing: .08em; }
 .intro p { margin-top: 8px; color: #e5cfaf; font-size: .91rem; }
-#districts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; margin: 18px 0 10px; }
+#districts { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 6px; margin: 18px 0 10px; }
 .district { text-align: left; min-height: 57px; padding: 8px 10px; display: grid; gap: 3px; align-content: center; background: #16333d; border: 1px solid #9a835d; color: #ffe9be; border-radius: 4px 4px 0 0; }
 .district b { font-size: .88rem; }
 .district small { color: #dfcba7; font-size: .68rem; line-height: 1.2; }
@@ -138,4 +138,9 @@ dialog::backdrop { background: #061620bb; }
 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { animation: none !important; transition: none !important; }
+}
+
+@media (max-width: 610px) {
+  #districts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #districts button { min-height: 44px; }
 }

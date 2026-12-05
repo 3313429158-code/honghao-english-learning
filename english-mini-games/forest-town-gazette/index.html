@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6ead5">
   <title>怪奇小镇夜报社 · 英语小游戏</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="reports.js?v=parade" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=challenge-21-30">
+  <script src="reports.js?v=challenge-21-30" defer></script>
+  <script src="game.js?v=challenge-21-30" defer></script>
 </head>
 <body>
   <header class="mast">
@@ -21,7 +21,7 @@
       <div><h1>夜班校对台</h1><p>先读目击记录，再把公告改对，送去印刷。</p></div>
       <button type="button" class="subtle" id="review-toggle" aria-pressed="false"><span aria-hidden="true">↻</span> 换稿回练 <span class="counter" id="pending">0</span></button>
     </div>
-    <nav class="chapters" id="chapters" aria-label="五章练习"></nav>
+    <nav class="chapters" id="chapters" aria-label="六章练习"></nav>
     <div class="play">
       <section class="witness" aria-labelledby="turn-title">
         <div class="panel-head">
@@ -31,6 +31,10 @@
           </div>
         </div>
         <p id="evidence" class="evidence" lang="en"></p>
+        <fieldset id="sources" hidden>
+          <legend>点选可以作为证据的原句</legend>
+          <div id="source-choices"></div>
+        </fieldset>
         <p id="voice" class="voice" role="status" hidden></p>
         <div id="end" hidden></div>
       </section>

@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f8f2e5">
   <title>小獾借阅室 · 英语情境小游戏</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="tasks.js" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=challenge-21-30">
+  <script src="tasks.js?v=challenge-21-30" defer></script>
+  <script src="game.js?v=challenge-21-30" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -29,7 +29,7 @@
       <button id="review-toggle" class="review-button" type="button"><span aria-hidden="true">↻</span> 换情境回练 <strong id="review-total">0</strong></button>
     </div>
 
-    <nav class="chapter-nav" id="chapter-nav" aria-label="五章练习"></nav>
+    <nav class="chapter-nav" id="chapter-nav" aria-label="六章练习"></nav>
 
     <div class="play-layout">
       <section class="scene" aria-label="小獾的借阅柜台">
@@ -61,6 +61,7 @@
         <div id="question">
           <div class="notice"><span>场景线索</span><p id="context" lang="en"></p></div>
           <div class="visitor"><span>访客</span><p id="visitor-line" lang="en"></p></div>
+          <div id="desk-actions" class="desk-actions" role="group" aria-label="选择柜台业务" hidden></div>
           <div id="options" class="options" role="group" aria-label="选择一句英文回复"></div>
           <div id="hint-content" class="hint" hidden></div>
         </div>

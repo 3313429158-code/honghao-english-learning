@@ -100,7 +100,7 @@ function buildRoutes(order) {
     heading.append(letter, vehicles[route.kind]);
     const place = document.createElement('span');
     place.className = 'route-place';
-    place.textContent = route.name;
+    place.textContent = route.viaName ? route.viaName + ' → ' + route.name : route.name;
     const stats = document.createElement('span');
     stats.className = 'route-stats';
     stats.append(labelValue('Leaves', clock(route.leave)), labelValue('Travel', route.travel + ' min'));
@@ -108,6 +108,11 @@ function buildRoutes(order) {
     const arrival = labelValue('Arrives', clock(route.arrival));
     arrival.className = 'route-arrival';
     stats.append(arrival);
+    if (order.via) {
+      const stop = labelValue('First stop', clock(route.atVia));
+      stop.className = 'route-arrival';
+      stats.insertBefore(stop,arrival);
+    }
     option.append(heading, place, stats);
     option.addEventListener('click', () => choose(index));
     return option;
@@ -122,7 +127,9 @@ function updateOptions(order, progress) {
     node.classList.toggle('bad', selected && progress.wrong);
     node.classList.toggle('good', selected && progress.done);
     node.disabled = progress.done;
-    node.querySelector('.route-arrival').hidden = !progress.arrivals && !(selected && progress.done);
+    node.querySelectorAll('.route-arrival').forEach(value => {
+      value.hidden = !progress.arrivals && !(selected && progress.done);
+    });
   }
   $('times').textContent = progress.arrivals ? '收起到达时间' : '查到达时间';
   $('times').setAttribute('aria-pressed', String(progress.arrivals));
@@ -162,7 +169,7 @@ function showDelivered(order, progress) {
   $('stage-next').textContent = nextLabel + ' →';
   $('scene').dataset.delivered = 'yes';
   $('scene-status').textContent = '已妥投';
-  $('receipt-place').textContent = route.name;
+  $('receipt-place').textContent = route.viaName ? route.viaName + ' → ' + route.name : route.name;
   $('receipt-time').textContent = clock(route.arrival) + ' 送达';
   $('receipt').hidden = false;
   $('replay').hidden = false;
@@ -170,7 +177,7 @@ function showDelivered(order, progress) {
   $('dispatch').hidden = true;
   $('next').hidden = false;
   const note = !isReview ? '' : progress.hadMistake || progress.usedHelp ? '这单留在回练里。' : '独立完成，已移出回练。';
-  message('送达时间是 ' + clock(route.arrival) + '，符合订单要求。' + note,'success');
+  message((order.via ? '第一站 ' + clock(route.atVia) + '，终点 ' : '送达时间是 ') + clock(route.arrival) + '，符合订单要求。' + note,'success');
 }
 
 function render() {

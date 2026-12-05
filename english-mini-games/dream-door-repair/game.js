@@ -36,7 +36,7 @@ const machineButtons = mechanisms.map((mechanism, index) => {
   button.addEventListener('click', () => toggle(index));
   button.addEventListener('animationend', () => button.classList.remove('ring'));
   $('mechanisms').append(button);
-  return { button, state, chinese };
+  return { button, object, name, state, chinese };
 });
 
 function load() {
@@ -106,9 +106,17 @@ function updateCounts() {
   $('review-count').textContent = remaining;
 }
 
+function mechanismSet() {
+  return progress.current.chapter === 5 ? bridgeMechanisms : mechanisms;
+}
+
 function renderMachines(entry) {
-  machineButtons.forEach(({ button, state, chinese }, index) => {
-    const mechanism = mechanisms[index];
+  const set = mechanismSet();
+  machineButtons.forEach(({ button, object, name, state, chinese }, index) => {
+    const mechanism = set[index];
+    object.className = 'object ' + (mechanism.symbol ? 'bridge-symbol' : machineKeys[index]);
+    object.textContent = mechanism.symbol ?? '';
+    name.textContent = mechanism.word;
     const bit = entry.bits[index];
     button.disabled = entry.done;
     button.setAttribute('aria-checked', Boolean(bit));
@@ -118,6 +126,13 @@ function renderMachines(entry) {
     chinese.textContent = mechanism.chinese + ' · ' + mechanism.states[bit];
     $('scene').dataset[machineKeys[index]] = bit;
   });
+  const sequence = $('sequence');
+  sequence.hidden = !entry.sequence;
+  if (entry.sequence) {
+    $('sequence-steps').textContent = entry.sequence.map((i, position) =>
+      (position + 1) + '　' + set[i].chinese + ' · ' + set[i].states[entry.bits[i]]).join(' → ') || '操作记录会显示在这里';
+    $('reset-sequence').disabled = entry.done || !entry.sequence.length;
+  }
 }
 
 function status(message, tone = '') {
@@ -126,7 +141,11 @@ function status(message, tone = '') {
 }
 
 function wrongStatus(entry) {
-  const names = entry.wrong.map(index => mechanisms[index].chinese).join('、');
+  if (!entry.wrong.length && entry.sequence) {
+    status('三个状态都对了。再看 before、after 或 last，把操作顺序调对。', 'error');
+    return;
+  }
+  const names = entry.wrong.map(index => mechanismSet()[index].chinese).join('、');
   status('再读一遍关于' + names + '的线索。可以重新调整。', 'error');
 }
 
@@ -156,6 +175,10 @@ function render() {
   const place = chapters[chapter];
   const task = taskForCurrent();
   const entry = activeEntry();
+  if (task.sequence && !entry.sequence) {
+    entry.sequence = [];
+    entry.bits = task.bits.map(bit => 1 - bit);
+  }
   chapterButtons.forEach((button, key) => button.setAttribute('aria-current', String(!review && chapter === key)));
   const art = $('scene-art');
   const backdrop = 'assets/' + place.backdrop;
@@ -209,9 +232,13 @@ function toggle(index) {
   const entry = activeEntry();
   if (entry.done) return;
   entry.bits[index] = 1 - entry.bits[index];
+  if (entry.sequence) {
+    entry.sequence = entry.sequence.filter(item => item !== index);
+    if (entry.bits[index] === taskForCurrent().bits[index]) entry.sequence.push(index);
+  }
   entry.wrong = entry.wrong.filter(value => value !== index);
   renderMachines(entry);
-  if (index === 2 && entry.bits[index]) machineButtons[index].button.classList.add('ring');
+  if (!entry.sequence && index === 2 && entry.bits[index]) machineButtons[index].button.classList.add('ring');
   if (entry.wrong.length) wrongStatus(entry);
   else status('调好了吗？可以试开梦门。');
   persist();
@@ -222,7 +249,8 @@ function check() {
   if (entry.done) return;
   const task = taskForCurrent();
   entry.wrong = task.bits.flatMap((bit, index) => bit === entry.bits[index] ? [] : [index]);
-  if (entry.wrong.length) {
+  const outOfOrder = task.sequence?.some((index, step) => entry.sequence[step] !== index);
+  if (entry.wrong.length || outOfOrder) {
     entry.missed = true;
     wrongStatus(entry);
   } else {
@@ -329,6 +357,16 @@ function speechUnavailable() {
 }
 
 $('task-title').tabIndex = -1;
+$('reset-sequence').addEventListener('click', () => {
+  const entry = activeEntry();
+  if (entry.done || !entry.sequence) return;
+  entry.sequence = [];
+  entry.bits = taskForCurrent().bits.map(bit => 1 - bit);
+  entry.wrong = [];
+  renderMachines(entry);
+  status('机关已复位。重新读一遍操作顺序。');
+  persist();
+});
 $('check').addEventListener('click', check);
 $('next').addEventListener('click', next);
 $('shelf-button').addEventListener('click', openRecords);

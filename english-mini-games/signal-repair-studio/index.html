@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#151327">
-  <meta name="description" content="补上英文单词缺失的字母片，用句意辨别同音词，修复四站信号。">
+  <meta name="description" content="补上英文单词缺失的字母片，用句意辨别同音词，修复五站信号。">
   <title>信号修复局 · 英语拼读小游戏</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="puzzles.js" defer></script>
-  <script src="game.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=challenge-21-30">
+  <script src="puzzles.js?v=challenge-21-30" defer></script>
+  <script src="game.js?v=challenge-21-30" defer></script>
 </head>
 <body>
   <header class="top">
     <div class="top-inner">
       <a class="back" href="../"><span aria-hidden="true">‹</span> 英语小游戏</a>
-      <button type="button" id="log-button">修复记录 <strong id="progress">0 / 48</strong></button>
+      <button type="button" id="log-button">修复记录 <strong id="progress">0 / 60</strong></button>
     </div>
   </header>
   <main>
@@ -49,7 +49,14 @@
         </div>
         <p id="speech-feedback" role="status" hidden></p>
         <p id="hint-text" hidden></p>
-        <fieldset>
+        <form id="typing-tools" hidden>
+          <label id="typing-label" for="typed-word">拼写单词</label>
+          <div class="typing-row">
+            <input id="typed-word" name="word" lang="en" type="text" inputmode="text" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="24">
+            <button type="submit" id="store-word">填入空格</button>
+          </div>
+        </form>
+        <fieldset id="picker">
           <legend id="chip-title">选择字母片</legend>
           <div id="chips"></div>
         </fieldset>

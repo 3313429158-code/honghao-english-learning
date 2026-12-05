@@ -130,6 +130,16 @@ function showOptions(current,record) {
     button.classList.toggle('good',record.done);
     button.disabled = record.done;
   });
+  $('picker').hidden = current.typing;
+  $('typing-tools').hidden = !current.typing;
+  if (current.typing) {
+    const field = $('typed-word');
+    const label = $('typing-label');
+    label.textContent = '拼写第 ' + (record.active + 1) + ' 句的空格';
+    field.value = record.values[record.active] ?? '';
+    field.disabled = record.done;
+    $('store-word').disabled = record.done;
+  }
   const choices = current.options[record.active];
   $('chip-title').textContent = current.homophone ? '给第 ' + (record.active+1) + ' 句选词'
     : current.targets.length === 1 ? '选择字母片' : '选择第 ' + (record.active+1) + ' 个字母片';
@@ -163,7 +173,8 @@ function guidance(current,record) {
   } else if (record.values.every(Boolean)) {
     feedback('可以发出信号。也可以点格子再改。');
   } else {
-    feedback(current.homophone ? '读两句话，再给每句选合适的词。' : '听读音或读句意，把缺的部分补上。');
+    feedback(current.typing ? '读两句话，把合适的单词拼写出来。' :
+      current.homophone ? '读两句话，再给每句选合适的词。' : '听读音或读句意，把缺的部分补上。');
   }
 }
 
@@ -178,7 +189,7 @@ function activate(index) {
 
 function select(text,keyboard) {
   const current = job(), record = entry(current);
-  if (record.done || !current.options[record.active].includes(text)) return;
+  if (record.done || (current.typing ? !/^[a-z]{1,24}$/.test(text) : !current.options[record.active].includes(text))) return;
   record.values[record.active] = text;
   record.faults = record.faults.filter(index=>index !== record.active);
   const empty = record.values.findIndex(value=>!value);
@@ -186,7 +197,7 @@ function select(text,keyboard) {
   showOptions(current,record);
   guidance(current,record);
   if (keyboard) {
-    if (empty >= 0) $('chips').firstChild.focus();
+    if (empty >= 0) (current.typing ? $('typed-word') : $('chips').firstChild).focus();
     else $('send').focus();
   }
   save();
@@ -360,6 +371,17 @@ function speak(rate) {
   speechSynthesis.speak(playback);
 }
 
+$('typing-tools').addEventListener('submit',event=>{
+  event.preventDefault();
+  const field = $('typed-word');
+  const word = field.value.trim().toLowerCase();
+  if (!/^[a-z]{1,24}$/.test(word)) {
+    feedback('输入一个英文单词，再填入空格。','wrong');
+    field.focus();
+    return;
+  }
+  select(word,true);
+});
 $('erase').addEventListener('click',()=>{
   const current = job(), record = entry(current);
   if (record.done) return;

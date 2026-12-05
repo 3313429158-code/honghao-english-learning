@@ -59,6 +59,7 @@ function makeReport(group, index, variant = false) {
   const object = slot("object", item, box, third);
   const where = slot("place", p, q, r);
   const when = slot("time", t, u, v);
+  if (group === 5) return makeEvidenceReport(group,index,variant,{a,b,item,box,p,q,t,u,name,object,where,when});
   const positive = (action) => slot("action", action.past, `didn't ${action.verb}`);
   const negative = (action) => slot("action", `didn't ${action.verb}`, action.past);
   const answerPositive = index % 2 === Number(variant);
@@ -164,4 +165,41 @@ function makeReport(group, index, variant = false) {
   }
 
   return { group, index, variant, source, draft, hint, slots: draft.filter((part) => typeof part !== "string") };
+}
+
+chapters.push({
+  title: "双来源核对", short: "核源", goal: "heard / saw / confirmed 辨别消息来源",
+  room: "线索档案馆", scene: "archive", badge: "事实核查员", color: "#b5ceca",
+  example: "The desk log confirmed who brought the key.",
+});
+
+function makeEvidenceReport(group,index,variant,{a,b,item,box,p,q,t,u,name,object,where,when}) {
+  const notes = [
+    [
+      variant ? `A visitor guessed that ${b.name} had the item.` : `Someone at the gate heard that ${b.name} might have found ${box}.`,
+      variant ? `A signed log confirmed that ${a.name} handed in ${item}.` : `The desk log recorded who brought in the find: ${a.name} handed in ${item}.`,
+      [name,' handed in ',object,'.'],
+    ],
+    [
+      variant ? `Early posters put the puppet show ${q} ${u}, but the plan changed.` : `A flyer said the show might be ${q} ${u}.`,
+      variant ? `The stage manager confirmed the final show took place ${p} ${t}.` : `The stage manager saw the show take place ${p} ${t}.`,
+      ['The show took place ',where,' ',when,'.'],
+    ],
+    [
+      variant ? `A note said ${b.name} wanted to take ${box} home.` : `A reader guessed that ${b.name} had borrowed ${box}.`,
+      variant ? `The lending record shows ${a.name} checked out ${item}.` : `The librarian scanned ${a.name}'s card and lent the reader ${item}.`,
+      [name,' borrowed ',object,'.'],
+    ],
+    [
+      variant ? `The repair plan listed ${q}, but it did not say where the work happened.` : `Before the work began, a neighbour thought it would happen ${q}.`,
+      variant ? `The signed completion report gives the place and time: the work ended ${p} ${t}.` : `The editor saw the work finish ${p} ${t}.`,
+      ['The work finished ',where,' ',when,'.'],
+    ],
+  ];
+  const [rumour,record,draft] = notes[(index + Number(variant)) % notes.length];
+  const confirmed = (Math.floor(index / 2) + Number(variant)) % 2;
+  const evidence = confirmed === 0 ? [record,rumour] : [rumour,record];
+  return { group,index,variant,draft,evidence,confirmed,source:evidence.join(" "),
+    hint:"找亲眼所见或正式记录。Guessed、thought 和 might 表示推测，早先的计划也可能改变。",
+    slots:draft.filter(part => typeof part !== "string") };
 }

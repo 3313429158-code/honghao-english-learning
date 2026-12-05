@@ -57,6 +57,7 @@ function capitalize(text) {
 function buildMission(group, index, review = false) {
   const setIndex = (index + group * 3) % propSets.length;
   const set = (review ? rehearsalSets : propSets)[setIndex];
+  if (group === 5) return buildFinalHandoff(index, review, set);
   const pick = (index * 2 + group + Math.floor(index / 3) + Number(review)) % set.length;
   const prop = set[pick];
   const other = set[(pick + 1 + (index % 2)) % set.length];
@@ -122,4 +123,28 @@ function buildMission(group, index, review = false) {
     "先圈出 first、before、then、last 或 after，按英文说的先后次序交接。"
   ][group];
   return { group, index, review, set, line: articles[group][mode][Number(review)], delivery, hint };
+}
+
+chapters.push({
+  name: "三段交接", short: "三段", focus: "first · before · after · only after",
+  color: "#8558be", pin: "终场调度员", recap: "Before you hand it over, bring the mask to Milo.",
+});
+
+function buildFinalHandoff(index, review, set) {
+  const start = (index + Number(review)) % cast.length;
+  const actors = [0,1,2].map(step => cast[(start + step) % cast.length]);
+  const startProp = (Math.floor(index / 2) + Number(review)) % set.length;
+  const props = [0,1,2].map(step => set[(startProp + step) % set.length]);
+  const send = step => 'give the ' + props[step] + ' to ' + actors[step].name;
+  const [a,b,c] = [0,1,2].map(send);
+  const line = [
+    'Before you ' + b + ', ' + a + '. Only after that, ' + c + '.',
+    capitalize(c) + ' last. First, ' + a + '. Then ' + b + '.',
+    'After you ' + a + ', ' + b + '. Finish with the ' + props[2] + ' for ' + actors[2].name + '.',
+  ][(Math.floor(index / 2) + Number(review)) % 3];
+  return {
+    group: 5, index, review, set, line,
+    delivery: actors.map((actor, step) => ({ prop: props[step], actor: actor.id })),
+    hint: '先找 first 或 before，确定第一件。Only after that 说明这一步要等前一步完成。',
+  };
 }

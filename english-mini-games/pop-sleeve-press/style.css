@@ -30,7 +30,7 @@ main { max-width:1400px; padding:23px 27px 30px; margin:auto; }
 .title-row { display:flex; justify-content:space-between; align-items:end; gap:8px; }
 h1 { font-size:clamp(2rem,5.2vw,3.65rem); font-weight:950; line-height:1.08; color:var(--blue); letter-spacing:.045em; }
 .title-row p { color:var(--muted); margin-top:7px; font-size:.91rem; }
-#rooms { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; margin:18px 0 9px; }
+#rooms { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:7px; margin:18px 0 9px; }
 .room { display:grid; align-content:center; gap:3px; min-height:57px; background:#fffdf1; padding:6px 9px; text-align:left; border:1px solid #9aabd0; border-radius:5px; }
 .room strong { font-size:.86rem; }
 .room small { font-size:.69rem; color:var(--muted); line-height:1.2; }
@@ -130,4 +130,9 @@ dialog::backdrop { background:#122f65a8; }
 }
 @media(prefers-reduced-motion:reduce) {
   *,*::before,*::after { animation:none !important; transition:none !important; }
+}
+
+@media (max-width: 610px) {
+  #rooms { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #rooms button { min-height: 44px; }
 }

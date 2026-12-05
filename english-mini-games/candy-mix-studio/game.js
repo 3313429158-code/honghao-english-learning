@@ -8,7 +8,10 @@ function readProgress() {
   try {
     const saved = JSON.parse(localStorage.getItem(saveKey));
     if (saved && chapterList[saved.chapter] && Array.isArray(saved.chapters) &&
-        saved.chapters.length === chapterList.length && saved.pending) return saved;
+        (saved.chapters.length === 5 || saved.chapters.length === chapterList.length) && saved.pending) {
+      while (saved.chapters.length < chapterList.length) saved.chapters.push({ next: 0, mix: null });
+      return saved;
+    }
   } catch {
     // A fresh game remains usable if storage is blocked.
   }
@@ -155,8 +158,11 @@ function materialCard(id) {
   const number = document.createElement("output");
   number.setAttribute("aria-label", `${item.name} 当前用量`);
   controls.append(less, number, more);
-  card.append(head, controls);
-  return { card, less, more, number };
+  const stock = document.createElement("small");
+  stock.className = "stock-left";
+  stock.hidden = true;
+  card.append(head, controls, stock);
+  return { card, less, more, number, stock };
 }
 
 function renderRecipe(turn) {
@@ -166,7 +172,8 @@ function renderRecipe(turn) {
     : `回练 ${state.review.next + 1} / ${state.review.queue.length}`;
   $("recipe-line").textContent = recipe.text;
   const before = recipe.ids.filter((id) => recipe.start[id] > 0).map((id) => amount(id, recipe.start[id]));
-  $("baseline").textContent = before.length ? `试做用量 · ${before.join(" + ")}` : "";
+  $("baseline").textContent = recipe.stock ? "看材料架上的库存和剩余量" :
+    before.length ? `试做用量 · ${before.join(" + ")}` : "";
   $("hint-text").textContent = recipe.hint;
   itemNodes = Object.fromEntries(orderFor(recipe).map((id) => [id, materialCard(id)]));
   $("rack").replaceChildren(...Object.values(itemNodes).map(({ card }) => card));
@@ -207,11 +214,13 @@ function renderVessel(turn) {
 
 function renderActions({ recipe, mix }) {
   for (const id of recipe.ids) {
-    const { card, less, more, number } = itemNodes[id];
+    const { card, less, more, number, stock } = itemNodes[id];
     const quantity = mix.values[id];
     number.value = quantity;
     less.disabled = mix.complete || quantity <= 0;
-    more.disabled = mix.complete || quantity >= limit;
+    more.disabled = mix.complete || quantity >= (recipe.stock?.[id] ?? limit);
+    stock.hidden = !recipe.stock;
+    if (recipe.stock) stock.textContent = "原有 " + recipe.stock[id] + " · 罐中剩 " + (recipe.stock[id] - quantity);
     const [min, max] = recipe.bounds[id];
     card.dataset.status = mix.checked ? (quantity < min ? "more" : quantity > max ? "less" : "") : "";
   }
@@ -327,7 +336,7 @@ function adjust(id, shift) {
   if (!turn || turn.mix.complete) return;
   const { mix } = turn;
   const value = mix.values[id] + shift;
-  if (value < 0 || value > limit) return;
+  if (value < 0 || value > (turn.recipe.stock?.[id] ?? limit)) return;
   mix.values[id] = value;
   mix.checked = false;
   feedback = null;
@@ -387,7 +396,8 @@ function onMix(event) {
       delete state.pending[keyOf(recipe)];
       state.review.clean += 1;
     }
-    feedback = ["right", mix.assisted ? "调配成功！这份配方已加入换题回练。" : "配方通过！糖果做好啦。"];
+    feedback = ["right", (recipe.stock ? "杯里用量和留给下一批的库存都对了。" : "配方通过！糖果做好啦。") +
+      (mix.assisted ? " 这份配方已加入换题回练。" : "")];
     $("art").classList.add("is-mixing");
   }
   save();

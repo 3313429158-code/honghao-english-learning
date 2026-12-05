@@ -68,6 +68,7 @@ function buildPuzzle(chapter, index, version = 0) {
   const direction = (index + Math.floor(index / 4) + 1 + version * 3) % 4;
   const start = (index * 3 + Math.floor(index / 3) + version) % 4;
   const colorNote = glassChinese(piece);
+  if (chapter === 4) return repairPuzzle({season,ordered,correct,start,index,version,piece});
 
   if (chapter === 0) {
     const cue = directions[direction];
@@ -125,4 +126,28 @@ function mismatches(puzzle, answer) {
   }
   if (answer.cell !== puzzle.cell) results.push('这一格的位置和英文线索不一致。');
   return results;
+}
+
+seasons.push({
+  name: '合窗修复台', english: 'The Mirror Repair Bench', asset: 'winter',
+  focus: 'flip / then rotate', alt: '冬日花窗和带金边的玻璃工作台。',
+});
+
+function repairPuzzle({season,ordered,correct,start,index,version,piece}) {
+  const row = (index + Math.floor(index / 3) + version) % 3;
+  const side = (Math.floor(index / 2) + version) % 2 * 2;
+  const anchor = row * 3 + side;
+  const firstFlip = (index + Math.floor(index / 3) + version) % 2 === 0;
+  const clockwise = (index + Math.floor(index / 2)) % 2 === 0;
+  const turnPhrase = 'rotate it a quarter turn ' + (clockwise ? 'clockwise' : 'counterclockwise');
+  const turn = (start + (firstFlip === clockwise ? 3 : 1)) % 4;
+  const targetRow = (row + 1 + index % 2) % 3;
+  const rowName = ['top','middle','bottom'][targetRow];
+  const instruction = 'Choose the ' + glassName(piece) + '. ' +
+    (firstFlip ? 'Flip it from left to right, then ' + turnPhrase + '.'
+      : 'First, ' + turnPhrase + ', then flip it from left to right.') +
+    ' Fit it across the gold line in the ' + rowName + ' row.';
+  return { season,ordered,correct,start,turn,flip:true,anchor,cell:targetRow * 3 + (2 - side),instruction,
+    tip:'样片先朝' + directions[start].chinese + '。' + (firstFlip ? '先左右翻面，再旋转。' : '先旋转，再左右翻面。') +
+      (clockwise ? '顺时针' : '逆时针') + '转四分之一圈。最后放对面，从上数第 ' + (targetRow + 1) + ' 排。' };
 }
