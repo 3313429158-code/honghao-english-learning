@@ -1,0 +1,18 @@
+body{background:#f4f3ed}
+main{width:min(100%,1240px);max-width:1240px;margin:0 auto;padding:clamp(10px,2vw,24px)}
+.observation-book{margin:12px 0;padding:clamp(12px,2vw,22px);background:#fffefa;color:#233e35;border:1px solid #ced6ca;border-radius:14px;box-shadow:none;text-align:left;overflow:visible}
+.observation-book header{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:0;background:transparent;color:inherit}
+.observation-book h2{margin:0 auto 0 0;font-size:1.25rem}
+.observation-book button{background:#285843;color:white;border:0;border-radius:8px;font:inherit;padding:.45em .85em;cursor:pointer}
+.observation-book button:not(.capture){background:#ebefe7;color:#294c39}
+.observation-book p{margin:8px 0;line-height:1.5}.observation-book .book-status{font-size:.94rem;color:#465e50}
+.observation-book table{border-collapse:collapse;width:100%;font-size:15px;color:#203a30}
+.book-scroll{overflow:auto;max-width:100%}.observation-book th,.observation-book td{padding:.45em .65em;border:1px solid #d4dacf;text-align:left;white-space:nowrap}
+.observation-book th{background:#e9efe5}.observation-book textarea{width:100%;min-width:10em;margin:0;padding:.4em;font:inherit;border:1px solid #acb9ab;background:white;color:#19392c;border-radius:5px}
+.manual-reading{display:flex;align-items:center;gap:.35em}.manual-reading input{width:auto;accent-color:#285843}
+.instrument-frame{max-width:100%;overflow:auto;background:radial-gradient(ellipse at 48% 40%,#324d60,#172e40 75%);border-block:1px solid #667a83}
+.instrument-frame svg{max-width:none}.instrument-frame.magnified svg,.instrument-frame.magnified canvas{min-width:750px;width:145%;height:auto;max-height:none}
+.instrument-frame [fill="url(#steel)"],.instrument-frame [fill="url(#brass)"]{stroke:#34444b;stroke-width:.65;paint-order:stroke fill}
+@media(max-width:650px){.observation-book header{gap:7px}.observation-book h2{width:100%}.book-scroll{overscroll-behavior-x:contain}.observation-book{padding:12px}}
+.projection-workbench>.instrument-frame{grid-area:1 / 1 / 4 / 2;min-width:0}
+.book-links{display:flex;justify-content:center;gap:18px;align-items:center;margin:14px auto;flex-wrap:wrap}.book-links a{color:#285843;text-decoration:underline;text-underline-offset:.2em}
