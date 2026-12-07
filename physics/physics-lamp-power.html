@@ -40,7 +40,7 @@ body{background:#f4f3ec;color:#1e3831}main{width:min(1180px,100%);max-width:none
  </div>
  <div class="tools" id="tools"></div><div class="viewport" id="viewport"><svg id="stage" viewBox="0 0 780 306" aria-label="实验装置与测量示意图"></svg></div><div class="read" id="read"></div><footer><p id="tip" aria-live="polite"></p><label id="entry" hidden><input id="num" type="text" inputmode="decimal" aria-label="填写读数或计算结果"> <span id="unit"></span></label><button class="zoom-button" id="zoom" aria-pressed="false">放大器材</button><button id="act"></button></footer></section><div class="record" id="log" hidden><h2>实验数据记录</h2><div class="table-scroll"><table><thead id="head"></thead><tbody id="rows"></tbody></table></div></div><details id="review"><summary>实验后 · 我的总结</summary><p>哪一组测出额定功率？同一灯泡三次亮度怎样随实际功率变化？</p><textarea id="note" rows="3" aria-label="我的总结" placeholder="比较第……组和第……组，我发现……"></textarea><button id="compare">写好后对照</button><p id="reference" aria-live="polite"></p></details><nav><a href="physics-meter-pulse-power.html">← 实验 67</a>　<a href="physics-joule-heat-resistance.html">实验 69 →</a></nav></main><script>
 const $=id=>document.getElementById(id),box=$('stage'),navy='#192d42',gold='#ffce69',blue='#70ddea',ink='#253b32';let scene='';
-const defs='<defs><radialGradient id="glow"><stop stop-color="#fffbe5"/><stop offset=".32" stop-color="#ffe277"/><stop offset="1" stop-color="#ffb323" stop-opacity="0"/></radialGradient><radialGradient id="lamp-bloom"><stop stop-color="#fff8d5" stop-opacity=".95"/><stop offset=".33" stop-color="#ffe08b" stop-opacity=".7"/><stop offset=".67" stop-color="#ffae42" stop-opacity=".22"/><stop offset="1" stop-color="#ffae42" stop-opacity="0"/></radialGradient><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
+const defs='<defs><radialGradient id="glow"><stop stop-color="#fffbe5"/><stop offset=".32" stop-color="#ffe277"/><stop offset="1" stop-color="#ffb323" stop-opacity="0"/></radialGradient><radialGradient id="lamp68-spill"><stop stop-color="#fff4cc"/><stop offset=".34" stop-color="#ffdc84" stop-opacity=".72"/><stop offset=".73" stop-color="#ffbb59" stop-opacity=".16"/><stop offset="1" stop-color="#ffbb59" stop-opacity="0"/></radialGradient><linearGradient id="lamp68-glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf0" stop-opacity=".5"/><stop offset=".55" stop-color="#fdf4d7" stop-opacity=".16"/><stop offset="1" stop-color="#f8e6c3" stop-opacity=".36"/></linearGradient><linearGradient id="steel"><stop stop-color="#718594"/><stop offset=".35" stop-color="#e9ebe6"/><stop offset=".64" stop-color="#bbc5c6"/><stop offset="1" stop-color="#677d8e"/></linearGradient><linearGradient id="brass"><stop stop-color="#a58652"/><stop offset=".35" stop-color="#f0db9f"/><stop offset="1" stop-color="#90774f"/></linearGradient><linearGradient id="water" x2=".2" y2="1"><stop stop-color="#a6ecf0" stop-opacity=".72"/><stop offset="1" stop-color="#419ab6" stop-opacity=".55"/></linearGradient></defs>';
 function rect(x,y,w,h,fill,r=3){scene+='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+fill+'"/>'}
 function line(x,y,a,b,col=ink,width=2,dash=''){scene+='<line x1="'+x+'" y1="'+y+'" x2="'+a+'" y2="'+b+'" stroke="'+col+'" stroke-width="'+width+'" stroke-dasharray="'+dash+'"/>'}
 function text(x,y,str,col=ink,size=17){scene+='<text x="'+x+'" y="'+y+'" fill="'+col+'" font-size="'+size+'" text-anchor="middle">'+str+'</text>'}
@@ -123,14 +123,24 @@ function dial(x,y,v,max,unit){
 }
 
 let revealLampChange=false;
-function lampFilament(powerFraction){
- const strength=Math.min(1,powerFraction/1.35);
- const radius=8+strength*43;
- const lighting=Math.pow(strength,1.75);
- const filament=powerFraction<.6?'#e77330':powerFraction<=1.03?'#ffd76a':'#fff5c5';
- scene+='<g class="'+(revealLampChange?'lamp-fade':'')+'" aria-hidden="true">';
- scene+='<circle cx="349" cy="69" r="'+radius+'" fill="url(#lamp-bloom)" opacity="'+(lighting*.94).toFixed(3)+'"/>';
- scene+='<path d="M342 69 l1 -1 l1 2 l1 -2 l1 2 l1 -2 l1 2 l1 -2 l1 2 l1 -2 l1 2 l1 -2 l1 1" fill="none" stroke="'+filament+'" stroke-width="'+(1.15+strength*1.2)+'" stroke-linecap="round" opacity="'+(0.25+strength*.75).toFixed(3)+'"/>';
+function drawLamp(powerFraction){
+ const glow=Math.min(1,powerFraction/1.35);
+ const filament='M338 71 l2 -2 l2 4 l2 -4 l2 4 l2 -4 l2 4 l2 -4 l2 4 l2 -2';
+ const filamentColor=powerFraction<.6?'#bb5029':powerFraction<1.03?'#fff0a5':'#fffdf0';
+
+ // Keep the glass and socket fixed. Only the filament and diffuse light change.
+ rect(310,99,76,23,'#8ea9a2',5);
+ rect(329,94,38,18,'#f2eee0',5);
+ rect(336,88,24,13,'#c4b9a5',3);
+ for(let y=91;y<=97;y+=3) line(338,y,358,y,'#918677',.8);
+ scene+='<path d="M336 90 C336 85 331 83 328 76 C322 59 333 47 348 47 C363 47 374 59 368 76 C365 83 360 85 360 90 Z" fill="url(#lamp68-glass)" stroke="#f7ebd6" stroke-width="1.5"/>';
+ path('M331 63 Q334 55 340 53','#fff8e1',1.7);
+ path('M342 88 L338 71 M354 88 L358 71','#857766',1.25);
+ path(filament,'#786248',1.1);
+
+ scene+='<g class="'+(revealLampChange?'lamp-fade':'')+'" aria-hidden="true" stroke="none">';
+ scene+='<ellipse cx="348" cy="70" rx="'+(14+glow*35)+'" ry="'+(12+glow*21)+'" fill="url(#lamp68-spill)" opacity="'+Math.pow(glow,2.4).toFixed(3)+'"/>';
+ path(filament,filamentColor,1.3+glow*1.5);
  scene+='</g>';
 }
 
@@ -146,8 +156,9 @@ function apparatus(t){
  lead('M90 166 V89 H464 V202 H193');photo('battery01',85,151,113,70);text(141,238,'＋  3 V  −',ink,18);
  rect(155,75,120,25,'url(#brass)');for(let j=0;j<24;j++)line(156+j*5,76,159+j*5,99,'#845f36',2);
  let sx=160+val('slide')*3.6;line(151,65,281,65,'#6d7572',4);rect(sx-5,58,12,23,'#39403c');text(218,132,'滑动变阻器',ink,17);
- lead('M306 90 V39 H388 V90');dot(347,39,13,'#eee8d7');text(347,45,'V',navy,17);
- photo('lamp01',301,47,94,78);lampFilament(ratio);text(348,144,'小灯泡 2.5 V',ink,17);
+ lead('M302 90 V32 Q302 27 307 27 H340');lead('M356 27 H389 Q394 27 394 32 V90');
+ text(348,32,'V',navy,17);
+ drawLamp(ratio);text(348,144,'小灯泡 2.5 V',ink,17);
  dot(464,123,14,'#eee8d7');text(464,129,'A',navy,18);dial(545,8,volts,3,'V');dial(545,122,amps,.3,'A');$('read').textContent='看灯泡中央的灯丝。上表测电压，下表测电流。';return
  }
  if(number===69){
