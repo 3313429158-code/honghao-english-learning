@@ -14,7 +14,8 @@ const courseSummaries = {
 
 const classroom = 'https://yuan17377374946-cpu.github.io/honghao-english-learning/';
 const lessons = {
-  quantityRelations: {subject: 'math', title: '数量关系闯关 · 读题选算式', detail: '5 关 25 题，练每份量、分数和百分数列式', url: 'quantity-relations/'},
+  quantityRelations: {subject: 'math', title: '数量关系闯关 · 读题选算式', detail: '北师大版六上全册，96 题可分章练习', url: 'quantity-relations/'},
+  mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、分数约分、单位换算，每天 12 题', url: 'mental-math/'},
   conversion: {subject: 'math', title: '百格转换站', detail: '百分数、分数和小数互化', url: classroom + 'percent-detective/percent-fraction.html'},
   balance: {subject: 'math', title: '线段天平', detail: '找单位「1」，借助线段图列式', url: classroom + 'percent-detective/line-balance.html'},
   detective: {subject: 'math', title: '百分数侦探社', detail: '判断单位「1」，练百分数应用题', url: 'lessons/percent-detective.html'},

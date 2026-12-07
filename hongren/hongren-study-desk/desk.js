@@ -461,6 +461,29 @@ function englishClassPanel() {
     + '</div></section>';
 }
 
+function dailyMathPanel() {
+  const math = HongrenMathDaily;
+  const day = math.dayKey();
+  const detail = {
+    quantity: '从六上全册题库按天轮练',
+    mental: '小数加减乘除、约分、单位换算'
+  };
+  const cards = Object.entries(math.tasks).map(([id, task]) => {
+    const done = Math.min(math.read(id, day).answers.length, task.count);
+    const status = done === task.count ? '已完成' : done ? '继续练习' : '开始练习';
+    return '<a class="lesson-entry" href="' + task.url + '"><strong>' + task.title
+      + '</strong><span class="muted">' + detail[id] + '</span><span>' + status + ' · '
+      + done + ' / ' + task.count + ' 题</span></a>';
+  }).join('');
+  return '<section class="panel" id="daily-math-tasks">' + heading('每日必做', 'calendar')
+    + '<div class="lesson-grid">' + cards + '</div></section>';
+}
+
+function refreshDailyMath() {
+  const existing = document.querySelector('#daily-math-tasks');
+  if (existing && document.visibilityState === 'visible') existing.outerHTML = dailyMathPanel();
+}
+
 function renderHome() {
   const allDue = questions.filter(dueNow);
   const focusDue = sortForReview(allDue.filter(q => matchesSubject(q, homeSubject)));
@@ -472,7 +495,7 @@ function renderHome() {
   const start = tonight ? '<a class="button primary" href="unit5-paper/?paper=A&amp;resume=1">继续五单元 A 卷 →</a>' : allDue.length
     ? action(icon('play') + '开始今日重练', 'today', 'all', 'button primary')
     : lessonLink(lessons.detective, 'button primary', icon('play') + '练习百分数');
-  return '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
+  return dailyMathPanel() + '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
     + '<h2>宏仁，今天复习什么？</h2><p>' + summary + '</p>'
     + '<div class="action-row hero-actions">' + start + '<a class="button secondary" href="spirit-garden/">打卡与灵兽园</a>' + '</div>'
     + '</div><div class="sketch" aria-hidden="true"><div class="sketch-back"></div><div class="sketch-paper"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="sketch-pencil"></div></div></section>'
@@ -1122,9 +1145,12 @@ function updatePaperRecords() {
   refreshPaperCount();
 }
 window.addEventListener('pageshow',updatePaperRecords);
+window.addEventListener('pageshow',refreshDailyMath);
 window.addEventListener('focus',updatePaperRecords);
 document.addEventListener('visibilitychange',updatePaperRecords);
+document.addEventListener('visibilitychange',refreshDailyMath);
 window.addEventListener('storage', event => {
+  if (HongrenMathDaily.isKey(event.key)) refreshDailyMath();
   if (event.key?.startsWith('hongren.unit5.paper.1.')) refreshPaperCount();
   if (event.newValue && event.key?.startsWith(paperInbox)) updatePaperRecords();
 });

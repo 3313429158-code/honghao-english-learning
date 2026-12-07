@@ -99,250 +99,42 @@
       .choice { min-height: 50px }
       .top-inner { font-size: .91rem }
     }
+
+    .modes { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .6rem; }
+    .modes a, .actions a { color: var(--blue); text-underline-offset: .2em; }
+    .modes a[aria-current] { color: var(--ink); font-weight: 750; text-decoration: none; }
+    .figure { max-width: min(280px,100%); margin: .3rem auto .9rem; padding: .25rem 1rem;
+      border: 1px solid var(--line); background: #fff; border-radius: 6px; }
+    .figure svg { display: block; width: 100%; max-height: 145px; font-size: 9px; }
+    .level strong { font-size: .94rem; }
+    .feedback:focus { outline: none; }
+    .choice .formula { overflow-wrap: anywhere; }
+    .modes { margin-bottom: .6rem; }
+    .chapter-select { display: none; }
+    @media (max-width: 760px) {
+      .chapter-select { display: grid; gap: .2rem; max-width: 100%; }
+      .chapter-select select { font: inherit; padding: .35rem; min-height: 42px; width: 100%; }
+      .levels { display: none; }
+    }
   </style>
 </head>
 <body>
   <header class="top">
     <div class="top-inner">
-      <strong>数学 · 数量关系闯关</strong>
+      <strong>六上数学 · 数量关系闯关</strong>
       <a id="back" href="../#math">返回数学工作台</a>
     </div>
   </header>
   <div class="layout">
     <nav class="sidebar" aria-label="关卡">
-      <h2>选关</h2>
+      <h2 id="level-title">按章练习</h2>
       <ol id="levels" class="levels"></ol>
     </nav>
     <main id="game" class="card" aria-labelledby="game-title"></main>
   </div>
   <noscript>请启用 JavaScript 后打开练习。</noscript>
-  <script>
-    'use strict';
-    // Each question contains its stem, correct expression, three distractors, a hint, the relation and its explanation.
-    const stages = [
-      {
-        title: '找对数量', short: '基础加减', questions: [
-          ['图书角原有 42 本书，又添了 18 本。现在有多少本？', '42 + 18', ['42 − 18', '42 × 18', '42 ÷ 18'], '题目问的是添书以后有多少本。', '原有本数 ＋ 新添本数 ＝ 现有本数', '原有的 42 本和新添的 18 本要合在一起。'],
-          ['书架上共有 56 本书，其中 23 本是故事书，其余是科普书。科普书有多少本？', '56 − 23', ['56 + 23', '56 ÷ 23', '56 × 23'], '哪一个数已经包括了两种书？', '总本数 − 故事书本数 ＝ 科普书本数', '56 本已经包括故事书，减去 23 本就只剩科普书。'],
-          ['小宇有 35 张卡片，比小宁多 9 张。小宁有多少张？', '35 − 9', ['35 + 9', '35 ÷ 9', '35 × 9'], '先找卡片较多的人，再看题目问谁。', '较多的张数 − 相差的张数 ＝ 较少的张数', '小宇的 35 张是较多的量，要去掉多出的 9 张。'],
-          ['甲组收集了 28 个瓶盖，比乙组少 7 个。乙组收集了多少个？', '28 + 7', ['28 − 7', '28 × 7', '28 ÷ 7'], '“少 7 个”说的是甲组。谁收集得更多？', '较少的个数 ＋ 相差的个数 ＝ 较多的个数', '甲组有 28 个，乙组要在这个数的基础上再多 7 个。'],
-          ['班里有 24 名女生、20 名男生。美术社有 8 人。女生比男生多多少人？', '24 − 20', ['24 + 20', '24 − 8', '20 − 8'], '圈出要比较的两组人。', '较大人数 − 较小人数 ＝ 相差人数', '题目比较全班女生和男生，只用 24 和 20。']
-        ]
-      },
-      {
-        title: '分一分，装一装', short: '每份量与份数', questions: [
-          ['每个文具袋装 6 支铅笔，一共装了 8 袋。一共装了多少支？', '6 × 8', ['6 + 8', '8 ÷ 6', '8 − 6'], '6 是一袋的支数，8 是袋数。', '每袋支数 × 袋数 ＝ 总支数', '一共有 8 份同样的 6 支，把每份的支数乘份数。'],
-          ['48 支笔平均放进 6 个笔筒。每个笔筒放多少支？', '48 ÷ 6', ['48 − 6', '48 × 6', '48 + 6'], '6 个是分成几份，题目要找一份有多少。', '总支数 ÷ 笔筒数 ＝ 每筒支数', '把 48 支平均分成 6 份，求一份的支数。'],
-          ['48 支笔，每 8 支装一盒。可以装多少盒？', '48 ÷ 8', ['48 − 8', '48 × 8', '48 + 8'], '8 支是一盒的数量，题目要找一共有几份。', '总支数 ÷ 每盒支数 ＝ 盒数', '把 48 支按每份 8 支来分，求能分成几份。'],
-          ['买 6 本同样的练习本，一共付了 42 元。每本多少元？', '42 ÷ 6', ['42 × 6', '42 − 6', '42 + 6'], '把“每本多少元”换成“单价是多少”。', '总价 ÷ 数量 ＝ 单价', '42 元是 6 本的总价，平均分成 6 份就得到一本的价钱。'],
-          ['每盒彩笔 9 元，买 4 盒，付了 50 元。应找回多少元？', '50 − 9 × 4', ['50 − 9 − 4', '50 − 9', '(50 − 9) × 4'], '先想 4 盒一共要付多少钱，再看付出的 50 元。', '付出的钱 − 单价 × 数量 ＝ 找回的钱', '先用 9 × 4 求实际花的钱，再从 50 元里减掉这笔钱。']
-        ]
-      },
-      {
-        title: '已知单位「1」', short: '求分数对应的量', questions: [
-          ['一根绳子长 30 米，用去全长的 2/5。用去了多少米？', '30 × 2/5', ['30 ÷ 2/5', '30 − 2/5', '30 × (1 − 2/5)'], '把全长看成 1，题目问的是用掉的部分。', '全长 × 用去的分率 ＝ 用去的长度', '全长是 30 米，2/5 对应的正是用掉的部分。'],
-          ['一本书有 84 页，小宁读了全书的 3/7。还剩多少页没读？', '84 × (1 − 3/7)', ['84 × 3/7', '84 ÷ 3/7', '84 ÷ (1 − 3/7)'], '3/7 对应已读的部分。题目要找另一部分。', '全书页数 × 剩下的分率 ＝ 剩下的页数', '把全书看成 1，剩下的分率是 1 − 3/7，再用总页数乘它。'],
-          ['周一收到 40 份回收材料，周二比周一多 1/5。周二收到多少份？', '40 × (1 + 1/5)', ['40 × 1/5', '40 × (1 − 1/5)', '40 ÷ (1 + 1/5)'], '“比周一多”是以周一为标准。周二是多出来的一部分，还是原来那么多再加上一部分？', '周一的份数 ×（1 ＋ 多出的分率）＝ 周二的份数', '周二包括周一对应的 1 和多出的 1/5，所以乘 1 + 1/5。'],
-          ['原计划做 56 个纸灯笼，实际比计划少做 1/7。实际做了多少个？', '56 × (1 − 1/7)', ['56 × 1/7', '56 × (1 + 1/7)', '56 ÷ (1 − 1/7)'], '以计划为标准，实际做的占计划的几分之几？', '计划个数 ×（1 − 少做的分率）＝ 实际个数', '实际少做了计划的 1/7，实际完成的分率是 1 − 1/7。'],
-          ['图书角有 36 本科普书，故事书的本数是科普书的 5/6。两种书一共有多少本？', '36 + 36 × 5/6', ['36 × 5/6', '36 − 36 × 5/6', '36 + 36 ÷ 5/6'], '先求故事书的本数，再看题目问的是哪两种书。', '科普书本数 ＋ 故事书本数 ＝ 两种书的总本数', '36 × 5/6 是故事书，算出这部分后还要加上 36 本科普书。']
-        ]
-      },
-      {
-        title: '倒着找单位「1」', short: '由部分反求整体', questions: [
-          ['已读了 30 页，正好是全书的 2/5。全书有多少页？', '30 ÷ 2/5', ['30 × 2/5', '30 ÷ (1 − 2/5)', '30 − 2/5'], '30 页对应全书的 2/5。全书才是 1。', '全书页数 × 2/5 ＝ 30', '知道部分是 30 页，倒过来用部分量除以对应分率。'],
-          ['已经运走这批水果的 3/8，还剩 25 箱。这批水果原有多少箱？', '25 ÷ (1 − 3/8)', ['25 ÷ 3/8', '25 × (1 − 3/8)', '25 × 3/8'], '25 箱是剩下的，先找剩下的分率。', '原有箱数 ×（1 − 3/8）＝ 25', '已知的是剩下的 25 箱，所以除以剩下的分率 1 − 3/8。'],
-          ['合唱队有 48 人，比原来多了 1/5。原来有多少人？', '48 ÷ (1 + 1/5)', ['48 × (1 − 1/5)', '48 ÷ (1 − 1/5)', '48 × (1 + 1/5)'], '多出的 1/5 是以原来的人数为标准。', '原来人数 ×（1 ＋ 1/5）＝ 48', '48 人相当于原人数的 1 + 1/5。求原来人数，用 48 除以这个分率。'],
-          ['一根木料用去全长的 3/10，用去的部分比剩下的部分短 12 米。这根木料原来长多少米？', '12 ÷ (1 − 3/10 − 3/10)', ['12 ÷ 3/10', '12 ÷ (1 − 3/10)', '12 × (1 − 3/10 − 3/10)'], '12 米对应的是两部分的差。分别写出用去和剩下的分率。', '全长 ×（剩下的分率 − 用去的分率）＝ 12', '剩下的是 1 − 3/10。两部分相差 1 − 3/10 − 3/10，用 12 除以这个差。'],
-          ['图书角的故事书比科普书少 1/4，故事书有 36 本。科普书有多少本？', '36 ÷ (1 − 1/4)', ['36 × (1 + 1/4)', '36 ÷ (1 + 1/4)', '36 × (1 − 1/4)'], '“比科普书少”，以科普书的本数为 1。', '科普书本数 ×（1 − 1/4）＝ 36', '36 本对应科普书本数的 1 − 1/4，要除以这个分率。']
-        ]
-      },
-      {
-        title: '百分数混合挑战', short: '辨清部分与标准量', questions: [
-          ['学校计划栽 120 棵树，已经完成了计划的 75%。已经栽了多少棵？', '120 × 75%', ['120 × (1 − 75%)', '120 ÷ 75%', '120 ÷ (1 − 75%)'], '计划的棵数是标准，75% 对应的是哪部分？', '计划棵数 × 完成百分比 ＝ 已栽棵数', '已知计划的 120 棵，求其中的 75%，用乘法。'],
-          ['商店一件外套打八折后卖 160 元。原价多少元？', '160 ÷ 80%', ['160 × 80%', '160 ÷ 20%', '160 × (1 + 20%)'], '八折表示现价占原价的 80%。', '原价 × 80% ＝ 160', '已知的是折后价 160 元，用它除以 80% 就得到原价。'],
-          ['全班 40 人，其中 26 人完成了阅读任务。完成人数占全班人数的百分之几？', '26 ÷ 40', ['40 ÷ 26', '(40 − 26) ÷ 40', '(40 − 26) ÷ 26'], '“占全班”的全班人数要放在除号后面。', '完成人数 ÷ 全班人数 ＝ 完成的比例', '先算 26 ÷ 40，所得的比值就可以写成百分数。'],
-          ['科技社去年有 50 人，今年有 60 人。今年人数比去年增加了百分之几？', '(60 − 50) ÷ 50', ['(60 − 50) ÷ 60', '60 ÷ 50', '50 ÷ 60'], '先求多了多少人，再找“比去年”里的标准量。', '增加人数 ÷ 去年人数 ＝ 增长比例', '增加了 60 − 50 人，拿增加的人数和去年的 50 人比较。'],
-          ['同一本书，已读了全书的 40%，没读的比已读的多 24 页。全书有多少页？', '24 ÷ (1 − 40% − 40%)', ['24 ÷ 40%', '24 ÷ (1 − 40%)', '24 × (1 − 40% − 40%)'], '24 页是未读和已读的差，分别写出两部分的百分比。', '全书页数 ×（未读比例 − 已读比例）＝ 24', '未读占 1 − 40%，再减去已读的 40% 才是这 24 页对应的比例。']
-        ]
-      }
-    ];
-
-    const bank = stages.flatMap((stage, level) => stage.questions.map((question, index) => ({
-      id: level * 5 + index, level, ...Object.fromEntries(
-        ['prompt', 'answer', 'distractors', 'hint', 'relation', 'explain'].map((key, position) => [key, question[position]])
-      )
-    })));
-    const letters = ['A', 'B', 'C', 'D'];
-    const positions = [1, 2, 0, 3, 2, 3, 1, 0, 2, 0, 2, 3, 0, 1, 3, 0, 3, 1, 2, 1, 3, 0, 2, 1, 0];
-    const spoken = value => value.replace(/(\d+)\/(\d+)/g, '$2分之$1');
-    const formatted = value => value.replace(/(\d+)\/(\d+)/g, (_, numerator, denominator) =>
-      '<span class="frac" role="math" aria-label="' + denominator + '分之' + numerator + '"><span>' +
-      numerator + '</span><span>' + denominator + '</span></span>');
-    function choicesFor(question) {
-      const choices = [...question.distractors];
-      choices.splice(positions[question.id], 0, question.answer);
-      return choices;
-    }
-
-    const key = 'hongren-quantity-relations.v1';
-    const game = document.querySelector('#game');
-    const levels = document.querySelector('#levels');
-    const isChoice = value => Number.isInteger(value) && value >= 0 && value < letters.length;
-    const nextLevel = level => bank.filter(question => question.level === level).map(question => question.id);
-    const freshRun = level => ({ level, queue: nextLevel(level), cursor: 0, entries: {} });
-    function load() {
-      try {
-        const record = JSON.parse(localStorage.getItem(key));
-        const active = record?.active;
-        const validLevel = active && Number.isInteger(active.level) && active.level >= 0 && active.level < stages.length;
-        const validQueue = validLevel && Array.isArray(active.queue) && active.queue.length &&
-          new Set(active.queue).size === active.queue.length &&
-          active.queue.every(id => Number.isInteger(id) && bank[id]?.level === active.level);
-        if (validQueue && Number.isInteger(active.cursor) && active.cursor >= 0 && active.cursor <= active.queue.length
-          && active.entries && active.queue.slice(0, active.cursor).every(id => isChoice(active.entries[id]))
-          && record.first && record.latest && record.mastered) return record;
-      } catch { /* The exercise also works with storage disabled. */ }
-      return { active: freshRun(0), first: {}, latest: {}, mastered: {} };
-    }
-    const state = load();
-    function save() {
-      try { localStorage.setItem(key, JSON.stringify(state)); }
-      catch { /* The current session can continue without storage. */ }
-    }
-    const wasRight = (id, value) => value === positions[id];
-    function incorrectIds(level) {
-      return nextLevel(level).filter(id => isChoice(state.first[id]) && !state.mastered[id]);
-    }
-    if (location.protocol === 'file:') {
-      document.querySelector('#back').href = 'https://yuan17377374946-cpu.github.io/honghao-english-learning/hongren-study-desk/#math';
-    }
-    function drawLevels() {
-      levels.innerHTML = stages.map((stage, index) => {
-        const count = nextLevel(index).filter(id => state.mastered[id]).length;
-        return '<li><button class="level" type="button" data-level="' + index + '"' +
-          (state.active.level === index ? ' aria-current="true"' : '') +
-          ' aria-label="第 ' + (index + 1) + ' 关，' + stage.title + '，已掌握 ' + count + ' / ' + stage.questions.length + '">' +
-          '<span class="number" aria-hidden="true">' + (index + 1) + '</span><span><strong>' + stage.short +
-          '</strong><small>已掌握 ' + count + ' / ' + stage.questions.length + '</small></span></button></li>';
-      }).join('');
-    }
-
-    function render(moveFocus = false) {
-      drawLevels();
-      const active = state.active;
-      const id = active.queue[active.cursor];
-      game.innerHTML = id === undefined ? result(active) : exercise(active, bank[id]);
-      if (moveFocus) game.querySelector('#game-title').focus();
-    }
-
-    function exercise(active, question) {
-      const selected = active.entries[question.id];
-      const answered = isChoice(selected);
-      const isRight = wasRight(question.id, selected);
-      const options = choicesFor(question);
-      const markers = active.queue.map((id, i) => {
-        const value = active.entries[id];
-        const status = isChoice(value) ? (wasRight(id, value) ? 'done' : 'miss') : (i === active.cursor ? 'current' : '');
-        return '<span class="' + status + '"></span>';
-      }).join('');
-      return '<div class="card-head"><h1 id="game-title" tabindex="-1">第 ' + (active.level + 1) + ' 关｜' +
-        stages[active.level].title + '</h1><p class="progress">第 ' + (active.cursor + 1) + ' / ' + active.queue.length + ' 题</p></div>' +
-        '<div class="track" aria-hidden="true">' + markers + '</div>' +
-        '<p id="question" class="prompt">' + formatted(question.prompt) + '</p><p class="direction">选一个能回答问题的算式，只列式。</p>' +
-        '<div class="choices" role="group" aria-labelledby="question">' + options.map((option, index) => {
-          const status = !answered ? '' : option === question.answer ? ' correct' : selected === index ? ' incorrect' : '';
-          const letter = status === ' correct' ? '✓' : status === ' incorrect' ? '×' : letters[index];
-          return '<button type="button" class="choice' + status + '" data-choice="' + index + '"' +
-            (answered ? ' disabled' : '') + ' aria-label="' + letters[index] + '，' + spoken(option) +
-            (status === ' correct' ? '，正确算式' : status === ' incorrect' ? '，你选的算式' : '') +
-            '"><span class="letter" aria-hidden="true">' + letter + '</span><span class="formula">' + formatted(option) +
-            '</span></button>';
-        }).join('') + '</div>' +
-        (answered
-          ? '<div class="feedback" id="feedback" tabindex="-1"><strong>' +
-            (isRight ? '选对了' : '你选了 ' + formatted(options[selected]) + '，再对照题目里的数量关系。') +
-            '</strong><p class="relation">' + formatted(question.relation) + '</p><p>' + formatted(question.explain) +
-            '</p><p>应列式 <b>' + formatted(question.answer) + '</b></p></div><div class="actions">' +
-            '<button type="button" class="primary" data-action="next">' +
-            (active.cursor + 1 === active.queue.length ? '查看本关结果' : '下一题') + '</button></div>'
-          : '<p class="hint" id="hint" hidden>' + formatted(question.hint) + '</p><div class="actions">' +
-            '<button type="button" class="secondary" data-action="hint" aria-controls="hint" aria-expanded="false">给我一点提示</button></div>');
-    }
-
-    function result(active) {
-      const initial = nextLevel(active.level);
-      const tried = initial.filter(id => isChoice(state.first[id]));
-      const firstRight = tried.filter(id => wasRight(id, state.first[id])).length;
-      const wrong = incorrectIds(active.level);
-      const roundCorrect = active.queue.filter(id => wasRight(id, active.entries[id])).length;
-      return '<div class="card-head"><h1 id="game-title" tabindex="-1">第 ' + (active.level + 1) + ' 关完成</h1>' +
-        '<p class="progress">' + stages[active.level].title + '</p></div>' +
-        '<p class="result-text">首次答对 <b>' + firstRight + ' / ' + tried.length + '</b> 题。本轮答对 <b>' +
-        roundCorrect + ' / ' + active.queue.length + '</b> 题。' +
-        (wrong.length ? '还有 ' + wrong.length + ' 题可以再练。' : '这一关的题都已答对过。') + '</p>' +
-        '<div class="actions">' +
-        (wrong.length ? '<button type="button" class="primary" data-action="retry">重练本关错题</button>' : '') +
-        (active.level < stages.length - 1 ? '<button type="button" class="' + (wrong.length ? 'secondary' : 'primary') +
-          '" data-action="advance">进入下一关</button>' : '') +
-        '<button type="button" class="secondary" data-action="restart">再练本关</button></div>' +
-        (wrong.length ? '<ul class="review-list">' + wrong.map(id => {
-          const question = bank[id];
-          return '<li><details><summary>' + formatted(question.prompt) + '</summary><p>上次选了 <b>' +
-            formatted(choicesFor(question)[state.latest[id]]) + '</b>。正确算式 <b>' + formatted(question.answer) +
-            '</b>。</p><p>' + formatted(question.relation) + '</p><p>' + formatted(question.explain) + '</p></details></li>';
-        }).join('') + '</ul>' : '');
-    }
-
-    function start(level, queue = nextLevel(level)) {
-      state.active = { level, queue, cursor: 0, entries: {} };
-      save();
-      render(true);
-    }
-
-    levels.addEventListener('click', event => {
-      const button = event.target.closest('button[data-level]');
-      if (!button) return;
-      const level = Number(button.dataset.level);
-      if (state.active.level === level) return;
-      start(level);
-    });
-
-    game.addEventListener('click', event => {
-      const button = event.target.closest('button');
-      if (!button) return;
-      const active = state.active;
-      const id = active.queue[active.cursor];
-      if (button.hasAttribute('data-choice')) {
-        if (isChoice(active.entries[id])) return;
-        const selected = Number(button.dataset.choice);
-        active.entries[id] = selected;
-        if (!isChoice(state.first[id])) state.first[id] = selected;
-        state.latest[id] = selected;
-        state.mastered[id] = wasRight(id, selected);
-        save();
-        render();
-        document.querySelector('#feedback').focus();
-        return;
-      }
-      const action = button.dataset.action;
-      if (action === 'hint') {
-        const panel = document.querySelector('#hint');
-        panel.hidden = !panel.hidden;
-        button.setAttribute('aria-expanded', String(!panel.hidden));
-        button.textContent = panel.hidden ? '给我一点提示' : '收起提示';
-      } else if (action === 'next') {
-        active.cursor++;
-        save();
-        render(true);
-      } else if (action === 'retry') {
-        start(active.level, incorrectIds(active.level));
-      } else if (action === 'restart') {
-        start(active.level);
-      } else if (action === 'advance') {
-        start(active.level + 1);
-      }
-    });
-    render();
-  </script>
+  <script src="../math-daily.js?v=1" defer></script>
+  <script src="bank.js?v=full96" defer></script>
+  <script src="quiz.js?v=full96" defer></script>
 </body>
 </html>
