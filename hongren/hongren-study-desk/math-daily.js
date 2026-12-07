@@ -86,14 +86,17 @@ const HongrenMathDaily = (() => {
 
   async function awardPerfect(task, day) {
     const wallet = window.HongrenRewards;
-    if (!wallet || day !== dayKey()) return false;
-    if (wallet.hasPerfectMath(task, day)) return true;
+    if (!wallet || day !== dayKey()) return;
     const run = read(task, day);
-    if (!hasTime(run.submittedAt) || run.answers.length !== tasks[task].count ||
+    const total = tasks[task].count;
+    if (!hasTime(run.submittedAt) || count(task, run) !== total || run.answers.length !== total ||
         run.reviewCount !== 0 ||
-        (task === 'mental' && !run.answers.every(answer => answer?.correct === true))) return false;
-    await wallet.awardPerfectMath(task, day);
-    return wallet.hasPerfectMath(task, day);
+        (task === 'mental' && !run.answers.every(answer => answer?.correct === true))) return;
+
+    const attempt = run.restart ?? 0;
+    if (!wallet.hasPerfectMath(task, day)) await wallet.awardPerfectMath(task, day, attempt);
+    const claim = wallet.get().mathPerfect?.[day]?.[task];
+    if (claim) return claim.attempt === attempt ? 'earned' : 'claimed';
   }
 
   function rewardText() {
@@ -105,8 +108,11 @@ const HongrenMathDaily = (() => {
     const notice = root.querySelector('[data-perfect-reward]');
     if (!notice) return;
     try {
-      if (await awardPerfect(task, day)) {
+      const status = await awardPerfect(task, day);
+      if (status === 'earned') {
         notice.textContent = '今日全对奖励已到账：' + rewardText();
+      } else if (status === 'claimed') {
+        notice.textContent = '今日全对奖励已领取。';
       }
     } catch {
       notice.textContent = '暂时无法读取奖励，刷新页面后可重试。';

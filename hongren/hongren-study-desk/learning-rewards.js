@@ -85,13 +85,13 @@ window.HongrenRewards = (() => {
   function hasPerfectMath(task, day) {
     return Boolean(get().mathPerfect?.[day]?.[task]);
   }
-  function awardPerfectMath(task, day) {
+  function awardPerfectMath(task, day, attempt) {
     if (!['mental', 'quantity'].includes(task) || day !== dayKey()) return false;
     return update((state) => {
       const ledger = state.mathPerfect ??= {};
       const earned = ledger[day] ??= {};
       if (earned[task]) return false;
-      earned[task] = true;
+      earned[task] = { attempt };
       state.points += perfectMathReward.points;
       state.diamonds += perfectMathReward.diamonds;
       return true;
