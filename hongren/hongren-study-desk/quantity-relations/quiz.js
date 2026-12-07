@@ -1,9 +1,9 @@
 'use strict';
 
 const daily = HongrenMathDaily;
-const day = daily.dayKey();
 const params = new URLSearchParams(location.search);
 const today = params.get('mode') === 'daily';
+const day = today ? daily.exerciseDay('quantity') : daily.dayKey();
 const letters = 'ABCD';
 const questions = quantityBank.flatMap(unit => unit.questions);
 const game = document.querySelector('#game');
@@ -49,7 +49,7 @@ function loadRound(index) {
 
 function save() {
   if (retryRound) return;
-  if (today) daily.save('quantity', day, savedRound);
+  if (today) savedRound = daily.save('quantity', day, savedRound);
   else {
     try { localStorage.setItem(chapterKey + quantityBank[chapter].id, JSON.stringify(savedRound)); }
     catch { /* The current session can continue without storage. */ }
@@ -84,9 +84,17 @@ function nav() {
 
 function render(focus = false) {
   nav();
+  if (today && !daily.isStarted(savedRound) && !daily.isSubmitted('quantity', savedRound)) {
+    game.innerHTML = '<h1 id="game-title" tabindex="-1">今日数量关系闯关</h1>' +
+      '<p class="result-text">共 5 题。点「开始」计时，提交本轮后停止。</p>' +
+      '<div class="actions"><button class="primary" type="button" data-action="start">开始闯关</button></div>';
+    if (focus) game.querySelector('[data-action="start"]').focus();
+    return;
+  }
   const active = retryRound?.run ?? savedRound;
   const items = retryRound?.items ?? itemsFor(chapter);
-  const question = items[active.cursor];
+  const submitted = today && !retryRound && daily.isSubmitted('quantity', active);
+  const question = submitted ? null : items[active.cursor];
   game.innerHTML = question ? exercise(active, items, question) : result(active, items);
   if (focus) game.querySelector('#game-title').focus();
 }
@@ -107,8 +115,11 @@ function exercise(active, items, question) {
     return '<span class="' + status + '"></span>';
   }).join('');
   const picture = quantityFigures[question.figure];
+  const timed = today && !retryRound;
+  const final = active.cursor + 1 === items.length;
   return '<div class="card-head"><h1 id="game-title" tabindex="-1">' + esc(part) +
-    '</h1><p class="progress">第 ' + (active.cursor + 1) + ' / ' + items.length + ' 题</p></div>' +
+    '</h1><div class="progress">第 ' + (active.cursor + 1) + ' / ' + items.length + ' 题' +
+    (timed ? ' <span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>' : '') + '</div></div>' +
     '<div class="track" aria-hidden="true">' + progress + '</div>' +
     '<p id="question" class="prompt">' + formatted(question.prompt) + '</p>' +
     (picture ? '<figure class="figure">' + picture + '</figure>' : '') +
@@ -117,14 +128,16 @@ function exercise(active, items, question) {
     (answered ? '<div class="feedback" id="feedback" tabindex="-1"><strong>' +
       (selected === question.correct ? '选对了' : '正确选项是 ' + letters[question.correct]) +
       '</strong><p class="relation">' + formatted(question.choices[question.correct]) + '</p><p>' + formatted(question.explanation) +
-      '</p></div><div class="actions"><button class="primary" type="button" data-action="next">' +
-      (active.cursor + 1 === items.length ? '看本轮结果' : '下一题') + '</button></div>' : '');
+      '</p></div><div class="actions"><button class="primary" type="button" data-action="' + (timed && final ? 'submit' : 'next') +
+      '">' + (final ? timed ? '提交本轮' : '看本轮结果' : '下一题') + '</button></div>' : '');
 }
 
 function result(active, items) {
   const wrong = items.filter((q, i) => active.answers[i] !== q.correct);
   return '<h1 id="game-title" tabindex="-1">' + (retryRound ? '错题重练完成' : today ? '今日数量关系已完成' : '本关完成') +
     '</h1><p class="result-text">本轮答对 <b>' + (items.length - wrong.length) + ' / ' + items.length + '</b> 题。</p>' +
+    (today && !retryRound && daily.isStarted(active) ? '<p class="elapsed result-time">本轮用时 <strong>' +
+      daily.elapsed(active) + '</strong></p>' : '') +
     '<div class="actions">' +
     (wrong.length ? '<button class="primary" type="button" data-action="retry">重练错题</button>' : '') +
     (today || retryRound ? '' : '<button class="secondary" type="button" data-action="reset">重新练本关</button>') +
@@ -161,10 +174,15 @@ game.addEventListener('click', event => {
     active.answers.push(Number(button.dataset.choice));
     save();
     render();
-    game.querySelector('#feedback').focus();
+    game.querySelector('#feedback')?.focus();
     return;
   }
   const action = button.dataset.action;
+  if (action === 'start') {
+    savedRound = daily.begin('quantity', day, savedRound);
+    daily.pinDay(day);
+  }
+  if (action === 'submit') savedRound = daily.submit('quantity', day, savedRound);
   if (action === 'next') active.cursor++;
   if (action === 'retry') retryRound = {items: items.filter((q, i) => active.answers[i] !== q.correct), run: empty()};
   if (action === 'reset') savedRound = empty();
@@ -179,4 +197,14 @@ if (today) {
   back.textContent = '返回工作台首页';
 }
 savedRound = loadRound(chapter);
+if (today) {
+  if (daily.isStarted(savedRound)) daily.pinDay(day);
+  daily.timer(game, () => savedRound);
+  window.addEventListener('storage', event => {
+    if (daily.matches(event.key, 'quantity', day) && !retryRound) {
+      savedRound = loadRound(chapter);
+      render();
+    }
+  });
+}
 render();

@@ -48,6 +48,8 @@
     .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem 1rem; flex-wrap: wrap; margin-bottom: .75rem }
     h1 { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.25 }
     .progress { color: var(--muted); font-size: .94rem; font-weight: 700 }
+    .elapsed { display: inline-block; margin-left: .6rem; color: var(--blue); font-variant-numeric: tabular-nums; }
+    .result-time { margin: .5rem 0 0; }
     .track { display: flex; gap: .3rem; margin-bottom: 1.5rem }
     .track span { flex: 1; height: .35rem; border-radius: 10px; background: #e2ebf2 }
     .track .done { background: var(--green) }
@@ -133,8 +135,8 @@
     <main id="game" class="card" aria-labelledby="game-title"></main>
   </div>
   <noscript>请启用 JavaScript 后打开练习。</noscript>
-  <script src="../math-daily.js?v=1" defer></script>
+  <script src="../math-daily.js?v=timer1" defer></script>
   <script src="bank.js?v=full96" defer></script>
-  <script src="quiz.js?v=full96" defer></script>
+  <script src="quiz.js?v=timer1" defer></script>
 </body>
 </html>
