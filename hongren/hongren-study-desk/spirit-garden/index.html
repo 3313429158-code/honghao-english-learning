@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#234137">
+  <title>灵兽园 · 宏仁学习工作台</title>
+  <link rel="stylesheet" href="garden.css?v=grove2">
+  <script src="../learning-rewards.js?v=grove2" defer></script>
+  <script src="garden.js?v=grove2" defer></script>
+</head>
+<body>
+  <header class="garden-bar">
+    <div class="bar-content">
+      <a class="back" href="../">← 学习工作台</a>
+      <div class="wallet" id="wallet" aria-label="我的余额"></div>
+    </div>
+  </header>
+  <main>
+    <div class="playground">
+      <section class="terrarium" aria-labelledby="garden-title">
+        <div class="terrarium-header">
+          <div><h1 id="garden-title">灵兽园</h1><p>点一下灵兽，它会回应你。</p></div>
+          <button type="button" class="name-button" id="rename" data-action="rename">给它取名字</button>
+        </div>
+        <div class="habitat" id="habitat" data-stage="0">
+          <div class="garden-props" id="garden-props" aria-label="已摆放的装饰">
+            <span class="prop prop-lamp" data-prop="lamp" hidden role="img" aria-label="蘑菇夜灯"><i></i><i></i><i></i></span>
+            <span class="prop prop-chime" data-prop="chime" hidden role="img" aria-label="星星风铃"><i></i><b>✦</b></span>
+            <span class="prop prop-pond" data-prop="pond" hidden role="img" aria-label="荷叶池"><i></i><b>✿</b></span>
+          </div>
+          <div class="pet-reaction" id="pet-reaction" role="status" hidden></div>
+          <button class="pet" id="pet" type="button" data-action="pet" aria-label="摸摸芽芽">
+            <img id="pet-image" src="art/egg.webp" width="440" height="440" alt="">
+            <span class="pet-spark" aria-hidden="true">✦</span>
+          </button>
+          <span class="floating-food" id="floating-food" aria-hidden="true"></span>
+          <div class="growth-points" id="growth-points" aria-hidden="true"></div>
+        </div>
+        <div class="pet-summary">
+          <div class="pet-title"><h2 id="pet-name">芽芽</h2><span id="stage-name">灵兽蛋</span></div>
+          <div class="growth-track">
+            <div class="growth-line"><span id="growth-info"></span><strong id="growth-tally"></strong></div>
+            <progress id="growth" aria-label="灵兽成长进度"></progress>
+          </div>
+          <div class="pet-actions" id="pet-actions"><a class="button warm" href="#bag">喂灵兽 ↓</a></div>
+        </div>
+      </section>
+      <section class="card check" aria-labelledby="check-title">
+        <div class="card-title"><h2 id="check-title">学习打卡</h2><span id="streak"></span></div>
+        <div id="calendar" class="calendar" aria-label="近七天打卡记录"></div>
+        <p class="muted" id="check-rule"></p>
+        <ul id="tasks" class="tasks"></ul>
+        <button class="button primary" id="check" type="button" data-action="check">今日打卡</button>
+        <p class="diamond-note" id="diamond-note"></p>
+      </section>
+    </div>
+    <nav class="garden-jump" aria-label="灵兽园入口">
+      <a href="#bag">食物背包</a><a href="#shop">食物商店</a><a href="#decorations">布置小窝</a><a href="#album">成长图鉴</a>
+    </nav>
+    <div class="garden-grid">
+      <section class="card bag" id="bag" aria-labelledby="bag-title">
+        <div class="card-title"><h2 id="bag-title">食物背包</h2><span id="bag-count"></span></div>
+        <p class="muted">从这里选一样食物喂给灵兽。</p>
+        <div id="inventory" class="inventory"></div>
+        <a class="jump" href="#shop">去兑换食物 ↓</a>
+      </section>
+      <section class="card" id="shop" aria-labelledby="shop-title">
+        <h2 id="shop-title">食物商店</h2>
+        <div id="catalog" class="market"></div>
+      </section>
+      <section class="card" id="decorations" aria-labelledby="decor-title">
+        <div class="card-title"><h2 id="decor-title">布置小窝</h2><span id="decor-count"></span></div>
+        <div id="decor-catalog" class="market"></div>
+      </section>
+      <section class="card" id="album" aria-labelledby="album-title">
+        <div class="card-title"><h2 id="album-title">成长图鉴</h2><span id="album-count"></span></div>
+        <ol id="stages" class="album"></ol>
+      </section>
+    </div>
+    <p id="notice" class="notice" role="status"></p>
+    <footer>打卡、余额和养成进度保存在当前浏览器。</footer>
+  </main>
+  <dialog id="name-dialog" aria-labelledby="name-title">
+    <form id="name-form">
+      <h2 id="name-title">给灵兽取个名字</h2>
+      <label for="name-input">灵兽名字</label>
+      <input type="text" id="name-input" maxlength="24" autocomplete="off" required>
+      <p id="name-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="button secondary" data-action="close-name">取消</button><button type="submit" class="button primary">保存名字</button></div>
+    </form>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,1829 @@
+{
+  "units": [
+    {
+      "id": 1,
+      "title": "搬家与新邻居",
+      "question": "Why do people move to new places?",
+      "page": 1,
+      "words": [
+        {
+          "id": "u1-meet-the-neighbours",
+          "kind": "word",
+          "en": "meet the neighbours",
+          "zh": "认识邻居",
+          "context": "We have just moved in next door. Let's go and [meet the neighbours].",
+          "translation": "我们刚搬到隔壁，去认识一下邻居吧。",
+          "distractors": [
+            "go ice skating",
+            "throw snowballs"
+          ],
+          "also": [
+            "meet the neighbors"
+          ],
+          "audio": [
+            0.1,
+            1.2461
+          ]
+        },
+        {
+          "id": "u1-make-new-friends",
+          "kind": "word",
+          "en": "make new friends",
+          "zh": "交新朋友",
+          "context": "Joining the school club helped me [make new friends]. Now I have people to play with.",
+          "translation": "加入学校社团帮我交到了新朋友。现在有人和我一起玩了。",
+          "distractors": [
+            "raise money",
+            "go ice skating"
+          ],
+          "audio": [
+            1.4761,
+            1.2111
+          ]
+        },
+        {
+          "id": "u1-go-ice-skating",
+          "kind": "word",
+          "en": "go ice skating",
+          "zh": "去滑冰",
+          "context": "We put on our skates and [go ice skating] at the ice rink.",
+          "translation": "我们穿上冰鞋，到溜冰场去滑冰。",
+          "distractors": [
+            "throw snowballs",
+            "meet the neighbours"
+          ],
+          "audio": [
+            2.8171,
+            1.5425
+          ]
+        },
+        {
+          "id": "u1-throw-snowballs",
+          "kind": "word",
+          "en": "throw snowballs",
+          "zh": "扔雪球",
+          "context": "The children roll the snow into balls and [throw snowballs] at a target.",
+          "translation": "孩子们把雪团成球，朝靶子扔雪球。",
+          "distractors": [
+            "go ice skating",
+            "raise money"
+          ],
+          "audio": [
+            4.4896,
+            1.3135
+          ]
+        },
+        {
+          "id": "u1-ago",
+          "kind": "word",
+          "en": "ago",
+          "zh": "以前",
+          "context": "We moved here two weeks [ago]. Today is our fourteenth day here.",
+          "translation": "我们两周前搬到了这里，今天是第十四天。",
+          "distractors": [
+            "later",
+            "soon"
+          ],
+          "audio": [
+            5.9331,
+            0.7506
+          ]
+        },
+        {
+          "id": "u1-postcard",
+          "kind": "word",
+          "en": "postcard",
+          "zh": "明信片",
+          "context": "I put a stamp on the [postcard] and wrote a message beside the address.",
+          "translation": "我在明信片上贴了邮票，又在地址旁边写了留言。",
+          "distractors": [
+            "helmet",
+            "paintbrush"
+          ],
+          "audio": [
+            6.8137,
+            1.046
+          ]
+        },
+        {
+          "id": "u1-lonely",
+          "kind": "word",
+          "en": "lonely",
+          "zh": "孤独的",
+          "context": "On my first day I knew nobody and had no one to talk to. I felt [lonely].",
+          "translation": "第一天我谁也不认识，也没人说话，觉得很孤独。",
+          "distractors": [
+            "excited",
+            "heavy"
+          ],
+          "audio": [
+            7.9897,
+            0.8093
+          ]
+        },
+        {
+          "id": "u1-miss",
+          "kind": "word",
+          "en": "miss",
+          "zh": "想念",
+          "context": "I live far away now. I [miss] my old friends and wish I could see them.",
+          "translation": "我现在住得很远，很想念老朋友，希望能见到他们。",
+          "distractors": [
+            "paint",
+            "push"
+          ],
+          "audio": [
+            8.9291,
+            0.6357
+          ]
+        },
+        {
+          "id": "u1-ps",
+          "kind": "word",
+          "en": "PS",
+          "zh": "附言",
+          "context": "After signing my letter, I added “[PS] Please say hello to Lily!”",
+          "translation": "我在信末署名后又加了一句：“附言：请替我向莉莉问好！”",
+          "distractors": [
+            "USA",
+            "TV"
+          ],
+          "also": [
+            "P S"
+          ],
+          "audio": [
+            9.6948,
+            0.6707
+          ]
+        },
+        {
+          "id": "u1-homeless",
+          "kind": "word",
+          "en": "homeless",
+          "zh": "无家可归的",
+          "context": "The storm destroyed their only home and left the family [homeless].",
+          "translation": "风暴摧毁了他们唯一的家，让这家人无家可归。",
+          "distractors": [
+            "bored",
+            "powerful"
+          ],
+          "audio": [
+            10.4955,
+            0.7277
+          ]
+        },
+        {
+          "id": "u1-ski",
+          "kind": "word",
+          "en": "ski",
+          "zh": "滑雪",
+          "context": "On our winter trip we learned to [ski] down the snowy slope on two long skis.",
+          "translation": "冬游时，我们学着踩两块长滑雪板滑下雪坡。",
+          "distractors": [
+            "swim",
+            "cycle"
+          ],
+          "audio": [
+            11.3532,
+            0.7921
+          ]
+        },
+        {
+          "id": "u1-raise-money",
+          "kind": "word",
+          "en": "raise money",
+          "zh": "筹款",
+          "context": "Our class will sell postcards to [raise money] for the animal shelter.",
+          "translation": "我们班打算卖明信片，为动物收容所筹款。",
+          "distractors": [
+            "check injuries",
+            "throw snowballs"
+          ],
+          "audio": [
+            12.2754,
+            1.0021
+          ]
+        },
+        {
+          "id": "u1-i-m-so-excited",
+          "kind": "word",
+          "en": "I'm so excited!",
+          "zh": "我太激动了！",
+          "context": "“I've waited all year for this trip. [I'm so excited!]” Ben said with a big smile.",
+          "translation": "“我盼这次旅行盼了一整年。我太激动了！”本笑着说。",
+          "distractors": [
+            "I'm so bored!",
+            "I'm so lonely!"
+          ],
+          "also": [
+            "I am so excited"
+          ],
+          "audio": [
+            13.4075,
+            1.3031
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "艺术与表达",
+      "question": "Why do we make art?",
+      "page": 13,
+      "words": [
+        {
+          "id": "u2-ink-painting",
+          "kind": "word",
+          "en": "ink painting",
+          "zh": "水墨画",
+          "context": "With black ink, water and a soft brush, she made an [ink painting] of bamboo.",
+          "translation": "她用墨、水和软毛笔画了一幅竹子的水墨画。",
+          "distractors": [
+            "oil painting",
+            "ice sculpture"
+          ],
+          "audio": [
+            0.1,
+            1.2394
+          ]
+        },
+        {
+          "id": "u2-oil-painting",
+          "kind": "word",
+          "en": "oil painting",
+          "zh": "油画",
+          "context": "The artist mixed colours with oil and made an [oil painting] on canvas.",
+          "translation": "艺术家用油调和颜料，在画布上画了一幅油画。",
+          "distractors": [
+            "ink painting",
+            "pencil drawing"
+          ],
+          "audio": [
+            1.4694,
+            1.2496
+          ]
+        },
+        {
+          "id": "u2-artist",
+          "kind": "word",
+          "en": "artist",
+          "zh": "艺术家",
+          "context": "Mei creates paintings and sculptures for a living. She is an [artist].",
+          "translation": "梅以绘画和雕塑为业。她是一位艺术家。",
+          "distractors": [
+            "engineer",
+            "athlete"
+          ],
+          "audio": [
+            2.849,
+            0.7332
+          ]
+        },
+        {
+          "id": "u2-paintbrush",
+          "kind": "word",
+          "en": "paintbrush",
+          "zh": "画笔",
+          "context": "Dip the [paintbrush] in blue paint, then paint the sky.",
+          "translation": "把画笔蘸上蓝色颜料，再画天空。",
+          "distractors": [
+            "helmet",
+            "wheel"
+          ],
+          "audio": [
+            3.7122,
+            1.0296
+          ]
+        },
+        {
+          "id": "u2-powerful",
+          "kind": "word",
+          "en": "powerful",
+          "zh": "有力量的；有感染力的",
+          "context": "Her picture sent a [powerful] message. Everyone fell silent and thought about it.",
+          "translation": "她的画传递了很有感染力的信息。大家都安静下来思考。",
+          "distractors": [
+            "sleepy",
+            "broken"
+          ],
+          "audio": [
+            4.8718,
+            1.0371
+          ]
+        },
+        {
+          "id": "u2-express",
+          "kind": "word",
+          "en": "express",
+          "zh": "表达",
+          "context": "I use colours to [express] my feelings so others can understand how I feel.",
+          "translation": "我用颜色表达自己的情感，让别人知道我的感受。",
+          "distractors": [
+            "forget",
+            "hide"
+          ],
+          "audio": [
+            6.0389,
+            0.9279
+          ]
+        },
+        {
+          "id": "u2-painter",
+          "kind": "word",
+          "en": "painter",
+          "zh": "画家",
+          "context": "He spends his working days painting portraits. He is a portrait [painter].",
+          "translation": "他的工作是画肖像。他是一名肖像画家。",
+          "distractors": [
+            "skater",
+            "driver"
+          ],
+          "audio": [
+            7.0968,
+            0.8093
+          ]
+        },
+        {
+          "id": "u2-own",
+          "kind": "word",
+          "en": "own",
+          "zh": "自己的",
+          "context": "This isn't a copy of anyone's work. It is my [own] design.",
+          "translation": "这没有照搬别人的作品，是我自己的设计。",
+          "distractors": [
+            "heavy",
+            "lost"
+          ],
+          "audio": [
+            8.0361,
+            0.5679
+          ]
+        },
+        {
+          "id": "u2-anyone",
+          "kind": "word",
+          "en": "anyone",
+          "zh": "任何人",
+          "context": "The art club is open to everyone. [Anyone] can join, even a beginner.",
+          "translation": "美术社向所有人开放。任何人都可以加入，包括初学者。",
+          "distractors": [
+            "Nobody",
+            "Nothing"
+          ],
+          "audio": [
+            8.734,
+            0.8513
+          ]
+        },
+        {
+          "id": "u2-share",
+          "kind": "word",
+          "en": "share",
+          "zh": "分享",
+          "context": "We have one box of paints between us. Let's [share] it so we can both paint.",
+          "translation": "我们俩只有一盒颜料，一起分享吧，这样都能画画。",
+          "distractors": [
+            "hide",
+            "break"
+          ],
+          "audio": [
+            9.7153,
+            0.6578
+          ]
+        },
+        {
+          "id": "u2-touch-one-s-heart",
+          "kind": "word",
+          "en": "touch one's heart",
+          "zh": "打动某人的心",
+          "context": "The picture of the two friends made me cry. A picture really can [touch your heart].",
+          "translation": "两个朋友的那幅画让我哭了。一幅画真的可以打动你的心。",
+          "distractors": [
+            "hurt your arm",
+            "check your speed"
+          ],
+          "audio": [
+            10.5031,
+            1.3678
+          ]
+        },
+        {
+          "id": "u2-show-one-s-feelings",
+          "kind": "word",
+          "en": "show one's feelings",
+          "zh": "表现某人的情感",
+          "context": "Mia paints a smiling face when she is happy. She uses colours to [show her feelings].",
+          "translation": "米娅高兴时会画一张笑脸。她用色彩表现自己的情感。",
+          "distractors": [
+            "check her injuries",
+            "measure her height"
+          ],
+          "audio": [
+            12.0009,
+            1.4453
+          ]
+        },
+        {
+          "id": "u2-be-famous-for",
+          "kind": "word",
+          "en": "be famous for",
+          "zh": "因……而出名",
+          "context": "People across the country know this town for its ink paintings. It [is famous for] them.",
+          "translation": "全国各地的人都因水墨画而知道这座小镇，它以水墨画闻名。",
+          "distractors": [
+            "is afraid of",
+            "is bored with"
+          ],
+          "audio": [
+            13.5762,
+            1.0671
+          ]
+        },
+        {
+          "id": "u2-xu-beihong",
+          "kind": "name",
+          "en": "Xu Beihong",
+          "zh": "徐悲鸿",
+          "context": "The name 徐悲鸿 goes with the English spelling [Xu Beihong] on our art display.",
+          "translation": "我们美术展板上，“徐悲鸿”对应的英文拼写是 Xu Beihong。",
+          "distractors": [
+            "Vincent van Gogh",
+            "Mexico City"
+          ],
+          "audio": [
+            14.7734,
+            1.1777
+          ]
+        },
+        {
+          "id": "u2-vincent-van-gogh",
+          "kind": "name",
+          "en": "Vincent van Gogh",
+          "zh": "文森特·梵高",
+          "context": "The label beside the painting gives the Dutch artist's name in Chinese as 梵高 and in English as [Vincent van Gogh].",
+          "translation": "画旁的标签上，这位荷兰画家的中文名是梵高，英文名是 Vincent van Gogh。",
+          "distractors": [
+            "Xu Beihong",
+            "Canton Tower"
+          ],
+          "audio": [
+            16.0811,
+            1.4034
+          ]
+        },
+        {
+          "id": "u2-russia",
+          "kind": "name",
+          "en": "Russia",
+          "zh": "俄罗斯",
+          "context": "On the map, find Moscow in [Russia].",
+          "translation": "在地图上，在俄罗斯境内找到莫斯科。",
+          "distractors": [
+            "the USA",
+            "Mexico"
+          ],
+          "audio": [
+            17.6145,
+            0.5617
+          ]
+        },
+        {
+          "id": "u2-usa",
+          "kind": "name",
+          "en": "USA",
+          "zh": "美国",
+          "context": "The letters [USA] are short for the United States of America.",
+          "translation": "USA 是美利坚合众国英文全称的缩写。",
+          "distractors": [
+            "UK",
+            "UAE"
+          ],
+          "also": [
+            "the USA",
+            "U S A"
+          ],
+          "audio": [
+            18.3062,
+            0.9223
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "保护自己",
+      "question": "How should we protect ourselves?",
+      "page": 25,
+      "words": [
+        {
+          "id": "u3-protect",
+          "kind": "word",
+          "en": "protect",
+          "zh": "保护",
+          "context": "I keep my glasses in a hard case to [protect] them from scratches.",
+          "translation": "我把眼镜放进硬盒里，保护它们免受刮擦。",
+          "distractors": [
+            "sell",
+            "break"
+          ],
+          "audio": [
+            0.1,
+            0.8901
+          ]
+        },
+        {
+          "id": "u3-warm-up",
+          "kind": "word",
+          "en": "warm up",
+          "zh": "热身",
+          "context": "Before the race, we jog slowly to [warm up].",
+          "translation": "比赛前，我们慢跑热身。",
+          "distractors": [
+            "cool down",
+            "fall asleep"
+          ],
+          "audio": [
+            1.1201,
+            0.9167
+          ]
+        },
+        {
+          "id": "u3-get-hurt",
+          "kind": "word",
+          "en": "get hurt",
+          "zh": "受伤",
+          "context": "If you fall off your skateboard, you might [get hurt].",
+          "translation": "如果从滑板上摔下来，你可能会受伤。",
+          "distractors": [
+            "get dressed",
+            "make friends"
+          ],
+          "audio": [
+            2.1667,
+            0.8342
+          ]
+        },
+        {
+          "id": "u3-call-for-help",
+          "kind": "word",
+          "en": "call for help",
+          "zh": "呼救；呼叫援助",
+          "context": "“Help! I'm stuck!” she shouted. We heard her [call for help].",
+          "translation": "“救命！我被困住了！”她喊道。我们听到了她的呼救声。",
+          "distractors": [
+            "sing a song",
+            "read a postcard"
+          ],
+          "audio": [
+            3.131,
+            1.1893
+          ]
+        },
+        {
+          "id": "u3-break",
+          "kind": "word",
+          "en": "break",
+          "zh": "打破；折断；碎裂",
+          "context": "A glass bottle may [break] into pieces if it falls onto the ground.",
+          "translation": "玻璃瓶掉到地上可能会摔碎。",
+          "distractors": [
+            "float",
+            "grow"
+          ],
+          "audio": [
+            4.4503,
+            0.6929
+          ]
+        },
+        {
+          "id": "u3-arm",
+          "kind": "word",
+          "en": "arm",
+          "zh": "手臂",
+          "context": "He raised his [arm] and waved his hand to say hello.",
+          "translation": "他举起手臂，挥手打招呼。",
+          "distractors": [
+            "foot",
+            "knee"
+          ],
+          "audio": [
+            5.2732,
+            0.6851
+          ]
+        },
+        {
+          "id": "u3-skatepark",
+          "kind": "word",
+          "en": "skatepark",
+          "zh": "滑板场",
+          "context": "Our town built a [skatepark] with ramps where children can ride their skateboards.",
+          "translation": "镇上建了一个有坡道的滑板场，孩子们可以在那里玩滑板。",
+          "distractors": [
+            "shopping centre",
+            "swimming pool"
+          ],
+          "also": [
+            "skate park"
+          ],
+          "audio": [
+            6.0883,
+            1.2886
+          ]
+        },
+        {
+          "id": "u3-luckily",
+          "kind": "word",
+          "en": "luckily",
+          "zh": "幸好；幸运的是",
+          "context": "I fell off my bike. [Luckily], I landed on soft grass and was fine.",
+          "translation": "我从自行车上摔了下来。幸好落在松软的草地上，没事。",
+          "distractors": [
+            "Unluckily",
+            "Unfortunately"
+          ],
+          "audio": [
+            7.5069,
+            0.8093
+          ]
+        },
+        {
+          "id": "u3-helmet",
+          "kind": "word",
+          "en": "helmet",
+          "zh": "头盔",
+          "context": "Before he rides, he puts a [helmet] on his head.",
+          "translation": "骑车前，他把头盔戴在头上。",
+          "distractors": [
+            "pad",
+            "wheel"
+          ],
+          "audio": [
+            8.4462,
+            0.7841
+          ]
+        },
+        {
+          "id": "u3-pad",
+          "kind": "word",
+          "en": "pad",
+          "zh": "防护垫；护垫",
+          "context": "The skater wears a knee [pad] over each knee.",
+          "translation": "滑板运动员两边膝盖都戴了护垫。",
+          "distractors": [
+            "helmet",
+            "seesaw"
+          ],
+          "audio": [
+            9.3603,
+            0.6697
+          ]
+        },
+        {
+          "id": "u3-call-an-ambulance",
+          "kind": "word",
+          "en": "call an ambulance",
+          "zh": "叫救护车",
+          "context": "In the story, Ben asks an adult to [call an ambulance]. Soon a vehicle with a stretcher arrives.",
+          "translation": "故事里，本请一位大人叫救护车。很快，一辆载有担架的车来了。",
+          "distractors": [
+            "call a taxi",
+            "book a tour"
+          ],
+          "audio": [
+            10.1599,
+            1.3957
+          ]
+        },
+        {
+          "id": "u3-check-injuries",
+          "kind": "word",
+          "en": "check injuries",
+          "zh": "检查伤情",
+          "context": "At the first-aid tent, the team will [check injuries] and record where each runner is hurt.",
+          "translation": "在急救帐篷里，工作人员会检查伤情，记录每位跑者哪里受了伤。",
+          "distractors": [
+            "collect tickets",
+            "sell helmets"
+          ],
+          "audio": [
+            11.6856,
+            1.1865
+          ]
+        },
+        {
+          "id": "u3-emergency-worker",
+          "kind": "word",
+          "en": "emergency worker",
+          "zh": "应急救援人员",
+          "context": "The person helping at the accident is an [emergency worker] from the rescue team.",
+          "translation": "事故现场正在帮忙的那个人是救援队的一名应急救援人员。",
+          "distractors": [
+            "art teacher",
+            "opera singer"
+          ],
+          "audio": [
+            13.0021,
+            1.4261
+          ]
+        },
+        {
+          "id": "u3-x-ray",
+          "kind": "word",
+          "en": "X-ray",
+          "zh": "X 光片；X 光检查",
+          "context": "The doctor showed us an [X-ray]. We could see the bones in Ben's arm.",
+          "translation": "医生给我们看了一张 X 光片，上面能看见本手臂里的骨头。",
+          "distractors": [
+            "oil painting",
+            "postcard"
+          ],
+          "also": [
+            "xray"
+          ],
+          "audio": [
+            14.5582,
+            0.9297
+          ]
+        },
+        {
+          "id": "u3-choose",
+          "kind": "word",
+          "en": "choose",
+          "zh": "选择",
+          "context": "There are three helmets. You may [choose] the one you like best.",
+          "translation": "有三顶头盔。你可以选择最喜欢的一顶。",
+          "distractors": [
+            "break",
+            "push"
+          ],
+          "audio": [
+            15.6179,
+            0.8161
+          ]
+        },
+        {
+          "id": "u3-lost",
+          "kind": "word",
+          "en": "lost",
+          "zh": "迷路的",
+          "context": "I couldn't find my way back to the gate. I was [lost].",
+          "translation": "我找不到回大门的路，迷路了。",
+          "distractors": [
+            "heavy",
+            "famous"
+          ],
+          "audio": [
+            16.564,
+            0.7942
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "力与运动",
+      "question": "What makes things move?",
+      "page": 37,
+      "words": [
+        {
+          "id": "u4-push",
+          "kind": "word",
+          "en": "push",
+          "zh": "推",
+          "context": "Put your hands on the back of the cart and [push] it away from you.",
+          "translation": "把手放在手推车后面，把车向前推。",
+          "distractors": [
+            "pull",
+            "lift"
+          ],
+          "audio": [
+            0.1,
+            0.6743
+          ]
+        },
+        {
+          "id": "u4-pull",
+          "kind": "word",
+          "en": "pull",
+          "zh": "拉",
+          "context": "Hold the rope and [pull] the boat towards you.",
+          "translation": "抓住绳子，把船向你这边拉。",
+          "distractors": [
+            "push",
+            "drop"
+          ],
+          "audio": [
+            0.9043,
+            0.8403
+          ]
+        },
+        {
+          "id": "u4-heavy",
+          "kind": "word",
+          "en": "heavy",
+          "zh": "重的",
+          "context": "The box is full of books. It is too [heavy] for me to lift.",
+          "translation": "箱子里装满了书，太重了，我搬不起来。",
+          "distractors": [
+            "light",
+            "empty"
+          ],
+          "audio": [
+            1.8746,
+            0.6466
+          ]
+        },
+        {
+          "id": "u4-light",
+          "kind": "word",
+          "en": "light",
+          "zh": "轻的",
+          "context": "The empty paper bag is so [light] that I can lift it with one finger.",
+          "translation": "空纸袋很轻，我用一根手指就能把它提起来。",
+          "distractors": [
+            "heavy",
+            "full"
+          ],
+          "audio": [
+            2.6512,
+            0.6013
+          ]
+        },
+        {
+          "id": "u4-easy",
+          "kind": "word",
+          "en": "easy",
+          "zh": "容易的",
+          "context": "I finished this puzzle in ten seconds on my first try. It was [easy] for me.",
+          "translation": "我第一次拼这道题十秒就完成了。它对我来说很容易。",
+          "distractors": [
+            "difficult",
+            "heavy"
+          ],
+          "audio": [
+            3.3824,
+            0.6236
+          ]
+        },
+        {
+          "id": "u4-difficult",
+          "kind": "word",
+          "en": "difficult",
+          "zh": "难的；困难的",
+          "context": "Nobody could solve the problem even after three tries. It was very [difficult].",
+          "translation": "试了三次还是没人能解出这道题。它很难。",
+          "distractors": [
+            "easy",
+            "light"
+          ],
+          "audio": [
+            4.1361,
+            0.8239
+          ]
+        },
+        {
+          "id": "u4-win",
+          "kind": "word",
+          "en": "win",
+          "zh": "赢；获胜",
+          "context": "If our car crosses the finish line first, we will [win] the race.",
+          "translation": "如果我们的车最先越过终点线，我们就会赢得比赛。",
+          "distractors": [
+            "lose",
+            "watch"
+          ],
+          "audio": [
+            5.0899,
+            0.6712
+          ]
+        },
+        {
+          "id": "u4-force",
+          "kind": "word",
+          "en": "force",
+          "zh": "力",
+          "context": "A push or a pull is a [force] that can make a toy car move.",
+          "translation": "推力或拉力都是能使玩具车运动的力。",
+          "distractors": [
+            "speed",
+            "wheel"
+          ],
+          "audio": [
+            5.8912,
+            0.7062
+          ]
+        },
+        {
+          "id": "u4-movement",
+          "kind": "word",
+          "en": "movement",
+          "zh": "运动；移动",
+          "context": "After the ball stopped, there was no more [movement]. It stayed in one place.",
+          "translation": "球停下后就没有移动了，一直待在原地。",
+          "distractors": [
+            "heat",
+            "weight"
+          ],
+          "audio": [
+            6.7274,
+            0.7932
+          ]
+        },
+        {
+          "id": "u4-towards",
+          "kind": "word",
+          "en": "towards",
+          "zh": "向；朝",
+          "context": "The ball rolled [towards] the door, getting closer to it every second.",
+          "translation": "球朝门滚去，离门越来越近。",
+          "distractors": [
+            "away from",
+            "behind"
+          ],
+          "audio": [
+            7.6506,
+            1.0501
+          ]
+        },
+        {
+          "id": "u4-cause",
+          "kind": "word",
+          "en": "cause",
+          "zh": "引起；起因",
+          "context": "Pushing one domino can [cause] the next one to fall.",
+          "translation": "推倒一张多米诺骨牌能引起下一张倒下。",
+          "distractors": [
+            "choose",
+            "paint"
+          ],
+          "audio": [
+            8.8306,
+            0.6902
+          ]
+        },
+        {
+          "id": "u4-speed",
+          "kind": "word",
+          "en": "speed",
+          "zh": "速度",
+          "context": "Both cars travelled for ten seconds. The one that went farther had a higher [speed].",
+          "translation": "两辆车都行驶了十秒。走得更远的那辆速度更快。",
+          "distractors": [
+            "weight",
+            "height"
+          ],
+          "audio": [
+            9.6508,
+            0.661
+          ]
+        },
+        {
+          "id": "u4-tortoise",
+          "kind": "word",
+          "en": "tortoise",
+          "zh": "陆龟",
+          "context": "In the race story, the hare runs fast, but the [tortoise] carries a shell and walks slowly.",
+          "translation": "赛跑故事里，野兔跑得快，陆龟背着壳慢慢走。",
+          "distractors": [
+            "rabbit",
+            "monkey"
+          ],
+          "audio": [
+            10.4418,
+            0.777
+          ]
+        },
+        {
+          "id": "u4-yourself",
+          "kind": "word",
+          "en": "yourself",
+          "zh": "你自己",
+          "context": "Ben, did you build this toy car by [yourself], without anyone helping you?",
+          "translation": "本，这辆玩具车是你自己做的，没有人帮你吗？",
+          "distractors": [
+            "myself",
+            "herself"
+          ],
+          "audio": [
+            11.3488,
+            1.0106
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "发明与简单机械",
+      "question": "How do inventions change our lives?",
+      "page": 49,
+      "words": [
+        {
+          "id": "u5-invention",
+          "kind": "word",
+          "en": "invention",
+          "zh": "发明；发明物",
+          "context": "Our class designed a new machine that sorts pencils. We presented our [invention] to the school.",
+          "translation": "我们班设计了一台给铅笔分类的新机器，并向全校展示了这项发明。",
+          "distractors": [
+            "holiday",
+            "injury"
+          ],
+          "audio": [
+            0.1,
+            1.0626
+          ]
+        },
+        {
+          "id": "u5-slide",
+          "kind": "word",
+          "en": "slide",
+          "zh": "滑梯",
+          "context": "At the playground, she climbed the ladder and went down the [slide].",
+          "translation": "在游乐场，她爬上梯子，然后顺着滑梯滑下来。",
+          "distractors": [
+            "seesaw",
+            "swing"
+          ],
+          "audio": [
+            1.2926,
+            0.8004
+          ]
+        },
+        {
+          "id": "u5-seesaw",
+          "kind": "word",
+          "en": "seesaw",
+          "zh": "跷跷板",
+          "context": "We sit at opposite ends of the [seesaw]. When I go up, my friend goes down.",
+          "translation": "我们坐在跷跷板的两端。我升起来时，朋友就落下去。",
+          "distractors": [
+            "slide",
+            "roundabout"
+          ],
+          "audio": [
+            2.2229,
+            0.8758
+          ]
+        },
+        {
+          "id": "u5-watch",
+          "kind": "word",
+          "en": "watch",
+          "zh": "手表",
+          "context": "I looked at the [watch] on my wrist to see what time it was.",
+          "translation": "我看了看手腕上的手表，想知道几点了。",
+          "distractors": [
+            "wheel",
+            "lever"
+          ],
+          "audio": [
+            3.2287,
+            0.6847
+          ]
+        },
+        {
+          "id": "u5-lever",
+          "kind": "word",
+          "en": "lever",
+          "zh": "杠杆",
+          "context": "A long bar resting on a support can lift a load when one end goes down. It works as a [lever].",
+          "translation": "一根长杆架在支点上，压低一端就能抬起重物。它起着杠杆的作用。",
+          "distractors": [
+            "wheel",
+            "ramp"
+          ],
+          "audio": [
+            4.0434,
+            0.6152
+          ]
+        },
+        {
+          "id": "u5-wheel",
+          "kind": "word",
+          "en": "wheel",
+          "zh": "轮子",
+          "context": "When the bicycle moves, each [wheel] turns around its axle.",
+          "translation": "自行车行进时，每个轮子都绕着车轴转动。",
+          "distractors": [
+            "seat",
+            "handle"
+          ],
+          "audio": [
+            4.7886,
+            0.8237
+          ]
+        },
+        {
+          "id": "u5-simple",
+          "kind": "word",
+          "en": "simple",
+          "zh": "简单的",
+          "context": "Our first design had only two parts. It was [simple] to put together.",
+          "translation": "最初的设计只有两个部件，组装起来很简单。",
+          "distractors": [
+            "difficult",
+            "heavy"
+          ],
+          "audio": [
+            5.7423,
+            0.9431
+          ]
+        },
+        {
+          "id": "u5-machine",
+          "kind": "word",
+          "en": "machine",
+          "zh": "机器",
+          "context": "This [machine] has a motor and can sort a hundred buttons in a minute.",
+          "translation": "这台机器有一个电动机，一分钟能把一百颗纽扣分类。",
+          "distractors": [
+            "postcard",
+            "painting"
+          ],
+          "audio": [
+            6.8154,
+            0.8386
+          ]
+        },
+        {
+          "id": "u5-basic",
+          "kind": "word",
+          "en": "basic",
+          "zh": "基本的；基础的",
+          "context": "We learned the [basic] rules first. We will study the advanced ones later.",
+          "translation": "我们先学了基本规则，之后再学进阶规则。",
+          "distractors": [
+            "advanced",
+            "last"
+          ],
+          "audio": [
+            7.784,
+            0.8049
+          ]
+        },
+        {
+          "id": "u5-everyday",
+          "kind": "word",
+          "en": "everyday",
+          "zh": "日常的；每天的",
+          "context": "We looked for inventions in [everyday] life, such as forks, zips and door handles.",
+          "translation": "我们寻找日常生活中的发明，比如叉子、拉链和门把手。",
+          "distractors": [
+            "yesterday",
+            "tomorrow"
+          ],
+          "audio": [
+            8.7189,
+            0.8248
+          ]
+        },
+        {
+          "id": "u5-playground",
+          "kind": "word",
+          "en": "playground",
+          "zh": "游乐场；操场",
+          "context": "The school [playground] has a slide, two swings and a seesaw.",
+          "translation": "学校游乐场有一架滑梯、两个秋千和一个跷跷板。",
+          "distractors": [
+            "library",
+            "art gallery"
+          ],
+          "audio": [
+            9.6736,
+            1.179
+          ]
+        },
+        {
+          "id": "u5-point",
+          "kind": "word",
+          "en": "point",
+          "zh": "尖端；点",
+          "context": "The sharp [point] of the pencil touched the paper first.",
+          "translation": "铅笔锋利的尖端最先碰到了纸。",
+          "distractors": [
+            "wheel",
+            "board"
+          ],
+          "audio": [
+            10.9826,
+            0.7664
+          ]
+        },
+        {
+          "id": "u5-truck",
+          "kind": "word",
+          "en": "truck",
+          "zh": "卡车",
+          "context": "The driver put the big boxes on the back of his [truck] and drove away.",
+          "translation": "司机把大箱子放在卡车车厢里，开车走了。",
+          "distractors": [
+            "wheelchair",
+            "skateboard"
+          ],
+          "audio": [
+            11.879,
+            0.6599
+          ]
+        },
+        {
+          "id": "u5-inside",
+          "kind": "word",
+          "en": "inside",
+          "zh": "在……里面",
+          "context": "The ball is hidden [inside] the closed box. Open the lid to see it.",
+          "translation": "球藏在盖好的箱子里面。打开盖子就能看见它。",
+          "distractors": [
+            "beside",
+            "above"
+          ],
+          "audio": [
+            12.6689,
+            0.8879
+          ]
+        },
+        {
+          "id": "u5-tiny",
+          "kind": "word",
+          "en": "tiny",
+          "zh": "极小的",
+          "context": "The screw is so [tiny] that we need a magnifying glass to see it clearly.",
+          "translation": "螺丝钉小得要用放大镜才能看清楚。",
+          "distractors": [
+            "huge",
+            "long"
+          ],
+          "audio": [
+            13.6867,
+            0.624
+          ]
+        },
+        {
+          "id": "u5-ramp",
+          "kind": "word",
+          "en": "ramp",
+          "zh": "斜坡；坡道",
+          "context": "The steps were too high for the trolley, so we rolled it up a [ramp].",
+          "translation": "台阶太高，手推车上不去，于是我们沿坡道把它推了上去。",
+          "distractors": [
+            "ladder",
+            "rope"
+          ],
+          "audio": [
+            14.4407,
+            0.6226
+          ]
+        },
+        {
+          "id": "u5-wheelchair",
+          "kind": "word",
+          "en": "wheelchair",
+          "zh": "轮椅",
+          "context": "This [wheelchair] has two large wheels and a seat. Ben uses it to get around.",
+          "translation": "这辆轮椅有两个大轮子和一个座位，本坐着它四处活动。",
+          "distractors": [
+            "truck",
+            "seesaw"
+          ],
+          "audio": [
+            15.1933,
+            0.9208
+          ]
+        },
+        {
+          "id": "u5-hill",
+          "kind": "word",
+          "en": "hill",
+          "zh": "小山；山丘",
+          "context": "We walked up a small [hill] and looked down at the village below.",
+          "translation": "我们走上一座小山，俯瞰下面的村庄。",
+          "distractors": [
+            "lake",
+            "field"
+          ],
+          "audio": [
+            16.2441,
+            0.7149
+          ]
+        },
+        {
+          "id": "u5-nature",
+          "kind": "word",
+          "en": "nature",
+          "zh": "大自然；自然界",
+          "context": "Leaves, birds and rivers are all part of [nature].",
+          "translation": "树叶、鸟和河流都是大自然的一部分。",
+          "distractors": [
+            "traffic",
+            "homework"
+          ],
+          "audio": [
+            17.089,
+            0.6719
+          ]
+        },
+        {
+          "id": "u5-board",
+          "kind": "word",
+          "en": "board",
+          "zh": "木板",
+          "context": "We laid a long, flat wooden [board] across two boxes to make a bridge for our toy car.",
+          "translation": "我们在两个箱子上横放一块长木板，给玩具车搭了座桥。",
+          "distractors": [
+            "wheel",
+            "helmet"
+          ],
+          "audio": [
+            17.8909,
+            0.6533
+          ]
+        },
+        {
+          "id": "u5-push-down",
+          "kind": "word",
+          "en": "push down",
+          "zh": "向下按压",
+          "context": "Place your hand on this end of the lever and [push down] to lift the other end.",
+          "translation": "把手放在杠杆的这一端，向下按压，另一端就会抬起。",
+          "distractors": [
+            "pull up",
+            "step away"
+          ],
+          "audio": [
+            18.6742,
+            0.9986
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "城市与地标",
+      "question": "What is a city?",
+      "page": 61,
+      "words": [
+        {
+          "id": "u6-shopping-centre",
+          "kind": "word",
+          "en": "shopping centre",
+          "zh": "购物中心",
+          "context": "There are fifty shops under one roof at the new [shopping centre].",
+          "translation": "新购物中心里，同一栋楼内就有五十家商店。",
+          "distractors": [
+            "art gallery",
+            "historic bridge"
+          ],
+          "also": [
+            "shopping center"
+          ],
+          "audio": [
+            0.1,
+            1.4586
+          ]
+        },
+        {
+          "id": "u6-art-gallery",
+          "kind": "word",
+          "en": "art gallery",
+          "zh": "美术馆；画廊",
+          "context": "We visited an [art gallery] to see paintings on its walls.",
+          "translation": "我们去美术馆参观了墙上展出的画作。",
+          "distractors": [
+            "amusement park",
+            "ice rink"
+          ],
+          "audio": [
+            1.6886,
+            1.1224
+          ]
+        },
+        {
+          "id": "u6-amusement-park",
+          "kind": "word",
+          "en": "amusement park",
+          "zh": "游乐园",
+          "context": "We rode a roller coaster and a big wheel at the [amusement park].",
+          "translation": "我们在游乐园坐了过山车和摩天轮。",
+          "distractors": [
+            "art gallery",
+            "post office"
+          ],
+          "audio": [
+            2.9411,
+            1.4027
+          ]
+        },
+        {
+          "id": "u6-historic-building",
+          "kind": "word",
+          "en": "historic building",
+          "zh": "历史建筑",
+          "context": "This old town hall has stood here for 300 years. It is a [historic building].",
+          "translation": "这座老市政厅已矗立三百年，是一座历史建筑。",
+          "distractors": [
+            "modern building",
+            "new tower"
+          ],
+          "audio": [
+            4.4737,
+            1.5181
+          ]
+        },
+        {
+          "id": "u6-modern-building",
+          "kind": "word",
+          "en": "modern building",
+          "zh": "现代建筑",
+          "context": "The glass tower opened last week and uses the latest designs. It is a [modern building].",
+          "translation": "这座玻璃塔上周刚开放，采用了最新的设计，是一座现代建筑。",
+          "distractors": [
+            "historic building",
+            "ancient temple"
+          ],
+          "audio": [
+            6.1218,
+            1.3499
+          ]
+        },
+        {
+          "id": "u6-snapshot",
+          "kind": "word",
+          "en": "snapshot",
+          "zh": "快照；简要介绍",
+          "context": "Grandma took a quick [snapshot] of our group with her camera.",
+          "translation": "奶奶用相机给我们一行人拍了一张快照。",
+          "distractors": [
+            "painting",
+            "map"
+          ],
+          "audio": [
+            7.6018,
+            1.0472
+          ]
+        },
+        {
+          "id": "u6-nobody",
+          "kind": "word",
+          "en": "nobody",
+          "zh": "没有人",
+          "context": "Every seat in the theatre was empty. [Nobody] was there.",
+          "translation": "剧院里的每个座位都是空的，一个人也没有。",
+          "distractors": [
+            "Everybody",
+            "Somebody"
+          ],
+          "audio": [
+            8.7789,
+            1.0128
+          ]
+        },
+        {
+          "id": "u6-bored",
+          "kind": "word",
+          "en": "bored",
+          "zh": "感到厌倦的；无聊的",
+          "context": "There was nothing to do while we waited. I felt [bored] and kept looking at the clock.",
+          "translation": "我们等候时无事可做。我觉得很无聊，不停地看钟。",
+          "distractors": [
+            "excited",
+            "proud"
+          ],
+          "audio": [
+            9.9217,
+            0.6533
+          ]
+        },
+        {
+          "id": "u6-emperor",
+          "kind": "word",
+          "en": "emperor",
+          "zh": "皇帝",
+          "context": "Long ago, the ruler who lived in this palace was an [emperor].",
+          "translation": "很久以前，住在这座宫殿里的统治者是一位皇帝。",
+          "distractors": [
+            "artist",
+            "engineer"
+          ],
+          "audio": [
+            10.705,
+            0.8396
+          ]
+        },
+        {
+          "id": "u6-once",
+          "kind": "word",
+          "en": "once",
+          "zh": "曾经",
+          "context": "The building is a museum now, but it was [once] a railway station.",
+          "translation": "这栋建筑现在是博物馆，但它曾经是一座火车站。",
+          "distractors": [
+            "tomorrow",
+            "next"
+          ],
+          "audio": [
+            11.6746,
+            0.6764
+          ]
+        },
+        {
+          "id": "u6-opera",
+          "kind": "word",
+          "en": "opera",
+          "zh": "歌剧",
+          "context": "The singers told the story through music on stage. We were watching an [opera].",
+          "translation": "歌唱演员在舞台上用音乐讲故事。我们正在看一部歌剧。",
+          "distractors": [
+            "exhibition",
+            "race"
+          ],
+          "audio": [
+            12.481,
+            0.6982
+          ]
+        },
+        {
+          "id": "u6-sell",
+          "kind": "word",
+          "en": "sell",
+          "zh": "出售；卖",
+          "context": "We make our own postcards and [sell] them for two yuan each.",
+          "translation": "我们自己做明信片，并以每张两元的价格出售。",
+          "distractors": [
+            "buy",
+            "collect"
+          ],
+          "audio": [
+            13.3092,
+            0.7657
+          ]
+        },
+        {
+          "id": "u6-a-mix-of",
+          "kind": "word",
+          "en": "a mix of",
+          "zh": "……的混合；……的结合",
+          "context": "Old streets stand beside new towers here. The city is [a mix of] old and new.",
+          "translation": "这里老街和新塔并立。整座城市融合了古老与现代。",
+          "distractors": [
+            "a drop of",
+            "a kind of"
+          ],
+          "audio": [
+            14.2049,
+            0.9887
+          ]
+        },
+        {
+          "id": "u6-thousands-of",
+          "kind": "word",
+          "en": "thousands of",
+          "zh": "成千上万的",
+          "context": "More than six thousand people came to the festival. There were [thousands of] visitors.",
+          "translation": "六千多人来参加节庆活动，游客有数千人。",
+          "distractors": [
+            "dozens of",
+            "only ten"
+          ],
+          "audio": [
+            15.3236,
+            1.089
+          ]
+        },
+        {
+          "id": "u6-take-a-trip",
+          "kind": "word",
+          "en": "take a trip",
+          "zh": "去旅行",
+          "context": "During the school holidays, we'll [take a trip] to another city and stay there for three days.",
+          "translation": "学校放假时，我们要去另一座城市旅行，住三天。",
+          "distractors": [
+            "take a test",
+            "sell a ticket"
+          ],
+          "audio": [
+            16.5426,
+            0.8997
+          ]
+        },
+        {
+          "id": "u6-a-drop-of",
+          "kind": "word",
+          "en": "a drop of",
+          "zh": "一滴",
+          "context": "The bottle was almost empty. Only [a drop of] water fell onto my hand.",
+          "translation": "瓶子几乎空了，只有一滴水落在我手上。",
+          "distractors": [
+            "a bucket of",
+            "a river of"
+          ],
+          "audio": [
+            17.5723,
+            1.0706
+          ]
+        },
+        {
+          "id": "u6-xi-an-bell-tower",
+          "kind": "name",
+          "en": "Xi'an Bell Tower",
+          "zh": "西安钟楼",
+          "context": "In Xi'an, our guide pointed to an old bell tower. Our map called it [Xi'an Bell Tower].",
+          "translation": "在西安，导游指着一座古老的钟楼。地图上写着“西安钟楼”。",
+          "distractors": [
+            "Canton Tower",
+            "National Stadium"
+          ],
+          "audio": [
+            18.7728,
+            1.4564
+          ]
+        },
+        {
+          "id": "u6-canton-tower",
+          "kind": "name",
+          "en": "Canton Tower",
+          "zh": "广州塔",
+          "context": "Our Guangzhou postcard shows the tall tower beside the Pearl River. It is [Canton Tower].",
+          "translation": "我们的广州明信片上印着珠江边的高塔，那是广州塔。",
+          "distractors": [
+            "Xi'an Bell Tower",
+            "National Stadium"
+          ],
+          "audio": [
+            20.3592,
+            1.1971
+          ]
+        },
+        {
+          "id": "u6-china-art-museum",
+          "kind": "name",
+          "en": "China Art Museum",
+          "zh": "中华艺术馆",
+          "context": "The Shanghai guide labels this art museum 中华艺术馆 in Chinese and [China Art Museum] in English.",
+          "translation": "在上海导览图上，这座美术馆的中文名是中华艺术馆，英文名是 China Art Museum。",
+          "distractors": [
+            "Canton Tower",
+            "Olympic Park"
+          ],
+          "audio": [
+            21.6863,
+            1.4079
+          ]
+        },
+        {
+          "id": "u6-olympic-park",
+          "kind": "name",
+          "en": "Olympic Park",
+          "zh": "奥林匹克公园",
+          "context": "On our Beijing walking map, the English label for 奥林匹克公园 is [Olympic Park].",
+          "translation": "在我们的北京步行地图上，奥林匹克公园的英文标注是 Olympic Park。",
+          "distractors": [
+            "Olympic Games",
+            "National Stadium"
+          ],
+          "audio": [
+            23.2241,
+            1.3156
+          ]
+        },
+        {
+          "id": "u6-beijing-roast-duck",
+          "kind": "name",
+          "en": "Beijing roast duck",
+          "zh": "北京烤鸭",
+          "context": "For dinner we ordered a local dish called [Beijing roast duck].",
+          "translation": "晚餐时，我们点了一道北京当地菜，叫北京烤鸭。",
+          "distractors": [
+            "Olympic Park",
+            "Canton Tower"
+          ],
+          "audio": [
+            24.6698,
+            1.3998
+          ]
+        },
+        {
+          "id": "u6-national-centre-for-the-performing-arts",
+          "kind": "name",
+          "en": "National Centre for the Performing Arts",
+          "zh": "国家大剧院",
+          "context": "Our concert ticket names the Beijing venue in Chinese as 国家大剧院 and in English as the [National Centre for the Performing Arts].",
+          "translation": "音乐会门票上写着北京这座场馆的中英文名：国家大剧院，National Centre for the Performing Arts。",
+          "distractors": [
+            "National Stadium",
+            "China Art Museum"
+          ],
+          "also": [
+            "National Center for the Performing Arts",
+            "the National Centre for the Performing Arts",
+            "the National Center for the Performing Arts"
+          ],
+          "audio": [
+            26.1996,
+            2.4511
+          ]
+        },
+        {
+          "id": "u6-national-stadium",
+          "kind": "name",
+          "en": "National Stadium",
+          "zh": "国家体育场",
+          "context": "Our sports tour stops at the Beijing venue nicknamed the Bird's Nest. Its English name on our map is [National Stadium].",
+          "translation": "体育之旅停靠在北京被称为“鸟巢”的场馆，地图上的英文名是 National Stadium。",
+          "distractors": [
+            "China Art Museum",
+            "Olympic Park"
+          ],
+          "also": [
+            "the National Stadium"
+          ],
+          "audio": [
+            28.7806,
+            1.5588
+          ]
+        },
+        {
+          "id": "u6-olympic-games",
+          "kind": "name",
+          "en": "Olympic Games",
+          "zh": "奥林匹克运动会",
+          "context": "Athletes from many countries come together to compete in the [Olympic Games].",
+          "translation": "许多国家的运动员聚在一起参加奥林匹克运动会。",
+          "distractors": [
+            "Olympic Park",
+            "National Stadium"
+          ],
+          "also": [
+            "the Olympic Games"
+          ],
+          "audio": [
+            30.4694,
+            1.4156
+          ]
+        },
+        {
+          "id": "u6-the-pearl-river",
+          "kind": "name",
+          "en": "the Pearl River",
+          "zh": "珠江",
+          "context": "In Guangzhou, we watched boats on [the Pearl River], called 珠江 in Chinese.",
+          "translation": "在广州，我们看着船只在珠江上行驶。",
+          "distractors": [
+            "the Seine River",
+            "Lake Texcoco"
+          ],
+          "audio": [
+            32.0151,
+            1.0561
+          ]
+        },
+        {
+          "id": "u6-the-seine-river",
+          "kind": "name",
+          "en": "the Seine River",
+          "zh": "塞纳河",
+          "context": "While walking through Paris, we crossed [the Seine River] on a bridge.",
+          "translation": "在巴黎散步时，我们从一座桥上跨过了塞纳河。",
+          "distractors": [
+            "the Pearl River",
+            "Lake Texcoco"
+          ],
+          "audio": [
+            33.2011,
+            1.1361
+          ]
+        },
+        {
+          "id": "u6-lake-texcoco",
+          "kind": "name",
+          "en": "Lake Texcoco",
+          "zh": "特斯科科湖",
+          "context": "On our Mexico map, the name beside 特斯科科湖 is [Lake Texcoco].",
+          "translation": "在我们的墨西哥地图上，“特斯科科湖”旁边写着 Lake Texcoco。",
+          "distractors": [
+            "the Seine River",
+            "the Pearl River"
+          ],
+          "audio": [
+            34.4672,
+            1.8647
+          ]
+        },
+        {
+          "id": "u6-mexico-city",
+          "kind": "name",
+          "en": "Mexico City",
+          "zh": "墨西哥城",
+          "context": "Our last postcard came from [Mexico City], the capital city of Mexico.",
+          "translation": "最后一张明信片来自墨西哥的首都墨西哥城。",
+          "distractors": [
+            "Paris",
+            "Beijing"
+          ],
+          "audio": [
+            36.4619,
+            1.2739
+          ]
+        }
+      ]
+    }
+  ]
+}

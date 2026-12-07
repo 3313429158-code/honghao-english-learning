@@ -1,0 +1,152 @@
+'use strict';
+
+window.HongrenRewards = (() => {
+  const key = 'hongren.spirit-garden.v1';
+  const event = 'hongren-rewards-change';
+  const dailyPoints = 20;
+  const diamondInterval = 3;
+  const tasks = {
+    paper: '提交一组语法题或一大题试卷',
+    words: '玩完一轮单词邮局或生词修理铺',
+    review: '做完一道工作台错题重练'
+  };
+  const foods = [
+    { id: 'dew', name: '甜露冻', icon: '🍮', currency: 'points', cost: 5, growth: 2 },
+    { id: 'berry', name: '晴露莓', icon: '🫐', currency: 'points', cost: 10, growth: 4 },
+    { id: 'melon', name: '蜜糖瓜', icon: '🍈', currency: 'points', cost: 15, growth: 7 },
+    { id: 'cake', name: '蜂蜜松饼', icon: '🥞', currency: 'points', cost: 20, growth: 10 },
+    { id: 'fruit', name: '星芒果', icon: '⭐', currency: 'diamonds', cost: 1, growth: 18 }
+  ];
+  const decorations = [
+    { id: 'lamp', name: '蘑菇夜灯', icon: '🍄', currency: 'points', cost: 15, description: '在草地左边亮起一盏小灯' },
+    { id: 'chime', name: '星星风铃', icon: '🌟', currency: 'diamonds', cost: 1, description: '挂在树枝上，风一吹就摇起来' },
+    { id: 'pond', name: '荷叶池', icon: '🪷', currency: 'points', cost: 25, description: '在草地右边放一口小池塘' }
+  ];
+  const stages = [
+    { name: '灵兽蛋', min: 0, description: '蛋壳上长出了两片小叶子。' },
+    { name: '初生', min: 10, description: '刚从蛋壳钻出来，额头有两片嫩芽。' },
+    { name: '幼年', min: 30, description: '背上长出了叶翼，尾巴也变长了。' },
+    { name: '成年', min: 70, description: '戴上金叶冠，成为森林守护兽。' }
+  ];
+  const formatter = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
+  });
+  const dayKey = () => {
+    const parts = Object.fromEntries(formatter.formatToParts(new Date()).map(({ type, value }) => [type, value]));
+    return parts.year + '-' + parts.month + '-' + parts.day;
+  };
+  const shiftDay = (day, offset) => {
+    const date = new Date(day + 'T00:00:00Z');
+    date.setUTCDate(date.getUTCDate() + offset);
+    return date.toISOString().slice(0, 10);
+  };
+  const get = () => ({
+    points: 0, diamonds: 0, growth: 0, bag: {}, days: {}, petName: '芽芽', owned: [], placed: [],
+    ...JSON.parse(localStorage.getItem(key) ?? 'null')
+  });
+
+  function streak(days, day = dayKey()) {
+    if (!days[day]?.checked) day = shiftDay(day, -1);
+    let length = 0;
+    while (days[day]?.checked) {
+      length++;
+      day = shiftDay(day, -1);
+    }
+    return length;
+  }
+  const announce = () => window.dispatchEvent(new Event(event));
+  window.addEventListener('storage', (e) => {
+    if (e.key === key || e.key === null) announce();
+  });
+
+  async function update(mutate) {
+    const save = () => {
+      const state = get();
+      const result = mutate(state);
+      if (result) {
+        localStorage.setItem(key, JSON.stringify(state));
+        announce();
+      }
+      return result;
+    };
+    return navigator.locks ? navigator.locks.request(key, save) : save();
+  }
+  function markTask(task) {
+    if (!Object.hasOwn(tasks, task)) return;
+    const day = dayKey();
+    return update((state) => {
+      const record = state.days[day] ??= { tasks: [], checked: false };
+      if (record.tasks.includes(task)) return false;
+      record.tasks.push(task);
+      return true;
+    });
+  }
+  function checkIn() {
+    return update((state) => {
+      const day = dayKey();
+      const record = state.days[day];
+      if (record?.checked) throw new Error('今天已经打卡，明天再来。');
+      if (!record?.tasks.length) throw new Error('先完成一项学习任务，再来打卡。');
+      record.checked = true;
+      const diamonds = Number(streak(state.days, day) % diamondInterval === 0);
+      state.points += dailyPoints;
+      state.diamonds += diamonds;
+      return { points: dailyPoints, diamonds };
+    });
+  }
+  const stageIndex = (growth) => stages.findLastIndex((stage) => growth >= stage.min);
+  function buy(food) {
+    return update((state) => {
+      if (state[food.currency] < food.cost) throw new Error('余额不足，完成学习打卡后再来兑换。');
+      state[food.currency] -= food.cost;
+      state.bag[food.id] = (state.bag[food.id] ?? 0) + 1;
+      return '已把' + food.name + '放进背包。';
+    });
+  }
+  function feed(food) {
+    return update((state) => {
+      if (!state.bag[food.id]) throw new Error('背包里没有这份食物。');
+      const before = stageIndex(state.growth);
+      state.bag[food.id]--;
+      state.growth += food.growth;
+      const after = stageIndex(state.growth);
+      const change = after > before ? (before === 0 ? '灵兽破壳啦！' : '灵兽长大啦！') : '';
+      return { message: (change ? change + ' ' : '') + '喂了' + food.name + '，成长值 +' + food.growth, evolved: after > before };
+    });
+  }
+  function buyDecoration(item) {
+    return update((state) => {
+      if (state.owned.includes(item.id)) throw new Error('你已经有这件装饰了。');
+      if (state[item.currency] < item.cost) throw new Error('余额不足，打卡攒一攒再来。');
+      state[item.currency] -= item.cost;
+      state.owned.push(item.id);
+      return '已兑换' + item.name + '，点「摆上」就能看到它。';
+    });
+  }
+  function toggleDecoration(item) {
+    return update((state) => {
+      if (!state.owned.includes(item.id)) throw new Error('先兑换这件装饰，再把它摆上。');
+      const existing = state.placed.indexOf(item.id);
+      if (existing >= 0) {
+        state.placed.splice(existing, 1);
+        return '已收起' + item.name + '。';
+      }
+      state.placed.push(item.id);
+      return '已摆上' + item.name + '。';
+    });
+  }
+  function rename(value) {
+    const name = value.trim();
+    if (!name || Array.from(name).length > 12 || /[\p{Cc}\p{Cf}]/u.test(name)) {
+      throw new Error('名字请填 1 到 12 个字。');
+    }
+    return update((state) => {
+      state.petName = name;
+      return name;
+    });
+  }
+  return {
+    event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
+    diamondInterval, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+  };
+})();

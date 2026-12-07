@@ -1,0 +1,344 @@
+[
+  {
+    "id": "G1",
+    "title": "判断是哪一级",
+    "intro": "选出句中加粗词语的形式。",
+    "items": [
+      {
+        "label": "1",
+        "type": "choice",
+        "prompt": "The small robot moves slowly.",
+        "choices": [
+          "原级",
+          "比较级",
+          "最高级"
+        ],
+        "answer": "原级",
+        "topic": "原级、比较级和最高级",
+        "tip": "slowly 只说明这一台机器人怎样移动。",
+        "focus": "slowly"
+      },
+      {
+        "label": "2",
+        "type": "choice",
+        "prompt": "The blue cart moves more easily than the red cart.",
+        "choices": [
+          "原级",
+          "比较级",
+          "最高级"
+        ],
+        "answer": "比较级",
+        "topic": "原级、比较级和最高级",
+        "tip": "蓝车和红车相比，than 后面是另一个比较对象。",
+        "focus": "more easily"
+      },
+      {
+        "label": "3",
+        "type": "choice",
+        "prompt": "Of the four tools, this lever is the most useful.",
+        "choices": [
+          "原级",
+          "比较级",
+          "最高级"
+        ],
+        "answer": "最高级",
+        "topic": "原级、比较级和最高级",
+        "tip": "在四种工具中找最有用的一种，用最高级。",
+        "focus": "the most useful"
+      },
+      {
+        "label": "4",
+        "type": "choice",
+        "prompt": "This wheel turns as fast as that one.",
+        "choices": [
+          "原级",
+          "比较级",
+          "最高级"
+        ],
+        "answer": "原级",
+        "topic": "原级、比较级和最高级",
+        "tip": "两个轮子一样快。as ... as 中间用原级 fast。",
+        "focus": "fast"
+      }
+    ]
+  },
+  {
+    "id": "G2",
+    "title": "选合适的词形",
+    "intro": "每题选一个词或短语填入空格。",
+    "items": [
+      {
+        "label": "5",
+        "type": "choice",
+        "prompt": "Please lower the box ___ (慢慢地) so the glass inside stays safe.",
+        "choices": [
+          "slowness",
+          "slowly",
+          "slowest"
+        ],
+        "answer": "slowly",
+        "topic": "比较级与最高级的词形",
+        "tip": "说明放箱子的动作要轻缓，用副词 slowly。小学书面表达中用 slowly 修饰 lower。"
+      },
+      {
+        "label": "6",
+        "type": "choice",
+        "prompt": "May arrived at eight. I arrived at nine. May arrived ___ than I did.",
+        "choices": [
+          "early",
+          "earliest",
+          "earlier"
+        ],
+        "answer": "earlier",
+        "topic": "比较级与最高级的词形",
+        "tip": "两人比较，八点比九点早。early 的比较级是 earlier。"
+      },
+      {
+        "label": "7",
+        "type": "choice",
+        "prompt": "This bicycle is ___ than my old one.",
+        "choices": [
+          "faster",
+          "fast",
+          "fastest"
+        ],
+        "answer": "faster",
+        "topic": "比较级与最高级的词形",
+        "tip": "than 提示两辆车相比，fast 加 -er 变成 faster。"
+      },
+      {
+        "label": "8",
+        "type": "choice",
+        "prompt": "Of the three machines, the lift starts ___. It takes the longest to start.",
+        "choices": [
+          "more slowly",
+          "the most slowly",
+          "slow"
+        ],
+        "answer": "the most slowly",
+        "topic": "比较级与最高级的词形",
+        "tip": "三台机器中这台启动最慢，用副词最高级 the most slowly。"
+      },
+      {
+        "label": "9",
+        "type": "choice",
+        "prompt": "The handle makes this job ___ than before.",
+        "choices": [
+          "more easily",
+          "easiest",
+          "easier"
+        ],
+        "answer": "easier",
+        "topic": "比较级与最高级的词形",
+        "tip": "这里描述 job 变得更容易，make ... easier 用形容词比较级。"
+      },
+      {
+        "label": "10",
+        "type": "choice",
+        "prompt": "With this handle, we can open the door ___ than before.",
+        "choices": [
+          "more easily",
+          "easier",
+          "easily"
+        ],
+        "answer": "more easily",
+        "topic": "比较级与最高级的词形",
+        "tip": "说明 open 这个动作，选副词。easily 的比较级是 more easily。"
+      },
+      {
+        "label": "11",
+        "type": "choice",
+        "prompt": "Of all the inventions on this list, clean-water filters are the ___ to our village.",
+        "choices": [
+          "important",
+          "most important",
+          "more important"
+        ],
+        "answer": "most important",
+        "topic": "比较级与最高级的词形",
+        "tip": "of all 给出范围，选最高级。空前已经有 the。"
+      },
+      {
+        "label": "12",
+        "type": "choice",
+        "prompt": "This is the ___ of the three models. It has only one button.",
+        "choices": [
+          "basic",
+          "more basic",
+          "most basic"
+        ],
+        "answer": "most basic",
+        "topic": "比较级与最高级的词形",
+        "tip": "在三个型号中找最基础的一个。basic 的最高级用 most basic。"
+      }
+    ]
+  },
+  {
+    "id": "G3",
+    "title": "帮同学改一个地方",
+    "intro": "看加粗的部分，选出正确的写法。",
+    "items": [
+      {
+        "label": "13",
+        "type": "choice",
+        "prompt": "The new train travels more faster than the old train.",
+        "choices": [
+          "fastest",
+          "faster",
+          "more fastest"
+        ],
+        "answer": "faster",
+        "topic": "比较句改错",
+        "tip": "than 提示两者相比，faster 已经是比较级，去掉 more。",
+        "focus": "more faster"
+      },
+      {
+        "label": "14",
+        "type": "choice",
+        "prompt": "This cart moves easilier than that one.",
+        "choices": [
+          "more easily",
+          "most easily",
+          "easily"
+        ],
+        "answer": "more easily",
+        "topic": "比较句改错",
+        "tip": "moves 表示动作，easily 的比较级是 more easily。",
+        "focus": "easilier"
+      },
+      {
+        "label": "15",
+        "type": "choice",
+        "prompt": "Of the three ramps, this one is the easier to use.",
+        "choices": [
+          "easier",
+          "easily",
+          "easiest"
+        ],
+        "answer": "easiest",
+        "topic": "比较句改错",
+        "tip": "三条坡道中最好用的那一条，用 the easiest。题里已经有 the。",
+        "focus": "easier"
+      },
+      {
+        "label": "16",
+        "type": "choice",
+        "prompt": "The little wheel turns as slowly than the big one.",
+        "choices": [
+          "as slowly as",
+          "as slower as",
+          "as slowly than"
+        ],
+        "answer": "as slowly as",
+        "topic": "比较句改错",
+        "tip": "两个轮子转得一样慢，用 as + 原级 + as。",
+        "focus": "as slowly than"
+      }
+    ]
+  },
+  {
+    "id": "G4",
+    "title": "看用时选答案",
+    "intro": "三个人推小车走同一段路，Peter 用了 18 秒，May 用了 15 秒，Tom 用了 12 秒。",
+    "items": [
+      {
+        "label": "17",
+        "type": "choice",
+        "prompt": "May pushes the cart ___ than Peter does.",
+        "choices": [
+          "the fastest",
+          "fast",
+          "faster"
+        ],
+        "answer": "faster",
+        "topic": "根据数据作比较",
+        "tip": "同样的路，May 用 15 秒，Peter 用 18 秒，May 推得更快。"
+      },
+      {
+        "label": "18",
+        "type": "choice",
+        "prompt": "Who pushes the cart the fastest of the three?",
+        "choices": [
+          "Peter",
+          "Tom",
+          "May"
+        ],
+        "answer": "Tom",
+        "topic": "根据数据作比较",
+        "tip": "Tom 只用 12 秒，用时最短，推得最快。"
+      },
+      {
+        "label": "19",
+        "type": "choice",
+        "prompt": "Peter pushes the cart ___ than Tom does.",
+        "choices": [
+          "more slowly",
+          "the most slowly",
+          "slowly"
+        ],
+        "answer": "more slowly",
+        "topic": "根据数据作比较",
+        "tip": "Peter 比 Tom 多用 6 秒。两人相比，用 more slowly。"
+      },
+      {
+        "label": "20",
+        "type": "choice",
+        "prompt": "Who pushes the cart the most slowly of the three?",
+        "choices": [
+          "May",
+          "Tom",
+          "Peter"
+        ],
+        "answer": "Peter",
+        "topic": "根据数据作比较",
+        "tip": "Peter 用了 18 秒，用时最长，是三人中推得最慢的。"
+      }
+    ]
+  },
+  {
+    "id": "G5",
+    "title": "开卷前三题",
+    "intro": "选完这三题，再开始 A 卷或 B 卷。",
+    "items": [
+      {
+        "label": "21",
+        "type": "choice",
+        "prompt": "A ramp helps us move boxes ___ than before.",
+        "choices": [
+          "easily",
+          "more easily",
+          "the most easily"
+        ],
+        "answer": "more easily",
+        "topic": "开卷前语法回测",
+        "tip": "比较有无坡道这两种情况，more easily 说明搬箱子这个动作。"
+      },
+      {
+        "label": "22",
+        "type": "choice",
+        "prompt": "Of the three children, May arrived ___. She was first.",
+        "choices": [
+          "the earliest",
+          "earlier",
+          "early"
+        ],
+        "answer": "the earliest",
+        "topic": "开卷前语法回测",
+        "tip": "从三个人里找第一个到的人，用 the earliest。"
+      },
+      {
+        "label": "23",
+        "type": "choice",
+        "prompt": "The new cart makes our work ___ than before.",
+        "choices": [
+          "more easily",
+          "easiest",
+          "easier"
+        ],
+        "answer": "easier",
+        "topic": "开卷前语法回测",
+        "tip": "描述 work 变得更容易，选形容词比较级 easier。"
+      }
+    ]
+  }
+]
