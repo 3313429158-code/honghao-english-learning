@@ -469,11 +469,15 @@ function dailyMathPanel() {
     mental: '小数加减乘除、约分、单位换算'
   };
   const cards = Object.entries(math.tasks).map(([id, task]) => {
-    const done = Math.min(math.read(id, day).answers.length, task.count);
-    const status = done === task.count ? '已完成' : done ? '继续练习' : '开始练习';
-    return '<a class="lesson-entry" href="' + task.url + '"><strong>' + task.title
+    const run = math.read(id, day);
+    const done = Math.min(run.answers.length, task.count);
+    const submitted = math.isSubmitted(id, run);
+    const status = submitted ? '已完成' : done === task.count ? '待提交' :
+      math.isStarted(run) ? '继续练习' : '开始练习';
+    const time = submitted && math.isStarted(run) ? ' · 用时 ' + math.elapsed(run) : '';
+    return '<a class="lesson-entry" data-daily-math="' + id + '" href="' + esc(math.link(id, day)) + '"><strong>' + task.title
       + '</strong><span class="muted">' + detail[id] + '</span><span>' + status + ' · '
-      + done + ' / ' + task.count + ' 题</span></a>';
+      + done + ' / ' + task.count + ' 题' + time + '</span></a>';
   }).join('');
   return '<section class="panel" id="daily-math-tasks">' + heading('每日必做', 'calendar')
     + '<div class="lesson-grid">' + cards + '</div></section>';
@@ -1146,6 +1150,14 @@ function updatePaperRecords() {
 }
 window.addEventListener('pageshow',updatePaperRecords);
 window.addEventListener('pageshow',refreshDailyMath);
+view.addEventListener('click', event => {
+  const link = event.target.closest('[data-daily-math]');
+  if (!link) return;
+  const task = link.dataset.dailyMath;
+  const day = HongrenMathDaily.dayKey();
+  link.href = HongrenMathDaily.link(task, day);
+  HongrenMathDaily.begin(task, day);
+});
 window.addEventListener('focus',updatePaperRecords);
 document.addEventListener('visibilitychange',updatePaperRecords);
 document.addEventListener('visibilitychange',refreshDailyMath);

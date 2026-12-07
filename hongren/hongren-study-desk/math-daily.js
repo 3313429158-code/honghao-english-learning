@@ -32,10 +32,77 @@ const HongrenMathDaily = (() => {
     return {answers: [], cursor: 0};
   }
 
-  function save(task, day, run) {
-    try { localStorage.setItem(key(task, day), JSON.stringify(run)); }
-    catch { /* The current attempt remains available in memory. */ }
+  const hasTime = value => Number.isFinite(value) && value >= 0;
+  const isStarted = run => hasTime(run.startedAt);
+  function isSubmitted(task, run) {
+    return hasTime(run.submittedAt) || (!isStarted(run) && run.answers.length === tasks[task].count);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, isKey: key => key?.startsWith(prefix)};
+  function save(task, day, run) {
+    const previous = read(task, day);
+    if (isSubmitted(task, previous)) return previous;
+    const advanced = previous.answers.length > run.answers.length ||
+      (previous.answers.length === run.answers.length && previous.cursor > run.cursor);
+    const next = {...(advanced ? previous : run)};
+    if (isStarted(previous)) next.startedAt = previous.startedAt;
+    try { localStorage.setItem(key(task, day), JSON.stringify(next)); }
+    catch { /* The current attempt remains available in memory. */ }
+    return next;
+  }
+
+  function begin(task, day, run = read(task, day)) {
+    if (isStarted(run) || isSubmitted(task, run)) return run;
+    return save(task, day, {...run, startedAt: Date.now()});
+  }
+
+  function submit(task, day, run) {
+    if (!isStarted(run) || isSubmitted(task, run) || run.answers.length !== tasks[task].count) return run;
+    return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
+  }
+
+  function elapsed(run, now = Date.now()) {
+    if (!isStarted(run)) return '';
+    const end = hasTime(run.submittedAt) ? run.submittedAt : now;
+    const seconds = Math.floor(Math.max(0, end - run.startedAt) / 1000);
+    const hours = Math.floor(seconds / 3600);
+    const pad = part => String(part).padStart(2, '0');
+    const minutes = pad(Math.floor(seconds / 60) % 60);
+    return (hours ? pad(hours) + ':' : '') + minutes + ':' + pad(seconds % 60);
+  }
+
+  function link(task, day) {
+    const url = tasks[task].url;
+    return url + (url.includes('?') ? '&' : '?') + 'day=' + day;
+  }
+
+  function exerciseDay(task) {
+    const today = dayKey();
+    const requested = new URLSearchParams(location.search).get('day');
+    if (!requested || !/^\d{4}-\d{2}-\d{2}$/.test(requested) || requested > today ||
+        !Number.isFinite(Date.parse(requested + 'T00:00:00Z'))) return today;
+    return requested === today || isStarted(read(task, requested)) ? requested : today;
+  }
+
+  function pinDay(day) {
+    const url = new URL(location.href);
+    if (url.searchParams.get('day') === day) return;
+    url.searchParams.set('day', day);
+    history.replaceState(history.state, '', url);
+  }
+
+  function timer(root, getRun) {
+    function update() {
+      const node = root.querySelector('[data-math-timer]');
+      if (node) {
+        const shown = elapsed(getRun());
+        if (node.textContent !== shown) node.textContent = shown;
+      }
+    }
+    setInterval(update, 250);
+    document.addEventListener('visibilitychange', update);
+  }
+
+  return {tasks, dayKey, dayNumber, read, save, begin, submit, isStarted, isSubmitted, elapsed,
+    link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day),
+    isKey: key => key?.startsWith(prefix)};
 })();

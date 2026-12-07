@@ -1,7 +1,7 @@
 'use strict';
 
 const daily = HongrenMathDaily;
-const day = daily.dayKey();
+const day = daily.exerciseDay('mental');
 const dayNumber = daily.dayNumber(day);
 const target = document.querySelector('#practice');
 const empty = () => ({answers: [], cursor: 0});
@@ -78,7 +78,7 @@ function read() {
 }
 
 const items = questionsFor(dayNumber);
-const first = read();
+let first = read();
 let retry = null;
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 
@@ -87,7 +87,7 @@ function normalize(value) {
 }
 
 function save() {
-  if (!retry) daily.save('mental', day, first);
+  if (!retry) first = daily.save('mental', day, first);
 }
 
 function fraction(n, d) {
@@ -95,11 +95,18 @@ function fraction(n, d) {
 }
 
 function render(focus = false) {
+  if (!daily.isStarted(first) && !daily.isSubmitted('mental', first)) {
+    target.innerHTML = '<h1 tabindex="-1">今日口算</h1><p class="score">共 12 题。点「开始」计时，提交本轮后停止。</p>' +
+      '<div class="actions"><button type="button" data-action="start">开始口算</button></div>';
+    if (focus) target.querySelector('[data-action="start"]').focus();
+    return;
+  }
   const active = retry?.run ?? first;
   const set = retry?.items ?? items;
-  const question = set[active.cursor];
+  const submitted = !retry && daily.isSubmitted('mental', active);
+  const question = submitted ? null : set[active.cursor];
   target.innerHTML = question ? form(active, set, question) : summary(active, set);
-  if (focus) (target.querySelector('input:not([disabled])') ?? target.querySelector('[data-action="next"]') ??
+  if (focus) (target.querySelector('input:not([disabled])') ?? target.querySelector('[data-action="next"],[data-action="submit"]') ??
     target.querySelector('h1')).focus();
 }
 
@@ -112,22 +119,25 @@ function form(active, set, question) {
       (question.unit ? '<span>' + esc(question.unit) + '</span>' : '');
   const solved = question.fraction ? fraction(...question.fraction) + ' = ' + fraction(...question.expected) :
     esc(question.expression) + ' = ' + esc(question.expected) + (question.unit ? ' ' + esc(question.unit) : '');
+  const final = active.cursor + 1 === set.length;
   return '<h1 tabindex="-1">' + (retry ? '口算错题重练' : '今日口算') + '</h1><p class="progress"><span>' +
     esc(question.kind) + '</span><span>第 ' + (active.cursor + 1) + ' / ' + set.length +
-    ' 题</span></p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
+    ' 题</span>' + (retry ? '' : '<span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>') +
+    '</p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
     (mark ? '<p class="exercise">' + solved + '</p><p id="feedback" role="status" class="message' + (mark.correct ? '' : ' wrong') + '">' +
       (mark.correct ? '算对了。' : '你答的是 ' + esc(mark.text) + '。上面是正确结果。') +
-      '</p><div class="actions"><button type="button" data-action="next">' +
-      (active.cursor + 1 === set.length ? '看本轮结果' : '下一题') + '</button></div>' :
+      '</p><div class="actions"><button type="button" data-action="' + (!retry && final ? 'submit' : 'next') + '">' +
+      (final ? retry ? '看本轮结果' : '提交本轮' : '下一题') + '</button></div>' :
       '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '把分数约成最简分数。' : '口算后填写答案。') +
       '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
-      '<div class="actions"><button type="submit">提交答案</button></div></form>');
+      '<div class="actions"><button type="submit">' + (retry ? '提交答案' : '确认本题') + '</button></div></form>');
 }
 
 function summary(active, set) {
   const wrong = set.filter((_, i) => !active.answers[i].correct);
   return '<h1 tabindex="-1">' + (retry ? '口算错题重练完成' : '今日口算已完成') +
     '</h1><p class="score">本轮答对 <b>' + (set.length - wrong.length) + ' / ' + set.length + '</b> 题。</p>' +
+    (!retry && daily.isStarted(active) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(active) + '</strong></p>' : '') +
     (wrong.length ? '<ul class="wrong-list">' + set.map((q, i) => active.answers[i].correct ? '' :
       '<li>' + (q.fraction ? fraction(...q.fraction) : esc(q.expression)) + '。你答的是 ' + esc(active.answers[i].text) +
       '，正确答案 ' + (q.fraction ? fraction(...q.expected) : esc(q.expected) + (q.unit ? ' ' + esc(q.unit) : '')) + '。</li>').join('') +
@@ -173,10 +183,23 @@ target.addEventListener('click', event => {
   if (!action) return;
   const active = retry?.run ?? first;
   const set = retry?.items ?? items;
+  if (action === 'start') {
+    first = daily.begin('mental', day, first);
+    daily.pinDay(day);
+  }
+  if (action === 'submit') first = daily.submit('mental', day, first);
   if (action === 'next') active.cursor++;
   if (action === 'retry') retry = {items:set.filter((_, i) => !active.answers[i].correct), run:empty()};
   if (action === 'first') retry = null;
   save();
   render(true);
+});
+if (daily.isStarted(first)) daily.pinDay(day);
+daily.timer(target, () => first);
+window.addEventListener('storage', event => {
+  if (daily.matches(event.key, 'mental', day) && !retry) {
+    first = read();
+    render();
+  }
 });
 render();
