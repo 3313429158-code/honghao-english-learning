@@ -7,7 +7,7 @@ const HongrenMathDaily = (() => {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
   const tasks = {
-    quantity: {count: 5, title: '数量关系闯关', url: 'quantity-relations/?mode=daily'},
+    quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily'},
     mental: {count: 12, title: '每日口算', url: 'mental-math/'}
   };
 
@@ -34,8 +34,13 @@ const HongrenMathDaily = (() => {
 
   const hasTime = value => Number.isFinite(value) && value >= 0;
   const isStarted = run => hasTime(run.startedAt);
+  function count(task, run) {
+    if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
+    return tasks[task].count;
+  }
+
   function isSubmitted(task, run) {
-    return hasTime(run.submittedAt) || (!isStarted(run) && run.answers.length === tasks[task].count);
+    return hasTime(run.submittedAt) || (!isStarted(run) && run.answers.length === count(task, run));
   }
 
   function save(task, day, run) {
@@ -52,11 +57,13 @@ const HongrenMathDaily = (() => {
 
   function begin(task, day, run = read(task, day)) {
     if (isStarted(run) || isSubmitted(task, run)) return run;
-    return save(task, day, {...run, startedAt: Date.now()});
+    const next = {...run, startedAt: Date.now()};
+    if (task === 'quantity' && !run.answers.length) next.schedule = 'mixed-v1';
+    return save(task, day, next);
   }
 
   function submit(task, day, run) {
-    if (!isStarted(run) || isSubmitted(task, run) || run.answers.length !== tasks[task].count) return run;
+    if (!isStarted(run) || isSubmitted(task, run) || run.answers.length !== count(task, run)) return run;
     return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
   }
 
@@ -102,7 +109,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, begin, submit, isStarted, isSubmitted, elapsed,
+  return {tasks, dayKey, dayNumber, read, save, begin, submit, count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day),
     isKey: key => key?.startsWith(prefix)};
 })();
