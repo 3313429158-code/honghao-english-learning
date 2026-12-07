@@ -56,7 +56,7 @@ const HongrenMathDaily = (() => {
     const previous = read(task, day);
     if ((previous.restart && previous.restart !== run.restart) || isSubmitted(task, previous)) return previous;
     const advanced = previous.answers.length > run.answers.length ||
-      (previous.answers.length === run.answers.length && previous.cursor > run.cursor);
+      (task !== 'quantity' && previous.answers.length === run.answers.length && previous.cursor > run.cursor);
     const next = {...(advanced ? previous : run)};
     if (isStarted(previous)) next.startedAt = previous.startedAt;
     try { localStorage.setItem(next.restart ? quantityRestartKey(day) : key(task, day), JSON.stringify(next)); }
@@ -82,6 +82,18 @@ const HongrenMathDaily = (() => {
   function submit(task, day, run) {
     if (!isStarted(run) || isSubmitted(task, run) || run.answers.length !== count(task, run)) return run;
     return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
+  }
+
+  function saveQuantityReview(day, submitted, review) {
+    const current = read('quantity', day);
+    if ((current.restart && current.restart !== submitted.restart) ||
+        (isSubmitted('quantity', current) && current.submittedAt !== submitted.submittedAt)) return current;
+    const original = isSubmitted('quantity', current) ? current : submitted;
+    if (original.review?.completed || original.review?.answers?.length > review.answers.length) return original;
+    const next = {...original, review};
+    try { localStorage.setItem(submitted.restart ? quantityRestartKey(day) : key('quantity', day), JSON.stringify(next)); }
+    catch { /* The review remains available in memory. */ }
+    return next;
   }
 
   function elapsed(run, now = Date.now()) {
@@ -126,7 +138,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, count, isStarted, isSubmitted, elapsed,
+  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveQuantityReview, count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),
     isKey: key => key?.startsWith(prefix)};

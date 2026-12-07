@@ -114,6 +114,10 @@
   background: var(--green);
 }
 
+.track .answered {
+  background: #a5bfa3;
+}
+
 .track .miss {
   background: var(--red);
 }
@@ -158,6 +162,17 @@
 .choice:enabled:hover {
   border-color: #abc1a8;
   background: #edf4e7;
+}
+
+.choice[aria-pressed="true"],
+.choice[aria-pressed="true"]:hover {
+  border-color: var(--gold);
+  background: #faf3e2;
+}
+
+.choice[aria-pressed="true"] .letter {
+  background: var(--gold);
+  color: white;
 }
 
 .choice:disabled {
