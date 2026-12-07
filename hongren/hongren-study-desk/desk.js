@@ -473,7 +473,7 @@ function dailyMathPanel() {
     const total = math.count(id, run);
     const done = Math.min(run.answers.length, total);
     const submitted = math.isSubmitted(id, run);
-    const reviewPending = id === 'quantity' && run.reviewCount > 0 && !run.review?.completed;
+    const reviewPending = run.reviewCount > 0 && !run.review?.completed;
     const status = submitted ? (reviewPending ? '待重练错题' : '已完成') : done === total ? '待提交' :
       math.isStarted(run) ? '继续练习' : '开始练习';
     const time = submitted && math.isStarted(run) ? ' · 用时 ' + math.elapsed(run) : '';

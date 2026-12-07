@@ -8,7 +8,7 @@ const HongrenMathDaily = (() => {
   });
   const tasks = {
     quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily'},
-    mental: {count: 12, title: '每日口算', url: 'mental-math/'}
+    mental: {count: 10, title: '每日口算', url: 'mental-math/'}
   };
 
   function dayKey(date = new Date()) {
@@ -45,6 +45,7 @@ const HongrenMathDaily = (() => {
   const isStarted = run => hasTime(run.startedAt);
   function count(task, run) {
     if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
+    if (task === 'mental' && !run.questionIndexes && (hasTime(run.submittedAt) || run.answers.length >= 10)) return 12;
     return tasks[task].count;
   }
 
@@ -55,8 +56,7 @@ const HongrenMathDaily = (() => {
   function save(task, day, run) {
     const previous = read(task, day);
     if ((previous.restart && previous.restart !== run.restart) || isSubmitted(task, previous)) return previous;
-    const advanced = previous.answers.length > run.answers.length ||
-      (task !== 'quantity' && previous.answers.length === run.answers.length && previous.cursor > run.cursor);
+    const advanced = previous.answers.length > run.answers.length;
     const next = {...(advanced ? previous : run)};
     if (isStarted(previous)) next.startedAt = previous.startedAt;
     try { localStorage.setItem(next.restart ? quantityRestartKey(day) : key(task, day), JSON.stringify(next)); }
@@ -84,14 +84,14 @@ const HongrenMathDaily = (() => {
     return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
   }
 
-  function saveQuantityReview(day, submitted, review) {
-    const current = read('quantity', day);
+  function saveReview(task, day, submitted, review) {
+    const current = read(task, day);
     if ((current.restart && current.restart !== submitted.restart) ||
-        (isSubmitted('quantity', current) && current.submittedAt !== submitted.submittedAt)) return current;
-    const original = isSubmitted('quantity', current) ? current : submitted;
+        (isSubmitted(task, current) && current.submittedAt !== submitted.submittedAt)) return current;
+    const original = isSubmitted(task, current) ? current : submitted;
     if (original.review?.completed || original.review?.answers?.length > review.answers.length) return original;
     const next = {...original, review};
-    try { localStorage.setItem(submitted.restart ? quantityRestartKey(day) : key('quantity', day), JSON.stringify(next)); }
+    try { localStorage.setItem(submitted.restart ? quantityRestartKey(day) : key(task, day), JSON.stringify(next)); }
     catch { /* The review remains available in memory. */ }
     return next;
   }
@@ -138,7 +138,8 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveQuantityReview, count, isStarted, isSubmitted, elapsed,
+  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveReview,
+    saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),
     isKey: key => key?.startsWith(prefix)};
