@@ -1,0 +1,130 @@
+.page-header .button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.classroom-tabs .jump {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.classroom-tabs select {
+  max-width: min(14rem, calc(100vw - 80px));
+  min-height: 42px;
+  padding: 5px 8px;
+  border: 1px solid #cbd7c6;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--forest);
+}
+
+.class-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  margin-bottom: 11px;
+}
+
+.class-header h2 {
+  margin-bottom: 0;
+}
+
+.class-header > span {
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.question-view {
+  padding-bottom: 0;
+  font-size: clamp(1.12rem, 2vw, 1.43rem);
+  line-height: 1.75;
+}
+
+.question-view .color-figures path {
+  cursor: default;
+}
+
+.class-choices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 9px 12px;
+  border: 1px solid #cbd7c6;
+  border-radius: 10px;
+  background: var(--card);
+  color: var(--ink);
+  text-align: left;
+  font-size: clamp(1rem, 1.65vw, 1.18rem);
+  line-height: 1.6;
+  touch-action: manipulation;
+}
+
+.choice-letter {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 6px;
+  background: #edf2e7;
+  color: var(--forest);
+  font-weight: 750;
+}
+
+.choice[aria-pressed="true"] {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.choice.correct {
+  border-color: var(--green);
+  background: var(--leaf);
+}
+
+.choice.correct .choice-letter {
+  background: var(--green);
+  color: white;
+}
+
+.choice.incorrect {
+  border-color: var(--red);
+  background: #fff2eb;
+  box-shadow: inset 0 0 0 1px var(--red);
+}
+
+.choice[aria-disabled="true"] {
+  cursor: default;
+}
+
+#class-feedback .result {
+  font-size: 1rem;
+}
+
+.class-actions .button {
+  min-height: 45px;
+}
+
+@media(max-width: 700px) {
+  .class-choices {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .classroom-tabs .jump {
+    margin-left: 0;
+  }
+}
