@@ -3,6 +3,7 @@
 const HongrenMathDaily = (() => {
   const launch = Date.UTC(2026, 11, 7);
   const prefix = 'hongren.math-daily.v1.';
+  const mentalBankVersion = 'decimal-factors-v1';
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
@@ -45,7 +46,8 @@ const HongrenMathDaily = (() => {
   const isStarted = run => hasTime(run.startedAt);
   function count(task, run) {
     if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
-    if (task === 'mental' && !run.questionIndexes && (hasTime(run.submittedAt) || run.answers.length >= 10)) return 12;
+    if (task === 'mental' && !run.bankVersion && !run.questionIndexes &&
+        (hasTime(run.submittedAt) || run.answers.length >= tasks.mental.count)) return 12;
     return tasks[task].count;
   }
 
@@ -76,6 +78,7 @@ const HongrenMathDaily = (() => {
     if (isStarted(run) || isSubmitted(task, run)) return run;
     const next = {...run, startedAt: Date.now()};
     if (task === 'quantity' && !run.answers.length) next.schedule = 'mixed-v1';
+    if (task === 'mental' && !run.answers.length) next.bankVersion = mentalBankVersion;
     return save(task, day, next);
   }
 
@@ -84,35 +87,42 @@ const HongrenMathDaily = (() => {
     return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
   }
 
-  async function awardPerfect(task, day) {
+  async function settleReward(task, day) {
     const wallet = window.HongrenRewards;
     if (!wallet || day !== dayKey()) return;
     const run = read(task, day);
     const total = tasks[task].count;
     if (!hasTime(run.submittedAt) || count(task, run) !== total || run.answers.length !== total ||
-        run.reviewCount !== 0 ||
-        (task === 'mental' && !run.answers.every(answer => answer?.correct === true))) return;
+        !Number.isInteger(run.reviewCount) || run.reviewCount < 0 || run.reviewCount > total) return;
 
     const attempt = run.restart ?? 0;
-    if (!wallet.hasPerfectMath(task, day)) await wallet.awardPerfectMath(task, day, attempt);
-    const claim = wallet.get().mathPerfect?.[day]?.[task];
-    if (claim) return claim.attempt === attempt ? 'earned' : 'claimed';
+    await wallet.awardMath(task, day, total - run.reviewCount, attempt);
+    return {attempt, claim: wallet.mathRewardRecord(wallet.get(), task, day)};
   }
 
-  function rewardText() {
-    const reward = window.HongrenRewards?.perfectMathReward;
-    return reward ? '+' + reward.points + ' 积分、+' + reward.diamonds + ' 钻石' : '';
+  function rewardText(points, diamonds) {
+    return points + ' 积分' + (diamonds ? '、' + diamonds + ' 钻石' : '');
   }
 
-  async function showPerfectReward(root, task, day) {
-    const notice = root.querySelector('[data-perfect-reward]');
+  function rewardRule() {
+    const perfect = window.HongrenRewards.perfectMathReward;
+    return '每答对 1 题得 1 积分，10 题全对共得 ' + rewardText(perfect.points, perfect.diamonds) + '。';
+  }
+
+  async function showReward(root, task, day) {
+    const notice = root.querySelector('[data-math-reward]');
     if (!notice) return;
     try {
-      const status = await awardPerfect(task, day);
-      if (status === 'earned') {
-        notice.textContent = '今日全对奖励已到账：' + rewardText();
-      } else if (status === 'claimed') {
-        notice.textContent = '今日全对奖励已领取。';
+      const result = await settleReward(task, day);
+      if (!result) return;
+      const {attempt, claim} = result;
+      if (claim?.attempt === attempt) {
+        const added = rewardText(claim.addedPoints, claim.addedDiamonds);
+        const total = rewardText(claim.points, claim.diamonds);
+        notice.textContent = added === total ? '本轮到账 ' + added + '。' :
+          '本轮补发 ' + added + '，今日这项共得 ' + total + '。';
+      } else {
+        notice.textContent = claim ? '今日这项已得 ' + rewardText(claim.points, claim.diamonds) + '。' : '本轮获得 0 积分。';
       }
     } catch {
       notice.textContent = '暂时无法读取奖励，刷新页面后可重试。';
@@ -173,7 +183,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveReview, awardPerfect, rewardText, showPerfectReward,
+  return {tasks, mentalBankVersion, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveReview, settleReward, rewardText, rewardRule, showReward,
     saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),

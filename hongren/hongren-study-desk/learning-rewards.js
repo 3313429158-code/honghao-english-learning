@@ -5,7 +5,7 @@ window.HongrenRewards = (() => {
   const event = 'hongren-rewards-change';
   const dailyPoints = 20;
   const diamondInterval = 3;
-  const perfectMathReward = Object.freeze({ points: 10, diamonds: 1 });
+  const perfectMathReward = Object.freeze({ points: 20, diamonds: 1 });
   const tasks = {
     paper: '提交一组语法题或一大题试卷',
     words: '玩完一轮单词邮局或生词修理铺',
@@ -82,18 +82,26 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
-  function hasPerfectMath(task, day) {
-    return Boolean(get().mathPerfect?.[day]?.[task]);
+  function mathRewardRecord(state, task, day) {
+    const record = state.mathPerfect?.[day]?.[task];
+    if (!record || Number.isInteger(record.points)) return record;
+    // Older versions stored a flag or attempt number after paying 10 points and one diamond.
+    return { points: 10, diamonds: 1 };
   }
-  function awardPerfectMath(task, day, attempt) {
-    if (!['mental', 'quantity'].includes(task) || day !== dayKey()) return false;
+  function awardMath(task, day, correct, attempt) {
+    if (!['mental', 'quantity'].includes(task) || day !== dayKey() ||
+        !Number.isInteger(correct) || correct < 1 || correct > 10) return false;
+    const {points, diamonds} = correct === 10 ? perfectMathReward : {points: correct, diamonds: 0};
     return update((state) => {
+      const previous = mathRewardRecord(state, task, day);
+      const addedPoints = points - (previous?.points ?? 0);
+      if (addedPoints <= 0) return false;
+      const addedDiamonds = diamonds - (previous?.diamonds ?? 0);
       const ledger = state.mathPerfect ??= {};
       const earned = ledger[day] ??= {};
-      if (earned[task]) return false;
-      earned[task] = { attempt };
-      state.points += perfectMathReward.points;
-      state.diamonds += perfectMathReward.diamonds;
+      earned[task] = { points, diamonds, attempt, addedPoints, addedDiamonds };
+      state.points += addedPoints;
+      state.diamonds += addedDiamonds;
       return true;
     });
   }
@@ -163,6 +171,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, hasPerfectMath, awardPerfectMath, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
