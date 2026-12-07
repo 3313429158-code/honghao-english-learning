@@ -81,6 +81,59 @@
   font: inherit;
 }
 
+.exercise input[data-current]:not(:focus-visible) {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.answer-pad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.15fr);
+  gap: 8px;
+  width: min(100%, 362px);
+  margin-top: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #edf1e7;
+}
+
+.answer-pad button {
+  min-height: 49px;
+  padding: 0 3px;
+  border: 1px solid #cbd7c6;
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--forest);
+  font-size: 1.45rem;
+  font-weight: 750;
+  line-height: 1;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.answer-pad .pad-tool {
+  background: #f7f9f3;
+  font-size: .94rem;
+}
+
+.answer-pad .pad-symbol {
+  grid-row: span 2;
+  background: var(--leaf);
+}
+
+.answer-pad [data-key="0"] {
+  grid-column: span 3;
+}
+
+@media (hover: hover) {
+  .answer-pad button:hover { border-color: var(--green); }
+}
+
+.answer-pad button:active {
+  background: #cee1c9;
+}
+
 .frac {
   display: inline-grid;
   grid-template-rows: 1fr 1fr;
@@ -114,6 +167,11 @@
   width: 4.4rem;
   font-size: 1.3rem;
   text-align: center;
+}
+
+.frac.edit input::placeholder {
+  color: var(--muted);
+  font-size: .88rem;
 }
 
 .help,
@@ -168,5 +226,21 @@
 @media (max-width: 615px) {
   .oral-card {
     padding: 17px;
+  }
+
+  .oral-card progress {
+    margin-bottom: 12px;
+  }
+
+  .exercise {
+    padding-block: 9px;
+  }
+
+  .answer-pad {
+    gap: 6px;
+  }
+
+  .answer-pad button {
+    min-height: 46px;
   }
 }

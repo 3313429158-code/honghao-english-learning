@@ -144,6 +144,20 @@ function questionText(question) {
   return question.fraction ? fraction(...question.fraction) : esc(question.expression);
 }
 
+function answerPad(hasFraction) {
+  const number = value => `<button type="button" data-key="${value}">${value}</button>`;
+  return '<div class="answer-pad" role="group" aria-label="答题数字键盘">' +
+    [7, 8, 9].map(number).join('') +
+    '<button type="button" class="pad-tool" data-key="delete">删除</button>' +
+    [4, 5, 6].map(number).join('') +
+    '<button type="button" class="pad-tool" data-key="clear" aria-label="清空当前输入框">清空</button>' +
+    [1, 2, 3].map(number).join('') +
+    (hasFraction
+      ? '<button type="button" class="pad-symbol" data-key="/" aria-label="分数线，切换到分母">/</button>'
+      : '<button type="button" class="pad-symbol" data-key="." aria-label="小数点">.</button>') +
+    number(0) + '</div>';
+}
+
 function render(focus = false) {
   if (!daily.isStarted(first) && !daily.isSubmitted('mental', first)) {
     target.innerHTML = '<h2 id="practice-title" tabindex="-1">今日口算</h2><p class="score">共 ' +
@@ -163,9 +177,9 @@ function form(active, set, question) {
   const answer = active.answers[active.cursor]?.text ?? '';
   const [n = '', d = ''] = answer.split('/');
   const editor = question.fraction
-    ? questionText(question) + ' = <span class="frac edit"><span><input name="numerator" aria-label="分子" inputmode="numeric" autocomplete="off" maxlength="5" value="' + esc(n) +
-      '"></span><span><input name="denominator" aria-label="分母" inputmode="numeric" autocomplete="off" maxlength="5" value="' + esc(d) + '"></span></span>'
-    : questionText(question) + ' = <input name="value" aria-label="答案" inputmode="decimal" autocomplete="off" maxlength="12" value="' + esc(answer) + '">' +
+    ? questionText(question) + ' = <span class="frac edit"><span><input name="numerator" aria-label="分子" placeholder="分子" inputmode="none" autocomplete="off" maxlength="5" data-current value="' + esc(n) +
+      '"></span><span><input name="denominator" aria-label="分母" placeholder="分母" inputmode="none" autocomplete="off" maxlength="5" value="' + esc(d) + '"></span></span>'
+    : questionText(question) + ' = <input name="value" aria-label="答案" inputmode="none" autocomplete="off" maxlength="12" data-current value="' + esc(answer) + '">' +
       (question.unit ? '<span>' + esc(question.unit) + '</span>' : '');
   const final = active.cursor + 1 === set.length;
   const label = final ? (retry ? '提交错题重练' : '提交本轮') : '下一题';
@@ -173,9 +187,9 @@ function form(active, set, question) {
     esc(question.kind) + '</span><span>第 ' + (active.cursor + 1) + ' / ' + set.length +
     ' 题</span>' + (retry ? '' : '<span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>') +
     '</p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
-    '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '把分数约成最简分数。' : '口算后填写答案。') +
+    '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '约成最简分数。按「/」跳到分母。' : '口算后填写答案。') +
     '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
-    '<div class="action-row">' +
+    answerPad(Boolean(question.fraction)) + '<div class="action-row">' +
     (active.cursor > 0 ? '<button class="button secondary" type="button" data-action="previous">上一题</button>' : '') +
     '<button class="button primary" type="submit">' + label + '</button></div></form>';
 }
@@ -216,6 +230,37 @@ function response(form, question) {
   return {text, correct:Number(text) === question.expected};
 }
 
+function enterKey(form, key) {
+  if (key === '/') {
+    form.elements.denominator.focus({preventScroll: true});
+    return;
+  }
+  const field = form.querySelector('[data-current]');
+  const start = field.selectionStart;
+  const end = field.selectionEnd;
+  if (key === 'clear') field.value = '';
+  else if (key === 'delete') field.setRangeText('', start === end ? Math.max(0, start - 1) : start, end, 'end');
+  else if (field.value.length - (end - start) < field.maxLength) field.setRangeText(key, start, end, 'end');
+}
+
+target.addEventListener('focusin', event => {
+  const field = event.target;
+  if (!field.matches('.exercise input')) return;
+  field.form.querySelector('[data-current]').removeAttribute('data-current');
+  field.setAttribute('data-current', '');
+});
+
+target.addEventListener('mousedown', event => {
+  if (event.target.closest('[data-key]')) event.preventDefault();
+});
+
+target.addEventListener('keydown', event => {
+  if (event.key === '/' && event.target.matches('.frac.edit input')) {
+    event.preventDefault();
+    enterKey(event.target.form, '/');
+  }
+});
+
 target.addEventListener('submit', event => {
   if (event.target.id !== 'answer-form') return;
   event.preventDefault();
@@ -238,7 +283,12 @@ target.addEventListener('submit', event => {
 });
 
 target.addEventListener('click', event => {
-  const button = event.target.closest('[data-action]');
+  const button = event.target.closest('button');
+  const key = button?.dataset.key;
+  if (key) {
+    enterKey(button.form, key);
+    return;
+  }
   const action = button?.dataset.action;
   if (!action) return;
   if (action === 'start') {
