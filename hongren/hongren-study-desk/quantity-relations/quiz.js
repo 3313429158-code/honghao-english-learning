@@ -1,0 +1,182 @@
+'use strict';
+
+const daily = HongrenMathDaily;
+const day = daily.dayKey();
+const params = new URLSearchParams(location.search);
+const today = params.get('mode') === 'daily';
+const letters = 'ABCD';
+const questions = quantityBank.flatMap(unit => unit.questions);
+const game = document.querySelector('#game');
+const sidebar = document.querySelector('.sidebar');
+const levels = document.querySelector('#levels');
+const title = document.querySelector('#level-title');
+const chapterKey = 'hongren.quantity-practice.v2.';
+const empty = () => ({answers: [], cursor: 0});
+const firstUnit = quantityBank.findIndex(unit => unit.id === params.get('chapter'));
+let chapter = Math.max(0, firstUnit);
+let savedRound;
+let retryRound = null;
+
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+}
+
+function formatted(value) {
+  return esc(value).replace(/(\d+)\/(\d+)/g, (_, num, den) =>
+    '<span class="frac" role="math" aria-label="' + den + '分之' + num +
+    '"><span>' + num + '</span><span>' + den + '</span></span>');
+}
+
+function itemsFor(index) {
+  if (!today) return quantityBank[index].questions;
+  const offset = daily.dayNumber(day) * daily.tasks.quantity.count;
+  return Array.from({length: daily.tasks.quantity.count}, (_, i) => questions[(offset + i) % questions.length]);
+}
+
+function loadRound(index) {
+  let value = daily.read('quantity', day);
+  if (!today) {
+    try { value = JSON.parse(localStorage.getItem(chapterKey + quantityBank[index].id)); }
+    catch { value = null; }
+  }
+  const length = itemsFor(index).length;
+  if (!value || !Array.isArray(value.answers) || value.answers.length > length ||
+      !value.answers.every(choice => Number.isInteger(choice) && choice >= 0 && choice <= 3) ||
+      !Number.isInteger(value.cursor) || value.cursor < 0 || value.cursor > value.answers.length ||
+      value.answers.length - value.cursor > 1) return empty();
+  return value;
+}
+
+function save() {
+  if (retryRound) return;
+  if (today) daily.save('quantity', day, savedRound);
+  else {
+    try { localStorage.setItem(chapterKey + quantityBank[chapter].id, JSON.stringify(savedRound)); }
+    catch { /* The current session can continue without storage. */ }
+  }
+}
+
+function nav() {
+  const selector = today ? '' : '<label class="chapter-select">选择关卡<select data-chapters>' +
+    quantityBank.map((unit, index) => '<option value="' + index + '"' +
+      (index === chapter ? ' selected' : '') + '>' + esc(unit.title) + '</option>').join('') +
+    '</select></label>';
+  const controls = '<div class="modes"><a href="?mode=daily"' + (today ? ' aria-current="page"' : '') + '>今日 5 题</a>' +
+    '<a href="./"' + (!today ? ' aria-current="page"' : '') + '>全册 96 题</a></div>';
+  sidebar.querySelector('.chapter-select')?.remove();
+  sidebar.querySelector('.modes')?.remove();
+  title.insertAdjacentHTML('afterend', controls + selector);
+  if (today) {
+    title.textContent = '每日必做';
+    levels.hidden = true;
+    return;
+  }
+  title.textContent = '按章练习';
+  levels.innerHTML = quantityBank.map((unit, index) => {
+    const progress = (index === chapter ? savedRound : loadRound(index)).answers.length;
+    const label = unit.title.split('｜').at(-1);
+    return '<li><button class="level" type="button" data-level="' + index + '"' +
+      (index === chapter ? ' aria-current="true"' : '') +
+      '><span class="number" aria-hidden="true">' + (index + 1) + '</span><span><strong>' + esc(label) +
+      '</strong><small>' + progress + ' / ' + unit.questions.length + ' 题</small></span></button></li>';
+  }).join('');
+}
+
+function render(focus = false) {
+  nav();
+  const active = retryRound?.run ?? savedRound;
+  const items = retryRound?.items ?? itemsFor(chapter);
+  const question = items[active.cursor];
+  game.innerHTML = question ? exercise(active, items, question) : result(active, items);
+  if (focus) game.querySelector('#game-title').focus();
+}
+
+function exercise(active, items, question) {
+  const selected = active.answers[active.cursor];
+  const answered = Number.isInteger(selected);
+  const stage = today ? '今日数量关系闯关' : quantityBank[chapter].title;
+  const part = retryRound ? '错题重练' : stage;
+  const buttons = question.choices.map((value, index) => {
+    const status = !answered ? '' : index === question.correct ? ' correct' : index === selected ? ' incorrect' : '';
+    return '<button class="choice' + status + '" type="button" data-choice="' + index + '"' +
+      (answered ? ' disabled' : '') + '><span class="letter">' + letters[index] +
+      '</span><span class="formula">' + formatted(value) + '</span></button>';
+  }).join('');
+  const progress = items.map((q, i) => {
+    const status = i < active.answers.length ? (active.answers[i] === q.correct ? 'done' : 'miss') : i === active.cursor ? 'current' : '';
+    return '<span class="' + status + '"></span>';
+  }).join('');
+  const picture = quantityFigures[question.figure];
+  return '<div class="card-head"><h1 id="game-title" tabindex="-1">' + esc(part) +
+    '</h1><p class="progress">第 ' + (active.cursor + 1) + ' / ' + items.length + ' 题</p></div>' +
+    '<div class="track" aria-hidden="true">' + progress + '</div>' +
+    '<p id="question" class="prompt">' + formatted(question.prompt) + '</p>' +
+    (picture ? '<figure class="figure">' + picture + '</figure>' : '') +
+    '<p class="direction">选择最符合题意的一项。</p>' +
+    '<div class="choices" role="group" aria-labelledby="question">' + buttons + '</div>' +
+    (answered ? '<div class="feedback" id="feedback" tabindex="-1"><strong>' +
+      (selected === question.correct ? '选对了' : '正确选项是 ' + letters[question.correct]) +
+      '</strong><p class="relation">' + formatted(question.choices[question.correct]) + '</p><p>' + formatted(question.explanation) +
+      '</p></div><div class="actions"><button class="primary" type="button" data-action="next">' +
+      (active.cursor + 1 === items.length ? '看本轮结果' : '下一题') + '</button></div>' : '');
+}
+
+function result(active, items) {
+  const wrong = items.filter((q, i) => active.answers[i] !== q.correct);
+  return '<h1 id="game-title" tabindex="-1">' + (retryRound ? '错题重练完成' : today ? '今日数量关系已完成' : '本关完成') +
+    '</h1><p class="result-text">本轮答对 <b>' + (items.length - wrong.length) + ' / ' + items.length + '</b> 题。</p>' +
+    '<div class="actions">' +
+    (wrong.length ? '<button class="primary" type="button" data-action="retry">重练错题</button>' : '') +
+    (today || retryRound ? '' : '<button class="secondary" type="button" data-action="reset">重新练本关</button>') +
+    (retryRound ? '<button class="secondary" type="button" data-action="original">查看首轮</button>' : '') +
+    (today ? '<a href="../mental-math/">去做每日口算</a>' : '') +
+    '<a href="../#home">回工作台首页</a></div>' +
+    (wrong.length ? '<ul class="review-list">' + wrong.map(q => '<li><details><summary>' + formatted(q.prompt) +
+      '</summary><p>正确选项 <b>' + formatted(q.choices[q.correct]) + '</b></p><p>' + formatted(q.explanation) +
+      '</p></details></li>').join('') + '</ul>' : '');
+}
+
+function openChapter(index) {
+  if (index === chapter) return;
+  chapter = index;
+  savedRound = loadRound(index);
+  retryRound = null;
+  history.replaceState(null, '', '?chapter=' + encodeURIComponent(quantityBank[index].id));
+  render(true);
+}
+
+levels.addEventListener('click', event => {
+  const button = event.target.closest('[data-level]');
+  if (button) openChapter(Number(button.dataset.level));
+});
+sidebar.addEventListener('change', event => {
+  if (event.target.matches('[data-chapters]')) openChapter(Number(event.target.value));
+});
+game.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const active = retryRound?.run ?? savedRound;
+  const items = retryRound?.items ?? itemsFor(chapter);
+  if (button.hasAttribute('data-choice') && active.cursor === active.answers.length) {
+    active.answers.push(Number(button.dataset.choice));
+    save();
+    render();
+    game.querySelector('#feedback').focus();
+    return;
+  }
+  const action = button.dataset.action;
+  if (action === 'next') active.cursor++;
+  if (action === 'retry') retryRound = {items: items.filter((q, i) => active.answers[i] !== q.correct), run: empty()};
+  if (action === 'reset') savedRound = empty();
+  if (action === 'original') retryRound = null;
+  save();
+  render(true);
+});
+
+if (today) {
+  const back = document.querySelector('#back');
+  back.href = '../#home';
+  back.textContent = '返回工作台首页';
+}
+savedRound = loadRound(chapter);
+render();
