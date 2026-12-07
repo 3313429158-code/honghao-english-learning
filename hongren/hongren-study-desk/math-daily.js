@@ -24,8 +24,17 @@ const HongrenMathDaily = (() => {
     return prefix + task + '.' + day;
   }
 
+  function quantityRestartKey(day) {
+    return key('quantity', day) + '.restart';
+  }
+
   function read(task, day = dayKey()) {
     try {
+      // Older open tabs can still write their original attempt without changing a restarted one.
+      if (task === 'quantity') {
+        const restarted = JSON.parse(localStorage.getItem(quantityRestartKey(day)));
+        if (Number.isInteger(restarted?.restart) && Array.isArray(restarted.answers)) return restarted;
+      }
       const record = JSON.parse(localStorage.getItem(key(task, day)));
       if (Array.isArray(record?.answers)) return record;
     } catch { /* The page can still run when browser storage is unavailable. */ }
@@ -45,13 +54,21 @@ const HongrenMathDaily = (() => {
 
   function save(task, day, run) {
     const previous = read(task, day);
-    if (isSubmitted(task, previous)) return previous;
+    if ((previous.restart && previous.restart !== run.restart) || isSubmitted(task, previous)) return previous;
     const advanced = previous.answers.length > run.answers.length ||
       (previous.answers.length === run.answers.length && previous.cursor > run.cursor);
     const next = {...(advanced ? previous : run)};
     if (isStarted(previous)) next.startedAt = previous.startedAt;
-    try { localStorage.setItem(key(task, day), JSON.stringify(next)); }
+    try { localStorage.setItem(next.restart ? quantityRestartKey(day) : key(task, day), JSON.stringify(next)); }
     catch { /* The current attempt remains available in memory. */ }
+    return next;
+  }
+
+  function restartQuantity(day, run = read('quantity', day)) {
+    const next = {answers: [], cursor: 0, startedAt: Date.now(), schedule: 'mixed-v1',
+      restart: Math.max(read('quantity', day).restart ?? 0, run.restart ?? 0) + 1};
+    try { localStorage.setItem(quantityRestartKey(day), JSON.stringify(next)); }
+    catch { /* The restarted attempt remains available in memory. */ }
     return next;
   }
 
@@ -109,7 +126,8 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, begin, submit, count, isStarted, isSubmitted, elapsed,
-    link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day),
+  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, count, isStarted, isSubmitted, elapsed,
+    link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
+      (task === 'quantity' && eventKey === quantityRestartKey(day)),
     isKey: key => key?.startsWith(prefix)};
 })();

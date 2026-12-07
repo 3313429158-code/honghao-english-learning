@@ -3,6 +3,7 @@
 const daily = HongrenMathDaily;
 const params = new URLSearchParams(location.search);
 const today = params.get('mode') === 'daily';
+let restartRequested = today && params.get('restart') === '1';
 const day = today ? daily.exerciseDay('quantity') : daily.dayKey();
 const letters = 'ABCD';
 const questions = quantityBank.flatMap(unit => unit.questions);
@@ -81,8 +82,11 @@ function nav() {
       (index === chapter ? ' selected' : '') + '>' + esc(unit.title) + '</option>').join('') +
     '</select></label>';
   const total = daily.count('quantity', today ? savedRound : daily.read('quantity'));
-  const controls = '<div class="modes"><a href="?mode=daily"' + (today ? ' aria-current="page"' : '') + '>今日 ' + total + ' 题</a>' +
-    '<a href="./"' + (!today ? ' aria-current="page"' : '') + '>全册 96 题</a></div>';
+  const todayLink = today ? '?mode=daily&amp;day=' + day : '?mode=daily';
+  const restart = today && !restartRequested && (daily.isStarted(savedRound) || savedRound.answers.length) ?
+    '<a href="' + todayLink + '&amp;restart=1">重新练</a>' : '';
+  const controls = '<div class="modes"><a href="' + todayLink + '"' + (today ? ' aria-current="page"' : '') + '>今日 ' + total + ' 题</a>' +
+    '<a href="./"' + (!today ? ' aria-current="page"' : '') + '>全册 96 题</a>' + restart + '</div>';
   sidebar.querySelector('.chapter-select')?.remove();
   sidebar.querySelector('.modes')?.remove();
   title.insertAdjacentHTML('afterend', controls + selector);
@@ -104,6 +108,14 @@ function nav() {
 
 function render(focus = false) {
   nav();
+  if (restartRequested) {
+    game.innerHTML = '<h1 id="game-title" tabindex="-1">重新练今日数量关系</h1>' +
+      '<p class="result-text">从第 1 题开始做 10 道混合题，点击后重新计时。</p>' +
+      '<div class="actions"><button class="primary" type="button" data-action="restart">开始 10 题</button>' +
+      '<a href="?mode=daily&amp;day=' + day + '">返回本轮</a></div>';
+    if (focus) game.querySelector('[data-action="restart"]').focus();
+    return;
+  }
   if (today && !daily.isStarted(savedRound) && !daily.isSubmitted('quantity', savedRound)) {
     const total = daily.count('quantity', savedRound);
     const detail = total === daily.tasks.quantity.count ? '九个单元混合练习，另有 1 道轮换题。' : '';
@@ -200,6 +212,17 @@ game.addEventListener('click', event => {
     return;
   }
   const action = button.dataset.action;
+  if (action === 'restart') {
+    savedRound = daily.restartQuantity(day, savedRound);
+    retryRound = null;
+    restartRequested = false;
+    const url = new URL(location.href);
+    url.searchParams.delete('restart');
+    url.searchParams.set('day', day);
+    history.replaceState(history.state, '', url);
+    render(true);
+    return;
+  }
   if (action === 'start') {
     savedRound = daily.begin('quantity', day, savedRound);
     daily.pinDay(day);

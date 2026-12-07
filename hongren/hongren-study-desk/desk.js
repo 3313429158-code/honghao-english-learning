@@ -476,9 +476,12 @@ function dailyMathPanel() {
     const status = submitted ? '已完成' : done === total ? '待提交' :
       math.isStarted(run) ? '继续练习' : '开始练习';
     const time = submitted && math.isStarted(run) ? ' · 用时 ' + math.elapsed(run) : '';
-    return '<a class="lesson-entry" data-daily-math="' + id + '" href="' + esc(math.link(id, day)) + '"><strong>' + task.title
+    const url = math.link(id, day);
+    const restart = id === 'quantity' && (done || math.isStarted(run)) ?
+      '<div class="action-row"><a class="text-button" href="' + esc(url + '&restart=1') + '">重新练</a></div>' : '';
+    return '<div><a class="lesson-entry" data-daily-math="' + id + '" href="' + esc(url) + '"><strong>' + task.title
       + '</strong><span class="muted">' + detail[id] + '</span><span>' + status + ' · '
-      + done + ' / ' + total + ' 题' + time + '</span></a>';
+      + done + ' / ' + total + ' 题' + time + '</span></a>' + restart + '</div>';
   }).join('');
   return '<section class="panel" id="daily-math-tasks">' + heading('每日必做', 'calendar')
     + '<div class="lesson-grid">' + cards + '</div></section>';
