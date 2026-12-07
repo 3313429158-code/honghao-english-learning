@@ -31,7 +31,7 @@ function generator(seed) {
   };
 }
 
-function questionsFor(number) {
+function legacyQuestionsFor(number) {
   const rand = generator(195713 + number * 307);
   const items = [];
   for (let i = 0; i < 2; i++) {
@@ -68,7 +68,50 @@ function questionsFor(number) {
   return items;
 }
 
+function reduction(n, d, factor) {
+  const numerator = n * factor;
+  const denominator = d * factor;
+  const multiple = n === 1 ? denominator + ' = ' + numerator + ' × ' + d + '，' : '';
+  return {kind:'观察约分', fraction:[numerator, denominator], expected:[n, d],
+    help:'先看分母是不是分子的整数倍，再用最大公因数一次约到最简。',
+    explanation:multiple + '分子、分母同时除以 ' + factor + '。'};
+}
+
+function questionsFor(number) {
+  const rand = generator(734521 + number * 503);
+  const divisors = [[24, 36, 42, 75], [230, 240, 280, 360], [1250, 1350, 2250, 2450]];
+  const division = divisors.map(choices => {
+    const divisor = choices[rand(0, choices.length - 1)];
+    const expected = rand(21, 49);
+    const dividend = divisor * expected;
+    const scale = divisor % 10 === 0 ? 10 : 100;
+    return {kind:'小数除法', expression:dividend / 100 + ' ÷ ' + divisor / 100, expected,
+      help:'这题能除尽。先把被除数和除数同时扩大相同的倍数，使除数变成整数。',
+      explanation:'被除数和除数同时乘 ' + scale + '，变成 ' + dividend / (100 / scale) + ' ÷ ' + divisor / (100 / scale) + '。'};
+  });
+  const multiplication = [[3, 9], [12, 19], [21, 38]].map(([min, max]) => {
+    const tens = rand(min, max);
+    const cents = rand(1, 6) * 100 + rand(11, 89);
+    return {kind:'整十数乘小数', expression:tens * 10 + ' × ' + cents / 100, expected:tens * cents / 10,
+      help:'先看整十数里有几个十，把小数乘 10，再乘十的个数。',
+      explanation:'把 ' + tens * 10 + ' 拆成 ' + tens + ' × 10，先算 ' + cents / 100 + ' × 10，再乘 ' + tens + '。'};
+  });
+  const multiples = [[17, 3], [16, 4], [23, 3], [24, 5], [27, 4], [32, 3], [35, 4], [45, 5]];
+  const observation = [0, 1].map(index => {
+    const [factor, denominator] = multiples[(number * 2 + index) % multiples.length];
+    return reduction(1, denominator, factor);
+  });
+  const fractions = [[2, 3, 300], [3, 4, 200], [4, 7, 300], [5, 6, 200], [5, 8, 100], [7, 9, 100]];
+  const factors = [[4, 9, 200], [3, 5, 400], [2, 7, 300], [5, 8, 200], [4, 7, 400], [3, 7, 200]];
+  const [a, b, factor] = factors[number % factors.length];
+  return [...division, ...multiplication, ...observation, reduction(...fractions[number % fractions.length]),
+    {kind:'最大公因数', expression:a * factor + ' 和 ' + b * factor, relation:' → ', expected:factor,
+      help:'求这两个数的最大公因数。先看能同时除以哪个整百数，再看除完后还能不能一起约。',
+      explanation:'两数同时除以 ' + factor + ' 后得到 ' + a + ' 和 ' + b + '，它们只有公因数 1。'}];
+}
+
 const bank = questionsFor(dayNumber);
+const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
 function makePlan(answered) {
@@ -84,7 +127,8 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
-  return run.questionIndexes ? run.questionIndexes.map(index => bank[index]) : bank;
+  if (run.bankVersion === daily.mentalBankVersion) return bank;
+  return run.questionIndexes ? run.questionIndexes.map(index => legacyBank[index]) : legacyBank;
 }
 
 function validAnswers(answers) {
@@ -96,12 +140,14 @@ function read() {
   const stored = daily.read('mental', day);
   const total = daily.count('mental', stored);
   const indexes = stored.questionIndexes;
+  const fresh = {...empty(), bankVersion:daily.mentalBankVersion};
+  if (!daily.isStarted(stored) && !stored.answers.length) return fresh;
   const validPlan = Array.isArray(indexes) && indexes.length === total &&
-    new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && bank[index]);
+    new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && legacyBank[index]);
   if (!validAnswers(stored.answers) || stored.answers.length > total ||
       !Number.isInteger(stored.cursor) || stored.cursor < 0 || stored.cursor > stored.answers.length ||
-      (indexes && !validPlan)) return {...empty(), questionIndexes: makePlan(0)};
-  const run = !indexes && total < bank.length
+      (indexes && !validPlan)) return fresh;
+  const run = !stored.bankVersion && !indexes && total < legacyBank.length
     ? {...stored, questionIndexes: makePlan(stored.answers.length)} : stored;
   if (run.cursor === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total - 1};
   return run;
@@ -170,7 +216,7 @@ function render(focus = false) {
   const set = retry?.items ?? itemList(first);
   const question = active.completed || (!retry && daily.isSubmitted('mental', active)) ? null : set[active.cursor];
   target.innerHTML = question ? form(active, set, question) : summary();
-  if (!question) daily.showPerfectReward(target, 'mental', day);
+  if (!question && !retry) daily.showReward(target, 'mental', day);
   if (focus) (target.querySelector('input') ?? target.querySelector('#practice-title')).focus();
 }
 
@@ -180,7 +226,7 @@ function form(active, set, question) {
   const editor = question.fraction
     ? questionText(question) + ' = <span class="frac edit"><span><input name="numerator" aria-label="分子" placeholder="分子" inputmode="none" autocomplete="off" maxlength="5" data-current value="' + esc(n) +
       '"></span><span><input name="denominator" aria-label="分母" placeholder="分母" inputmode="none" autocomplete="off" maxlength="5" value="' + esc(d) + '"></span></span>'
-    : questionText(question) + ' = <input name="value" aria-label="答案" inputmode="none" autocomplete="off" maxlength="12" data-current value="' + esc(answer) + '">' +
+    : questionText(question) + (question.relation ?? ' = ') + '<input name="value" aria-label="答案" inputmode="none" autocomplete="off" maxlength="12" data-current value="' + esc(answer) + '">' +
       (question.unit ? '<span>' + esc(question.unit) + '</span>' : '');
   const final = active.cursor + 1 === set.length;
   const label = final ? (retry ? '提交错题重练' : '提交本轮') : '下一题';
@@ -188,7 +234,8 @@ function form(active, set, question) {
     esc(question.kind) + '</span><span>第 ' + (active.cursor + 1) + ' / ' + set.length +
     ' 题</span>' + (retry ? '' : '<span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>') +
     '</p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
-    '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '约成最简分数。按「/」跳到分母。' : '口算后填写答案。') +
+    '<form id="answer-form" novalidate><p class="help">' + (question.help ?? (question.fraction ? '约成最简分数。' : '口算后填写答案。')) +
+    (question.fraction ? ' 按「/」跳到分母。' : '') +
     '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
     answerPad(Boolean(question.fraction)) + '<div class="action-row">' +
     (active.cursor > 0 ? '<button class="button secondary" type="button" data-action="previous">上一题</button>' : '') +
@@ -208,10 +255,11 @@ function summary() {
     const answer = review.answers[index];
     const correct = question.fraction ? fraction(...question.expected) : esc(question.expected);
     return '<li><strong>原第 ' + question.originalNumber + ' 题 · ' + (answer.correct ? '已订正' : '仍需订正') + '</strong><br>' +
-      questionText(question) + ' = <b>' + correct + (question.unit ? ' ' + esc(question.unit) : '') + '</b>' +
-      '。重练填写：' + esc(answer.text) + '。</li>';
+      questionText(question) + (question.relation ?? ' = ') + '<b>' + correct + (question.unit ? ' ' + esc(question.unit) : '') + '</b>。' +
+      (question.explanation ? ' ' + esc(question.explanation) : '') + ' 重练填写：' + esc(answer.text) + '。</li>';
   }).join('') + '</ul>' : '';
-  return '<h2 id="practice-title" tabindex="-1">' + title + '</h2><p class="score">' + score + detail + '</p><p class="score" data-perfect-reward role="status"></p>' +
+  return '<h2 id="practice-title" tabindex="-1">' + title + '</h2><p class="score">' + score + detail + '</p>' +
+    (done ? '' : '<p class="score" data-math-reward role="status"></p>') +
     (daily.isStarted(first) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(first) + '</strong></p>' : '') +
     '<div class="action-row">' +
     (wrong.length && !done ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +

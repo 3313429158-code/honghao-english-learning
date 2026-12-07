@@ -469,7 +469,7 @@ function dailyMathPanel() {
   try { balance = wallet?.get(); } catch { /* Exercise progress is independent of the wallet. */ }
   const detail = {
     quantity: '九个单元混练，另加一道轮换题',
-    mental: '小数加减乘除、约分、单位换算'
+    mental: '小数乘除、观察约分、最大公因数'
   };
   const cards = Object.entries(math.tasks).map(([id, task]) => {
     const run = math.read(id, day);
@@ -480,9 +480,9 @@ function dailyMathPanel() {
     const status = submitted ? (reviewPending ? '待重练错题' : '已完成') : done === total ? '待提交' :
       math.isStarted(run) ? '继续练习' : '开始练习';
     const time = submitted && math.isStarted(run) ? ' · 用时 ' + math.elapsed(run) : '';
-    const earned = balance?.mathPerfect?.[day]?.[id];
-    if (balance && !earned && submitted) math.awardPerfect(id, day).catch(() => {});
-    const reward = earned ? '全对已领 ' + math.rewardText() : '全对奖励 ' + math.rewardText();
+    const earned = balance && wallet.mathRewardRecord(balance, id, day);
+    if (balance && submitted) math.settleReward(id, day).catch(() => {});
+    const reward = '今日已得 ' + math.rewardText(earned?.points ?? 0, earned?.diamonds ?? 0);
     const url = math.link(id, day);
     const restart = id === 'quantity' && (done || math.isStarted(run)) ?
       '<div class="action-row"><a class="text-button" href="' + esc(url + '&restart=1') + '">重新练</a></div>' : '';
@@ -494,6 +494,7 @@ function dailyMathPanel() {
   const rewards = balance ? '<a class="text-button" href="spirit-garden/">灵兽园 · ' +
     esc(balance.points) + ' 积分 · ' + esc(balance.diamonds) + ' 钻石</a>' : '';
   return '<section class="panel" id="daily-math-tasks">' + heading('每日必做', 'calendar', rewards)
+    + (balance ? '<p class="panel-subtitle">' + math.rewardRule() + '</p>' : '')
     + '<div class="lesson-grid">' + cards + '</div></section>';
 }
 
