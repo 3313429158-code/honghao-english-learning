@@ -170,6 +170,7 @@ function render(focus = false) {
   const set = retry?.items ?? itemList(first);
   const question = active.completed || (!retry && daily.isSubmitted('mental', active)) ? null : set[active.cursor];
   target.innerHTML = question ? form(active, set, question) : summary();
+  if (!question) daily.showPerfectReward(target, 'mental', day);
   if (focus) (target.querySelector('input') ?? target.querySelector('#practice-title')).focus();
 }
 
@@ -210,7 +211,7 @@ function summary() {
       questionText(question) + ' = <b>' + correct + (question.unit ? ' ' + esc(question.unit) : '') + '</b>' +
       '。重练填写：' + esc(answer.text) + '。</li>';
   }).join('') + '</ul>' : '';
-  return '<h2 id="practice-title" tabindex="-1">' + title + '</h2><p class="score">' + score + detail + '</p>' +
+  return '<h2 id="practice-title" tabindex="-1">' + title + '</h2><p class="score">' + score + detail + '</p><p class="score" data-perfect-reward role="status"></p>' +
     (daily.isStarted(first) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(first) + '</strong></p>' : '') +
     '<div class="action-row">' +
     (wrong.length && !done ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +

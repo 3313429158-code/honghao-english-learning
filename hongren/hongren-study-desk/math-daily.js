@@ -84,6 +84,35 @@ const HongrenMathDaily = (() => {
     return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
   }
 
+  async function awardPerfect(task, day) {
+    const wallet = window.HongrenRewards;
+    if (!wallet || day !== dayKey()) return false;
+    if (wallet.hasPerfectMath(task, day)) return true;
+    const run = read(task, day);
+    if (!hasTime(run.submittedAt) || run.answers.length !== tasks[task].count ||
+        run.reviewCount !== 0 ||
+        (task === 'mental' && !run.answers.every(answer => answer?.correct === true))) return false;
+    await wallet.awardPerfectMath(task, day);
+    return wallet.hasPerfectMath(task, day);
+  }
+
+  function rewardText() {
+    const reward = window.HongrenRewards?.perfectMathReward;
+    return reward ? '+' + reward.points + ' 积分、+' + reward.diamonds + ' 钻石' : '';
+  }
+
+  async function showPerfectReward(root, task, day) {
+    const notice = root.querySelector('[data-perfect-reward]');
+    if (!notice) return;
+    try {
+      if (await awardPerfect(task, day)) {
+        notice.textContent = '今日全对奖励已到账：' + rewardText();
+      }
+    } catch {
+      notice.textContent = '暂时无法读取奖励，刷新页面后可重试。';
+    }
+  }
+
   function saveReview(task, day, submitted, review) {
     const current = read(task, day);
     if ((current.restart && current.restart !== submitted.restart) ||
@@ -138,7 +167,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveReview,
+  return {tasks, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveReview, awardPerfect, rewardText, showPerfectReward,
     saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),

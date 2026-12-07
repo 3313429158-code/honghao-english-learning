@@ -5,6 +5,7 @@ window.HongrenRewards = (() => {
   const event = 'hongren-rewards-change';
   const dailyPoints = 20;
   const diamondInterval = 3;
+  const perfectMathReward = Object.freeze({ points: 10, diamonds: 1 });
   const tasks = {
     paper: '提交一组语法题或一大题试卷',
     words: '玩完一轮单词邮局或生词修理铺',
@@ -81,6 +82,21 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
+  function hasPerfectMath(task, day) {
+    return Boolean(get().mathPerfect?.[day]?.[task]);
+  }
+  function awardPerfectMath(task, day) {
+    if (!['mental', 'quantity'].includes(task) || day !== dayKey()) return false;
+    return update((state) => {
+      const ledger = state.mathPerfect ??= {};
+      const earned = ledger[day] ??= {};
+      if (earned[task]) return false;
+      earned[task] = true;
+      state.points += perfectMathReward.points;
+      state.diamonds += perfectMathReward.diamonds;
+      return true;
+    });
+  }
   function checkIn() {
     return update((state) => {
       const day = dayKey();
@@ -147,6 +163,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, hasPerfectMath, awardPerfectMath, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
