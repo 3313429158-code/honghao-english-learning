@@ -68,16 +68,45 @@ function questionsFor(number) {
   return items;
 }
 
-function read() {
-  const stored = daily.read('mental', day);
-  if (stored.answers.length > items.length || !stored.answers.every(a =>
-      typeof a?.text === 'string' && typeof a.correct === 'boolean') ||
-      !Number.isInteger(stored.cursor) || stored.cursor < 0 || stored.cursor > stored.answers.length ||
-      stored.answers.length - stored.cursor > 1) return empty();
-  return stored;
+const bank = questionsFor(dayNumber);
+const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
+
+function makePlan(answered) {
+  // A running 12-question round keeps the questions the student already answered.
+  const selected = new Set(Array.from({length: answered}, (_, i) => i));
+  for (const [a, b] of kinds) if (!selected.has(a) && !selected.has(b)) selected.add(a);
+  const decimalExtras = Array.from({length: 4}, (_, i) => kinds[(dayNumber + i) % 4][1]);
+  for (const index of [...kinds.slice(4).map(pair => pair[1]), ...decimalExtras]) {
+    if (selected.size === daily.tasks.mental.count) break;
+    selected.add(index);
+  }
+  return [...selected].sort((a, b) => a - b);
 }
 
-const items = questionsFor(dayNumber);
+function itemList(run) {
+  return run.questionIndexes ? run.questionIndexes.map(index => bank[index]) : bank;
+}
+
+function validAnswers(answers) {
+  return Array.isArray(answers) && answers.every(answer =>
+    typeof answer?.text === 'string' && typeof answer.correct === 'boolean');
+}
+
+function read() {
+  const stored = daily.read('mental', day);
+  const total = daily.count('mental', stored);
+  const indexes = stored.questionIndexes;
+  const validPlan = Array.isArray(indexes) && indexes.length === total &&
+    new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && bank[index]);
+  if (!validAnswers(stored.answers) || stored.answers.length > total ||
+      !Number.isInteger(stored.cursor) || stored.cursor < 0 || stored.cursor > stored.answers.length ||
+      (indexes && !validPlan)) return {...empty(), questionIndexes: makePlan(0)};
+  const run = !indexes && total < bank.length
+    ? {...stored, questionIndexes: makePlan(stored.answers.length)} : stored;
+  if (run.cursor === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total - 1};
+  return run;
+}
+
 let first = read();
 let retry = null;
 const esc = value => String(value).replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
@@ -86,66 +115,93 @@ function normalize(value) {
   return value.normalize('NFKC').trim().replace('。','.');
 }
 
+function wrongItems() {
+  return itemList(first).flatMap((question, index) =>
+    first.answers[index]?.correct === false ? [{...question, originalNumber: index + 1}] : []);
+}
+
+function restoreReview() {
+  const review = first.review;
+  const items = review && daily.isSubmitted('mental', first) ? wrongItems() : [];
+  retry = items.length && validAnswers(review.answers) && review.answers.length <= items.length &&
+    Number.isInteger(review.cursor) && review.cursor >= 0 && review.cursor < items.length &&
+    review.cursor <= review.answers.length && (!review.completed || review.answers.length === items.length)
+    ? {items, run: review} : null;
+}
+
 function save() {
-  if (!retry) first = daily.save('mental', day, first);
+  if (retry) {
+    first = daily.saveReview('mental', day, first, retry.run);
+    restoreReview();
+  } else first = daily.save('mental', day, first);
 }
 
 function fraction(n, d) {
   return '<span class="frac" aria-label="' + d + '分之' + n + '"><span>' + n + '</span><span>' + d + '</span></span>';
 }
 
+function questionText(question) {
+  return question.fraction ? fraction(...question.fraction) : esc(question.expression);
+}
+
 function render(focus = false) {
   if (!daily.isStarted(first) && !daily.isSubmitted('mental', first)) {
-    target.innerHTML = '<h2 id="practice-title" tabindex="-1">今日口算</h2><p class="score">共 12 题。点「开始」计时，提交本轮后停止。</p>' +
+    target.innerHTML = '<h2 id="practice-title" tabindex="-1">今日口算</h2><p class="score">共 ' +
+      itemList(first).length + ' 题。点「开始」计时，做完后统一提交。</p>' +
       '<div class="action-row"><button class="button primary" type="button" data-action="start">开始口算</button></div>';
     if (focus) target.querySelector('[data-action="start"]').focus();
     return;
   }
   const active = retry?.run ?? first;
-  const set = retry?.items ?? items;
-  const submitted = !retry && daily.isSubmitted('mental', active);
-  const question = submitted ? null : set[active.cursor];
-  target.innerHTML = question ? form(active, set, question) : summary(active, set);
-  if (focus) (target.querySelector('input:not([disabled])') ?? target.querySelector('[data-action="next"],[data-action="submit"]') ??
-    target.querySelector('#practice-title')).focus();
+  const set = retry?.items ?? itemList(first);
+  const question = active.completed || (!retry && daily.isSubmitted('mental', active)) ? null : set[active.cursor];
+  target.innerHTML = question ? form(active, set, question) : summary();
+  if (focus) (target.querySelector('input') ?? target.querySelector('#practice-title')).focus();
 }
 
 function form(active, set, question) {
-  const mark = active.answers[active.cursor];
+  const answer = active.answers[active.cursor]?.text ?? '';
+  const [n = '', d = ''] = answer.split('/');
   const editor = question.fraction
-    ? fraction(...question.fraction) + ' = <span class="frac edit"><span><input name="numerator" aria-label="分子" inputmode="numeric" autocomplete="off" maxlength="5"></span>' +
-      '<span><input name="denominator" aria-label="分母" inputmode="numeric" autocomplete="off" maxlength="5"></span></span>'
-    : esc(question.expression) + ' = <input name="value" aria-label="答案" inputmode="decimal" autocomplete="off" maxlength="12">' +
+    ? questionText(question) + ' = <span class="frac edit"><span><input name="numerator" aria-label="分子" inputmode="numeric" autocomplete="off" maxlength="5" value="' + esc(n) +
+      '"></span><span><input name="denominator" aria-label="分母" inputmode="numeric" autocomplete="off" maxlength="5" value="' + esc(d) + '"></span></span>'
+    : questionText(question) + ' = <input name="value" aria-label="答案" inputmode="decimal" autocomplete="off" maxlength="12" value="' + esc(answer) + '">' +
       (question.unit ? '<span>' + esc(question.unit) + '</span>' : '');
-  const solved = question.fraction ? fraction(...question.fraction) + ' = ' + fraction(...question.expected) :
-    esc(question.expression) + ' = ' + esc(question.expected) + (question.unit ? ' ' + esc(question.unit) : '');
   const final = active.cursor + 1 === set.length;
+  const label = final ? (retry ? '提交错题重练' : '提交本轮') : '下一题';
   return '<h2 id="practice-title" tabindex="-1">' + (retry ? '口算错题重练' : '今日口算') + '</h2><p class="progress"><span>' +
     esc(question.kind) + '</span><span>第 ' + (active.cursor + 1) + ' / ' + set.length +
     ' 题</span>' + (retry ? '' : '<span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>') +
     '</p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
-    (mark ? '<p class="exercise">' + solved + '</p><p id="feedback" role="status" class="message' + (mark.correct ? '' : ' wrong') + '">' +
-      (mark.correct ? '算对了。' : '你答的是 ' + esc(mark.text) + '。上面是正确结果。') +
-      '</p><div class="action-row"><button class="button primary" type="button" data-action="' + (!retry && final ? 'submit' : 'next') + '">' +
-      (final ? retry ? '看本轮结果' : '提交本轮' : '下一题') + '</button></div>' :
-      '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '把分数约成最简分数。' : '口算后填写答案。') +
-      '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
-      '<div class="action-row"><button class="button primary" type="submit">' + (retry ? '提交答案' : '确认本题') + '</button></div></form>');
+    '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '把分数约成最简分数。' : '口算后填写答案。') +
+    '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
+    '<div class="action-row">' +
+    (active.cursor > 0 ? '<button class="button secondary" type="button" data-action="previous">上一题</button>' : '') +
+    '<button class="button primary" type="submit">' + label + '</button></div></form>';
 }
 
-function summary(active, set) {
-  const wrong = set.filter((_, i) => !active.answers[i].correct);
-  return '<h2 id="practice-title" tabindex="-1">' + (retry ? '口算错题重练完成' : '今日口算已完成') +
-    '</h2><p class="score">本轮答对 <b>' + (set.length - wrong.length) + ' / ' + set.length + '</b> 题。</p>' +
-    (!retry && daily.isStarted(active) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(active) + '</strong></p>' : '') +
-    (wrong.length ? '<ul class="wrong-list">' + set.map((q, i) => active.answers[i].correct ? '' :
-      '<li>' + (q.fraction ? fraction(...q.fraction) : esc(q.expression)) + '。你答的是 ' + esc(active.answers[i].text) +
-      '，正确答案 ' + (q.fraction ? fraction(...q.expected) : esc(q.expected) + (q.unit ? ' ' + esc(q.unit) : '')) + '。</li>').join('') +
-      '</ul>' : '') +
+function summary() {
+  const wrong = wrongItems();
+  const review = retry?.run;
+  const done = Boolean(review?.completed);
+  const title = done ? '口算错题重练完成' : '本轮已提交';
+  const total = itemList(first).length;
+  const score = '首轮答对 <b>' + (total - wrong.length) + ' / ' + total + '</b> 题。';
+  const detail = done ? ' 已订正 <b>' + review.answers.filter(answer => answer.correct).length + ' / ' + wrong.length + '</b> 题。' :
+    wrong.length ? ' 有 <b>' + wrong.length + '</b> 道错题，集中重练一遍。' : ' 全部答对。';
+  const reviewList = done ? '<ul class="wrong-list">' + wrong.map((question, index) => {
+    const answer = review.answers[index];
+    const correct = question.fraction ? fraction(...question.expected) : esc(question.expected);
+    return '<li><strong>原第 ' + question.originalNumber + ' 题 · ' + (answer.correct ? '已订正' : '仍需订正') + '</strong><br>' +
+      questionText(question) + ' = <b>' + correct + (question.unit ? ' ' + esc(question.unit) : '') + '</b>' +
+      '。重练填写：' + esc(answer.text) + '。</li>';
+  }).join('') + '</ul>' : '';
+  return '<h2 id="practice-title" tabindex="-1">' + title + '</h2><p class="score">' + score + detail + '</p>' +
+    (daily.isStarted(first) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(first) + '</strong></p>' : '') +
     '<div class="action-row">' +
-    (wrong.length ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +
-    (retry ? '<button class="button secondary" type="button" data-action="first">查看首轮</button>' : '') +
-    '<a class="button secondary" href="../quantity-relations/?mode=daily">去做今日数量关系题</a><a class="button secondary" href="../#home">回工作台首页</a></div>';
+    (wrong.length && !done ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +
+    '<a class="button secondary" href="../quantity-relations/?mode=daily">去做今日数量关系题</a><a class="button secondary" href="../#home">回工作台首页</a></div>' +
+    reviewList;
 }
 
 function response(form, question) {
@@ -164,8 +220,8 @@ target.addEventListener('submit', event => {
   if (event.target.id !== 'answer-form') return;
   event.preventDefault();
   const active = retry?.run ?? first;
-  if (active.answers.length !== active.cursor) return;
-  const question = (retry?.items ?? items)[active.cursor];
+  const set = retry?.items ?? itemList(first);
+  const question = set[active.cursor];
   const answer = response(event.target, question);
   if (!answer) {
     const error = target.querySelector('#error');
@@ -173,32 +229,44 @@ target.addEventListener('submit', event => {
     error.hidden = false;
     return;
   }
-  active.answers.push(answer);
+  active.answers[active.cursor] = answer;
+  if (active.cursor + 1 < set.length) active.cursor++;
+  else if (retry) active.completed = true;
+  else first = daily.submit('mental', day, {...first, reviewCount: wrongItems().length});
   save();
   render(true);
 });
 
 target.addEventListener('click', event => {
-  const action = event.target.closest('[data-action]')?.dataset.action;
+  const button = event.target.closest('[data-action]');
+  const action = button?.dataset.action;
   if (!action) return;
-  const active = retry?.run ?? first;
-  const set = retry?.items ?? items;
   if (action === 'start') {
     first = daily.begin('mental', day, first);
     daily.pinDay(day);
   }
-  if (action === 'submit') first = daily.submit('mental', day, first);
-  if (action === 'next') active.cursor++;
-  if (action === 'retry') retry = {items:set.filter((_, i) => !active.answers[i].correct), run:empty()};
-  if (action === 'first') retry = null;
+  if (action === 'previous') {
+    const active = retry?.run ?? first;
+    const set = retry?.items ?? itemList(first);
+    const answer = response(button.form, set[active.cursor]);
+    if (answer) active.answers[active.cursor] = answer;
+    active.cursor--;
+  }
+  if (action === 'retry') retry = {items:wrongItems(), run:empty()};
   save();
   render(true);
 });
-if (daily.isStarted(first)) daily.pinDay(day);
+
+if (daily.isStarted(first)) {
+  daily.pinDay(day);
+  if (!daily.isSubmitted('mental', first)) save();
+}
+restoreReview();
 daily.timer(target, () => first);
 window.addEventListener('storage', event => {
-  if (daily.matches(event.key, 'mental', day) && !retry) {
+  if (daily.matches(event.key, 'mental', day)) {
     first = read();
+    restoreReview();
     render();
   }
 });
