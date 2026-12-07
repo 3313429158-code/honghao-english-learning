@@ -16,6 +16,7 @@ const classroom = 'https://yuan17377374946-cpu.github.io/honghao-english-learnin
 const lessons = {
   quantityRelations: {subject: 'math', title: '数量关系闯关 · 读题选算式', detail: '北师大版六上全册，96 题可分章练习', url: 'quantity-relations/'},
   mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、分数约分、单位换算，每天 12 题', url: 'mental-math/'},
+  percentPapers: {subject: 'math', title: '百分数单元测验 · A、B 卷', detail: '荣德基《好卷》第七单元原题，在线作答、交卷核对', url: 'percent-papers/'},
   conversion: {subject: 'math', title: '百格转换站', detail: '百分数、分数和小数互化', url: classroom + 'percent-detective/percent-fraction.html'},
   balance: {subject: 'math', title: '线段天平', detail: '找单位「1」，借助线段图列式', url: classroom + 'percent-detective/line-balance.html'},
   detective: {subject: 'math', title: '百分数侦探社', detail: '判断单位「1」，练百分数应用题', url: 'lessons/percent-detective.html'},
