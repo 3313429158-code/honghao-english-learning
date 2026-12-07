@@ -3,140 +3,46 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#153755">
-  <title>数量关系闯关｜读题选算式</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #153755;
-      --muted: #405a70;
-      --paper: #f5f9fb;
-      --line: #c2d1de;
-      --blue: #164f80;
-      --yellow: #ffe395;
-      --green: #215c48;
-      --rust: #913b29;
-      font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", system-ui, sans-serif;
-    }
-    * { box-sizing: border-box }
-    body { margin: 0; color: var(--ink); background-color: var(--paper);
-      background-image: linear-gradient(#e4edf3 1px, transparent 1px), linear-gradient(90deg, #e4edf3 1px, transparent 1px);
-      background-size: 24px 24px; }
-    button, a { font: inherit }
-    button { color: inherit; cursor: pointer }
-    button:disabled { cursor: default }
-    :focus-visible { outline: 3px solid #ac6500; outline-offset: 3px }
-    [hidden] { display: none !important }
-    .top { background: var(--ink); color: #fff }
-    .top-inner, .layout { max-width: 1180px; margin-inline: auto }
-    .top-inner { padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem }
-    .top a { color: #fff; text-underline-offset: .22em; white-space: nowrap }
-    .layout { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 1.5rem; padding: 1.8rem 1.5rem }
-    h1, h2, h3, p { margin: 0 }
-    .sidebar { align-self: start; padding: 1.1rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px }
-    .sidebar h2 { font-size: 1rem; margin-bottom: .7rem }
-    .levels { display: grid; gap: .45rem; padding: 0; margin: 0; list-style: none }
-    .level { text-align: left; display: grid; width: 100%; grid-template-columns: 2rem 1fr; gap: .65rem; align-items: center;
-      background: #fff; border: 1px solid var(--line); padding: .55rem; border-radius: 8px; min-height: 54px; }
-    .level:hover, .level[aria-current="true"] { border-color: var(--blue); background: #e9f3fb }
-    .level[aria-current="true"] { box-shadow: inset 3px 0 var(--blue) }
-    .number { background: #e9f1f7; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 5px; font-weight: 750 }
-    .level[aria-current="true"] .number { background: var(--yellow) }
-    .level small { display: block; color: var(--muted); margin-top: .15rem }
-    .card { background: #fff; padding: clamp(1.1rem, 4vw, 2.4rem); border: 1px solid var(--line);
-      border-top: 5px solid var(--blue); border-radius: 12px; }
-    .card-head { display: flex; justify-content: space-between; align-items: baseline; gap: .6rem 1rem; flex-wrap: wrap; margin-bottom: .75rem }
-    h1 { font-size: clamp(1.35rem, 3vw, 2rem); line-height: 1.25 }
-    .progress { color: var(--muted); font-size: .94rem; font-weight: 700 }
-    .elapsed { display: inline-block; margin-left: .6rem; color: var(--blue); font-variant-numeric: tabular-nums; }
-    .result-time { margin: .5rem 0 0; }
-    .track { display: flex; gap: .3rem; margin-bottom: 1.5rem }
-    .track span { flex: 1; height: .35rem; border-radius: 10px; background: #e2ebf2 }
-    .track .done { background: var(--green) }
-    .track .miss { background: var(--rust) }
-    .track .current { background: #b97b11 }
-    .prompt { font-size: clamp(1.12rem, 3vw, 1.48rem); line-height: 1.65; font-weight: 700; max-width: 35em; margin-bottom: .55rem }
-    .direction { color: var(--muted); font-size: .96rem; margin-bottom: .95rem }
-    .choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .7rem }
-    .choice { min-height: 64px; padding: .55rem .8rem; text-align: left; display: flex; align-items: center; gap: .65rem;
-      background: #f7fafc; border: 2px solid #d9e5ee; border-radius: 8px; }
-    .choice:enabled:hover { background: #eaf3fb; border-color: var(--blue) }
-    .choice .letter { flex: 0 0 1.65rem; height: 1.65rem; display: grid; place-items: center; background: #e2edf5; border-radius: 4px; font-weight: 750 }
-    .formula { font-size: clamp(1rem, 2.5vw, 1.28rem); font-weight: 700; font-variant-numeric: lining-nums tabular-nums; line-height: 1.5 }
-    .frac { display: inline-grid; grid-template-rows: auto auto; vertical-align: middle; text-align: center;
-      line-height: 1.05; font-size: .82em; min-width: 1.05em; padding: .05em .08em; white-space: nowrap; }
-    .frac span:first-child { border-bottom: 1px solid currentColor; padding-bottom: .08em }
-    .frac span:last-child { padding-top: .08em }
-    .choice.correct { background: #e8f5ee; border-color: var(--green) }
-    .choice.incorrect { background: #fcefe9; border-color: var(--rust) }
-    .choice.correct .letter { background: var(--green); color: white }
-    .choice.incorrect .letter { background: var(--rust); color: white }
-    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-top: 1rem }
-    .primary, .secondary { padding: .65rem .95rem; min-height: 44px; border: 1px solid var(--blue); border-radius: 7px; font-weight: 700 }
-    .primary { background: var(--blue); color: white }
-    .primary:hover { background: var(--ink) }
-    .secondary { background: #fff }
-    .secondary:hover { background: #eaf3fb }
-    .hint, .feedback { padding: .85rem 1rem; margin-top: .85rem; border-left: 4px solid; border-radius: 4px; line-height: 1.65 }
-    .hint { background: #fff6d9; border-color: #b97b11 }
-    .feedback { background: #eaf4fb; border-color: var(--blue) }
-    .feedback strong, .feedback p { display: block }
-    .feedback .relation { font-weight: 750; margin-block: .25rem }
-    .result-text { line-height: 1.75; margin-top: .65rem }
-    .review-list { padding: 0; list-style: none; margin: 1rem 0 0; display: grid; gap: .65rem }
-    .review-list details { border: 1px solid var(--line); background: var(--paper); padding: .75rem .9rem; border-radius: 7px; line-height: 1.65 }
-    .review-list summary { cursor: pointer; font-weight: 650 }
-    .review-list p { margin-top: .35rem }
-    @media (max-width: 760px) {
-      .layout { grid-template-columns: 1fr; padding: .8rem; gap: .8rem }
-      .top-inner { padding: .85rem; }
-      .sidebar { padding: .7rem; }
-      .levels { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-      .level { grid-template-columns: 1fr; justify-items: center; padding: .35rem; min-height: 44px; }
-      .number { width: 1.55rem; height: 1.55rem; }
-      .level .number + span { display: none; }
-    }
-    @media (max-width: 360px) {
-      .choices { grid-template-columns: 1fr }
-      .choice { min-height: 50px }
-      .top-inner { font-size: .91rem }
-    }
-
-    .modes { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .6rem; }
-    .modes a, .actions a { color: var(--blue); text-underline-offset: .2em; }
-    .modes a[aria-current] { color: var(--ink); font-weight: 750; text-decoration: none; }
-    .figure { max-width: min(280px,100%); margin: .3rem auto .9rem; padding: .25rem 1rem;
-      border: 1px solid var(--line); background: #fff; border-radius: 6px; }
-    .figure svg { display: block; width: 100%; max-height: 145px; font-size: 9px; }
-    .level strong { font-size: .94rem; }
-    .feedback:focus { outline: none; }
-    .choice .formula { overflow-wrap: anywhere; }
-    .modes { margin-bottom: .6rem; }
-    .chapter-select { display: none; }
-    @media (max-width: 760px) {
-      .chapter-select { display: grid; gap: .2rem; max-width: 100%; }
-      .chapter-select select { font: inherit; padding: .35rem; min-height: 42px; width: 100%; }
-      .levels { display: none; }
-    }
-  </style>
+  <meta name="theme-color" content="#204438">
+  <title>数量关系闯关｜宏仁的学习工作台</title>
+  <link rel="stylesheet" href="../desk.css?v=textbooks1">
+  <link rel="stylesheet" href="quiz.css?v=workbench1">
 </head>
 <body>
-  <header class="top">
-    <div class="top-inner">
-      <strong>六上数学 · 数量关系闯关</strong>
-      <a id="back" href="../#math">返回数学工作台</a>
-    </div>
-  </header>
-  <div class="layout">
-    <nav class="sidebar" aria-label="关卡">
-      <h2 id="level-title">按章练习</h2>
-      <ol id="levels" class="levels"></ol>
+  <a class="skip" href="#main">跳到主要内容</a>
+  <aside class="sidebar" aria-label="工作台导航">
+    <a class="brand" href="../#home">
+      <span class="brand-mark" data-icon="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 7v14M12 7C9 4 6 4 3 5v13c3-1 6-1 9 3 3-4 6-4 9-3V5c-3-1-6-1-9 2Z"/></svg></span>
+      <span><strong>宏仁的学习工作台</strong><small>六年级上册 · 语数英</small></span>
+    </a>
+    <nav aria-label="工作台">
+      <div class="nav-group">
+        <p class="nav-label">工作台</p>
+        <a href="../#home"><span data-icon="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m3 10 9-7 9 7M5 9v11h14V9M10 20v-6h4v6"/></svg></span>学习首页</a>
+        <a href="../#math"><span class="letter-icon" aria-hidden="true">π</span>数学</a>
+        <a id="nav-quiz" href="?mode=daily" aria-current="page"><span data-icon="calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18m-13 5h2m4 0h2"/></svg></span>数量关系闯关</a>
+      </div>
     </nav>
-    <main id="game" class="card" aria-labelledby="game-title"></main>
-  </div>
-  <noscript>请启用 JavaScript 后打开练习。</noscript>
+  </aside>
+  <main id="main" tabindex="-1">
+    <div class="workspace quiz-workspace">
+      <header class="page-header">
+        <div><h1>数量关系闯关</h1><p>六年级上册数学</p></div>
+      </header>
+      <nav class="panel quiz-controls" aria-label="练习方式">
+        <div class="tabs">
+          <a class="tab" id="mode-daily" href="?mode=daily">今日练习</a>
+          <a class="tab" id="mode-chapters" href="./">全册 96 题</a>
+        </div>
+        <label class="chapter-select" hidden>选择关卡<select id="chapter-select"></select></label>
+        <a class="button secondary" id="mode-restart" href="?mode=daily&amp;restart=1" hidden>重新练</a>
+      </nav>
+      <section id="game" class="panel quiz-card" aria-labelledby="game-title"></section>
+      <noscript>请启用 JavaScript 后打开练习。</noscript>
+    </div>
+  </main>
   <script src="../math-daily.js?v=quantity-restart1" defer></script>
   <script src="bank.js?v=full96" defer></script>
-  <script src="quiz.js?v=quantity-restart1" defer></script>
+  <script src="quiz.js?v=workbench1" defer></script>
 </body>
 </html>
