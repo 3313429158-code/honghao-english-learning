@@ -1,0 +1,172 @@
+.oral-workspace {
+  max-width: 1160px;
+}
+
+.oral-card {
+  padding: clamp(18px, 3.7vw, 38px);
+}
+
+.oral-card > h2 {
+  font-size: clamp(1.24rem, 2.2vw, 1.7rem);
+  line-height: 1.32;
+  letter-spacing: -.018em;
+}
+
+.progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 12px;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+.progress > :first-child {
+  margin-right: auto;
+}
+
+.elapsed {
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+
+.progress .elapsed {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--leaf);
+  white-space: nowrap;
+}
+
+.oral-card progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+  margin: 10px 0 20px;
+  accent-color: var(--green);
+}
+
+.oral-card progress::-webkit-progress-bar {
+  border-radius: 9px;
+  background: var(--line);
+}
+
+.oral-card progress::-webkit-progress-value {
+  border-radius: 9px;
+  background: var(--green);
+}
+
+.exercise {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding-block: 15px;
+  color: var(--ink);
+  font-size: clamp(1.28rem, 4vw, 2rem);
+  font-weight: 750;
+  font-variant-numeric: lining-nums tabular-nums;
+  line-height: 1.32;
+}
+
+.exercise input {
+  width: clamp(4.25rem, 22vw, 8rem);
+  min-height: 48px;
+  padding: 5px 10px;
+  border: 1px solid #a5bfa3;
+  border-radius: 8px;
+  background: #f7f9f3;
+  color: inherit;
+  font: inherit;
+}
+
+.frac {
+  display: inline-grid;
+  grid-template-rows: 1fr 1fr;
+  min-width: 1.4em;
+  vertical-align: middle;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.frac > :first-child {
+  padding-bottom: .09em;
+  border-bottom: 1px solid;
+}
+
+.frac > :last-child {
+  padding-top: .09em;
+}
+
+.frac.edit {
+  gap: 3px;
+  min-width: 0;
+}
+
+.frac.edit > :first-child {
+  padding-bottom: 4px;
+  border-bottom: 2px solid;
+}
+
+.frac.edit input {
+  display: block;
+  width: 4.4rem;
+  font-size: 1.3rem;
+  text-align: center;
+}
+
+.help,
+.score {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.score {
+  margin-top: 9px;
+}
+
+.score strong,
+.score b {
+  color: var(--forest);
+}
+
+.message {
+  margin-top: 8px;
+  padding: 12px 15px;
+  border-left: 4px solid var(--green);
+  border-radius: 8px;
+  background: #edf4e7;
+  line-height: 1.65;
+}
+
+.message.wrong {
+  border-left-color: var(--gold);
+  background: #faf3e2;
+}
+
+.oral-card .error {
+  margin-top: 5px;
+  font-weight: 650;
+}
+
+.wrong-list {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  margin: 15px 0 0;
+  list-style: none;
+}
+
+.wrong-list li {
+  padding: 10px 13px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f7f9f3;
+}
+
+@media (max-width: 615px) {
+  .oral-card {
+    padding: 17px;
+  }
+}

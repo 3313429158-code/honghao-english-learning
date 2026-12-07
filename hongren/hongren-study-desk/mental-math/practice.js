@@ -96,8 +96,8 @@ function fraction(n, d) {
 
 function render(focus = false) {
   if (!daily.isStarted(first) && !daily.isSubmitted('mental', first)) {
-    target.innerHTML = '<h1 tabindex="-1">今日口算</h1><p class="score">共 12 题。点「开始」计时，提交本轮后停止。</p>' +
-      '<div class="actions"><button type="button" data-action="start">开始口算</button></div>';
+    target.innerHTML = '<h2 id="practice-title" tabindex="-1">今日口算</h2><p class="score">共 12 题。点「开始」计时，提交本轮后停止。</p>' +
+      '<div class="action-row"><button class="button primary" type="button" data-action="start">开始口算</button></div>';
     if (focus) target.querySelector('[data-action="start"]').focus();
     return;
   }
@@ -107,7 +107,7 @@ function render(focus = false) {
   const question = submitted ? null : set[active.cursor];
   target.innerHTML = question ? form(active, set, question) : summary(active, set);
   if (focus) (target.querySelector('input:not([disabled])') ?? target.querySelector('[data-action="next"],[data-action="submit"]') ??
-    target.querySelector('h1')).focus();
+    target.querySelector('#practice-title')).focus();
 }
 
 function form(active, set, question) {
@@ -120,32 +120,32 @@ function form(active, set, question) {
   const solved = question.fraction ? fraction(...question.fraction) + ' = ' + fraction(...question.expected) :
     esc(question.expression) + ' = ' + esc(question.expected) + (question.unit ? ' ' + esc(question.unit) : '');
   const final = active.cursor + 1 === set.length;
-  return '<h1 tabindex="-1">' + (retry ? '口算错题重练' : '今日口算') + '</h1><p class="progress"><span>' +
+  return '<h2 id="practice-title" tabindex="-1">' + (retry ? '口算错题重练' : '今日口算') + '</h2><p class="progress"><span>' +
     esc(question.kind) + '</span><span>第 ' + (active.cursor + 1) + ' / ' + set.length +
     ' 题</span>' + (retry ? '' : '<span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>') +
     '</p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
     (mark ? '<p class="exercise">' + solved + '</p><p id="feedback" role="status" class="message' + (mark.correct ? '' : ' wrong') + '">' +
       (mark.correct ? '算对了。' : '你答的是 ' + esc(mark.text) + '。上面是正确结果。') +
-      '</p><div class="actions"><button type="button" data-action="' + (!retry && final ? 'submit' : 'next') + '">' +
+      '</p><div class="action-row"><button class="button primary" type="button" data-action="' + (!retry && final ? 'submit' : 'next') + '">' +
       (final ? retry ? '看本轮结果' : '提交本轮' : '下一题') + '</button></div>' :
       '<form id="answer-form" novalidate><p class="help">' + (question.fraction ? '把分数约成最简分数。' : '口算后填写答案。') +
       '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
-      '<div class="actions"><button type="submit">' + (retry ? '提交答案' : '确认本题') + '</button></div></form>');
+      '<div class="action-row"><button class="button primary" type="submit">' + (retry ? '提交答案' : '确认本题') + '</button></div></form>');
 }
 
 function summary(active, set) {
   const wrong = set.filter((_, i) => !active.answers[i].correct);
-  return '<h1 tabindex="-1">' + (retry ? '口算错题重练完成' : '今日口算已完成') +
-    '</h1><p class="score">本轮答对 <b>' + (set.length - wrong.length) + ' / ' + set.length + '</b> 题。</p>' +
+  return '<h2 id="practice-title" tabindex="-1">' + (retry ? '口算错题重练完成' : '今日口算已完成') +
+    '</h2><p class="score">本轮答对 <b>' + (set.length - wrong.length) + ' / ' + set.length + '</b> 题。</p>' +
     (!retry && daily.isStarted(active) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(active) + '</strong></p>' : '') +
     (wrong.length ? '<ul class="wrong-list">' + set.map((q, i) => active.answers[i].correct ? '' :
       '<li>' + (q.fraction ? fraction(...q.fraction) : esc(q.expression)) + '。你答的是 ' + esc(active.answers[i].text) +
       '，正确答案 ' + (q.fraction ? fraction(...q.expected) : esc(q.expected) + (q.unit ? ' ' + esc(q.unit) : '')) + '。</li>').join('') +
       '</ul>' : '') +
-    '<div class="actions">' +
-    (wrong.length ? '<button type="button" data-action="retry">重练错题</button>' : '') +
-    (retry ? '<button type="button" class="secondary" data-action="first">查看首轮</button>' : '') +
-    '<a href="../quantity-relations/?mode=daily">去做今日数量关系题</a><a href="../#home">回工作台首页</a></div>';
+    '<div class="action-row">' +
+    (wrong.length ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +
+    (retry ? '<button class="button secondary" type="button" data-action="first">查看首轮</button>' : '') +
+    '<a class="button secondary" href="../quantity-relations/?mode=daily">去做今日数量关系题</a><a class="button secondary" href="../#home">回工作台首页</a></div>';
 }
 
 function response(form, question) {
