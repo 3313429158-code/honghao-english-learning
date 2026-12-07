@@ -6,6 +6,11 @@ const today = params.get('mode') === 'daily';
 const day = today ? daily.exerciseDay('quantity') : daily.dayKey();
 const letters = 'ABCD';
 const questions = quantityBank.flatMap(unit => unit.questions);
+const nineUnits = quantityBank.filter(unit => /^[1-9]$/.test(unit.id));
+const extraUnits = quantityBank.filter(unit => !nineUnits.includes(unit));
+const extraRounds = Math.max(...extraUnits.map(unit => unit.questions.length));
+const extras = Array.from({length: extraRounds}, (_, index) =>
+  extraUnits.flatMap(unit => unit.questions.slice(index, index + 1))).flat();
 const game = document.querySelector('#game');
 const sidebar = document.querySelector('.sidebar');
 const levels = document.querySelector('#levels');
@@ -27,10 +32,24 @@ function formatted(value) {
     '"><span>' + num + '</span><span>' + den + '</span></span>');
 }
 
-function itemsFor(index) {
+function mixedItems(dayNumber) {
+  const items = nineUnits.map(unit => unit.questions[dayNumber % unit.questions.length]);
+  items.push(extras[dayNumber % extras.length]);
+  let seed = dayNumber + 1;
+  for (let i = items.length - 1; i > 0; i--) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    const j = (seed >>> 12) % (i + 1);
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+
+function itemsFor(index, run = savedRound ?? empty()) {
   if (!today) return quantityBank[index].questions;
-  const offset = daily.dayNumber(day) * daily.tasks.quantity.count;
-  return Array.from({length: daily.tasks.quantity.count}, (_, i) => questions[(offset + i) % questions.length]);
+  const dayNumber = daily.dayNumber(day);
+  if (daily.count('quantity', run) === daily.tasks.quantity.count) return mixedItems(dayNumber);
+  // Older attempts used five consecutive questions. Keep the mapping for answers already in progress.
+  return Array.from({length: 5}, (_, i) => questions[(dayNumber * 5 + i) % questions.length]);
 }
 
 function loadRound(index) {
@@ -39,7 +58,7 @@ function loadRound(index) {
     try { value = JSON.parse(localStorage.getItem(chapterKey + quantityBank[index].id)); }
     catch { value = null; }
   }
-  const length = itemsFor(index).length;
+  const length = itemsFor(index, value ?? empty()).length;
   if (!value || !Array.isArray(value.answers) || value.answers.length > length ||
       !value.answers.every(choice => Number.isInteger(choice) && choice >= 0 && choice <= 3) ||
       !Number.isInteger(value.cursor) || value.cursor < 0 || value.cursor > value.answers.length ||
@@ -61,7 +80,8 @@ function nav() {
     quantityBank.map((unit, index) => '<option value="' + index + '"' +
       (index === chapter ? ' selected' : '') + '>' + esc(unit.title) + '</option>').join('') +
     '</select></label>';
-  const controls = '<div class="modes"><a href="?mode=daily"' + (today ? ' aria-current="page"' : '') + '>今日 5 题</a>' +
+  const total = daily.count('quantity', today ? savedRound : daily.read('quantity'));
+  const controls = '<div class="modes"><a href="?mode=daily"' + (today ? ' aria-current="page"' : '') + '>今日 ' + total + ' 题</a>' +
     '<a href="./"' + (!today ? ' aria-current="page"' : '') + '>全册 96 题</a></div>';
   sidebar.querySelector('.chapter-select')?.remove();
   sidebar.querySelector('.modes')?.remove();
@@ -85,8 +105,10 @@ function nav() {
 function render(focus = false) {
   nav();
   if (today && !daily.isStarted(savedRound) && !daily.isSubmitted('quantity', savedRound)) {
+    const total = daily.count('quantity', savedRound);
+    const detail = total === daily.tasks.quantity.count ? '九个单元混合练习，另有 1 道轮换题。' : '';
     game.innerHTML = '<h1 id="game-title" tabindex="-1">今日数量关系闯关</h1>' +
-      '<p class="result-text">共 5 题。点「开始」计时，提交本轮后停止。</p>' +
+      '<p class="result-text">共 ' + total + ' 题。' + detail + '点「开始」计时，提交本轮后停止。</p>' +
       '<div class="actions"><button class="primary" type="button" data-action="start">开始闯关</button></div>';
     if (focus) game.querySelector('[data-action="start"]').focus();
     return;
