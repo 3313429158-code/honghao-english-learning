@@ -133,6 +133,7 @@ function render(focus = false) {
   const submitted = today && !retryRound && daily.isSubmitted('quantity', active);
   const question = submitted || (today && active.completed) ? null : items[active.cursor];
   game.innerHTML = question ? exercise(active, items, question) : today ? dailyResult() : result(active, items);
+  if (today && !question) daily.showPerfectReward(game, 'quantity', day);
   if (focus) game.querySelector('#game-title').focus();
 }
 
@@ -203,7 +204,7 @@ function dailyResult() {
       '<p>正确答案 <b>' + formatted(q.choices[q.correct]) + '</b></p><p>' +
       formatted(q.explanation) + '</p></details></li>';
   }).join('') + '</ul>' : '';
-  return '<h2 id="game-title" tabindex="-1">' + title + '</h2><p class="result-text">' + score + detail + '</p>' +
+  return '<h2 id="game-title" tabindex="-1">' + title + '</h2><p class="result-text">' + score + detail + '</p><p class="result-text" data-perfect-reward role="status"></p>' +
     (daily.isStarted(savedRound) ? '<p class="elapsed result-time">本轮用时 <strong>' +
       daily.elapsed(savedRound) + '</strong></p>' : '') +
     '<div class="action-row">' +
