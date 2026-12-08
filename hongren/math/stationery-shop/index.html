@@ -20,6 +20,8 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
 .reset{background:transparent;color:var(--ink);border:1px solid #b9c4af;border-radius:99px;padding:7px 14px}
 h1,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif}
 h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.16;letter-spacing:.025em;margin:0}
+.header-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}.header-actions a{text-decoration:none}
+.reward-status{margin:0;padding:8px 12px;border-radius:10px;background:#e7efe3;color:#25523d;font-size:14px}.reward-status:empty{display:none}
 .shop-panel{min-width:0}
 .scene{
   position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;
@@ -138,7 +140,8 @@ input,select{color:var(--ink);background:#fffef9;border:1px solid #abbba8;border
 </style>
 </head>
 <body><main class="wrap">
-<header><div class="brand"><span class="mark" aria-hidden="true">✎</span><h1>宏仁的文具店</h1></div><button class="reset" id="reset" type="button">重新开店</button></header>
+<header><div class="brand"><span class="mark" aria-hidden="true">✎</span><h1>宏仁的文具店</h1></div><div class="header-actions"><a class="reset" href="../../hongren-study-desk/#math">返回工作台</a><button class="reset" id="reset" type="button">重新开店</button></div></header>
+<p class="reward-status" id="shop-reward" role="status"></p>
 <section class="stats" aria-label="经营数据">
 <div class="stat"><span>柜台现金</span><strong id="cash"></strong></div>
 <div class="stat"><span>店内库存</span><strong id="stock"></strong></div>
@@ -168,6 +171,7 @@ input,select{color:var(--ink);background:#fffef9;border:1px solid #abbba8;border
   <section class="card" id="game" aria-labelledby="title"></section>
 </div>
 </main>
+<script src="../../hongren-study-desk/learning-rewards.js?v=stationery1"></script>
 <script>
 "use strict";
 const labels = ["进货","定价","促销","换价签","补小票","存款"];
@@ -238,7 +242,7 @@ function currentTask() {
   const promotionProfit = finalPrice - giftCost;
   switch (step) {
     case 0: return {
-      room:0,title:"把货架摆满",
+      room:0,title:"把货架摆满",rewardId:"stock",
       prompt:"今天有 500 元启动金。礼盒和笔记本按数量进货，钢笔、彩铅、便利贴各进一件。先结清进货款。",
       art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],
       hint:"礼盒和笔记本一共 200 元，另外三件文具一共 50 元。再从启动金里扣掉货款。",
@@ -249,8 +253,8 @@ function currentTask() {
       }
     };
     case 1: return {room:1,title:"亲手写一张价签",prompt:"礼盒进价 50 元。第一位顾客最多愿意付 100 元。你来挑一个标价。",fields:[{name:"礼盒标价（元）",options:prices}],hint:"标价越高，这一单赚得越多。想想促销时还想留多少降价空间。",button:"挂上价签",apply([value]){store.price=value;}};
-    case 2: return {room:1,title:"这单到底赚多少？",prompt:"顾客同意付 " + price + " 元。进价 50 元。请口算这一单的利润和利润率。",bases:["进价 50 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",regularProfit),field("利润率（%）",regularRate)],hint:"售价减进价是利润。进价是 50 元，每赚 10 元，就赚了进价的 20%。",success:"成交价 "+price+" 元，利润 "+regularProfit+" 元，利润率 "+regularRate+"%。",apply(){sell("礼盒成交 · 原价",price);}};
-    case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。从下拉选项里找出能成交、又能让店里赚得最多的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"8.5 折就是付标价的 85%。在顾客买得起的选项里，挑成交价最高的。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
+    case 2: return {room:1,title:"这单到底赚多少？",rewardId:"regular-sale",prompt:"顾客同意付 " + price + " 元。进价 50 元。请口算这一单的利润和利润率。",bases:["进价 50 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",regularProfit),field("利润率（%）",regularRate)],hint:"售价减进价是利润。进价是 50 元，每赚 10 元，就赚了进价的 20%。",success:"成交价 "+price+" 元，利润 "+regularProfit+" 元，利润率 "+regularRate+"%。",apply(){sell("礼盒成交 · 原价",price);}};
+    case 3: return {room:2,title:"给顾客做个优惠",rewardId:"promotion",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。从下拉选项里找出能成交、又能让店里赚得最多的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"8.5 折就是付标价的 85%。在顾客买得起的选项里，挑成交价最高的。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
       if(finalPrice>customerBudget) return "算对了，但顾客预算只有 "+customerBudget+" 元。换个折扣试试。";
       if(promotionProfit<0) return "算对了，顾客也付得起，但这单会亏本。换个折扣试试。";
       const canEarnMore = shopDiscounts.some(({factor})=>factor>discount && price*factor/10<=customerBudget);
@@ -258,7 +262,7 @@ function currentTask() {
     },apply(){sell("礼盒成交 · "+discount+" 折",finalPrice);}};
     case 4: return {
       room:2,
-      title:"优惠券先用还是后用？",
+      title:"优惠券先用还是后用？",rewardId:"coupon-order",
       prompt:"另一件商品标价 100 元。A 先打八折，再减 10 元。B 先减 10 元，再打八折。两种方案都能选，但顾客手里只有 71 元。",
       basePrompt:"用方案 B 时，八折以哪个价为单位“1”？",
       bases:["原价 100 元","减去 10 元后的价格","顾客预算 71 元"],
@@ -280,7 +284,7 @@ function currentTask() {
       const change = 50-item.price;
       const profit = item.price-item.cost;
       return {
-        room:2,title:"给小禾结账",
+        room:2,title:"给小禾结账",rewardId:"checkout",
         prompt:item.name+"进价 "+item.cost+" 元，售价 "+item.price+" 元。小禾付了 50 元。要找她多少钱？这单赚多少？",
         art:'<div class="products">'+productCard(store.order,'售价 '+money(item.price))+'</div>',
         fields:[field("找零（元）",change),field("这单利润（元）",profit)],
@@ -289,11 +293,11 @@ function currentTask() {
         button:"确认收银",apply(){sell(item.name+"成交",item.price,store.order);}
       };
     }
-    case 7: return {room:3,title:"两张促销牌差多少？",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 25 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
-    case 8: return {room:3,title:"把原来的价涨回来",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
+    case 7: return {room:3,title:"两张促销牌差多少？",rewardId:"discount-sign",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 25 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
+    case 8: return {room:3,title:"把原来的价涨回来",rewardId:"raise-price",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
     case 9: return {
       room:4,
-      title:"补上丢失的原价",
+      title:"补上丢失的原价",rewardId:"original-price",
       prompt:"一张旧小票写着：先打八折，再用 10 元券，最后付了 70 元。原来的价签是多少元？",
       art:bar("用券前折后价 ？ · 80%","原价 ？ · 100%",80),
       basePrompt:"小票上的八折以哪个价为单位“1”？",
@@ -305,7 +309,7 @@ function currentTask() {
     };
     case 10: return {
       room:4,
-      title:"从促销小票查进价",
+      title:"从促销小票查进价",rewardId:"purchase-price",
       prompt:"标价 120 元的礼盒打五折卖出。店员说，这笔实际赚的钱是进价的 20%。进价是多少元？",
       art:bar("进价 ？ · 100%","成交价 ？ · 百分率待求",83.333),
       basePrompt:"计算利润率 20% 时，哪个价是单位“1”？",
@@ -318,7 +322,7 @@ function currentTask() {
     case 11: return {room:5,title:"挑一张存单",prompt:"柜台还有 "+cash+" 元。游戏银行年利率 "+yearlyRate+"%，按单利计算。选一笔本金，再选存半年还是一年。",terms:true,fields:[{name:"存入本金（元）",options:deposits.filter(amount=>amount<=cash)}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
     case 12: return {
       room:5,
-      title:"给存单算利息",
+      title:"给存单算利息",rewardId:"savings-interest",
       prompt:"本金 "+deposit+" 元，年利率 "+yearlyRate+"%，存 "+(years===1?"一年":"半年")+"。先算这段存期的利息占本金的百分之几，再算利息和本息和。",
       bases:["存入的本金 "+deposit+" 元","到期拿回的钱"],
       base:0,
@@ -329,7 +333,7 @@ function currentTask() {
     };
     case 13: return {
       room:5,
-      title:"两张存单的本金是多少？",
+      title:"两张存单的本金是多少？",rewardId:"compare-deposits",
       prompt:"两张存单的本金一样多。一张存一年，另一张存半年，年利率都是 4%。两张合起来拿到 12 元利息。每张存单的本金是多少？",
       basePrompt:"要把两笔利息写成百分率再相加，两个百分率都得以同一个量作单位“1”。这个量是谁？",
       bases:["每张存单的本金","两张存单的本金合计","两张存单的利息合计"],
@@ -416,6 +420,16 @@ function renderLedger() {
   document.querySelector("#ledger").innerHTML = store.entries.map(([name,amount]) =>
     '<li><span>'+name+'</span><b>'+(amount<0?'−':'+')+money(Math.abs(amount))+'</b></li>').join("");
 }
+const wallet = window.HongrenRewards;
+function renderPoints() {
+  const status = document.querySelector("#shop-reward");
+  try {
+    if (!wallet?.awardStationeryQuestion) throw new Error("积分服务未加载");
+    status.textContent = "答对一道题得 1 积分，同一题每天只记一次。灵兽园余额 " + wallet.get().points + " 积分。";
+  } catch {
+    status.textContent = "当前浏览器无法读取积分，仍可继续营业。";
+  }
+}
 function render(focus=false) {
   const task = currentTask();
   renderLedger();
@@ -470,8 +484,10 @@ function drawForm(task,interaction,base="") {
   interaction.innerHTML=base+'<form><div class="fields">'+selection+fields+'</div><div class="actions"><button type="submit" class="primary">'+(task.button||"核对算式结果")+'</button><button type="button" class="secondary" id="hint">看提示</button></div></form>';
   const form=interaction.querySelector("form");
   document.querySelector("#hint").addEventListener("click",()=>showMessage(task.hint,false));
-  form.addEventListener("submit",event=>{
+  let settling = false;
+  form.addEventListener("submit",async event=>{
     event.preventDefault();
+    if (settling) return;
     if(task.discountMenu) store.discount=Number(form.elements.discount.value);
     const active=currentTask();
     const values=active.fields.map((_,index)=>{
@@ -494,6 +510,7 @@ function drawForm(task,interaction,base="") {
     }
     const rejection=active.validate?.();
     if(rejection){showMessage(rejection,false);form.elements.discount.focus();return;}
+    settling = true;
     const previousCount = stockCount();
     active.apply?.(values,form);
     if (!active.success) {store.step++;render(true);return;}
@@ -504,6 +521,19 @@ function drawForm(task,interaction,base="") {
     const next=document.querySelector("#next");
     next.addEventListener("click",()=>{store.step++;render(true);});
     next.focus();
+    if (active.rewardId) {
+      const message = document.querySelector("#message");
+      let rewardText;
+      try {
+        if (!wallet?.awardStationeryQuestion) throw new Error("积分服务未加载");
+        const awarded = await wallet.awardStationeryQuestion(active.rewardId);
+        rewardText = awarded ? "本题 +1 积分。" : "本题今天已领过积分。";
+      } catch {
+        rewardText = "本题答对，暂时无法记录积分。";
+      }
+      renderPoints();
+      if (message.isConnected) message.textContent += " " + rewardText;
+    }
   });
 }
 document.querySelector(".scene").addEventListener("click",event=>{
@@ -529,6 +559,8 @@ document.querySelector("#reset").addEventListener("click",()=>{
   if(store.step===0 && store.entries.length===1)return;
   if(window.confirm("要清空这次营业账目，从进货重新开始吗？")){store=freshStore();inspectedProduct="";render(true);}
 });
+if (wallet) window.addEventListener(wallet.event, renderPoints);
+renderPoints();
 render();
 </script>
 </body>

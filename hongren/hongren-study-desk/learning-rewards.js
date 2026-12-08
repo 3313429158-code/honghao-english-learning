@@ -105,6 +105,18 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
+  const stationeryQuestions = new Set(["stock","regular-sale","promotion","coupon-order","checkout","discount-sign","raise-price","original-price","purchase-price","savings-interest","compare-deposits"]);
+  function awardStationeryQuestion(question, day = dayKey()) {
+    if (!stationeryQuestions.has(question) || day !== dayKey()) return false;
+    return update((state) => {
+      const ledger = state.stationeryScores ??= {};
+      const earned = ledger[day] ??= {};
+      if (Object.hasOwn(earned, question)) return false;
+      earned[question] = true;
+      state.points += 1;
+      return true;
+    });
+  }
   function checkIn() {
     return update((state) => {
       const day = dayKey();
@@ -171,6 +183,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
