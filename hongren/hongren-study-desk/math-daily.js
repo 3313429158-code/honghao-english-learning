@@ -46,6 +46,7 @@ const HongrenMathDaily = (() => {
   const isStarted = run => hasTime(run.startedAt);
   function count(task, run) {
     if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
+    if (task === 'mental' && run.unitConversions) return 15;
     if (task === 'mental' && !run.bankVersion && !run.questionIndexes &&
         (hasTime(run.submittedAt) || run.answers.length >= tasks.mental.count)) return 12;
     return tasks[task].count;
@@ -57,6 +58,7 @@ const HongrenMathDaily = (() => {
 
   function save(task, day, run) {
     const previous = read(task, day);
+    if (task === 'mental' && previous.unitConversions && !run.unitConversions) return previous;
     if ((previous.restart && previous.restart !== run.restart) || isSubmitted(task, previous)) return previous;
     const advanced = previous.answers.length > run.answers.length;
     const next = {...(advanced ? previous : run)};
@@ -87,16 +89,32 @@ const HongrenMathDaily = (() => {
     return save(task, day, {...run, cursor: run.answers.length, submittedAt: Math.max(run.startedAt, Date.now())});
   }
 
+  function extendMentalUnits(day) {
+    const current = read('mental', day);
+    if (day !== dayKey() || current.unitConversions || current.bankVersion !== mentalBankVersion ||
+        !isSubmitted('mental', current) || current.answers.length !== tasks.mental.count) return current;
+    const {submittedAt, reviewCount, review, ...run} = current;
+    const spent = isStarted(current) && hasTime(submittedAt) ? Math.max(0, submittedAt - current.startedAt) : 0;
+    const extended = {...run, startedAt:Date.now() - spent, cursor:tasks.mental.count, unitConversions:true,
+      coreCoverageFrom:tasks.mental.count, previousSubmission:{submittedAt, reviewCount, review}};
+    try {
+      localStorage.setItem(key('mental', day), JSON.stringify(extended));
+      return extended;
+    } catch { return current; }
+  }
+
   async function settleReward(task, day) {
     const wallet = window.HongrenRewards;
     if (!wallet || day !== dayKey()) return;
     const run = read(task, day);
-    const total = tasks[task].count;
-    if (!hasTime(run.submittedAt) || count(task, run) !== total || run.answers.length !== total ||
+    const total = count(task, run);
+    const core = tasks[task].count;
+    if (!hasTime(run.submittedAt) || (total !== core && !(task === 'mental' && run.unitConversions)) || run.answers.length !== total ||
         !Number.isInteger(run.reviewCount) || run.reviewCount < 0 || run.reviewCount > total) return;
 
     const attempt = run.restart ?? 0;
-    await wallet.awardMath(task, day, total - run.reviewCount, attempt);
+    const extra = run.answers.slice(core).filter(answer => answer.correct).length;
+    await wallet.awardMath(task, day, total - run.reviewCount - extra, attempt, extra);
     return {attempt, claim: wallet.mathRewardRecord(wallet.get(), task, day)};
   }
 
@@ -106,7 +124,7 @@ const HongrenMathDaily = (() => {
 
   function rewardRule() {
     const perfect = window.HongrenRewards.perfectMathReward;
-    return '每答对 1 题得 1 积分，10 题全对共得 ' + rewardText(perfect.points, perfect.diamonds) + '。';
+    return '每答对 1 题得 1 积分，10 题全对共得 ' + rewardText(perfect.points, perfect.diamonds) + '。每日口算另有 5 道单位换算，每答对 1 道再加 1 积分。';
   }
 
   async function showReward(root, task, day) {
@@ -183,7 +201,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, mentalBankVersion, dayKey, dayNumber, read, save, begin, restartQuantity, submit, saveReview, settleReward, rewardText, rewardRule, showReward,
+  return {tasks, mentalBankVersion, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
     saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),

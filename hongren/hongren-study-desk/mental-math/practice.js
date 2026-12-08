@@ -144,6 +144,33 @@ function easyMultiplicationFor(number) {
   });
 }
 const easierMultiplication = easyMultiplicationFor(dayNumber);
+function conversionQuestions(number) {
+  const groups = [
+    [['2.4 平方米','平方分米',240],['3.5 平方米','平方分米',350],['0.7 平方米','平方分米',70],['1.25 平方米','平方分米',125]],
+    [['450 平方分米','平方米',4.5],['320 平方厘米','平方分米',3.2],['65 平方厘米','平方分米',0.65],['280 平方分米','平方米',2.8]],
+    [['0.3 平方米','平方厘米',3000],['2600 平方厘米','平方米',0.26],['1.25 平方米','平方厘米',12500],['7200 平方厘米','平方米',0.72]],
+    [['0.6 公顷','平方米',6000],['3500 平方米','公顷',0.35],['2.4 平方千米','公顷',240],['750 公顷','平方千米',7.5]],
+    conversions.filter(([expression, unit]) => !/平方/.test(expression + unit))
+  ];
+  const hints = [
+    '1 平方米 = 100 平方分米。', '相邻的常用面积单位之间，进率是 100。',
+    '1 平方米 = 10 000 平方厘米。', '1 公顷 = 10 000 平方米，1 平方千米 = 100 公顷。',
+    '先判断是大单位换小单位，还是小单位换大单位，再选择乘或除。'
+  ];
+  return groups.map((group,index) => {
+    const [expression, unit, expected] = group[(number + index * 7) % group.length];
+    return {kind:index < 4 ? '面积单位换算' : '单位换算', expression, unit, expected, help:hints[index]};
+  });
+}
+const units = conversionQuestions(dayNumber);
+const addends = [[2.4,3.6,6],[4.8,1.2,6],[5.7,2.3,8],[6.4,1.6,8]];
+const differences = [[5,2.4,2.6],[8,3.5,4.5],[6.7,1.7,5],[9.3,2.3,7]];
+const [addLeft, addRight, sum] = addends[dayNumber % addends.length];
+const [subLeft, subRight, difference] = differences[dayNumber % differences.length];
+const coreCoverage = {
+  2: {kind:'小数加法', expression:addLeft + ' + ' + addRight, expected:sum},
+  5: {kind:'小数减法', expression:subLeft + ' − ' + subRight, expected:difference}
+};
 const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
@@ -160,11 +187,15 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
-  if (run.bankVersion === daily.mentalBankVersion) return bank.map((question, index) => {
-    if (index >= run.easyDivisionFrom && easierDivision[index]) return easierDivision[index];
-    if (index >= run.easyMultiplicationFrom && easierMultiplication[index - 3]) return easierMultiplication[index - 3];
-    return question;
-  });
+  if (run.bankVersion === daily.mentalBankVersion) {
+    const core = bank.map((question, index) => {
+      if (index >= run.coreCoverageFrom && coreCoverage[index]) return coreCoverage[index];
+      if (index >= run.easyDivisionFrom && easierDivision[index]) return easierDivision[index];
+      if (index >= run.easyMultiplicationFrom && easierMultiplication[index - 3]) return easierMultiplication[index - 3];
+      return question;
+    });
+    return run.unitConversions ? [...core, ...units] : core;
+  }
   return run.questionIndexes ? run.questionIndexes.map(index => legacyBank[index]) : legacyBank;
 }
 
@@ -177,7 +208,7 @@ function read() {
   const stored = daily.read('mental', day);
   const total = daily.count('mental', stored);
   const indexes = stored.questionIndexes;
-  const fresh = {...empty(), bankVersion:daily.mentalBankVersion, easyDivisionFrom:0, easyMultiplicationFrom:0};
+  const fresh = {...empty(), bankVersion:daily.mentalBankVersion, easyDivisionFrom:0, easyMultiplicationFrom:0, unitConversions:true, coreCoverageFrom:0};
   if (!daily.isStarted(stored) && !stored.answers.length) return fresh;
   const validPlan = Array.isArray(indexes) && indexes.length === total &&
     new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && legacyBank[index]);
@@ -194,6 +225,9 @@ function read() {
   if (run.bankVersion === daily.mentalBankVersion && !Number.isInteger(run.easyMultiplicationFrom) &&
       !daily.isSubmitted('mental', run)) {
     run = {...run, easyMultiplicationFrom:run.answers.length};
+  }
+  if (run.bankVersion === daily.mentalBankVersion && !run.unitConversions && !daily.isSubmitted('mental', run)) {
+    return {...run, unitConversions:true, coreCoverageFrom:run.answers.length};
   }
   if (run.cursor === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total - 1};
   return run;
@@ -308,6 +342,8 @@ function summary() {
     (done ? '' : '<p class="score" data-math-reward role="status"></p>') +
     (daily.isStarted(first) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(first) + '</strong></p>' : '') +
     '<div class="action-row">' +
+    (day === daily.dayKey() && first.bankVersion === daily.mentalBankVersion && !first.unitConversions
+      ? '<button class="button primary" type="button" data-action="add-units">补做 5 道单位换算</button>' : '') +
     (wrong.length && !done ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +
     '<a class="button secondary" href="../quantity-relations/?mode=daily">去做今日数量关系题</a><a class="button secondary" href="../#home">回工作台首页</a></div>' +
     reviewList;
@@ -389,6 +425,10 @@ target.addEventListener('click', event => {
   if (action === 'start') {
     first = daily.begin('mental', day, first);
     daily.pinDay(day);
+  }
+  if (action === 'add-units') {
+    first = daily.extendMentalUnits(day);
+    retry = null;
   }
   if (action === 'previous') {
     const active = retry?.run ?? first;
