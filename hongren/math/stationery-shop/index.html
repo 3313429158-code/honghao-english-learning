@@ -18,28 +18,57 @@ header{display:flex;justify-content:space-between;align-items:center;min-height:
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}
 .mark{height:38px;width:38px;border-radius:11px;background:var(--ink);color:white;display:grid;place-items:center;font-size:22px}
 .reset{background:transparent;color:var(--ink);border:1px solid #b9c4af;border-radius:99px;padding:7px 14px}
-.hero{position:relative;isolation:isolate;min-height:244px;overflow:hidden;display:flex;align-items:center;padding:30px 5%;border-radius:26px;background:#163f36;color:#fffdf6}
-.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 35%,#41786a 0,transparent 60%),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff0b 47px 48px),repeating-linear-gradient(0deg,transparent 0 47px,#ffffff0b 47px 48px)}
-.hero-copy{position:relative;z-index:2;max-width:54%}
 h1,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif}
-h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.13;letter-spacing:.035em;margin:0 0 12px}
-.hero p{margin:0;color:#dfefe5}
-.scene{position:absolute;width:375px;height:220px;right:6%;bottom:0;pointer-events:none}
-.facade{position:absolute;bottom:0;left:40px;width:295px;height:163px;border:3px solid #193e35;border-bottom:0;border-radius:14px 14px 0 0;background:#f3d79e;box-shadow:12px 12px 0 #102e2870}
-.sign{position:absolute;z-index:2;top:19px;left:104px;width:170px;padding:5px 0;text-align:center;background:#f8edcb;border:3px double #9b5442;color:#74372e;font-weight:900;letter-spacing:.26em;border-radius:8px;transform:rotate(-2deg)}
-.awning{height:42px;position:absolute;z-index:2;top:30px;left:-13px;right:-13px;border-radius:8px 8px 14px 14px;background:repeating-linear-gradient(90deg,#d66c59 0 29px,#f9edc8 29px 58px);filter:drop-shadow(0 5px 0 #8d574c60);border:2px solid #294c3e;border-bottom:0}
-.window{position:absolute;left:19px;bottom:15px;width:162px;height:72px;border:6px solid #805544;border-radius:7px;background:linear-gradient(145deg,#fff5bf 10%,#efe7b0 42%,#d6e6c0 42%);display:flex;align-items:end;justify-content:center;gap:6px;padding:5px}
-.book{width:16px;height:34px;border:2px solid #765543;border-radius:3px;background:#df9777;box-shadow:inset 3px 0 #ffffff44}
-.book:nth-child(2){height:44px;background:#8bbea7;transform:rotate(-7deg)}
-.book:nth-child(3){height:28px;background:#e0ad4e}
-.book:nth-child(4){height:40px;background:#bca6c9}
-.door{position:absolute;right:19px;bottom:0;width:67px;height:89px;border:6px solid #805544;border-bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(#d3e8c4 0 50%,#609b80 50%);display:grid;place-items:center}
-.door:after{content:"营业中";font-size:11px;background:#fff1d0;padding:1px 4px;transform:rotate(7deg);border-radius:2px}
-.plant{position:absolute;right:5px;bottom:0;width:33px;height:26px;background:#cd795e;border-radius:4px 4px 10px 10px}
-.plant:before,.plant:after{content:"";position:absolute;background:#a9c58b;width:23px;height:29px;bottom:23px;border-radius:80% 20%;transform:rotate(-30deg)}
-.plant:after{left:14px;bottom:19px;transform:rotate(45deg);background:#8fb77c}
-.star{position:absolute;color:#f5cd77;font-size:29px;left:9px;top:34px}
-.star.alt{left:auto;right:15px;top:42px;font-size:21px}
+h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.16;letter-spacing:.025em;margin:0}
+.shop-panel{min-width:0}
+.scene{
+  position:relative;isolation:isolate;aspect-ratio:3/2;overflow:hidden;
+  border:1px solid #cab496;border-radius:22px 22px 0 0;
+  background:#e8cf9f url('./shop-interior.webp') center/100% 100% no-repeat;
+  container-type:inline-size;
+}
+.scene-floor{position:absolute;inset:auto 0 0;height:19%;background:linear-gradient(0deg,#4a32264f,transparent);pointer-events:none}
+.shelf{position:absolute;left:6%;width:43%;height:16%;bottom:56.5%;display:flex;align-items:flex-end;justify-content:space-evenly;gap:3%}
+.shelf.notes{bottom:39.5%}
+.stock-item{display:block;position:relative;flex:0 0 22%;aspect-ratio:1.04;border:2px solid #78443e;border-radius:9%;background:linear-gradient(120deg,#f6aa86,#db6951);box-shadow:3px 2px 0 #52382160;transform:rotate(-3deg)}
+.stock-item:nth-child(2){transform:rotate(3deg);background:linear-gradient(120deg,#abd1b5,#6a9d80);border-color:#385c4d}
+.stock-item:nth-child(3){transform:rotate(-1deg);background:linear-gradient(120deg,#f7d395,#dda05e);border-color:#8e593d}
+.stock-item.gift:before,.stock-item.gift:after{content:"";position:absolute;background:#fff0c0;inset:0 auto 0 40%;width:17%;box-shadow:1px 0 #78443e55}
+.stock-item.gift:after{inset:27% 0 auto;width:auto;height:15%}
+.stock-item.note{flex-basis:15%;aspect-ratio:.79;background:linear-gradient(90deg,#404873 0 12%,#7f86ae 12%);border-color:#41496c;transform:rotate(-8deg)}
+.stock-item.note:nth-child(2){background:linear-gradient(90deg,#925931 0 12%,#ebb665 12%);border-color:#915b36;transform:rotate(6deg)}
+.stock-item.note:before{content:"";position:absolute;inset:27% 14% auto 22%;height:29%;background:#f8e8c4;border-radius:8%;box-shadow:0 1px #37415e80}
+.shelf-tag{position:absolute;left:50%;bottom:0;transform:translate(-50%,67%);white-space:nowrap;padding:2px 7px;background:#fff4d5;color:#663a2b;border:1px solid #986a46;border-radius:4px;font:bold clamp(10px,2.5cqw,16px)/1.25 system-ui,sans-serif;z-index:2}
+.scene-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#264f43;color:#ffefc9;border-radius:0 0 17px 17px;padding:9px 14px;font-size:14px}
+.scene-caption strong{color:#fff;font-weight:750}
+.shoppers{position:absolute;inset:0;pointer-events:none}
+.shopper{--jacket:#6fa593;--pants:#345b52;--hair:#54372e;position:absolute;width:17%;height:41%;left:70%;bottom:6%;filter:drop-shadow(2px 3px 0 #503a3055);animation:door-entry .52s ease-out both}
+.shopper.coral{--jacket:#e29170;--pants:#584872;--hair:#392e3a}
+.shopper.indigo{--jacket:#8999ce;--pants:#3e4e79;--hair:#62402d}
+.shopper.olive{--jacket:#b0ae78;--pants:#4a5947;--hair:#654d31}
+.shopper .shadow{position:absolute;inset:auto 7% 0;height:11%;background:#75462e50;border-radius:50%;filter:blur(1px)}
+.shopper .legs{position:absolute;left:31%;right:23%;bottom:6%;height:30%;border-radius:0 0 11% 11%;background:linear-gradient(90deg,var(--pants) 0 41%,transparent 41% 50%,var(--pants) 50%);border-bottom:3px solid #493426}
+.shopper .coat{position:absolute;left:22%;right:15%;bottom:29%;height:35%;border:2px solid #563e34;border-radius:32% 32% 12% 12%;background:var(--jacket);box-shadow:inset -7px -4px #52362a20}
+.shopper .coat:after{content:"";position:absolute;left:15%;right:15%;bottom:19%;height:13%;border-top:2px dashed #fff5cd9c}
+.shopper .face{position:absolute;left:21%;right:14%;top:7%;height:48%;border:2px solid #563e34;border-radius:45% 48% 43% 43%;background:
+ radial-gradient(ellipse at 33% 58%,#422d28 0 4%,transparent 5%),
+ radial-gradient(ellipse at 67% 58%,#422d28 0 4%,transparent 5%),
+ radial-gradient(ellipse at 43% 77%,#d68376 0 8%,transparent 9%),#f3be91}
+.shopper .face:after{content:"";position:absolute;inset:-8% -4% auto;height:43%;background:var(--hair);border-radius:60% 70% 25% 35%;transform:rotate(-7deg);box-shadow:-2px 4px var(--hair)}
+.shopper .bag{position:absolute;bottom:18%;right:1%;width:29%;height:24%;border:2px solid #7f5137;border-radius:8% 8% 20% 20%;background:#f2b774;transform:rotate(-9deg)}
+.shopper .bag:before{content:"";position:absolute;left:20%;right:20%;top:-37%;height:40%;border:2px solid #7f5137;border-bottom:0;border-radius:70% 70% 0 0}
+@keyframes door-entry{from{transform:translateX(110%) translateY(4%);opacity:.15}to{transform:translate(0);opacity:1}}
+.shelf .stock-item{animation:stock-in .22s ease-out both}
+@keyframes stock-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0}}
+@media(prefers-reduced-motion:reduce){.shopper,.shelf .stock-item{animation:none}}
+.dialogue{position:relative;background:#f8edd6;border:1px solid #d4b892;padding:12px 15px;margin:12px 0 20px;border-radius:15px;box-shadow:2px 3px #d0b28d2b}
+.dialogue:before{content:"";position:absolute;width:13px;height:13px;left:-8px;top:23px;background:#f8edd6;border-left:1px solid #d4b892;border-bottom:1px solid #d4b892;transform:rotate(45deg)}
+.dialogue .speaker{display:block;margin-bottom:5px;color:#833d32;font-size:14px;font-weight:850}
+.dialogue .prompt{margin:0}
+.shelf-sign{position:absolute;left:13%;width:27%;top:13%;text-align:center;color:#633f28;font:850 clamp(13px,4cqw,26px)/1.1 "Songti SC","SimSun",serif;letter-spacing:.14em}
+.sale-pop{position:absolute;left:66%;top:39%;padding:4px 8px;border:1px solid #7d583f;border-radius:9px;background:#fff8df;color:#7e3e2c;font-size:clamp(11px,3cqw,16px);font-weight:850;box-shadow:1px 2px #513b2c35}
+.sale-pop:after{content:"";position:absolute;right:14px;bottom:-5px;width:8px;height:8px;rotate:45deg;background:#fff8df;border-right:1px solid #7d583f;border-bottom:1px solid #7d583f}
+.sale-pop[hidden]{display:none}
 .stats,.route{display:grid;gap:10px;margin-top:14px}
 .stats{grid-template-columns:repeat(3,1fr)}
 .stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:6px}
@@ -49,10 +78,10 @@ h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.13;letter-spacing:.035em;marg
 .route li{text-align:center;border:1px solid var(--line);border-radius:99px;padding:6px 2px;background:#f6f4e9;color:var(--muted);font-size:14px;font-weight:600}
 .route li[aria-current]{background:var(--mint);border-color:#8fb29b;color:var(--ink)}
 .route li.done{background:#e7efe3;color:#2f5845}
-.content{display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:start;gap:17px}
+.content{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:17px}
 .card,.receipt{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 16px #4953370b}
 .card{min-height:360px;padding:clamp(18px,3vw,32px)}
-.receipt{padding:19px 18px 14px;position:relative;overflow:hidden}
+.receipt{margin-top:12px;padding:19px 18px 14px;position:relative;overflow:hidden}
 .receipt:after{content:"";display:block;height:7px;margin:15px -18px -14px;background:linear-gradient(135deg,transparent 50%,#efe9d5 50%) 0 0/10px 10px,linear-gradient(225deg,transparent 50%,#efe9d5 50%) 0 0/10px 10px}
 summary{cursor:pointer;font-weight:800;font-size:17px}
 .ledger{list-style:none;padding:10px 0 1px;margin:10px 0;border-top:1px dashed #b9c4af}
@@ -65,7 +94,7 @@ h2{font-size:clamp(24px,4vw,37px);line-height:1.2;margin:0 0 10px}
 .products,.ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .product{display:flex;align-items:center;gap:13px;padding:12px;border-radius:13px;background:#f1ebd6;border:1px solid #e9ddc2}
 .product:nth-child(2){background:#e3efe3;border-color:#d6e6d6}
-.product .icon{font-size:28px}
+.product .icon{width:33px;flex:0 0 33px}
 .product small{display:block;color:var(--muted);font-size:14px}
 form{margin:13px 0 0}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
@@ -84,16 +113,24 @@ input,select{color:var(--ink);background:#fffef9;border:1px solid #abbba8;border
 .track{display:flex;height:14px;margin:7px 0;border-radius:4px;overflow:hidden;background:#edd7a7}
 .track i{display:block;background:#74a78c}
 .two-line{display:flex;justify-content:space-between;gap:8px}
-@media(max-width:780px){.content{grid-template-columns:1fr}.scene{right:1%;transform:scale(.83);transform-origin:bottom right}.hero{min-height:205px}.receipt{max-width:none}}
-@media(max-width:520px){.wrap{padding:0 12px 24px}header{min-height:62px}.hero{min-height:275px;align-items:flex-start;padding:20px 18px}.hero-copy{max-width:100%}.hero p{font-size:14px}.scene{right:50%;transform:translateX(50%) scale(.70);transform-origin:bottom center}.stat{display:block;padding:6px 9px}.stat span,.stat strong{display:block}.route{grid-template-columns:repeat(3,1fr);gap:5px}.products{gap:7px}.product{padding:9px;gap:7px}}
+@media(max-width:840px){
+  .content{grid-template-columns:1fr}.shop-panel{display:contents}
+  .shop-visual{grid-row:1}.card{grid-row:2}.receipt{grid-row:3;margin-top:0}
+  .dialogue:before{left:20px;top:-8px;transform:rotate(135deg)}
+}
+@media(max-width:520px){
+  .wrap{padding:0 12px 24px}header{min-height:64px}
+  .mark{height:31px;width:31px;font-size:17px}.brand{gap:7px}
+  .reset{padding:6px 10px;font-size:14px}
+  .stat{display:block;padding:6px 9px}.stat span,.stat strong{display:block}
+  .route{grid-template-columns:repeat(3,1fr);gap:5px}
+  .products{gap:7px}.product{padding:9px;gap:7px}
+  .scene-caption{font-size:13px}.card{min-height:0}
+}
 </style>
 </head>
 <body><main class="wrap">
-<header><div class="brand"><span class="mark" aria-hidden="true">✎</span> 百分数小店</div><button class="reset" id="reset" type="button">重新开店</button></header>
-<section class="hero">
-<div class="hero-copy"><h1>宏仁的文具店</h1><p>用 500 元开一家店。你来定价、做促销，再把钱存进银行。</p></div>
-<div class="scene" aria-hidden="true"><span class="star">✦</span><span class="star alt">✧</span><div class="facade"><div class="awning"></div><div class="window"><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i></div><div class="door"></div></div><div class="sign">文具商店</div><div class="plant"></div></div>
-</section>
+<header><div class="brand"><span class="mark" aria-hidden="true">✎</span><h1>宏仁的文具店</h1></div><button class="reset" id="reset" type="button">重新开店</button></header>
 <section class="stats" aria-label="经营数据">
 <div class="stat"><span>柜台现金</span><strong id="cash"></strong></div>
 <div class="stat"><span>店内库存</span><strong id="stock"></strong></div>
@@ -101,8 +138,21 @@ input,select{color:var(--ink);background:#fffef9;border:1px solid #abbba8;border
 </section>
 <ol class="route" id="route" aria-label="营业流程"></ol>
 <div class="content">
-<section class="card" id="game" aria-labelledby="title"></section>
-<aside class="receipt"><details open><summary>收支小票</summary><ul id="ledger" class="ledger"></ul><div class="balance">柜台余额 <strong id="balance"></strong></div></details></aside>
+  <div class="shop-panel">
+    <div class="shop-visual">
+      <div class="scene" aria-hidden="true">
+        <div class="scene-floor"></div>
+        <div class="shelf-sign">文具货架</div>
+        <div class="shelf" id="gift-shelf"></div>
+        <div class="shelf notes" id="note-shelf"></div>
+        <div class="shoppers" id="shoppers"></div>
+        <div class="sale-pop" id="sale-pop" hidden>谢谢老板！</div>
+      </div>
+      <div class="scene-caption"><strong id="scene-caption"></strong><span id="shelf-count"></span></div>
+    </div>
+    <aside class="receipt"><details><summary>收支小票</summary><ul id="ledger" class="ledger"></ul><div class="balance">柜台余额 <strong id="balance"></strong></div></details></aside>
+  </div>
+  <section class="card" id="game" aria-labelledby="title"></section>
 </div>
 </main>
 <script>
@@ -124,10 +174,10 @@ const yearlyRate = 4;
 const prices = [60, 80, 100];
 const deposits = [100, 200, 300];
 const bar = (left, right, width) => '<div class="diagram"><div class="two-line"><strong>' + left + '</strong><strong>' + right + '</strong></div><div class="track" aria-hidden="true"><i style="width:' + width + '%"></i></div></div>';
-const goods = '<div class="products"><div class="product"><span class="icon" aria-hidden="true">🎁</span><div><b>文具礼盒</b><small>进价 '+giftCost+' 元 × 3 盒</small></div></div><div class="product"><span class="icon" aria-hidden="true">📒</span><div><b>笔记本</b><small>进价 '+notebookCost+' 元 × 2 本</small></div></div></div>';
+const goods = '<div class="products"><div class="product"><span class="icon" aria-hidden="true"><i class="stock-item gift"></i></span><div><b>文具礼盒</b><small>进价 '+giftCost+' 元 × 3 盒</small></div></div><div class="product"><span class="icon" aria-hidden="true"><i class="stock-item note"></i></span><div><b>笔记本</b><small>进价 '+notebookCost+' 元 × 2 本</small></div></div></div>';
 
 function freshStore() {
-  return {step:0,cash:openingCash,stock:0,profit:0,price:0,discount:0,deposit:0,years:1,entries:[["启动金",openingCash]]};
+  return {step:0,cash:openingCash,giftCount:0,noteCount:0,profit:0,price:0,discount:0,deposit:0,years:1,entries:[["启动金",openingCash]]};
 }
 let store = freshStore();
 function post(label, amount) {
@@ -136,7 +186,7 @@ function post(label, amount) {
 }
 function sell(label, price) {
   post(label,price);
-  store.stock -= 1;
+  store.giftCount -= 1;
   store.profit = decimal(store.profit + price - giftCost);
 }
 
@@ -149,7 +199,7 @@ function currentTask() {
   const regularRate = regularProfit * 100 / giftCost;
   const promotionProfit = finalPrice - giftCost;
   switch (step) {
-    case 0: return {room:0,title:"把货架摆满",prompt:"今天有 500 元启动金。先把两种商品的进货账结清。",art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],hint:"礼盒每盒 50 元，笔记本两本刚好 50 元。",success:"总进货款 200 元，柜台还剩 300 元。",button:"确认进货",apply(){post("文具采购",-purchaseCost);store.stock=5;}};
+    case 0: return {room:0,title:"把货架摆满",prompt:"今天有 500 元启动金。先把两种商品的进货账结清。",art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],hint:"礼盒每盒 50 元，笔记本两本刚好 50 元。",success:"总进货款 200 元，柜台还剩 300 元。",button:"确认进货",apply(){post("文具采购",-purchaseCost);store.giftCount=3;store.noteCount=2;}};
     case 1: return {room:1,title:"亲手写一张价签",prompt:"礼盒进价 50 元。第一位顾客最多愿意付 100 元。你来挑一个标价。",fields:[{name:"礼盒标价（元）",options:prices}],hint:"标价越高，这一单赚得越多。想想促销时还想留多少降价空间。",button:"挂上价签",apply([value]){store.price=value;}};
     case 2: return {room:1,title:"这单到底赚多少？",prompt:"顾客同意付 " + price + " 元。进价 50 元。请口算这一单的利润和利润率。",bases:["进价 50 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",regularProfit),field("利润率（%）",regularRate)],hint:"售价减进价是利润。进价是 50 元，每赚 10 元，就赚了进价的 20%。",success:"成交价 "+price+" 元，利润 "+regularProfit+" 元，利润率 "+regularRate+"%。",apply(){sell("礼盒成交 · 原价",price);}};
     case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。请选一个能成交的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"先口算标价的 10%。九折少付一个 10%，八折少付两个 10%，五折就是一半。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
@@ -222,9 +272,46 @@ function currentTask() {
   }
 }
 
+const actors = [
+  {name:"送货员", outfit:"olive", caption:"送货员到了"},
+  {name:"小禾", outfit:"coral", caption:"小禾进店了"},
+  {name:"小禾", outfit:"coral", caption:"小禾在柜台结账"},
+  {name:"阿乐", outfit:"indigo", caption:"阿乐在柜台等报价"},
+  {name:"阿乐", outfit:"indigo", caption:"阿乐想比较两种优惠"},
+  {name:"店员", outfit:"olive", caption:"店员在整理促销牌"},
+  {name:"店员", outfit:"olive", caption:"店员在更换价签"},
+  {name:"店员", outfit:"olive", caption:"店员在核对小票"},
+  {name:"店员", outfit:"olive", caption:"店员在核对小票"},
+  {name:"银行柜员", outfit:"", caption:"店长去了银行"},
+  {name:"银行柜员", outfit:"", caption:"店长去了银行"},
+  {name:"银行柜员", outfit:"", caption:"店长去了银行"}
+];
+const customerLines = {
+  1:"老板你好！我想买一盒文具礼盒。",
+  2:"这个价我能接受，可以帮我结账吗？",
+  3:"老板，这盒能再便宜点吗？",
+  4:"两种优惠我有点搞不懂，可以帮我算一下吗？"
+};
+function renderShop(sold=false) {
+  document.querySelector("#sale-pop").hidden = !sold;
+  const actor = actors[store.step];
+  const shoppers = document.querySelector("#shoppers");
+  const character = actor?.outfit || "";
+  if (shoppers.dataset.character !== character) {
+    shoppers.dataset.character = character;
+    shoppers.innerHTML = character ? '<div class="shopper '+character+'"><i class="shadow"></i><i class="legs"></i><i class="coat"></i><i class="face"></i><i class="bag"></i></div>' : "";
+  }
+  const shelf = (type,count,tag)=>('<i class="stock-item '+type+'"></i>').repeat(count)+'<span class="shelf-tag">'+tag+'</span>';
+  const giftTag = store.price ? '礼盒 ¥'+store.price : '文具礼盒';
+  document.querySelector("#gift-shelf").innerHTML = shelf("gift",store.giftCount,giftTag);
+  document.querySelector("#note-shelf").innerHTML = shelf("note",store.noteCount,"笔记本");
+  document.querySelector("#scene-caption").textContent = sold ? "礼盒已售出，库存减 1" : actor?.caption || "今日已打烊";
+  document.querySelector("#shelf-count").textContent = "礼盒 "+store.giftCount+" 盒 · 笔记本 "+store.noteCount+" 本";
+}
+
 function renderLedger() {
   document.querySelector("#cash").textContent = money(store.cash);
-  document.querySelector("#stock").textContent = store.stock + " 件";
+  document.querySelector("#stock").textContent = (store.giftCount + store.noteCount) + " 件";
   document.querySelector("#profit").textContent = money(store.profit);
   document.querySelector("#balance").textContent = money(store.cash);
   document.querySelector("#ledger").innerHTML = store.entries.map(([name,amount]) =>
@@ -233,6 +320,7 @@ function renderLedger() {
 function render(focus=false) {
   const task = currentTask();
   renderLedger();
+  renderShop();
   document.querySelector("#route").innerHTML = labels.map((label,index) =>
     '<li '+(task.room===index?'aria-current="step"':index<task.room?'class="done"':'')+'>'+label+'</li>').join("");
   game.innerHTML = '<p class="kicker">'+(labels[task.room] || "营业结算")+'</p><h2 id="title" tabindex="-1">'+task.title+'</h2>';
@@ -240,7 +328,10 @@ function render(focus=false) {
     const interest = decimal(store.deposit * yearlyRate / 100 * store.years);
     game.insertAdjacentHTML("beforeend",'<p class="prompt">剩余库存有 1 盒文具礼盒和 2 本笔记本。回想一单生意，试着说清谁是 100%，以及你算出来的是哪一个金额。</p><div class="products"><div class="product"><div><b>已存本金 '+money(store.deposit)+'</b><small>柜台现金 '+money(store.cash)+'</small></div></div><div class="product"><div><b>预计到期 '+money(store.deposit+interest)+'</b><small>利息 '+money(interest)+'</small></div></div></div>');
   } else {
-    game.insertAdjacentHTML("beforeend",'<p class="prompt">'+task.prompt+'</p>'+(task.art||'')+'<div id="interaction"></div><p class="message" id="message" role="status" aria-live="polite"></p>');
+    const customerLine = customerLines[store.step];
+    const dialogue = '<div class="dialogue"><span class="speaker">'+actors[store.step].name+'</span><p class="prompt">'+(customerLine || task.prompt)+'</p></div>';
+    const taskPrompt = customerLine ? '<p class="prompt">'+task.prompt+'</p>' : "";
+    game.insertAdjacentHTML("beforeend",dialogue+taskPrompt+(task.art||'')+'<div id="interaction"></div><p class="message" id="message" role="status" aria-live="polite"></p>');
     const interaction = document.querySelector("#interaction");
     if (task.bases) {
       interaction.innerHTML = '<strong>'+(task.basePrompt || '先选出谁是单位“1”（100%）')+'</strong><div class="choices">'+task.bases.map((name,index)=>'<button type="button" class="choice" data-base="'+index+'">'+name+'</button>').join("")+'</div>';
@@ -303,9 +394,11 @@ function drawForm(task,interaction,base="") {
     }
     const rejection=active.validate?.();
     if(rejection){showMessage(rejection,false);form.elements.discount.focus();return;}
+    const previousCount = store.giftCount;
     active.apply?.(values,form);
     if (!active.success) {store.step++;render(true);return;}
     renderLedger();
+    renderShop(store.giftCount < previousCount);
     showMessage(active.success,true);
     interaction.innerHTML=base+'<button type="button" class="primary" id="next">'+(active.next||"继续营业")+'</button>';
     const next=document.querySelector("#next");
