@@ -111,6 +111,20 @@ function questionsFor(number) {
 }
 
 const bank = questionsFor(dayNumber);
+
+function easyDivisionFor(number) {
+  const rand = generator(419317 + number * 271);
+  return [[2, 4, 5], [20, 40, 50], [4, 40]].map(choices => {
+    const divisor = choices[rand(0, choices.length - 1)];
+    const tenths = rand(2, 9);
+    const expected = tenths / 10;
+    const dividend = divisor * tenths / 10;
+    return {kind:'小数除法', expression:dividend + ' ÷ ' + divisor, expected,
+      help:divisor >= 10 ? '先除以整十数前面的数字，再除以 10。' : '用乘法口诀找商，留意小数点的位置。',
+      explanation:divisor + ' × ' + expected + ' = ' + dividend + '，所以商是 ' + expected + '。'};
+  });
+}
+const easierDivision = easyDivisionFor(dayNumber);
 const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
@@ -127,7 +141,8 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
-  if (run.bankVersion === daily.mentalBankVersion) return bank;
+  if (run.bankVersion === daily.mentalBankVersion) return bank.map((question, index) =>
+    index >= run.easyDivisionFrom && easierDivision[index] ? easierDivision[index] : question);
   return run.questionIndexes ? run.questionIndexes.map(index => legacyBank[index]) : legacyBank;
 }
 
@@ -140,15 +155,20 @@ function read() {
   const stored = daily.read('mental', day);
   const total = daily.count('mental', stored);
   const indexes = stored.questionIndexes;
-  const fresh = {...empty(), bankVersion:daily.mentalBankVersion};
+  const fresh = {...empty(), bankVersion:daily.mentalBankVersion, easyDivisionFrom:0};
   if (!daily.isStarted(stored) && !stored.answers.length) return fresh;
   const validPlan = Array.isArray(indexes) && indexes.length === total &&
     new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && legacyBank[index]);
   if (!validAnswers(stored.answers) || stored.answers.length > total ||
       !Number.isInteger(stored.cursor) || stored.cursor < 0 || stored.cursor > stored.answers.length ||
       (indexes && !validPlan)) return fresh;
-  const run = !stored.bankVersion && !indexes && total < legacyBank.length
+  let run = !stored.bankVersion && !indexes && total < legacyBank.length
     ? {...stored, questionIndexes: makePlan(stored.answers.length)} : stored;
+  // Keep the original wording and answer key for questions already answered.
+  if (run.bankVersion === daily.mentalBankVersion && !Number.isInteger(run.easyDivisionFrom) &&
+      !daily.isSubmitted('mental', run)) {
+    run = {...run, easyDivisionFrom:run.answers.length};
+  }
   if (run.cursor === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total - 1};
   return run;
 }
