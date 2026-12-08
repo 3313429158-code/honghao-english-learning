@@ -15,7 +15,8 @@ const courseSummaries = {
 const classroom = 'https://yuan17377374946-cpu.github.io/honghao-english-learning/';
 const lessons = {
   quantityRelations: {subject: 'math', title: '数量关系闯关 · 读题选算式', detail: '北师大版六上全册，96 题可分章练习', url: 'quantity-relations/'},
-  mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、分数约分、单位换算，每天 12 题', url: 'mental-math/'},
+  mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、分数约分、单位换算，每天 10 题', url: 'mental-math/'},
+  stationeryShop: {subject: 'math', title: '宏仁的文具店', detail: '开店练百分数、折扣、利润和利息，答对得积分', url: '../math/stationery-shop/'},
   percentClassroom: {subject: 'math', title: '百分数 · 课堂选择题', detail: '荣德基《好卷》A、B 卷，逐题作答和讲解', url: 'percent-papers/classroom.html'},
   percentPapers: {subject: 'math', title: '百分数单元测验 · A、B 卷', detail: '荣德基《好卷》第七单元原题，在线作答、交卷核对', url: 'percent-papers/'},
   conversion: {subject: 'math', title: '百格转换站', detail: '百分数、分数和小数互化', url: classroom + 'percent-detective/percent-fraction.html'},
@@ -34,7 +35,7 @@ const lessons = {
   review: {subject: 'english', title: 'Unit 1–3 复习', detail: '单词配对、短语辨析和语法回练', url: classroom + 'hongren-u1-u3-review/'}
 };
 
-const recentLessons = [lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
+const recentLessons = [lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
 
 const reviewTopics = {
   chinese: [
