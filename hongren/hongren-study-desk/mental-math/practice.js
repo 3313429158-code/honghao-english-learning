@@ -125,6 +125,25 @@ function easyDivisionFor(number) {
   });
 }
 const easierDivision = easyDivisionFor(dayNumber);
+
+function easyMultiplicationFor(number) {
+  const rand = generator(539137 + number * 283);
+  const groups = [
+    [[20, 0.7], [30, 0.6], [40, 0.3], [50, 0.8], [60, 0.4], [80, 0.5]],
+    [[40, 0.8], [50, 0.6], [60, 0.7], [70, 0.4], [80, 0.9], [90, 0.3]],
+    [[100, 2.85], [200, 0.24], [300, 0.21], [400, 0.12], [100, 3.46], [200, 0.45]]
+  ];
+  return groups.map(choices => {
+    const [factor, decimal] = choices[rand(0, choices.length - 1)];
+    const unit = factor % 100 === 0 ? 100 : 10;
+    const scaled = Math.round(decimal * unit);
+    const multiplier = factor / unit;
+    return {kind:'整十数乘小数', expression:factor + ' × ' + decimal, expected:scaled * multiplier,
+      help:multiplier === 1 ? '乘 100，把小数点向右移两位。' : '先把小数乘 ' + unit + '，再乘 ' + multiplier + '。',
+      explanation:decimal + ' × ' + unit + ' = ' + scaled + '，' + scaled + ' × ' + multiplier + ' = ' + scaled * multiplier + '。'};
+  });
+}
+const easierMultiplication = easyMultiplicationFor(dayNumber);
 const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
@@ -141,8 +160,11 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
-  if (run.bankVersion === daily.mentalBankVersion) return bank.map((question, index) =>
-    index >= run.easyDivisionFrom && easierDivision[index] ? easierDivision[index] : question);
+  if (run.bankVersion === daily.mentalBankVersion) return bank.map((question, index) => {
+    if (index >= run.easyDivisionFrom && easierDivision[index]) return easierDivision[index];
+    if (index >= run.easyMultiplicationFrom && easierMultiplication[index - 3]) return easierMultiplication[index - 3];
+    return question;
+  });
   return run.questionIndexes ? run.questionIndexes.map(index => legacyBank[index]) : legacyBank;
 }
 
@@ -155,7 +177,7 @@ function read() {
   const stored = daily.read('mental', day);
   const total = daily.count('mental', stored);
   const indexes = stored.questionIndexes;
-  const fresh = {...empty(), bankVersion:daily.mentalBankVersion, easyDivisionFrom:0};
+  const fresh = {...empty(), bankVersion:daily.mentalBankVersion, easyDivisionFrom:0, easyMultiplicationFrom:0};
   if (!daily.isStarted(stored) && !stored.answers.length) return fresh;
   const validPlan = Array.isArray(indexes) && indexes.length === total &&
     new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && legacyBank[index]);
@@ -168,6 +190,10 @@ function read() {
   if (run.bankVersion === daily.mentalBankVersion && !Number.isInteger(run.easyDivisionFrom) &&
       !daily.isSubmitted('mental', run)) {
     run = {...run, easyDivisionFrom:run.answers.length};
+  }
+  if (run.bankVersion === daily.mentalBankVersion && !Number.isInteger(run.easyMultiplicationFrom) &&
+      !daily.isSubmitted('mental', run)) {
+    run = {...run, easyMultiplicationFrom:run.answers.length};
   }
   if (run.cursor === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total - 1};
   return run;
