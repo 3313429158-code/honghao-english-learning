@@ -140,7 +140,8 @@ function sell(label, price) {
 function currentTask() {
   const {step, price, discount, deposit, years, cash} = store;
   const finalPrice = decimal(price * discount / 10);
-  const interest = decimal(deposit * yearlyRate / 100 * years);
+  const periodRate = yearlyRate * years;
+  const interest = decimal(deposit * periodRate / 100);
   const regularProfit = price - giftCost;
   const regularRate = regularProfit * 100 / giftCost;
   const promotionProfit = finalPrice - giftCost;
@@ -154,8 +155,18 @@ function currentTask() {
     case 6: return {room:4,title:"补上丢失的原价",prompt:"练习小票只剩下“打八折，实付 80 元”。原价没有印出来，请你补回去。",art:bar("成交价 80 元 · 80%","原价 ？ · 100%",80),bases:["实付 80 元","原价（待求）"],base:1,fields:[field("原价（元）",100)],hint:"80 元对应 80%，想一想 10% 和 100% 分别是多少元。",success:"原价 × 80%＝80 元，所以原价＝80 ÷ 80%＝100 元。"};
     case 7: return {room:4,title:"补上丢失的进价",prompt:"另一张练习小票写着“售价 75 元，利润率 50%”。请你查出进价。",art:bar("进价 ？ · 100%","售价 75 元 · 150%",66.667),bases:["进价（待求）","售价 75 元"],base:0,fields:[field("进价（元）",50)],hint:"售价 75 元对应进价的 150%。150% 是三份 50%，先算一份是多少。",success:"进价 × 150%＝75 元，所以进价＝75 ÷ 150%＝50 元。"};
     case 8: return {room:5,title:"挑一张存单",prompt:"柜台还有 "+cash+" 元。游戏银行年利率 "+yearlyRate+"%，按单利计算。选一笔本金，再选存半年还是一年。",terms:true,fields:[{name:"存入本金（元）",options:deposits.filter(amount=>amount<=cash)}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
-    case 9: return {room:5,title:"给存单算利息",prompt:"本金 "+deposit+" 元，年利率 "+yearlyRate+"%，存 "+(years===1?"一年":"半年")+"。利息有多少？到期总共能拿回多少？",bases:["存入的本金 "+deposit+" 元","到期拿回的钱"],base:0,fields:[field("利息（元）",interest),field("到期本息和（元）",deposit+interest)],hint:"每存 100 元，一年利息 4 元，半年利息 2 元。到期还会拿回本金。",success:"这张存单预计产生利息 "+money(interest)+"，到期本息和 "+money(deposit+interest)+"。",apply(){post("转入银行存款",-deposit);}};
-    case 10: return {room:5,title:"读懂一张旧存单",prompt:"另一张练习存单写着“年利率 4%，存一年，利息 8 元”。原来存进去了多少元？",bases:["利息 8 元","本金（待求）"],base:1,fields:[field("本金（元）",200)],hint:"每存 100 元，一年利息 4 元。8 元里有几个 4 元？",success:"本金＝8 ÷ 4%＝200 元。",next:"查看营业结算"};
+    case 9: return {
+      room:5,
+      title:"给存单算利息",
+      prompt:"本金 "+deposit+" 元，年利率 "+yearlyRate+"%，存 "+(years===1?"一年":"半年")+"。先算这段存期的利息占本金的百分之几，再算利息和本息和。",
+      bases:["存入的本金 "+deposit+" 元","到期拿回的钱"],
+      base:0,
+      fields:[field("这段存期的利率（%）",periodRate),field("利息（元）",interest),field("到期本息和（元）",deposit+interest)],
+      hint:"先用年利率乘存期（半年是 0.5 年），再用本金乘算出的百分率。最后把本金和利息相加。",
+      success:yearlyRate+"% × "+years+"＝"+periodRate+"%，"+deposit+" × "+periodRate+"%＝"+interest+" 元。到期本息和 "+money(deposit+interest)+"。",
+      apply(){post("转入银行存款",-deposit);}
+    };
+    case 10: return {room:5,title:"读懂一张旧存单",prompt:"另一张练习存单写着“年利率 4%，存一年，利息 8 元”。原来存进去了多少元？",bases:["利息 8 元","本金（待求）"],base:1,fields:[field("本金（元）",200)],hint:"一年利息等于本金的 4%。已知对应 4% 的金额，除以 4% 就能求出本金。",success:"本金＝8 ÷ 4%＝200 元。",next:"查看营业结算"};
     default: return {room:6,title:"今天打烊啦"};
   }
 }
