@@ -451,6 +451,7 @@ dialog::backdrop { background: #142a21a6; }
       <div class="nav-group">
         <p class="nav-label">学习工具</p>
         <a href="../../physics/physics-catalog.html"><span data-icon="book"></span>物理实验目录</a>
+        <a href="../../physics/physics-lamp-connections.html"><span data-icon="book"></span>第 51 号实验</a>
         <a href="#analysis" data-page="analysis"><span data-icon="chart"></span>错题分析</a>
         <a href="#variants" data-page="variants"><span data-icon="layers"></span>举一反三</a>
         <a href="#plan" data-page="plan"><span data-icon="calendar"></span>复习计划</a>
@@ -1108,7 +1109,7 @@ function renderSubject(subject) {
   const physicsResources = subject === 'physics'
     ? '<section class="panel">' + heading('3D 物理实验室', 'book')
       + '<p class="panel-subtitle">94 项可操作的实验演示</p>'
-      + '<div class="action-row"><a class="button primary" href="../../physics/physics-catalog.html?v=14">打开实验目录</a></div></section>'
+      + '<div class="action-row"><a class="button primary" href="../../physics/physics-lamp-connections.html">第 51 号实验 · 串联与并联</a><a class="button secondary" href="../../physics/physics-catalog.html?v=14">打开实验目录</a></div></section>'
     : '';
   return mathResources + englishLesson + physicsResources + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
