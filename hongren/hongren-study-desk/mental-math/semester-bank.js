@@ -1,0 +1,112 @@
+'use strict';
+
+function semesterMentalQuestions(number) {
+  const rand = generator(923549 + number * 769);
+  const choose = items => items[rand(0, items.length - 1)];
+
+  const add = rand(12, 69);
+  const sum = (Math.ceil(add / 10) + rand(1, 3)) * 10;
+  const minuend = rand(6, 12) * 10 + rand(0, 4);
+  const sub = rand(15, 38);
+  const divisor = choose([2, 4, 5, 8, 20, 40, 50]);
+  const quotient = rand(2, 9);
+  const [numerator, denominator, factor] = choose([
+    [1,3,17], [1,4,16], [1,4,23], [1,5,24], [2,3,30], [3,5,20], [2,5,50], [3,4,25], [3,8,20]
+  ]);
+  const [a, b] = choose([[2,3], [3,5], [3,4], [4,5], [4,7], [5,8]]);
+  const gcd = choose([100, 200, 300, 400, 500]);
+
+  const [tens, percent] = choose([[2,35], [3,20], [4,75], [5,12], [6,50], [7,30], [8,25], [9,40], [6,15]]);
+  const count = rand(2, 6);
+  const x = rand(3, 9);
+  const adjust = rand(1, 5);
+  const subtract = number % 2 === 0;
+
+  return [
+    {kind:'小数加法', expression:add / 10 + ' + ' + (sum - add) / 10, expected:sum / 10},
+    {kind:'小数减法', expression:minuend / 10 + ' − ' + sub / 10, expected:(minuend - sub) / 10},
+    easyMultiplicationFor(number)[0],
+    {kind:'小数除法', expression:divisor * quotient / 10 + ' ÷ ' + divisor, expected:quotient / 10,
+      help:'用乘法口诀倒着想，留意小数点的位置。'},
+    reduction(numerator, denominator, factor),
+    {kind:'最大公因数', expression:a * gcd + ' 和 ' + b * gcd, relation:' → ', expected:gcd,
+      help:'求这两个数的最大公因数。',
+      explanation:'两数同时除以 ' + gcd + ' 后得到 ' + a + ' 和 ' + b + '，它们只有公因数 1。'},
+    mixedFormQuestion(number),
+    {kind:'整十数乘百分数', expression:tens * 10 + ' × ' + percent + '%', expected:tens * percent / 10,
+      explanation:percent + '% = ' + percent / 100 + '，也可以先算 10 × ' + percent + '%，再乘 ' + tens + '。'},
+    {kind:'用字母表示数', expression:'x = ' + x + ' 时，' + count + 'x' + (subtract ? ' − ' : ' + ') + adjust,
+      expected:count * x + (subtract ? -adjust : adjust),
+      help:count + 'x 表示 ' + count + ' 乘 x，把 x 的值代进去。'},
+    semesterRotation(number, choose),
+    ...semesterUnitQuestions(number, rand)
+  ];
+}
+
+function mixedFormQuestion(number) {
+  const equivalents = [[1,2,50], [1,4,25], [3,4,75], [1,5,20], [2,5,40], [3,5,60],
+    [4,5,80], [1,8,12.5], [3,8,37.5], [1,10,10], [3,20,15], [7,20,35], [5,4,125]];
+  const [n, d, percent] = equivalents[(number * 5 + Math.floor(number / 6)) % equivalents.length];
+  const decimal = percent / 100;
+  return [
+    {kind:'百分数化小数', expression:percent + '%', expected:decimal},
+    {kind:'小数化百分数', expression:String(decimal), expected:percent, unit:'%'},
+    {kind:'分数化百分数', fraction:[n,d], expected:percent, unit:'%'},
+    {kind:'百分数化分数', expression:percent + '%', expected:[n,d]},
+    {kind:'分数化小数', fraction:[n,d], expected:decimal},
+    {kind:'小数化分数', expression:String(decimal), expected:[n,d]}
+  ][number % 6];
+}
+
+function semesterRotation(number, choose) {
+  const [a, b] = choose([[2,3], [3,4], [2,5], [3,5], [3,8]]);
+  const radius = choose([2, 3, 4, 5, 6]);
+  const present = choose([12, 14, 15, 16, 17, 18]);
+  return [
+    {kind:'分数乘法', expression:(b * 4) + ' × ', fraction:[a,b], expected:4 * a,
+      help:'先让整数和分母约分，再乘分子。'},
+    {kind:'分数除法', expression:'', fraction:[a,b], suffix:' ÷ ' + a, expected:[1,b],
+      help:'除以一个整数，可以乘这个整数的倒数。'},
+    {kind:'求比值', expression:'0.' + a + ' ∶ 0.' + b, relation:' → ', expected:[a,b],
+      help:'把比的前项除以后项，用最简分数表示比值。'},
+    {kind:'圆的周长', expression:'半径 ' + radius + ' cm', relation:'，周长 = ', unit:'π 厘米', expected:2 * radius,
+      help:'用 π 表示周长，填写 π 前面的数。'},
+    {kind:'圆的面积', expression:'半径 ' + radius + ' cm', relation:'，面积 = ', unit:'π 平方厘米', expected:radius * radius,
+      help:'用 π 表示面积，填写 π 前面的数。'},
+    {kind:'小数简便计算', expression:'0.25 × ' + (b * 4), expected:b,
+      help:'先找出可以跟 0.25 凑成 1 的因数。'},
+    {kind:'求常见百分率', expression:'报名 20 人，实际到场 ' + present + ' 人', relation:' → ',
+      expected:5 * present, unit:'%', help:'求到场率，用实际到场人数除以报名人数。'}
+  ][number % 7];
+}
+
+function semesterUnitQuestions(number, rand) {
+  const areaGroups = [
+    [['平方米','平方分米',100], ['平方分米','平方厘米',100]],
+    [['平方米','平方分米',100], ['平方分米','平方厘米',100]],
+    [['平方米','平方厘米',10000]],
+    [['公顷','平方米',10000], ['平方千米','公顷',100]]
+  ];
+  const otherUnits = [
+    [['千米','米',1000], ['米','厘米',100], ['米','分米',10]],
+    [['千克','克',1000], ['吨','千克',1000]],
+    [['小时','分钟',60], ['分钟','秒',60]],
+    [['升','毫升',1000], ['立方分米','升',1], ['立方厘米','毫升',1]],
+    [['立方米','立方分米',1000], ['立方分米','立方厘米',1000]]
+  ];
+  return [...areaGroups, otherUnits[number % otherUnits.length]].map((group, index) => {
+    const [larger, smaller, rate] = group[rand(0, group.length - 1)];
+    const tenths = rand(2, 29);
+    const largeToSmall = index < 2 ? index === 0 : (number + index) % 2 === 0;
+    const largerAmount = tenths / 10;
+    const smallerAmount = tenths * rate / 10;
+    return {
+      kind:index < 4 ? '面积单位换算' : '单位换算',
+      expression:largeToSmall ? largerAmount + ' ' + larger : smallerAmount + ' ' + smaller,
+      unit:largeToSmall ? smaller : larger,
+      expected:largeToSmall ? smallerAmount : largerAmount,
+      help:'先判断换算方向，再选乘还是除。',
+      explanation:'1 ' + larger + ' = ' + rate + ' ' + smaller + '。'
+    };
+  });
+}

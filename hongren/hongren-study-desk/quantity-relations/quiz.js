@@ -6,9 +6,19 @@ const today = params.get('mode') === 'daily';
 let restartRequested = today && params.get('restart') === '1';
 const day = today ? daily.exerciseDay('quantity') : daily.dayKey();
 const letters = 'ABCD';
-const questions = quantityBank.flatMap(unit => unit.questions);
-const nineUnits = quantityBank.filter(unit => /^[1-9]$/.test(unit.id));
-const extraUnits = quantityBank.filter(unit => !nineUnits.includes(unit));
+const originalUnits = quantityBank.filter(unit => unit.id !== '商');
+const questions = originalUnits.flatMap(unit => unit.questions);
+const nineUnits = originalUnits.filter(unit => /^[1-9]$/.test(unit.id));
+const extraUnits = originalUnits.filter(unit => !nineUnits.includes(unit));
+const otherDailyUnits = originalUnits.filter(unit => unit.id !== '7');
+const byNumber = new Map(quantityBank.flatMap(unit => unit.questions).map(question => [question.number, question]));
+const percentTopics = [
+  [63, 97, 65, 98, 66, 99, 70, 100, 64],
+  [101, 67, 102, 68, 103, 104],
+  [105, 106, 69, 107, 108],
+  [109, 110, 111, 112],
+  [71, 113, 114, 72, 115, 116]
+];
 const extraRounds = Math.max(...extraUnits.map(unit => unit.questions.length));
 const extras = Array.from({length: extraRounds}, (_, index) =>
   extraUnits.flatMap(unit => unit.questions.slice(index, index + 1))).flat();
@@ -37,6 +47,21 @@ function formatted(value) {
 function mixedItems(dayNumber) {
   const items = nineUnits.map(unit => unit.questions[dayNumber % unit.questions.length]);
   items.push(extras[dayNumber % extras.length]);
+  return shuffle(items, dayNumber);
+}
+
+function percentMix(dayNumber) {
+  const percent = percentTopics.map((group, index) => byNumber.get(group[(dayNumber + index * 2) % group.length]));
+  const other = Array.from({length: 5}, (_, index) => {
+    const position = dayNumber * 5 + index;
+    const unit = otherDailyUnits[position % otherDailyUnits.length];
+    const round = Math.floor(position / otherDailyUnits.length);
+    return unit.questions[round % unit.questions.length];
+  });
+  return shuffle([...percent, ...other], dayNumber);
+}
+
+function shuffle(items, dayNumber) {
   let seed = dayNumber + 1;
   for (let i = items.length - 1; i > 0; i--) {
     seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
@@ -49,6 +74,9 @@ function mixedItems(dayNumber) {
 function itemsFor(index, run = savedRound ?? empty()) {
   if (!today) return quantityBank[index].questions;
   const dayNumber = daily.dayNumber(day);
+  if (run.schedule === daily.currentQuantitySchedule || (!daily.isStarted(run) && !run.answers.length)) {
+    return percentMix(dayNumber);
+  }
   if (daily.count('quantity', run) === daily.tasks.quantity.count) return mixedItems(dayNumber);
   // Older attempts used five consecutive questions. Keep the mapping for answers already in progress.
   return Array.from({length: 5}, (_, i) => questions[(dayNumber * 5 + i) % questions.length]);
@@ -121,7 +149,7 @@ function render(focus = false) {
   }
   if (today && !daily.isStarted(savedRound) && !daily.isSubmitted('quantity', savedRound)) {
     const total = daily.count('quantity', savedRound);
-    const detail = total === daily.tasks.quantity.count ? '九个单元混合练习，另有 1 道轮换题。' : '';
+    const detail = total === daily.tasks.quantity.count ? '5 道百分数应用，5 道上册其他单元轮换。' : '';
     game.innerHTML = '<h2 id="game-title" tabindex="-1">今日数量关系闯关</h2>' +
       '<p class="result-text">共 ' + total + ' 题。' + detail + '做完后统一提交，再重练错题。</p>' +
       '<div class="action-row"><button class="button primary" type="button" data-action="start">开始闯关</button></div>';
