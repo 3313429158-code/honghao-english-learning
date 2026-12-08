@@ -106,7 +106,7 @@ function stat(value, label) {
 
 function summaryStats() {
   const result = totals();
-  return `<div class="stats">${stat(questionBank.length, '题库总题数')}${stat(result.answered, '已做题数')}${stat(percentage(result.correct, result.answered), '累计正确率')}${stat(result.wrong, '待重练错题')}</div>`;
+  return `<div class="stats">${stat(questionBank.length.toLocaleString('zh-CN'), '题库总题数')}${stat(result.answered, '已做题数')}${stat(percentage(result.correct, result.answered), '累计正确率')}${stat(result.wrong, '待重练错题')}</div>`;
 }
 
 function chapterCard(chapter) {
@@ -135,23 +135,104 @@ function showChapters() {
   const panels = volumes.map((name, i) => {
     if (filter !== 'all' && Number(filter) !== i) return '';
     const items = chapters.filter(chapter => chapter.volume === i);
-    return `<section class="volume"><h3>${name}<span>${items.length} 章</span></h3><div class="grid">${items.map(chapterCard).join('')}</div></section>`;
+    return `<section class="volume" data-volume="${i}"><h3>${name}<span>${items.length} 章</span></h3><div class="grid">${items.map(chapterCard).join('')}</div></section>`;
   }).join('');
   const resume = progressState.session && !progressState.session.completed
     ? '<a class="button secondary" href="#practice">继续上次练习</a>' : '';
   main.innerHTML = `<section class="hero" aria-labelledby="page-title">
-    <div class="hero-art" aria-hidden="true"><span class="orbit"></span><span class="orbit"></span><span class="orbit"></span></div>
-    <p class="hero-kicker">人教版修订教材 · ${chapters.length} 章</p>
-    <h1 id="page-title">初中物理刷题</h1>
-    <p>选章节练习，答完一题就能看解析。</p>
-    <div class="actions"><button class="button primary" data-action="mix">全册混刷 12 题</button>${resume}</div>
+    <div class="hero-copy">
+      <p class="hero-kicker">人教版修订教材 · ${chapters.length} 章</p>
+      <h1 id="page-title">初中物理刷题</h1>
+      <p class="hero-lead">按考点刷单选，随时看解析和正确率。</p>
+      <div class="actions"><button class="button primary" data-action="mix">全册混刷 12 题</button>${resume}</div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <canvas class="scope"></canvas>
+    </div>
   </section>
   ${summaryStats()}
   <section aria-labelledby="chapter-title">
-    <div class="section-heading"><div><h2 id="chapter-title">按章节练习</h2></div></div>
-    <div class="filters" aria-label="筛选教材册次">${choices}</div>
+    <div class="section-heading catalog-heading">
+      <h2 id="chapter-title">按章节练习</h2>
+      <div class="filters" role="group" aria-label="筛选教材册次">${choices}</div>
+    </div>
     ${panels}
   </section>`;
+  drawScope(main.querySelector('.scope'));
+}
+
+function drawScope(canvas) {
+  const context = canvas?.getContext('2d');
+  if (!context) return;
+  const width = 600;
+  const height = 300;
+  const scale = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = width * scale;
+  canvas.height = height * scale;
+  context.scale(scale, scale);
+
+  const left = 35;
+  const right = 572;
+  const top = 25;
+  const bottom = 258;
+  const middle = (top + bottom) / 2;
+  const axis = 75;
+  const stepX = 44;
+  const stepY = 30;
+
+  function line(x1, y1, x2, y2, color) {
+    context.strokeStyle = color;
+    context.beginPath();
+    context.moveTo(x1, y1);
+    context.lineTo(x2, y2);
+    context.stroke();
+  }
+
+  const background = context.createLinearGradient(0, top, 0, bottom);
+  background.addColorStop(0, '#0d2438');
+  background.addColorStop(1, '#0a192d');
+  context.fillStyle = background;
+  context.fillRect(left, top, right - left, bottom - top);
+  context.strokeStyle = '#29465c';
+  context.strokeRect(left, top, right - left, bottom - top);
+  for (let x = axis; x < right; x += stepX) line(x, top, x, bottom, '#1e3b51');
+  for (let y = middle - 3 * stepY; y < bottom; y += stepY) line(left, y, right, y, '#1e3b51');
+  line(left, middle, right, middle, '#49667a');
+  line(axis, top, axis, bottom, '#49667a');
+  for (let x = axis; x < right; x += 11) line(x, middle - 3, x, middle + 3, '#49667a');
+  for (let y = middle - 3 * stepY; y < bottom; y += 10) line(axis - 3, y, axis + 3, y, '#49667a');
+
+  function trace(color, amplitude, phase, glow) {
+    context.save();
+    context.strokeStyle = color;
+    context.lineWidth = glow ? 2.2 : 1.5;
+    context.shadowColor = color;
+    context.shadowBlur = glow ? 14 : 0;
+    context.beginPath();
+    for (let x = left + 1; x < right; x++) {
+      const time = (x - axis) / (2 * stepX);
+      const y = middle - amplitude * Math.sin(time * Math.PI + phase);
+      if (x === left + 1) context.moveTo(x, y);
+      else context.lineTo(x, y);
+    }
+    context.stroke();
+    context.restore();
+  }
+
+  trace('#e8b276b3', 37, Math.PI / 3, false);
+  trace('#5ce7ee', 72, 0, true);
+  context.fillStyle = '#a4c8d9';
+  context.font = '13px system-ui';
+  context.fillText('U', axis + 8, top + 14);
+  context.fillText('t', right - 16, middle - 9);
+  context.fillStyle = '#59dce8';
+  context.fillRect(left, bottom + 16, 14, 2);
+  context.fillStyle = '#e8b276';
+  context.fillRect(left + 63, bottom + 16, 14, 2);
+  context.fillStyle = '#a4c8d9';
+  context.font = '12px ui-monospace, monospace';
+  context.fillText('U₁', left + 21, bottom + 21);
+  context.fillText('U₂', left + 84, bottom + 21);
 }
 
 function showGuide(id) {
@@ -229,7 +310,7 @@ function showQuiz(session) {
     const checked = option === (marked ? answer : draft);
     return `<label class="option ${style}">
       <input type="radio" name="answer" value="${option}" ${checked ? 'checked' : ''} ${marked ? 'disabled' : ''}>
-      <span class="letter">${letters[i]}</span><span>${safe(question.options[option])}</span>
+      <span class="letter">${letters[i]}</span><span class="option-text">${safe(question.options[option])}</span>
       ${status ? `<span class="option-state">${status}</span>` : ''}
     </label>`;
   }).join('');
@@ -244,8 +325,10 @@ function showQuiz(session) {
   const hintButton = marked ? '' : `<button class="button" data-action="hint" aria-expanded="${hintOpen}" aria-controls="hint">${hintOpen ? '收起提示' : '看提示'}</button>`;
   main.innerHTML = `<section class="quiz">
     <div class="quiz-head"><a class="button" href="#${session.back}">${session.back === 'mistakes' ? '返回错题本' : '返回章节'}</a><strong>${safe(session.title)}</strong></div>
-    <div class="quiz-meta"><span>第 ${session.index + 1} / ${session.order.length} 题</span><span>本轮正确率 ${percentage(result.correct, result.answered)}${result.answered ? `（${result.correct}/${result.answered}）` : ''}</span></div>
-    <progress value="${result.answered}" max="${session.order.length}" aria-label="本轮已答题目"></progress>
+    <div class="quiz-progress">
+      <div class="quiz-meta"><span>第 <b>${session.index + 1}</b> / ${session.order.length} 题</span><span>本轮正确率 <b>${percentage(result.correct, result.answered)}</b>${result.answered ? `（${result.correct}/${result.answered}）` : ''}</span></div>
+      <progress value="${result.answered}" max="${session.order.length}" aria-label="本轮已答题目"></progress>
+    </div>
     <article class="question">
       <div class="level">${safe(question.level)} · ${marked ? safe(question.topic) : '单选题'}</div>
       <h1>${safe(question.stem)}</h1>
