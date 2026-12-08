@@ -264,7 +264,10 @@ for (const line of rawBank.trim().split('\n')) {
     chapters.push({ id, title: title.slice(1), volume: id <= 6 ? 0 : id <= 12 ? 1 : 2, skills, questions: [] });
     continue;
   }
-  const chapter = chapters.at(-1);
+  addWrittenQuestion(chapters.at(-1), fields);
+}
+
+function addWrittenQuestion(chapter, fields) {
   const [topic, level, prompt, correct, first, second, third, hint, explanation] = fields;
   const [stem, figure] = prompt.split('@');
   chapter.questions.push({
@@ -272,5 +275,15 @@ for (const line of rawBank.trim().split('\n')) {
     topic, level: level === '▲' ? '基础' : '提升', stem, figure,
     options: [correct, first, second, third], hint, explanation,
   });
+}
+let upperChapter;
+for (const line of upperPractice.trim().split('\n')) {
+  if (!line.trim()) continue;
+  if (line.startsWith('#')) upperChapter = chapters[Number(line.slice(1)) - 1];
+  else addWrittenQuestion(upperChapter, line.split('|'));
+}
+
+for (const topics of [upperTopics, lowerTopics, nineTopicsA, nineTopicsB]) {
+  appendTopicQuestions(chapters, topics);
 }
 const questionBank = chapters.flatMap(chapter => chapter.questions);

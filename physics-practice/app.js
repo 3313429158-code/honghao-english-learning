@@ -122,7 +122,7 @@ function chapterCard(chapter) {
     <p class="chapter-progress">${safe(status)}</p>
     <div class="actions">
       <button class="button" data-action="guide" data-id="${chapter.id}" aria-label="${safe(chapter.title)}考点与考法">考点与考法</button>
-      <button class="button start-button" data-action="start" data-id="${chapter.id}" aria-label="开始练习${safe(chapter.title)}">开始练习</button>
+      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="开始练习${safe(chapter.title)}">刷 15 题</button>
     </div>
   </article>`;
 }
@@ -168,7 +168,8 @@ function showGuide(id) {
     <p>${chapterLabel(chapter.id)} · 考点与考法</p>
     <dl>${descriptions}</dl>
     <div class="actions">
-      <button class="button primary" data-action="start" data-id="${id}">练全部 ${chapter.questions.length} 题</button>
+      <button class="button primary" data-action="start" data-id="${id}" data-short="true">刷 15 题</button>
+      <button class="button" data-action="start" data-id="${id}">练全部 ${chapter.questions.length} 题</button>
       <button class="button" data-action="start" data-id="${id}" data-level="基础">基础 ${basic} 题</button>
       <button class="button" data-action="start" data-id="${id}" data-level="提升">提升 ${advanced} 题</button>
     </div>`;
@@ -193,6 +194,26 @@ function drawCurrentFigure() {
   if (canvas) drawFigure(canvas, canvas.dataset.kind);
 }
 
+function questionFigure(id) {
+  if (!id) return '';
+  const rows = questionTables[id];
+  if (!rows) {
+    const description = safe(figureDescriptions[id]);
+    return `<figure class="figure"><canvas data-kind="${safe(id)}" role="img" aria-label="${description}">${description}</canvas></figure>`;
+  }
+  const header = rows[0].map(value => `<th scope="col">${safe(value)}</th>`).join('');
+  const body = rows.slice(1).map(([name, ...values]) =>
+    `<tr><th scope="row">${safe(name)}</th>${values.map(value => `<td>${safe(value)}</td>`).join('')}</tr>`,
+  ).join('');
+  return `<div class="table-frame figure practice-table"><table aria-label="题目数据"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>`;
+}
+
+function pickPracticeQuestions(questions, count) {
+  const fresh = questions.filter(question => !Object.hasOwn(progressState.latest, question.id));
+  const seen = questions.filter(question => Object.hasOwn(progressState.latest, question.id));
+  return [...shuffle(fresh), ...shuffle(seen)].slice(0, count);
+}
+
 function showQuiz(session) {
   const item = session.order[session.index];
   const question = lookup.get(item.id);
@@ -201,7 +222,7 @@ function showQuiz(session) {
   const result = sessionTotals(session);
   const right = answer === 0;
   const displayedAnswer = letters[item.options.indexOf(0)];
-  const figure = question.figure ? `<figure class="figure"><canvas data-kind="${question.figure}" role="img" aria-label="${safe(figureDescriptions[question.figure])}">${safe(figureDescriptions[question.figure])}</canvas></figure>` : '';
+  const figure = questionFigure(question.figure);
   const options = item.options.map((option, i) => {
     const style = marked ? (option === 0 ? 'correct' : option === answer ? 'wrong' : '') : option === draft ? 'chosen' : '';
     const status = marked && option === 0 ? '正确选项' : marked && option === answer ? '你的选择' : '';
@@ -310,7 +331,7 @@ document.addEventListener('change', event => {
 document.addEventListener('click', event => {
   const control = event.target.closest('button[data-action]');
   if (!control || control.disabled) return;
-  const { action, id, level } = control.dataset;
+  const { action, id, level, short } = control.dataset;
   const session = progressState.session;
   if (action === 'filter') {
     filter = id;
@@ -323,12 +344,10 @@ document.addEventListener('click', event => {
     const chapter = chapters[Number(id) - 1];
     const questions = level ? chapter.questions.filter(question => question.level === level) : chapter.questions;
     const title = chapterLabel(chapter.id) + ' · ' + chapter.title + (level ? ' · ' + level : '');
-    begin(questions, title);
+    begin(short ? pickPracticeQuestions(questions, 15) : questions, title);
   }
   if (action === 'mix') {
-    const fresh = questionBank.filter(question => !Object.hasOwn(progressState.latest, question.id));
-    const seen = questionBank.filter(question => Object.hasOwn(progressState.latest, question.id));
-    begin([...shuffle(fresh), ...shuffle(seen)].slice(0, 12), '全册混刷');
+    begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
   }
   if (action === 'retry-all') begin(wrongQuestions(), '错题重练', 'mistakes');
   if (action === 'retry-one') begin([lookup.get(id)], '错题重练', 'mistakes');
