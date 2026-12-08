@@ -116,6 +116,7 @@ function chapterCard(chapter) {
     ? `已做 ${result.answered}/${chapter.questions.length} · 正确率 ${percentage(result.correct, result.answered)}`
     : `${chapter.questions.length} 道单选题`;
   return `<article class="chapter">
+    <canvas class="chapter-art" data-apparatus="${chapter.id}" aria-hidden="true"></canvas>
     <p class="chapter-number">${chapterLabel(chapter.id)}</p>
     <h4>${safe(chapter.title)}</h4>
     <p class="topic-list">${safe(topics)}</p>
@@ -159,6 +160,7 @@ function showChapters() {
     ${panels}
   </section>`;
   drawScope(main.querySelector('.scope'));
+  renderApparatus(main);
 }
 
 function drawScope(canvas) {
@@ -189,25 +191,25 @@ function drawScope(canvas) {
   }
 
   const background = context.createLinearGradient(0, top, 0, bottom);
-  background.addColorStop(0, '#0d2438');
-  background.addColorStop(1, '#0a192d');
+  background.addColorStop(0, '#f0f8ff');
+  background.addColorStop(1, '#eaf5ff');
   context.fillStyle = background;
   context.fillRect(left, top, right - left, bottom - top);
-  context.strokeStyle = '#29465c';
+  context.strokeStyle = '#b4d4eb';
   context.strokeRect(left, top, right - left, bottom - top);
-  for (let x = axis; x < right; x += stepX) line(x, top, x, bottom, '#1e3b51');
-  for (let y = middle - 3 * stepY; y < bottom; y += stepY) line(left, y, right, y, '#1e3b51');
-  line(left, middle, right, middle, '#49667a');
-  line(axis, top, axis, bottom, '#49667a');
-  for (let x = axis; x < right; x += 11) line(x, middle - 3, x, middle + 3, '#49667a');
-  for (let y = middle - 3 * stepY; y < bottom; y += 10) line(axis - 3, y, axis + 3, y, '#49667a');
+  for (let x = axis; x < right; x += stepX) line(x, top, x, bottom, '#c7e0f2');
+  for (let y = middle - 3 * stepY; y < bottom; y += stepY) line(left, y, right, y, '#c7e0f2');
+  line(left, middle, right, middle, '#6d9ec4');
+  line(axis, top, axis, bottom, '#6d9ec4');
+  for (let x = axis; x < right; x += 11) line(x, middle - 3, x, middle + 3, '#6d9ec4');
+  for (let y = middle - 3 * stepY; y < bottom; y += 10) line(axis - 3, y, axis + 3, y, '#6d9ec4');
 
   function trace(color, amplitude, phase, glow) {
     context.save();
     context.strokeStyle = color;
     context.lineWidth = glow ? 2.2 : 1.5;
     context.shadowColor = color;
-    context.shadowBlur = glow ? 14 : 0;
+    context.shadowBlur = glow ? 5 : 0;
     context.beginPath();
     for (let x = left + 1; x < right; x++) {
       const time = (x - axis) / (2 * stepX);
@@ -219,17 +221,17 @@ function drawScope(canvas) {
     context.restore();
   }
 
-  trace('#e8b276b3', 37, Math.PI / 3, false);
-  trace('#5ce7ee', 72, 0, true);
-  context.fillStyle = '#a4c8d9';
+  trace('#b4652c', 37, Math.PI / 3, false);
+  trace('#147ab8', 72, 0, true);
+  context.fillStyle = '#2f6087';
   context.font = '13px system-ui';
   context.fillText('U', axis + 8, top + 14);
   context.fillText('t', right - 16, middle - 9);
-  context.fillStyle = '#59dce8';
+  context.fillStyle = '#147ab8';
   context.fillRect(left, bottom + 16, 14, 2);
-  context.fillStyle = '#e8b276';
+  context.fillStyle = '#b4652c';
   context.fillRect(left + 63, bottom + 16, 14, 2);
-  context.fillStyle = '#a4c8d9';
+  context.fillStyle = '#2f6087';
   context.font = '12px ui-monospace, monospace';
   context.fillText('U₁', left + 21, bottom + 21);
   context.fillText('U₂', left + 84, bottom + 21);
@@ -245,8 +247,14 @@ function showGuide(id) {
   const basic = chapter.questions.filter(question => question.level === '基础').length;
   const advanced = chapter.questions.length - basic;
   guide.innerHTML = `<button class="dialog-x" data-action="close" aria-label="关闭考点">×</button>
-    <h2 id="guide-title">${safe(chapter.title)}</h2>
-    <p>${chapterLabel(chapter.id)} · 考点与考法</p>
+    <div class="guide-heading">
+      <div><h2 id="guide-title">${safe(chapter.title)}</h2>
+      <p>${chapterLabel(chapter.id)} · 考点与考法</p></div>
+      <figure class="guide-apparatus">
+        <canvas data-apparatus="${id}" aria-hidden="true"></canvas>
+        <figcaption>${safe(apparatusNames[id - 1])}</figcaption>
+      </figure>
+    </div>
     <dl>${descriptions}</dl>
     <div class="actions">
       <button class="button primary" data-action="start" data-id="${id}" data-short="true">刷 15 题</button>
@@ -255,6 +263,7 @@ function showGuide(id) {
       <button class="button" data-action="start" data-id="${id}" data-level="提升">提升 ${advanced} 题</button>
     </div>`;
   guide.showModal();
+  renderApparatus(guide);
 }
 
 function begin(questions, title, back = 'chapters') {
@@ -326,6 +335,7 @@ function showQuiz(session) {
   main.innerHTML = `<section class="quiz">
     <div class="quiz-head"><a class="button" href="#${session.back}">${session.back === 'mistakes' ? '返回错题本' : '返回章节'}</a><strong>${safe(session.title)}</strong></div>
     <div class="quiz-progress">
+      <canvas class="quiz-apparatus" data-apparatus="${question.chapter}" aria-hidden="true"></canvas>
       <div class="quiz-meta"><span>第 <b>${session.index + 1}</b> / ${session.order.length} 题</span><span>本轮正确率 <b>${percentage(result.correct, result.answered)}</b>${result.answered ? `（${result.correct}/${result.answered}）` : ''}</span></div>
       <progress value="${result.answered}" max="${session.order.length}" aria-label="本轮已答题目"></progress>
     </div>
@@ -340,6 +350,7 @@ function showQuiz(session) {
     </article>
   </section>`;
   drawCurrentFigure();
+  renderApparatus(main);
 }
 
 function showResult(session) {
