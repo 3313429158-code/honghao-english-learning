@@ -28,17 +28,26 @@ h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.16;letter-spacing:.025em;mar
   container-type:inline-size;
 }
 .scene-floor{position:absolute;inset:auto 0 0;height:19%;background:linear-gradient(0deg,#4a32264f,transparent);pointer-events:none}
-.shelf{position:absolute;left:6%;width:43%;height:16%;bottom:56.5%;display:flex;align-items:flex-end;justify-content:space-evenly;gap:3%}
-.shelf.notes{bottom:39.5%}
-.stock-item{display:block;position:relative;flex:0 0 22%;aspect-ratio:1.04;border:2px solid #78443e;border-radius:9%;background:linear-gradient(120deg,#f6aa86,#db6951);box-shadow:3px 2px 0 #52382160;transform:rotate(-3deg)}
-.stock-item:nth-child(2){transform:rotate(3deg);background:linear-gradient(120deg,#abd1b5,#6a9d80);border-color:#385c4d}
-.stock-item:nth-child(3){transform:rotate(-1deg);background:linear-gradient(120deg,#f7d395,#dda05e);border-color:#8e593d}
-.stock-item.gift:before,.stock-item.gift:after{content:"";position:absolute;background:#fff0c0;inset:0 auto 0 40%;width:17%;box-shadow:1px 0 #78443e55}
-.stock-item.gift:after{inset:27% 0 auto;width:auto;height:15%}
-.stock-item.note{flex-basis:15%;aspect-ratio:.79;background:linear-gradient(90deg,#404873 0 12%,#7f86ae 12%);border-color:#41496c;transform:rotate(-8deg)}
-.stock-item.note:nth-child(2){background:linear-gradient(90deg,#925931 0 12%,#ebb665 12%);border-color:#915b36;transform:rotate(6deg)}
-.stock-item.note:before{content:"";position:absolute;inset:27% 14% auto 22%;height:29%;background:#f8e8c4;border-radius:8%;box-shadow:0 1px #37415e80}
-.shelf-tag{position:absolute;left:50%;bottom:0;transform:translate(-50%,67%);white-space:nowrap;padding:2px 7px;background:#fff4d5;color:#663a2b;border:1px solid #986a46;border-radius:4px;font:bold clamp(10px,2.5cqw,16px)/1.25 system-ui,sans-serif;z-index:2}
+.shelf{position:absolute;left:6%;width:43%;height:16%;bottom:54%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));pointer-events:none}
+.shelf.notes{bottom:37.5%;grid-template-columns:repeat(2,minmax(0,1fr));padding-inline:5%}
+.shelf-product{position:relative;min-width:0;min-height:0;height:100%;padding:0;border:0;border-radius:8px;background:transparent;color:#613e2b;pointer-events:auto}
+.shelf-product:hover,.shelf-product[aria-pressed="true"]{background:#fff4cd32}
+.shelf-product .product-sprite{position:absolute;left:50%;bottom:1.15em;width:86%;max-width:80px;translate:-50% 0;transform:translateY(6%);transform-origin:center bottom;transition:transform .18s ease;filter:drop-shadow(1px 3px 1px #42342255);pointer-events:none}
+.shelf.notes .product-sprite{width:59%}
+.shelf-product:hover .product-sprite{transform:translateY(1%)}
+.shelf-product.is-empty .product-sprite{visibility:hidden}
+.shelf-tag{position:absolute;left:50%;bottom:0;translate:-50% 0;max-width:100%;pointer-events:none;white-space:nowrap;padding:2px 4px;background:#fff4d5;color:#663a2b;border:1px solid #986a46;border-radius:4px;font:bold clamp(10px,2.4cqw,15px)/1.2 system-ui,sans-serif;z-index:2;box-shadow:1px 2px #6243253d}
+.shelf-price{margin-left:3px}
+@container(max-width:410px){.shelf-tag{padding-inline:2px}.shelf-price{margin-left:1px}.shelf-product .product-sprite{bottom:.9em}}
+.product-sprite{display:block;flex:none;aspect-ratio:1;background:url("./shop-products.webp") no-repeat;background-size:300% 200%}
+.sprite-gift{background-position:0 0}.sprite-pen{background-position:50% 0}.sprite-pencil{background-position:100% 0}
+.sprite-note{background-position:0 100%}.sprite-sticky{background-position:50% 100%}
+.product-detail{margin-top:9px;background:#f8edd6;border:1px solid #d4b892;border-radius:12px;padding:10px 13px;display:grid;grid-template-columns:56px minmax(0,1fr) auto;align-items:center;gap:10px}
+.product-detail[hidden]{display:none}
+.product-detail .product-sprite{width:56px}
+.product-detail strong,.product-detail small{display:block}
+.product-detail small{font-size:14px;color:var(--muted)}
+.product-detail .dismiss{background:#fff9e8;color:var(--ink);border:1px solid #d4b892;border-radius:8px;padding:5px 8px}
 .scene-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#264f43;color:#ffefc9;border-radius:0 0 17px 17px;padding:9px 14px;font-size:14px}
 .scene-caption strong{color:#fff;font-weight:750}
 .shoppers{position:absolute;inset:0;pointer-events:none}
@@ -59,9 +68,7 @@ h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.16;letter-spacing:.025em;mar
   82%{transform:translate(13%,0)}
   to{transform:translate(0);opacity:1}
 }
-.shelf .stock-item{animation:stock-in .22s ease-out both}
-@keyframes stock-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0}}
-@media(prefers-reduced-motion:reduce){.shopper,.shelf .stock-item{animation:none}}
+@media(prefers-reduced-motion:reduce){.shopper{animation:none}.shelf-product .product-sprite{transition:none}}
 .dialogue{position:relative;background:#f8edd6;border:1px solid #d4b892;padding:12px 15px;margin:12px 0 20px;border-radius:15px;box-shadow:2px 3px #d0b28d2b}
 .dialogue:before{content:"";position:absolute;width:13px;height:13px;left:-8px;top:23px;background:#f8edd6;border-left:1px solid #d4b892;border-bottom:1px solid #d4b892;transform:rotate(45deg)}
 .dialogue .speaker{display:block;margin-bottom:5px;color:#833d32;font-size:14px;font-weight:850}
@@ -95,7 +102,7 @@ h2{font-size:clamp(24px,4vw,37px);line-height:1.2;margin:0 0 10px}
 .products,.ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .product{display:flex;align-items:center;gap:13px;padding:12px;border-radius:13px;background:#f1ebd6;border:1px solid #e9ddc2}
 .product:nth-child(2){background:#e3efe3;border-color:#d6e6d6}
-.product .icon{width:33px;flex:0 0 33px}
+.product .product-sprite{width:clamp(34px,5vw,54px)}
 .product small{display:block;color:var(--muted);font-size:14px}
 form{margin:13px 0 0}
 .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
@@ -141,15 +148,20 @@ input,select{color:var(--ink);background:#fffef9;border:1px solid #abbba8;border
 <div class="content">
   <div class="shop-panel">
     <div class="shop-visual">
-      <div class="scene" aria-hidden="true">
+      <div class="scene" role="group" aria-label="文具货架">
         <div class="scene-floor"></div>
         <div class="shelf-sign">文具货架</div>
-        <div class="shelf" id="gift-shelf"></div>
-        <div class="shelf notes" id="note-shelf"></div>
-        <div class="shoppers" id="shoppers"></div>
+        <div class="shelf" id="top-shelf"></div>
+        <div class="shelf notes" id="bottom-shelf"></div>
+        <div class="shoppers" id="shoppers" aria-hidden="true"></div>
         <div class="sale-pop" id="sale-pop" hidden>谢谢老板！</div>
       </div>
       <div class="scene-caption"><strong id="scene-caption"></strong><span id="shelf-count"></span></div>
+      <div class="product-detail" id="product-detail" hidden>
+        <span id="detail-icon" aria-hidden="true"></span>
+        <div aria-live="polite"><strong id="detail-name"></strong><small id="detail-info"></small></div>
+        <button class="dismiss" id="close-product" type="button">收起</button>
+      </div>
     </div>
     <aside class="receipt"><details><summary>收支小票</summary><ul id="ledger" class="ledger"></ul><div class="balance">柜台余额 <strong id="balance"></strong></div></details></aside>
   </div>
@@ -166,10 +178,21 @@ const field = (name, answer) => ({name, answer});
 const choiceField = (name, answer, optionLabels) => ({
   name, answer, optionLabels, options:optionLabels.map((_,index)=>index)
 });
-const giftCost = 50;
-const notebookCost = 25;
+const catalog = {
+  gift:{name:"文具礼盒",tag:"礼盒",unit:"盒",cost:50,count:3},
+  pen:{name:"钢笔",tag:"钢笔",unit:"支",cost:20,price:30,count:1},
+  pencil:{name:"彩铅",tag:"彩铅",unit:"盒",cost:20,price:40,count:1},
+  note:{name:"笔记本",tag:"本子",unit:"本",cost:25,price:50,count:2},
+  sticky:{name:"便利贴",tag:"便签",unit:"包",cost:10,price:20,count:1}
+};
+const shelfLayout = [
+  {id:"#top-shelf",products:["gift","pen","pencil"]},
+  {id:"#bottom-shelf",products:["note","sticky"]}
+];
+const otherProducts = ["pen","pencil","note","sticky"];
+const giftCost = catalog.gift.cost;
 const openingCash = 500;
-const purchaseCost = giftCost * 3 + notebookCost * 2;
+const purchaseCost = Object.values(catalog).reduce((total,item)=>total+item.cost*item.count,0);
 const customerBudget = 85;
 const shopDiscounts = [
   {factor:9,label:"九折"},
@@ -181,20 +204,28 @@ const yearlyRate = 4;
 const prices = [60, 80, 100];
 const deposits = [100, 200, 300];
 const bar = (left, right, width) => '<div class="diagram"><div class="two-line"><strong>' + left + '</strong><strong>' + right + '</strong></div><div class="track" aria-hidden="true"><i style="width:' + width + '%"></i></div></div>';
-const goods = '<div class="products"><div class="product"><span class="icon" aria-hidden="true"><i class="stock-item gift"></i></span><div><b>文具礼盒</b><small>进价 '+giftCost+' 元 × 3 盒</small></div></div><div class="product"><span class="icon" aria-hidden="true"><i class="stock-item note"></i></span><div><b>笔记本</b><small>进价 '+notebookCost+' 元 × 2 本</small></div></div></div>';
+const productSprite = id => '<span class="product-sprite sprite-'+id+'" aria-hidden="true"></span>';
+function productCard(id, description) {
+  return '<div class="product">'+productSprite(id)+'<div><b>'+catalog[id].name+'</b><small>'+description+'</small></div></div>';
+}
+const goods = '<div class="products">'+Object.entries(catalog).map(([id,item])=>
+  productCard(id,'进价 '+item.cost+' 元 × '+item.count+' '+item.unit)).join("")+'</div>';
+const stockCount = () => Object.values(store.inventory).reduce((total,count)=>total+count,0);
+let inspectedProduct = "";
 
 function freshStore() {
-  return {step:0,cash:openingCash,giftCount:0,noteCount:0,profit:0,price:0,discount:0,deposit:0,years:1,entries:[["启动金",openingCash]]};
+  return {step:0,cash:openingCash,inventory:Object.fromEntries(Object.keys(catalog).map(id=>[id,0])),order:"",lastSold:"",profit:0,price:0,discount:0,deposit:0,years:1,entries:[["启动金",openingCash]]};
 }
 let store = freshStore();
 function post(label, amount) {
   store.cash = decimal(store.cash + amount);
   store.entries.push([label,amount]);
 }
-function sell(label, price) {
+function sell(label, price, id="gift") {
   post(label,price);
-  store.giftCount -= 1;
-  store.profit = decimal(store.profit + price - giftCost);
+  store.inventory[id] -= 1;
+  store.lastSold = id;
+  store.profit = decimal(store.profit + price - catalog[id].cost);
 }
 
 function currentTask() {
@@ -206,7 +237,17 @@ function currentTask() {
   const regularRate = regularProfit * 100 / giftCost;
   const promotionProfit = finalPrice - giftCost;
   switch (step) {
-    case 0: return {room:0,title:"把货架摆满",prompt:"今天有 500 元启动金。先把两种商品的进货账结清。",art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],hint:"礼盒每盒 50 元，笔记本两本刚好 50 元。",success:"总进货款 200 元，柜台还剩 300 元。",button:"确认进货",apply(){post("文具采购",-purchaseCost);store.giftCount=3;store.noteCount=2;}};
+    case 0: return {
+      room:0,title:"把货架摆满",
+      prompt:"今天有 500 元启动金。礼盒和笔记本按数量进货，钢笔、彩铅、便利贴各进一件。先结清进货款。",
+      art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],
+      hint:"礼盒和笔记本一共 200 元，另外三件文具一共 50 元。再从启动金里扣掉货款。",
+      success:"总进货款 250 元，柜台还剩 250 元。",button:"确认进货",
+      apply(){
+        post("文具采购",-purchaseCost);
+        for(const [id,item] of Object.entries(catalog)) store.inventory[id]=item.count;
+      }
+    };
     case 1: return {room:1,title:"亲手写一张价签",prompt:"礼盒进价 50 元。第一位顾客最多愿意付 100 元。你来挑一个标价。",fields:[{name:"礼盒标价（元）",options:prices}],hint:"标价越高，这一单赚得越多。想想促销时还想留多少降价空间。",button:"挂上价签",apply([value]){store.price=value;}};
     case 2: return {room:1,title:"这单到底赚多少？",prompt:"顾客同意付 " + price + " 元。进价 50 元。请口算这一单的利润和利润率。",bases:["进价 50 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",regularProfit),field("利润率（%）",regularRate)],hint:"售价减进价是利润。进价是 50 元，每赚 10 元，就赚了进价的 20%。",success:"成交价 "+price+" 元，利润 "+regularProfit+" 元，利润率 "+regularRate+"%。",apply(){sell("礼盒成交 · 原价",price);}};
     case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。从下拉选项里找出能成交、又能让店里赚得最多的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"8.5 折就是付标价的 85%。在顾客买得起的选项里，挑成交价最高的。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
@@ -226,9 +267,31 @@ function currentTask() {
       hint:"A 的八折按 100 元算，B 的八折按减完 10 元后的价格算。算出两种成交价，再和 71 元比。",
       success:"A 是 100 × 80% − 10＝70 元。B 是（100 − 10）× 80%＝72 元。两种方案相差 2 元，顾客只能选 A。"
     };
-    case 5: return {room:3,title:"两张促销牌差多少？",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 25 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
-    case 6: return {room:3,title:"把原来的价涨回来",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
-    case 7: return {
+    case 5: return {
+      room:2,title:"挑一件文具卖给小禾",
+      prompt:"小禾又来了。她带了 50 元。点货架上的一件商品，或者在下面挑选。",
+      art:'<div class="products">'+otherProducts.map(id=>productCard(id,'售价 '+money(catalog[id].price))).join("")+'</div>',
+      fields:[choiceField("挑一件文具",undefined,otherProducts.map(id=>catalog[id].name))],
+      hint:"这四样文具都在 50 元以内，任选一种。",button:"把文具拿到柜台",
+      apply([choice]){store.order=otherProducts[choice];}
+    };
+    case 6: {
+      const item = catalog[store.order];
+      const change = 50-item.price;
+      const profit = item.price-item.cost;
+      return {
+        room:2,title:"给小禾结账",
+        prompt:item.name+"进价 "+item.cost+" 元，售价 "+item.price+" 元。小禾付了 50 元。要找她多少钱？这单赚多少？",
+        art:'<div class="products">'+productCard(store.order,'售价 '+money(item.price))+'</div>',
+        fields:[field("找零（元）",change),field("这单利润（元）",profit)],
+        hint:"找零是顾客付的钱减售价。利润是售价减进价。",
+        success:"找零 "+change+" 元，这单赚 "+profit+" 元。",
+        button:"确认收银",apply(){sell(item.name+"成交",item.price,store.order);}
+      };
+    }
+    case 7: return {room:3,title:"两张促销牌差多少？",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 25 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
+    case 8: return {room:3,title:"把原来的价涨回来",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
+    case 9: return {
       room:4,
       title:"补上丢失的原价",
       prompt:"一张旧小票写着：先打八折，再用 10 元券，最后付了 70 元。原来的价签是多少元？",
@@ -240,7 +303,7 @@ function currentTask() {
       hint:"从最后一步往回推。取消优惠券后，折后价是多少？这个钱数对应原价的 80%。",
       success:"先撤回优惠券，70＋10＝80 元。80 元对应原价的 80%，所以原价＝80 ÷ 80%＝100 元。"
     };
-    case 8: return {
+    case 10: return {
       room:4,
       title:"从促销小票查进价",
       prompt:"标价 120 元的礼盒打五折卖出。店员说，这笔实际赚的钱是进价的 20%。进价是多少元？",
@@ -252,8 +315,8 @@ function currentTask() {
       hint:"先用五折算成交价。成交价包含进价和利润，合起来是进价的 120%。",
       success:"五折成交价＝120 × 50%＝60 元。60 元是进价的 120%，所以进价＝60 ÷ 120%＝50 元。"
     };
-    case 9: return {room:5,title:"挑一张存单",prompt:"柜台还有 "+cash+" 元。游戏银行年利率 "+yearlyRate+"%，按单利计算。选一笔本金，再选存半年还是一年。",terms:true,fields:[{name:"存入本金（元）",options:deposits.filter(amount=>amount<=cash)}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
-    case 10: return {
+    case 11: return {room:5,title:"挑一张存单",prompt:"柜台还有 "+cash+" 元。游戏银行年利率 "+yearlyRate+"%，按单利计算。选一笔本金，再选存半年还是一年。",terms:true,fields:[{name:"存入本金（元）",options:deposits.filter(amount=>amount<=cash)}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
+    case 12: return {
       room:5,
       title:"给存单算利息",
       prompt:"本金 "+deposit+" 元，年利率 "+yearlyRate+"%，存 "+(years===1?"一年":"半年")+"。先算这段存期的利息占本金的百分之几，再算利息和本息和。",
@@ -264,7 +327,7 @@ function currentTask() {
       success:yearlyRate+"% × "+years+"＝"+periodRate+"%，"+deposit+" × "+periodRate+"%＝"+interest+" 元。到期本息和 "+money(deposit+interest)+"。",
       apply(){post("转入银行存款",-deposit);}
     };
-    case 11: return {
+    case 13: return {
       room:5,
       title:"两张存单的本金是多少？",
       prompt:"两张存单的本金一样多。一张存一年，另一张存半年，年利率都是 4%。两张合起来拿到 12 元利息。每张存单的本金是多少？",
@@ -286,6 +349,8 @@ const actors = [
   {name:"小禾", sprite:"xiaohe", caption:"小禾在柜台结账"},
   {name:"阿乐", sprite:"ale", caption:"阿乐在柜台等报价"},
   {name:"阿乐", sprite:"ale", caption:"阿乐想比较两种优惠"},
+  {name:"小禾", sprite:"xiaohe", caption:"小禾回来选文具"},
+  {name:"小禾", sprite:"xiaohe", caption:"小禾在柜台等找零"},
   {name:"店员", sprite:"clerk", caption:"店员在整理促销牌"},
   {name:"店员", sprite:"clerk", caption:"店员在更换价签"},
   {name:"店员", sprite:"clerk", caption:"店员在核对小票"},
@@ -298,7 +363,9 @@ const customerLines = {
   1:"老板你好！我想买一盒文具礼盒。",
   2:"这个价我能接受，可以帮我结账吗？",
   3:"老板，这盒能再便宜点吗？",
-  4:"两种优惠我有点搞不懂，可以帮我算一下吗？"
+  4:"两种优惠我有点搞不懂，可以帮我算一下吗？",
+  5:"老板，我还想挑一样文具，能帮我拿一件吗？",
+  6:"我付 50 元，这次该找我多少呀？"
 };
 function renderShop(sold=false) {
   document.querySelector("#sale-pop").hidden = !sold;
@@ -309,17 +376,41 @@ function renderShop(sold=false) {
     shoppers.dataset.character = character;
     shoppers.innerHTML = character ? '<div class="shopper '+character+'"></div>' : "";
   }
-  const shelf = (type,count,tag)=>('<i class="stock-item '+type+'"></i>').repeat(count)+'<span class="shelf-tag">'+tag+'</span>';
-  const giftTag = store.price ? '礼盒 ¥'+store.price : '文具礼盒';
-  document.querySelector("#gift-shelf").innerHTML = shelf("gift",store.giftCount,giftTag);
-  document.querySelector("#note-shelf").innerHTML = shelf("note",store.noteCount,"笔记本");
-  document.querySelector("#scene-caption").textContent = sold ? "礼盒已售出，库存减 1" : actor?.caption || "今日已打烊";
-  document.querySelector("#shelf-count").textContent = "礼盒 "+store.giftCount+" 盒 · 笔记本 "+store.noteCount+" 本";
+  for(const shelf of shelfLayout) {
+    const element=document.querySelector(shelf.id);
+    const signature=JSON.stringify([store.price,...shelf.products.map(id=>store.inventory[id])]);
+    if(element.dataset.inventory===signature) continue;
+    element.dataset.inventory=signature;
+    element.innerHTML=shelf.products.map(id=>{
+      const item=catalog[id];
+      const count=store.inventory[id];
+      const price=id==="gift"?store.price:item.price;
+      const tag=count && price
+        ? '<span class="shelf-price">'+money(price)+'</span>'
+        : !count && store.lastSold ? '<span class="shelf-price">售罄</span>' : "";
+      return '<button type="button" data-product="'+id+'" class="shelf-product'+(count?"":" is-empty")+'" aria-label="'+item.name+'" aria-pressed="'+(id===inspectedProduct)+'">'+productSprite(id)+'<span class="shelf-tag">'+item.tag+tag+'</span></button>';
+    }).join("");
+  }
+  document.querySelector("#scene-caption").textContent = sold ? catalog[store.lastSold].name+"已售出，库存减 1" : actor?.caption || "今日已打烊";
+  const types = Object.values(store.inventory).filter(count=>count>0).length;
+  document.querySelector("#shelf-count").textContent = types+" 种文具 · "+stockCount()+" 件库存";
+  renderProductDetail();
+}
+
+function renderProductDetail() {
+  const detail=document.querySelector("#product-detail");
+  detail.hidden=!inspectedProduct;
+  if(!inspectedProduct) return;
+  const item=catalog[inspectedProduct];
+  const price=inspectedProduct==="gift"?store.price:item.price;
+  document.querySelector("#detail-icon").className="product-sprite sprite-"+inspectedProduct;
+  document.querySelector("#detail-name").textContent=item.name;
+  document.querySelector("#detail-info").textContent=(price?"售价 "+money(price):"待定价")+" · 库存 "+store.inventory[inspectedProduct]+" "+item.unit;
 }
 
 function renderLedger() {
   document.querySelector("#cash").textContent = money(store.cash);
-  document.querySelector("#stock").textContent = (store.giftCount + store.noteCount) + " 件";
+  document.querySelector("#stock").textContent = stockCount() + " 件";
   document.querySelector("#profit").textContent = money(store.profit);
   document.querySelector("#balance").textContent = money(store.cash);
   document.querySelector("#ledger").innerHTML = store.entries.map(([name,amount]) =>
@@ -334,7 +425,8 @@ function render(focus=false) {
   game.innerHTML = '<p class="kicker">'+(labels[task.room] || "营业结算")+'</p><h2 id="title" tabindex="-1">'+task.title+'</h2>';
   if (task.room===6) {
     const interest = decimal(store.deposit * yearlyRate / 100 * store.years);
-    game.insertAdjacentHTML("beforeend",'<p class="prompt">剩余库存有 1 盒文具礼盒和 2 本笔记本。回想一单生意，试着说清谁是 100%，以及你算出来的是哪一个金额。</p><div class="products"><div class="product"><div><b>已存本金 '+money(store.deposit)+'</b><small>柜台现金 '+money(store.cash)+'</small></div></div><div class="product"><div><b>预计到期 '+money(store.deposit+interest)+'</b><small>利息 '+money(interest)+'</small></div></div></div>');
+    const remaining=Object.entries(catalog).filter(([id])=>store.inventory[id]>0).map(([id,item])=>store.inventory[id]+item.unit+item.name).join("、");
+    game.insertAdjacentHTML("beforeend",'<p class="prompt">剩余库存 '+remaining+'。回想一单生意，试着说清谁是 100%，以及你算出来的是哪一个金额。</p><div class="products"><div class="product"><div><b>已存本金 '+money(store.deposit)+'</b><small>柜台现金 '+money(store.cash)+'</small></div></div><div class="product"><div><b>预计到期 '+money(store.deposit+interest)+'</b><small>利息 '+money(interest)+'</small></div></div></div>');
   } else {
     const customerLine = customerLines[store.step];
     const dialogue = '<div class="dialogue"><span class="speaker">'+actors[store.step].name+'</span><p class="prompt">'+(customerLine || task.prompt)+'</p></div>';
@@ -402,11 +494,11 @@ function drawForm(task,interaction,base="") {
     }
     const rejection=active.validate?.();
     if(rejection){showMessage(rejection,false);form.elements.discount.focus();return;}
-    const previousCount = store.giftCount;
+    const previousCount = stockCount();
     active.apply?.(values,form);
     if (!active.success) {store.step++;render(true);return;}
     renderLedger();
-    renderShop(store.giftCount < previousCount);
+    renderShop(stockCount() < previousCount);
     showMessage(active.success,true);
     interaction.innerHTML=base+'<button type="button" class="primary" id="next">'+(active.next||"继续营业")+'</button>';
     const next=document.querySelector("#next");
@@ -414,9 +506,28 @@ function drawForm(task,interaction,base="") {
     next.focus();
   });
 }
+document.querySelector(".scene").addEventListener("click",event=>{
+  const product=event.target.closest("[data-product]");
+  if(!product) return;
+  inspectedProduct=product.dataset.product;
+  const choice=otherProducts.indexOf(inspectedProduct);
+  if(store.step===5 && choice>=0) {
+    const selector=game.querySelector('select[name="n0"]');
+    if(selector) selector.value=String(choice);
+  }
+  document.querySelectorAll(".shelf-product").forEach(button=>button.setAttribute("aria-pressed",String(button===product)));
+  renderProductDetail();
+});
+document.querySelector("#close-product").addEventListener("click",()=>{
+  const previous=document.querySelector('[data-product="'+inspectedProduct+'"]');
+  inspectedProduct="";
+  previous?.setAttribute("aria-pressed","false");
+  renderProductDetail();
+  previous?.focus();
+});
 document.querySelector("#reset").addEventListener("click",()=>{
   if(store.step===0 && store.entries.length===1)return;
-  if(window.confirm("要清空这次营业账目，从进货重新开始吗？")){store=freshStore();render(true);}
+  if(window.confirm("要清空这次营业账目，从进货重新开始吗？")){store=freshStore();inspectedProduct="";render(true);}
 });
 render();
 </script>
