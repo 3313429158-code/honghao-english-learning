@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="通过进货、定价、促销和存款练习百分数。">
+<title>宏仁的文具店</title>
+<style>
+:root{color-scheme:light;--ink:#1d443b;--paper:#fffdf6;--line:#dddcc9;--mint:#cde6d6;--red:#b64136;--muted:#536a5d}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.55 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:#f6f3e8 radial-gradient(#dcdac9 0.7px,transparent 0.7px) 0 0/13px 13px}
+button,input,select{font:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #b64136;outline-offset:4px}
+button:disabled{cursor:default}
+.wrap{max-width:1230px;margin:auto;padding:0 28px 42px}
+header{display:flex;justify-content:space-between;align-items:center;min-height:78px;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.04em}
+.mark{height:38px;width:38px;border-radius:11px;background:var(--ink);color:white;display:grid;place-items:center;font-size:22px}
+.reset{background:transparent;color:var(--ink);border:1px solid #b9c4af;border-radius:99px;padding:7px 14px}
+.hero{position:relative;isolation:isolate;min-height:244px;overflow:hidden;display:flex;align-items:center;padding:30px 5%;border-radius:26px;background:#163f36;color:#fffdf6}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 80% 35%,#41786a 0,transparent 60%),repeating-linear-gradient(90deg,transparent 0 47px,#ffffff0b 47px 48px),repeating-linear-gradient(0deg,transparent 0 47px,#ffffff0b 47px 48px)}
+.hero-copy{position:relative;z-index:2;max-width:54%}
+h1,h2{font-family:"Songti SC","Noto Serif CJK SC","SimSun",serif}
+h1{font-size:clamp(2rem,5vw,3.65rem);line-height:1.13;letter-spacing:.035em;margin:0 0 12px}
+.hero p{margin:0;color:#dfefe5}
+.scene{position:absolute;width:375px;height:220px;right:6%;bottom:0;pointer-events:none}
+.facade{position:absolute;bottom:0;left:40px;width:295px;height:163px;border:3px solid #193e35;border-bottom:0;border-radius:14px 14px 0 0;background:#f3d79e;box-shadow:12px 12px 0 #102e2870}
+.sign{position:absolute;z-index:2;top:19px;left:104px;width:170px;padding:5px 0;text-align:center;background:#f8edcb;border:3px double #9b5442;color:#74372e;font-weight:900;letter-spacing:.26em;border-radius:8px;transform:rotate(-2deg)}
+.awning{height:42px;position:absolute;z-index:2;top:30px;left:-13px;right:-13px;border-radius:8px 8px 14px 14px;background:repeating-linear-gradient(90deg,#d66c59 0 29px,#f9edc8 29px 58px);filter:drop-shadow(0 5px 0 #8d574c60);border:2px solid #294c3e;border-bottom:0}
+.window{position:absolute;left:19px;bottom:15px;width:162px;height:72px;border:6px solid #805544;border-radius:7px;background:linear-gradient(145deg,#fff5bf 10%,#efe7b0 42%,#d6e6c0 42%);display:flex;align-items:end;justify-content:center;gap:6px;padding:5px}
+.book{width:16px;height:34px;border:2px solid #765543;border-radius:3px;background:#df9777;box-shadow:inset 3px 0 #ffffff44}
+.book:nth-child(2){height:44px;background:#8bbea7;transform:rotate(-7deg)}
+.book:nth-child(3){height:28px;background:#e0ad4e}
+.book:nth-child(4){height:40px;background:#bca6c9}
+.door{position:absolute;right:19px;bottom:0;width:67px;height:89px;border:6px solid #805544;border-bottom:0;border-radius:10px 10px 0 0;background:linear-gradient(#d3e8c4 0 50%,#609b80 50%);display:grid;place-items:center}
+.door:after{content:"营业中";font-size:11px;background:#fff1d0;padding:1px 4px;transform:rotate(7deg);border-radius:2px}
+.plant{position:absolute;right:5px;bottom:0;width:33px;height:26px;background:#cd795e;border-radius:4px 4px 10px 10px}
+.plant:before,.plant:after{content:"";position:absolute;background:#a9c58b;width:23px;height:29px;bottom:23px;border-radius:80% 20%;transform:rotate(-30deg)}
+.plant:after{left:14px;bottom:19px;transform:rotate(45deg);background:#8fb77c}
+.star{position:absolute;color:#f5cd77;font-size:29px;left:9px;top:34px}
+.star.alt{left:auto;right:15px;top:42px;font-size:21px}
+.stats,.route{display:grid;gap:10px;margin-top:14px}
+.stats{grid-template-columns:repeat(3,1fr)}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.stat span{font-size:14px;color:var(--muted)}
+.stat strong{font-size:clamp(16px,2.2vw,22px);font-variant-numeric:tabular-nums;white-space:nowrap}
+.route{grid-template-columns:repeat(6,1fr);padding:0;margin-bottom:15px;list-style:none}
+.route li{text-align:center;border:1px solid var(--line);border-radius:99px;padding:6px 2px;background:#f6f4e9;color:var(--muted);font-size:14px;font-weight:600}
+.route li[aria-current]{background:var(--mint);border-color:#8fb29b;color:var(--ink)}
+.route li.done{background:#e7efe3;color:#2f5845}
+.content{display:grid;grid-template-columns:minmax(0,1fr) 290px;align-items:start;gap:17px}
+.card,.receipt{background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 6px 16px #4953370b}
+.card{min-height:360px;padding:clamp(18px,3vw,32px)}
+.receipt{padding:19px 18px 14px;position:relative;overflow:hidden}
+.receipt:after{content:"";display:block;height:7px;margin:15px -18px -14px;background:linear-gradient(135deg,transparent 50%,#efe9d5 50%) 0 0/10px 10px,linear-gradient(225deg,transparent 50%,#efe9d5 50%) 0 0/10px 10px}
+summary{cursor:pointer;font-weight:800;font-size:17px}
+.ledger{list-style:none;padding:10px 0 1px;margin:10px 0;border-top:1px dashed #b9c4af}
+.ledger li{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:7px 0}
+.ledger b{white-space:nowrap}
+.balance{display:flex;justify-content:space-between;gap:8px;border-top:1px dashed #b9c4af;padding-top:10px}
+.kicker{margin:0 0 4px;font-size:14px;font-weight:800;color:var(--red)}
+h2{font-size:clamp(24px,4vw,37px);line-height:1.2;margin:0 0 10px}
+.prompt{margin:0 0 18px;max-width:65ch;white-space:pre-line}
+.products,.ticket-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.product{display:flex;align-items:center;gap:13px;padding:12px;border-radius:13px;background:#f1ebd6;border:1px solid #e9ddc2}
+.product:nth-child(2){background:#e3efe3;border-color:#d6e6d6}
+.product .icon{font-size:28px}
+.product small{display:block;color:var(--muted);font-size:14px}
+form{margin:13px 0 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+label{display:block;font-weight:700}
+input,select{color:var(--ink);background:#fffef9;border:1px solid #abbba8;border-radius:9px;min-height:45px;width:100%;padding:8px 10px;margin-top:4px}
+.actions,.choices{display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.primary,.secondary,.choice{border:1px solid transparent;border-radius:10px;padding:9px 16px;min-height:44px;font-weight:750}
+.primary{background:var(--ink);color:white}
+.secondary,.choice{color:var(--ink);background:#ecf3e8;border-color:#bfd2bf}
+.primary:hover{background:#315f50}
+.secondary:hover,.choice:hover{background:#d8ead9}
+.message:empty{display:none}
+.message{padding:10px 12px;margin:13px 0 0;border-radius:8px;background:#f9e9da;color:#823a24}
+.message.good{background:#e3efe3;color:#25523d;white-space:pre-line}
+.diagram{margin:15px 0;background:#eef3e8;border-radius:12px;padding:12px;font-size:14px}
+.track{display:flex;height:14px;margin:7px 0;border-radius:4px;overflow:hidden;background:#edd7a7}
+.track i{display:block;background:#74a78c}
+.two-line{display:flex;justify-content:space-between;gap:8px}
+@media(max-width:780px){.content{grid-template-columns:1fr}.scene{right:1%;transform:scale(.83);transform-origin:bottom right}.hero{min-height:205px}.receipt{max-width:none}}
+@media(max-width:520px){.wrap{padding:0 12px 24px}header{min-height:62px}.hero{min-height:275px;align-items:flex-start;padding:20px 18px}.hero-copy{max-width:100%}.hero p{font-size:14px}.scene{right:50%;transform:translateX(50%) scale(.70);transform-origin:bottom center}.stat{display:block;padding:6px 9px}.stat span,.stat strong{display:block}.route{grid-template-columns:repeat(3,1fr);gap:5px}.products{gap:7px}.product{padding:9px;gap:7px}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="brand"><span class="mark" aria-hidden="true">✎</span> 百分数小店</div><button class="reset" id="reset" type="button">重新开店</button></header>
+<section class="hero">
+<div class="hero-copy"><h1>宏仁的文具店</h1><p>用 500 元开一家店。你来定价、做促销，再把钱存进银行。</p></div>
+<div class="scene" aria-hidden="true"><span class="star">✦</span><span class="star alt">✧</span><div class="facade"><div class="awning"></div><div class="window"><i class="book"></i><i class="book"></i><i class="book"></i><i class="book"></i></div><div class="door"></div></div><div class="sign">文具商店</div><div class="plant"></div></div>
+</section>
+<section class="stats" aria-label="经营数据">
+<div class="stat"><span>柜台现金</span><strong id="cash"></strong></div>
+<div class="stat"><span>店内库存</span><strong id="stock"></strong></div>
+<div class="stat"><span>已售商品利润</span><strong id="profit"></strong></div>
+</section>
+<ol class="route" id="route" aria-label="营业流程"></ol>
+<div class="content">
+<section class="card" id="game" aria-labelledby="title"></section>
+<aside class="receipt"><details open><summary>收支小票</summary><ul id="ledger" class="ledger"></ul><div class="balance">柜台余额 <strong id="balance"></strong></div></details></aside>
+</div>
+</main>
+<script>
+"use strict";
+const labels = ["进货","定价","促销","换价签","补小票","存款"];
+const game = document.querySelector("#game");
+const money = amount => "¥" + amount.toFixed(2);
+const decimal = amount => Number(amount.toFixed(2));
+const field = (name, answer) => ({name, answer});
+const bar = (left, right, width) => '<div class="diagram"><div class="two-line"><strong>' + left + '</strong><strong>' + right + '</strong></div><div class="track" aria-hidden="true"><i style="width:' + width + '%"></i></div></div>';
+const goods = '<div class="products"><div class="product"><span class="icon" aria-hidden="true">🎁</span><div><b>文具礼盒</b><small>进价 80 元 × 3 盒</small></div></div><div class="product"><span class="icon" aria-hidden="true">📒</span><div><b>笔记本</b><small>进价 40 元 × 2 本</small></div></div></div>';
+
+function freshStore() {
+  return {step:0,cash:500,stock:0,profit:0,price:0,discount:0,deposit:0,years:1,entries:[["启动金",500]]};
+}
+let store = freshStore();
+function post(label, amount) {
+  store.cash = decimal(store.cash + amount);
+  store.entries.push([label,amount]);
+}
+function sell(label, price) {
+  post(label,price);
+  store.stock -= 1;
+  store.profit = decimal(store.profit + price - 80);
+}
+
+function currentTask() {
+  const {step, price, discount, deposit, years, cash} = store;
+  const finalPrice = decimal(price * discount / 10);
+  const interest = decimal(deposit * 0.024 * years);
+  switch (step) {
+    case 0: return {room:0,title:"把货架摆满",prompt:"今天有 500 元启动金。先把两种商品的进货账结清。",art:goods,fields:[field("这批货共花（元）",320),field("进货后剩（元）",180)],hint:"先分别算 80 元 × 3 和 40 元 × 2，再从 500 元里扣掉总进货款。",success:"总进货款 320 元，柜台还剩 180 元。",button:"确认进货",apply(){post("文具采购",-320);store.stock=5;}};
+    case 1: return {room:1,title:"亲手写一张价签",prompt:"礼盒进价 80 元。第一位顾客最多愿意付 125 元。你打算把礼盒标价多少？",fields:[{name:"礼盒标价（元，填整数）",min:1,max:125,integer:true}],hint:"柜台收到的是售价。售价刚好等于进价时，这一单保本。",button:"挂上价签",apply([value]){store.price=value;}};
+    case 2: return {room:1,title:"这单到底赚多少？",prompt:"顾客同意付 " + price + " 元。进价 80 元。请算出这一单的利润和利润率。亏了就填负数。",bases:["进价 80 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",price-80),field("利润率（%）",(price-80)/80*100)],hint:"用售价减进价求利润，再用利润除以进价。",success:"成交价 "+price+" 元，利润 "+(price-80)+" 元，利润率 "+decimal((price-80)/80*100)+"%。",apply(){sell("礼盒成交 · 原价",price);}};
+    case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 100 元。礼盒上还挂着 "+price+" 元的价签。你可以选九折、八折或七折，算好成交价再决定。",bases:["礼盒进价 80 元","礼盒标价 "+price+" 元","顾客预算 100 元"],base:1,discountMenu:true,hint:"打八折就是付原价的 80%。选好折扣后，看看成交价有没有超过 100 元。",fields:[field("折后成交价（元）",finalPrice),field("这单利润（元，可填负数）",decimal(finalPrice-80))],success:"成交价 "+finalPrice+" 元，这单"+(finalPrice<80?"亏 "+decimal(80-finalPrice)+" 元。":finalPrice===80?"保本。":"赚 "+decimal(finalPrice-80)+" 元。"),button:"确认收银",validate(){return finalPrice>100?"算对了，但顾客预算只有 100 元。这单还没成交，换个折扣试试。":"";},apply(){sell("礼盒成交 · "+discount+" 折",finalPrice);}};
+    case 4: return {room:3,title:"两张促销牌差多少？",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 40 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
+    case 5: return {room:3,title:"把原来的价涨回来",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
+    case 6: return {room:4,title:"补上丢失的原价",prompt:"练习小票只剩下“打八折，实付 96 元”。原价没有印出来，请你补回去。",art:bar("成交价 96 元 · 80%","原价 ？ · 100%",80),bases:["实付 96 元","原价（待求）"],base:1,fields:[field("原价（元）",120)],hint:"96 元是原价的 80%，把已知的 80% 还原成 100%。",success:"原价 × 80%＝96 元，所以原价＝96 ÷ 80%＝120 元。"};
+    case 7: return {room:4,title:"补上丢失的进价",prompt:"另一张练习小票写着“售价 120 元，利润率 20%”。请你查出进价。",art:bar("进价 ？ · 100%","售价 120 元 · 120%",83.333),bases:["进价（待求）","售价 120 元"],base:0,fields:[field("进价（元）",100)],hint:"售价是进价的 100% 加上 20%，也就是进价的 120%。",success:"进价 × 120%＝120 元，所以进价＝120 ÷ 120%＝100 元。"};
+    case 8: return {room:5,title:"挑一张存单",prompt:"柜台还有 " + cash + " 元。游戏银行年利率 2.4%，按单利计算。你可以存一部分现金，自己选半年还是一年。",terms:true,fields:[{name:"存入本金（元，填整数）",min:1,max:Math.floor(cash),integer:true}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
+    case 9: return {room:5,title:"给存单算利息",prompt:"本金 "+deposit+" 元，年利率 2.4%，存 "+(years===1?"一年":"半年")+"。利息有多少？到期总共能拿回多少？金额保留两位小数。",bases:["存入的本金 "+deposit+" 元","到期拿回的钱"],base:0,fields:[field("利息（元）",interest),field("到期本息和（元）",decimal(deposit+interest))],hint:"利息＝本金 × 年利率 × 存期（年）。半年是 0.5 年。到期还会拿回本金。",success:"这张存单预计产生利息 "+money(interest)+"，到期本息和 "+money(deposit+interest)+"。",apply(){post("转入银行存款",-deposit);}};
+    case 10: return {room:5,title:"读懂一张旧存单",prompt:"另一张练习存单写着“年利率 2.4%，存一年，利息 7.20 元”。原来存进去了多少元？",bases:["利息 7.20 元","本金（待求）"],base:1,fields:[field("本金（元）",300)],hint:"一年利息是本金的 2.4%。用利息除以 2.4% 逆推本金。",success:"本金＝7.20 ÷ 2.4%＝300 元。",next:"查看营业结算"};
+    default: return {room:6,title:"今天打烊啦"};
+  }
+}
+
+function renderLedger() {
+  document.querySelector("#cash").textContent = money(store.cash);
+  document.querySelector("#stock").textContent = store.stock + " 件";
+  document.querySelector("#profit").textContent = money(store.profit);
+  document.querySelector("#balance").textContent = money(store.cash);
+  document.querySelector("#ledger").innerHTML = store.entries.map(([name,amount]) =>
+    '<li><span>'+name+'</span><b>'+(amount<0?'−':'+')+money(Math.abs(amount))+'</b></li>').join("");
+}
+function render(focus=false) {
+  const task = currentTask();
+  renderLedger();
+  document.querySelector("#route").innerHTML = labels.map((label,index) =>
+    '<li '+(task.room===index?'aria-current="step"':index<task.room?'class="done"':'')+'>'+label+'</li>').join("");
+  game.innerHTML = '<p class="kicker">'+(labels[task.room] || "营业结算")+'</p><h2 id="title" tabindex="-1">'+task.title+'</h2>';
+  if (task.room===6) {
+    const interest = decimal(store.deposit*0.024*store.years);
+    game.insertAdjacentHTML("beforeend",'<p class="prompt">剩余库存有 1 盒文具礼盒和 2 本笔记本。回想一单生意，试着说清谁是 100%，以及你算出来的是哪一个金额。</p><div class="products"><div class="product"><div><b>已存本金 '+money(store.deposit)+'</b><small>柜台现金 '+money(store.cash)+'</small></div></div><div class="product"><div><b>预计到期 '+money(store.deposit+interest)+'</b><small>利息 '+money(interest)+'</small></div></div></div>');
+  } else {
+    game.insertAdjacentHTML("beforeend",'<p class="prompt">'+task.prompt+'</p>'+(task.art||'')+'<div id="interaction"></div><p class="message" id="message" role="status" aria-live="polite"></p>');
+    const interaction = document.querySelector("#interaction");
+    if (task.bases) {
+      interaction.innerHTML = '<strong>先选出谁是单位“1”（100%）</strong><div class="choices">'+task.bases.map((name,index)=>'<button type="button" class="choice" data-base="'+index+'">'+name+'</button>').join("")+'</div>';
+      interaction.addEventListener("click",function pick(event){
+        const button=event.target.closest("[data-base]");
+        if (!button) return;
+        if (Number(button.dataset.base)!==task.base) {
+          showMessage("再想想这个百分数是以哪个量为标准。",false);
+          return;
+        }
+        interaction.removeEventListener("click",pick);
+        showMessage("",false);
+        drawForm(task,interaction,'<p><strong>单位“1”</strong> · '+task.bases[task.base]+'</p>');
+        interaction.querySelector("select, input").focus();
+      });
+    } else drawForm(task,interaction);
+  }
+  if(focus) document.querySelector("#title").focus({preventScroll:true});
+}
+function showMessage(message,good) {
+  const element = document.querySelector("#message");
+  element.textContent = message;
+  element.classList.toggle("good",good);
+}
+function drawForm(task,interaction,base="") {
+  const selection = task.discountMenu ? '<label>折扣<select name="discount"><option value="9">九折</option><option value="8" selected>八折</option><option value="7">七折</option><option value="6">六折</option><option value="5">五折</option><option value="4">四折</option><option value="3">三折</option><option value="2">两折</option><option value="1">一折</option></select></label>'
+    : task.terms ? '<label>存期<select name="term"><option value="1">一年</option><option value="0.5">半年</option></select></label>' : "";
+  const fields = task.fields.map((item,index)=>'<label>'+item.name+'<input type="text" inputmode="'+(item.integer?'numeric':'decimal')+'" autocomplete="off" maxlength="24" name="n'+index+'" required></label>').join("");
+  interaction.innerHTML=base+'<form><div class="fields">'+selection+fields+'</div><div class="actions"><button type="submit" class="primary">'+(task.button||"核对算式结果")+'</button><button type="button" class="secondary" id="hint">看提示</button></div></form>';
+  const form=interaction.querySelector("form");
+  document.querySelector("#hint").addEventListener("click",()=>showMessage(task.hint,false));
+  form.addEventListener("submit",event=>{
+    event.preventDefault();
+    if(task.discountMenu) store.discount=Number(form.elements.discount.value);
+    const active=currentTask();
+    const values=active.fields.map((_,index)=>{
+      const value=form.elements["n"+index].value.trim().replace(/−/g,"-");
+      return /^-?(?:\d+(?:\.\d+)?|\.\d+)$/.test(value)?Number(value):NaN;
+    });
+    const error=active.fields.findIndex((item,index)=>{
+      const value=values[index];
+      return !Number.isFinite(value) || (item.integer && !Number.isInteger(value)) ||
+        (item.min!==undefined && value<item.min) || (item.max!==undefined && value>item.max) ||
+        (item.answer!==undefined && Math.abs(value-item.answer)>0.00001);
+    });
+    if(error>=0){
+      const item=active.fields[error];
+      const message=item.max!==undefined ? "这里需要填写 "+item.min+" 到 "+item.max+" 之间的整数。" : "检查一下「"+item.name+"」。"+active.hint;
+      showMessage(message,false);
+      form.elements["n"+error].focus();
+      return;
+    }
+    const rejection=active.validate?.();
+    if(rejection){showMessage(rejection,false);form.elements.discount.focus();return;}
+    active.apply?.(values,form);
+    if (!active.success) {store.step++;render(true);return;}
+    renderLedger();
+    showMessage(active.success,true);
+    interaction.innerHTML=base+'<button type="button" class="primary" id="next">'+(active.next||"继续营业")+'</button>';
+    const next=document.querySelector("#next");
+    next.addEventListener("click",()=>{store.step++;render(true);});
+    next.focus();
+  });
+}
+document.querySelector("#reset").addEventListener("click",()=>{
+  if(store.step===0 && store.entries.length===1)return;
+  if(window.confirm("要清空这次营业账目，从进货重新开始吗？")){store=freshStore();render(true);}
+});
+render();
+</script>
+</body>
+</html>
