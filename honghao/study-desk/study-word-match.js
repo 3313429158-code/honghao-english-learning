@@ -1,6 +1,4 @@
 /* The entire learning group shares one matching board. */
-let matchProgress = {};
-let matchBoard = null;
 let matchAudioPack = null;
 let matchPlayer = null;
 let matchSpeech = null;
@@ -94,11 +92,6 @@ const matchMeanings = {
   he:'他（主格）', him:'他（宾格）', I:'我（主格）', me:'我（宾格）',
   our:'我们的（后接名词）', ours:'我们的（可单独使用）', them:'他们（宾格）', they:'他们（主格）'
 };
-
-function validMatchProgress(data) {
-  return validWordProgress(data) && Object.values(data).every(record =>
-    Object.values(record.marks).every(mark => mark === 'ok'));
-}
 
 function matchMeaning(entry) {
   return matchMeanings[entry.word] || entry.meaning.replace(/（[^）]*[a-z][^）]*）/gi, '').trim();

@@ -15,8 +15,12 @@ function setup(saved=null){
   for (const asset of ['study-word-practice.js', 'study-word-match.js', 'study-wordbook.js', 'study-data/weekend-word-meanings.js', 'study-weekend-grammar.js']) {
     vm.runInContext(fs.readFileSync(path.join(root,asset),'utf8'),ctx);
   }
-  const extra=fs.readFileSync(path.join(root,'study-desk.js'),'utf8').replace(/\r?\nroute\(\);\r?\nloadManifest\(\);\s*$/,'');
+  const extra=fs.readFileSync(path.join(root,'study-desk.js'),'utf8').split("window.addEventListener('hashchange', route);")[0];
   vm.runInContext(extra,ctx);
+  // This fixture preloads the exercise scripts to test their behavior directly.
+  vm.runInContext(`for (const section of ['english-drill', 'english-match', 'english-weekend']) {
+    deskSectionStates.set(section, 'ready');
+  }`,ctx);
   return {ctx,values,run:s=>vm.runInContext(s,ctx)};
 }
 const pack=s=>JSON.parse(fs.readFileSync(path.join(root,'study-data',s+'.json'),'utf8'));
