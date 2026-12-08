@@ -51,7 +51,13 @@ function mixedItems(dayNumber) {
 }
 
 function percentMix(dayNumber) {
-  const percent = percentTopics.map((group, index) => byNumber.get(group[(dayNumber + index * 2) % group.length]));
+  const turn = dayNumber + Math.floor(dayNumber / percentTopics.length);
+  const percent = percentTopics.map((group, index) => {
+    // From December 10, two of the five slots rotate through common mistakes.
+    const focus = dayNumber >= 3 && (index === turn % percentTopics.length ||
+      index === (turn + 2) % percentTopics.length);
+    return byNumber.get(focus ? 117 + index : group[(dayNumber + index * 2) % group.length]);
+  });
   const other = Array.from({length: 5}, (_, index) => {
     const position = dayNumber * 5 + index;
     const unit = otherDailyUnits[position % otherDailyUnits.length];
