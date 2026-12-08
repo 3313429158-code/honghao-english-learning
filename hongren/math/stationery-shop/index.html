@@ -170,6 +170,12 @@ const notebookCost = 25;
 const openingCash = 500;
 const purchaseCost = giftCost * 3 + notebookCost * 2;
 const customerBudget = 85;
+const shopDiscounts = [
+  {factor:9,label:"九折"},
+  {factor:8.5,label:"8.5 折（八五折）"},
+  {factor:8,label:"八折"},
+  {factor:5,label:"五折"}
+];
 const yearlyRate = 4;
 const prices = [60, 80, 100];
 const deposits = [100, 200, 300];
@@ -202,10 +208,11 @@ function currentTask() {
     case 0: return {room:0,title:"把货架摆满",prompt:"今天有 500 元启动金。先把两种商品的进货账结清。",art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],hint:"礼盒每盒 50 元，笔记本两本刚好 50 元。",success:"总进货款 200 元，柜台还剩 300 元。",button:"确认进货",apply(){post("文具采购",-purchaseCost);store.giftCount=3;store.noteCount=2;}};
     case 1: return {room:1,title:"亲手写一张价签",prompt:"礼盒进价 50 元。第一位顾客最多愿意付 100 元。你来挑一个标价。",fields:[{name:"礼盒标价（元）",options:prices}],hint:"标价越高，这一单赚得越多。想想促销时还想留多少降价空间。",button:"挂上价签",apply([value]){store.price=value;}};
     case 2: return {room:1,title:"这单到底赚多少？",prompt:"顾客同意付 " + price + " 元。进价 50 元。请口算这一单的利润和利润率。",bases:["进价 50 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",regularProfit),field("利润率（%）",regularRate)],hint:"售价减进价是利润。进价是 50 元，每赚 10 元，就赚了进价的 20%。",success:"成交价 "+price+" 元，利润 "+regularProfit+" 元，利润率 "+regularRate+"%。",apply(){sell("礼盒成交 · 原价",price);}};
-    case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。请选一个能成交的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"先口算标价的 10%。九折少付一个 10%，八折少付两个 10%，五折就是一半。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
+    case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。从下拉选项里找出能成交、又能让店里赚得最多的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"8.5 折就是付标价的 85%。在顾客买得起的选项里，挑成交价最高的。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
       if(finalPrice>customerBudget) return "算对了，但顾客预算只有 "+customerBudget+" 元。换个折扣试试。";
       if(promotionProfit<0) return "算对了，顾客也付得起，但这单会亏本。换个折扣试试。";
-      return "";
+      const canEarnMore = shopDiscounts.some(({factor})=>factor>discount && price*factor/10<=customerBudget);
+      return canEarnMore ? "算对了，这个折扣能成交。再看看有没有成交价更高、又符合预算的选项。" : "";
     },apply(){sell("礼盒成交 · "+discount+" 折",finalPrice);}};
     case 4: return {
       room:2,
@@ -357,7 +364,7 @@ function showMessage(message,good) {
   element.classList.toggle("good",good);
 }
 function drawForm(task,interaction,base="") {
-  const selection = task.discountMenu ? '<label>折扣<select name="discount"><option value="9">九折</option><option value="8" selected>八折</option><option value="5">五折</option></select></label>'
+  const selection = task.discountMenu ? '<label>折扣<select name="discount" required><option value="">请选择</option>'+shopDiscounts.map(({factor,label})=>'<option value="'+factor+'">'+label+'</option>').join("")+'</select></label>'
     : task.terms ? '<label>存期<select name="term"><option value="1">一年</option><option value="0.5">半年</option></select></label>' : "";
   const fields = task.fields.map((item,index)=>{
     const name = "n"+index;
