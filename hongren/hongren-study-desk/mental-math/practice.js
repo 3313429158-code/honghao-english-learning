@@ -171,6 +171,7 @@ const coreCoverage = {
   2: {kind:'小数加法', expression:addLeft + ' + ' + addRight, expected:sum},
   5: {kind:'小数减法', expression:subLeft + ' − ' + subRight, expected:difference}
 };
+const semesterBank = semesterMentalQuestions(dayNumber);
 const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
@@ -187,6 +188,7 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
+  if (run.bankVersion === daily.currentMentalBank) return semesterBank;
   if (run.bankVersion === daily.mentalBankVersion) {
     const core = bank.map((question, index) => {
       if (index >= run.coreCoverageFrom && coreCoverage[index]) return coreCoverage[index];
@@ -208,7 +210,7 @@ function read() {
   const stored = daily.read('mental', day);
   const total = daily.count('mental', stored);
   const indexes = stored.questionIndexes;
-  const fresh = {...empty(), bankVersion:daily.mentalBankVersion, easyDivisionFrom:0, easyMultiplicationFrom:0, unitConversions:true, coreCoverageFrom:0};
+  const fresh = {...empty(), bankVersion:daily.currentMentalBank, unitConversions:true};
   if (!daily.isStarted(stored) && !stored.answers.length) return fresh;
   const validPlan = Array.isArray(indexes) && indexes.length === total &&
     new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && legacyBank[index]);
@@ -267,7 +269,7 @@ function fraction(n, d) {
 }
 
 function questionText(question) {
-  return question.fraction ? fraction(...question.fraction) : esc(question.expression);
+  return esc(question.expression ?? '') + (question.fraction ? fraction(...question.fraction) : '') + esc(question.suffix ?? '');
 }
 
 function answerPad(hasFraction) {
@@ -303,8 +305,9 @@ function render(focus = false) {
 function form(active, set, question) {
   const answer = active.answers[active.cursor]?.text ?? '';
   const [n = '', d = ''] = answer.split('/');
-  const editor = question.fraction
-    ? questionText(question) + ' = <span class="frac edit"><span><input name="numerator" aria-label="分子" placeholder="分子" inputmode="none" autocomplete="off" maxlength="5" data-current value="' + esc(n) +
+  const hasFractionAnswer = Array.isArray(question.expected);
+  const editor = hasFractionAnswer
+    ? questionText(question) + (question.relation ?? ' = ') + '<span class="frac edit"><span><input name="numerator" aria-label="分子" placeholder="分子" inputmode="none" autocomplete="off" maxlength="5" data-current value="' + esc(n) +
       '"></span><span><input name="denominator" aria-label="分母" placeholder="分母" inputmode="none" autocomplete="off" maxlength="5" value="' + esc(d) + '"></span></span>'
     : questionText(question) + (question.relation ?? ' = ') + '<input name="value" aria-label="答案" inputmode="none" autocomplete="off" maxlength="12" data-current value="' + esc(answer) + '">' +
       (question.unit ? '<span>' + esc(question.unit) + '</span>' : '');
@@ -314,10 +317,10 @@ function form(active, set, question) {
     esc(question.kind) + '</span><span>第 ' + (active.cursor + 1) + ' / ' + set.length +
     ' 题</span>' + (retry ? '' : '<span class="elapsed">用时 <strong data-math-timer>' + daily.elapsed(active) + '</strong></span>') +
     '</p><progress aria-label="本轮口算进度" value="' + active.answers.length + '" max="' + set.length + '"></progress>' +
-    '<form id="answer-form" novalidate><p class="help">' + (question.help ?? (question.fraction ? '约成最简分数。' : '口算后填写答案。')) +
-    (question.fraction ? ' 按「/」跳到分母。' : '') +
+    '<form id="answer-form" novalidate><p class="help">' + (question.help ?? (hasFractionAnswer ? '写成最简分数。' : '口算后填写答案。')) +
+    (hasFractionAnswer ? ' 按「/」跳到分母。' : '') +
     '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
-    answerPad(Boolean(question.fraction)) + '<div class="action-row">' +
+    answerPad(hasFractionAnswer) + '<div class="action-row">' +
     (active.cursor > 0 ? '<button class="button secondary" type="button" data-action="previous">上一题</button>' : '') +
     '<button class="button primary" type="submit">' + label + '</button></div></form>';
 }
@@ -333,7 +336,7 @@ function summary() {
     wrong.length ? ' 有 <b>' + wrong.length + '</b> 道错题，集中重练一遍。' : ' 全部答对。';
   const reviewList = done ? '<ul class="wrong-list">' + wrong.map((question, index) => {
     const answer = review.answers[index];
-    const correct = question.fraction ? fraction(...question.expected) : esc(question.expected);
+    const correct = Array.isArray(question.expected) ? fraction(...question.expected) : esc(question.expected);
     return '<li><strong>原第 ' + question.originalNumber + ' 题 · ' + (answer.correct ? '已订正' : '仍需订正') + '</strong><br>' +
       questionText(question) + (question.relation ?? ' = ') + '<b>' + correct + (question.unit ? ' ' + esc(question.unit) : '') + '</b>。' +
       (question.explanation ? ' ' + esc(question.explanation) : '') + ' 重练填写：' + esc(answer.text) + '。</li>';
@@ -350,13 +353,14 @@ function summary() {
 }
 
 function response(form, question) {
-  if (question.fraction) {
+  if (Array.isArray(question.expected)) {
     const n = normalize(form.elements.numerator.value);
     const d = normalize(form.elements.denominator.value);
     if (!/^\d+$/.test(n) || !/^\d+$/.test(d) || Number(d) === 0) return null;
     return {text:n + '/' + d, correct:Number(n) === question.expected[0] && Number(d) === question.expected[1]};
   }
-  const text = normalize(form.elements.value.value);
+  const value = normalize(form.elements.value.value);
+  const text = question.unit === '%' ? value.replace(/%$/, '') : value;
   if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(text)) return null;
   return {text, correct:Number(text) === question.expected};
 }
@@ -401,7 +405,7 @@ target.addEventListener('submit', event => {
   const answer = response(event.target, question);
   if (!answer) {
     const error = target.querySelector('#error');
-    error.textContent = question.fraction ? '请填整数分子和分母，分母要大于 0。' : '请填写一个数，小数用小数点。';
+    error.textContent = Array.isArray(question.expected) ? '请填整数分子和分母，分母要大于 0。' : '请填写一个数，小数用小数点。';
     error.hidden = false;
     return;
   }

@@ -4,6 +4,8 @@ const HongrenMathDaily = (() => {
   const launch = Date.UTC(2026, 11, 7);
   const prefix = 'hongren.math-daily.v1.';
   const mentalBankVersion = 'decimal-factors-v1';
+  const currentMentalBank = 'semester-mix-v1';
+  const currentQuantitySchedule = 'percent-mix-v1';
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
@@ -46,7 +48,7 @@ const HongrenMathDaily = (() => {
   const isStarted = run => hasTime(run.startedAt);
   function count(task, run) {
     if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
-    if (task === 'mental' && run.unitConversions) return 15;
+    if (task === 'mental' && (run.unitConversions || (!isStarted(run) && !run.answers.length))) return 15;
     if (task === 'mental' && !run.bankVersion && !run.questionIndexes &&
         (hasTime(run.submittedAt) || run.answers.length >= tasks.mental.count)) return 12;
     return tasks[task].count;
@@ -69,7 +71,7 @@ const HongrenMathDaily = (() => {
   }
 
   function restartQuantity(day, run = read('quantity', day)) {
-    const next = {answers: [], cursor: 0, startedAt: Date.now(), schedule: 'mixed-v1',
+    const next = {answers: [], cursor: 0, startedAt: Date.now(), schedule: currentQuantitySchedule,
       restart: Math.max(read('quantity', day).restart ?? 0, run.restart ?? 0) + 1};
     try { localStorage.setItem(quantityRestartKey(day), JSON.stringify(next)); }
     catch { /* The restarted attempt remains available in memory. */ }
@@ -79,8 +81,8 @@ const HongrenMathDaily = (() => {
   function begin(task, day, run = read(task, day)) {
     if (isStarted(run) || isSubmitted(task, run)) return run;
     const next = {...run, startedAt: Date.now()};
-    if (task === 'quantity' && !run.answers.length) next.schedule = 'mixed-v1';
-    if (task === 'mental' && !run.answers.length) next.bankVersion = mentalBankVersion;
+    if (task === 'quantity' && !run.answers.length) next.schedule = currentQuantitySchedule;
+    if (task === 'mental' && !run.answers.length) next.bankVersion = currentMentalBank;
     return save(task, day, next);
   }
 
@@ -124,7 +126,7 @@ const HongrenMathDaily = (() => {
 
   function rewardRule() {
     const perfect = window.HongrenRewards.perfectMathReward;
-    return '每答对 1 题得 1 积分，10 题全对共得 ' + rewardText(perfect.points, perfect.diamonds) + '。每日口算另有 5 道单位换算，每答对 1 道再加 1 积分。';
+    return '每答对 1 题得 1 积分，10 题全对共得 ' + rewardText(perfect.points, perfect.diamonds) + '。口算全对奖励按前 10 题计算，后 5 道单位换算每答对 1 道再加 1 积分。';
   }
 
   async function showReward(root, task, day) {
@@ -201,7 +203,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, mentalBankVersion, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
+  return {tasks, mentalBankVersion, currentMentalBank, currentQuantitySchedule, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
     saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),

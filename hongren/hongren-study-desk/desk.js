@@ -468,8 +468,8 @@ function dailyMathPanel() {
   let balance;
   try { balance = wallet?.get(); } catch { /* Exercise progress is independent of the wallet. */ }
   const detail = {
-    quantity: '九个单元混练，另加一道轮换题',
-    mental: '小数乘除、观察约分、最大公因数'
+    quantity: '百分数应用与上册其他单元轮练',
+    mental: '小数四则、互化、观察约分和单位换算'
   };
   const cards = Object.entries(math.tasks).map(([id, task]) => {
     const run = math.read(id, day);
