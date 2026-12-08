@@ -22,7 +22,7 @@ function semesterMentalQuestions(number) {
   const adjust = rand(1, 5);
   const subtract = number % 2 === 0;
 
-  return [
+  const items = [
     {kind:'小数加法', expression:add / 10 + ' + ' + (sum - add) / 10, expected:sum / 10},
     {kind:'小数减法', expression:minuend / 10 + ' − ' + sub / 10, expected:(minuend - sub) / 10},
     easyMultiplicationFor(number)[0],
@@ -41,6 +41,31 @@ function semesterMentalQuestions(number) {
     semesterRotation(number, choose),
     ...semesterUnitQuestions(number, rand)
   ];
+  // Keep daily answer keys for December 7–9 intact.
+  if (number >= 3) {
+    const reductions = [
+      [1,3,17], [3,5,20], [1,4,16], [2,3,30], [1,5,24], [3,4,25], [1,4,23], [2,5,50]
+    ];
+    items[4] = reduction(...reductions[(number - 3) % reductions.length]);
+    if (number % 3 === 0) {
+      const pair = [[1200,1800,600,300], [900,1500,300,100], [1600,2400,800,400], [600,900,300,100]];
+      const [a, b, gcd, smaller] = pair[Math.floor(number / 3 - 1) % pair.length];
+      items[5] = {kind:'最大公因数', expression:a + ' 和 ' + b, relation:' → ', expected:gcd,
+        help:'两个数能同时除以同一个数。再想想，还能不能找到更大的公因数？',
+        explanation:a + ' 和 ' + b + ' 都能除以 ' + smaller + '，也都能除以 ' + gcd +
+          '。同除以 ' + gcd + ' 后得到 ' + a / gcd + ' 和 ' + b / gcd + '，它们只有公因数 1。'};
+    }
+    if (number % 2 === 1) {
+      const meters = rand(1, 5);
+      const decimeters = rand(2, 9) * 5;
+      const toMeters = number % 4 === 1;
+      items[12] = {kind:'面积单位换算', expression:meters + ' 平方米 ' + decimeters + ' 平方分米',
+        unit:toMeters ? '平方米' : '平方分米', expected:toMeters ? (meters * 100 + decimeters) / 100 : meters * 100 + decimeters,
+        help:'把两个面积先换成相同的单位，再相加。',
+        explanation:'1 平方米 = 100 平方分米。先把其中一项换成题目要求的单位。'};
+    }
+  }
+  return items;
 }
 
 function mixedFormQuestion(number) {
