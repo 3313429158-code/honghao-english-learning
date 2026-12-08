@@ -15,7 +15,7 @@ const courseSummaries = {
 const classroom = 'https://yuan17377374946-cpu.github.io/honghao-english-learning/';
 const lessons = {
   quantityRelations: {subject: 'math', title: '数量关系闯关 · 读题选算式', detail: '北师大版六上全册，96 题可分章练习', url: 'quantity-relations/'},
-  mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、分数约分、单位换算，每天 10 题', url: 'mental-math/'},
+  mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、约分和最大公因数，另有 5 道单位换算', url: 'mental-math/'},
   stationeryShop: {subject: 'math', title: '宏仁的文具店', detail: '开店练百分数、折扣、利润和利息，答对得积分', url: '../math/stationery-shop/'},
   percentClassroom: {subject: 'math', title: '百分数 · 课堂选择题', detail: '荣德基《好卷》A、B 卷，逐题作答和讲解', url: 'percent-papers/classroom.html'},
   percentPapers: {subject: 'math', title: '百分数单元测验 · A、B 卷', detail: '荣德基《好卷》第七单元原题，在线作答、交卷核对', url: 'percent-papers/'},

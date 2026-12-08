@@ -88,10 +88,12 @@ window.HongrenRewards = (() => {
     // Older versions stored a flag or attempt number after paying 10 points and one diamond.
     return { points: 10, diamonds: 1 };
   }
-  function awardMath(task, day, correct, attempt) {
+  function awardMath(task, day, correct, attempt, extra = 0) {
     if (!['mental', 'quantity'].includes(task) || day !== dayKey() ||
-        !Number.isInteger(correct) || correct < 1 || correct > 10) return false;
-    const {points, diamonds} = correct === 10 ? perfectMathReward : {points: correct, diamonds: 0};
+        !Number.isInteger(correct) || correct < 0 || correct > 10 ||
+        !Number.isInteger(extra) || extra < 0 || extra > (task === 'mental' ? 5 : 0) || correct + extra === 0) return false;
+    const {points:basePoints, diamonds} = correct === 10 ? perfectMathReward : {points: correct, diamonds: 0};
+    const points = basePoints + extra;
     return update((state) => {
       const previous = mathRewardRecord(state, task, day);
       const addedPoints = points - (previous?.points ?? 0);
