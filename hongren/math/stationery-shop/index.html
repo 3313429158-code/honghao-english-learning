@@ -112,6 +112,9 @@ const game = document.querySelector("#game");
 const money = amount => "¥" + amount.toFixed(2).replace(/\.00$/, "");
 const decimal = amount => Number(amount.toFixed(2));
 const field = (name, answer) => ({name, answer});
+const choiceField = (name, answer, optionLabels) => ({
+  name, answer, optionLabels, options:optionLabels.map((_,index)=>index)
+});
 const giftCost = 50;
 const notebookCost = 25;
 const openingCash = 500;
@@ -149,13 +152,50 @@ function currentTask() {
     case 0: return {room:0,title:"把货架摆满",prompt:"今天有 500 元启动金。先把两种商品的进货账结清。",art:goods,fields:[field("这批货共花（元）",purchaseCost),field("进货后剩（元）",openingCash-purchaseCost)],hint:"礼盒每盒 50 元，笔记本两本刚好 50 元。",success:"总进货款 200 元，柜台还剩 300 元。",button:"确认进货",apply(){post("文具采购",-purchaseCost);store.stock=5;}};
     case 1: return {room:1,title:"亲手写一张价签",prompt:"礼盒进价 50 元。第一位顾客最多愿意付 100 元。你来挑一个标价。",fields:[{name:"礼盒标价（元）",options:prices}],hint:"标价越高，这一单赚得越多。想想促销时还想留多少降价空间。",button:"挂上价签",apply([value]){store.price=value;}};
     case 2: return {room:1,title:"这单到底赚多少？",prompt:"顾客同意付 " + price + " 元。进价 50 元。请口算这一单的利润和利润率。",bases:["进价 50 元","售价 "+price+" 元","启动金 500 元"],base:0,fields:[field("利润（元）",regularProfit),field("利润率（%）",regularRate)],hint:"售价减进价是利润。进价是 50 元，每赚 10 元，就赚了进价的 20%。",success:"成交价 "+price+" 元，利润 "+regularProfit+" 元，利润率 "+regularRate+"%。",apply(){sell("礼盒成交 · 原价",price);}};
-    case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。选个折扣，看看这笔生意做不做得成。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"先口算标价的 10%。九折少付一个 10%，八折少付两个 10%，五折就是一半。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){return finalPrice>customerBudget?"算对了，但顾客预算只有 "+customerBudget+" 元。这单还没成交，换个折扣试试。":"";},apply(){sell("礼盒成交 · "+discount+" 折",finalPrice);}};
-    case 4: return {room:3,title:"两张促销牌差多少？",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 25 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
-    case 5: return {room:3,title:"把原来的价涨回来",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
-    case 6: return {room:4,title:"补上丢失的原价",prompt:"练习小票只剩下“打八折，实付 80 元”。原价没有印出来，请你补回去。",art:bar("成交价 80 元 · 80%","原价 ？ · 100%",80),bases:["实付 80 元","原价（待求）"],base:1,fields:[field("原价（元）",100)],hint:"80 元对应 80%，想一想 10% 和 100% 分别是多少元。",success:"原价 × 80%＝80 元，所以原价＝80 ÷ 80%＝100 元。"};
-    case 7: return {room:4,title:"补上丢失的进价",prompt:"另一张练习小票写着“售价 75 元，利润率 50%”。请你查出进价。",art:bar("进价 ？ · 100%","售价 75 元 · 150%",66.667),bases:["进价（待求）","售价 75 元"],base:0,fields:[field("进价（元）",50)],hint:"售价 75 元对应进价的 150%。150% 是三份 50%，先算一份是多少。",success:"进价 × 150%＝75 元，所以进价＝75 ÷ 150%＝50 元。"};
-    case 8: return {room:5,title:"挑一张存单",prompt:"柜台还有 "+cash+" 元。游戏银行年利率 "+yearlyRate+"%，按单利计算。选一笔本金，再选存半年还是一年。",terms:true,fields:[{name:"存入本金（元）",options:deposits.filter(amount=>amount<=cash)}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
-    case 9: return {
+    case 3: return {room:2,title:"给顾客做个优惠",prompt:"第二位顾客最多付 "+customerBudget+" 元。礼盒标价 "+price+" 元。顾客的预算不能超，店里也不能亏本。请选一个能成交的折扣。",bases:["礼盒进价 50 元","礼盒标价 "+price+" 元","顾客预算 "+customerBudget+" 元"],base:1,discountMenu:true,hint:"先口算标价的 10%。九折少付一个 10%，八折少付两个 10%，五折就是一半。",fields:[field("折后成交价（元）",finalPrice),{name:"这单利润（元，亏损填负数）",answer:promotionProfit,signed:true}],success:"成交价 "+finalPrice+" 元，这单"+(promotionProfit<0?"亏 "+Math.abs(promotionProfit)+" 元。":promotionProfit===0?"保本。":"赚 "+promotionProfit+" 元。"),button:"确认收银",validate(){
+      if(finalPrice>customerBudget) return "算对了，但顾客预算只有 "+customerBudget+" 元。换个折扣试试。";
+      if(promotionProfit<0) return "算对了，顾客也付得起，但这单会亏本。换个折扣试试。";
+      return "";
+    },apply(){sell("礼盒成交 · "+discount+" 折",finalPrice);}};
+    case 4: return {
+      room:2,
+      title:"优惠券先用还是后用？",
+      prompt:"另一件商品标价 100 元。A 先打八折，再减 10 元。B 先减 10 元，再打八折。两种方案都能选，但顾客手里只有 71 元。",
+      basePrompt:"用方案 B 时，八折以哪个价为单位“1”？",
+      bases:["原价 100 元","减去 10 元后的价格","顾客预算 71 元"],
+      base:1,
+      fields:[choiceField("顾客能选哪种方案？",0,["只有 A","只有 B","A 和 B 都行","都不行"]),field("A、B 成交价相差（元）",2)],
+      hint:"A 的八折按 100 元算，B 的八折按减完 10 元后的价格算。算出两种成交价，再和 71 元比。",
+      success:"A 是 100 × 80% − 10＝70 元。B 是（100 − 10）× 80%＝72 元。两种方案相差 2 元，顾客只能选 A。"
+    };
+    case 5: return {room:3,title:"两张促销牌差多少？",prompt:"笔记本原价 50 元。两张牌分别写着“降价 20%”和“打两折”。两张牌对应的现价各是多少？",bases:["笔记本进价 25 元","笔记本原价 50 元"],base:1,fields:[field("降价 20% 后（元）",40),field("打两折后（元）",10)],hint:"降价 20% 是少付 20%，打两折是只付 20%。",success:"降价 20% 付 40 元，打两折只付 10 元。"};
+    case 6: return {room:3,title:"把原来的价涨回来",prompt:"笔记本降价后卖 40 元。如果从 40 元涨回 50 元，要涨百分之几？如果只涨 20%，现价又是多少？",bases:["涨价前 40 元","想涨到的 50 元"],base:0,fields:[field("涨回 50 元所需涨价率（%）",25),field("只涨 20% 后的售价（元）",48)],hint:"涨了 10 元。想想这 10 元要和哪个价比。",success:"10 ÷ 40＝25%。如果只涨 20%，就是 40 × 120%＝48 元。"};
+    case 7: return {
+      room:4,
+      title:"补上丢失的原价",
+      prompt:"一张旧小票写着：先打八折，再用 10 元券，最后付了 70 元。原来的价签是多少元？",
+      art:bar("用券前折后价 ？ · 80%","原价 ？ · 100%",80),
+      basePrompt:"小票上的八折以哪个价为单位“1”？",
+      bases:["实付 70 元","用券前的折后价","原价（待求）"],
+      base:2,
+      fields:[field("用券前的折后价（元）",80),field("价签上的原价（元）",100)],
+      hint:"从最后一步往回推。取消优惠券后，折后价是多少？这个钱数对应原价的 80%。",
+      success:"先撤回优惠券，70＋10＝80 元。80 元对应原价的 80%，所以原价＝80 ÷ 80%＝100 元。"
+    };
+    case 8: return {
+      room:4,
+      title:"从促销小票查进价",
+      prompt:"标价 120 元的礼盒打五折卖出。店员说，这笔实际赚的钱是进价的 20%。进价是多少元？",
+      art:bar("进价 ？ · 100%","成交价 ？ · 百分率待求",83.333),
+      basePrompt:"计算利润率 20% 时，哪个价是单位“1”？",
+      bases:["礼盒标价 120 元","打折后的成交价","进价（待求）"],
+      base:2,
+      fields:[field("实际成交价（元）",60),field("成交价是进价的百分之几（%）",120),field("进价（元）",50)],
+      hint:"先用五折算成交价。成交价包含进价和利润，合起来是进价的 120%。",
+      success:"五折成交价＝120 × 50%＝60 元。60 元是进价的 120%，所以进价＝60 ÷ 120%＝50 元。"
+    };
+    case 9: return {room:5,title:"挑一张存单",prompt:"柜台还有 "+cash+" 元。游戏银行年利率 "+yearlyRate+"%，按单利计算。选一笔本金，再选存半年还是一年。",terms:true,fields:[{name:"存入本金（元）",options:deposits.filter(amount=>amount<=cash)}],hint:"本金是你存进银行的钱。存款后，它会从柜台现金转到银行。",button:"填写存单",apply([value],form){store.deposit=value;store.years=Number(form.elements.term.value);}};
+    case 10: return {
       room:5,
       title:"给存单算利息",
       prompt:"本金 "+deposit+" 元，年利率 "+yearlyRate+"%，存 "+(years===1?"一年":"半年")+"。先算这段存期的利息占本金的百分之几，再算利息和本息和。",
@@ -166,7 +206,18 @@ function currentTask() {
       success:yearlyRate+"% × "+years+"＝"+periodRate+"%，"+deposit+" × "+periodRate+"%＝"+interest+" 元。到期本息和 "+money(deposit+interest)+"。",
       apply(){post("转入银行存款",-deposit);}
     };
-    case 10: return {room:5,title:"读懂一张旧存单",prompt:"另一张练习存单写着“年利率 4%，存一年，利息 8 元”。原来存进去了多少元？",bases:["利息 8 元","本金（待求）"],base:1,fields:[field("本金（元）",200)],hint:"一年利息等于本金的 4%。已知对应 4% 的金额，除以 4% 就能求出本金。",success:"本金＝8 ÷ 4%＝200 元。",next:"查看营业结算"};
+    case 11: return {
+      room:5,
+      title:"两张存单的本金是多少？",
+      prompt:"两张存单的本金一样多。一张存一年，另一张存半年，年利率都是 4%。两张合起来拿到 12 元利息。每张存单的本金是多少？",
+      basePrompt:"要把两笔利息写成百分率再相加，两个百分率都得以同一个量作单位“1”。这个量是谁？",
+      bases:["每张存单的本金","两张存单的本金合计","两张存单的利息合计"],
+      base:0,
+      fields:[field("两张利息合计占一张本金（%）",6),field("每张的本金（元）",200)],
+      hint:"一年的利息是这张本金的 4%，半年的利息是另一张本金的 2%。两张本金一样多，可以把这两个百分率加起来。",
+      success:"4%＋2%＝6%。12 元对应一张本金的 6%，所以每张的本金＝12 ÷ 6%＝200 元。",
+      next:"查看营业结算"
+    };
     default: return {room:6,title:"今天打烊啦"};
   }
 }
@@ -192,7 +243,7 @@ function render(focus=false) {
     game.insertAdjacentHTML("beforeend",'<p class="prompt">'+task.prompt+'</p>'+(task.art||'')+'<div id="interaction"></div><p class="message" id="message" role="status" aria-live="polite"></p>');
     const interaction = document.querySelector("#interaction");
     if (task.bases) {
-      interaction.innerHTML = '<strong>先选出谁是单位“1”（100%）</strong><div class="choices">'+task.bases.map((name,index)=>'<button type="button" class="choice" data-base="'+index+'">'+name+'</button>').join("")+'</div>';
+      interaction.innerHTML = '<strong>'+(task.basePrompt || '先选出谁是单位“1”（100%）')+'</strong><div class="choices">'+task.bases.map((name,index)=>'<button type="button" class="choice" data-base="'+index+'">'+name+'</button>').join("")+'</div>';
       interaction.addEventListener("click",function pick(event){
         const button=event.target.closest("[data-base]");
         if (!button) return;
@@ -221,7 +272,7 @@ function drawForm(task,interaction,base="") {
     const name = "n"+index;
     const keyboard = item.signed ? "text" : "numeric";
     const input = item.options
-      ? '<select name="'+name+'" required><option value="">请选择</option>'+item.options.map(value=>'<option value="'+value+'">'+value+' 元</option>').join("")+'</select>'
+      ? '<select name="'+name+'" required><option value="">请选择</option>'+item.options.map(value=>'<option value="'+value+'">'+(item.optionLabels?.[value] ?? value+' 元')+'</option>').join("")+'</select>'
       : '<input type="text" inputmode="'+keyboard+'" autocomplete="off" maxlength="12" name="'+name+'" required>';
     return '<label>'+item.name+input+'</label>';
   }).join("");
@@ -243,7 +294,9 @@ function drawForm(task,interaction,base="") {
     });
     if(error>=0){
       const item=active.fields[error];
-      const message=item.options ? "请先选一个金额。" : "检查一下「"+item.name+"」。"+active.hint;
+      const message=item.options && !Number.isFinite(values[error])
+        ? "请先选择一项。"
+        : "检查一下「"+item.name+"」。"+active.hint;
       showMessage(message,false);
       form.elements["n"+error].focus();
       return;
