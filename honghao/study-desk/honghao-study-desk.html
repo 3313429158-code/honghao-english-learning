@@ -7,7 +7,6 @@
   <meta name="description" content="宏浩的初三八科错题与复习工作台">
   <title>宏浩的学习工作台</title>
   <link rel="stylesheet" href="study-desk.css?v=20261203-inline">
-  <link rel="stylesheet" href="study-weekend-grammar.css?v=20261203-wordbook">
   <style>
 :root {
   color-scheme: light;
@@ -466,7 +465,14 @@ dialog::backdrop { background: #142a21a6; }
         <div><h1 id="page-title">学习首页</h1><p id="page-subtitle"></p></div>
         <button type="button" class="button primary" data-action="add"><span data-icon="plus"></span>录入错题</button>
       </header>
-      <div id="view"></div>
+      <div id="view">
+        <section class="hero">
+          <div class="hero-copy">
+            <h2>宏浩，今天复习什么？</h2>
+            <a class="button secondary" href="../../physics/physics-lamp-connections.html">第 51 号实验</a>
+          </div>
+        </section>
+      </div>
     </div>
   </main>
   <dialog id="editor" aria-labelledby="editor-title">
@@ -809,6 +815,45 @@ const removeDialog = document.querySelector('#remove-dialog');
 const toast = document.querySelector('#toast');
 let {questions, preferences, error: initialError, raw: storedData} = readLocal();
 let page = '';
+let wordProgress = {};
+let matchProgress = {};
+let drillGroup = 1;
+let drillFeedback = null;
+let matchBoard = null;
+let weekendTab = 'A';
+
+function validWordProgress(data) {
+  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
+  return Object.entries(data).every(([group, record]) =>
+    /^[1-9]\d*$/.test(group) && Number(group) <= 50 && record &&
+    Number.isSafeInteger(record.run) && record.run >= 0 &&
+    record.marks && typeof record.marks === 'object' && !Array.isArray(record.marks) &&
+    Object.entries(record.marks).every(([slot, mark]) =>
+      /^(0|[1-9]\d*)$/.test(slot) && Number(slot) < 32 &&
+      (mark === 'ok' || (Number.isSafeInteger(mark) && mark > 0))));
+}
+
+function mergeWordProgress(current, incoming) {
+  const merged = {...current};
+  for (const [group, record] of Object.entries(incoming)) {
+    const existing = current[group];
+    if (!existing || record.run > existing.run) {
+      merged[group] = record;
+    } else if (record.run === existing.run) {
+      const marks = {...existing.marks};
+      for (const [slot, mark] of Object.entries(record.marks)) {
+        if (marks[slot] !== 'ok') marks[slot] = mark === 'ok' ? mark : Math.max(marks[slot] || 0, mark);
+      }
+      merged[group] = {run:record.run, marks};
+    }
+  }
+  return merged;
+}
+
+function validMatchProgress(data) {
+  return validWordProgress(data) && Object.values(data).every(record =>
+    Object.values(record.marks).every(mark => mark === 'ok'));
+}
 let session = null;
 let removeId = '';
 let editContext = null;
@@ -1050,6 +1095,7 @@ function renderHome() {
   return '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
     + '<h2>宏浩，今天复习什么？</h2><p>' + summary + '</p>'
     + (allDue.length ? action(icon('play') + '开始今日重练', 'today', 'all', 'button primary') : href('查看复习计划', 'plan', 'button primary'))
+    + ' <a class="button secondary" href="../../physics/physics-lamp-connections.html">第 51 号实验</a>'
     + '</div><div class="sketch" aria-hidden="true"><div class="sketch-back"></div><div class="sketch-paper"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="sketch-pencil"></div></div></section>'
     + statsMarkup()
     + '<div class="home-grid overview-grid">' + masteryPanel(questions) + advicePanel(questions,'all',false) + '</div>'
@@ -1311,8 +1357,12 @@ function render() {
   document.querySelector('#page-subtitle').textContent = subtitles[page] || '错题、知识角与解题步骤';
   const pagesToRender = {
     home:renderHome, review:() => session ? renderPractice() : renderReviewMenu(), analysis:renderAnalysis,
-    variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup, books:renderBooks, bank:renderBank,
-    'english-words':renderEnglishVocabulary, 'english-drill':renderWordDrill, 'english-match':renderWordMatch, 'english-weekend':renderWeekendGrammar
+    variants:() => session ? renderPractice() : renderVariants(), plan:renderPlan, settings:renderSettings, backup:renderBackup,
+    books:() => renderDeskSection('books', renderBooks), bank:renderBank,
+    'english-words':renderEnglishVocabulary,
+    'english-drill':() => renderDeskSection('english-drill', () => renderWordDrill()),
+    'english-match':() => renderDeskSection('english-match', () => renderWordMatch()),
+    'english-weekend':() => renderDeskSection('english-weekend', () => renderWeekendGrammar())
   };
   const markup = hasSubject(page) ? renderSubject(page) : pagesToRender[page]();
   view.innerHTML = (initialError ? '<p class="panel error" role="alert">' + esc(initialError) + '</p>' : '') + markup;
@@ -1325,9 +1375,9 @@ function route() {
   const section = (weekendRoute?.[1] || 'a').toUpperCase();
   const group = game ? Number(game[2]) : drillGroup;
   if (next === page && group === drillGroup && (next !== 'english-weekend' || section === weekendTab)) return;
-  if (page === 'english-weekend') saveVisibleWeekendDraft();
+  if (page === 'english-weekend' && typeof saveVisibleWeekendDraft === 'function') saveVisibleWeekendDraft();
   if (next === 'english-weekend') weekendTab = section;
-  if (page === 'english-match') stopMatchSound();
+  if (page === 'english-match' && typeof stopMatchSound === 'function') stopMatchSound();
   drillFeedback = null;
   matchBoard = null;
   if (next === 'english-drill' || next === 'english-match') {
@@ -1710,15 +1760,8 @@ document.addEventListener('submit', event => {
     if (updateQuestion(target.dataset.id, {note:target.elements.note.value.trim()})) notify('笔记已保存。');
   }
 });
-window.addEventListener('hashchange', route);
 </script>
-<script src="study-data/textbook-contents.js?v=20261203-contents"></script>
-<script src="study-word-practice.js?v=20261203-match"></script>
-<script src="study-word-match.js?v=20261203-all32-audio"></script>
-<script src="study-wordbook.js?v=20261203-wordbook"></script>
-<script src="study-data/weekend-word-meanings.js?v=20261203-wordbook"></script>
-<script src="study-weekend-grammar.js?v=20261203-quiz"></script>
-<script src="study-desk.js?v=20261204-wrong-book"></script>
+<script defer src="study-desk.js?v=20261208-on-demand"></script>
 </body>
 </html>
 

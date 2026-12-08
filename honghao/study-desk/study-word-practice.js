@@ -1,39 +1,8 @@
 /* English word practice shares the study desk's saved records and backups. */
-let wordProgress = {};
 let wordContexts = null;
 let wordContextLoading = false;
 let wordContextError = false;
-let drillGroup = 1;
-let drillFeedback = null;
 const drillRoundSize = 8;
-
-function validWordProgress(data) {
-  if (!data || typeof data !== 'object' || Array.isArray(data)) return false;
-  return Object.entries(data).every(([group, record]) =>
-    /^[1-9]\d*$/.test(group) && Number(group) <= 50 && record &&
-    Number.isSafeInteger(record.run) && record.run >= 0 &&
-    record.marks && typeof record.marks === 'object' && !Array.isArray(record.marks) &&
-    Object.entries(record.marks).every(([slot, mark]) =>
-      /^(0|[1-9]\d*)$/.test(slot) && Number(slot) < 32 &&
-      (mark === 'ok' || (Number.isSafeInteger(mark) && mark > 0))));
-}
-
-function mergeWordProgress(current, incoming) {
-  const merged = {...current};
-  for (const [group, record] of Object.entries(incoming)) {
-    const existing = current[group];
-    if (!existing || record.run > existing.run) {
-      merged[group] = record;
-    } else if (record.run === existing.run) {
-      const marks = {...existing.marks};
-      for (const [slot, mark] of Object.entries(record.marks)) {
-        if (marks[slot] !== 'ok') marks[slot] = mark === 'ok' ? mark : Math.max(marks[slot] || 0, mark);
-      }
-      merged[group] = {run:record.run, marks};
-    }
-  }
-  return merged;
-}
 
 function writeWordRecord(record) {
   const previous = wordProgress;

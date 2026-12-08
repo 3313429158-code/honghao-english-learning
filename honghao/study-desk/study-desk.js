@@ -1,5 +1,86 @@
 /* Additive v1 extensions. Learning records remain in honghao-study-desk.v1. */
 'use strict';
+const deskAssets = new Map();
+function loadDeskAsset(url) {
+  if (!deskAssets.has(url)) {
+    const asset = document.createElement(url.includes('.css?') ? 'link' : 'script');
+    if (asset.tagName === 'LINK') {
+      asset.rel = 'stylesheet';
+      asset.href = url;
+    } else {
+      asset.src = url;
+    }
+    const loading = new Promise((resolve, reject) => {
+      asset.onload = resolve;
+      asset.onerror = () => {
+        deskAssets.delete(url);
+        asset.remove();
+        reject(new Error('工作台资源加载失败'));
+      };
+    });
+    deskAssets.set(url, loading);
+    document.head.append(asset);
+  }
+  return deskAssets.get(url);
+}
+
+let textbookContentsPromise;
+
+function loadTextbookContents() {
+  textbookContentsPromise ??= loadDeskAsset('study-data/textbook-contents.js?v=20261203-contents')
+    .then(() => {
+      for (const book of [...presetBooks.values(), previousMathLower]) {
+        const chapters = builtInTextbookContents.get(book.id.slice('textbook-'.length));
+        if (chapters) book.toc = chapters;
+      }
+    }).catch(error => {
+      textbookContentsPromise = undefined;
+      throw error;
+    });
+  return textbookContentsPromise;
+}
+
+const deskSections = {
+  books: loadTextbookContents,
+  'english-drill': () => loadDeskAsset('study-word-practice.js?v=20261208-on-demand'),
+  'english-match': () => loadDeskAsset('study-word-match.js?v=20261208-on-demand'),
+  'english-weekend': () => Promise.all([
+    loadDeskAsset('study-weekend-grammar.css?v=20261203-wordbook'),
+    loadDeskAsset('study-wordbook.js?v=20261203-wordbook'),
+    loadDeskAsset('study-data/weekend-word-meanings.js?v=20261203-wordbook'),
+    loadDeskAsset('study-weekend-grammar.js?v=20261208-on-demand')
+  ])
+};
+const deskSectionStates = new Map();
+
+function renderDeskSection(section, content) {
+  const state = deskSectionStates.get(section);
+  if (state === 'ready') return content();
+  if (state === 'failed') {
+    return '<section class="panel"><p role="alert">栏目暂时未能加载。</p>'
+      + action('重新加载', 'reload-section', section) + '</section>';
+  }
+  if (!state) {
+    deskSectionStates.set(section, 'loading');
+    deskSections[section]().then(
+      () => deskSectionStates.set(section, 'ready'),
+      () => deskSectionStates.set(section, 'failed')
+    ).then(() => { if (page === section) render(); });
+  }
+  return '<section class="panel"><p role="status">正在加载栏目…</p></section>';
+}
+
+async function withTextbookContents(callback) {
+  const originalPage = page;
+  try {
+    if (deskSectionStates.get('books') !== 'ready') await loadTextbookContents();
+  } catch {
+    notify('教材目录未能加载，请再试一次。', true);
+    return;
+  }
+  if (page === originalPage) callback();
+}
+
 const idPattern = /^[a-zA-Z0-9_-]{1,80}$/;
 const safeURL = value => { try { const u=new URL(value); return ['https:','http:'].includes(u.protocol) && !u.username && !u.password; } catch { return false; } };
 const intPage = value => Number.isInteger(value) && value>=1 && value<=10000;
@@ -275,7 +356,7 @@ function textbookSourceHint(source) {
 }
 
 const newId = prefix => prefix+crypto.randomUUID().replaceAll('-','');
-let manifest=null, bankError='', bankBusy=false;
+let manifest=null, bankError='', bankBusy=false, manifestLoading=false;
 const bankFilter={subject:preferences.defaultSubject,topic:'',query:''};
 const shelfFilter={subject:'all',grade:'all',query:''};
 let readerContext=null, readerBook=null, readerEpoch=0, readerZoom=1, activePDF=null, activePDFKey='', pdfTask=null;
@@ -332,8 +413,19 @@ function importStudyPack(data,subject) {
   return {added:added.length,skipped};
 }
 async function loadManifest() {
-  try {const res=await fetch('study-data/manifest.json');if(!res.ok)throw new Error();manifest=await res.json();if(page==='bank')render();}
-  catch {bankError='题包目录暂时未能加载，请重试或选择本地 JSON 题包。';if(page==='bank')render();}
+  if (manifestLoading) return;
+  manifestLoading = true;
+  bankError = '';
+  try {
+    const response = await fetch('study-data/manifest.json');
+    if (!response.ok) throw new Error();
+    manifest = await response.json();
+  } catch {
+    bankError = '题包目录暂时未能加载，请重试或选择本地 JSON 题包。';
+  } finally {
+    manifestLoading = false;
+    if (page === 'bank') render();
+  }
 }
 async function onlineImport(subject) {
   if(bankBusy)return; bankBusy=true;render();
@@ -341,6 +433,7 @@ async function onlineImport(subject) {
   catch(e){notify(e.message,true);}finally{bankBusy=false;render();}
 }
 function renderBank() {
+  if (!manifest && !bankError && !manifestLoading) void loadManifest();
   const selected=bankFilter.subject;
   const all=questions.filter(q=>q.classroom && matchesSubject(q,selected));
   const topics=[...new Set(all.map(q=>q.topic))];
@@ -885,8 +978,12 @@ async function showReaderBook(id,p) {
 }
 function returnToQuestion() {readerEpoch++;pdfTask?.cancel();reader.close();const context=readerContext;readerContext=null;render();if(context?.detail)openDetail(context.qid);}
 reader.addEventListener('cancel',event=>{event.preventDefault();returnToQuestion();});
-const handlersBase={...handlers};
 Object.assign(handlers,{
+  'reload-section':(_,section)=>{
+    if (section !== page || deskSectionStates.get(section) !== 'failed') return;
+    deskSectionStates.delete(section);
+    render();
+  },
   'math-proof':openDeskProof,
   'math-nine':openDeskNine,
   'math-wrong-book':openMathWrongBook,
@@ -899,17 +996,17 @@ Object.assign(handlers,{
   'retry-english-words':()=>{loadEnglishVocabulary();render();},
   'english-vocabulary-scope':(_,scope)=>selectVocabularyScope(scope),
   'retry-word-drill':()=>{if (englishVocabulary) loadWordContexts(); else loadEnglishVocabulary(); render();},
-  'pick-word-match':pickWordMatch,
-  'restart-word-match':restartWordMatch,
-  'next-word-drill':advanceWordDrill,
+  'pick-word-match':(button,value)=>pickWordMatch(button,value),
+  'restart-word-match':(button,value)=>restartWordMatch(button,value),
+  'next-word-drill':(button,value)=>advanceWordDrill(button,value),
   'skip-word-drill':()=>gradeWordDrill(document.querySelector('#word-drill-form'), true),
-  'restart-word-drill':restartWordDrill,
+  'restart-word-drill':(button,value)=>restartWordDrill(button,value),
   'choose-pack':(_,s)=>{const input=document.querySelector('#study-pack-file');input.dataset.subject=s;input.click();},
-  'lookup-book':(_,id)=>lookupBook(id),
+  'lookup-book':(_,id)=>withTextbookContents(()=>lookupBook(id)),
   'add-pdfs':()=>document.querySelector('#pdf-files').click(),
   'add-book':()=>openBookEditor(), 'edit-book':(_,id)=>openBookEditor(id),
-  'read-book':(_,id)=>{if(!reader.open)readerContext=null;readerZoom=1;showReaderBook(id);},
-  'read-chapter':(button,id)=>{if(!reader.open)readerContext=null;readerZoom=1;showReaderBook(id,Number(button.dataset.pageNumber));},
+  'read-book':(_,id)=>withTextbookContents(()=>{if(!reader.open)readerContext=null;readerZoom=1;showReaderBook(id);}),
+  'read-chapter':(button,id)=>withTextbookContents(()=>{if(!reader.open)readerContext=null;readerZoom=1;showReaderBook(id,Number(button.dataset.pageNumber));}),
   'return-question':returnToQuestion,
   'reader-search-all':()=>showBookSearch(),
   'turn-book':(_,delta)=>{const b=findBook(readerBook);if(b)showReaderBook(b.id,b.page+Number(delta));},
@@ -949,9 +1046,9 @@ document.addEventListener('input',event=>{
 window.addEventListener('pagehide',()=>{if(session)persist(questions);});
 // Preserve current drafts synchronously before reading or exporting.
 for(const name of ['lookup-book','export-json']){const previous=handlers[name];handlers[name]=(...args)=>{if(session){clearTimeout(draftTimer);if(!persist(questions))return;}return previous(...args);};}
+window.addEventListener('hashchange', route);
 route();
 const deskPracticeLink = new URLSearchParams(location.search);
 if (page === 'math' && deskPracticeLink.get('wrong-book') === '1') openMathWrongBook(null);
 if (page === 'math' && deskPracticeLink.get('practice') === 'geometry-proof') openDeskProof(null, 'triangle');
 if (page === 'math' && deskPracticeLink.get('practice') === 'math-9a') openDeskNine(null, deskPracticeLink.get('chapter') || '51');
-loadManifest();

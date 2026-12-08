@@ -1,6 +1,5 @@
 /* November 27 homework. The three passages are submitted and graded independently. */
 let weekendPassages = null;
-let weekendTab = 'A';
 let weekendLoading = false;
 let weekendLoadError = false;
 let weekendDraftTimer;
