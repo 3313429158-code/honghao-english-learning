@@ -171,3 +171,30 @@ function drawFigure(canvas, kind) {
     dot(321, 76, ink);
   }
 }
+
+const questionTables = {
+  motionTable: [
+    ['时间 / s', '0', '2', '4', '6'],
+    ['累计路程 / m', '0', '3', '5', '11'],
+  ],
+  freezeTable: [
+    ['时间 / min', '0', '1', '2', '3', '4', '5'],
+    ['温度 / ℃', '56', '52', '48', '48', '48', '44'],
+  ],
+  lensTable: [
+    ['组别', '物距 / cm', '像距 / cm'],
+    ['甲', '30', '15'],
+    ['乙', '20', '20'],
+    ['丙', '15', '30'],
+  ],
+  massTable: [
+    ['金属', '质量 / g', '体积 / cm³'],
+    ['P', '78', '10'],
+    ['Q', '54', '20'],
+    ['R', '89', '10'],
+  ],
+};
+
+for (const [id, rows] of Object.entries(questionTables)) {
+  figureDescriptions[id] = rows.map(row => row.join('、')).join('。') + '。';
+}

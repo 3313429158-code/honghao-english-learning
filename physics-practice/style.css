@@ -160,3 +160,8 @@ tbody tr:last-child td { border-bottom: 0; }
   .chapter .actions { width: 100%; justify-content: space-between; }
   th, td { padding: .58rem .5rem; }
 }
+
+.practice-table { max-width: 100%; }
+.practice-table th, .practice-table td { white-space: nowrap; padding: .46rem .55rem; }
+.practice-table tbody th { border-bottom: 1px solid var(--line); }
+.practice-table tbody tr:last-child th, .practice-table tbody tr:last-child td { border-bottom: 0; }
