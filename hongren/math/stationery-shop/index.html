@@ -42,22 +42,23 @@ h1{font-size:clamp(1.4rem,3vw,2.1rem);line-height:1.16;letter-spacing:.025em;mar
 .scene-caption{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:#264f43;color:#ffefc9;border-radius:0 0 17px 17px;padding:9px 14px;font-size:14px}
 .scene-caption strong{color:#fff;font-weight:750}
 .shoppers{position:absolute;inset:0;pointer-events:none}
-.shopper{--jacket:#6fa593;--pants:#345b52;--hair:#54372e;position:absolute;width:17%;height:41%;left:70%;bottom:6%;filter:drop-shadow(2px 3px 0 #503a3055);animation:door-entry .52s ease-out both}
-.shopper.coral{--jacket:#e29170;--pants:#584872;--hair:#392e3a}
-.shopper.indigo{--jacket:#8999ce;--pants:#3e4e79;--hair:#62402d}
-.shopper.olive{--jacket:#b0ae78;--pants:#4a5947;--hair:#654d31}
-.shopper .shadow{position:absolute;inset:auto 7% 0;height:11%;background:#75462e50;border-radius:50%;filter:blur(1px)}
-.shopper .legs{position:absolute;left:31%;right:23%;bottom:6%;height:30%;border-radius:0 0 11% 11%;background:linear-gradient(90deg,var(--pants) 0 41%,transparent 41% 50%,var(--pants) 50%);border-bottom:3px solid #493426}
-.shopper .coat{position:absolute;left:22%;right:15%;bottom:29%;height:35%;border:2px solid #563e34;border-radius:32% 32% 12% 12%;background:var(--jacket);box-shadow:inset -7px -4px #52362a20}
-.shopper .coat:after{content:"";position:absolute;left:15%;right:15%;bottom:19%;height:13%;border-top:2px dashed #fff5cd9c}
-.shopper .face{position:absolute;left:21%;right:14%;top:7%;height:48%;border:2px solid #563e34;border-radius:45% 48% 43% 43%;background:
- radial-gradient(ellipse at 33% 58%,#422d28 0 4%,transparent 5%),
- radial-gradient(ellipse at 67% 58%,#422d28 0 4%,transparent 5%),
- radial-gradient(ellipse at 43% 77%,#d68376 0 8%,transparent 9%),#f3be91}
-.shopper .face:after{content:"";position:absolute;inset:-8% -4% auto;height:43%;background:var(--hair);border-radius:60% 70% 25% 35%;transform:rotate(-7deg);box-shadow:-2px 4px var(--hair)}
-.shopper .bag{position:absolute;bottom:18%;right:1%;width:29%;height:24%;border:2px solid #7f5137;border-radius:8% 8% 20% 20%;background:#f2b774;transform:rotate(-9deg)}
-.shopper .bag:before{content:"";position:absolute;left:20%;right:20%;top:-37%;height:40%;border:2px solid #7f5137;border-bottom:0;border-radius:70% 70% 0 0}
-@keyframes door-entry{from{transform:translateX(110%) translateY(4%);opacity:.15}to{transform:translate(0);opacity:1}}
+.shopper{
+  position:absolute;height:46%;aspect-ratio:256/352;left:68%;bottom:5%;
+  background-image:url("./shop-characters.webp");background-repeat:no-repeat;background-size:200% 200%;
+  filter:drop-shadow(2px 3px 2px #503a304a);animation:door-entry .64s ease-out both;
+}
+.shopper.xiaohe{background-position:0 0}
+.shopper.ale{background-position:100% 0}
+.shopper.courier,.shopper.clerk{height:51%}
+.shopper.courier{background-position:0 100%}
+.shopper.clerk{background-position:100% 100%}
+@keyframes door-entry{
+  from{transform:translate(105%,3%);opacity:0}
+  36%{transform:translate(65%,0);opacity:1}
+  62%{transform:translate(35%,2%)}
+  82%{transform:translate(13%,0)}
+  to{transform:translate(0);opacity:1}
+}
 .shelf .stock-item{animation:stock-in .22s ease-out both}
 @keyframes stock-in{from{opacity:0;translate:0 7px}to{opacity:1;translate:0}}
 @media(prefers-reduced-motion:reduce){.shopper,.shelf .stock-item{animation:none}}
@@ -280,18 +281,18 @@ function currentTask() {
 }
 
 const actors = [
-  {name:"送货员", outfit:"olive", caption:"送货员到了"},
-  {name:"小禾", outfit:"coral", caption:"小禾进店了"},
-  {name:"小禾", outfit:"coral", caption:"小禾在柜台结账"},
-  {name:"阿乐", outfit:"indigo", caption:"阿乐在柜台等报价"},
-  {name:"阿乐", outfit:"indigo", caption:"阿乐想比较两种优惠"},
-  {name:"店员", outfit:"olive", caption:"店员在整理促销牌"},
-  {name:"店员", outfit:"olive", caption:"店员在更换价签"},
-  {name:"店员", outfit:"olive", caption:"店员在核对小票"},
-  {name:"店员", outfit:"olive", caption:"店员在核对小票"},
-  {name:"银行柜员", outfit:"", caption:"店长去了银行"},
-  {name:"银行柜员", outfit:"", caption:"店长去了银行"},
-  {name:"银行柜员", outfit:"", caption:"店长去了银行"}
+  {name:"送货员", sprite:"courier", caption:"送货员到了"},
+  {name:"小禾", sprite:"xiaohe", caption:"小禾进店了"},
+  {name:"小禾", sprite:"xiaohe", caption:"小禾在柜台结账"},
+  {name:"阿乐", sprite:"ale", caption:"阿乐在柜台等报价"},
+  {name:"阿乐", sprite:"ale", caption:"阿乐想比较两种优惠"},
+  {name:"店员", sprite:"clerk", caption:"店员在整理促销牌"},
+  {name:"店员", sprite:"clerk", caption:"店员在更换价签"},
+  {name:"店员", sprite:"clerk", caption:"店员在核对小票"},
+  {name:"店员", sprite:"clerk", caption:"店员在核对小票"},
+  {name:"银行柜员", sprite:"", caption:"店长去了银行"},
+  {name:"银行柜员", sprite:"", caption:"店长去了银行"},
+  {name:"银行柜员", sprite:"", caption:"店长去了银行"}
 ];
 const customerLines = {
   1:"老板你好！我想买一盒文具礼盒。",
@@ -303,10 +304,10 @@ function renderShop(sold=false) {
   document.querySelector("#sale-pop").hidden = !sold;
   const actor = actors[store.step];
   const shoppers = document.querySelector("#shoppers");
-  const character = actor?.outfit || "";
+  const character = actor?.sprite || "";
   if (shoppers.dataset.character !== character) {
     shoppers.dataset.character = character;
-    shoppers.innerHTML = character ? '<div class="shopper '+character+'"><i class="shadow"></i><i class="legs"></i><i class="coat"></i><i class="face"></i><i class="bag"></i></div>' : "";
+    shoppers.innerHTML = character ? '<div class="shopper '+character+'"></div>' : "";
   }
   const shelf = (type,count,tag)=>('<i class="stock-item '+type+'"></i>').repeat(count)+'<span class="shelf-tag">'+tag+'</span>';
   const giftTag = store.price ? '礼盒 ¥'+store.price : '文具礼盒';
