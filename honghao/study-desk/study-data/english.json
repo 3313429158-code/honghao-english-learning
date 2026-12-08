@@ -1,0 +1,1472 @@
+{
+  "app": "honghao-study-bank",
+  "version": 1,
+  "subject": "english",
+  "questions": [
+    {
+      "id": "english-sz2022-36",
+      "subject": "english",
+      "topic": "形容词变副词",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "36",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 36 空 · 提示词 warm",
+      "answer": "warmly",
+      "explanation": "①通读全文，定位第36空。\n②句意：演出受到观众的热烈欢迎。根据“welcomed”可知，副词修饰动词，warmly符合句意，故填warmly。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：warm：温暖的；热情的，基本词性是形容词。空位最后需要的词性还要继续判断。\n3. G2 看修饰对象：这里是“热烈地欢迎”。was welcomed 已组成被动结构，空格修饰 welcomed 这个动作。\n4. 决定词形：修饰这个动作，用副词。原句没有比较的意思。",
+      "variant": [
+        "The audience welcomed her ___ (warm).",
+        "warmly",
+        "①空格修饰动词welcomed。②使用副词形式。③warm加ly得warmly。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-37",
+      "subject": "english",
+      "topic": "介词与固定表达",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "37",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 37 空 · 填入一个适当的词",
+      "answer": "with",
+      "explanation": "①通读全文，定位第37空。\n②句意：他所做的一切都有助于通过音乐促进中欧之间的文化交流。根据“helped”可知，help with sth“在某方面帮助……”，故填with。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：本空位于搭配或关系表达内部，不需要另加并列连词或从句引导词。\n3. N2 看限定词：这里要补的是前后词之间的搭配或关系，不是补“一个／那个／某人的”。\n4. N3 看介词关系：这里表示在某方面给予帮助，需要检查对应介词。\n5. 选具体依据：依据是表示在某方面给予帮助。最后回忆相应介词，填回原句核对。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-38",
+      "subject": "english",
+      "topic": "名词复数",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "38",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 38 空 · 提示词 musician",
+      "answer": "musicians",
+      "explanation": "①通读全文，定位第38空。\n②句意：郎朗是古典音乐界主要音乐家之一。根据“one of”可知，需要名词复数，故填musicians。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：musician：音乐家，基本词性是名词。空位最后需要的词性还要继续判断。\n3. G1 判断空位：one of 后面要说一群人中的一个，核心名词仍是“音乐家”。\n4. 判断数量：one of + 限定词 + 可数名词复数。one 指被选出的一个；of 后面是所属群体。",
+      "variant": [
+        "He is one of the best ___ (player) on the team.",
+        "players",
+        "①one of表示一个群体中的一个。②of后的可数名词应为复数。③player规则加s。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-39",
+      "subject": "english",
+      "topic": "乐器前的冠词",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "39",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 39 空 · 填入一个适当的词",
+      "answer": "the",
+      "explanation": "①通读全文，定位第39空。\n②句意：虽然他在世界各地举办了数千场演出，但这是他第一次在雪山之巅弹钢琴。play the piano“弹钢琴”，故填the。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：这里需要看 play 与乐器名词构成的演奏搭配。\n4. 确定使用依据：这里表示演奏钢琴，使用演奏乐器的常用冠词搭配；不是在数一台钢琴。打球类又是另一种表达。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：这里需要看 play 与乐器名词构成的演奏搭配。\n4. 确定使用依据：这里表示演奏钢琴，使用演奏乐器的常用冠词搭配；不是在数一台钢琴。打球类又是另一种表达。",
+      "variant": [
+        "She plays ___ violin after school.",
+        "the",
+        "①violin是乐器名。②play表示演奏乐器时，乐器前通常加the。③填回the violin核对搭配。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js",
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-40",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "40",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 40 空 · 提示词 make",
+      "answer": "made",
+      "explanation": "①通读全文，定位第40空。\n②句意：低温对他来说很有挑战性。根据“However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,”可知，句子时态是一般过去时，made符合句意，故填made。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏"
+    },
+    {
+      "id": "english-sz2022-41",
+      "subject": "english",
+      "topic": "过去时被动",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "41",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 41 空 · 提示词 choose",
+      "answer": "was chosen",
+      "explanation": "①通读全文，定位第41空。\n②句意：《茉莉花》是专门为这次展览挑选的。根据“The piece”可知，与谓语动词choose是被动关系，因此是含有一般过去时的被动语态，was chosen符合句意，故填was chosen。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：choose：选择，基本词性是动词。空位最后需要的词性还要继续判断。\n3. V1 看动词组合：这里没有与目标空配套的助动词或情态动词，继续找本句谓语。\n4. V2 找已有谓语：先找主语，再找它对应的谓语。带 to 或 -ing 的词不能单凭形式算谓语。\n5. 判断主动还是被动：曲子不能主动做选择，它是被选中的。引号外的 said 不代替引号内的谓语。\n6. 组合时态与语态：用一般过去时被动。先按单数主语 piece 选 be 的过去式，再接 choose 的过去分词，两个词都要写。",
+      "variant": [
+        "The bridge ___ (build) in 2020.",
+        "was built",
+        "①bridge与build是被动关系。②in 2020使用一般过去时。③单数主语用was，build的过去分词为built。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-42",
+      "subject": "english",
+      "topic": "非谓语与搭配",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "42",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 42 空 · 提示词 draw",
+      "answer": "to draw",
+      "explanation": "①通读全文，定位第42空。\n②句意：我演奏了这首来自我自己文化的优美曲子，希望通过中国音乐的美来吸引听众更多地了解中国。hope to do“希望做某事”，故填to draw。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：draw：吸引；画，基本词性是动词。空位最后需要的词性还要继续判断。\n3. V1 看动词组合：这里没有与目标空配套的助动词或情态动词，继续找本句谓语。\n4. V2 找已有谓语：先找主语，再找它对应的谓语。带 to 或 -ing 的词不能单凭形式算谓语。\n5. V3 查并列：有已有谓语，还要排除并列谓语；本空再按搭配与句中作用判断。\n6. 检查前词搭配：原句是 hoping，仍按 hope to do sth.。答案要包含不定式标记和后面的动词原形。",
+      "variant": [
+        "The funny story made us ___ (laugh).",
+        "laugh",
+        "①make sb do sth中，宾语补足语用不带to的不定式。②提示词laugh使用原形。③不能套用make sb to do。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-43",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "43",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 43 空 · 提示词 three",
+      "answer": "third",
+      "explanation": "①通读全文，定位第43空。\n②句意：在朗朗演奏第三首之前，他的手指有点冷，但他并不害怕大雪和稀薄的空气。根据“piece”和全文内容可知，弹奏第三首曲子，需要序数词，故填third。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：three：三，基本词性是数词。空位最后需要的词性还要继续判断。\n3. G3 判断数量还是顺序：这里的 piece 是单数，前面有 the；结合演奏顺序，是“第三首”。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-44",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "44",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 44 空 · 填入一个适当的词",
+      "answer": "but##yet",
+      "explanation": "①通读全文，定位第44空。\n②句意：在朗朗演奏第三首之前，他的手指有点冷，但他并不害怕大雪和稀薄的空气。根据“he showed no fear of the heavy snow and the thin air.”可知，与前文构成转折，but/yet符合句意，故填but/yet。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. 读两边关系：前面有困难，后面却没有畏惧。选表示转折的并列连词，接下来自己写出。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. 读两边关系：前面有困难，后面却没有畏惧。选表示转折的并列连词，接下来自己写出。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js",
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2022-45",
+      "subject": "english",
+      "topic": "形容词比较级",
+      "source": "2022深圳英语·仓库讲评",
+      "originalNumber": "45",
+      "question": "Surrounded(环绕) by mountains and snow, Chinese pianist Lang Lang played “Loving Dream”, “Jasmine Flower” and “Goldberg Variations” at the highest railway station in central Switzerland. The show was 〔36〕(warm) welcomed by the audience. What he did helped 〔37〕 the cultural exchanges between China and Europe by means of music.\n\nLang Lang is one of the leading 〔38〕 (musician) in the classical music world. Though he put on thousands of shows worldwide, this was his first time to play 〔39〕 piano at the top of a snowy mountain. The low temperature. 〔40〕 (make) it quite challenging for him. However, playing in a “fairytale-like” environment was a very special experience, according to Lang Lang,\n\n“The piece ‘Jasmine Flower’ 〔41〕 (choose) specially for this show,”Lang Lang said,”I  played this beautiful piece from my own culture, hoping 〔42〕(draw) the audience’s interest in learning more about China through the beauty of Chinese music.”\n\nBefore Lang Lang played the 〔43〕(three) piece his fingers became a little cold, 〔44〕 he showed no fear of the heavy snow and the thin air.”I hope we will do more cultural exchanges in the future so as to understand each other better and build a 〔45〕(close) relationship between the two countries than before,” added Lang Lang.\n\n【本题】第 45 空 · 提示词 close",
+      "answer": "closer",
+      "explanation": "①通读全文，定位第45空。\n②句意：我希望我们今后能进行更多的文化交流，以便更好地相互了解，使两国关系比以前更加密切。根据“than before”可知，需要比较级，closer符合句意，故填closer。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：close：亲密的；紧密的，基本词性是形容词。空位最后需要的词性还要继续判断。\n3. G2 看修饰对象：空格直接修饰 relationship（关系），需要形容词。\n4. 检查比较：有“比以前”的比较，需要形容词比较级。\n5. 检查变形方法：原词以不发音的 e 结尾，直接加 -r。写的时候保留原词的字母顺序。",
+      "variant": [
+        "This road is ___ (wide) than that one.",
+        "wider",
+        "①than提示比较级。②wide以不发音e结尾，直接加r。③填wider。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "郎朗在雪山演奏",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2023-36",
+      "subject": "english",
+      "topic": "介词与固定表达",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "36",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 36 空 · 填入一个适当的词",
+      "answer": "of",
+      "explanation": "①通读全文，定位第36空。\n②考查介词。句意：中国人经常通过问\"你吃饭了吗？\"而不是\"你好吗？\"来相互打招呼。instead of代替，而不是，固定短语。故填of。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：本空位于搭配或关系表达内部，不需要另加并列连词或从句引导词。\n3. N2 看限定词：这里要补的是前后词之间的搭配或关系，不是补“一个／那个／某人的”。\n4. N3 看介词关系：这里表示用一种问候代替另一种，需要检查对应介词。\n5. 选具体依据：依据是表示用一种问候代替另一种。最后回忆相应介词，填回原句核对。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2023-37",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "37",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 37 空 · 提示词 eleven",
+      "answer": "eleventh",
+      "explanation": "①通读全文，定位第37空。\n②考查序数词。句意：在Fifa十一岁生日那天，她的父母带她去当地一家中餐馆吃饭。所给词eleven（十一）是基数词，根据空格后的单数名词，可知这里填序数词eleventh（第十一）修饰单数名词。故填eleventh。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食"
+    },
+    {
+      "id": "english-sz2023-38",
+      "subject": "english",
+      "topic": "形容词",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "38",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 38 空 · 提示词 taste",
+      "answer": "tasty",
+      "explanation": "①通读全文，定位第38空。\n②考查形容词。句意：那里的食物如此美味以至于她要求父母经常带她去那里。所给词taste（品尝）是动词，系动词was后跟形容词作表语，tasty美味的，形容词，so修饰形容词的原级。故填tasty。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The story is ___ (interest), and we all enjoy it.",
+        "interesting",
+        "①is后需要形容词作表语。②主语story表示事物本身使人感兴趣，用interesting。③interested描述人的感受，不能替代本句的interesting。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食"
+    },
+    {
+      "id": "english-sz2023-39",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "39",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 39 空 · 提示词 come",
+      "answer": "came",
+      "explanation": "①通读全文，定位第39空。\n②考查过去式。句意：在2010年，Fifa来到中国的一所大学学习。come来，动词。根据时间状语in 2010在2010年，可知句子是一般过去时，所以come用过去式。故填came。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食"
+    },
+    {
+      "id": "english-sz2023-40",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "40",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 40 空 · 提示词 discover",
+      "answer": "to discover",
+      "explanation": "①通读全文，定位第40空。\n②考查动词不定式。句意：对她来说，这是一个发现更多中国食物的好机会。discover发现，动词。a great chance to do sth.做某事的好机会。故填to discover。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食"
+    },
+    {
+      "id": "english-sz2023-41",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "41",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 41 空 · 提示词 dish",
+      "answer": "dishes",
+      "explanation": "①通读全文，定位第41空。\n②考查名词。句意：这些年来，她尝试了许多来自中国不同地方的菜肴和饮料，比如湖北的热干面和广东的早茶。dish（菜肴）是可数名词，many（许多）修饰复数名词。故填dishes。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食"
+    },
+    {
+      "id": "english-sz2023-42",
+      "subject": "english",
+      "topic": "宾语从句缺项判断",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "42",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 42 空 · 填入一个适当的词",
+      "answer": "what",
+      "explanation": "①通读全文，定位第42空。\n②考查宾语从句连接词。句意：她弄清楚了什么让美个地方的美食有特色。found out后是宾语从句，空格处缺少宾语从句的主语，结合句意可知填连接代词what什么。故填what。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：前面的动词后接一个要表达所知内容的从句，本空需要引导从句。\n3. 先查从句缺项：先查从句结构和缺少的含义，再决定引导词；不能统一套一个词。\n4. 核对要表达的意思：需要表达事物“什么”，并在从句中作主语。",
+      "variant": [
+        "Tell me ___ makes you happy.",
+        "what",
+        "①从句makes you happy缺主语。②需要表示“什么”的连接词作主语。③what同时引导宾语从句并作主语；where不能作主语。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js",
+        "11月27日 选做 04"
+      ]
+    },
+    {
+      "id": "english-sz2023-43",
+      "subject": "english",
+      "topic": "冠词与名词短语",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "43",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 43 空 · 填入一个适当的词",
+      "answer": "a",
+      "explanation": "①通读全文，定位第43空。\n②考查冠词。句意：除了令人垂涎的美食，其背后的文化传统也给她留下了深刻的印象。impression（印象）是可数名词，这里用的单数，所以用不定冠词a修饰，leave a deep impression留下深刻的印象。故填a。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：本空不连接句子，而是在名词短语前补限定词。\n3. N2 看名词短语：这里泛指一次深刻印象；空后是 deep impression 这个名词短语。\n4. 看所指和发音：按紧跟冠词的词的开头发音判断；本题的开头发音是辅音。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2023-44",
+      "subject": "english",
+      "topic": "连接关系与成对结构",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "44",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 44 空 · 填入一个适当的词",
+      "answer": "but",
+      "explanation": "①通读全文，定位第44空。\n②考查连词。句意：例如，在广东，早茶不仅关乎小吃，还关乎人们与家人和朋友共度的宝贵时间。not only...but also不但……而且，固定搭配。故填but。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：空格连接前后两项内容，需要结合结构和两边关系选连接词。\n3. 读两边关系：先按递进：不仅有前一方面，还有后一方面理解，再检查句中已有的结构标记。\n4. 确认固定结构：连同前后标记一起确定结构；最后自己写出连接词。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2023-45",
+      "subject": "english",
+      "topic": "副词",
+      "source": "2023深圳英语·仓库讲评",
+      "originalNumber": "45",
+      "question": "As the Chinese saying goes，\"Food is the first necessity（必需品）of the people.\"Chinese people often greet each other by asking \"Did you eat？\"instead〔36〕\"How are you？\"Chinese food culture has attracted many foreigners，including Fifa from Madagascar（马达加斯加）.\n\nOn Fifa's〔37〕（eleven）birthday，her parents took her to a local Chinese restaurant for dinner.The food there was so〔38〕（taste）that she asked her parents to take her there more often.Since then，Fifa has developed a deep love for Chinese food.\n\nIn 2010，Fifa〔39〕（come）to study in a Chinese university.For her，this was a great chance〔40〕（discover）more about Chinese food.Over the past years，she has tried many〔41〕（dish）and drinks from different places in China，such as hot dry noodles in Hubei and morning tea in Guangdong.She has found out〔42〕makes each area's cuisine（美食）special.\n\nIn addition to the mouth﹣watering food，the cultural traditions behind it have also left〔43〕deep impression on her.For example，in Guangdong，morning tea is not only about the snacks，〔44〕also about the valuable time people spend with their family and friends.Fifa said that she was〔45〕（real）amazed at how food could hold so much meaning.For her，it was an eye﹣opening experience that she would always remember.\n\n【本题】第 45 空 · 提示词 real",
+      "answer": "really",
+      "explanation": "①通读全文，定位第45空。\n②考查副词。句意：Fifa说，她真的很惊讶食物包含了这么多的含义。所给词real（真的）是形容词，这里填副词really 修饰形容词amazed。故填really。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The audience welcomed her ___ (warm).",
+        "warmly",
+        "①空格修饰动词welcomed。②使用副词形式。③warm加ly得warmly。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "Fifa与中国美食"
+    },
+    {
+      "id": "english-sz2024-36",
+      "subject": "english",
+      "topic": "现在完成时",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "36",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 36 空 · 提示词 develop",
+      "answer": "has developed",
+      "explanation": "①通读全文，定位第36空。\n②考查动词。句意：他第一次访问中国是在2016年，从那以后，他对中国传统文化产生了浓厚的兴趣。根据时间状语since then（自从那时起）可知，此处时间应为现在完成时，主语为he，因而应为has developed，故答案为：has developed。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She ___ (live) here since 2021.",
+        "has lived",
+        "①since 2021说明从过去持续到现在。②用现在完成时has/have+过去分词。③She是第三人称单数，填has lived。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛"
+    },
+    {
+      "id": "english-sz2024-37",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "37",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 37 空 · 提示词 six",
+      "answer": "sixth",
+      "explanation": "①通读全文，定位第37空。\n②考查序数词。句意：这是团队连续第六次赢得上海国际学生龙舟赛，他第二次赢得一等奖。根据句意可知，此处表达团队第几次赢，因而six的序数词形式\"sixth\"，表示第六次连胜，故答案为：sixth。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛"
+    },
+    {
+      "id": "english-sz2024-38",
+      "subject": "english",
+      "topic": "被动",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "38",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 38 空 · 提示词 introduce",
+      "answer": "was introduced",
+      "explanation": "①通读全文，定位第38空。\n②考查动词。句意：在2023年春天，我被介绍给龙舟比赛队。根据时间状语 in the spring of 2023（在2023年春天）可知，句子需要使用一般过去时，结合句意可知，\"我\"应是被介绍给了龙舟比萨，因而应为一般过去时被动语态，主语为I\"我\"，故填：was introduced。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The bridge ___ (build) in 2020.",
+        "was built",
+        "①bridge与build是被动关系。②in 2020使用一般过去时。③单数主语用was，build的过去分词为built。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛"
+    },
+    {
+      "id": "english-sz2024-39",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "39",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 39 空 · 提示词 try",
+      "answer": "to try",
+      "explanation": "①通读全文，定位第39空。\n②考查动词不定式。句意：我的老师注意到我的强壮的胳膊，并鼓励我尝试这个运动。encourage sb to do sth是固定用法，表达\"鼓励某人去做某事，因而空处应为try（尝试）的动词不定式形式，即\"to try\"，故填：to try。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛"
+    },
+    {
+      "id": "english-sz2024-40",
+      "subject": "english",
+      "topic": "连接关系与成对结构",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "40",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 40 空 · 填入一个适当的词",
+      "answer": "but",
+      "explanation": "①通读全文，定位第40空。\n②考查连词。句意：他回答道：\"没有'我'，只有'我们'\"。not......but是固定用法，意为\"不是.....而是\"，故填：but。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：空格连接前后两项内容，需要结合结构和两边关系选连接词。\n3. 读两边关系：先按对照：不是强调我，而是强调我们理解，再检查句中已有的结构标记。\n4. 确认固定结构：连同前后标记一起确定结构；最后自己写出连接词。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2024-41",
+      "subject": "english",
+      "topic": "介词与来源",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "41",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 41 空 · 填入一个适当的词",
+      "answer": "from",
+      "explanation": "①通读全文，定位第41空。\n②考查介词。句意：我的队友是来自不同国家的国际学生。根据句意可知，此处应是固定用法come from，表达\"来自\"，故填：from。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：空位不是补冠词，而是说明这些学生来自哪里。\n4. N3 查介词搭配：这里表达“来自”；come 变成 coming，原有的介词搭配仍然保留。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：空位不是补冠词，而是说明这些学生来自哪里。\n4. N3 查介词搭配：这里表达“来自”；come 变成 coming，原有的介词搭配仍然保留。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛",
+      "classroomSources": [
+        "grammar-flow-lab/data.js",
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2024-42",
+      "subject": "english",
+      "topic": "宾语从句缺项判断",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "42",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 42 空 · 填入一个适当的词",
+      "answer": "where",
+      "explanation": "①通读全文，定位第42空。\n②考查关系副词。句意：我们一开始并不擅长。我们不知道问题出在哪里。空处应为宾语从句的引导词，从句句子结构完整，表达\"问题出在哪里\"的含义，因而空处应为关系副词where\"在那里\"，故填：where。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：前面的动词后接一个要表达所知内容的从句，本空需要引导从句。\n3. 先查从句缺项：先查从句结构和缺少的含义，再决定引导词；不能统一套一个词。\n4. 核对要表达的意思：需要表达地点“哪里”。",
+      "variant": [
+        "Tell me ___ makes you happy.",
+        "what",
+        "①从句makes you happy缺主语。②需要表示“什么”的连接词作主语。③what同时引导宾语从句并作主语；where不能作主语。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛",
+      "classroomSources": [
+        "grammar-flow-lab/no-hint/data.js",
+        "11月27日 选做 03"
+      ]
+    },
+    {
+      "id": "english-sz2024-43",
+      "subject": "english",
+      "topic": "冠词",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "43",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 43 空 · 填入一个适当的词",
+      "answer": "a",
+      "explanation": "①通读全文，定位第43空。\n②考查冠词。句意：比赛前，队伍会站在一个圆里大声欢呼。circle（圆，圈）是可数名词单数，因而前加不定冠词，表达\"在一个圆里\"，circle为辅音音素开头，因而这里需要用不定冠词\"a\"来修饰\"circle\"，故填：a。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：she：她，基本词性是代词。空位最后需要的词性还要继续判断。\n3. G3 判断代词作用：这里表示“她的角色”。空格后还跟名词，要用形容词性物主代词。\n4. 选择代词形式：空格表示所属，后面还接 role，要选能放在名词前面的物主代词。\n5. 检查位置：本空位于句首。先确定代词形式，写答案时再把首字母大写。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：circle 表示“圈”。这里需要限定词，不是连接两个句子。\n4. 判断冠词：这里泛指一个圈；circle 以辅音音素 /s/ 开头，按发音选择不定冠词。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：circle 表示“圈”。这里需要限定词，不是连接两个句子。\n4. 判断冠词：这里泛指一个圈；circle 以辅音音素 /s/ 开头，按发音选择不定冠词。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛",
+      "classroomSources": [
+        "grammar-flow-lab/data.js",
+        "grammar-flow-lab/data.js",
+        "grammar-flow-lab/no-hint/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2024-44",
+      "subject": "english",
+      "topic": "形容词变名词",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "44",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 44 空 · 提示词 important",
+      "answer": "importance",
+      "explanation": "①通读全文，定位第44空。\n②考查名词形式。句意：参与这项运动，我们意识到合作的重要性。前有定冠词the，后有介词of，这里需要使用important的名词形式importance\"重要性\"，故填：importance。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：important：重要的，基本词性是形容词。空位最后需要的词性还要继续判断。\n3. G2 先判断空位：这里说“合作的重要性”。需要名词，不能因为提示词是形容词就只在形容词、副词中选。\n4. 决定变形方向：空位需要表示“重要性”的名词。这是词性转换，不能直接加 -ly 或按复数加 -s。",
+      "variant": [
+        "We understand the ___ (important) of reading.",
+        "importance",
+        "①the后与of reading前需要名词。②important是形容词，变为名词importance。③the importance of意为“……的重要性”。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2024-45",
+      "subject": "english",
+      "topic": "修饰动作",
+      "source": "2024深圳英语·仓库讲评",
+      "originalNumber": "45",
+      "question": "Ole is a student from Norway at East China Normal School.He first visited China in2016，and since then，he 〔36〕（develop） a deep interest in traditional Chinese culture.Recently，he and his team won the Shanghai International Students Dragon Boat Race.It was the team's〔37〕（six） win in a row and his second time winning the first prize.\"I 〔38〕（introduce） to the dragon boat racing in the spring of 2023.My teacher noticed my strong arms and encouraged me〔39〕（try） it\"said Ole.When he was asked the secret of his success，he replied\"there is no\"I\"，〔40〕only \"we\".My teammates are international students coming 〔41〕different countries.Before we became the champions，we practiced rowing three times a week，trying to match the strokes with drumbeat.\n\nAt first，we weren't very good.We did not know 〔42〕the problem lay.However，with continuous effort，we learned that teamwork is the key.Although we are culturally different，we are one team in the race.'Before each race，the team would stand in 〔43〕circle and cheer loudly. \"Taking part in this sport，we realized the〔44〕（important） of cooperation.We trained hard，each stroke bringing us a closer to understanding the tradition of Dragon Boat Festival\" said Ole〔45〕（proud）.\n\n【本题】第 45 空 · 提示词 proud",
+      "answer": "proudly",
+      "explanation": "①通读全文，定位第45空。\n②考查副词。句意：Ole自豪地说：\"我们每一划都让我们更接近理解端午节的传统\"。根据句子结构分析，这里需要使用副词形式proudly\"自豪地\"修饰动词said\"说\"，故填：proudly。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：proud：自豪的，基本词性是形容词。空位最后需要的词性还要继续判断。\n3. G2 看修饰对象：这里是“自豪地说”，修饰 said 这个动作。\n4. 决定词形：用副词表示“自豪地”。没有比较语境，不需要比较级。",
+      "variant": [
+        "The audience welcomed her ___ (warm).",
+        "warmly",
+        "①空格修饰动词welcomed。②使用副词形式。③warm加ly得warmly。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "国际学生参加龙舟赛",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2025-36",
+      "subject": "english",
+      "topic": "现在完成时",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "36",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 36 空 · 提示词 reach",
+      "answer": "has reached",
+      "explanation": "①通读全文，定位第36空。\n②句意：如今，因为你的母亲坚定地投身于抗日反满斗争，我的生命已走到尽头。此处表示站在写遗书的时间点，生命尽头已经到来，对当时有影响，用现在完成时。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She ___ (live) here since 2021.",
+        "has lived",
+        "①since 2021说明从过去持续到现在。②用现在完成时has/have+过去分词。③She是第三人称单数，填has lived。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀"
+    },
+    {
+      "id": "english-sz2025-37",
+      "subject": "english",
+      "topic": "上下文特指",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "37",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 37 空 · 提示词 meet",
+      "answer": "to meet",
+      "explanation": "①通读全文，定位第37空。\n②句意：我没有机会在今生再次相见。have no chance to do sth是固定搭配，意为“没有机会做某事”，空处填不定式。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：he：他，基本词性是代词。空位最后需要的词性还要继续判断。\n3. G3 判断代词作用：主语 Ao Bing 与被牺牲的人是同一个人，需要反身代词。\n4. 选择形式：用 he 对应的反身代词。接下来把“他自己”写出来。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：空格前 behind 是介词；空后 company 这个名词短语仍需限定。\n4. 回前文确定所指：这里再次指向前文已经介绍的 DeepSeek 公司，应选定冠词。",
+      "variant": [
+        "I saw a company near my home. ___ company makes toys.",
+        "The",
+        "①第一次用a company介绍。②第二次指前面同一家，要用定冠词the。③本空在句首，The首字母大写。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀",
+      "classroomSources": [
+        "grammar-flow-lab/data.js",
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2025-38",
+      "subject": "english",
+      "topic": "反身代词",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "38",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 38 空 · 提示词 she",
+      "answer": "herself",
+      "explanation": "①通读全文，定位第38空。\n②句意：我无法用太多话语教导你——你的母亲把自己奉献给了国家。主语为your mother，宾语也是她自己，表示“把自己奉献给了国家”，需用反身代词。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She taught ___ (she) to swim.",
+        "herself",
+        "①主语She与宾语指同一人。②teach oneself表示自学。③she的反身代词为herself。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀"
+    },
+    {
+      "id": "english-sz2025-39",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "39",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 39 空 · 填入一个适当的词",
+      "answer": "at",
+      "explanation": "①通读全文，定位第39空。\n②句意：赵一曼在41岁时写下了这封信。at the age of是固定搭配，意为“在……岁时”。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀"
+    },
+    {
+      "id": "english-sz2025-40",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "40",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 40 空 · 提示词 write",
+      "answer": "wrote",
+      "explanation": "①通读全文，定位第40空。\n②句意：1936年，她在狱中写下了它。句中“in 1936”表明动作发生在过去，应用一般过去时。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀"
+    },
+    {
+      "id": "english-sz2025-41",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "41",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 41 空 · 提示词 true",
+      "answer": "truly",
+      "explanation": "①通读全文，定位第41空。\n②句意：她未能尽到母亲的职责，这真是一种遗憾。此处修饰整个句子，需用副词形式。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. N1 看连接：先看目标空两侧的结构，不是看到句子里有逗号就填连词。\n3. N2 看名词短语：这里不是补一个、一项或特指标记，而是检查 interested 后的搭配。\n4. N3 查介词搭配：这里表达“对……感兴趣”，需要 interested 与事物之间的固定介词。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2025-42",
+      "subject": "english",
+      "topic": "现在完成时",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "42",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 42 空 · 提示词 touch",
+      "answer": "has touched",
+      "explanation": "①通读全文，定位第42空。\n②句意：到目前为止，赵一曼的故事感动了许多人。句中“till now.”表明动作从过去持续到现在，需用现在完成时。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She ___ (live) here since 2021.",
+        "has lived",
+        "①since 2021说明从过去持续到现在。②用现在完成时has/have+过去分词。③She是第三人称单数，填has lived。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀"
+    },
+    {
+      "id": "english-sz2025-43",
+      "subject": "english",
+      "topic": "情态动词被动",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "43",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 43 空 · 提示词 she",
+      "answer": "her",
+      "explanation": "①通读全文，定位第43空。\n②句意：我们应该铭记她，学习她的爱国精神。此处作动词remember的宾语，用宾格代词。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：call：称呼；叫作，基本词性是动词。空位最后需要的词性还要继续判断。\n3. V1 看动词组合：把前面的助动词与目标空合起来看，再决定整个结构。\n4. 判断动作关系：主语 companies 是被称呼的一方，需要被动。can 后面的原形是 be，而不是把整个被动结构省掉。\n5. 组合完整形式：情态动词被动是 can be done。can 已给出，本空需补 be 和 call 的过去分词，不能漏写。",
+      "variant": [
+        "This paper can ___ (recycle).",
+        "be recycled",
+        "①paper是被回收，使用被动语态。②情态动词后是be+过去分词。③recycle的过去分词recycled，得到be recycled。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2025-44",
+      "subject": "english",
+      "topic": "动词变形容词",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "44",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 44 空 · 提示词 important",
+      "answer": "importance",
+      "explanation": "①通读全文，定位第44空。\n②句意：我们也需要明白保护国家的重要性，让它比以前更强大。此处是“the+名词+of”的结构，表示“……的……”，空处用名词形式。\n③填回完整语篇，核对时态、词形与上下文。\n课堂拆解：\n1. 看提示词：先确认题目有没有给词；给词不代表一定改变词形。\n2. 认词性：amaze：使惊奇，基本词性是动词。空位最后需要的词性还要继续判断。\n3. V1 看动词组合：这里没有与目标空配套的助动词或情态动词，继续找本句谓语。\n4. V2 找已有谓语：先找主语，再找它对应的谓语。带 to 或 -ing 的词不能单凭形式算谓语。\n5. V3 查并列：有已有谓语，还要排除并列谓语；本空再按搭配与句中作用判断。\n6. 先判断空位：这里已有名词 things；空格要说明这些事情“令人惊奇”。动词提示词也可能要变成形容词。\n7. 分清描述对象：这里描述 things 令人惊奇，需要 -ing 形容词；不是说事情自己感到惊奇。",
+      "variant": [
+        "The story is ___ (interest), and we all enjoy it.",
+        "interesting",
+        "①is后需要形容词作表语。②主语story表示事物本身使人感兴趣，用interesting。③interested描述人的感受，不能替代本句的interesting。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀",
+      "classroomSources": [
+        "grammar-flow-lab/data.js"
+      ]
+    },
+    {
+      "id": "english-sz2025-45",
+      "subject": "english",
+      "topic": "形容词",
+      "source": "2025深圳英语·仓库讲评",
+      "originalNumber": "45",
+      "question": "“Ninger,\n\nIt is truly a matter of great regret that your mother has not been able to complete her responsibility in your education. Today, as your mother has firmly engaged in the anti-Manchurian and anti-Japanese struggle, the end of my life 〔36〕 (reach). I have no chance 〔37〕 (meet) each other again in this life. I cannot educate you with many words—your mother gave 〔38〕 (she) to the country. After my death, you must continue with the fight, grow strong, and comfort your mother in the underworld.”\n\nZhao Yiman wrote this letter 〔39〕 the age of 41. She 〔40〕 (write) it when she was in prison in 1936. It is 〔41〕 (true) a regret that she had not been able to complete her duty as a mother. The letter shows her deep love for her son and her loyalty to the country.\n\nZhao Yiman’s story 〔42〕 (touch) many people till now. We should remember 〔43〕 (she) and learn from her spirit of patriotism. We also need to understand the 〔44〕 (important) of protecting our country and make it 〔45〕 (strong) than before.\n\n【本题】第 45 空 · 提示词 strong",
+      "answer": "stronger",
+      "explanation": "①通读全文，定位第45空。\n②句意：我们也需要明白保护国家的重要性，让它比以前更强大。句中“than before.”表示比较，需用形容词比较级。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The story is ___ (interest), and we all enjoy it.",
+        "interesting",
+        "①is后需要形容词作表语。②主语story表示事物本身使人感兴趣，用interesting。③interested描述人的感受，不能替代本句的interesting。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "赵一曼与家国情怀"
+    },
+    {
+      "id": "english-sz2026-36",
+      "subject": "english",
+      "topic": "介词",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "36",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 36 空 · 提示词 hour",
+      "answer": "hours",
+      "explanation": "①通读全文，定位第36空。\n②句意：每天下午，她都会在当地一家俱乐部练习两个小时。该处需一个名词，在句中作介词宾语；上下文说明数词two修饰后面名词，提示语义与“小时”相关；基数词two后接可数名词复数，要求使用名词复数形式hours。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-37",
+      "subject": "english",
+      "topic": "冠词",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "37",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 37 空 · 填入一个适当的词",
+      "answer": "a",
+      "explanation": "①通读全文，定位第37空。\n②句意：她还把自家客厅变成一个训练场地，供妈妈和兄弟们练习。该处需一个冠词，在句中作定语；可数名词单数training place前需要不定冠词；training发音以辅音音素开头，填a。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-38",
+      "subject": "english",
+      "topic": "现在完成时",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "38",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 38 空 · 提示词 win",
+      "answer": "has won",
+      "explanation": "①通读全文，定位第38空。\n②句意：自2021年以来，她在肯尼亚武术全国锦标赛中赢得了三枚奖牌。该处需一个动词，在句中作谓语；上下文有since 2021，提示语义与“已经赢得”相关；since加过去时间是现在完成时的标志，主语she为第三人称单数，要求使用现在完成时has won。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She ___ (live) here since 2021.",
+        "has lived",
+        "①since 2021说明从过去持续到现在。②用现在完成时has/have+过去分词。③She是第三人称单数，填has lived。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-39",
+      "subject": "english",
+      "topic": "副词",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "39",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 39 空 · 提示词 quick",
+      "answer": "quickly",
+      "explanation": "①通读全文，定位第39空。\n②句意：武术正在肯尼亚迅速流行起来。该处需一个副词，在句中作状语；上下文修饰动词becoming，提示语义与“快速地”相关；修饰动词要用副词，要求使用副词形式quickly。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The audience welcomed her ___ (warm).",
+        "warmly",
+        "①空格修饰动词welcomed。②使用副词形式。③warm加ly得warmly。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-40",
+      "subject": "english",
+      "topic": "形容词",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "40",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 40 空 · 提示词 careful",
+      "answer": "more careful",
+      "explanation": "①通读全文，定位第40空。\n②句意：肯尼亚功夫武术联合会主席恩加鲁亚・恩琼格认为，武术能帮助学生变得更细心、更勤奋。该处需一个形容词，在句中作表语；上下文and并列more hard-working，提示语义与“更细心的”相关；and连接并列的形容词比较级，要求使用形容词比较级more careful。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The story is ___ (interest), and we all enjoy it.",
+        "interesting",
+        "①is后需要形容词作表语。②主语story表示事物本身使人感兴趣，用interesting。③interested描述人的感受，不能替代本句的interesting。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-41",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "41",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 41 空 · 提示词 spread",
+      "answer": "to spread",
+      "explanation": "①通读全文，定位第41空。\n②句意：之后他努力在全国范围内传播武术。该处需一个非谓语动词，在句中作目的状语；上下文搭配make an effort，提示语义与“传播”相关；固定搭配make an effort to do sth.，要求使用动词不定式to spread。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-42",
+      "subject": "english",
+      "topic": "语法填空",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "42",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 42 空 · 填入一个适当的词",
+      "answer": "but",
+      "explanation": "①通读全文，定位第42空。\n②句意：他仍然面临许多困难，比如资金短缺、训练场地有限，但是他一直坚持下去。该处需一个连词，在句中连接两个分句；上下文前半句讲困难后半句讲坚持，提示语义与“但是”相关；前后两句存在转折关系，要求使用转折连词but。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "She has lived here ___ 2021.",
+        "since",
+        "①has lived为现在完成时。②2021是过去时间起点。③用since连接时间起点，表示从那时持续到现在。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-43",
+      "subject": "english",
+      "topic": "副词",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "43",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 43 空 · 填入一个适当的词",
+      "answer": "up",
+      "explanation": "①通读全文，定位第43空。\n②句意：但看到学生们取得巨大进步总能让他振作起来。该处需一个副词，构成固定短语；上下文说明进步让他振作，提示语义与“向上、振作”相关；固定短语wake sb. up，要求搭配副词。填up。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The audience welcomed her ___ (warm).",
+        "warmly",
+        "①空格修饰动词welcomed。②使用副词形式。③warm加ly得warmly。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-44",
+      "subject": "english",
+      "topic": "被动",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "44",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 44 空 · 提示词 take",
+      "answer": "were taken",
+      "explanation": "①通读全文，定位第44空。\n②句意：2025年，两名当地学生被恩琼格带到中国。该处需一个动词，在句中作谓语；上下文时间为in 2025，学生是动作的承受者，提示语义与“被带去”相关；in 2025为一般过去时标志，主语和动词是被动关系，复数主语要求使用一般过去时被动语态were taken。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The bridge ___ (build) in 2020.",
+        "was built",
+        "①bridge与build是被动关系。②in 2020使用一般过去时。③单数主语用was，build的过去分词为built。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2026-45",
+      "subject": "english",
+      "topic": "形容词",
+      "source": "2026深圳英语·仓库讲评",
+      "originalNumber": "45",
+      "question": "Kenyn Boro, a 16-year-old girl from Kenya, is widely called “the Master” for her wushu skills. She started learning wushu at the age of seven and has kept practicing ever since. Every afternoon, she practices for two 〔36〕 (hour) at a local club. She also turns her living room into 〔37〕 training place for her mother and brothers. She 〔38〕 (win) three medals in the Kenya Wushu National Championships (全国锦标赛) since 2021.\n\nWushu is 〔39〕 (quick) becoming popular across Kenya. In one county alone, over 4,000 students are learning it. Ngaruiya Njonge, head of the Kenya Kungfu Wushu Federation (联合会), believes wushu helps students become 〔40〕 (careful) and more hard-working. The federation also keeps encouraging young people to train.\n\nNjonge himself fell in love with wushu at 18 and learned from a local coach. Later, after his coach left, he turned to online videos for further study. He then made an effort 〔41〕 (spread) wushu all over the country. He still faces many difficulties, such as a lack of money and limited training places, 〔42〕 he keeps going all the time. There are moments when he nearly thinks about giving up. But seeing his students’ great progress always wakes him 〔43〕. “I can see the results of my hard work,” he says. “The traditional art is taking root here.”\n\nIn 2025, two local students 〔44〕 (take) to China by Njonge. They learned tai chi and paid a visit to the Shaolin Temple. One of them, Elvis Munyasya, has practiced wushu for 10 years. He says, “Wushu comes from China, and I was very 〔45〕 (excite) to see how local people train.” He now plans to learn Chinese, hoping to have a better understanding of wushu and communicate well with Chinese instructors.\n\n【本题】第 45 空 · 提示词 excite",
+      "answer": "excited",
+      "explanation": "①通读全文，定位第45空。\n②句意：他说：“武术源自中国，看到当地人如何训练，我感到非常兴奋”。该处需一个形容词，在句中作表语；上下文主语是人，提示语义与“感到激动的”相关；be动词后接形容词作表语，描述人的感受要用-ed结尾形容词，要求使用-ed形容词excited。\n③填回完整语篇，核对时态、词形与上下文。",
+      "variant": [
+        "The story is ___ (interest), and we all enjoy it.",
+        "interesting",
+        "①is后需要形容词作表语。②主语story表示事物本身使人感兴趣，用interesting。③interested描述人的感受，不能替代本句的interesting。"
+      ],
+      "sourceUrl": "english-exams-2022-2026/index.html",
+      "sourceDetail": "根据用户提供的对应年份原卷和解析卷整理；统一题号，保留原题内容。",
+      "passageTitle": "肯尼亚女孩学习武术"
+    },
+    {
+      "id": "english-sz2021-43",
+      "subject": "english",
+      "topic": "冠词与名词短语",
+      "source": "2021年深圳市中考英语·课堂摘句",
+      "originalNumber": "43",
+      "question": "This is why translators should have _____ creative mind.",
+      "answer": "a",
+      "explanation": "1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：本空不连接句子，而是在名词短语前补限定词。\n3. N2 看名词短语：这里泛指一个有创造性的头脑，核心名词 mind 是可数名词单数。\n4. 看所指和发音：按紧跟冠词的词的开头发音判断；本题的开头发音是辅音。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/data.js",
+      "sourceDetail": "仓库仅有该题摘句，完整原卷语篇待补。"
+    },
+    {
+      "id": "english-sz2021-40",
+      "subject": "english",
+      "topic": "介词与固定表达",
+      "source": "2021年深圳市中考英语·课堂摘句",
+      "originalNumber": "40",
+      "question": "Xu was born into a literary family in Nanchang _____ April 18th, 1921.",
+      "answer": "on",
+      "explanation": "1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：本空位于搭配或关系表达内部，不需要另加并列连词或从句引导词。\n3. N2 看限定词：这里要补的是前后词之间的搭配或关系，不是补“一个／那个／某人的”。\n4. N3 看介词关系：这里表示在具体的某一天，需要检查对应介词。\n5. 选具体依据：依据是表示在具体的某一天。最后回忆相应介词，填回原句核对。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/data.js",
+      "sourceDetail": "仓库仅有该题摘句，完整原卷语篇待补。"
+    },
+    {
+      "id": "english-sz2021-44",
+      "subject": "english",
+      "topic": "让步从句与句首大写",
+      "source": "2021年深圳市中考英语·课堂摘句",
+      "originalNumber": "44",
+      "question": "_____ Xu was widely considered to be the best, he never stopped trying to become better.",
+      "answer": "Although / Though",
+      "explanation": "1. 确认入口：本题未给提示词，进入无提示词路线。\n2. N1 看连接位置：目标空引导前半句，后面还有主句，先读两个分句之间的关系。\n3. 看句意关系：前面承认一个事实，后面仍有另一种做法，要表达让步。\n4. 看空格位置：需要引导前半句的让步从句。最后检查句首大写。",
+      "variant": [
+        "___ he was tired, he kept working.",
+        "Although / Though",
+        "①前文疲惫与继续工作存在让步关系。②although/though引导让步从句，不与but连用。③本空位于句首，首字母大写。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/data.js",
+      "sourceDetail": "仓库仅有该题摘句，完整原卷语篇待补。"
+    },
+    {
+      "id": "english-review1127-r1",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 01",
+      "question": "We took the bus instead _____ walking home.",
+      "answer": "of",
+      "explanation": "①找线索：前面是 instead，后面是 walking home，空格把它们组成固定表达。\n②应用规则：instead of + 名词、代词或动词-ing，表示“代替；而不是”。instead 单独作副词时，后面不能直接这样接 walking。\n③回填核对：这一题只缺 of；不要把整组 instead of 都填进去。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r2",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 02",
+      "question": "Can you help me _____ my English homework?",
+      "answer": "with",
+      "explanation": "①找线索：help me 后面接“在什么事情上帮忙”：my English homework。\n②应用规则：help sb with sth = 在某事上帮助某人。help sb (to) do sth 后面直接接动词，两种结构要区分。\n③回填核对：这里 homework 是名词，不能套 help sb to do sth 而填 to。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r3",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 03",
+      "question": "Our new classmate comes _____ Canada.",
+      "answer": "from",
+      "explanation": "①找线索：comes 后面的 Canada 是来源地，意思是“来自加拿大”。\n②应用规则：come from + 地方，表示来自哪里；be from 也能表达来源。\n③回填核对：come to 表示来到某地，和本题说明来源的意思不同。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r4",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 04",
+      "question": "She can not only sing _____ also dance.",
+      "answer": "but",
+      "explanation": "①找线索：not only 和 also 已经出现；空格补齐成对结构。\n②应用规则：not only … but also … = 不但……而且……；两边的 sing 和 dance 结构对应。\n③回填核对：每空一个词；also 已给，不要重复写 but also。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r5",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 05",
+      "question": "one → _____",
+      "answer": "first",
+      "explanation": "①找线索：整体变化\n②应用规则：one → first；two → second；three → third，前三个需要单独记。\n③回填核对：不能写 oneth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r6",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 06",
+      "question": "two → _____",
+      "answer": "second",
+      "explanation": "①找线索：整体变化\n②应用规则：two → second 是特殊变化，需要整体记忆。\n③回填核对：不能写 twoth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r7",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 07",
+      "question": "three → _____",
+      "answer": "third",
+      "explanation": "①找线索：整体变化\n②应用规则：three → third 是特殊变化，拼写为 t-h-i-r-d。\n③回填核对：不是 threeth，也不是 thirdth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r8",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 08",
+      "question": "five → _____",
+      "answer": "fifth",
+      "explanation": "①找线索：ve 变 f，再加 th\n②应用规则：five 先去掉 ve，改成 f，再加 th，得到 fifth；twelve → twelfth 同理。\n③回填核对：不是 fiveth，也不是 fivth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r9",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 09",
+      "question": "eight → _____",
+      "answer": "eighth",
+      "explanation": "①找线索：只加 h\n②应用规则：eight 已经以 t 结尾，只加 h，得到 eighth。\n③回填核对：不是 eightth，不要重复写 t。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r10",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 10",
+      "question": "nine → _____",
+      "answer": "ninth",
+      "explanation": "①找线索：去 e，再加 th\n②应用规则：nine 去末尾 e，再加 th，得到 ninth。\n③回填核对：不是 nineth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r11",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 11",
+      "question": "twelve → _____",
+      "answer": "twelfth",
+      "explanation": "①找线索：ve 变 f，再加 th\n②应用规则：twelve 中的 ve 改为 f，再加 th，得到 twelfth。\n③回填核对：注意中间的 l 要保留，不是 twelveth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-r12",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "回测 12",
+      "question": "twenty → _____",
+      "answer": "twentieth",
+      "explanation": "①找线索：整十数 y 变 ie，再加 th\n②应用规则：twenty、thirty 等整十数词，末尾 y 改为 ie，再加 th。twenty → twentieth。\n③回填核对：不是 twentyth；这条规则用于整十数词，不是所有以 y 结尾的词都这样变。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p1",
+      "subject": "english",
+      "topic": "冠词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 01",
+      "question": "It began to rain, so Lily bought _____ umbrella.",
+      "answer": "an",
+      "explanation": "①找线索：umbrella 是可数名词单数，首次提到一把伞；紧跟空格的 umbrella 以元音音素开头。\n②应用规则：泛指一个可数名词单数，通常需要 a/an；an 看发音，不只看字母。\n③回填核对：这里不能漏冠词；不要因所有“一个”都填 a。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p2",
+      "subject": "english",
+      "topic": "冠词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 02",
+      "question": "I borrowed a book from the library. _____ book is about space.",
+      "answer": "The",
+      "explanation": "①找线索：第二句的 book 就是第一句已经提到的那本书。\n②应用规则：前文提到过、后文再次指同一个事物，常用 the；本空位于句首，写 The。\n③回填核对：不只是“名词前填 a”；还要问是不是已经说过的同一个。句首大写。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p3",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 03",
+      "question": "You can choose either the red pen _____ the blue one.",
+      "answer": "or",
+      "explanation": "①找线索：either 已给，后面列出两支笔供选择。\n②应用规则：either … or … 表示“或者……或者……”，连接两个选择项。\n③回填核对：不要混成 either … and …；both … and … 才是“两者都”。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p4",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 04",
+      "question": "Mei was very tired, _____ she kept practising.",
+      "answer": "but / yet",
+      "explanation": "①找线索：前面说“很累”，后面却“继续练习”，两部分意思有转折。\n②应用规则：but / yet 可连接表示转折的两个分句。先理解两边关系，再选择连接词。\n③回填核对：不能只凭逗号选词。so 表结果，与这里的“累却继续”不同。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p5",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 05",
+      "question": "We stayed indoors _____ it was raining heavily.",
+      "answer": "because / as / since",
+      "explanation": "①找线索：后面的完整分句交代留在室内的原因：雨下得很大。\n②应用规则：because 引出直接原因；as、since 在本句也可以引导原因从句。语法填空要核对结构和合理句意。\n③回填核对：because 后可接句子；because of 是两词结构，通常接名词、代词或动词-ing，不能直接接这个完整句子。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p6",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 06",
+      "question": "The school is far away, so Jack usually goes there _____ bus.",
+      "answer": "by",
+      "explanation": "①找线索：goes there 后面说明交通方式，bus 前没有冠词。\n②应用规则：by + 交通工具单数，表示乘某种交通工具；常见 by bus / train / bike。步行是 on foot。\n③回填核对：on the bus 是另一种表达；本题 bus 前没有 the，不能直接填 on。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p7",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 07",
+      "question": "I am interested _____ science and often read books about it.",
+      "answer": "in",
+      "explanation": "①找线索：am interested 后接 science，表示对科学感兴趣。\n②应用规则：be interested in + 名词、代词或动词-ing = 对……感兴趣。\n③回填核对：in 是这个表达的一部分；不要把后面的 and 当成本空也需要连词的依据。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-p8",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "新题 08",
+      "question": "My brother is good _____ swimming and wants to join the school team.",
+      "answer": "at",
+      "explanation": "①找线索：is good 后接 swimming，表达“擅长游泳”。\n②应用规则：be good at + 名词、代词或动词-ing，表示擅长某事；be good for 表示对……有益。\n③回填核对：be good at 和 be good for 不能混用；要看是“擅长”还是“有益”。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-e1",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "选做 01",
+      "question": "twenty-one → _____",
+      "answer": "twenty-first",
+      "explanation": "①找线索：twenty-one 是“几十几”，只把个位 one 改成 first。\n②应用规则：复合数词变序数词，只变最后一个词，前面的整十部分不变，保留连字符。\n③回填核对：twentieth-first 不对；此题不是单独把 twenty 变序数词。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-e2",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂回测",
+      "originalNumber": "选做 02",
+      "question": "thirty → _____",
+      "answer": "thirtieth",
+      "explanation": "①找线索：thirty 是整十数词，末尾 y 改成 ie，再加 th。\n②应用规则：thirty → thirtieth；forty → fortieth；fifty → fiftieth。\n③回填核对：thirty 的拼写不要带入 four 的 u；不是 thirtyth。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html"
+    },
+    {
+      "id": "english-review1127-m1",
+      "subject": "english",
+      "topic": "介词搭配",
+      "source": "11月27日语法课堂完整短文",
+      "originalNumber": "短文1",
+      "question": "Last Saturday, our class went to a science museum. We travelled there [[m1]] bus because it was far from our school. At the entrance, a guide gave each of us [[m2]] information card. Inside, a robot could not only answer questions [[m3]] also draw pictures. I wanted to watch it again, [[m4]] my friends wanted to explore the other rooms. We visited two rooms together. The [[m5]] (three) room on our route was about space. We all enjoyed the trip.\n\n【本题】填写[[m1]]。",
+      "answer": "by",
+      "explanation": "①通读完整参观博物馆语篇。\n②定位第1空：by+交通工具，bus前没有冠词。\n③填回原文核对搭配、结构与上下文。",
+      "variant": [
+        "He is interested ___ building bridges.",
+        "in",
+        "①识别be interested in搭配。②介词后接building，符合in+doing。③填in。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html",
+      "passageTitle": "Science museum visit"
+    },
+    {
+      "id": "english-review1127-m2",
+      "subject": "english",
+      "topic": "冠词",
+      "source": "11月27日语法课堂完整短文",
+      "originalNumber": "短文2",
+      "question": "Last Saturday, our class went to a science museum. We travelled there [[m1]] bus because it was far from our school. At the entrance, a guide gave each of us [[m2]] information card. Inside, a robot could not only answer questions [[m3]] also draw pictures. I wanted to watch it again, [[m4]] my friends wanted to explore the other rooms. We visited two rooms together. The [[m5]] (three) room on our route was about space. We all enjoyed the trip.\n\n【本题】填写[[m2]]。",
+      "answer": "an",
+      "explanation": "①通读完整参观博物馆语篇。\n②定位第2空：information card中心词card可数单数，information以元音音素开头。\n③填回原文核对搭配、结构与上下文。",
+      "variant": [
+        "She gave me ___ invitation card.",
+        "an",
+        "①card是单数可数名词，首次提及。②invitation以元音音素开头。③填an。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html",
+      "passageTitle": "Science museum visit"
+    },
+    {
+      "id": "english-review1127-m3",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "11月27日语法课堂完整短文",
+      "originalNumber": "短文3",
+      "question": "Last Saturday, our class went to a science museum. We travelled there [[m1]] bus because it was far from our school. At the entrance, a guide gave each of us [[m2]] information card. Inside, a robot could not only answer questions [[m3]] also draw pictures. I wanted to watch it again, [[m4]] my friends wanted to explore the other rooms. We visited two rooms together. The [[m5]] (three) room on our route was about space. We all enjoyed the trip.\n\n【本题】填写[[m3]]。",
+      "answer": "but",
+      "explanation": "①通读完整参观博物馆语篇。\n②定位第3空：not only… but also…，只填but。\n③填回原文核对搭配、结构与上下文。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html",
+      "passageTitle": "Science museum visit"
+    },
+    {
+      "id": "english-review1127-m4",
+      "subject": "english",
+      "topic": "连接词",
+      "source": "11月27日语法课堂完整短文",
+      "originalNumber": "短文4",
+      "question": "Last Saturday, our class went to a science museum. We travelled there [[m1]] bus because it was far from our school. At the entrance, a guide gave each of us [[m2]] information card. Inside, a robot could not only answer questions [[m3]] also draw pictures. I wanted to watch it again, [[m4]] my friends wanted to explore the other rooms. We visited two rooms together. The [[m5]] (three) room on our route was about space. We all enjoyed the trip.\n\n【本题】填写[[m4]]。",
+      "answer": "but / yet / while / whereas",
+      "explanation": "①通读完整参观博物馆语篇。\n②定位第4空：两人意愿不同，表示转折或对照，接受这些合理答案。\n③填回原文核对搭配、结构与上下文。",
+      "variant": [
+        "She can not only sing ___ also dance.",
+        "but",
+        "①定位not only与also。②对应结构为not only… but also…。③只补缺少的but，不重复also。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html",
+      "passageTitle": "Science museum visit"
+    },
+    {
+      "id": "english-review1127-m5",
+      "subject": "english",
+      "topic": "序数词",
+      "source": "11月27日语法课堂完整短文",
+      "originalNumber": "短文5",
+      "question": "Last Saturday, our class went to a science museum. We travelled there [[m1]] bus because it was far from our school. At the entrance, a guide gave each of us [[m2]] information card. Inside, a robot could not only answer questions [[m3]] also draw pictures. I wanted to watch it again, [[m4]] my friends wanted to explore the other rooms. We visited two rooms together. The [[m5]] (three) room on our route was about space. We all enjoyed the trip.\n\n【本题】填写[[m5]]。",
+      "answer": "third",
+      "explanation": "①通读完整参观博物馆语篇。\n②定位第5空：前面两间参观完，接着是第三间，three变third。\n③填回原文核对搭配、结构与上下文。",
+      "variant": [
+        "The ___ (five) room is the art room.",
+        "fifth",
+        "①the后表示顺序。②five变序数词fifth，ve改f再加th。③核对所填词修饰room。"
+      ],
+      "sourceUrl": "grammar-flow-lab/no-hint/review-20261127/index.html",
+      "passageTitle": "Science museum visit"
+    }
+  ]
+}

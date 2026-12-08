@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#58b72b"><meta name="description" content="深圳中考英语与区级模拟题逐空练习：看提示词、找结构、选词形，沿判断路线一步步完成语法填空。">
+<title>语法填空 · 按路线找答案</title>
+<link rel="stylesheet" href="style.css?v=20261126f">
+<link rel="stylesheet" href="grammar-map.css?v=20261127-reset1">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><svg width="33" height="34" viewBox="0 0 33 34" aria-hidden="true"><path d="M7 27V17h18V7M7 17V7" fill="none" stroke="#58b72b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="6" r="4" fill="#2385ba"/><circle cx="25" cy="6" r="4" fill="#58b72b"/><circle cx="7" cy="28" r="4" fill="#58b72b"/></svg><div><strong>按路线找答案</strong><span>语法填空 · 深圳试卷摘练</span></div></div>
+  <div class="top-actions"><a class="soft tool-link" href="no-hint/review-20261127/index.html?v=1">11月27日回测与练习</a><a class="soft tool-link" href="no-hint/index.html?v=1">无提示词真题专题</a><a class="soft tool-link" href="word-forms-oral.html?v=1">口头复习导图</a><a class="soft tool-link" href="word-forms.html?v=1">词形变形练习</a><button id="mapBtn" class="soft">流程地图</button><button id="wordsBtn" class="soft">认词性</button><button id="reportBtn" class="quiet">课堂记录</button></div>
+</header>
+<main class="layout">
+ <aside class="sidebar" aria-label="练习目录">
+  <div class="lesson-intro"><p class="eyebrow">今晚这样练</p><h1>每一空，<br>都知道下一步。</h1><p>先做12道主练，再选6道进阶。<br>先读原句，再选思路，最后自己填词。</p></div>
+  <div class="group-tabs" role="group" aria-label="题目分组"><button data-filter="core" aria-pressed="true">主练 12</button><button data-filter="challenge" aria-pressed="false">进阶 6</button><button data-filter="review" aria-pressed="false">错题回练</button><button data-filter="all" aria-pressed="false">全部</button></div>
+  <button id="retryAllBtn" class="retry-all" aria-describedby="retryAllHint">一键重练所有题</button>
+  <p id="retryAllHint" class="retry-all-hint">清空本轮作答、导图选择和完成进度。</p>
+  <p id="retryAllStatus" class="retry-all-status" role="status" hidden></p>
+  <div class="group-progress"><span id="groupCount"></span><div class="progress-track"><span id="progressFill"></span></div></div>
+  <button id="mobileDirectory" class="quiet mobile-only" aria-expanded="false">展开题目目录</button>
+  <nav id="questionNav" class="question-nav" aria-label="选择题目"></nav>
+  <p class="status-key"><span class="dot green"></span>本轮独立完成 <span class="dot amber"></span>需要回练</p>
+  <button id="sourcesBtn" class="source-index quiet">查看5份试卷出处</button>
+  <div class="sidebar-note">不要求翻译整篇。<br>需要意思时，只读关键句。<br>记录保存在当前浏览器。</div>
+ </aside>
+ <section class="workspace" aria-label="当前练习">
+  <div class="question-heading"><div><p id="questionCounter" class="eyebrow"></p><h2 id="questionTitle">读取题目</h2></div><button id="retryBtn" class="quiet">重练本题</button></div>
+  <div id="emptyState" class="empty-state" hidden><h2>暂时没有需要回练的题</h2><p>可以返回主练继续。判断走错、求助或查看答案的题会出现在这里。</p><button data-filter="core" class="primary">返回主练</button></div>
+  <div id="exercise" class="exercise">
+<div class="question-stack">   <article class="question-paper" aria-label="原题与线索">
+    <div class="paper-heading"><span class="paper-label">先读这一句</span><span id="sourceKind" class="source-kind"></span></div>
+    <p id="sentence" class="sentence" lang="en"></p>
+    <div id="sourceLine" class="source-line"></div>
+    <div class="question-tools"><button id="clueBtn" class="chip" aria-pressed="false">圈出句中线索</button><button id="translationBtn" class="chip" aria-expanded="false">看关键句意思</button><button id="contextBtn" class="chip" aria-expanded="false">读上下文</button></div>
+    <div id="translation" class="reading-help" hidden></div><div id="context" class="reading-help context" lang="en" hidden></div>
+    <div id="vocab" class="vocab"></div>
+    <details class="source-details"><summary>查看原题出处与摘录说明</summary><div id="sourceDetails"></div></details>
+    <div class="route-memory"><h3>我选择的思路</h3><ol id="routeHistory"></ol><p id="routeEmpty">在右边点选分支，这里会记下你的选择；选错也可以随时换。</p></div>
+   </article>    <div id="answerArea">
+     <span class="answer-kicker">选好思路，再自己填词</span><h3>把判断落实到答案。</h3>
+     <form id="answerForm"><label for="answerInput">我的答案</label><div class="answer-row"><input id="answerInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在这里输入答案" aria-describedby="answerFeedback" maxlength="70"><button class="primary" type="submit">检查答案</button></div></form>
+     <div id="answerFeedback" class="feedback" role="status" aria-live="polite" hidden></div>
+     <div class="answer-help"><button id="formHintBtn" class="quiet">不知道怎么变形</button><button id="revealBtn" class="quiet danger-link">查看答案和完整解析</button></div>
+     <div id="formHint" class="reading-help" hidden></div>
+     <fieldset id="finalCheck" class="final-check" hidden><legend>最后填回原句检查 <span id="checkCount"></span></legend><label><input type="checkbox" data-check="structure">结构和句意通顺</label><label><input type="checkbox" data-check="form">词形、时态、单复数正确</label><label><input type="checkbox" data-check="spelling">拼写、漏词和大小写正确</label></fieldset>
+     <div id="explanation" class="explanation" hidden></div>
+     <section id="notebookArea" class="notebook-card" aria-labelledby="notebookHeading" hidden>
+      <div class="notebook-top"><span>做完一题，记下方法</span><h4 id="notebookHeading">抄到笔记本</h4><p>只记下面三行。相同规则已记过，可以补上本题例子。</p></div>
+      <div id="notebookContent"></div>
+      <label class="notebook-check"><input id="notebookDone" type="checkbox">我已记到笔记本</label>
+     </section>
+     <button id="nextBtn" class="primary next-question" hidden>完成检查，下一题</button>
+    </div>
+</div><section id="flowPanel" class="decision-panel" aria-label="思维导图：自己选择做题思路"><section id="mindmap" aria-labelledby="mapTitle"></section></section>
+  </div>
+ </section>
+</main>
+<footer class="page-footer">原题摘句，逐空练习；模拟题与中考真题分别标注。流程用于找到依据，部分题需要理解关键句。<span id="storageStatus"></span></footer>
+<dialog id="mapDialog" class="wide-dialog"><div class="dialog-top"><h2>每一空都照着走</h2><button class="quiet" data-close aria-label="关闭流程地图">关闭</button></div><div class="map-tabs"><button data-map="main" aria-pressed="true">总流程与词形</button><button data-map="verb" aria-pressed="false">动词分支放大图</button></div><div id="mapContent"></div></dialog>
+<dialog id="wordsDialog"><div class="dialog-top"><h2>先认词的身份</h2><button data-close class="quiet">关闭</button></div><p>提示词原本的身份，与空格最后需要的身份，可能不同。<a href="word-forms.html?v=1">去练习这些词怎么变形 →</a></p><div class="word-grid"><article><b>名词</b><p>人或事物的名称</p><p lang="en">child / teacher / name</p></article><article><b>动词</b><p>动作或状态</p><p lang="en">write / finish / be</p></article><article><b>形容词</b><p>描述人或事物怎样</p><p lang="en">happy / cold / important</p></article><article><b>副词</b><p>常修饰动作、形容词等</p><p lang="en">happily / quickly</p></article><article><b>代词</b><p>代替人、物，或表示所属等</p><p lang="en">she / her / hers / herself</p></article><article><b>数词</b><p>数量或顺序</p><p lang="en">three / third</p></article></div><div class="reading-help">she（她）是代词；name（名字）是名词。不要因为一个词代表人，就把它都当名词。</div></dialog>
+<dialog id="sourcesDialog" class="wide-dialog"><div class="dialog-top"><h2>本课题目出处</h2><button data-close class="quiet">关闭</button></div><p>选句和答案均对照今天收集的原卷及解析；流程选项、中文提示为教学编写。2024整理卷以第1—10空编号，本课沿用该编号。</p><div id="sourcesContent"></div></dialog>
+<dialog id="reportDialog" class="wide-dialog"><div class="dialog-top"><h2>课堂记录</h2><button data-close class="quiet">关闭</button></div><div id="reportContent"></div><div class="report-buttons"><a class="soft tool-link" href="word-forms-oral.html?v=1">做完题，去口头复习 →</a><button id="downloadRecord" class="primary">下载本次记录</button><button id="printBtn" class="quiet">打印题目与出处</button></div></dialog>
+<script src="data.js?v=20261126e"></script><script src="no-hint/review-20261127/branch-rules.js?v=20261127-class5"></script><script src="grammar-map.js?v=20261127-map1"></script><script src="app.js?v=20261127-reset1"></script>
+</body></html>
+
