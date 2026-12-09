@@ -352,6 +352,14 @@ function explanationParagraphs(explanation) {
   return explanation.split('\n').map(line => `<p>${safe(line)}</p>`).join('');
 }
 
+function explainQuestion(question) {
+  const walkthrough = circuitWalkthroughs[question.id];
+  if (!walkthrough) return explanationParagraphs(question.explanation);
+  const [clue, reasoning] = walkthrough;
+  return `<p><b>题干线索</b>　${safe(clue)}</p>
+    <p><b>判断过程</b>　${safe(reasoning)}</p>`;
+}
+
 function examSource(source, showLink) {
   if (!source) return '';
   const [, number, subquestion] = /^(\d+)(.*)$/.exec(source.number);
@@ -466,7 +474,7 @@ function showQuiz(session) {
   }).join('');
   const feedback = marked ? `<div id="feedback" class="feedback ${right ? 'is-correct' : 'is-wrong'}" role="status" tabindex="-1">
     <strong>${right ? '答对了' : '这题答错了'} · 正确答案 ${displayedAnswer}</strong>
-    ${explanationParagraphs(question.explanation)}
+    ${explainQuestion(question)}
   </div>` : '';
   const review = marked ? optionReview(question, item.options, answer) : '';
   const hint = `<div class="hint-box" id="hint" ${hintOpen && !marked ? '' : 'hidden'}><strong>解题提示</strong><p>${safe(question.hint)}</p></div>`;
@@ -531,7 +539,7 @@ function showMistakes() {
       ${question.conditions ? `<p class="question-conditions">${safe(question.conditions)}</p>` : ''}
       <p><small>你的选择</small>${safe(question.options[answer])}</p>
       <p><small>正确选项</small>${safe(question.options[0])}</p>
-      <div class="mistake-explanation"><small>解析</small>${explanationParagraphs(question.explanation)}</div>
+      <div class="mistake-explanation"><small>解析</small>${explainQuestion(question)}</div>
       ${optionReview(question, progressState.latestOptionOrder?.[question.id], answer)}
       ${activeQuestionIds.has(question.id) ? `<p><button class="button" data-action="retry-one" data-id="${question.id}">重练这题</button></p>` : '<p><small>已归档</small></p>'}</details>`;
   }).join('');
