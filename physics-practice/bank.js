@@ -289,6 +289,7 @@ for (const topics of [upperTopics, lowerTopics, nineTopicsA, nineTopicsB]) {
 }
 appendExamQuestions(chapters, examPapers, examQuestionRows);
 appendExamQuestions(chapters, { ...examPapers, ...expandedExamPapers }, expandedExamRows);
+appendExamQuestions(chapters, regionalExamPapers, regionalExamRows);
 
 // Keep these repeated variants available for earlier sessions and wrong answers.
 const retiredQuestionIds = new Set([
@@ -336,10 +337,47 @@ const retiredQuestionIds = new Set([
   '20-13', '20-49', '20-85', '20-16', '20-52', '20-88',
   '21-13', '21-49', '21-82',
   '22-13', '22-49', '22-82',
+  // Source adaptations that repeat the same reasoning or reduce an exam item to direct substitution.
+  '1-127', '1-129', '1-132', '1-135', '1-137', '1-139', '1-140',
+  '2-128', '2-135', '2-136',
+  '3-129', '3-135',
+  '4-130', '4-133', '4-134', '4-136',
+  '5-127', '5-128', '5-130',
+  '6-134',
+  '7-121',
+  '8-121', '8-122',
+  '9-122', '9-128',
+  '10-119', '10-120', '10-123', '10-124',
+  '12-126', '12-127', '12-128', '12-131',
+  '13-129', '13-133', '13-135', '13-136',
+  '14-127', '14-128', '14-131',
+  '15-130', '15-136', '15-137', '15-139',
+  '16-123',
+  '17-118', '17-125', '17-127', '17-128',
+  '18-117', '18-118', '18-120', '18-122', '18-128', '18-129',
+  '19-118', '19-119',
+  '20-117', '20-120', '20-125',
+  '21-118', '21-119',
+  '22-118',
 ]);
 const retiredQuestions = [];
+const seenStems = new Set();
+const seenOptionSets = new Set();
+const normalizeQuestionText = value => value.normalize('NFKC').replace(/[\s,，。？！?!、]/gu, '');
 for (const chapter of chapters) {
-  retiredQuestions.push(...chapter.questions.filter(question => retiredQuestionIds.has(question.id)));
-  chapter.questions = chapter.questions.filter(question => !retiredQuestionIds.has(question.id));
+  chapter.questions = chapter.questions.filter(question => {
+    // Archived questions keep their original IDs for previously saved answers.
+    if (question.source && !retiredQuestionIds.has(question.id)) {
+      const stem = JSON.stringify([question.stem, question.conditions ?? '', question.figure ?? ''].map(normalizeQuestionText));
+      const options = JSON.stringify(question.options.map(normalizeQuestionText).sort());
+      if (!seenStems.has(stem) && !seenOptionSets.has(options)) {
+        seenStems.add(stem);
+        seenOptionSets.add(options);
+        return true;
+      }
+    }
+    retiredQuestions.push(question);
+    return false;
+  });
 }
 const questionBank = chapters.flatMap(chapter => chapter.questions);
