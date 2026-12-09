@@ -132,6 +132,23 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
+  function recordEnglishDailyAnswer(day, questionIds, index, answer, correct) {
+    if (day !== dayKey() || !Array.isArray(questionIds) || questionIds.length !== 5 ||
+        !questionIds.every((id, position) => typeof id === 'string' &&
+          new RegExp('^u' + (position + 1) + '-[a-z-]+$').test(id)) ||
+        !Number.isInteger(index) || index < 0 || index >= questionIds.length ||
+        typeof answer !== 'string' || !answer.trim() || answer.length > 150 ||
+        typeof correct !== 'boolean') return false;
+
+    return update((state) => {
+      const ledger = state.englishDaily ??= {};
+      const run = ledger[day] ??= { questionIds, answers: [] };
+      if (run.questionIds[index] !== questionIds[index] || run.answers.length !== index) return false;
+      run.answers.push({ answer, correct });
+      if (correct) state.points += 2;
+      return true;
+    });
+  }
   const pointsPerPaperQuestion = 5;
   function awardPaperQuestions(questionIds) {
     if (!questionIds.length) return Promise.resolve(0);
@@ -214,6 +231,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();

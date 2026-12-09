@@ -1,0 +1,70 @@
+:root {
+  color-scheme: light;
+  --ink: #142c53;
+  --muted: #48617f;
+  --paper: #fff;
+  --canvas: #edf3f9;
+  --line: #c6d4e5;
+  --blue: #164a91;
+  --green: #226849;
+  --orange: #82531b;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--blue); text-underline-offset: .23em; }
+button, input { font: inherit; }
+:focus-visible { outline: 3px solid #2563a6; outline-offset: 3px; }
+
+.site-header, main { width: min(100% - 32px, 680px); margin-inline: auto; }
+.site-header { display: flex; justify-content: space-between; align-items: center; min-height: 65px; gap: 16px; }
+.site-header strong { margin-left: 4px; }
+main { padding: 28px 0 42px; }
+.intro h1 { font-size: clamp(2.05rem, 6vw, 3rem); letter-spacing: -.04em; margin: 0; }
+.intro p { margin: 10px 0 0; color: var(--muted); line-height: 1.6; }
+
+.route {
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  gap: 6px; padding: 0; margin: 24px 0 22px; list-style: none;
+  position: relative; isolation: isolate;
+}
+.route:not(:empty)::before { content: ""; position: absolute; left: 10%; right: 10%; top: 18px; border-top: 2px solid var(--line); z-index: -1; }
+.stop { display: grid; justify-items: center; gap: 5px; color: var(--muted); font-size: .83rem; }
+.stop strong { width: 38px; height: 38px; display: grid; place-content: center; border: 2px solid var(--line); border-radius: 50%; background: var(--paper); color: var(--ink); }
+.stop[aria-current] strong { background: var(--blue); border-color: var(--blue); color: white; }
+.stop.correct strong { background: #e1f2e9; border-color: #6ba98a; color: var(--green); }
+.stop.review strong { background: #fff1d7; border-color: #cf9a52; color: #704416; }
+
+.question { padding: clamp(18px, 5vw, 34px); border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 6px 18px #142c530b; }
+.question h2 { margin: 0 0 14px; font-size: 1rem; color: var(--muted); }
+.question .result-title { color: var(--ink); font-size: 1.75rem; }
+.prompt { margin: 0 0 20px; white-space: pre-line; font-size: clamp(1.14rem, 4vw, 1.55rem); line-height: 1.55; overflow-wrap: anywhere; }
+.options { border: 0; padding: 0; margin: 0 0 15px; min-width: 0; display: grid; gap: 9px; }
+.option { display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 9px; cursor: pointer; line-height: 1.4; }
+.option:has(:checked) { border-color: var(--blue); background: #ecf4ff; }
+.option input { margin: 0; width: 18px; height: 18px; flex: none; accent-color: var(--blue); }
+.option:focus-within { outline: 3px solid #2563a6; outline-offset: 2px; }
+.answer-label { color: var(--muted); display: grid; gap: 7px; margin-bottom: 18px; }
+.answer-label input { width: min(100%, 440px); padding: 11px; border: 1px solid var(--line); border-radius: 8px; color: var(--ink); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 0 0 14px; align-items: center; }
+button, .action { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 15px; border: 1px solid var(--blue); border-radius: 9px; background: var(--paper); color: var(--blue); cursor: pointer; font-weight: 650; text-decoration: none; }
+.primary { background: var(--blue); color: white; }
+button:disabled { opacity: .55; cursor: default; }
+.feedback { background: #eef4fb; padding: 13px 15px; border-radius: 9px; margin: 14px 0; line-height: 1.65; }
+.feedback.correct { background: #e8f6ee; color: #194f38; }
+.feedback.review { background: #fff3dd; color: #644313; }
+.feedback p { margin: 0; }
+.feedback p + p { margin-top: 4px; }
+.notice { color: var(--orange); margin: 5px 0; line-height: 1.55; }
+.notice:empty { display: none; }
+.result-summary { margin: 4px 0 17px; font-size: 1.14rem; line-height: 1.5; }
+details { margin: 0 0 14px; }
+summary { cursor: pointer; width: fit-content; }
+
+@media (max-width: 420px) {
+  main { padding-top: 15px; }
+  .site-header { min-height: 54px; }
+}
