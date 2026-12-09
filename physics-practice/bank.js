@@ -290,6 +290,7 @@ for (const topics of [upperTopics, lowerTopics, nineTopicsA, nineTopicsB]) {
 appendExamQuestions(chapters, examPapers, examQuestionRows);
 appendExamQuestions(chapters, { ...examPapers, ...expandedExamPapers }, expandedExamRows);
 appendExamQuestions(chapters, regionalExamPapers, regionalExamRows);
+appendExamQuestions(chapters, nationalExamPapers, nationalExamRows);
 
 // Keep these repeated variants available for earlier sessions and wrong answers.
 const retiredQuestionIds = new Set([
