@@ -4,14 +4,15 @@ const HongrenMathDaily = (() => {
   const launch = Date.UTC(2026, 11, 7);
   const prefix = 'hongren.math-daily.v1.';
   const mentalBankVersion = 'decimal-factors-v1';
-  const currentMentalBank = 'semester-mix-v1';
+  const previousMentalBank = 'semester-mix-v1';
+  const currentMentalBank = 'semester-mix-v2';
   const currentQuantitySchedule = 'percent-mix-v1';
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
   const tasks = {
     quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily'},
-    mental: {count: 10, title: '每日口算', url: 'mental-math/'}
+    mental: {count: 10, title: '每日口算', url: 'mental-math/?v=math-fixes1'}
   };
 
   function dayKey(date = new Date()) {
@@ -46,9 +47,11 @@ const HongrenMathDaily = (() => {
 
   const hasTime = value => Number.isFinite(value) && value >= 0;
   const isStarted = run => hasTime(run.startedAt);
+  const hasMentalUnits = run => run.unitConversions || run.bankVersion === currentMentalBank ||
+    (run.bankVersion === previousMentalBank && (!hasTime(run.submittedAt) || run.answers.length === 15));
   function count(task, run) {
     if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
-    if (task === 'mental' && (run.unitConversions || (!isStarted(run) && !run.answers.length))) return 15;
+    if (task === 'mental' && (hasMentalUnits(run) || (!isStarted(run) && !run.answers.length))) return 15;
     if (task === 'mental' && !run.bankVersion && !run.questionIndexes &&
         (hasTime(run.submittedAt) || run.answers.length >= tasks.mental.count)) return 12;
     return tasks[task].count;
@@ -111,12 +114,12 @@ const HongrenMathDaily = (() => {
     const run = read(task, day);
     const total = count(task, run);
     const core = tasks[task].count;
-    if (!hasTime(run.submittedAt) || (total !== core && !(task === 'mental' && run.unitConversions)) || run.answers.length !== total ||
-        !Number.isInteger(run.reviewCount) || run.reviewCount < 0 || run.reviewCount > total) return;
+    if (!hasTime(run.submittedAt) || (total !== core && !(task === 'mental' && hasMentalUnits(run))) || run.answers.length !== total) return;
 
     const attempt = run.restart ?? 0;
     const extra = run.answers.slice(core).filter(answer => answer.correct).length;
-    await wallet.awardMath(task, day, total - run.reviewCount - extra, attempt, extra);
+    const correct = run.answers.slice(0, core).filter(answer => answer.correct).length;
+    await wallet.awardMath(task, day, correct, attempt, extra);
     return {attempt, claim: wallet.mathRewardRecord(wallet.get(), task, day)};
   }
 
@@ -203,7 +206,7 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, mentalBankVersion, currentMentalBank, currentQuantitySchedule, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
+  return {tasks, mentalBankVersion, previousMentalBank, currentMentalBank, currentQuantitySchedule, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
     saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
     link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),

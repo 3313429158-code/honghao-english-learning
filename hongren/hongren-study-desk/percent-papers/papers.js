@@ -232,7 +232,7 @@ function render(focus = false) {
   root.innerHTML = '<nav class="paper-nav" aria-label="选择试卷">' +
     Object.entries(percentPapers).map(([id, p]) => navButton(p.title, 'paper', id, id === paperId)).join('') +
     '<p class="paper-count" id="paper-count">' + tally() + '</p></nav>' +
-    '<p class="paper-count" id="paper-reward" role="status">一道题的可判分小问全对，得 5 积分。每题只计一次。</p>' +
+    '<p class="paper-count" id="paper-reward" role="status">交卷后为答对的题计积分。每题只计一次。</p>' +
     '<p class="error" id="save-note" hidden>浏览器无法保存进度，请在关页前完成核对。</p>' +
     '<div class="paper-layout"><nav class="panel paper-sections" aria-label="试卷大题">' +
     paper.sections.map((partSection, i) => navButton(partSection.name, 'section', i, i === part)).join('') +
@@ -247,6 +247,7 @@ function render(focus = false) {
     '<p id="submit-message"></p>' + navButton('现在交卷', 'confirm', '', true) + ' ' +
     navButton('继续作答', 'cancel', '') + '</div></section></div>';
   if (focus) root.querySelector('#part-title').focus();
+  if (round.submitted) settlePaperReward();
 }
 
 function go() {
@@ -260,9 +261,21 @@ function go() {
 function correctPaperQuestions() {
   return currentPaper().sections.flatMap((section, s) => section.questions.flatMap((item, q) => {
     const graded = entries(item, s, q).filter(entry => entry.answer !== null);
-    return graded.length && graded.every(entry => entry.correct)
-      ? ['percent-paper.' + paperId + '.' + s + '.' + q] : [];
+    const groupId = 'percent-paper.' + paperId + '.' + s + '.' + q;
+    return graded.length && graded.every(entry => entry.correct) ? percentClassroom.scoreIds.get(groupId) : [];
   }));
+}
+
+async function settlePaperReward() {
+  const notice = root.querySelector('#paper-reward');
+  const correct = correctPaperQuestions();
+  try {
+    const points = await window.HongrenRewards.awardPaperQuestions(correct);
+    notice.textContent = points ? '本次获得 ' + points + ' 积分。' : correct.length ?
+      '本卷答对的题已计过积分。' : '本次获得 0 积分。';
+  } catch {
+    notice.textContent = '积分暂未保存，可刷新后重试。';
+  }
 }
 
 function submit() {
@@ -270,11 +283,6 @@ function submit() {
   round.submitted = true;
   render(true);
   save();
-  const notice = root.querySelector('#paper-reward');
-  window.HongrenRewards.awardPaperQuestions(correctPaperQuestions()).then(points => {
-    if (points) notice.textContent = '本次获得 ' + points + ' 积分。';
-    else notice.textContent = '本次没有新增积分。';
-  }).catch(() => { notice.textContent = '积分暂未保存，可重新交卷。'; });
 }
 
 function toggleRegion(region) {

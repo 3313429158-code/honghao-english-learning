@@ -1,5 +1,60 @@
 'use strict';
 
+function currentSemesterMentalQuestions(number) {
+  const rand = generator(537421 + number * 811);
+  const cycle = number % 4;
+  const cents = [25, 35, 65, 75][cycle];
+  const left = 100 * rand(8, 25) + cents;
+  const right = 100 * rand(3, 14) + (100 - cents);
+  const middle = rand(24, 89) * 10;
+  const minuend = 100 * rand(24, 58) + rand(2, 9) * 10;
+  const taken = 100 * rand(4, 11) + (100 - cents);
+  const remainder = 100 * rand(2, 8) + cents;
+  const tens = [3, 4, 6, 8, 5, 7, 9][number % 7];
+  const multiplier = 25 * rand(3, 15);
+  const divisor = [4, 40, 8, 20, 0.4, 0.8][number % 6];
+  const quotient = number % 6 < 4 ? rand(12, 37) + [0.2, 0.25, 0.4, 0.75][number % 6] : rand(16, 48);
+  const dividend = Number((divisor * quotient).toFixed(2));
+  const [n, d, factor] = [[1,3,17], [3,5,20], [1,4,16], [4,7,25]][cycle];
+  const group = Math.floor(number / 6);
+  const common = 100 * (2 + group % 7);
+  const [a, b] = [[2,3], [3,5], [4,7], [5,8], [5,9], [7,9]][number % 6];
+  const [t, percent] = [[4,35], [6,15], [8,12], [5,18], [9,25], [7,45]][number % 6];
+  const tensAmount = t * 10 + 10 * (group % 7);
+  const x = rand(8, 25);
+  const k = rand(4, 9);
+  const change = rand(13, 29);
+  const units = conversionQuestions(number).slice(0, 4);
+  const otherUnit = semesterUnitQuestions(number, rand, false)[4];
+
+  return [
+    {kind:'小数加法', expression:left / 100 + ' + ' + middle / 100 + ' + ' + right / 100,
+      expected:(left + middle + right) / 100,
+      help:'先找能凑成整数的两个加数。',
+      explanation:'先算 ' + left / 100 + ' + ' + right / 100 + ' = ' + (left + right) / 100 + '。'},
+    {kind:'小数减法', expression:minuend / 100 + ' − ' + taken / 100 + ' − ' + remainder / 100,
+      expected:(minuend - taken - remainder) / 100,
+      help:'连续减两个数，可以先把这两个数相加。',
+      explanation:'先算 ' + taken / 100 + ' + ' + remainder / 100 + ' = ' + (taken + remainder) / 100 + '。'},
+    {kind:'整十数乘小数', expression:tens * 10 + ' × ' + multiplier / 100, expected:tens * multiplier / 10,
+      help:'把整十数拆成 10 和另一个因数。',
+      explanation:'先算 ' + multiplier / 100 + ' × 10 = ' + multiplier / 10 + '，再乘 ' + tens + '。'},
+    {kind:'小数除法', expression:dividend + ' ÷ ' + divisor, expected:quotient,
+      help:divisor < 1 ? '被除数和除数同时乘 10，再算。' : '把被除数拆成容易除尽的两部分。'},
+    reduction(n, d, factor),
+    {kind:'最大公因数', expression:a * common + ' 和 ' + b * common, relation:' → ', expected:common,
+      help:'求这两个数的最大公因数，试着观察能同时除以哪个整百数。',
+      explanation:'同时除以 ' + common + ' 后得到 ' + a + ' 和 ' + b + '，这两个数只有公因数 1。'},
+    mixedFormQuestion(number, (number % 6) * 8 + group),
+    {kind:'整十数乘百分数', expression:tensAmount + ' × ' + percent + '%', expected:tensAmount * percent / 100,
+      help:'可以先求这个数的 1%，再乘百分号前的数。'},
+    {kind:'用字母表示数', expression:'x = ' + x + ' 时，' + k + 'x − ' + change,
+      expected:k * x - change, help:'把 x 的值代进去，先乘再减。'},
+    semesterRotation(number, items => items[Math.floor(number / 7) % items.length]),
+    ...units, otherUnit
+  ];
+}
+
 function semesterMentalQuestions(number) {
   const rand = generator(923549 + number * 769);
   const choose = items => items[rand(0, items.length - 1)];
@@ -68,10 +123,10 @@ function semesterMentalQuestions(number) {
   return items;
 }
 
-function mixedFormQuestion(number) {
+function mixedFormQuestion(number, rotation = number * 5 + Math.floor(number / 6)) {
   const equivalents = [[1,2,50], [1,4,25], [3,4,75], [1,5,20], [2,5,40], [3,5,60],
     [4,5,80], [1,8,12.5], [3,8,37.5], [1,10,10], [3,20,15], [7,20,35], [5,4,125]];
-  const [n, d, percent] = equivalents[(number * 5 + Math.floor(number / 6)) % equivalents.length];
+  const [n, d, percent] = equivalents[rotation % equivalents.length];
   const decimal = percent / 100;
   return [
     {kind:'百分数化小数', expression:percent + '%', expected:decimal},
@@ -105,7 +160,7 @@ function semesterRotation(number, choose) {
   ][number % 7];
 }
 
-function semesterUnitQuestions(number, rand) {
+function semesterUnitQuestions(number, rand, includeEquivalentUnits = true) {
   const areaGroups = [
     [['平方米','平方分米',100], ['平方分米','平方厘米',100]],
     [['平方米','平方分米',100], ['平方分米','平方厘米',100]],
@@ -119,7 +174,8 @@ function semesterUnitQuestions(number, rand) {
     [['升','毫升',1000], ['立方分米','升',1], ['立方厘米','毫升',1]],
     [['立方米','立方分米',1000], ['立方分米','立方厘米',1000]]
   ];
-  return [...areaGroups, otherUnits[number % otherUnits.length]].map((group, index) => {
+  const otherGroup = otherUnits[number % otherUnits.length];
+  return [...areaGroups, includeEquivalentUnits ? otherGroup : otherGroup.filter(([, , rate]) => rate !== 1)].map((group, index) => {
     const [larger, smaller, rate] = group[rand(0, group.length - 1)];
     const tenths = rand(2, 29);
     const largeToSmall = index < 2 ? index === 0 : (number + index) % 2 === 0;

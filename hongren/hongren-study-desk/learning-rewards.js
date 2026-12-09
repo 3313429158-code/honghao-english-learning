@@ -139,7 +139,8 @@ window.HongrenRewards = (() => {
       const earned = state.paperScores ??= {};
       let points = 0;
       for (const id of questionIds) {
-        if (Object.hasOwn(earned, id)) continue;
+        const originalId = id.replace(/^(percent-paper\.[AB]\.\d+\.\d+)\.\d+$/, '$1');
+        if (Object.hasOwn(earned, id) || Object.hasOwn(earned, originalId)) continue;
         earned[id] = true;
         points += pointsPerPaperQuestion;
       }
