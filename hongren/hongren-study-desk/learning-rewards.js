@@ -119,6 +119,21 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
+  const pointsPerPaperQuestion = 5;
+  function awardPaperQuestions(questionIds) {
+    if (!questionIds.length) return Promise.resolve(0);
+    return update((state) => {
+      const earned = state.paperScores ??= {};
+      let points = 0;
+      for (const id of questionIds) {
+        if (Object.hasOwn(earned, id)) continue;
+        earned[id] = true;
+        points += pointsPerPaperQuestion;
+      }
+      state.points += points;
+      return points;
+    });
+  }
   function checkIn() {
     return update((state) => {
       const day = dayKey();
@@ -185,6 +200,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
