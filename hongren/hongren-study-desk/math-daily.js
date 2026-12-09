@@ -4,7 +4,7 @@ const HongrenMathDaily = (() => {
   const launch = Date.UTC(2026, 11, 7);
   const prefix = 'hongren.math-daily.v1.';
   const mentalBankVersion = 'decimal-factors-v1';
-  const currentMentalBank = 'semester-mix-v1';
+  const currentMentalBank = 'mental-60day-v2';
   const currentQuantitySchedule = 'percent-mix-v1';
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
