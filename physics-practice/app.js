@@ -6,6 +6,7 @@ const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
 const lookup = new Map(questionBank.map(question => [question.id, question]));
+const examQuestions = questionBank.filter(question => question.source);
 const main = document.querySelector('#main');
 const guide = document.querySelector('#guide');
 let storageAvailable = true;
@@ -145,7 +146,7 @@ function showChapters() {
       <p class="hero-kicker">人教版修订教材 · ${chapters.length} 章</p>
       <h1 id="page-title">初中物理刷题</h1>
       <p class="hero-lead">按考点刷单选，随时看解析和正确率。</p>
-      <div class="actions"><button class="button primary" data-action="mix">全册混刷 12 题</button>${resume}</div>
+      <div class="actions"><button class="button primary" data-action="mix">全册混刷 12 题</button><button class="button" data-action="exams">真题与模拟 ${examQuestions.length} 题</button>${resume}</div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <canvas class="scope"></canvas>
@@ -308,6 +309,13 @@ function explanationParagraphs(explanation) {
   return explanation.split('\n').map(line => `<p>${safe(line)}</p>`).join('');
 }
 
+function examSource(source, showLink) {
+  if (!source) return '';
+  const reference = `${safe(source.title)} · 原卷第 ${safe(source.number)} 题`;
+  const url = showLink ? ` <a href="${safe(source.url)}" target="_blank" rel="noopener">查看原卷</a>` : '';
+  return `<p class="exam-source"><span class="exam-badge">${safe(source.kind)}</span> ${reference}${url}</p>`;
+}
+
 function selectedOptionNote(question, answer) {
   const note = answer !== 0 && question.optionNotes?.[answer];
   return note ? `<p class="selected-explanation"><strong>你选的这项：</strong>${safe(note)}</p>` : '';
@@ -360,6 +368,7 @@ function showQuiz(session) {
     </div>
     <article class="question">
       <div class="level">${safe(question.level)} · ${marked ? safe(question.topic) : '单选题'}</div>
+      ${examSource(question.source, marked)}
       <h1>${safe(question.stem)}</h1>
       ${question.conditions ? `<p class="question-conditions">${safe(question.conditions)}</p>` : ''}
       ${figure}
@@ -397,6 +406,7 @@ function showMistakes() {
   const entries = wrong.map(question => {
     const answer = progressState.latest[question.id];
     return `<details class="mistake"><summary>${safe(chapterLabel(question.chapter) + ' · ' + question.topic)}</summary>
+      ${examSource(question.source, true)}
       <p class="mistake-stem">${safe(question.stem)}${question.figure ? ' <small>图示信息：' + safe(figureDescriptions[question.figure]) + '</small>' : ''}</p>
       ${question.conditions ? `<p class="question-conditions">${safe(question.conditions)}</p>` : ''}
       <p><small>你的选择</small>${safe(question.options[answer])}</p>
@@ -465,6 +475,7 @@ document.addEventListener('click', event => {
   if (action === 'mix') {
     begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
   }
+  if (action === 'exams') begin(examQuestions, '中考真题与模拟');
   if (action === 'retry-all') begin(wrongQuestions(), '错题重练', 'mistakes');
   if (action === 'retry-one') begin([lookup.get(id)], '错题重练', 'mistakes');
   if (action === 'retry-round') {

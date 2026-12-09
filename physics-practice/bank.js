@@ -267,13 +267,14 @@ for (const line of rawBank.trim().split('\n')) {
   addWrittenQuestion(chapters.at(-1), fields);
 }
 
-function addWrittenQuestion(chapter, fields) {
+function addWrittenQuestion(chapter, fields, source) {
   const [topic, level, prompt, correct, first, second, third, hint, explanation] = fields;
   const [stem, figure] = prompt.split('@');
   chapter.questions.push({
     id: `${chapter.id}-${chapter.questions.length + 1}`, chapter: chapter.id,
     topic, level: level === '▲' ? '基础' : '提升', stem, figure,
     options: [correct, first, second, third], hint, explanation,
+    ...(source ? { source } : {}),
   });
 }
 let upperChapter;
@@ -286,4 +287,5 @@ for (const line of upperPractice.trim().split('\n')) {
 for (const topics of [upperTopics, lowerTopics, nineTopicsA, nineTopicsB]) {
   appendTopicQuestions(chapters, topics);
 }
+appendExamQuestions(chapters);
 const questionBank = chapters.flatMap(chapter => chapter.questions);
