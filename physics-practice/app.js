@@ -5,7 +5,8 @@ const chapterNumbers = '一 二 三 四 五 六 七 八 九 十 十一 十二 �
 const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
-const lookup = new Map(questionBank.map(question => [question.id, question]));
+const allQuestions = [...questionBank, ...retiredQuestions];
+const lookup = new Map(allQuestions.map(question => [question.id, question]));
 const examQuestions = questionBank.filter(question => question.source);
 const main = document.querySelector('#main');
 const guide = document.querySelector('#guide');
@@ -68,7 +69,7 @@ function chapterLabel(id) {
   return '第' + chapterNumbers[id - 1] + '章';
 }
 
-function totals(questions = questionBank) {
+function totals(questions = allQuestions) {
   const answered = questions.filter(question => Object.hasOwn(progressState.latest, question.id));
   const correct = answered.filter(question => progressState.latest[question.id] === 0).length;
   return { answered: answered.length, correct, wrong: answered.length - correct };
@@ -84,7 +85,7 @@ function percentage(correct, total) {
 }
 
 function wrongQuestions() {
-  return questionBank.filter(question => Object.hasOwn(progressState.latest, question.id) && progressState.latest[question.id] !== 0);
+  return allQuestions.filter(question => Object.hasOwn(progressState.latest, question.id) && progressState.latest[question.id] !== 0);
 }
 
 function updateHeader() {
@@ -247,6 +248,7 @@ function showGuide(id) {
   }).join('');
   const basic = chapter.questions.filter(question => question.level === '基础').length;
   const advanced = chapter.questions.length - basic;
+  const sourced = chapter.questions.filter(question => question.source).length;
   guide.innerHTML = `<button class="dialog-x" data-action="close" aria-label="关闭考点">×</button>
     <div class="guide-heading">
       <div><h2 id="guide-title">${safe(chapter.title)}</h2>
@@ -262,6 +264,7 @@ function showGuide(id) {
       <button class="button" data-action="start" data-id="${id}">练全部 ${chapter.questions.length} 题</button>
       <button class="button" data-action="start" data-id="${id}" data-level="基础">基础 ${basic} 题</button>
       <button class="button" data-action="start" data-id="${id}" data-level="提升">提升 ${advanced} 题</button>
+      ${sourced ? `<button class="button" data-action="exams" data-id="${id}">本章真题与模拟 ${sourced} 题</button>` : ''}
     </div>`;
   guide.showModal();
   renderApparatus(guide);
@@ -311,7 +314,8 @@ function explanationParagraphs(explanation) {
 
 function examSource(source, showLink) {
   if (!source) return '';
-  const reference = `${safe(source.title)} · 原卷第 ${safe(source.number)} 题`;
+  const [, number, subquestion] = /^(\d+)(.*)$/.exec(source.number);
+  const reference = `${safe(source.title)} · 原卷第 ${safe(number)} 题${safe(subquestion)}`;
   const url = showLink ? ` <a href="${safe(source.url)}" target="_blank" rel="noopener">查看原卷</a>` : '';
   return `<p class="exam-source"><span class="exam-badge">${safe(source.kind)}</span> ${reference}${url}</p>`;
 }
@@ -422,7 +426,7 @@ function showRecords() {
     const result = totals(chapter.questions);
     return `<tr><td>${chapterLabel(chapter.id)} ${safe(chapter.title)}</td><td>${result.answered} / ${chapter.questions.length}</td><td>${percentage(result.correct, result.answered)}</td><td>${result.wrong}</td></tr>`;
   }).join('');
-  main.innerHTML = `<div class="section-heading"><div><h1>练习记录</h1><p>正确率按每道已做题的最近一次作答计算。</p></div></div>
+  main.innerHTML = `<div class="section-heading"><div><h1>练习记录</h1><p>累计数据包含旧题的练习记录，章节表统计当前题库。</p></div></div>
     ${summaryStats()}
     <div class="table-frame"><table><thead><tr><th scope="col">章节</th><th scope="col">已做</th><th scope="col">正确率</th><th scope="col">错题</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
@@ -475,7 +479,11 @@ document.addEventListener('click', event => {
   if (action === 'mix') {
     begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
   }
-  if (action === 'exams') begin(examQuestions, '中考真题与模拟');
+  if (action === 'exams') {
+    const chapter = id ? chapters[Number(id) - 1] : null;
+    const questions = chapter ? chapter.questions.filter(question => question.source) : examQuestions;
+    begin(questions, chapter ? chapter.title + ' · 真题与模拟' : '中考真题与模拟');
+  }
   if (action === 'retry-all') begin(wrongQuestions(), '错题重练', 'mistakes');
   if (action === 'retry-one') begin([lookup.get(id)], '错题重练', 'mistakes');
   if (action === 'retry-round') {
