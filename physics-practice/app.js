@@ -8,7 +8,7 @@ const letters = 'ABCD';
 const chapterPracticeSize = 10;
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
-const examQuestions = questionBank.filter(question => question.source);
+const activeQuestionIds = new Set(questionBank.map(question => question.id));
 const main = document.querySelector('#main');
 const guide = document.querySelector('#guide');
 let storageAvailable = true;
@@ -28,6 +28,22 @@ function loadProgress() {
 }
 
 const progressState = loadProgress();
+
+function removeRetiredQuestionsFromSession() {
+  const session = progressState.session;
+  if (!session || session.completed) return;
+  const keep = item => activeQuestionIds.has(item.id) || Object.hasOwn(session.answers, item.id);
+  const order = session.order.filter(keep);
+  if (order.length === session.order.length) return;
+  if (order.length) {
+    session.index = session.order.slice(0, session.index).filter(keep).length;
+    session.order = order;
+    session.completed = session.index >= order.length;
+  } else {
+    progressState.session = null;
+  }
+  storeProgress();
+}
 
 function storeProgress() {
   try {
@@ -86,8 +102,14 @@ function percentage(correct, total) {
   return total ? Math.round(correct / total * 100) + '%' : '—';
 }
 
-function wrongQuestions() {
-  return allQuestions.filter(question => Object.hasOwn(progressState.latest, question.id) && progressState.latest[question.id] !== 0);
+function wrongQuestions(questions = questionBank) {
+  return questions.filter(question => Object.hasOwn(progressState.latest, question.id) && progressState.latest[question.id] !== 0);
+}
+
+function roundMistakes(session) {
+  return session.order.filter(({ id }) =>
+    activeQuestionIds.has(id) && Object.hasOwn(session.answers, id) && session.answers[id] !== 0,
+  ).map(({ id }) => lookup.get(id));
 }
 
 function updateHeader() {
@@ -110,11 +132,12 @@ function stat(value, label) {
 
 function summaryStats() {
   const result = totals();
-  return `<div class="stats">${stat(questionBank.length.toLocaleString('zh-CN'), '题库总题数')}${stat(result.answered, '已做题数')}${stat(percentage(result.correct, result.answered), '累计正确率')}${stat(result.wrong, '待重练错题')}</div>`;
+  return `<div class="stats">${stat(questionBank.length.toLocaleString('zh-CN'), '题库总题数')}${stat(result.answered, '已做题数')}${stat(percentage(result.correct, result.answered), '累计正确率')}${stat(wrongQuestions().length, '待重练错题')}</div>`;
 }
 
 function chapterCard(chapter) {
   const result = totals(chapter.questions);
+  const count = Math.min(chapterPracticeSize, chapter.questions.length);
   const topics = chapter.skills.map(skill => skill.split('：')[0]).join(' · ');
   const status = result.answered
     ? `已做 ${result.answered}/${chapter.questions.length} · 正确率 ${percentage(result.correct, result.answered)}`
@@ -127,7 +150,7 @@ function chapterCard(chapter) {
     <p class="chapter-progress">${safe(status)}</p>
     <div class="actions">
       <button class="button" data-action="guide" data-id="${chapter.id}" aria-label="${safe(chapter.title)}考点与考法">考点与考法</button>
-      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="随机练习${safe(chapter.title)} ${chapterPracticeSize} 题">刷 ${chapterPracticeSize} 题</button>
+      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="随机练习${safe(chapter.title)} ${count} 题">刷 ${count} 题</button>
     </div>
   </article>`;
 }
@@ -149,7 +172,7 @@ function showChapters() {
       <p class="hero-kicker">人教版修订教材 · ${chapters.length} 章</p>
       <h1 id="page-title">初中物理刷题</h1>
       <p class="hero-lead">按考点刷单选，随时看解析和正确率。</p>
-      <div class="actions"><button class="button primary" data-action="mix">全册混刷 12 题</button><button class="button" data-action="exams">真题与模拟 ${examQuestions.length} 题</button>${resume}</div>
+      <div class="actions"><button class="button primary" data-action="mix">全册混刷 12 题</button><button class="button" data-action="start-all">练全部 ${questionBank.length} 道真题与模拟题</button>${resume}</div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <canvas class="scope"></canvas>
@@ -250,7 +273,7 @@ function showGuide(id) {
   }).join('');
   const basic = chapter.questions.filter(question => question.level === '基础').length;
   const advanced = chapter.questions.length - basic;
-  const sourced = chapter.questions.filter(question => question.source).length;
+  const count = Math.min(chapterPracticeSize, chapter.questions.length);
   guide.innerHTML = `<button class="dialog-x" data-action="close" aria-label="关闭考点">×</button>
     <div class="guide-heading">
       <div><h2 id="guide-title">${safe(chapter.title)}</h2>
@@ -262,11 +285,10 @@ function showGuide(id) {
     </div>
     <dl>${descriptions}</dl>
     <div class="actions">
-      <button class="button primary" data-action="start" data-id="${id}" data-short="true">刷 ${chapterPracticeSize} 题</button>
+      <button class="button primary" data-action="start" data-id="${id}" data-short="true">刷 ${count} 题</button>
       <button class="button" data-action="start" data-id="${id}">练全部 ${chapter.questions.length} 题</button>
-      <button class="button" data-action="start" data-id="${id}" data-level="基础">基础 ${basic} 题</button>
-      <button class="button" data-action="start" data-id="${id}" data-level="提升">提升 ${advanced} 题</button>
-      ${sourced ? `<button class="button" data-action="exams" data-id="${id}">本章真题与模拟 ${sourced} 题</button>` : ''}
+      ${basic ? `<button class="button" data-action="start" data-id="${id}" data-level="基础">基础 ${basic} 题</button>` : ''}
+      ${advanced ? `<button class="button" data-action="start" data-id="${id}" data-level="提升">提升 ${advanced} 题</button>` : ''}
     </div>`;
   guide.showModal();
   renderApparatus(guide);
@@ -466,7 +488,7 @@ function showQuiz(session) {
 function showResult(session) {
   const result = sessionTotals(session);
   const wrong = result.answered - result.correct;
-  const retry = wrong ? '<button class="button primary" data-action="retry-round">重练本轮错题</button>' : '';
+  const retry = roundMistakes(session).length ? '<button class="button primary" data-action="retry-round">重练本轮错题</button>' : '';
   main.innerHTML = `<section class="quiz result">
     <h1>本轮练习完成</h1>
     <p>${safe(session.title)} · 共答 ${result.answered} 题</p>
@@ -476,9 +498,9 @@ function showResult(session) {
 }
 
 function showMistakes() {
-  const wrong = wrongQuestions();
+  const wrong = wrongQuestions(allQuestions);
   const head = `<div class="section-heading"><div><h1>错题本</h1><p>最近一次答错的题会留在这里，答对后移出。</p></div>
-    ${wrong.length ? '<button class="button primary" data-action="retry-all">重练全部错题</button>' : ''}</div>`;
+    ${wrongQuestions().length ? '<button class="button primary" data-action="retry-all">重练全部在库错题</button>' : ''}</div>`;
   if (!wrong.length) {
     main.innerHTML = head + '<div class="list-card empty"><h2>暂时没有错题</h2><p>练习中的错题会自动收录。</p><a class="button primary" href="#chapters">去选章节</a></div>';
     return;
@@ -492,7 +514,7 @@ function showMistakes() {
       <p><small>你的选择</small>${safe(question.options[answer])}</p>
       <p><small>正确选项</small>${safe(question.options[0])}</p>
       <div class="mistake-explanation"><small>解析</small>${explanationParagraphs(question.explanation)}${selectedOptionNote(question, answer)}</div>
-      <p><button class="button" data-action="retry-one" data-id="${question.id}">重练这题</button></p></details>`;
+      ${activeQuestionIds.has(question.id) ? `<p><button class="button" data-action="retry-one" data-id="${question.id}">重练这题</button></p>` : '<p><small>已归档</small></p>'}</details>`;
   }).join('');
   main.innerHTML = head + `<section class="list-card" aria-label="错题列表">${entries}</section>`;
 }
@@ -571,17 +593,10 @@ document.addEventListener('click', event => {
   if (action === 'mix') {
     begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
   }
-  if (action === 'exams') {
-    const chapter = id ? chapters[Number(id) - 1] : null;
-    const questions = chapter ? chapter.questions.filter(question => question.source) : examQuestions;
-    begin(questions, chapter ? chapter.title + ' · 真题与模拟' : '中考真题与模拟');
-  }
+  if (action === 'start-all') begin(questionBank, '中考真题与模拟');
   if (action === 'retry-all') begin(wrongQuestions(), '错题重练', 'mistakes');
-  if (action === 'retry-one') begin([lookup.get(id)], '错题重练', 'mistakes');
-  if (action === 'retry-round') {
-    const wrong = session.order.filter(item => session.answers[item.id] !== 0).map(item => lookup.get(item.id));
-    begin(wrong, '本轮错题重练', 'mistakes');
-  }
+  if (action === 'retry-one' && activeQuestionIds.has(id)) begin([lookup.get(id)], '错题重练', 'mistakes');
+  if (action === 'retry-round' && session) begin(roundMistakes(session), '本轮错题重练', 'mistakes');
   if (action === 'hint') {
     hintOpen = !hintOpen;
     main.querySelector('#hint').hidden = !hintOpen;
@@ -628,4 +643,5 @@ window.addEventListener('hashchange', () => {
   hintOpen = false;
   render();
 });
+removeRetiredQuestionsFromSession();
 render();
