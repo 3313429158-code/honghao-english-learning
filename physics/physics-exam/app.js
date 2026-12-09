@@ -176,7 +176,7 @@ function guided(id, file){
   const frame=node("iframe","projection-frame");
   frame.title=experiments[id][0]+" · 课本实验";
   frame.setAttribute("scrolling","no");
-  frame.src="../"+file+(id===51?"?v=lab51-resistance":"");
+  frame.src="../"+file+(id===51?"?v=lab51-halo":"");
   frame.addEventListener("load",()=>{
     const doc=frame.contentDocument;
     if(!doc)return;
