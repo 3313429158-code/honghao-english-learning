@@ -9,7 +9,7 @@ import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,ov
 import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
 import {variableModels} from "./variable-models.js?v=4";
 import {compareVariables} from "./variables.js?v=4";
-import {fitExperiment,fullscreenControl} from "./projection.js?v=7";
+import {fitExperiment,fullscreenControl} from "./projection.js?v=8";
 
 const units = {
   electric:["电学接线与排故","自己连导线、选量程、判滑片方向，再用两表读数找故障。",61,electric],
