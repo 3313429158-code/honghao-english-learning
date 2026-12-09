@@ -5,6 +5,7 @@ const chapterNumbers = '一 二 三 四 五 六 七 八 九 十 十一 十二 �
 const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
+const chapterPracticeSize = 10;
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
 const examQuestions = questionBank.filter(question => question.source);
@@ -125,7 +126,7 @@ function chapterCard(chapter) {
     <p class="chapter-progress">${safe(status)}</p>
     <div class="actions">
       <button class="button" data-action="guide" data-id="${chapter.id}" aria-label="${safe(chapter.title)}考点与考法">考点与考法</button>
-      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="开始练习${safe(chapter.title)}">刷 15 题</button>
+      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="随机练习${safe(chapter.title)} ${chapterPracticeSize} 题">刷 ${chapterPracticeSize} 题</button>
     </div>
   </article>`;
 }
@@ -260,7 +261,7 @@ function showGuide(id) {
     </div>
     <dl>${descriptions}</dl>
     <div class="actions">
-      <button class="button primary" data-action="start" data-id="${id}" data-short="true">刷 15 题</button>
+      <button class="button primary" data-action="start" data-id="${id}" data-short="true">刷 ${chapterPracticeSize} 题</button>
       <button class="button" data-action="start" data-id="${id}">练全部 ${chapter.questions.length} 题</button>
       <button class="button" data-action="start" data-id="${id}" data-level="基础">基础 ${basic} 题</button>
       <button class="button" data-action="start" data-id="${id}" data-level="提升">提升 ${advanced} 题</button>
@@ -474,7 +475,7 @@ document.addEventListener('click', event => {
     const chapter = chapters[Number(id) - 1];
     const questions = level ? chapter.questions.filter(question => question.level === level) : chapter.questions;
     const title = chapterLabel(chapter.id) + ' · ' + chapter.title + (level ? ' · ' + level : '');
-    begin(short ? pickPracticeQuestions(questions, 15) : questions, title);
+    begin(short ? pickPracticeQuestions(questions, chapterPracticeSize) : questions, title);
   }
   if (action === 'mix') {
     begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
