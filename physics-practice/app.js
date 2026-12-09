@@ -142,7 +142,7 @@ function chapterCard(chapter) {
   const status = result.answered
     ? `已做 ${result.answered}/${chapter.questions.length} · 正确率 ${percentage(result.correct, result.answered)}`
     : `${chapter.questions.length} 道单选题`;
-  return `<article class="chapter">
+  return `<article class="chapter" id="chapter-${chapter.id}">
     <canvas class="chapter-art" data-apparatus="${chapter.id}" aria-hidden="true"></canvas>
     <p class="chapter-number">${chapterLabel(chapter.id)}</p>
     <h4>${safe(chapter.title)}</h4>
@@ -294,11 +294,27 @@ function showGuide(id) {
   renderApparatus(guide);
 }
 
-function begin(questions, title, back = 'chapters') {
+function chapterReturnPosition(chapterId) {
+  return {
+    chapterId, filter, width: window.innerWidth,
+    offset: main.querySelector(`#chapter-${chapterId}`)?.getBoundingClientRect().top ?? 24,
+  };
+}
+
+function previousChapterPosition(session) {
+  if (session?.chapterReturn) return session.chapterReturn;
+  if (session?.back !== 'chapters') return null;
+  const chapterId = lookup.get(session.order[0]?.id)?.chapter;
+  if (!chapterId || !session.title.startsWith(chapterLabel(chapterId) + ' · ')) return null;
+  const volume = String(chapters[chapterId - 1].volume);
+  return { chapterId, filter: filter === 'all' ? filter : volume };
+}
+
+function begin(questions, title, { back = 'chapters', chapterReturn = null } = {}) {
   if (!questions.length) return;
   if (guide.open) guide.close();
   progressState.session = {
-    title, back, index: 0, completed: false, answers: {},
+    title, back, chapterReturn, index: 0, completed: false, answers: {},
     order: shuffle(questions).map(question => ({ id: question.id, options: shuffle([0, 1, 2, 3]) })),
   };
   draft = null;
@@ -529,7 +545,7 @@ function showRecords() {
     <div class="table-frame"><table><thead><tr><th scope="col">章节</th><th scope="col">已做</th><th scope="col">正确率</th><th scope="col">错题</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
-function render({ scroll = true, focus = true } = {}) {
+function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
   const page = tab();
   const session = progressState.session;
   updateHeader();
@@ -537,9 +553,19 @@ function render({ scroll = true, focus = true } = {}) {
   else if (page === 'records') showRecords();
   else if (page === 'practice' && session?.completed) showResult(session);
   else if (page === 'practice' && session) showQuiz(session);
-  else showChapters();
-  if (focus) main.focus({ preventScroll: true });
-  if (scroll) window.scrollTo(0, 0);
+  else {
+    if (chapterReturn) filter = chapterReturn.filter;
+    showChapters();
+  }
+  const chapter = chapterReturn && main.querySelector(`#chapter-${chapterReturn.chapterId}`);
+  const focusTarget = chapter?.querySelector('.start-button') ?? main;
+  if (focus) focusTarget.focus({ preventScroll: true });
+  if (!scroll) return;
+  if (!chapter) window.scrollTo(0, 0);
+  else {
+    const offset = chapterReturn.width === window.innerWidth ? chapterReturn.offset : 24;
+    window.scrollTo(0, window.scrollY + chapter.getBoundingClientRect().top - offset);
+  }
 }
 
 function choose(input) {
@@ -588,15 +614,18 @@ document.addEventListener('click', event => {
     const chapter = chapters[Number(id) - 1];
     const questions = level ? chapter.questions.filter(question => question.level === level) : chapter.questions;
     const title = chapterLabel(chapter.id) + ' · ' + chapter.title + (level ? ' · ' + level : '');
-    begin(short ? pickPracticeQuestions(questions, chapterPracticeSize) : questions, title);
+    const chapterReturn = chapterReturnPosition(chapter.id);
+    begin(short ? pickPracticeQuestions(questions, chapterPracticeSize) : questions, title, { chapterReturn });
   }
   if (action === 'mix') {
     begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
   }
   if (action === 'start-all') begin(questionBank, '中考真题与模拟');
-  if (action === 'retry-all') begin(wrongQuestions(), '错题重练', 'mistakes');
-  if (action === 'retry-one' && activeQuestionIds.has(id)) begin([lookup.get(id)], '错题重练', 'mistakes');
-  if (action === 'retry-round' && session) begin(roundMistakes(session), '本轮错题重练', 'mistakes');
+  if (action === 'retry-all') begin(wrongQuestions(), '错题重练', { back: 'mistakes' });
+  if (action === 'retry-one' && activeQuestionIds.has(id)) begin([lookup.get(id)], '错题重练', { back: 'mistakes' });
+  if (action === 'retry-round' && session) {
+    begin(roundMistakes(session), '本轮错题重练', { back: 'mistakes', chapterReturn: previousChapterPosition(session) });
+  }
   if (action === 'hint') {
     hintOpen = !hintOpen;
     main.querySelector('#hint').hidden = !hintOpen;
@@ -638,10 +667,13 @@ document.addEventListener('keydown', event => {
   input.focus({ preventScroll: true });
 });
 
-window.addEventListener('hashchange', () => {
+if ('scrollRestoration' in window.history) window.history.scrollRestoration = 'manual';
+window.addEventListener('hashchange', event => {
   draft = null;
   hintOpen = false;
-  render();
+  const chapterReturn = tab() === 'chapters' && new URL(event.oldURL).hash === '#practice'
+    ? previousChapterPosition(progressState.session) : null;
+  render({ chapterReturn });
 });
 removeRetiredQuestionsFromSession();
 render();
