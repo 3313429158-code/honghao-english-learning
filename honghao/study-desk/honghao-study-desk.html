@@ -449,6 +449,7 @@ dialog::backdrop { background: #142a21a6; }
       <div class="nav-group subject-nav" id="subject-nav" aria-label="八个学科"></div>
       <div class="nav-group">
         <p class="nav-label">学习工具</p>
+        <a href="../../physics-practice/"><span data-icon="layers"></span>物理刷题</a>
         <a href="../../physics/physics-catalog.html"><span data-icon="book"></span>物理实验目录</a>
         <a href="../../physics/physics-lamp-connections.html"><span data-icon="book"></span>第 51 号实验</a>
         <a href="#analysis" data-page="analysis"><span data-icon="chart"></span>错题分析</a>
@@ -469,6 +470,7 @@ dialog::backdrop { background: #142a21a6; }
         <section class="hero">
           <div class="hero-copy">
             <h2>宏浩，今天复习什么？</h2>
+            <a class="button secondary" href="../../physics-practice/">物理刷题</a>
             <a class="button secondary" href="../../physics/physics-lamp-connections.html">第 51 号实验</a>
           </div>
         </section>
@@ -1095,6 +1097,7 @@ function renderHome() {
   return '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
     + '<h2>宏浩，今天复习什么？</h2><p>' + summary + '</p>'
     + (allDue.length ? action(icon('play') + '开始今日重练', 'today', 'all', 'button primary') : href('查看复习计划', 'plan', 'button primary'))
+    + ' <a class="button secondary" href="../../physics-practice/">物理刷题</a>'
     + ' <a class="button secondary" href="../../physics/physics-lamp-connections.html">第 51 号实验</a>'
     + '</div><div class="sketch" aria-hidden="true"><div class="sketch-back"></div><div class="sketch-paper"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="sketch-pencil"></div></div></section>'
     + statsMarkup()
@@ -1153,9 +1156,9 @@ function renderSubject(subject) {
       + '<a class="button secondary" href="honghao-math-mindmap.html#score-route">60–65 分路线</a></div></section>'
     : '';
   const physicsResources = subject === 'physics'
-    ? '<section class="panel">' + heading('3D 物理实验室', 'book')
-      + '<p class="panel-subtitle">94 项可操作的实验演示</p>'
-      + '<div class="action-row"><a class="button primary" href="../../physics/physics-lamp-connections.html">第 51 号实验 · 串联与并联</a><a class="button secondary" href="../../physics/physics-catalog.html?v=14">打开实验目录</a></div></section>'
+    ? '<section class="panel">' + heading('物理刷题与实验', 'book')
+      + '<p class="panel-subtitle">按章节练习选择题，或打开物理实验演示。</p>'
+      + '<div class="action-row"><a class="button primary" href="../../physics-practice/">物理刷题</a><a class="button secondary" href="../../physics/physics-lamp-connections.html">第 51 号实验 · 串联与并联</a><a class="button secondary" href="../../physics/physics-catalog.html?v=14">打开实验目录</a></div></section>'
     : '';
   return mathResources + englishLesson + physicsResources + '<div class="subject-summary">' + [
     ['该科错题', count.total + ' 题'], ['待复习',count.due + ' 题'],
