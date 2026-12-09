@@ -4,6 +4,13 @@ const TRANSFER_MS = 2200;
 const positive = '#ffc0a2';
 const negative = '#87e8ff';
 const neutral = '#d0e1ec';
+const setups = {
+  negative: [-1, 0],
+  positive: [1, 0],
+  opposite: [1, -1]
+};
+const chargeLabels = {'-1': '负电', 0: '不带电', 1: '正电'};
+const chargeSymbols = {'-1': '−', 0: '0', 1: '＋'};
 
 function instrument(x, name) {
   return `<g transform="translate(${x} 0)" data-instrument="${name}">
@@ -43,8 +50,8 @@ function pairStage() {
       </marker>
     </defs>
     <path d="M106 258H674" stroke="#66849b" stroke-width="2"/>
-    ${instrument(205, 'M')}
-    ${instrument(575, 'N')}
+    ${instrument(205, 'A')}
+    ${instrument(575, 'B')}
     <g data-pair-rod>
       <path d="M205 82H575" stroke="#243e54" stroke-width="13" stroke-linecap="round"/>
       <path d="M205 82H575" stroke="#bdcfd7" stroke-width="9" stroke-linecap="round"/>
@@ -52,7 +59,7 @@ function pairStage() {
       <path d="M384 50v25" stroke="#eed0a4" stroke-width="2" opacity=".6" stroke-linecap="round"/>
     </g>
     <g data-pair-path visibility="hidden">
-      <path d="M542 110H238" stroke="${negative}" stroke-width="2.5" marker-end="url(#pair-arrow)"/>
+      <path data-pair-arrow stroke="${negative}" stroke-width="2.5" marker-end="url(#pair-arrow)"/>
       <text x="390" y="137" text-anchor="middle" fill="${negative}" font-size="23" font-weight="700">电子移动方向</text>
     </g>
     <g data-pair-electrons fill="${negative}" stroke="#102b40" stroke-width="1.3">
@@ -74,17 +81,22 @@ panel.className = 'electroscope-pair';
 panel.hidden = true;
 panel.setAttribute('aria-label', '两个验电器接通演示');
 panel.innerHTML = `<div class="tools">
+    <label>初始状态 <select data-pair-setup>
+      <option value="negative">课本 · A 带负电，B 不带电</option>
+      <option value="positive">课本 · A 带正电，B 不带电</option>
+      <option value="opposite">拓展 · A 正电、B 负电（等量）</option>
+    </select></label>
     <button type="button" data-pair-connect>用金属棒接通</button>
     <button type="button" data-pair-reset>复位</button>
   </div>
   ${pairStage()}
   <div class="electroscope-readings">
-    <div class="electroscope-reading"><span data-pair-meter>M · 正电</span><output aria-live="off" aria-label="M 的箔片张角">44°</output><small>两片箔的夹角</small></div>
-    <div class="electroscope-reading"><span data-pair-meter>N · 负电</span><output aria-live="off" aria-label="N 的箔片张角">44°</output><small>两片箔的夹角</small></div>
+    <div class="electroscope-reading"><span data-pair-meter>A · 负电</span><output aria-live="off" aria-label="A 的箔片张角">44°</output><small>两片箔的夹角</small></div>
+    <div class="electroscope-reading"><span data-pair-meter>B · 不带电</span><output aria-live="off" aria-label="B 的箔片张角">0°</output><small>两片箔的夹角</small></div>
   </div>
   <footer>
     <p data-pair-status role="status"></p>
-    <small>两台验电器初始带等量异种电荷。电子移动和张角均为慢动作示意。</small>
+    <small>课本依据为第 44 页图 15.2-1。握住绝缘柄，让金属棒同时接触两只验电器的金属球。动画放慢了电子转移，张角为示意值。</small>
   </footer>`;
 const [singleMode, pairMode] = modes.querySelectorAll('button');
 const singleStage = document.getElementById('single-stage');
@@ -100,11 +112,13 @@ function switchView(showPair) {
 singleMode.addEventListener('click', () => switchView(false));
 pairMode.addEventListener('click', () => switchView(true));
 
+const setup = panel.querySelector('[data-pair-setup]');
 const connect = panel.querySelector('[data-pair-connect]');
 const reset = panel.querySelector('[data-pair-reset]');
 const status = panel.querySelector('[data-pair-status]');
 const rod = panel.querySelector('[data-pair-rod]');
 const direction = panel.querySelector('[data-pair-path]');
+const arrow = panel.querySelector('[data-pair-arrow]');
 const electrons = [...panel.querySelectorAll('[data-pair-electrons] circle')];
 const readings = [...panel.querySelectorAll('output')];
 const meterLabels = [...panel.querySelectorAll('[data-pair-meter]')];
@@ -117,31 +131,45 @@ const clamp = value => Math.max(0, Math.min(1, value));
 let frame = 0;
 
 function paint(approach, transfer) {
+  const [a, b] = setups[setup.value];
+  const finalCharge = (a + b) / 2;
+  const fromA = a < b;
   rod.setAttribute('transform', `translate(0 ${-30 * (1 - approach)})`);
-  direction.setAttribute('visibility', approach === 1 ? 'visible' : 'hidden');
-  const angle = INITIAL_ANGLE * Math.pow(1 - transfer, 1.35);
+  direction.setAttribute('visibility', approach === 1 && transfer < 1 ? 'visible' : 'hidden');
+  arrow.setAttribute('d', fromA ? 'M238 110H542' : 'M542 110H238');
   instruments.forEach(({ left, right, charge }, index) => {
-    const settled = transfer === 1;
+    const initialCharge = index === 0 ? a : b;
+    const currentCharge = initialCharge * (1 - transfer) + finalCharge * transfer;
+    const angle = INITIAL_ANGLE * Math.pow(Math.abs(currentCharge), 1.35);
+    const firstAngle = initialCharge ? INITIAL_ANGLE : 0;
+    const sign = Math.sign(currentCharge);
     left.setAttribute('transform', `translate(0 156) rotate(${angle / 2})`);
     right.setAttribute('transform', `translate(0 156) rotate(${-angle / 2})`);
-    charge.setAttribute('fill', settled ? neutral : index === 0 ? positive : negative);
-    charge.textContent = settled ? '0' : index === 0 ? '＋' : '−';
-    meterLabels[index].textContent = (index === 0 ? 'M' : 'N') + ' · ' +
-      (settled ? '不带净电荷' : index === 0 ? '正电' : '负电');
-    readings[index].value = (settled ? 0 : Math.max(1, Math.round(angle))) + '°';
+    charge.setAttribute('fill', sign === 0 ? neutral : sign > 0 ? positive : negative);
+    charge.textContent = chargeSymbols[sign];
+    meterLabels[index].textContent = (index === 0 ? 'A' : 'B') + ' · ' + chargeLabels[sign];
+    readings[index].value = Math.round(angle) + '°';
+    readings[index].nextElementSibling.textContent = '接通前 ' + firstAngle + '°';
   });
   electrons.forEach((dot, index) => {
     const travel = (transfer - index * .09) / .55;
     const moving = approach === 1 && travel > 0 && travel < 1 && transfer < 1;
     dot.setAttribute('visibility', moving ? 'visible' : 'hidden');
-    if (moving) dot.setAttribute('cx', String(575 - 370 * travel));
+    if (moving) dot.setAttribute('cx', String(fromA ? 205 + 370 * travel : 575 - 370 * travel));
   });
+}
+
+function electronDirection() {
+  return setup.value === 'negative' ? '从 A 移向 B' : '从 B 移向 A';
 }
 
 function finish() {
   frame = 0;
   paint(1, 1);
-  status.textContent = '电子已从 N 移向 M。两台原来带等量异种电荷，接通后都恢复中性，箔片合拢。';
+  const result = setup.value === 'opposite'
+    ? '两台原来带等量异种电荷，接通后都恢复中性，箔片合拢。'
+    : 'A 的箔片收小，B 的箔片由闭合变为张开。电子的定向移动很快结束。';
+  status.textContent = '电子' + electronDirection() + '。' + result;
 }
 
 connect.addEventListener('click', () => {
@@ -163,7 +191,7 @@ connect.addEventListener('click', () => {
     }
     if (approach === 1 && !connected) {
       connected = true;
-      status.textContent = '接通了。沿着金属棒看，电子正在从 N 移向 M，两边的箔片逐渐合拢。';
+      status.textContent = '接通了。沿着金属棒看，电子正在' + electronDirection() + '。';
     }
     paint(approach, transfer);
     frame = requestAnimationFrame(animate);
@@ -176,7 +204,10 @@ function resetPair() {
   frame = 0;
   connect.disabled = false;
   paint(0, 0);
-  status.textContent = '接通前，M 带正电、N 带负电。先看两台验电器的箔片张开了多少。';
+  status.textContent = setup.value === 'opposite'
+    ? 'A、B 带等量异种电荷，开始时两边的箔片都张开。'
+    : '开始时 A 的箔片张开，B 的箔片闭合。先预测接通后哪一边会张开、哪一边会收小。';
 }
 reset.addEventListener('click', resetPair);
+setup.addEventListener('change', resetPair);
 resetPair();
