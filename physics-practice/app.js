@@ -353,7 +353,7 @@ function explanationParagraphs(explanation) {
 }
 
 function explainQuestion(question) {
-  const walkthrough = circuitWalkthroughs[question.id];
+  const walkthrough = voltageQuestionReviews[question.id]?.walkthrough ?? circuitWalkthroughs[question.id];
   if (!walkthrough) return explanationParagraphs(question.explanation);
   const [clue, reasoning] = walkthrough;
   return `<p><b>题干线索</b>　${safe(clue)}</p>
@@ -369,7 +369,7 @@ function examSource(source, showLink) {
 }
 
 function optionReview(question, choices, answer) {
-  const notes = circuitOptionNotes[question.id] ?? question.optionNotes;
+  const notes = voltageQuestionReviews[question.id]?.options ?? circuitOptionNotes[question.id] ?? question.optionNotes;
   if (!notes || notes.length !== question.options.length || !notes.every(Boolean)) return '';
   const items = (choices ?? question.options.keys());
   const review = Array.from(items, (option, index) => {
