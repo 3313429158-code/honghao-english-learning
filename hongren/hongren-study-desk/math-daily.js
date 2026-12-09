@@ -11,8 +11,8 @@ const HongrenMathDaily = (() => {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
   const tasks = {
-    quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily'},
-    mental: {count: 10, title: '每日口算', url: 'mental-math/?v=math-fixes1'}
+    quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily&v=math-fixes2'},
+    mental: {count: 10, title: '每日口算', url: 'mental-math/?v=math-fixes2'}
   };
 
   function dayKey(date = new Date()) {
@@ -118,7 +118,9 @@ const HongrenMathDaily = (() => {
 
     const attempt = run.restart ?? 0;
     const extra = run.answers.slice(core).filter(answer => answer.correct).length;
-    const correct = run.answers.slice(0, core).filter(answer => answer.correct).length;
+    // Quantity answers are option indexes, with their score recorded on submission.
+    const correct = task === 'quantity' ? total - run.reviewCount :
+      run.answers.slice(0, core).filter(answer => answer.correct).length;
     await wallet.awardMath(task, day, correct, attempt, extra);
     return {attempt, claim: wallet.mathRewardRecord(wallet.get(), task, day)};
   }
