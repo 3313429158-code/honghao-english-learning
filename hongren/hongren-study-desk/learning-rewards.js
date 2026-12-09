@@ -119,6 +119,19 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
+  // Each scenario and direction is eligible once per Shanghai calendar day.
+  function awardSwapXQuestion(question, day = dayKey()) {
+    if (typeof question !== 'string' || !/^\d{1,2}:[01]$/.test(question) ||
+        Number(question.split(':')[0]) >= 24 || day !== dayKey()) return false;
+    return update((state) => {
+      const ledger = state.swapXScores ??= {};
+      const earned = ledger[day] ??= {};
+      if (Object.hasOwn(earned, question)) return false;
+      earned[question] = true;
+      state.points += 2;
+      return true;
+    });
+  }
   const pointsPerPaperQuestion = 5;
   function awardPaperQuestions(questionIds) {
     if (!questionIds.length) return Promise.resolve(0);
@@ -126,7 +139,8 @@ window.HongrenRewards = (() => {
       const earned = state.paperScores ??= {};
       let points = 0;
       for (const id of questionIds) {
-        if (Object.hasOwn(earned, id)) continue;
+        const originalId = id.replace(/^(percent-paper\.[AB]\.\d+\.\d+)\.\d+$/, '$1');
+        if (Object.hasOwn(earned, id) || Object.hasOwn(earned, originalId)) continue;
         earned[id] = true;
         points += pointsPerPaperQuestion;
       }
@@ -200,6 +214,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();

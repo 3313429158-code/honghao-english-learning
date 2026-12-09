@@ -99,6 +99,7 @@ function render() {
     '<section class="panel oral-lesson paper-body" aria-labelledby="class-title">' +
     '<header class="class-header"><h2 id="class-title" tabindex="-1">' + item.paper + ' 卷 · ' + item.part + ' · ' + item.label +
     '</h2><span>第 ' + (index+1) + ' / ' + list.length + ' 题</span></header>' +
+    '<p class="paper-count">答对一题得 5 积分，同一题只计一次。</p>' +
     '<div class="paper-question question-view"><p>' + math(prompt) + '</p>' +
     (item.figureFirst ? image + grid : grid + image) + (item.after ? '<p>' + math(item.after) + '</p>' : '') + diagrams(item) +
     '<div class="class-choices" role="group" aria-label="选一个答案">' +
@@ -106,7 +107,7 @@ function render() {
     '<div id="class-feedback" aria-live="polite">' + (result?.checked
       ? '<div class="result"' + (result.selection !== item.correct ? ' data-missed' : '') + '><strong>' +
         (result.selection === item.correct ? '选对了' : '正确选项是 ' + letters[item.correct]) +
-        '</strong><p>' + math(item.solution) + '</p></div>' : '') + '</div>' +
+        '</strong><p>' + math(item.solution) + '</p><p id="class-reward">' + esc(result.reward ?? '') + '</p></div>' : '') + '</div>' +
     '<div class="action-row class-actions">' + btn('上一题','move',-1,{disabled:index===0}) +
     (result?.checked ? btn('重选本题','retry') : btn('核对答案','check','',{primary:true,disabled:!result})) +
     btn('下一题','move',1,{primary:Boolean(result?.checked),disabled:index+1===list.length}) + '</div></div></section>';
@@ -121,6 +122,18 @@ function navigate(i, name = setId) {
   history.replaceState(null,'',url);
   render();
   screen.querySelector('#class-title').focus();
+}
+
+async function settleQuestionReward(item, result) {
+  try {
+    const points = await window.HongrenRewards.awardPaperQuestions([item.scoreId]);
+    result.reward = points ? '已获得 ' + points + ' 积分。' : '这道题已计过积分。';
+  } catch {
+    result.reward = '积分暂未保存，可以重选本题后再次核对。';
+  }
+  if (percentClassroom[setId][index].sourceId === item.sourceId && answers.get(item.sourceId) === result) {
+    screen.querySelector('#class-reward').textContent = result.reward;
+  }
 }
 
 screen.addEventListener('change', event => {
@@ -142,7 +155,13 @@ screen.addEventListener('click', event => {
   }
   const result = answers.get(item.sourceId);
   if (action === 'choose' && !result?.checked) answers.set(item.sourceId,{selection:Number(value)});
-  else if (action === 'check' && result) result.checked = true;
+  else if (action === 'check' && result && !result.checked) {
+    result.checked = true;
+    if (result.selection === item.correct) {
+      result.reward = '正在记积分…';
+      settleQuestionReward(item, result);
+    }
+  }
   else if (action === 'retry') answers.delete(item.sourceId);
   else return;
   render();

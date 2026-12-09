@@ -34,6 +34,8 @@ h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.17; letter-spacing: -.0
 h1 i, .value i { font-family: Georgia, serif; }
 h1 i { color: var(--violet); padding: 0 .13em; }
 .top p { margin: 0; color: var(--muted); font-size: 1rem; }
+.score { margin: 0 4px 12px; color: var(--violet); font-size: .94rem; font-weight: 700; }
+.next:disabled { opacity: .55; cursor: wait; }
 .progress { width: clamp(88px, 20vw, 152px); flex: 0 0 auto; padding-bottom: 3px; }
 .progress span { display: block; font-size: .9rem; color: var(--violet); font-weight: 700; margin-bottom: 7px; text-align: right; }
 progress { display: block; width: 100%; height: 9px; border: 0; appearance: none; }
@@ -163,6 +165,7 @@ h2 { margin: 0; font-size: clamp(1.35rem, 4.3vw, 2rem); line-height: 1.47; lette
     </div>
   </header>
 
+  <p class="score" id="score" aria-live="polite">本轮积分：0</p>
   <article class="game" id="game">
     <div class="scene" id="scene"></div>
     <div class="question">
@@ -186,11 +189,13 @@ h2 { margin: 0; font-size: clamp(1.35rem, 4.3vw, 2rem); line-height: 1.47; lette
   <article class="game finish" id="finish" hidden>
     <div class="finish-icon" aria-hidden="true">🏆</div>
     <h2 id="done" tabindex="-1"></h2>
+    <p id="summary"></p>
     <p>再玩一轮，会换几个场景和出题顺序。</p>
     <button class="restart" id="restart" type="button">再玩一轮</button>
   </article>
   <p class="desk-link"><a href="../#home">返回宏仁的工作台</a></p>
 </main>
+<script src="../learning-rewards.js?v=math-fixes1"></script>
 <script>
 const scenarios = [
   { scene: '篮球比赛', emoji: '🏀', icons: ['⛹️', '⛹️'], names: ['蓝队', '红队'], noun: '得分', unit: '分', greater: 1, kind: 'less', n: 5,
@@ -255,6 +260,13 @@ let questions = makeRound();
 let index = 0;
 let phase = 'who';
 let hadHint = false;
+let roundPoints = 0;
+let firstTryCorrect = 0;
+function renderScore() {
+  let total = '';
+  try { total = ' · 灵兽园积分：' + window.HongrenRewards.get().points; } catch (_) {}
+  id('score').textContent = '本轮积分：' + roundPoints + total + ' · 答对一题 +2';
+}
 
 function shuffled(items) {
   const result = [...items];
@@ -267,7 +279,7 @@ function shuffled(items) {
 
 function makeQuestion(scenario, known) {
   return {
-    ...scenario, known,
+    ...scenario, known, rewardId: scenarios.indexOf(scenario) + ':' + known,
     ratio: scenario.kind === 'times' || scenario.kind === 'fraction',
     choices: shuffled(operators)
   };
@@ -307,6 +319,7 @@ function renderQuestion(moveFocus = false) {
   const q = questions[index];
   phase = 'who';
   hadHint = false;
+  renderScore();
   id('counter').textContent = (index + 1) + ' / ' + questions.length + ' 题';
   id('progress').max = questions.length;
   id('progress').value = index;
@@ -370,7 +383,7 @@ function reasoning(q, giveAnswer) {
   return start + action + '相差的 ' + q.n + ' ' + q.unit + '。' + (giveAnswer ? '' : '照着图再选一次。');
 }
 
-function chooseFormula(operator, button) {
+async function chooseFormula(operator, button) {
   if (phase !== 'formula') return;
   const q = questions[index];
   if (operator !== formulaAnswer(q)) {
@@ -387,6 +400,17 @@ function chooseFormula(operator, button) {
   id('progress').value = index + 1;
   id('next').textContent = index + 1 === questions.length ? '完成' : '下一题';
   id('footer').hidden = false;
+  id('next').disabled = true;
+  if (!hadHint) firstTryCorrect += 1;
+  let rewardMessage;
+  try {
+    const awarded = await window.HongrenRewards.awardSwapXQuestion(q.rewardId);
+    if (awarded) { roundPoints += 2; rewardMessage = '+2 积分！'; }
+    else rewardMessage = '本题今天已获得积分。';
+  } catch (_) { rewardMessage = '积分暂未保存，请重新打开网页后再试。'; }
+  id('feedback').textContent = '答对了！' + rewardMessage + reasoning(q, true);
+  renderScore();
+  id('next').disabled = false;
   id('next').focus();
 }
 
@@ -434,6 +458,7 @@ id('next').addEventListener('click', () => {
     id('finish').hidden = false;
     id('counter').textContent = '已完成';
     id('done').textContent = '完成 ' + questions.length + ' 题！';
+    id('summary').textContent = '首次答对 ' + firstTryCorrect + ' / ' + questions.length + ' 题 · 本轮获得 ' + roundPoints + ' 积分';
     id('done').focus();
   } else {
     renderQuestion(true);
@@ -442,6 +467,8 @@ id('next').addEventListener('click', () => {
 id('restart').addEventListener('click', () => {
   questions = makeRound();
   index = 0;
+  roundPoints = 0;
+  firstTryCorrect = 0;
   id('finish').hidden = true;
   id('game').hidden = false;
   renderQuestion(true);

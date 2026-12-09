@@ -148,12 +148,16 @@ const percentClassroom = (() => {
   };
   const rotation = [1, 3, 0, 2, 0, 1, 3, 2];
   const papers = {A: [], B: []};
+  const scoreIds = new Map();
   for (const [paper, source] of Object.entries(percentPapers)) {
     source.sections.forEach((section, s) => {
       const extras = responseOptions[paper][s];
       if (extras.length !== section.questions.length) throw new Error('原卷题目数不匹配');
       section.questions.forEach((original, q) => {
         const specs = Array.isArray(extras[q]) ? extras[q] : [extras[q]];
+        const groupId = 'percent-paper.' + paper + '.' + s + '.' + q;
+        const ids = specs.map((_, index) => specs.length === 1 ? groupId : groupId + '.' + index);
+        scoreIds.set(groupId, ids);
         specs.forEach((extra, index) => {
           const item = {...original, ...extra};
           const sourceId = paper + '-' + s + '-' + q + '-' + index;
@@ -167,7 +171,7 @@ const percentClassroom = (() => {
           item.solution = extra.solution ?? original.solution;
           const number = original.n ? '第 ' + original.n + ' 题' : section.name + '题';
           const sub = specs.length > 1 ? ' · 第 ' + (index + 1) + ' 小问' : '';
-          papers[paper].push({...item, sourceId, paper, part:section.name, label:number+sub, correct});
+          papers[paper].push({...item, sourceId, scoreId:ids[index], paper, part:section.name, label:number+sub, correct});
         });
       });
     });
@@ -177,5 +181,5 @@ const percentClassroom = (() => {
     'A-0-0-1','A-0-3-0','A-0-5-0','A-0-6-0','A-0-9-0',
     'A-4-3-0','A-4-4-0','B-0-7-0','B-3-2-0','B-1-6-0'
   ].map(id => byId.get(id));
-  return {A:papers.A, B:papers.B, tonight};
+  return {A:papers.A, B:papers.B, tonight, scoreIds};
 })();

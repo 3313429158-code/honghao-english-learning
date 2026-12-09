@@ -172,6 +172,7 @@ const coreCoverage = {
   5: {kind:'小数减法', expression:subLeft + ' − ' + subRight, expected:difference}
 };
 const semesterBank = semesterMentalQuestions(dayNumber);
+const currentBank = currentSemesterMentalQuestions(dayNumber);
 const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
@@ -188,7 +189,8 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
-  if (run.bankVersion === daily.currentMentalBank) return semesterBank;
+  if (run.bankVersion === daily.currentMentalBank) return currentBank;
+  if (run.bankVersion === daily.previousMentalBank) return semesterBank.slice(0, daily.count('mental', run));
   if (run.bankVersion === daily.mentalBankVersion) {
     const core = bank.map((question, index) => {
       if (index >= run.coreCoverageFrom && coreCoverage[index]) return coreCoverage[index];
@@ -231,7 +233,7 @@ function read() {
   if (run.bankVersion === daily.mentalBankVersion && !run.unitConversions && !daily.isSubmitted('mental', run)) {
     return {...run, unitConversions:true, coreCoverageFrom:run.answers.length};
   }
-  if (run.cursor === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total - 1};
+  if (run.answers.length === total && !daily.isSubmitted('mental', run)) return {...run, cursor: total};
   return run;
 }
 
@@ -296,6 +298,14 @@ function render(focus = false) {
   }
   const active = retry?.run ?? first;
   const set = retry?.items ?? itemList(first);
+  if (!retry && !daily.isSubmitted('mental', first) && active.cursor === set.length) {
+    target.innerHTML = '<h2 id="practice-title" tabindex="-1">还有一步，提交口算</h2><p class="score">' +
+      set.length + ' 道题的答案都已记录。</p><p id="error" class="error" role="alert" hidden></p>' +
+      '<div class="action-row"><button class="button secondary" type="button" data-action="check-last">检查最后一题</button>' +
+      '<button class="button primary" type="button" data-action="submit-round">提交本轮</button></div>';
+    if (focus) target.querySelector('[data-action="submit-round"]').focus();
+    return;
+  }
   const question = active.completed || (!retry && daily.isSubmitted('mental', active)) ? null : set[active.cursor];
   target.innerHTML = question ? form(active, set, question) : summary();
   if (!question && !retry) daily.showReward(target, 'mental', day);
@@ -342,7 +352,7 @@ function summary() {
       (question.explanation ? ' ' + esc(question.explanation) : '') + ' 重练填写：' + esc(answer.text) + '。</li>';
   }).join('') + '</ul>' : '';
   return '<h2 id="practice-title" tabindex="-1">' + title + '</h2><p class="score">' + score + detail + '</p>' +
-    (done ? '' : '<p class="score" data-math-reward role="status"></p>') +
+    '<p class="score" data-math-reward role="status"></p>' +
     (daily.isStarted(first) ? '<p class="elapsed score">本轮用时 <strong>' + daily.elapsed(first) + '</strong></p>' : '') +
     '<div class="action-row">' +
     (day === daily.dayKey() && first.bankVersion === daily.mentalBankVersion && !first.unitConversions
@@ -376,6 +386,16 @@ function enterKey(form, key) {
   if (key === 'clear') field.value = '';
   else if (key === 'delete') field.setRangeText('', start === end ? Math.max(0, start - 1) : start, end, 'end');
   else if (field.value.length - (end - start) < field.maxLength) field.setRangeText(key, start, end, 'end');
+}
+
+function submitRound() {
+  first = daily.submit('mental', day, {...first, reviewCount: wrongItems().length});
+  render(true);
+  if (!daily.isSubmitted('mental', first)) {
+    const error = target.querySelector('#error');
+    error.textContent = '提交暂未完成，请再点一次「提交本轮」。';
+    error.hidden = false;
+  }
 }
 
 target.addEventListener('focusin', event => {
@@ -412,7 +432,12 @@ target.addEventListener('submit', event => {
   active.answers[active.cursor] = answer;
   if (active.cursor + 1 < set.length) active.cursor++;
   else if (retry) active.completed = true;
-  else first = daily.submit('mental', day, {...first, reviewCount: wrongItems().length});
+  else {
+    first.cursor = set.length;
+    save();
+    submitRound();
+    return;
+  }
   save();
   render(true);
 });
@@ -426,6 +451,11 @@ target.addEventListener('click', event => {
   }
   const action = button?.dataset.action;
   if (!action) return;
+  if (action === 'submit-round') {
+    submitRound();
+    return;
+  }
+  if (action === 'check-last') first.cursor = itemList(first).length - 1;
   if (action === 'start') {
     first = daily.begin('mental', day, first);
     daily.pinDay(day);
