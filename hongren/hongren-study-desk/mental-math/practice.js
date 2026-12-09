@@ -172,6 +172,7 @@ const coreCoverage = {
   5: {kind:'小数减法', expression:subLeft + ' − ' + subRight, expected:difference}
 };
 const semesterBank = semesterMentalQuestions(dayNumber);
+const expandedBank = expandedMentalQuestions(dayNumber);
 const legacyBank = legacyQuestionsFor(dayNumber);
 const kinds = Array.from({length: 6}, (_, i) => [i * 2, i * 2 + 1]);
 
@@ -188,7 +189,8 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
-  if (run.bankVersion === daily.currentMentalBank) return semesterBank;
+  if (run.bankVersion === daily.currentMentalBank) return expandedBank;
+  if (run.bankVersion === 'semester-mix-v1') return semesterBank;
   if (run.bankVersion === daily.mentalBankVersion) {
     const core = bank.map((question, index) => {
       if (index >= run.coreCoverageFrom && coreCoverage[index]) return coreCoverage[index];
