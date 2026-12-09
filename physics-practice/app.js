@@ -15,6 +15,7 @@ let storageAvailable = true;
 let filter = 'all';
 let draft = null;
 let hintOpen = false;
+let keywordSelection = null;
 
 function loadProgress() {
   try {
@@ -334,9 +335,78 @@ function optionReview(question, choices) {
   return `<details class="option-review"><summary>逐项对照</summary><ul>${notes}</ul></details>`;
 }
 
+function renderHighlights(text, ranges = []) {
+  let html = '';
+  let cursor = 0;
+  for (const [start, end] of ranges) {
+    html += safe(text.slice(cursor, start)) + `<mark>${safe(text.slice(start, end))}</mark>`;
+    cursor = end;
+  }
+  return html + safe(text.slice(cursor));
+}
+
+function readKeywordSelection() {
+  const selection = window.getSelection();
+  if (!selection?.rangeCount || selection.isCollapsed) return null;
+  const range = selection.getRangeAt(0);
+  const ancestor = range.commonAncestorContainer;
+  const element = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
+  const block = element?.closest('[data-mark-part]');
+  if (!block || !main.contains(block)) return null;
+
+  const prefix = document.createRange();
+  prefix.selectNodeContents(block);
+  prefix.setEnd(range.startContainer, range.startOffset);
+  const start = prefix.toString().length;
+  const text = range.toString();
+  return text.trim() ? { block, start, end: start + text.length } : null;
+}
+
+function updateKeywordMark(erase) {
+  const picked = readKeywordSelection() ?? keywordSelection;
+  const status = main.querySelector('#keyword-status');
+  if (!picked || !main.contains(picked.block)) {
+    status.textContent = '请先选中题干或题目条件里的文字。';
+    return;
+  }
+
+  const { block, start, end } = picked;
+  const session = progressState.session;
+  const questionId = session.order[session.index].id;
+  const annotations = session.annotations ??= {};
+  const parts = annotations[questionId] ??= {};
+  const part = block.dataset.markPart;
+  const ranges = parts[part] ?? [];
+  if (erase) {
+    parts[part] = ranges.flatMap(([left, right]) => {
+      if (right <= start || left >= end) return [[left, right]];
+      return [
+        ...(left < start ? [[left, start]] : []),
+        ...(right > end ? [[end, right]] : []),
+      ];
+    });
+  } else {
+    const sorted = [...ranges, [start, end]].sort(([left], [right]) => left - right);
+    parts[part] = [];
+    for (const range of sorted) {
+      const last = parts[part].at(-1);
+      if (last && range[0] <= last[1]) last[1] = Math.max(last[1], range[1]);
+      else parts[part].push([...range]);
+    }
+  }
+
+  window.getSelection()?.removeAllRanges();
+  keywordSelection = null;
+  block.innerHTML = renderHighlights(block.textContent, parts[part]);
+  status.textContent = erase ? '已擦除选中文字的标记。' : '已标记选中的文字。';
+  storeProgress();
+}
+
 function showQuiz(session) {
+  keywordSelection = null;
   const item = session.order[session.index];
   const question = lookup.get(item.id);
+  const annotations = session.annotations?.[item.id];
   const answer = session.answers[item.id];
   const marked = answer !== undefined;
   const result = sessionTotals(session);
@@ -374,8 +444,13 @@ function showQuiz(session) {
     <article class="question">
       <div class="level">${safe(question.level)} · ${marked ? safe(question.topic) : '单选题'}</div>
       ${examSource(question.source, marked)}
-      <h1>${safe(question.stem)}</h1>
-      ${question.conditions ? `<p class="question-conditions">${safe(question.conditions)}</p>` : ''}
+      <h1 data-mark-part="stem">${renderHighlights(question.stem, annotations?.stem)}</h1>
+      ${question.conditions ? `<p class="question-conditions" data-mark-part="conditions">${renderHighlights(question.conditions, annotations?.conditions)}</p>` : ''}
+      <div class="actions keyword-tools" role="group" aria-label="题目关键词标记">
+        <button class="button" data-action="highlight" aria-describedby="keyword-status">荧光笔</button>
+        <button class="button" data-action="erase-highlight" aria-describedby="keyword-status">擦除</button>
+        <span id="keyword-status" role="status">长按或拖选文字，再点荧光笔。</span>
+      </div>
       ${figure}
       <fieldset class="options"><legend class="sr-only">请选择一个答案</legend>${options}</fieldset>
       ${hint}
@@ -459,11 +534,27 @@ document.addEventListener('change', event => {
   if (event.target.matches('input[name="answer"]')) choose(event.target);
 });
 
+document.addEventListener('selectionchange', () => {
+  if (!window.getSelection()?.isCollapsed) keywordSelection = readKeywordSelection();
+});
+
+document.addEventListener('pointerdown', event => {
+  if (event.target.closest('.keyword-tools button')) {
+    if (readKeywordSelection() ?? keywordSelection) event.preventDefault();
+  } else {
+    keywordSelection = null;
+  }
+});
+
 document.addEventListener('click', event => {
   const control = event.target.closest('button[data-action]');
   if (!control || control.disabled) return;
   const { action, id, level, short } = control.dataset;
   const session = progressState.session;
+  if (action === 'highlight' || action === 'erase-highlight') {
+    updateKeywordMark(action === 'erase-highlight');
+    return;
+  }
   if (action === 'filter') {
     filter = id;
     render({ scroll: false, focus: false });
@@ -519,6 +610,7 @@ document.addEventListener('click', event => {
 });
 
 document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') keywordSelection = null;
   if (tab() !== 'practice' || guide.open || event.altKey || event.ctrlKey || event.metaKey) return;
   const keys = ['a', 'b', 'c', 'd'];
   const letter = keys.indexOf(event.key.toLowerCase());

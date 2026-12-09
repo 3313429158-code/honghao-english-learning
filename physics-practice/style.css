@@ -496,6 +496,17 @@ body {
 }
 
 .question h1, .mistake-stem { white-space: pre-line; }
+.question [data-mark-part] {
+  -webkit-user-select: text;
+  user-select: text;
+  white-space: pre-line;
+}
+.question [data-mark-part] mark { background: #fff099; color: inherit; }
+.keyword-tools { margin: 0 0 1rem; }
+.keyword-tools .button { font-size: .875rem; padding: .36rem .65rem; }
+.keyword-tools .button[data-action="highlight"] { background: #fff6ca; border-color: #dbc778; }
+.keyword-tools .button[data-action="highlight"]:hover { background: #fff099; }
+#keyword-status { font-size: .84rem; color: var(--muted); }
 .question-conditions { color: var(--muted); font-size: .91rem; }
 .question .question-conditions {
   border-left: 2px solid #b9d8ee;
