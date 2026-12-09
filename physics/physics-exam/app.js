@@ -9,7 +9,7 @@ import {balanceWorkflow,densityAlternatives,differentialPressure,buoyantPairs,ov
 import {contactFault,rheostatChoice,resistanceRange,circuitPlot,singleMeter,resistorRecords} from "./circuit-labs.js";
 import {variableModels} from "./variable-models.js?v=4";
 import {compareVariables} from "./variables.js?v=4";
-import {fitExperiment,fullscreenControl} from "./projection.js?v=8";
+import {fitExperiment,fullscreenControl} from "./projection.js?v=9";
 
 const units = {
   electric:["电学接线与排故","自己连导线、选量程、判滑片方向，再用两表读数找故障。",61,electric],
@@ -176,7 +176,8 @@ function guided(id, file){
   const frame=node("iframe","projection-frame");
   frame.title=experiments[id][0]+" · 课本实验";
   frame.setAttribute("scrolling","no");
-  frame.src="../"+file+(id===51?"?v=lab51-slider":"");
+  const demoRevision={49:"lab49-pair",51:"lab51-slider"}[id];
+  frame.src="../"+file+(demoRevision?"?v="+demoRevision:"");
   frame.addEventListener("load",()=>{
     const doc=frame.contentDocument;
     if(!doc)return;
