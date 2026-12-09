@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="用运动、购物、出行等生活场景，混合练习多几、少几、5 倍和五分之一。">
+<meta name="description" content="每轮 24 题，用生活场景混合练习多几、少几、5 倍和五分之一。">
 <title>把 x 换个位置</title>
 <style>
 :root {
@@ -186,7 +186,7 @@ h2 { margin: 0; font-size: clamp(1.35rem, 4.3vw, 2rem); line-height: 1.47; lette
   <article class="game finish" id="finish" hidden>
     <div class="finish-icon" aria-hidden="true">🏆</div>
     <h2 id="done" tabindex="-1"></h2>
-    <p>再玩一轮，换一批场景。</p>
+    <p>再玩一轮，会换几个场景和出题顺序。</p>
     <button class="restart" id="restart" type="button">再玩一轮</button>
   </article>
   <p class="desk-link"><a href="../#home">返回宏仁的工作台</a></p>
@@ -248,7 +248,9 @@ const scenarios = [
 const id = name => document.getElementById(name);
 const operators = ['+', '−', '×', '÷'];
 const kinds = ['less', 'more', 'times', 'fraction'];
-const remainingScenarios = new Map(kinds.map(kind => [kind, []]));
+const scenarioOrder = new Map(kinds.map(kind => [
+  kind, shuffled(scenarios.filter(scenario => scenario.kind === kind))
+]));
 let questions = makeRound();
 let index = 0;
 let phase = 'who';
@@ -272,20 +274,19 @@ function makeQuestion(scenario, known) {
 }
 
 function makeRound() {
-  const passes = [[], [], [], []];
+  const passes = [[], [], [], [], [], []];
   for (const kind of kinds) {
-    const remaining = remainingScenarios.get(kind);
-    if (!remaining.length) remaining.push(...shuffled(scenarios.filter(scenario => scenario.kind === kind)));
-    const [pair, first, second] = remaining.splice(0, 3);
+    const order = scenarioOrder.get(kind);
+    const omitted = order.shift();
+    order.push(omitted);
+    const [pair, ...singles] = shuffled(order.slice(0, -1));
     const known = Math.floor(Math.random() * 2);
-    const middle = shuffled([
-      makeQuestion(first, first.greater),
-      makeQuestion(second, 1 - second.greater)
-    ]);
+    const middle = shuffled(singles.map((scenario, i) =>
+      makeQuestion(scenario, i % 2 === 0 ? scenario.greater : 1 - scenario.greater)
+    ));
     passes[0].push(makeQuestion(pair, known));
-    passes[1].push(middle[0]);
-    passes[2].push(middle[1]);
-    passes[3].push(makeQuestion(pair, 1 - known));
+    middle.forEach((question, i) => passes[i + 1].push(question));
+    passes.at(-1).push(makeQuestion(pair, 1 - known));
   }
 
   const result = [];
