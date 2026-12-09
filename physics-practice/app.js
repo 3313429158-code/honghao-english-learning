@@ -353,11 +353,14 @@ function explanationParagraphs(explanation) {
 }
 
 function explainQuestion(question) {
-  const walkthrough = voltageQuestionReviews[question.id]?.walkthrough ?? circuitWalkthroughs[question.id];
+  const walkthrough = ohmQuestionReviews[question.id]?.walkthrough
+    ?? voltageQuestionReviews[question.id]?.walkthrough ?? circuitWalkthroughs[question.id];
   if (!walkthrough) return explanationParagraphs(question.explanation);
-  const [clue, reasoning] = walkthrough;
-  return `<p><b>题干线索</b>　${safe(clue)}</p>
-    <p><b>判断过程</b>　${safe(reasoning)}</p>`;
+  const [clue, ...steps] = walkthrough;
+  const introduction = `<p><b>题干线索</b>　${safe(clue)}</p>`;
+  if (steps.length === 1) return introduction + `<p><b>判断过程</b>　${safe(steps[0])}</p>`;
+  const items = steps.map(step => `<li>${safe(step)}</li>`).join('');
+  return introduction + `<p><b>解题步骤</b></p><ol class="solution-steps">${items}</ol>`;
 }
 
 function examSource(source, showLink) {
@@ -369,7 +372,8 @@ function examSource(source, showLink) {
 }
 
 function optionReview(question, choices, answer) {
-  const notes = voltageQuestionReviews[question.id]?.options ?? circuitOptionNotes[question.id] ?? question.optionNotes;
+  const notes = ohmQuestionReviews[question.id]?.options ?? voltageQuestionReviews[question.id]?.options
+    ?? circuitOptionNotes[question.id] ?? question.optionNotes;
   if (!notes || notes.length !== question.options.length || !notes.every(Boolean)) return '';
   const items = (choices ?? question.options.keys());
   const review = Array.from(items, (option, index) => {
