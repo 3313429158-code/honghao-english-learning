@@ -135,3 +135,32 @@ function semesterUnitQuestions(number, rand) {
     };
   });
 }
+
+
+function expandedMentalQuestions(number) {
+ const i=((number%60)+60)%60, j=i+1;
+ const q=(kind,expression,expected,extra={})=>({kind,expression,expected,...extra});
+ const a=11+i,b=10+i%9;
+ const d=[2,4,5,8,20,40][i%6], k=2+Math.floor(i/6), m=2+i%8;
+ const f=11+i, den=2+i%4;
+ const [p,r]=[[2,3],[3,4],[3,5],[4,5],[4,7],[5,8]][i%6], g=100*(2+Math.floor(i/6));
+ const unit=(x,from,to,rate,reverse,area=true)=>q(area?'面积单位换算':'单位换算',`${reverse?x*rate/100:x/100} ${reverse?to:from}`,reverse?x/100:x*rate/100,{unit:reverse?from:to,help:`1 ${from} = ${rate} ${to}。`});
+ const other=[['千米','米',1000],['千克','克',1000],['小时','分钟',60],['升','毫升',1000],['立方米','立方分米',1000],['米','厘米',100],['吨','千克',1000],['分钟','秒',60],['立方分米','立方厘米',1000],['立方厘米','毫升',1]][i%10];
+ return [
+ q('小数加法',`${a/10} + ${b/10}`,(a+b)/10),
+ q('小数减法',`${(100+i)/10} − ${m/10}`,(100+i-m)/10),
+ q('整十数乘小数',`${10*(2+i%10)} × ${(10+Math.floor(i/10))/10}`,(2+i%10)*(10+Math.floor(i/10))),
+ q('小数除法',`${d*k/10} ÷ ${d}`,k/10),
+ q('观察约分','',[1,den],{fraction:[f,f*den],help:'观察分母是分子的几倍，一次约到最简。',explanation:`分子、分母同时除以 ${f}。`}),
+ q('观察约分','',[p,r],{fraction:[p*(20+i),r*(20+i)],help:'找最大公因数，一次约到最简。',explanation:`分子、分母同时除以 ${20+i}。`}),
+ q('最大公因数',`${p*g} 和 ${r*g}`,g,{relation:' → ',help:'求最大公因数，先观察整百数的公因数。',explanation:`同时除以 ${g} 后得到互质的 ${p} 和 ${r}。`}),
+ q('小数乘法',`${(21+i)/100} × 100`,21+i),
+ q('小数除法',`${(21+i)*4/100} ÷ 0.4`,(21+i)/10),
+ q('小数简便计算',`0.25 × ${4*(j+60)}`,j+60),
+ unit(101+i,'平方米','平方分米',100,false),
+ unit(201+i,'平方分米','平方厘米',100,true),
+ i%2===0?unit(31+i,'平方米','平方厘米',10000,true):q('面积单位换算',`${1+Math.floor(i/10)} 平方米 ${i%10*5+5} 平方分米`,(100*(1+Math.floor(i/10))+i%10*5+5)/100,{unit:'平方米',help:'1 平方米 = 100 平方分米。'}),
+ unit(50+i,...(i%2===0?['公顷','平方米',10000]:['平方千米','公顷',100]),i%3===0),
+ unit(other[2]===60?100+25*Math.floor(i/10):100+10*Math.floor(i/10),...other,i%20>=10,false)
+ ];
+}
