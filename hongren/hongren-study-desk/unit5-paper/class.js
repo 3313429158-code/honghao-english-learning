@@ -688,6 +688,16 @@ function render() {
   } else drawPaper();
   app.removeAttribute('aria-busy');
 }
+function rewardPaperAnswers(sec, indices) {
+  if (!['A', 'B'].includes(sec.id[0])) return;
+  const keys = indices.flatMap(i => record(sec, i).result?.status === 'correct'
+    ? ['unit5-paper.' + sec.id + '.' + i] : []);
+  const notice = document.getElementById('paper-reward');
+  window.HongrenRewards.awardPaperQuestions(keys).then(points => {
+    notice.textContent = points ? '本次获得 ' + points + ' 积分。' : '本次没有新增积分。';
+  }).catch(() => { notice.textContent = '积分暂未保存，可重新提交。'; });
+}
+
 function submit(sec = section, indices = ids(), host = app) {
   const inline = host !== app;
   const missing = indices.filter(
@@ -711,6 +721,7 @@ function submit(sec = section, indices = ids(), host = app) {
     const v = String(r.draft).trim();
     assessed(sec, i, v, mark(sec.items[i], v));
   }
+  rewardPaperAnswers(sec, indices);
   if (changed && indices.length === sec.items.length) window.HongrenRewards.markTask('paper').catch(() => {});
   if (inline) {
     host.innerHTML = drawGrammarGroup(sec);
@@ -841,6 +852,7 @@ document.addEventListener('click', (e) => {
       r = record(section, i);
     if (!r.result) return;
     assessed(section, i, r.result.value, d.judge);
+    rewardPaperAnswers(section, [i]);
     render();
     document.querySelector('#item-' + i)?.scrollIntoView({ block: 'center' });
     return;
