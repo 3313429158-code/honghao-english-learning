@@ -6,6 +6,7 @@ const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
 const chapterPracticeSize = 10;
+const workedQuestionReviews = { ...voltageQuestionReviews, ...ohmQuestionReviews, ...powerQuestionReviews };
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
 const activeQuestionIds = new Set(questionBank.map(question => question.id));
@@ -353,8 +354,7 @@ function explanationParagraphs(explanation) {
 }
 
 function explainQuestion(question) {
-  const walkthrough = ohmQuestionReviews[question.id]?.walkthrough
-    ?? voltageQuestionReviews[question.id]?.walkthrough ?? circuitWalkthroughs[question.id];
+  const walkthrough = workedQuestionReviews[question.id]?.walkthrough ?? circuitWalkthroughs[question.id];
   if (!walkthrough) return explanationParagraphs(question.explanation);
   const [clue, ...steps] = walkthrough;
   const introduction = `<p><b>题干线索</b>　${safe(clue)}</p>`;
@@ -372,8 +372,7 @@ function examSource(source, showLink) {
 }
 
 function optionReview(question, choices, answer) {
-  const notes = ohmQuestionReviews[question.id]?.options ?? voltageQuestionReviews[question.id]?.options
-    ?? circuitOptionNotes[question.id] ?? question.optionNotes;
+  const notes = workedQuestionReviews[question.id]?.options ?? circuitOptionNotes[question.id] ?? question.optionNotes;
   if (!notes || notes.length !== question.options.length || !notes.every(Boolean)) return '';
   const items = (choices ?? question.options.keys());
   const review = Array.from(items, (option, index) => {
