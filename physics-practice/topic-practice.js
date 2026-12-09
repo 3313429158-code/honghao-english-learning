@@ -1,17 +1,5 @@
 'use strict';
 
-const inverseWording = [
-  label => `下列哪一个情境符合「${label}」？`,
-  label => `要找一个「${label}」的例子，应该选择哪项？`,
-  label => `逐项判断，哪一项可以归入「${label}」？`,
-];
-
-const sameWording = [
-  '与下列情境归为同一类的是哪项？',
-  '比较判断依据，与下列情境相同的是哪项？',
-  '哪项与下面情境对应同一个判断结果？',
-];
-
 function appendTopicQuestions(chapterList, text) {
   let chapter;
   let group;
@@ -31,42 +19,98 @@ function appendTopicQuestions(chapterList, text) {
   }
 }
 
-function createTopicQuestions(chapter, { topic, hint, categories }) {
-  const numeric = /^[\d]/.test(categories[0].label);
-  const labels = categories.map(category => category.label);
-  for (const [groupIndex, category] of categories.entries()) {
-    const distractorCategories = categories.filter(other => other !== category);
-    const labelDistractors = labels.filter(label => label !== category.label);
+function inversePrompt(quantity, label, index) {
+  if (quantity) {
+    return [
+      `计算${quantity}，下列哪一项的结果是 ${label}？`,
+      `分别求出${quantity}。哪一项正好得到 ${label}？`,
+      `按各项所给的条件求${quantity}，哪一项能得到 ${label}？`,
+    ][index];
+  }
+  return [
+    `下列哪一项直接体现「${label}」？`,
+    `要找与「${label}」相符的例子，应该选哪一项？`,
+    `按题中所述的条件，哪项可以判断为「${label}」？`,
+  ][index];
+}
 
-    function add(level, prompt, correct, distractors, explanation) {
+function createTopicQuestions(chapter, { topic, hint, categories }) {
+  const calculation = calculationNotes.get(topic);
+  const quantity = calculation?.quantity;
+  const directPrompt = quantity ? `${quantity}是多少？` : topicGuidance[topic];
+  const labelOptions = categories.map(category => category.label);
+  const noteFor = (categoryIndex, caseIndex) =>
+    calculation?.rows[categoryIndex][caseIndex] ??
+    topicCaseNotes[topic]?.[categoryIndex][caseIndex] ??
+    categories[categoryIndex].reason;
+
+  for (const [groupIndex, category] of categories.entries()) {
+    const otherGroups = categories.map((_, index) => index).filter(index => index !== groupIndex);
+    const distractorLabels = labelOptions.filter(label => label !== category.label);
+    const labelNotes = calculation ? undefined : [category.reason, ...otherGroups.map(i => categories[i].reason)];
+
+    function add(level, stem, options, explanation, optionNotes) {
       chapter.questions.push({
         id: `${chapter.id}-${chapter.questions.length + 1}`,
         chapter: chapter.id,
-        topic,
+        topic: topicReviewName[topic] ?? topic,
         level,
-        stem: `【${topic}】${prompt}`,
-        options: [correct, ...distractors],
+        stem,
+        conditions: calculation?.conditions,
+        options,
         hint,
         explanation,
+        optionNotes,
       });
     }
 
     category.cases.forEach((example, index) => {
-      const comparableCases = distractorCategories.map((other, otherIndex) =>
-        other.cases[(index + groupIndex + otherIndex) % other.cases.length],
+      const alternatives = otherGroups.map((other, order) => ({
+        group: other,
+        index: (index + groupIndex + order) % categories[other].cases.length,
+      }));
+      const choices = alternatives.map(other => categories[other.group].cases[other.index]);
+      const wrongNotes = alternatives.map(other => {
+        const note = noteFor(other.group, other.index);
+        return calculation ? note : `对应「${categories[other.group].label}」。${note}`;
+      });
+      const explanation = noteFor(groupIndex, index);
+      add(
+        '基础',
+        `${example}\n${directPrompt}`,
+        [category.label, ...distractorLabels],
+        explanation,
+        labelNotes,
       );
-      const explanation = `${category.reason} 本题对应「${category.label}」。`;
-      const resultQuestion = numeric ? '按题中条件计算，答案是多少？' : '按题干所问，下列哪一项最贴切？';
-      add('基础', `${example} ${resultQuestion}`, category.label, labelDistractors, explanation);
-      add('提升', inverseWording[index](category.label), example, comparableCases, explanation);
-      const relatedExample = category.cases[(index + 1) % category.cases.length];
       add(
         '提升',
-        `${sameWording[index]} ${example}`,
-        relatedExample,
-        comparableCases,
-        `两种情境都对应「${category.label}」。${category.reason}`,
+        inversePrompt(quantity, category.label, index),
+        [example, ...choices],
+        explanation,
+        [explanation, ...wrongNotes],
+      );
+
+      const related = (index + 1) % category.cases.length;
+      const relatedNote = noteFor(groupIndex, related);
+      const compare = quantity
+        ? `比较「${quantity}」，哪个选项与下列情境的计算结果相同？`
+        : `按「${topicReviewName[topic] ?? topic}」的判断标准，哪一项和下面情境属于同一类？`;
+      const comparison = calculation
+        ? `先算题干：${explanation}\n再算正确选项：${relatedNote}`
+        : explanation === relatedNote
+          ? `题干和正确选项都体现「${category.label}」。${explanation}`
+          : `题干：${explanation}\n正确选项：${relatedNote}`;
+      add(
+        '提升',
+        `${compare}\n${example}`,
+        [category.cases[related], ...choices],
+        comparison,
+        [relatedNote, ...wrongNotes],
       );
     });
   }
 }
+
+const topicReviewName = {
+  '等密度下比较质量或体积': '质量、体积与密度的变化',
+};
