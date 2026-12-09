@@ -1,0 +1,58 @@
+.electroscope-modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 12px;
+}
+.electroscope-modes button {
+  min-height: 42px;
+  padding: 8px 13px;
+  border: 1px solid #a8bdca;
+  background: #fff;
+  color: #192f43;
+}
+.electroscope-modes button[aria-pressed="true"] {
+  border-color: #153a58;
+  background: #153a58;
+  color: #fff;
+}
+main[data-electroscope-view="pair"] > :is(#single-intro, #single-stage, #log, #review, .observation-book) {
+  display: none;
+}
+.electroscope-pair { margin: 0 0 12px; }
+.electroscope-pair .tools { min-height: 0; }
+.electroscope-pair button { min-height: 42px; }
+.electroscope-pair button[data-pair-reset] {
+  background: #e3edf4;
+  color: #162f45;
+}
+.electroscope-pair svg { touch-action: auto; }
+.electroscope-readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 0 clamp(8px, 4vw, 36px) 12px;
+}
+.electroscope-reading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+  padding: 9px 11px;
+  border: 1px solid #98bfd75c;
+  border-radius: 9px;
+  background: #10253a;
+}
+.electroscope-reading span { font-size: .9rem; color: #e1edf5; }
+.electroscope-reading output { color: #ffde9a; font-size: clamp(1.25rem, 3vw, 1.7rem); font-weight: 700; }
+.electroscope-reading small { grid-column: 1 / -1; color: #bcd1df; }
+.electroscope-pair footer { display: block; }
+.electroscope-pair footer p { margin: 0; }
+.electroscope-pair footer small { display: block; margin-top: 4px; color: #bcd1df; }
+.electroscope-pair [data-pair-status] { min-height: 1.6em; color: #eff8ff; }
+@media (min-width: 900px) {
+  .projection-document .electroscope-pair svg {
+    max-height: max(230px, calc(var(--projection-room, 600px) - 226px));
+  }
+}

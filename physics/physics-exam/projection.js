@@ -53,7 +53,7 @@ export function fitExperiment(frame,doc,id){
     });
     if (doc.querySelector("main svg[viewBox],section svg[viewBox]")) {
       load("./solid-lab.js?v=4").then(ok=>ok&&load("./apparatus-depth.js?v=1")).then(ok=>{
-        if(ok&&frame.contentDocument===doc)doc.defaultView.PhysicsDepth?.render(id);
+        if(ok&&frame.contentDocument===doc)doc.defaultView.PhysicsDepth?.render(id,id===49?stage:undefined);
       });
     }
   }
