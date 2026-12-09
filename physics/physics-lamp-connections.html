@@ -193,12 +193,13 @@ function render(){board.replaceChildren();lightGradients();let h=Math.max(boardH
  // Equal resistances make the relative lamp power proportional to I².
  const ratedCurrent=3/lampResistance;
  const glow=Math.min(1,(Math.abs(I)/ratedCurrent)**2)**1.35;
- const light=(kind,x,y,rx,ry,opacity)=>svg('ellipse',{cx:x,cy:y,rx,ry,fill:'url(#'+kind+')',opacity,'pointer-events':'none'},body);
+ // Keep emitted light in the SVG overlay when projection renders solid objects.
+ const light=(kind,x,y,rx,ry,opacity)=>svg('ellipse',{cx:x,cy:y,rx,ry,fill:'url(#'+kind+')',opacity,'pointer-events':'none','data-solid-exclude':'true'},body);
  svg('image',{href:assets.lamp11,x:-52,y:-45,width:104,height:76,opacity:.05+.95*glow,'pointer-events':'none'},body);
  light('benchLight',0,7,26+34*glow,9+16*glow,.72*glow);
  light('bulbHalo',0,-23,16+43*glow,16+43*glow,.96*glow);
  light('bulbCore',0,-23,4+14*glow,4+14*glow,.06+.94*glow);
- svg('path',{d:'M-7 -22 l2 -2 2 2 2 -2 2 2 2 -2 2 1',fill:'none',stroke:glow>.65?'#ffffe8':glow>.4?'#ffe88a':'#d88932','stroke-width':1.3+2.5*glow,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none'},body)
+ svg('path',{d:'M-7 -22 l2 -2 2 2 2 -2 2 2 2 -2 2 1',fill:'none',stroke:glow>.65?'#ffffe8':glow>.4?'#ffe88a':'#d88932','stroke-width':1.3+2.5*glow,'stroke-linecap':'round','stroke-linejoin':'round','pointer-events':'none','data-solid-exclude':'true'},body)
 }
  let caption=p.type==='meter'?I.toFixed(2).replace('-0.00','0.00')+' A':p.type==='switch'?(p.on?'闭合':'断开'):p.type==='lamp'&&!p.on?'已取下':'';
  if(isMeter(p)){
