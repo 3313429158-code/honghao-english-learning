@@ -516,7 +516,8 @@ function renderHome() {
     : lessonLink(lessons.detective, 'button primary', icon('play') + '练习百分数');
   return dailyMathPanel() + '<section class="hero"><div class="hero-copy"><p class="hero-meta">' + icon('calendar') + dayText(dayKey()) + '</p>'
     + '<h2>宏仁，今天复习什么？</h2><p>' + summary + '</p>'
-    + '<div class="action-row hero-actions">' + start + '<a class="button secondary" href="spirit-garden/">打卡与灵兽园</a>' + '</div>'
+    + '<div class="action-row hero-actions">' + start + '<a class="button secondary" href="spirit-garden/">打卡与灵兽园</a>'
+    + '<a class="button secondary" href="swap-x/">把 x 换个位置</a></div>'
     + '</div><div class="sketch" aria-hidden="true"><div class="sketch-back"></div><div class="sketch-paper"><span>A</span><span>B</span><span>C</span><span>D</span><span>E</span></div><div class="sketch-pencil"></div></div></section>'
     + '<section class="panel">' + heading('学科入口', 'book') + courseEntries() + '</section>'
     + textbookPanel()

@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="用运动、购物、出行等生活场景，混合练习多几、少几、5 倍和五分之一。">
+<title>把 x 换个位置</title>
+<style>
+:root {
+  color-scheme: light;
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  color: #222245;
+  background: #eeecfa;
+  --ink: #222245;
+  --violet: #5034ac;
+  --muted: #575573;
+  --line: #e2def4;
+  --blue: #254ba3;
+  --rose: #953557;
+  --mint: #13634d;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: radial-gradient(ellipse at 85% 0%, #dfd9fa 0%, transparent 43%) #eeecfa;
+}
+button { font: inherit; color: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid #7051d0; outline-offset: 4px; }
+main { max-width: 850px; margin: auto; padding: 35px 22px 35px; }
+.top { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin: 0 4px 22px; }
+h1 { font-size: clamp(2rem, 6vw, 3.2rem); line-height: 1.17; letter-spacing: -.055em; margin: 0 0 9px; }
+h1 i, .value i { font-family: Georgia, serif; }
+h1 i { color: var(--violet); padding: 0 .13em; }
+.top p { margin: 0; color: var(--muted); font-size: 1rem; }
+.progress { width: clamp(88px, 20vw, 152px); flex: 0 0 auto; padding-bottom: 3px; }
+.progress span { display: block; font-size: .9rem; color: var(--violet); font-weight: 700; margin-bottom: 7px; text-align: right; }
+progress { display: block; width: 100%; height: 9px; border: 0; appearance: none; }
+progress::-webkit-progress-bar { background: #d8d0f3; border-radius: 10px; }
+progress::-webkit-progress-value { background: #6746c4; border-radius: 10px; }
+progress::-moz-progress-bar { background: #6746c4; border-radius: 10px; }
+.game {
+  padding: clamp(17px, 4vw, 32px);
+  border: 1px solid #ddd6f4;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 13px 36px #30226613;
+}
+.scene {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px;
+  border-radius: 9px; color: #4e338f; background: #f0eafa;
+  font-weight: 700; font-size: .9rem;
+}
+.question { margin: 11px 0 17px; }
+h2 { margin: 0; font-size: clamp(1.35rem, 4.3vw, 2rem); line-height: 1.47; letter-spacing: -.02em; }
+.question p { font-size: 1rem; line-height: 1.5; margin: 5px 0 0; color: var(--muted); }
+.question em { font-family: Georgia, serif; font-size: 1.25em; font-weight: 700; color: var(--violet); }
+.step { display: flex; align-items: center; gap: 9px; font-size: 1.08rem; margin: 0 0 10px; line-height: 1.45; }
+.step span {
+  display: grid; place-items: center; flex: 0 0 25px; height: 25px; border-radius: 8px;
+  font: 700 .86rem system-ui, sans-serif; color: var(--violet); background: #f0eafa;
+}
+.players { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.player {
+  text-align: left; min-height: 95px; display: flex; align-items: center; gap: 12px;
+  padding: 13px 15px; border: 2px solid #dbe5ff; border-radius: 17px; position: relative;
+  color: var(--blue); background: #f0f5ff; transition: border-color .15s, transform .15s;
+}
+.player:nth-child(2) { border-color: #f5dce7; color: var(--rose); background: #fff1f6; }
+.player:not(:disabled):hover { transform: translateY(-2px); border-color: currentColor; }
+.player:disabled { opacity: 1; cursor: default; }
+.player.selected { border-color: currentColor; }
+.avatar {
+  flex: 0 0 48px; height: 48px; border-radius: 13px; display: grid; place-items: center;
+  background: #dce8ff; font-size: 1.55rem; line-height: 1;
+}
+.player:nth-child(2) .avatar { background: #fbdae8; }
+.player-text { min-width: 0; }
+.player strong { display: block; font-size: 1.05rem; }
+.value { display: block; margin-top: 4px; font-size: .94rem; }
+.value i { font-size: 1.25rem; font-weight: 700; }
+.selected .value::after { content: " · 较多"; font-weight: 700; }
+.answer { margin-top: 16px; }
+.options { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+.formula {
+  min-height: 52px; border: 2px solid #e8e3f7; border-radius: 12px; background: #f8f6ff;
+  font: 700 1.32rem Georgia, "Times New Roman", serif; white-space: nowrap;
+}
+.formula:not(:disabled):hover { border-color: #8269d3; background: #f0eafd; }
+.formula i { color: var(--violet); }
+.formula:disabled { cursor: default; }
+.formula.wrong { border-color: #da8d77; background: #fff1ed; }
+.formula.right { background: #e0f5e9; border-color: #6eb49a; color: #14523e; }
+.response { margin-top: 14px; }
+.feedback {
+  color: #74361b; background: #fff2e8; border-radius: 12px; padding: 10px 13px;
+  font-size: .97rem; line-height: 1.55; margin: 0;
+}
+.feedback.correct { color: var(--mint); background: #e5f7ed; }
+.diagram {
+  margin: 9px 0 0; padding: 11px 13px; background: #f8f6fe;
+  border: 1px solid var(--line); border-radius: 12px;
+}
+.bar-row {
+  display: grid; grid-template-columns: minmax(90px, 122px) minmax(0, 1fr);
+  align-items: center; gap: 8px; margin: 6px 0; font-size: .89rem;
+}
+.bar-name { font-weight: 700; }
+.bar { display: grid; width: 100%; gap: 3px; min-width: 0; align-items: center; }
+.bar-cell {
+  display: grid; place-items: center; height: 25px; border: 1px solid #9bb5ed;
+  border-radius: 5px; background: #dce8ff; color: #203f85;
+  font: 700 .9rem Georgia, serif; white-space: nowrap;
+}
+.bar-row.rose .bar-cell { background: #f7dae7; border-color: #dea2b8; color: #842e4b; }
+.bar-row .bar-cell.extra {
+  background: #ffe4b5; border-color: #ddad64; color: #694015;
+  font: 700 .83rem system-ui, sans-serif;
+}
+.next, .restart {
+  min-height: 46px; padding: 0 24px; border: 0; border-radius: 12px;
+  background: #5335b3; color: white; font-size: 1rem; font-weight: 700;
+}
+.next:hover, .restart:hover { background: #41258e; }
+.footer { display: flex; justify-content: flex-end; margin-top: 13px; }
+.desk-link { margin: 17px 4px 0; color: var(--violet); text-underline-offset: 3px; }
+.desk-link a { color: inherit; }
+.finish { text-align: center; padding: 30px 3px; }
+.finish-icon { font-size: 3rem; margin-bottom: 10px; }
+.finish p { margin: 9px 0 21px; color: var(--muted); line-height: 1.6; }
+@media (max-width: 540px) {
+  main { padding: 21px 12px 24px; }
+  .top { gap: 8px; margin-bottom: 15px; }
+  .top p { font-size: .88rem; }
+  .game { border-radius: 19px; }
+  .players { gap: 8px; }
+  .player { padding: 9px; min-height: 77px; gap: 7px; }
+  .avatar { flex-basis: 32px; height: 36px; font-size: 1.19rem; border-radius: 9px; }
+  .player strong { font-size: .93rem; }
+  .value { font-size: .82rem; }
+  .selected .value::after { content: ""; }
+  .options { grid-template-columns: repeat(2, 1fr); gap: 7px; }
+  .formula { min-height: 44px; }
+  .bar-row { grid-template-columns: minmax(74px, 28%) minmax(0, 1fr); }
+  .bar-cell { font-size: .75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <div>
+      <h1>把 <i>x</i> 换个位置</h1>
+      <p>先判断谁多，再选算式。</p>
+    </div>
+    <div class="progress">
+      <span id="counter"></span>
+      <progress id="progress" aria-label="题目进度"></progress>
+    </div>
+  </header>
+
+  <article class="game" id="game">
+    <div class="scene" id="scene"></div>
+    <div class="question">
+      <h2 id="relation" tabindex="-1"></h2>
+      <p id="given"></p>
+    </div>
+    <h3 class="step"><span aria-hidden="true">1</span><b id="who"></b></h3>
+    <div class="players" id="players"></div>
+    <section class="answer" id="answer" hidden>
+      <h3 class="step" id="pick-formula" tabindex="-1"><span aria-hidden="true">2</span><b id="target"></b></h3>
+      <div class="options" id="options"></div>
+    </section>
+    <div class="response" id="response" hidden>
+      <p class="feedback" id="feedback" role="status"></p>
+      <div class="diagram" id="diagram" role="img" hidden></div>
+    </div>
+    <div class="footer" id="footer" hidden>
+      <button class="next" id="next" type="button">下一题</button>
+    </div>
+  </article>
+  <article class="game finish" id="finish" hidden>
+    <div class="finish-icon" aria-hidden="true">🏆</div>
+    <h2 id="done" tabindex="-1"></h2>
+    <p>再玩一轮，换一批场景。</p>
+    <button class="restart" id="restart" type="button">再玩一轮</button>
+  </article>
+  <p class="desk-link"><a href="../#home">返回宏仁的工作台</a></p>
+</main>
+<script>
+const scenarios = [
+  { scene: '篮球比赛', emoji: '🏀', icons: ['⛹️', '⛹️'], names: ['蓝队', '红队'], noun: '得分', unit: '分', greater: 1, kind: 'less', n: 5,
+    statement: '半场结束，蓝队比红队少得 5 分。' },
+  { scene: '零花钱', emoji: '👛', icons: ['🐰', '🐱'], names: ['小雨', '小齐'], noun: '零钱', unit: '元', greater: 0, kind: 'less', n: 7,
+    statement: '小齐的钱包里比小雨少 7 元。' },
+  { scene: '手工彩带', emoji: '🎀', icons: ['🔵', '🟡'], names: ['蓝彩带', '黄彩带'], noun: '长度', unit: '厘米', greater: 1, kind: 'less', n: 12,
+    statement: '做手工时，两条彩带一比，蓝彩带比黄彩带短 12 厘米。' },
+  { scene: '快递站', emoji: '📦', icons: ['📦', '📦'], names: ['甲站', '乙站'], noun: '包裹数', unit: '件', greater: 0, kind: 'less', n: 9,
+    statement: '今天乙站比甲站少收了 9 件包裹。' },
+  { scene: '步行上学', emoji: '🚶', icons: ['🍃', '🌼'], names: ['东门路线', '西门路线'], noun: '用时', unit: '分钟', greater: 1, kind: 'less', n: 4,
+    statement: '走东门路线和走西门路线相比，东门路线少用 4 分钟。' },
+  { scene: '装旅行行李', emoji: '🧳', icons: ['🎒', '🧳'], names: ['背包', '行李箱'], noun: '重量', unit: '千克', greater: 1, kind: 'less', n: 3,
+    statement: '出门前称一称，背包比行李箱轻 3 千克。' },
+
+  { scene: '饮品店销量', emoji: '🥤', icons: ['🧋', '🍋'], names: ['奶茶', '柠檬茶'], noun: '销量', unit: '杯', greater: 0, kind: 'more', n: 8,
+    statement: '今天店里卖出的奶茶比柠檬茶多 8 杯。' },
+  { scene: '公交等车', emoji: '🚌', icons: ['🚏', '🚏'], names: ['东站', '西站'], noun: '候车人数', unit: '人', greater: 1, kind: 'more', n: 6,
+    statement: '西站排队等车的人比东站多 6 人。' },
+  { scene: '校园植物角', emoji: '🪴', icons: ['🌱', '🌿'], names: ['薄荷', '罗勒'], noun: '高度', unit: '厘米', greater: 0, kind: 'more', n: 5,
+    statement: '同学们测量植物的高度，发现薄荷比罗勒高 5 厘米。' },
+  { scene: '周末阅读', emoji: '📖', icons: ['🐻', '🐰'], names: ['小乐', '小岚'], noun: '阅读页数', unit: '页', greater: 1, kind: 'more', n: 14,
+    statement: '两人读同一本书，小岚周六比小乐多读了 14 页。' },
+  { scene: '商店比价', emoji: '🏷️', icons: ['✏️', '🖊️'], names: ['自动铅笔', '记号笔'], noun: '单价', unit: '元', greater: 1, kind: 'more', n: 3,
+    statement: '一支记号笔的价格比一支自动铅笔高 3 元。' },
+  { scene: '骑行路线', emoji: '🚲', icons: ['🌉', '🌳'], names: ['沿河路线', '公园路线'], noun: '路程', unit: '千米', greater: 0, kind: 'more', n: 2,
+    statement: '骑车走沿河路线，比走公园路线要多骑 2 千米。' },
+
+  { scene: '游戏金币', emoji: '🪙', icons: ['🐰', '🦊'], names: ['小兔', '小狐'], noun: '金币数', unit: '枚', greater: 0, kind: 'times', n: 5,
+    statement: '结算时，小兔获得的金币数是小狐的 5 倍。' },
+  { scene: '周末烘焙', emoji: '🍪', icons: ['🍪', '🥨'], names: ['圆饼干', '蝴蝶饼干'], noun: '烤出的数量', unit: '块', greater: 1, kind: 'times', n: 5,
+    statement: '这一炉烤出的蝴蝶饼干，数量正好是圆饼干的 5 倍。' },
+  { scene: '班级捐物', emoji: '🎁', icons: ['🖍️', '✏️'], names: ['彩笔', '铅笔'], noun: '捐出数量', unit: '支', greater: 1, kind: 'times', n: 5,
+    statement: '捐物登记表上，铅笔的支数是彩笔支数的 5 倍。' },
+  { scene: '旅行拍照', emoji: '📷', icons: ['🌉', '🏛️'], names: ['河边', '博物馆'], noun: '拍照张数', unit: '张', greater: 0, kind: 'times', n: 5,
+    statement: '小宇在河边拍的照片张数，是他在博物馆拍的 5 倍。' },
+  { scene: '文具组合装', emoji: '📎', icons: ['🗃️', '📦'], names: ['试用装', '组合装'], noun: '回形针数量', unit: '个', greater: 1, kind: 'times', n: 5,
+    statement: '一个组合装里回形针的个数，是一个试用装里的 5 倍。' },
+  { scene: '社区回收', emoji: '♻️', icons: ['🥫', '🧴'], names: ['易拉罐', '塑料瓶'], noun: '回收数量', unit: '个', greater: 0, kind: 'times', n: 5,
+    statement: '整理回收记录发现，易拉罐的个数是塑料瓶个数的 5 倍。' },
+
+  { scene: '机器人存电', emoji: '⚡', icons: ['🤖', '🤖'], names: ['小蓝', '小橙'], noun: '电量', unit: '格', greater: 1, kind: 'fraction', n: 5,
+    statement: '出发前查看电量，小蓝剩下的电量是小橙的五分之一。' },
+  { scene: '果园采摘', emoji: '🍎', icons: ['🧺', '🧺'], names: ['甲组', '乙组'], noun: '采摘量', unit: '千克', greater: 0, kind: 'fraction', n: 5,
+    statement: '今天乙组摘的苹果重量，是甲组所摘苹果重量的五分之一。' },
+  { scene: '运动补水', emoji: '💧', icons: ['🥛', '🫗'], names: ['小杯', '大壶'], noun: '水量', unit: '毫升', greater: 1, kind: 'fraction', n: 5,
+    statement: '小杯里的水量相当于大壶里水量的五分之一。' },
+  { scene: '电影票销售', emoji: '🎟️', icons: ['🌤️', '🌙'], names: ['上午场', '晚场'], noun: '售票数', unit: '张', greater: 1, kind: 'fraction', n: 5,
+    statement: '同一部电影，上午场售出的票数是晚场的五分之一。' },
+  { scene: '操场晨跑', emoji: '🏃', icons: ['🦊', '🐱'], names: ['小程', '小悠'], noun: '跑步圈数', unit: '圈', greater: 0, kind: 'fraction', n: 5,
+    statement: '绕同一个操场跑步，小悠跑的圈数是小程的五分之一。' },
+  { scene: '班会分贴纸', emoji: '⭐', icons: ['🟣', '🔵'], names: ['一组', '二组'], noun: '贴纸数', unit: '张', greater: 0, kind: 'fraction', n: 5,
+    statement: '班会上发完贴纸，二组领到的张数是一组的五分之一。' }
+];
+const id = name => document.getElementById(name);
+const operators = ['+', '−', '×', '÷'];
+const kinds = ['less', 'more', 'times', 'fraction'];
+const remainingScenarios = new Map(kinds.map(kind => [kind, []]));
+let questions = makeRound();
+let index = 0;
+let phase = 'who';
+let hadHint = false;
+
+function shuffled(items) {
+  const result = [...items];
+  for (let last = result.length - 1; last > 0; last -= 1) {
+    const other = Math.floor(Math.random() * (last + 1));
+    [result[last], result[other]] = [result[other], result[last]];
+  }
+  return result;
+}
+
+function makeQuestion(scenario, known) {
+  return {
+    ...scenario, known,
+    ratio: scenario.kind === 'times' || scenario.kind === 'fraction',
+    choices: shuffled(operators)
+  };
+}
+
+function makeRound() {
+  const passes = [[], [], [], []];
+  for (const kind of kinds) {
+    const remaining = remainingScenarios.get(kind);
+    if (!remaining.length) remaining.push(...shuffled(scenarios.filter(scenario => scenario.kind === kind)));
+    const [pair, first, second] = remaining.splice(0, 3);
+    const known = Math.floor(Math.random() * 2);
+    const middle = shuffled([
+      makeQuestion(first, first.greater),
+      makeQuestion(second, 1 - second.greater)
+    ]);
+    passes[0].push(makeQuestion(pair, known));
+    passes[1].push(middle[0]);
+    passes[2].push(middle[1]);
+    passes[3].push(makeQuestion(pair, 1 - known));
+  }
+
+  const result = [];
+  for (const pass of passes) {
+    const mixed = shuffled(pass);
+    if (result.at(-1)?.kind === mixed[0].kind) [mixed[0], mixed[1]] = [mixed[1], mixed[0]];
+    result.push(...mixed);
+  }
+  return result;
+}
+
+function formulaAnswer(q) {
+  if (q.ratio) return q.known === q.greater ? '÷' : '×';
+  return q.known === q.greater ? '−' : '+';
+}
+
+function renderQuestion(moveFocus = false) {
+  const q = questions[index];
+  phase = 'who';
+  hadHint = false;
+  id('counter').textContent = (index + 1) + ' / ' + questions.length + ' 题';
+  id('progress').max = questions.length;
+  id('progress').value = index;
+  id('scene').innerHTML = '<span aria-hidden="true">' + q.emoji + '</span>' + q.scene;
+  const knownQuantity = q.names[q.known] + '的' + q.noun;
+  const targetQuantity = q.names[1 - q.known] + '的' + q.noun;
+  id('relation').textContent = q.statement;
+  id('given').innerHTML = knownQuantity + '是 <em>x</em> ' + q.unit + '，求' + targetQuantity + '。';
+  id('who').textContent = '哪一边的数更大？';
+  id('target').textContent = targetQuantity + '是多少' + q.unit + '？';
+  id('players').replaceChildren(...q.names.map((name, side) => {
+    const button = document.createElement('button');
+    button.className = 'player';
+    button.type = 'button';
+    const value = side === q.known ? '<i>x</i> ' + q.unit : '？ ' + q.unit;
+    button.innerHTML = '<span class="avatar" aria-hidden="true">' + q.icons[side] +
+      '</span><span class="player-text"><strong>' + name + '</strong><span class="value">' + value + '</span></span>';
+    button.addEventListener('click', () => choosePlayer(side));
+    return button;
+  }));
+  id('options').replaceChildren(...q.choices.map(operator => {
+    const button = document.createElement('button');
+    button.className = 'formula';
+    button.type = 'button';
+    button.innerHTML = '<i>x</i> ' + operator + ' ' + q.n;
+    button.addEventListener('click', () => chooseFormula(operator, button));
+    return button;
+  }));
+  for (const name of ['answer', 'response', 'diagram', 'footer']) id(name).hidden = true;
+  if (moveFocus) id('relation').focus({ preventScroll: true });
+}
+
+function choosePlayer(side) {
+  if (phase !== 'who') return;
+  const q = questions[index];
+  if (side !== q.greater) {
+    showHint(q, '看一看哪一条线更长，再点一次谁多。');
+    return;
+  }
+  phase = 'formula';
+  Array.from(id('players').children).forEach((button, position) => {
+    button.classList.toggle('selected', position === side);
+    button.disabled = true;
+  });
+  id('answer').hidden = false;
+  if (hadHint) {
+    id('feedback').textContent = q.names[side] + '这一边的数更大。看图找 x 标在哪一条，再选算式。';
+  }
+  id('pick-formula').focus({ preventScroll: true });
+}
+
+function reasoning(q, giveAnswer) {
+  const knownLarge = q.known === q.greater;
+  const start = 'x 是' + q.names[q.known] + '的' + q.noun + '。';
+  if (q.ratio) {
+    const share = knownLarge ? '已知 ' + q.n + ' 份，求 1 份' : '已知 1 份，求 ' + q.n + ' 份';
+    const ending = knownLarge ? '，平均分成 ' + q.n + ' 份。' : '，把这 1 份取 ' + q.n + ' 次。';
+    return start + share + (giveAnswer ? ending : '。照着图再选一次。');
+  }
+  const action = knownLarge ? '从长线去掉' : '给短线补上';
+  return start + action + '相差的 ' + q.n + ' ' + q.unit + '。' + (giveAnswer ? '' : '照着图再选一次。');
+}
+
+function chooseFormula(operator, button) {
+  if (phase !== 'formula') return;
+  const q = questions[index];
+  if (operator !== formulaAnswer(q)) {
+    button.classList.add('wrong');
+    showHint(q, reasoning(q, false));
+    return;
+  }
+  phase = 'done';
+  button.classList.add('right');
+  for (const choice of id('options').children) choice.disabled = true;
+  id('response').hidden = false;
+  id('feedback').className = 'feedback correct';
+  id('feedback').textContent = '答对了！' + reasoning(q, true);
+  id('progress').value = index + 1;
+  id('next').textContent = index + 1 === questions.length ? '完成' : '下一题';
+  id('footer').hidden = false;
+  id('next').focus();
+}
+
+function showHint(q, message) {
+  hadHint = true;
+  id('response').hidden = false;
+  id('feedback').className = 'feedback';
+  id('feedback').textContent = message;
+  const chart = id('diagram');
+  const large = q.names[q.greater];
+  const small = q.names[1 - q.greater];
+  chart.setAttribute('aria-label', q.ratio
+    ? large + '是 ' + q.n + ' 份，' + small + '是 1 份。x 在' + q.names[q.known] + '。'
+    : large + '的线比' + small + '的线多 ' + q.n + ' ' + q.unit + '。x 在' + q.names[q.known] + '。');
+  chart.replaceChildren(...q.names.map((name, side) => {
+    const isLarge = side === q.greater;
+    const row = document.createElement('div');
+    row.className = side === 1 ? 'bar-row rose' : 'bar-row';
+    const label = document.createElement('span');
+    label.className = 'bar-name';
+    label.textContent = name + (side === q.known ? ' · x' : '');
+    row.append(label);
+    const bar = document.createElement('div');
+    bar.className = 'bar';
+    bar.style.gridTemplateColumns = q.ratio ? 'repeat(' + q.n + ', minmax(0, 1fr))' : '3fr minmax(65px, 1fr)';
+    const count = q.ratio ? (isLarge ? q.n : 1) : (isLarge ? 2 : 1);
+    for (let cellIndex = 0; cellIndex < count; cellIndex += 1) {
+      const cell = document.createElement('span');
+      const extra = !q.ratio && cellIndex === 1;
+      cell.className = extra ? 'bar-cell extra' : 'bar-cell';
+      cell.textContent = extra ? q.n + ' ' + q.unit : (q.ratio ? '1 份' : '');
+      bar.append(cell);
+    }
+    row.append(bar);
+    return row;
+  }));
+  chart.hidden = false;
+}
+
+id('next').addEventListener('click', () => {
+  if (phase !== 'done') return;
+  index += 1;
+  if (index === questions.length) {
+    id('game').hidden = true;
+    id('finish').hidden = false;
+    id('counter').textContent = '已完成';
+    id('done').textContent = '完成 ' + questions.length + ' 题！';
+    id('done').focus();
+  } else {
+    renderQuestion(true);
+  }
+});
+id('restart').addEventListener('click', () => {
+  questions = makeRound();
+  index = 0;
+  id('finish').hidden = true;
+  id('game').hidden = false;
+  renderQuestion(true);
+});
+renderQuestion();
+</script>
+</body>
+</html>
