@@ -294,6 +294,7 @@ appendExamQuestions(chapters, nationalExamPapers, nationalExamRows);
 appendExamQuestions(chapters, moreNationalExamPapers, moreNationalExamRows);
 appendExamQuestions(chapters, nextNationalExamPapers, nextNationalExamRows);
 appendExamQuestions(chapters, extraNationalExamPapers, extraNationalExamRows);
+appendExamQuestions(chapters, furtherNationalExamPapers, furtherNationalExamRows);
 
 // Keep these repeated variants available for earlier sessions and wrong answers.
 const retiredQuestionIds = new Set([
