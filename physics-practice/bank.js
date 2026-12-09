@@ -288,4 +288,35 @@ for (const topics of [upperTopics, lowerTopics, nineTopicsA, nineTopicsB]) {
   appendTopicQuestions(chapters, topics);
 }
 appendExamQuestions(chapters);
+
+// Keep these repeated variants available for earlier sessions and wrong answers.
+const retiredQuestionIds = new Set([
+  '1-20', '1-56', '1-92', '1-23',
+  '2-20', '2-56', '2-92',
+  '3-20', '3-56', '3-92',
+  '4-20', '4-56', '4-92', '4-23',
+  '5-20', '5-56', '5-92',
+  '6-20', '6-56', '6-92',
+  '7-10', '7-46', '7-82', '7-13',
+  '8-10', '8-46', '8-82', '8-13', '8-49', '8-85',
+  '9-10', '9-46', '9-82', '9-13', '9-49',
+  '10-10', '10-46', '10-82', '10-13',
+  '11-10',
+  '12-10', '12-46', '12-82', '12-13',
+  '13-22', '13-58', '13-94', '13-25',
+  '14-20', '14-56',
+  '15-22', '15-58',
+  '16-10',
+  '17-10', '17-46', '17-82', '17-13', '17-49',
+  '18-10', '18-46', '18-82', '18-13', '18-49', '18-85',
+  '19-10',
+  '20-10', '20-46', '20-82',
+  '21-10', '21-46',
+  '22-10', '22-46',
+]);
+const retiredQuestions = [];
+for (const chapter of chapters) {
+  retiredQuestions.push(...chapter.questions.filter(question => retiredQuestionIds.has(question.id)));
+  chapter.questions = chapter.questions.filter(question => !retiredQuestionIds.has(question.id));
+}
 const questionBank = chapters.flatMap(chapter => chapter.questions);
