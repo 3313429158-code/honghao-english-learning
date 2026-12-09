@@ -360,17 +360,20 @@ function examSource(source, showLink) {
   return `<p class="exam-source"><span class="exam-badge">${safe(source.kind)}</span> ${reference}${url}</p>`;
 }
 
-function selectedOptionNote(question, answer) {
-  const note = answer !== 0 && question.optionNotes?.[answer];
-  return note ? `<p class="selected-explanation"><strong>你选的这项：</strong>${safe(note)}</p>` : '';
-}
-
-function optionReview(question, choices) {
-  if (!question.optionNotes) return '';
-  const notes = choices.map((option, index) =>
-    `<li><b>${letters[index]}</b><span>${safe(question.optionNotes[option])}</span></li>`,
-  ).join('');
-  return `<details class="option-review"><summary>逐项对照</summary><ul>${notes}</ul></details>`;
+function optionReview(question, choices, answer) {
+  const notes = circuitOptionNotes[question.id] ?? question.optionNotes;
+  if (!notes || notes.length !== question.options.length || !notes.every(Boolean)) return '';
+  const items = (choices ?? question.options.keys());
+  const review = Array.from(items, (option, index) => {
+    const label = choices ? `${letters[index]}. ` : '';
+    const correct = option === 0;
+    const selected = option === answer;
+    return `<li>
+      <strong>${label}${safe(question.options[option])}</strong>
+      <p><span class="option-verdict ${correct ? 'is-correct' : 'is-wrong'}">${correct ? '正确' : '错误'}${selected && !correct ? ' · 你的选择' : ''}</span>${safe(notes[option])}</p>
+    </li>`;
+  }).join('');
+  return `<section class="option-review" aria-label="逐项解析"><h2>逐项解析</h2><ul>${review}</ul></section>`;
 }
 
 function renderHighlights(text, ranges = []) {
@@ -464,9 +467,8 @@ function showQuiz(session) {
   const feedback = marked ? `<div id="feedback" class="feedback ${right ? 'is-correct' : 'is-wrong'}" role="status" tabindex="-1">
     <strong>${right ? '答对了' : '这题答错了'} · 正确答案 ${displayedAnswer}</strong>
     ${explanationParagraphs(question.explanation)}
-    ${selectedOptionNote(question, answer)}
   </div>` : '';
-  const review = marked ? optionReview(question, item.options) : '';
+  const review = marked ? optionReview(question, item.options, answer) : '';
   const hint = `<div class="hint-box" id="hint" ${hintOpen && !marked ? '' : 'hidden'}><strong>解题提示</strong><p>${safe(question.hint)}</p></div>`;
   const button = marked
     ? `<button class="button primary" data-action="next">${session.index === session.order.length - 1 ? '查看本轮结果' : '下一题'}</button>`
@@ -529,7 +531,8 @@ function showMistakes() {
       ${question.conditions ? `<p class="question-conditions">${safe(question.conditions)}</p>` : ''}
       <p><small>你的选择</small>${safe(question.options[answer])}</p>
       <p><small>正确选项</small>${safe(question.options[0])}</p>
-      <div class="mistake-explanation"><small>解析</small>${explanationParagraphs(question.explanation)}${selectedOptionNote(question, answer)}</div>
+      <div class="mistake-explanation"><small>解析</small>${explanationParagraphs(question.explanation)}</div>
+      ${optionReview(question, progressState.latestOptionOrder?.[question.id], answer)}
       ${activeQuestionIds.has(question.id) ? `<p><button class="button" data-action="retry-one" data-id="${question.id}">重练这题</button></p>` : '<p><small>已归档</small></p>'}</details>`;
   }).join('');
   main.innerHTML = head + `<section class="list-card" aria-label="错题列表">${entries}</section>`;
@@ -637,6 +640,9 @@ document.addEventListener('click', event => {
     if (Object.hasOwn(session.answers, item.id)) return;
     session.answers[item.id] = draft;
     progressState.latest[item.id] = draft;
+    progressState.latestOptionOrder ??= {};
+    if (draft === 0) delete progressState.latestOptionOrder[item.id];
+    else progressState.latestOptionOrder[item.id] = item.options;
     draft = null;
     hintOpen = false;
     storeProgress();
