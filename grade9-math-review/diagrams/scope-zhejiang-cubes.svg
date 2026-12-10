@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 225" role="img">
+  <rect width="360" height="225" rx="12" fill="#f3f6ff"/>
+  <g stroke="#304988" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M100 60h96l16-12h-96zM196 108h48l16-12h-48z" fill="#e1eaff"/>
+    <path d="M196 60l16-12v48l-16 12zM244 108l16-12v48l-16 12z" fill="#bccffb"/>
+    <path d="M100 60h96v48h48v48H100z" fill="#d4e0ff"/>
+    <path d="M148 60v96m48-48v48m-96-48h96m-48-48 16-12" fill="none"/>
+    <path d="M155 189l34-29m-13 4 13-4-4 13" fill="none"/>
+  </g>
+  <text x="150" y="209" font-family="sans-serif" font-size="15" fill="#304988" text-anchor="middle">主视方向</text>
+</svg>

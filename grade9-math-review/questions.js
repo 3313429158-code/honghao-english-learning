@@ -2353,28 +2353,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "suzhou-2023-square-projection-mock",
+    "id": "bs-2026-projection-approach-lamp-mock",
     "chapter": 4,
     "source": {
-      "type": "模拟卷",
-      "label": "2023 江苏苏州中考二模数学",
-      "site": "中考投影与视图 · 真题和模拟解析",
-      "url": "https://www.yeyulingfeng.com/wendang/495747.html",
-      "formatting": "原卷解答题转选择，原图角度用文字表述。"
+      "type": "中考模拟",
+      "label": "2026–2027 北师大版九上章末模拟 · 第1题",
+      "site": "二一教育 · 北师大版《投影与视图》质量评估卷",
+      "url": "https://zy.21cnjy.com/26148229",
+      "formatting": "据九上第四章章末模拟选择题整理"
     },
-    "topic": "倾斜正方形的投影面积",
-    "prompt": "边长 10 cm 的正方形纸板 ABCD 投到一个平面上。AD、BC 平行于投影面，而 AB 与正投影方向的锐角为 45°。求正投影的面积。",
+    "topic": "中心投影中影长随人与灯的距离变化",
+    "prompt": "夜间，一个人在水平地面上朝一盏高于自己的路灯走去。此时他的地面影长怎样变化？",
     "options": [
-      "25√2 cm²",
-      "50 cm²",
-      "50√2 cm²",
-      "100 cm²"
+      "保持不变",
+      "逐渐变长",
+      "逐渐变短",
+      "无法判断"
     ],
     "answer": 2,
     "steps": [
-      "AD 和 BC 平行于投影面，投影长度保留为 10 cm。AB 与 AD 垂直，且 AD 平行于投影面，投影后的两条对应边仍垂直。",
-      "AB 的投影长为 10×sin45°＝5√2 cm；也可以从 45° 的直角三角形中求出。",
-      "投影矩形的面积为 10×5√2＝50√2 cm²。"
+      "从灯泡经过头顶到影尖的光线，形成两个相似直角三角形。",
+      "灯高与身高固定时，影长等于人与灯杆的水平距离乘一个固定的比值。人走近灯杆，影长就逐渐变短。"
     ]
   },
   {
@@ -2426,33 +2425,28 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "jining-2023-combined-views-area",
+    "id": "qiqihar-2024-five-cubes-two-view-areas",
     "chapter": 4,
     "source": {
       "type": "中考真题",
-      "label": "2023 山东济宁中考数学",
-      "site": "教习网 · 济宁中考卷",
-      "url": "https://jx.panqjy.cn/doc-15501549.html",
-      "formatting": "三视图尺寸用文字说明，并按原卷数据重绘。"
+      "label": "2024 黑龙江齐齐哈尔中考 · 第5题",
+      "site": "考试卷网 · 齐齐哈尔原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-heilongjiang-612bfed2e8-paper/",
+      "formatting": "依据原卷立体图改为摆放说明，保留原选项"
     },
-    "topic": "由三视图求组合体表面积",
-    "prompt": "某几何体的主视图和左视图相同，都是上方的等腰三角形接下方矩形；它们的公共边长为 6。三角形两腰长 4，下面的矩形高 4，俯视图为直径 6 的圆。求几何体的外表面积。",
+    "topic": "分别统计俯视图和左视图的单位方格",
+    "prompt": "用棱长为 1 的小正方体搭几何体。后排底层并排放 3 块，在后排中间再叠 1 块。前排只放 1 块，位于后排最右一块的正前方。左视图与俯视图的面积之和为多少？",
     "options": [
-      "39π",
-      "45π",
-      "48π",
-      "54π"
+      "6",
+      "7",
+      "8",
+      "9"
     ],
     "answer": 1,
     "steps": [
-      "三视图对应上方圆锥和下方圆柱。两部分接合处的圆面在内部，外表面包括两个侧面及下底。",
-      "半径为 3，圆锥侧面积 π×3×4＝12π；圆柱侧面积 2π×3×4＝24π。",
-      "下底面积 π×3²＝9π，因此总面积为 12π＋24π＋9π＝45π。"
-    ],
-    "diagram": {
-      "src": "diagrams/cone-cylinder-views.svg",
-      "alt": "主视图、左视图都是等腰三角形在矩形上方，三角形腰长 4，矩形高 4，公共边长 6。俯视图是圆形。"
-    }
+      "从左面看，每一排在水平方向只保留一个位置。前排显出 1 层，后排显出 2 层，面积为 3。",
+      "从上方看，后排占三个位置，前排占一个位置，共 4 格，面积为 4。两幅图面积之和为 7。"
+    ]
   },
   {
     "id": "harbin-2025-parabola-vertex",
@@ -3726,31 +3720,31 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "liangzhou-2025-cone-total-area",
+    "id": "zhejiang-2024-five-cube-elevation-choice",
     "chapter": 4,
     "source": {
-      "type": "模拟卷",
-      "label": "2025 甘肃武威凉州区中考二模 · 三视图表面积题",
-      "site": "二一教育 · 投影与视图模拟考试题",
-      "url": "https://zy.21cnjy.com/25229600",
-      "formatting": "原填空题转选择，三视图尺寸写出并重绘"
+      "type": "中考真题",
+      "label": "2024 浙江中考 · 第2题",
+      "site": "自主选拔在线 · 浙江中考原卷 PDF",
+      "url": "https://cdn.zizzs.com/17290671761942024%E5%B9%B4%E6%B5%99%E6%B1%9F%E7%9C%81%E4%B8%AD%E8%80%83%E6%95%B0%E5%AD%A6%E8%AF%95%E5%8D%B7%2B%E7%AD%94%E6%A1%88.pdf#page=1",
+      "formatting": "据原立体图重绘，原图形选项文字化"
     },
-    "topic": "识读直径和高并求全面积",
-    "prompt": "某几何体的主、左视图都是高 12、底边长 10 的等腰三角形，俯视轮廓是直径为 10 的圆。求几何体的全面积。",
+    "topic": "由原立体图确定主视图各列的高度",
+    "prompt": "观察图中的五个同样大小的小正方体。按箭头方向从正面看，哪种图形是主视图？",
     "options": [
-      "65π",
-      "80π",
-      "85π",
-      "90π"
+      "只有上下两格",
+      "底排三格，上排在左、中两格各有一格",
+      "只有横向三格",
+      "底排三格，上排在中、右两格各有一格"
     ],
-    "answer": 3,
+    "answer": 1,
     "steps": [
-      "等腰三角形的侧边对应圆锥母线。半径为 5，高为 12，母线长为 √(5²＋12²)＝13。",
-      "侧面积为 π×5×13＝65π，底面积为 25π。两部分相加为 90π。"
+      "沿箭头观察，底层的三块小正方体给出连续的三个位置。",
+      "左侧和中间都叠了一层，最右边没有上层。主视图上排只在左、中两格出现。"
     ],
     "diagram": {
-      "src": "diagrams/views-cone-10.svg",
-      "alt": "主视图与左视图都是底 10、高 12 的等腰三角形。俯视图是直径 10 的圆。"
+      "src": "diagrams/scope-zhejiang-cubes.svg",
+      "alt": "箭头指向三列小正方体的正面，左列和中列各有两层，右列一层。"
     }
   },
   {
@@ -5835,28 +5829,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "zhejiang-2025-rhombus-diagonal-sine",
+    "id": "wuwei-2024-rectangle-diagonal-from-60",
     "chapter": 1,
     "source": {
       "type": "中考真题",
-      "label": "2025 浙江中考 · 菱形三角函数题",
-      "site": "二一教育 · 特殊平行四边形真题与模拟汇编",
-      "url": "https://zy.21cnjy.com/25030261",
-      "formatting": "按原题条件整理"
+      "label": "2024 甘肃武威中考 · 第5题",
+      "site": "考试卷网 · 甘肃武威原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-gansu-wuwei-41a679ef3f-paper/",
+      "formatting": "据原选择题整理"
     },
-    "topic": "菱形对角线与锐角正弦",
-    "prompt": "在菱形 ABCD 中，AB＝5，AC＝8。求 sin∠BAC。",
+    "topic": "矩形对角线和平分形成的等边三角形",
+    "prompt": "矩形 ABCD 的两条对角线交于 O。已知 AB＝2、∠ABD＝60°，求 AC。",
     "options": [
-      "3/5",
-      "4/5",
-      "3/4",
-      "4/3"
+      "6",
+      "5",
+      "4",
+      "3"
     ],
-    "answer": 0,
+    "answer": 2,
     "steps": [
-      "设对角线交于 O，则 AO＝4，且 BO⊥AO。",
-      "Rt△AOB 的斜边 AB＝5，故 BO＝√(25－16)＝3。",
-      "∠BAC＝∠BAO，对边是 BO，因此 sin∠BAC＝3/5。"
+      "矩形的两条对角线相等且互相平分，所以 OA＝OB。又因为∠ABO＝60°，△AOB 是等边三角形。",
+      "由此 OA＝AB＝2。对角线 AC＝2OA＝4。"
     ]
   },
   {
@@ -5935,28 +5928,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "wangcang-2025-square-moving-distance",
+    "id": "guizhou-2024-parallelogram-guaranteed-equality",
     "chapter": 1,
     "source": {
-      "type": "模拟卷",
-      "label": "2025 四川旺苍一模 · 汇编第13题",
-      "site": "二一教育 · 四边形专题模拟试卷汇编",
-      "url": "https://zy.21cnjy.com/23782528",
-      "formatting": "原填空题转单选"
+      "type": "中考真题",
+      "label": "2024 贵州中考 · 第8题",
+      "site": "考试卷网 · 贵州省原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-guizhou-7bccf8141f-paper/",
+      "formatting": "据原选择题整理"
     },
-    "topic": "正方形与距离最小值",
-    "prompt": "Rt△ABC 中，∠C＝90°，BC＝2，AC＝4。D 在 AC 上移动，在直线 BD 的 A 侧以 BD 为边作正方形 BDEF。当 AE 最短时，BD 多长？",
+    "topic": "平行四边形的对边及对角线关系",
+    "prompt": "平行四边形 ABCD 的两条对角线相交于 O。以下哪一项一定成立？",
     "options": [
-      "2",
-      "√5",
-      "√6",
-      "2√2"
+      "AB＝BC",
+      "AD＝BC",
+      "OA＝OB",
+      "AC⊥BD"
     ],
     "answer": 1,
     "steps": [
-      "取 C＝(0，0)、A＝(4，0)、B＝(0，2)，设 D＝(t，0)，其中 0≤t≤4。",
-      "将向量 BD＝(t，－2) 逆时针转 90° 得 (2，t)。由正方形的放置方向，向量 DE＝(2，t)，所以 E＝(t＋2，t)。",
-      "因此 AE²＝(t－2)²＋t²＝2(t－1)²＋2，在 t＝1 取最小，此时 BD＝√(1²＋2²)＝√5。"
+      "平行四边形的两组对边分别相等，AD 与 BC 恰是一组对边。",
+      "对角线互相平分只能推出 OA＝OC、OB＝OD。邻边相等或对角线垂直都需要额外条件。"
     ]
   },
   {
@@ -6424,28 +6416,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "chengdu-2026-right-median-and-angle",
+    "id": "deyang-2024-rhombus-similarity-correspondence",
     "chapter": 3,
     "source": {
       "type": "中考真题",
-      "label": "2026 四川成都中考 · 直角三角形中线填空题",
-      "site": "夜雨聆风 · 2026 中考相似真题汇编",
-      "url": "https://www.yeyulingfeng.com/wendang/91417916.html",
-      "formatting": "原填空题转单选"
+      "label": "2024 四川德阳中考 · 第22题（1）",
+      "site": "考试卷网 · 四川德阳原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-sichuan-deyang-2ee954e6f7-paper/",
+      "formatting": "据原相似证明题转为对应关系单选"
     },
-    "topic": "角关系转为边长方程",
-    "prompt": "Rt△ABC 中，∠C＝90°，AD 是中线。E 在 AC 上，AE＝5、CE＝2，并且∠ADE＝∠B。求斜边 AB。",
+    "topic": "用两个对应角判定三角形相似",
+    "prompt": "菱形 ABCD 中，∠ABC＝60°，两条对角线交于 O。F 为 BC 的中点，AF 与 BD 交于 E。下列哪一个相似式的对应顶点次序正确？",
     "options": [
-      "7√33/3",
-      "7√3/2",
-      "7√5/2",
-      "14√3/3"
+      "△BEF∽△BCO",
+      "△BEF∽△BOC",
+      "△BEF∽△CBO",
+      "△BEF∽△OCB"
     ],
     "answer": 0,
     "steps": [
-      "设 CD＝BD＝t，则 BC＝2t，AC＝7，tan∠B＝7/(2t)。",
-      "∠ADE＝∠ADC－∠EDC。由正切差角公式，tan∠ADE＝((7/t)－(2/t))/(1＋14/t²)＝5t/(t²＋14)。",
-      "两角相等，故 10t²＝7t²＋98，得到 t²＝98/3。AB＝√(49＋4t²)＝7√33/3。"
+      "AB＝BC 且∠ABC＝60°，所以△ABC 是等边三角形。F 为 BC 中点，因此 AF⊥BC，∠BFE＝90°。",
+      "菱形对角线互相垂直，所以∠BOC＝90°；同时∠EBF＝∠CBO。对应关系是 B 对 B、F 对 O、E 对 C，故△BEF∽△BCO。"
     ]
   },
   {
@@ -7324,27 +7315,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "yantai-2026-alternating-rhombi-index",
+    "id": "guizhou-2024-rectangle-area-from-diagonal",
     "chapter": 1,
     "source": {
       "type": "中考真题",
-      "label": "2026 山东烟台中考 · 第15题",
-      "site": "夜雨聆风 · 2026 烟台中考真题与解析",
-      "url": "https://www.yeyulingfeng.com/wendang/91855020.html",
-      "formatting": "原填空题转单选，按原图说明标号"
+      "label": "2024 贵州中考 · 矩形判定与面积题（2）",
+      "site": "二一教育 · 贵州中考题及解析",
+      "url": "https://zy.21cnjy.com/25341183",
+      "formatting": "保留原第（1）问可选条件①及第（2）问数据，改为单选"
     },
-    "topic": "菱形平移与周期坐标",
-    "prompt": "沿 x 轴依次作边长为 2 的全等菱形。第一组为 OA₁A₂A₃，O＝(0，0)，A₃＝(2，0)，菱形在 x 轴上方且∠A₁OA₃＝60°。第二组 A₄A₅A₆A₇ 从 (4，0) 起，在轴下方，A₇＝(6，0)，A₅ 在 A₄ 的左下方，∠A₅A₄A₇＝120°。之后各组每次向右跨 4 个单位，上下交替。求 A₁₂₆ 的坐标。",
+    "topic": "用矩形判定和勾股定理求面积",
+    "prompt": "四边形 ABCD 中，AD∥BC、AB∥CD，∠ABC＝90°。已知 AB＝3、AC＝5，它的面积是多少？",
     "options": [
-      "(125，√3)",
-      "(126，－√3)",
-      "(125，－√3)",
-      "(127，－√3)"
+      "9",
+      "10",
+      "15",
+      "12"
     ],
-    "answer": 2,
+    "answer": 3,
     "steps": [
-      "第一组 A₁ 的水平位移是 2cos60°＝1，高为 2sin60°＝√3。第二组中 A₅ 比 A₄ 向左 1、向下 √3，故 A₅＝(3，－√3)。菱形对边 A₅A₆ 与 A₄A₇ 平行且等长，得到 A₆＝(5，－√3)。",
-      "每两组标号加 8、横坐标加 8，且 126＝6＋15×8。故 A₁₂₆＝(125，－√3)。"
+      "两组对边分别平行，所以 ABCD 是平行四边形。它有一个直角，所以是矩形。",
+      "在 Rt△ABC 中，BC＝√(5²－3²)＝4。矩形面积为 3×4＝12。"
     ]
   },
   {
@@ -7910,28 +7901,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "anhui-2026-parallelogram-perpendicular-distances",
+    "id": "henan-2024-midpoint-parallel-length",
     "chapter": 3,
     "source": {
       "type": "中考真题",
-      "label": "2026 安徽中考 · 平行四边形综合题（2）②",
-      "site": "夜雨聆风 · 2026 中考相似真题汇编（二）",
-      "url": "https://www.yeyulingfeng.com/wendang/91417927.html",
-      "formatting": "原解答题转单选，引用上一问结论"
+      "label": "2024 河南中考 · 第6题",
+      "site": "考试卷网 · 河南省原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-henan-7c7bdab8a7-paper/",
+      "formatting": "按原选择题条件整理"
     },
-    "topic": "用垂线长度表示线段比例",
-    "prompt": "平行四边形 ABCD 中，CD＝2AD，M 为 CD 中点。P 在线段 AM 上，PE⊥CD、PF⊥BC、MN⊥BC，垂足分别为 E、F、N。已知上一问得到 PF－PE＝MN。若 PF＝4PE，求 AP:PM。",
+    "topic": "从两次平分得到相似比",
+    "prompt": "平行四边形 ABCD 的对角线交于 O，E 是 OC 的中点。过 E 作 AB 的平行线，交 BC 于 F。若 AB＝4，EF 有多长？",
     "options": [
-      "3:1",
-      "2:1",
-      "1:2",
-      "1:3"
+      "1/2",
+      "1",
+      "3/2",
+      "2"
     ],
     "answer": 1,
     "steps": [
-      "由 PF－PE＝MN 及 PF＝4PE 得 PE＝MN/3。",
-      "M 到直线 BC 的距离 MN 等于 A 到直线 CD 的距离。以 CD 为水平线看，CM＝AD，且 BC∥AD，两段的高都为 AD 与 CD 夹角正弦值乘以 AD。",
-      "由相似三角形，PE/MN＝PM/AM＝1/3，故 AP:PM＝2:1。"
+      "平行四边形的对角线互相平分，OC＝AC/2。E 再把 OC 平分，因此 CE＝AC/4。",
+      "EF∥AB 给出△CEF∽△CAB，故 EF/AB＝CE/CA＝1/4，得到 EF＝1。"
     ]
   },
   {
@@ -8154,28 +8144,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "neimenggu-2026-canopy-shadow-front-height",
+    "id": "wangkui-final-mock-two-lamp-observations",
     "chapter": 4,
     "source": {
-      "type": "中考真题",
-      "label": "2026 内蒙古中考 · 主席台遮阳棚题（2）",
-      "site": "人人文库 · 2026 中考投影与视图真题及解析",
-      "url": "https://www.renrendoc.com/paper/539296442.html",
-      "formatting": "原解答题转单选，写入原图数据及上一问解析式"
+      "type": "中考模拟",
+      "label": "2024–2025 九年级数学期末模拟卷（一） · 第13题",
+      "site": "望奎教研资源 · 九年级数学期末考试模拟试题（一）",
+      "url": "https://www.iwangkui.com/wk_data/math/2024-2025/qmmn1.pdf#page=3",
+      "formatting": "据期末模拟卷第13题改为单选"
     },
-    "topic": "从侧面投影求主视图的高度",
-    "prompt": "遮阳棚正面长方形边框的一段竖边为 MN。M、N、A、B 自上而下在同一竖线上，地台高度 AB＝1 m。侧面下沿经过 N，函数是 y＝－(x＋8)²/32＋7（A 的坐标为 (－10，0)）。M 的影子落在与 B 齐平的地面 H 点，BH＝7.5 m，太阳光与地面的夹角为 49°。取 tan49°≈1.15。求 MN。",
+    "topic": "同一盏路灯下两次测量影长",
+    "prompt": "张亮身高 1.5 m，从一盏路灯的正下方向外走。第一次测得影长为 1 m，再沿原方向走 3 m 后测得影长为 2 m。灯泡离地多高？",
     "options": [
-      "0.625 m",
-      "1 m",
-      "0.75 m",
-      "1.75 m"
+      "4.5 m",
+      "5 m",
+      "6 m",
+      "7.5 m"
     ],
     "answer": 2,
     "steps": [
-      "N 和 A 横坐标都是－10。代入侧面曲线，得 NA＝7－4/32＝6.875 m。",
-      "在直角三角形 MBH 中，MB＝7.5×tan49°≈8.625 m。",
-      "MN＝MB－AB－NA＝8.625－1－6.875＝0.75 m。"
+      "设灯高为 h m、第一次测量时距灯脚 d m。利用人与路灯形成的相似三角形，得到 h/1.5＝(d＋1)/1。",
+      "第二次距离灯脚 d＋3 m，所以 h/1.5＝(d＋3＋2)/2。两式相等，解得 d＝3、h＝6。"
     ]
   },
   {
@@ -8788,52 +8777,52 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "zhanjiang-2025-parallelogram-perimeter-mock",
+    "id": "bazhong-2026-constructed-rhombus-area",
     "chapter": 1,
     "source": {
-      "type": "模拟卷",
-      "label": "2025 广东湛江模拟 · 平行四边形坐标题（2）",
-      "site": "二一教育 · 特殊平行四边形真题与模拟",
-      "url": "https://zy.21cnjy.com/24782241",
-      "formatting": "原解答题转单选"
+      "type": "中考真题",
+      "label": "2026 四川巴中中考 · 第18题（2）②",
+      "site": "考试卷网 · 四川巴中原卷和解析",
+      "url": "https://kaosj.com/papers/2026/07/2026-zhongkao-math-sichuan-bazhong-paper/",
+      "formatting": "据原解答题转单选，将两条对角线互相平分等价写为已知平行四边形"
     },
-    "topic": "反比例函数与对角线中点",
-    "prompt": "平行四边形 OABC 中，O 是原点，C 在 x 轴正半轴。对角线交于 M。点 A＝(3，4)，A、M 同在反比例函数 y＝k/x 的图像上。求 OABC 的周长。",
+    "topic": "在矩形外作菱形并求对角线",
+    "prompt": "平行四边形 ABCD 的对角线交于 O，且∠AOD＝2∠OAB。过 D 作 AC 的平行线，过 C 作 BD 的平行线，两线交于 P。若 AD＝6、AC＝10，求菱形 CODP 的面积。",
     "options": [
-      "18",
-      "22",
-      "26",
-      "28"
+      "15",
+      "24",
+      "30",
+      "48"
     ],
-    "answer": 3,
+    "answer": 1,
     "steps": [
-      "A 给出 k＝12。M 是 AC 的中点，故 y_M＝(4＋0)/2＝2，代入 y＝12/x 得 x_M＝6。",
-      "由 (3＋x_C)/2＝6 得 x_C＝9。OA＝√(3²＋4²)＝5，OC＝9。",
-      "平行四边形周长为 2(5＋9)＝28。"
+      "∠AOD 是△AOB 在 O 点的外角，故∠AOD＝∠OAB＋∠ABO。由条件得∠OAB＝∠ABO，所以 OA＝OB，进而 AC＝BD。平行四边形 ABCD 因对角线等长而为矩形。",
+      "在直角三角形 ACD 中，CD＝√(10²－6²)＝8。过 P、O 的对角线垂直平分 CD，设交点为 H。由矩形中心到 CD 的距离为 3，得 OH＝3、OP＝6。",
+      "面积为 CD×OP÷2＝8×6÷2＝24。"
     ]
   },
   {
-    "id": "wenzhou-2025-rhombus-midpoint-sine-mock",
+    "id": "chongqing-b-2024-perpendicular-bisectors-rhombus",
     "chapter": 1,
     "source": {
-      "type": "模拟卷",
-      "label": "2025 浙江温州模拟 · 菱形边中点填空题",
-      "site": "二一教育 · 特殊平行四边形真题与模拟汇编",
-      "url": "https://zy.21cnjy.com/25030261",
-      "formatting": "原填空题转单选"
+      "type": "中考真题",
+      "label": "2024 重庆中考 B 卷 · 第21题（2）",
+      "site": "考试卷网 · 重庆 B 卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-chongqing-1ecbaa81ce-paper/",
+      "formatting": "据原证明填空题第（2）问改为单选"
     },
-    "topic": "用菱形的高求正弦",
-    "prompt": "菱形 ABCD 中，∠DAB＝60°，E 是 AB 中点。sin∠DCE 等于多少？",
+    "topic": "从全等和垂直平分判定菱形",
+    "prompt": "矩形 ABCD 的对角线 AC 中点为 O。过 O 作 AC 的垂线，分别交 AB、CD 于 E、F，且 E、F 在相应边上。连接 A、E、C、F，得到的四边形一定是哪一种？",
     "options": [
-      "√21/7",
-      "2√7/7",
-      "√3/2",
-      "√7/7"
+      "正方形",
+      "菱形",
+      "等腰梯形",
+      "直角梯形"
     ],
-    "answer": 0,
+    "answer": 1,
     "steps": [
-      "求角的正弦与整个图形的缩放无关，可令边长为 2。取 A＝(0，0)、B＝(2，0)，则 D＝(1，√3)、C＝(3，√3)、E＝(1，0)。",
-      "E 到 CD 所在直线的距离为 √3，CE＝√(2²＋(√3)²)＝√7。故 sin∠DCE＝√3/√7＝√21/7。"
+      "AB∥CD，可得∠OAE＝∠OCF。再结合 OA＝OC 以及 O 处对顶角相等，得到△AOE≌△COF，因此 OE＝OF。",
+      "AC 和 EF 互相平分，故 AECF 是平行四边形。它的两条对角线又互相垂直，所以是菱形。"
     ]
   },
   {
@@ -8985,53 +8974,51 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "shaanxi-2025-equilateral-in-parallelogram",
+    "id": "yunnan-2025-rhombus-area-6-5",
     "chapter": 1,
     "source": {
       "type": "中考真题",
-      "label": "2025 陕西中考 · 平行四边形内等边三角形题",
-      "site": "二一教育 · 特殊平行四边形真题与模拟",
-      "url": "https://zy.21cnjy.com/24782241",
-      "formatting": "原填空题转单选"
+      "label": "2025 云南中考 · 第18题",
+      "site": "考试卷网 · 云南省原卷和解析",
+      "url": "https://kaosj.com/papers/2025/07/2025-zhongkao-math-yunnan-bafcd44735-paper/",
+      "formatting": "据原填空题改为单选"
     },
-    "topic": "动点可行区间与面积最大值",
-    "prompt": "平行四边形 ABCD 中，AB＝6、AD＝8、∠ABC＝60°。M、N 分别在 AB、AD 上且 AM＝AN。以 MN 为边作等边三角形 MNP，P 在平行四边形内部或边上。△MNP 的面积最大时，DN 等于多少？",
+    "topic": "用菱形对角线的长度求面积",
+    "prompt": "菱形 ABCD 的两条对角线满足 AC＝6、BD＝5。求菱形的面积。",
     "options": [
-      "2",
-      "4",
-      "5",
-      "6"
+      "11",
+      "15",
+      "22",
+      "30"
     ],
-    "answer": 2,
+    "answer": 1,
     "steps": [
-      "以 A 为原点、AB 为水平正方向，记 t＝AM＝AN。由∠DAB＝120°可得 M＝(t，0)、N＝(－t/2，√3t/2)。",
-      "按 60° 旋转向量 MN，选取在平行四边形一侧的等边三角形顶点，得到 P＝(t，√3t)。它可以看成沿 AB 方向走 2t，再沿 AD 方向走 2t 所到的点。",
-      "P 留在图形内必须有 2t≤6、2t≤8。MN＝√3t，面积随 t 增大而增大，故取 t＝3，DN＝8－3＝5。"
+      "菱形的两条对角线互相垂直。以 AC 为公共底边，可以把菱形分成△ABC 和△ACD。",
+      "两个三角形在 AC 边上的高之和等于 BD，所以面积为 AC×BD÷2＝15。"
     ]
   },
   {
-    "id": "luzhou-2026-right-triangle-inradius-from-roots",
+    "id": "yunnan-2025-bookshop-profit-growth-equation",
     "chapter": 2,
     "source": {
       "type": "中考真题",
-      "label": "2026 四川泸州中考 · 第10题",
-      "site": "二一教育 · 四川泸州中考卷与解析",
-      "url": "https://zy.21cnjy.com/25964853",
-      "formatting": "原选择题，题干整理"
+      "label": "2025 云南中考 · 第14题",
+      "site": "考试卷网 · 云南省原卷和解析",
+      "url": "https://kaosj.com/papers/2025/07/2025-zhongkao-math-yunnan-bafcd44735-paper/",
+      "formatting": "据原选择题整理"
     },
-    "topic": "韦达定理与直角三角形内切圆",
-    "prompt": "一直角三角形的两条直角边长是方程 x²－6x＋2＝0 的两个根。求这个三角形的内切圆半径。",
+    "topic": "列一元二次方程表示连续两次增长",
+    "prompt": "一家书店 3 月盈利 6000 元，5 月盈利 6200 元。若 4 月和 5 月各自比上月的增长率都为 x，下面哪个方程正确？",
     "options": [
-      "3－2√2",
-      "3－√2",
-      "2√2－2",
-      "√2－1"
+      "6000(1＋x)²＝6200",
+      "6000(1－x)²＝6200",
+      "6000(1＋2x)＝6200",
+      "6000x²＝6200"
     ],
     "answer": 0,
     "steps": [
-      "设直角边长为 a、b。由根与系数的关系，a＋b＝6，ab＝2。",
-      "设斜边长为 c。勾股定理给出 c²＝a²＋b²＝36－4＝32，所以 c＝4√2。",
-      "从同一点引出的两条切线段等长，直角顶点到两个切点的距离均为半径 r，因此 a＋b－c＝2r，得 r＝3－2√2。"
+      "按照相同增长率，4 月盈利是 3 月盈利乘 (1＋x)。",
+      "5 月要在 4 月的盈利基础上再乘一次 (1＋x)，所以 6000(1＋x)²＝6200。"
     ]
   },
   {
@@ -9253,28 +9240,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "beijing-2026-tangents-chord-intersection",
+    "id": "shenzhen-2026-triangle-square-cut-mock",
     "chapter": 3,
     "source": {
-      "type": "中考真题",
-      "label": "2026 北京中考 · 圆的切线综合题（2）",
-      "site": "夜雨聆风 · 2026 中考相似真题汇编（二）",
-      "url": "https://www.yeyulingfeng.com/wendang/91417927.html",
-      "formatting": "原解答题转单选，引用上一问结论"
+      "type": "中考模拟",
+      "label": "2026 深圳中考模拟 · 二一组卷相似基础卷第6题",
+      "site": "二一组卷 · 相似三角形基础卷收录的深圳模拟题",
+      "url": "https://zujuan.21cnjy.com/paper/view/8111065",
+      "formatting": "据收录的原选择题整理，出处按题库标注"
     },
-    "topic": "用相似传递两条直角边的比",
-    "prompt": "由 P 向⊙O 作切线 PA、PB，切点为 A、B，AC 是直径。过 B 作 AC 的垂线交 AC 于 E、交圆于 D，PC 与 BD 交于 F。已知 CE＝2、tan∠ACD＝√2，且上一问已证∠POA＝∠ACD。求 BF。",
+    "topic": "利用相似求三角形内接正方形的边长",
+    "prompt": "一块锐角三角形材料 ABC，底边 BC＝120 mm，边 BC 上的高为 80 mm。加工出的正方形有一条边在 BC 上，另两个顶点分别在 AB、AC 上。正方形边长是多少？",
     "options": [
-      "1",
-      "√2",
-      "2",
-      "2√2"
+      "60 mm",
+      "48 mm",
+      "36 mm",
+      "24 mm"
     ],
     "answer": 1,
     "steps": [
-      "在 Rt△CED 中，DE＝CE·tan∠ACD＝2√2。直径 AC 平分弦 BD，所以 BE＝DE。",
-      "设 OA＝R。由切线 PA⊥AC 及∠POA＝∠ACD，得 PA＝√2R。又 AC＝2R，故 PA/AC＝√2/2。",
-      "由于 EF∥PA，△CEF∽△CAP，EF＝CE·PA/AC＝√2。F 位于 E、B 之间，故 BF＝2√2－√2＝√2。"
+      "设正方形边长为 x mm，它的上边与 BC 平行，其上方的小三角形与△ABC 相似。",
+      "小三角形的底为 x、高为 80－x，所以 x/120＝(80－x)/80。解得 x＝48。"
     ]
   },
   {
@@ -9427,28 +9413,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "hunan-2026-hyperbola-midpoint-height-ratio",
+    "id": "zhejiang-2024-origin-dilation-six",
     "chapter": 3,
     "source": {
       "type": "中考真题",
-      "label": "2026 湖南中考 · 反比例函数综合题（2）",
-      "site": "夜雨聆风 · 2026 中考相似真题汇编",
-      "url": "https://www.yeyulingfeng.com/wendang/91417916.html",
-      "formatting": "截取原填空题第（2）问转单选"
+      "label": "2024 浙江中考 · 第6题",
+      "site": "自主选拔在线 · 浙江中考原卷 PDF",
+      "url": "https://cdn.zizzs.com/17290671761942024%E5%B9%B4%E6%B5%99%E6%B1%9F%E7%9C%81%E4%B8%AD%E8%80%83%E6%95%B0%E5%AD%A6%E8%AF%95%E5%8D%B7%2B%E7%AD%94%E6%A1%88.pdf#page=1",
+      "formatting": "据原选择题整理，坐标条件足以替代原图"
     },
-    "topic": "横坐标成比例时比较对应高度",
-    "prompt": "A、B 在反比例函数 y＝k/x 的第一象限分支上，k＞0。AD⊥x 轴于 D，E 是 OA 的中点，其中 O 为原点。直线 BE 与 y 轴平行。若 BE＝m·AD，求 m。",
+    "topic": "由一组对应坐标确定原点位似比例",
+    "prompt": "以原点 O 为位似中心，△ABC 变成△A′B′C′。A(－3，1) 对应 A′(－6，2)。若 B(－2，4)，B′ 的坐标是什么？",
     "options": [
-      "1/2",
-      "1",
-      "2",
-      "3/2"
+      "(－4，8)",
+      "(8，－4)",
+      "(－8，4)",
+      "(4，－8)"
     ],
-    "answer": 3,
+    "answer": 0,
     "steps": [
-      "设 A＝(u，v)，则 E＝(u/2，v/2)，且 AD＝v。",
-      "B 的横坐标与 E 相同。反比例函数的横坐标减半时纵坐标变为两倍，故 B＝(u/2，2v)。",
-      "于是 BE＝2v－v/2＝3v/2，得到 m＝3/2。"
+      "A′ 和 A 在从原点出发的同一条射线上，且 A′ 的两个坐标都是 A 的 2 倍。",
+      "同一次位似变换也把 B 的两个坐标分别乘 2，所以 B′ 为 (－4，8)。"
     ]
   },
   {
@@ -9599,102 +9584,103 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "cangzhou-2023-hexagonal-box-tape-mock",
+    "id": "henan-2024-tea-package-front-elevation",
     "chapter": 4,
     "source": {
-      "type": "模拟卷",
-      "label": "2023 河北沧州模拟 · 正六棱柱礼盒绑带题",
-      "site": "夜雨聆风 · 投影与视图真题及地区模拟题",
-      "url": "https://www.yeyulingfeng.com/wendang/384808.html",
-      "formatting": "原选择题，绑带走向文字化"
+      "type": "中考真题",
+      "label": "2024 河南中考 · 第4题",
+      "site": "考试卷网 · 河南省原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-henan-7c7bdab8a7-paper/",
+      "formatting": "按原包装盒简化重绘，原图形选项文字化"
     },
-    "topic": "用主视图尺寸还原正六边形宽度",
-    "prompt": "正六棱柱礼盒的主视图给出高 15 cm、底面相对顶点之间的距离 40 cm。按原图用胶带绕盒三圈，每圈跨过一对相对侧面的中点，且都经过顶面、底面和两侧面。不计重叠。胶带至少约多长？",
+    "topic": "识别主视图中看得见的棱",
+    "prompt": "图中是按原题包装盒外形重绘的示意图。沿箭头从正面观察，哪项能描述它的主视图？",
     "options": [
-      "207.8 cm",
-      "237.8 cm",
-      "297.8 cm",
-      "395.2 cm"
+      "长方形轮廓内有两条竖实线",
+      "长方形轮廓内有两条横实线",
+      "长方形轮廓内只有一条竖实线",
+      "长方形轮廓内有两条斜实线"
+    ],
+    "answer": 0,
+    "steps": [
+      "从正面观察，包装盒整体的高度一致，其主视图外轮廓是长方形。",
+      "正面与两侧面之间的两条竖棱仍看得见，因此轮廓内有两条竖实线。"
+    ],
+    "diagram": {
+      "src": "diagrams/scope-henan-tea.svg",
+      "alt": "直立的茶叶包装盒，朝箭头一侧可看到一块宽面以及左右两块窄面。"
+    }
+  },
+  {
+    "id": "yantai-2024-remove-cube-left-symmetry",
+    "chapter": 4,
+    "source": {
+      "type": "中考真题",
+      "label": "2024 山东烟台中考 · 第3题",
+      "site": "考试卷网 · 山东烟台原卷和解析",
+      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-shandong-yantai-c90bc8ad23-paper/",
+      "formatting": "原立体图按前后两排文字化，保留原方块标号"
+    },
+    "topic": "用左视图判断取走方块后的对称性",
+    "prompt": "小正方体的摆法如下：后排从左到右分别叠 3 块、1 块、2 块，各堆顶上的方块依次标为①、③、④；前排只在最左处叠 2 块，顶上的方块标为②。取走哪一块后，左视图既是轴对称图形又是中心对称图形？",
+    "options": [
+      "①",
+      "②",
+      "③",
+      "④"
+    ],
+    "answer": 0,
+    "steps": [
+      "左视图只看前、后两排各自的最大堆高。原来前排是 2 层、后排是 3 层。",
+      "取走①，后排最高变为 2 层，左视图就成了 2×2 的正方形。取走②会让前排剩 1 层，取走③或④仍保留后排的 3 层，都不满足条件。"
+    ]
+  },
+  {
+    "id": "fujian-2024-box-on-cylinder-top-view",
+    "chapter": 4,
+    "source": {
+      "type": "中考真题",
+      "label": "2024 福建中考 · 第3题",
+      "site": "教习网 · 福建中考原卷和解析",
+      "url": "https://jx.panqjy.cn/doc-16817668.html",
+      "formatting": "据原组合体和选项文字化"
+    },
+    "topic": "辨认两个立体叠放后的俯视轮廓",
+    "prompt": "一个小长方体平放在较宽的直立圆柱顶面上，长方体的底面完全落在圆柱上底面内部。按原题摆放，从正上方能看到什么？",
+    "options": [
+      "外面是矩形，内部是圆",
+      "只有一个圆",
+      "外面是圆，内部是矩形",
+      "两个同心圆"
     ],
     "answer": 2,
     "steps": [
-      "底面的相对顶点相距 40 cm，所以正六边形的边长为 20 cm。对边之间的距离为 2×20×sin60°＝20√3 cm。",
-      "每圈要跨过顶面、底面各一次，并经过两段竖向的侧面，长度为 2×20√3＋2×15。",
-      "三圈总长为 120√3＋90 cm，约为 297.8 cm。"
+      "从上向下看，圆柱的圆形上底面给出外轮廓。",
+      "长方体上表面是矩形，完全落在这个圆形轮廓内。因此圆内还要画一个矩形。"
     ]
   },
   {
-    "id": "anqing-2023-prism-side-projection-height-mock",
+    "id": "jianyang-2024-tree-wall-shadow-45",
     "chapter": 4,
     "source": {
-      "type": "模拟卷",
-      "label": "2023 安徽安庆一模 · 三棱柱投影填空题",
-      "site": "夜雨聆风 · 投影与视图真题及地区模拟题",
-      "url": "https://www.yeyulingfeng.com/wendang/384808.html",
-      "formatting": "原填空题转单选，原图的对应尺寸文字化"
+      "type": "期末真题",
+      "label": "2024 四川成都简阳期末 · 树影投墙填空题",
+      "site": "教习网 · 投影专题收录的成都简阳期末题",
+      "url": "https://jx.panqjy.cn/doc-17760730.html",
+      "formatting": "据原期末填空题改为单选"
     },
-    "topic": "把左视图宽度对应到俯视图",
-    "prompt": "三棱柱俯视图中的三角形 EFG 满足 EF＝6 cm，EG＝10 cm，∠EGF＝30°。原图将左视图的宽 AB 与 E 到 FG 的垂直距离对应。AB 长多少？",
+    "topic": "用等腰直角三角形还原墙上的树影",
+    "prompt": "一棵大树竖直立在水平地面上，树脚距竖直墙 8 m。太阳光与地面成 45°，树梢的影子落在墙上距地面 2 m 的位置。树高多少？",
     "options": [
-      "3 cm",
-      "5 cm",
-      "5√3 cm",
-      "6 cm"
-    ],
-    "answer": 1,
-    "steps": [
-      "从 E 向 FG 所在直线作垂线，垂足为 H。Rt△EGH 中 EG＝10 cm，且夹角的正弦为 sin30°。",
-      "因此 EH＝10×sin30°＝5 cm。俯视图和左视图的同一深度对应，AB＝EH＝5 cm。"
-    ]
-  },
-  {
-    "id": "projection-2026-two-buildings-blind-zone-mock",
-    "chapter": 4,
-    "source": {
-      "type": "模拟卷",
-      "label": "2026 中考投影与视图考前模拟 · 第19题（2）",
-      "site": "二一教育 · 2026 中考投影与视图考前预测卷",
-      "url": "https://zy.21cnjy.com/25875803",
-      "formatting": "原解答题转单选，采用原图视点模型"
-    },
-    "topic": "利用视角和遮挡求行驶距离",
-    "prompt": "小明在水平公路上驶近前方一幢 25 m 高的大楼。按原题模型把视点看作在公路地面上。同一条直线上，第一次看楼顶的仰角是 30°，第二次刚好看不到后面的大楼时，看前楼楼顶的仰角是 45°。两次之间车向前开了约多少米？",
-    "options": [
-      "12.5",
-      "18.3",
-      "25.0",
-      "43.3"
-    ],
-    "answer": 1,
-    "steps": [
-      "第一次，视点距前楼楼脚 25/tan30°＝25√3 m。",
-      "第二次，视点距前楼楼脚 25/tan45°＝25 m。",
-      "向前行驶的距离是两者之差，25(√3－1)≈18.3 m。"
-    ]
-  },
-  {
-    "id": "projection-2026-cat-on-step-solar-shadow-mock",
-    "chapter": 4,
-    "source": {
-      "type": "模拟卷",
-      "label": "2026 中考投影与视图考前模拟 · 第18题（2）",
-      "site": "二一教育 · 2026 中考投影与视图考前预测卷",
-      "url": "https://zy.21cnjy.com/25875803",
-      "formatting": "截取原解答题第（2）问转单选"
-    },
-    "topic": "判断阳光遮挡边界落在哪一级",
-    "prompt": "一栋楼在太阳光与地面成 60° 时，地面影长为 10 m。楼后一段台阶距楼脚 17.2 m，第一级水平踏面高 0.2 m，小猫就在这一级。光线与地面夹角变为 45° 时，楼影能否遮到小猫所在的踏面？",
-    "options": [
-      "能，阴影高度超过 0.2 m",
-      "能，阴影高度正好等于 0.2 m",
-      "不能，阴影边界在台阶处低于 0.2 m",
-      "不能用这些数据判断"
+      "6 m",
+      "8 m",
+      "10 m",
+      "16 m"
     ],
     "answer": 2,
     "steps": [
-      "楼高 10tan60°＝10√3≈17.32 m。",
-      "光线成 45° 时，经过楼顶的边界光线每向前 1 m 就下降 1 m。到台阶前沿时，边界只剩约 17.32－17.2＝0.12 m 高。",
-      "0.12 m 低于踏面 0.2 m。更向后的边界只会更低，所以小猫所在踏面没有被楼影遮到。"
+      "过墙上的影子顶端向树干作水平线。它和树梢光线构成一个等腰直角三角形，两条直角边相等。",
+      "水平直角边长 8 m，所以竖直的高度差也是 8 m。加上影子顶端离地的 2 m，树高为 10 m。"
     ]
   },
   {
@@ -9933,7 +9919,7 @@ window.mathQuestions = [
     "prompt": "拱桥底端 A、B 相距 20 m，顶部在两端正中上方 10 m。以 A 为原点、AB 为 x 轴，山顶 F＝(364，331)。一人站在拱桥上横坐标为 2 的位置，眼睛比脚高 1.6 m。按原题模型，拱桥本身是否挡住他望向山顶的视线？",
     "options": [
       "会，有一段拱桥高于视线",
-      "会，视线与拱桥相切",
+      "会，桥面和视线只在一个位置接触",
       "不会，视线始终在拱桥上方",
       "由给定数据无法判断"
     ],
@@ -10308,53 +10294,51 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "yaan-2024-rectangle-diagonal-fold-cosine",
+    "id": "neijiang-2025-rhombus-compass-construction",
     "chapter": 1,
     "source": {
       "type": "中考真题",
-      "label": "2024 四川雅安中考 · 矩形沿对角线翻折题",
-      "site": "考试卷网 · 2024 四川雅安中考数学卷",
-      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-sichuan-944ed3a9a8-paper/",
-      "formatting": "据原填空题转单选"
+      "label": "2025 四川内江中考 · 第10题",
+      "site": "考试卷网 · 四川内江原卷和解析",
+      "url": "https://kaosj.com/papers/2025/07/2025-zhongkao-math-sichuan-7476e1c6fa-paper/",
+      "formatting": "按原卷作图步骤文字化"
     },
-    "topic": "折叠保角与勾股方程",
-    "prompt": "把矩形 ABCD 沿 BD 折叠，C 的像为 E。BE 与 AD 交于 F。若 AB＝6、BC＝8，求 cos∠ABF。",
+    "topic": "等长尺规作图与菱形对角线平分内角",
+    "prompt": "在一个 40° 角的两条边上，以顶点 A 为起点各截取 1 个单位，得到 B、D。分别以 B、D 为圆心、以 1 为半径画弧，取不同于 A 的交点 C。求∠BDC。",
     "options": [
-      "3/5",
-      "4/5",
-      "24/25",
-      "7/25"
-    ],
-    "answer": 2,
-    "steps": [
-      "折叠给出 ∠DBF＝∠DBC。又 AD∥BC，所以 ∠BDF＝∠DBC，因而 BF＝DF。",
-      "令 BF＝x，则 AF＝8－x。在 Rt△ABF 中，6²＋(8－x)²＝x²，得 x＝25/4。",
-      "cos∠ABF＝AB/BF＝6÷(25/4)＝24/25。"
-    ]
-  },
-  {
-    "id": "beijing-2025-square-foot-area",
-    "chapter": 1,
-    "source": {
-      "type": "中考真题",
-      "label": "2025 北京中考 · 正方形面积填空题",
-      "site": "KMath · 2025 北京中考数学真题及解析",
-      "url": "https://kmath.cn/math/papername.aspx?paperid=2029",
-      "formatting": "据原填空题转单选"
-    },
-    "topic": "把直角三角形的边投影成面积的高",
-    "prompt": "正方形 ABCD 的边长是 1，E 在 CD 上，∠EBC＝30°。从 C 向 BE 作垂线，垂足为 F。求 △ABF 的面积。",
-    "options": [
-      "1/8",
-      "1/4",
-      "√3/4",
-      "3/8"
+      "64°",
+      "66°",
+      "68°",
+      "70°"
     ],
     "answer": 3,
     "steps": [
-      "在 Rt△BCF 中，BF＝BC·cos30°＝√3/2。",
-      "因为 AB⊥BC，所以 BF 与 AB 的夹角为 60°。F 到 AB 的距离是 BF·sin60°＝3/4。",
-      "以 AB 为底，△ABF 的面积为 1×(3/4)/2＝3/8。"
+      "由截取和画弧可知 AB＝BC＝CD＝DA，故 ABCD 为菱形。",
+      "相邻内角互补，所以∠ADC＝180°－40°＝140°。对角线 BD 平分∠ADC，因此∠BDC＝70°。"
+    ]
+  },
+  {
+    "id": "lanzhou-2024-construct-rectangle-from-isosceles",
+    "chapter": 1,
+    "source": {
+      "type": "中考真题",
+      "label": "2024 甘肃兰州中考 · 矩形判定解答题（1）",
+      "site": "二一教育 · 兰州中考题及解析",
+      "url": "https://zy.21cnjy.com/25341183",
+      "formatting": "据原解答题第（1）问改为单选"
+    },
+    "topic": "等腰三角形的中线与三直角判定",
+    "prompt": "△ABC 中，AB＝AC，D 是 BC 的中点。过 C 作 AD 的平行线，与过 A 所作的 AD 的垂线交于 E。四边形 ADCE 一定是哪一种？",
+    "options": [
+      "矩形",
+      "菱形",
+      "正方形",
+      "等腰梯形"
+    ],
+    "answer": 0,
+    "steps": [
+      "等腰△ABC 底边上的中线 AD 同时也是高，所以∠ADC＝90°。",
+      "CE∥AD，且 AE⊥AD，故∠DCE 和∠EAD 也是直角。有三个直角的四边形是矩形。"
     ]
   },
   {
@@ -10890,27 +10874,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "bazhong-2024-twelve-similar-right-triangles",
+    "id": "yunnan-2025-parallel-corresponding-length-eight",
     "chapter": 3,
     "source": {
       "type": "中考真题",
-      "label": "2024 四川巴中中考 · 第11题",
-      "site": "教习网 · 2024 中考图形相似原题及解析",
-      "url": "https://jx.panqjy.cn/doc-16915060.html",
-      "formatting": "据原图把六级相似三角形的次序文字化"
+      "label": "2025 云南中考 · 第8题",
+      "site": "考试卷网 · 云南省原卷和解析",
+      "url": "https://kaosj.com/papers/2025/07/2025-zhongkao-math-yunnan-bafcd44735-paper/",
+      "formatting": "据原选择题整理"
     },
-    "topic": "用连续的对应边比计算螺旋长度",
-    "prompt": "原题图案中，12 个相似直角三角形绕 O 拼满一周，每个三角形在 O 处的角相等。前六个依次是 △OAB、△OBC、△OCD、△ODE、△OEF、△OFG，这六个三角形的直角顶点依次为 A、B、C、D、E、F。若 OA＝1，求 OG。",
+    "topic": "用平行线得到相似三角形的边长比",
+    "prompt": "△ABC 中，D 和 E 分别在 AB、AC 上，且 DE∥BC。若 AD/AB＝1/2，求 DE/BC。",
     "options": [
-      "27/64",
-      "16/9",
-      "64/27",
-      "8√3/9"
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/5"
     ],
-    "answer": 2,
+    "answer": 0,
     "steps": [
-      "每个三角形在 O 处的锐角为 360°÷12＝30°。△OAB 中，OA 是这个角的邻直角边，OB 是斜边，OA/OB＝cos30°＝√3/2。",
-      "从 OA 到 OG 连续经过六次相同的长度倍率 2/√3。因此 OG＝(2/√3)⁶＝64/27。"
+      "DE∥BC，得到∠ADE＝∠ABC、∠AED＝∠ACB，所以△ADE∽△ABC。",
+      "相似三角形对应边之比相同，DE/BC＝AD/AB＝1/2。"
     ]
   },
   {
@@ -11034,28 +11018,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "xian-2023-flag-on-platform-shadow-mock",
+    "id": "linxia-2024-pottery-handles-views",
     "chapter": 4,
     "source": {
-      "type": "模拟卷",
-      "label": "2023 陕西西安模拟 · 升旗台影长题",
-      "site": "夜雨聆风 · 投影与视图历年真题及地区模拟",
-      "url": "https://www.yeyulingfeng.com/wendang/134110.html",
-      "formatting": "据原解答题转单选，斜坡位置关系文字化"
+      "type": "中考真题",
+      "label": "2024 甘肃临夏州中考 · 第2题",
+      "site": "夜雨聆风 · 视图与投影真题及解析",
+      "url": "https://www.yeyulingfeng.com/wendang/133013.html",
+      "formatting": "根据原图罐口及两耳的位置文字化"
     },
-    "topic": "把斜坡投影还原成水平与竖直距离",
-    "prompt": "旗杆立在平台上。沿影子方向，旗杆脚到平台边缘的水平距离为 2 m，再沿 30° 的下坡走 2 m 到地面。影子末端距坡脚又有 7 m。同一时刻，水平地面上 1.8 m 的立杆影长为 1.2 m。旗杆有多高？",
+    "topic": "判断罐耳在不同观察方向的投影",
+    "prompt": "原题中一件直立的马家窑双耳彩陶，罐身绕中轴对称，两耳分别在罐身左、右侧同一高度，正面能同时看见两耳。比较原题三个观察方向的视图，哪一项正确？",
     "options": [
-      "(12.5＋1.5√3) m",
-      "(13.5＋1.5√3) m",
-      "(14.5＋1.5√3) m",
-      "(9＋√3) m"
+      "主视图和左视图完全相同",
+      "主视图和俯视图完全相同",
+      "左视图和俯视图完全相同",
+      "三个视图各不相同"
     ],
-    "answer": 0,
+    "answer": 3,
     "steps": [
-      "斜坡的水平投影为 2cos30°＝√3 m，竖直降幅为 2sin30°＝1 m。旗杆与影尖的水平距离是 9＋√3 m。",
-      "阳光方向一定，竖直高度差与水平长度的比为 1.8/1.2＝1.5。旗杆顶到地面的总高度是 1.5(9＋√3) m。",
-      "从总高度减去平台比地面高的 1 m，得旗杆高 (12.5＋1.5√3) m。"
+      "从正面看，两耳分列在罐身轮廓的两侧。从左面看，两耳沿观察方向重合，不会同时分列在两个边缘。",
+      "从正上方看，能看到罐口及器身的平面轮廓，这与两个显示高度的竖向视图不同。"
     ]
   },
   {
@@ -11084,27 +11067,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "projection-2026-cone-lateral-from-views-mock",
+    "id": "wuhan-2024-four-cube-front-view-mock",
     "chapter": 4,
     "source": {
-      "type": "模拟卷",
-      "label": "2026 中考投影与视图考前模拟 · 第4题",
-      "site": "二一教育 · 2026 中考投影与视图考前预测卷",
-      "url": "https://zy.21cnjy.com/25875803",
-      "formatting": "据原选择题将三视图和尺寸文字化"
+      "type": "中考模拟",
+      "label": "2024 湖北武汉中考一模 · 正方体主视图题",
+      "site": "教习网 · 视图与投影学案收录的武汉一模",
+      "url": "https://jx.panqjy.cn/doc-18461863.html",
+      "formatting": "原图形及选项文字化"
     },
-    "topic": "用视图给出的直径和母线求侧面积",
-    "prompt": "某几何体的主视图、左视图都是相同的等腰三角形，底边长 10 cm、腰长 13 cm，俯视图是一个带中心点的圆。几何体的侧面积是多少？",
+    "topic": "辨认第二层方块所在的列",
+    "prompt": "由四个同样大小的小正方体搭成几何体。按原题指定的方向观察，图中朝向观察者的一排从左到右并列三块，第四块叠在最左一块上。它的主视图是哪一个？",
     "options": [
-      "60π cm²",
-      "65π cm²",
-      "90π cm²",
-      "130π cm²"
+      "底排三个方格，上排仅最左一格",
+      "底排三个方格，上排仅正中一格",
+      "底排三个方格，上排仅最右一格",
+      "两排各两个方格"
     ],
-    "answer": 1,
+    "answer": 0,
     "steps": [
-      "由视图还原为直立圆锥。三角形底边是圆锥底面直径，故半径 r＝5 cm，腰长对应圆锥母线 l＝13 cm。",
-      "展开圆锥侧面，扇形面积是底面周长乘母线的一半，即 πrl＝65π cm²。"
+      "从正面看，以水平方向的位置分列，底层三块对应连续的三个正方形。",
+      "第四块只提高了最左一列，不会给中间或右边增加方格，所以第二层只有最左一格。"
     ]
   },
   {
@@ -11180,28 +11163,27 @@ window.mathQuestions = [
     ]
   },
   {
-    "id": "suining-2024-adjustable-desk-lamp-projection",
+    "id": "suining-2026-funnel-top-projection",
     "chapter": 4,
     "source": {
       "type": "中考真题",
-      "label": "2024 四川遂宁中考 · 第19题",
-      "site": "考试卷网 · 2024 四川遂宁中考数学卷",
-      "url": "https://kaosj.com/papers/2024/07/2024-zhongkao-math-sichuan-945b0aa818-paper/",
-      "formatting": "据原解答题把投射方向和位置关系文字化"
+      "label": "2026 四川遂宁中考 · 第2题",
+      "site": "教习网 · 四川遂宁原卷和解析",
+      "url": "https://jx.panqjy.cn/doc-18510363.html",
+      "formatting": "据原图形选择题文字化"
     },
-    "topic": "先由斜射宽求灯带长度，再求竖直投影",
-    "prompt": "台灯的竖直灯柱高 40 cm。灯带从灯柱顶端伸出，与桌面成 9° 时，垂直于灯带的光线在桌面上照出 35 cm 的宽度。灯带绕灯柱顶端上抬至与桌面成 30°，最高点离桌面约多少？取 cos9°≈0.99，保留一位小数。",
+    "topic": "从上方区分漏斗外口与中心小孔",
+    "prompt": "常见的化学漏斗按原图竖直摆放，大口朝上，下面细管与圆形斗口共用一条竖直中心轴。从正上方观察，外口和能直接看见的小孔形成什么图形？",
     "options": [
-      "49.0 cm",
-      "55.0 cm",
-      "57.3 cm",
-      "75.0 cm"
+      "只有一个实线圆",
+      "两个大小不同的同心实线圆",
+      "一实一虚两个同心圆",
+      "两个位置错开的圆"
     ],
-    "answer": 2,
+    "answer": 1,
     "steps": [
-      "第一次的两条边界光线平行。把桌面上长 35 cm 的照射底边平移至灯柱顶端，并投影到灯带方向，灯带长为 35cos9°≈34.65 cm。",
-      "抬到 30° 时，灯带顶端相对灯柱顶端的竖直升高量为 34.65sin30°＝17.325 cm。",
-      "加上灯柱本身的 40 cm，得到 57.325 cm，保留一位小数为 57.3 cm。"
+      "大圆形斗口给出外圆。透过斗口可以直接看见位于中心的圆形小孔，小孔轮廓也用实线表示。",
+      "斗口和小孔的圆心都在同一竖直轴上。从上方投影时圆心重合，因此是两个同心实线圆。"
     ]
   },
   {

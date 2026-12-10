@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 230" role="img">
+  <rect width="360" height="230" rx="12" fill="#f3f8f8"/>
+  <g stroke="#33595a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M112 40l27-16h82l27 16-27 17h-82z" fill="#e0f1ec"/>
+    <path d="M112 40l27 17v119l-27-17z" fill="#aedacf"/>
+    <path d="M139 57h82v119h-82z" fill="#c7e8e0"/>
+    <path d="M221 57l27-17v119l-27 17z" fill="#aedacf"/>
+    <path d="M180 210v-25m-6 7 6-7 6 7" fill="none"/>
+  </g>
+  <text x="180" y="119" font-family="sans-serif" font-size="14" fill="#33595a" text-anchor="middle">茶叶盒</text>
+  <text x="228" y="207" font-family="sans-serif" font-size="14" fill="#33595a" text-anchor="middle">主视方向</text>
+</svg>
