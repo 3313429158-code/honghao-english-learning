@@ -4,13 +4,21 @@ const rewards = window.HongrenRewards;
 const game = document.querySelector('#game');
 const route = document.querySelector('#route');
 const balance = document.querySelector('#balance');
-const units = ['搬家', '艺术', '保护自己', '力与运动', '发明'];
+const deliveryCount = document.querySelector('#delivery-count');
+const stops = [
+  { name: '新邻里', icon: '🏠', parcel: '入住资料', task: '新邻居等着收资料。核对信封上的英文信息。' },
+  { name: '艺术馆', icon: '🎨', parcel: '展品说明卡', task: '展览快开门了。帮馆员核对展品里的英文信息。' },
+  { name: '安全站', icon: '⛑️', parcel: '安全巡查包', task: '值班员要登记安全信息。帮他核对包裹里的英文内容。' },
+  { name: '运动工坊', icon: '🛠️', parcel: '测试记录', task: '工坊正在做推拉实验。帮师傅核对记录上的英文。' },
+  { name: '发明馆', icon: '💡', parcel: '发明展档案', task: '讲解员在准备发明展。帮她核对档案里的英文。' }
+];
 const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话' };
 const byId = new Map(englishDailyQuestions.flat().map((question) => [question[0], question]));
 let day;
 let questionIds;
 let run;
 let activeIndex;
+let stopOpen = false;
 let showingFeedback = false;
 let saving = false;
 
@@ -45,18 +53,63 @@ function initialise() {
   render();
 }
 
-function renderRoute(answers, current) {
-  const stops = units.map((unit, index) => {
+function renderRoute(answers) {
+  deliveryCount.textContent = '已送达 ' + answers.length + ' / ' + stops.length;
+  const buildings = stops.map(({ name, icon }, index) => {
     const stop = element('li', '', 'stop');
-    stop.append(element('strong', String(index + 1)), element('span', unit));
-    if (answers[index]) {
-      stop.classList.add(answers[index].correct ? 'correct' : 'review');
-      stop.setAttribute('aria-label', unit + (answers[index].correct ? '，答对' : '，已完成，需回练'));
+    const button = element('button', '', 'location');
+    const building = element('span', '', 'building');
+    const symbol = element('span', icon, 'building-icon');
+    symbol.setAttribute('aria-hidden', 'true');
+    building.append(symbol);
+    button.type = 'button';
+    const delivered = Boolean(answers[index]);
+    button.disabled = delivered;
+    if (delivered) {
+      stop.classList.add('delivered');
+      const stamp = element('span', '✓', 'stamp');
+      stamp.setAttribute('aria-hidden', 'true');
+      building.append(stamp);
+      button.setAttribute('aria-label', name + '，已送达');
+    } else if (stopOpen && index === activeIndex) {
+      button.setAttribute('aria-current', 'step');
     }
-    if (index === current) stop.setAttribute('aria-current', 'step');
+    button.append(building, element('span', name, 'location-name'));
+    button.addEventListener('click', () => visit(index));
+    stop.append(button);
     return stop;
   });
-  route.replaceChildren(...stops);
+  route.replaceChildren(...buildings);
+}
+
+function visit(index) {
+  if (showingFeedback || saving) return;
+  if (index !== activeIndex) {
+    const text = '这里是' + stops[index].name + '。这件包裹要送到' + stops[activeIndex].name + '。';
+    const hint = game.querySelector('.map-hint, .notice');
+    if (hint) hint.textContent = text;
+    return;
+  }
+  if (!stopOpen) {
+    stopOpen = true;
+    route.querySelectorAll('button')[index].setAttribute('aria-current', 'step');
+    renderQuestion();
+  }
+  game.querySelector('h2').focus();
+}
+
+function showParcel() {
+  const current = stops[activeIndex];
+  const heading = title('待送件 · ' + current.parcel);
+  const parcel = element('div', '', 'shipping-ticket');
+  const icon = element('span', '📦', 'parcel-icon');
+  icon.setAttribute('aria-hidden', 'true');
+  const info = element('div', '', 'parcel-info');
+  info.append(heading, element('p', '送往 ' + current.name + '。在地图上找到它。'));
+  parcel.append(icon, info);
+  const hint = element('p', '', 'notice map-hint');
+  hint.setAttribute('role', 'status');
+  game.replaceChildren(parcel, hint);
 }
 
 function title(text, className) {
@@ -101,17 +154,21 @@ function listenControls(prompt, promptNode, error) {
 
 function render() {
   showingFeedback = false;
+  stopOpen = false;
   const answers = run?.answers ?? [];
   activeIndex = answers.length;
-  renderRoute(answers, activeIndex);
-  if (activeIndex === questionIds.length) {
-    showResults(answers);
-    return;
-  }
+  renderRoute(answers);
+  if (activeIndex === questionIds.length) showResults(answers);
+  else showParcel();
+}
 
+function renderQuestion() {
+  const current = stops[activeIndex];
   const [, , type, prompt, answersOrWord, explanation] = byId.get(questionIds[activeIndex]);
   const correctAnswer = Array.isArray(answersOrWord) ? answersOrWord[0] : answersOrWord;
-  const heading = title('Unit ' + (activeIndex + 1) + ' · ' + names[type]);
+  const heading = title(current.name + ' · ' + current.parcel);
+  const note = element('p', current.task, 'mission-note');
+  const typeLabel = element('p', names[type], 'task-type');
   const promptNode = element('p', type === 'listen' ? '听完问句，选出合适的答语。' : prompt, 'prompt');
   promptNode.id = 'question-prompt';
   if (type !== 'listen') promptNode.lang = 'en';
@@ -152,10 +209,10 @@ function render() {
     form.append(label);
   }
 
-  const submit = element('button', '确认答案', 'primary');
+  const submit = element('button', '核对英文', 'primary');
   submit.type = 'submit';
   form.append(notice, submit);
-  game.replaceChildren(heading, promptNode, form);
+  game.replaceChildren(heading, note, typeLabel, promptNode, form);
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -187,15 +244,21 @@ function render() {
       window.speechSynthesis?.cancel();
       if (type === 'listen') promptNode.textContent = prompt;
       promptNode.lang = 'en';
-      renderRoute(run.answers, activeIndex);
-      const next = element('button', run.answers.length === questionIds.length ? '看今日成绩' : '下一关', 'primary');
-      next.type = 'button';
-      next.addEventListener('click', () => {
+      const delivery = element('button', correct ? '投递包裹' : '用正确标签投递', 'primary dispatch');
+      delivery.type = 'button';
+      const box = element('span', '📦');
+      box.setAttribute('aria-hidden', 'true');
+      delivery.prepend(box);
+      delivery.addEventListener('click', async () => {
+        delivery.disabled = true;
+        await flyParcel(delivery, route.querySelectorAll('.building')[activeIndex]).catch(() => {});
+        run = rewards.get().englishDaily?.[day];
         render();
         game.querySelector('h2').focus();
       });
-      form.replaceWith(feedback(correct, answer, correctAnswer, explanation), next);
-      game.querySelector('[role="status"]').focus();
+      const result = feedback(correct, answer, correctAnswer, explanation);
+      form.replaceWith(result, delivery);
+      result.focus();
     } catch {
       notice.textContent = '答案暂时没有保存，请再试一次。';
       submit.disabled = false;
@@ -203,6 +266,29 @@ function render() {
       saving = false;
     }
   });
+}
+
+async function flyParcel(button, building) {
+  if (!building?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const start = button.getBoundingClientRect();
+  const end = building.getBoundingClientRect();
+  const x = start.left + start.width / 2;
+  const y = start.top + start.height / 2;
+  const dx = end.left + end.width / 2 - x;
+  const dy = end.top + end.height / 2 - y;
+  const parcel = element('span', '📦', 'flying-parcel');
+  parcel.setAttribute('aria-hidden', 'true');
+  parcel.style.left = x + 'px';
+  parcel.style.top = y + 'px';
+  document.body.append(parcel);
+  try {
+    await parcel.animate([
+      { transform: 'translate(-50%, -50%) scale(.9)', opacity: 1 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.55)', opacity: .75 }
+    ], { duration: 300, easing: 'cubic-bezier(.2, .75, .3, 1)' }).finished;
+  } finally {
+    parcel.remove();
+  }
 }
 
 function feedback(correct, answer, expected, explanation) {
@@ -216,8 +302,8 @@ function feedback(correct, answer, expected, explanation) {
 
 function showResults(answers) {
   const correct = answers.filter((answer) => answer.correct).length;
-  const heading = title('今天过关了', 'result-title');
-  const result = element('p', '答对 ' + correct + ' / 5 题，获得 ' + correct * 2 + ' 积分。', 'result-summary');
+  const heading = title('今日派送完成', 'result-title');
+  const result = element('p', '5 件包裹全部送达。答对 ' + correct + ' 题，获得 ' + correct * 2 + ' 积分。', 'result-summary');
   const review = answers.flatMap(({ answer, correct }, index) => {
     if (correct) return [];
     const [, , , prompt, options, explanation] = byId.get(questionIds[index]);
