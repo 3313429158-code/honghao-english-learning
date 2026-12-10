@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="宏仁的英语闯关。开车到小镇五站，完成每天的英语派件。">
   <title>小镇快递员 · 英语过五关</title>
-  <link rel="stylesheet" href="daily.css?v=drive1">
-  <script src="../learning-rewards.js?v=english-daily1" defer></script>
-  <script src="questions.js" defer></script>
+  <link rel="stylesheet" href="daily.css?v=units2">
+  <script src="../learning-rewards.js?v=english-units2" defer></script>
+  <script src="questions.js?v=units2" defer></script>
   <script src="town-map.js?v=drive1" defer></script>
-  <script src="daily.js?v=drive1" defer></script>
+  <script src="daily.js?v=units2" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -20,6 +20,13 @@
     <div class="intro">
       <h1>小镇快递员</h1>
       <p>每天送 5 件包裹，顺路复习 U1–U5。</p>
+    </div>
+    <div class="route-modes">
+      <div id="route-modes" role="group" aria-label="练习方式">
+        <button type="button" data-mode="unit" aria-pressed="true">按单元</button>
+        <button type="button" data-mode="mixed" aria-pressed="false">混合刷</button>
+      </div>
+      <p id="mode-note"></p>
     </div>
     <section class="town" aria-labelledby="town-title">
       <header class="town-header">
