@@ -152,6 +152,28 @@ window.HongrenRewards = (() => {
       return true;
     });
   }
+  function recordDialogueDeskAnswers(stage, submissions) {
+    const sizes = { reply: 4, ask: 4, thread: 5, u4: 5, u5: 5 };
+    if (!Object.hasOwn(sizes, stage) || !Array.isArray(submissions)) return false;
+    const isQuick = stage === 'reply' || stage === 'ask';
+    const isPractice = isQuick || stage === 'thread';
+    const size = sizes[stage];
+    const optionCount = isQuick ? 3 : stage === 'thread' ? 6 : 5;
+    if (submissions.length !== (isQuick ? 1 : size) ||
+        new Set(submissions.map((entry) => entry.index)).size !== submissions.length ||
+        !submissions.every(({ index, choice, correct }) => Number.isInteger(index) && index >= 0 && index < size &&
+          Number.isInteger(choice) && choice >= 0 && choice < optionCount && typeof correct === 'boolean')) return false;
+
+    return update((state) => {
+      const desk = state.dialogueDesk ??= {};
+      const answers = desk[stage] ??= {};
+      if (submissions.some(({ index }) => Object.hasOwn(answers, index))) return false;
+      for (const { index, choice, correct } of submissions) answers[index] = { choice, correct };
+      const points = isPractice ? 2 * submissions.filter(({ correct }) => correct).length : 0;
+      state.points += points;
+      return { points };
+    });
+  }
   const pointsPerPaperQuestion = 5;
   function awardPaperQuestions(questionIds) {
     if (!questionIds.length) return Promise.resolve(0);
@@ -234,6 +256,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
