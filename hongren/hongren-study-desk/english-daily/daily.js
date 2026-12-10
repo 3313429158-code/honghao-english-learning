@@ -3,17 +3,21 @@
 const rewards = window.HongrenRewards;
 const game = document.querySelector('#game');
 const route = document.querySelector('#route');
+const drivingControls = document.querySelector('#driving-controls');
+const drivingStatus = document.querySelector('#driving-status');
 const balance = document.querySelector('#balance');
 const deliveryCount = document.querySelector('#delivery-count');
 const stops = [
-  { name: '新邻里', icon: '🏠', parcel: '入住资料', task: '新邻居等着收资料。核对信封上的英文信息。' },
-  { name: '艺术馆', icon: '🎨', parcel: '展品说明卡', task: '展览快开门了。帮馆员核对展品里的英文信息。' },
-  { name: '安全站', icon: '⛑️', parcel: '安全巡查包', task: '值班员要登记安全信息。帮他核对包裹里的英文内容。' },
-  { name: '运动工坊', icon: '🛠️', parcel: '测试记录', task: '工坊正在做推拉实验。帮师傅核对记录上的英文。' },
-  { name: '发明馆', icon: '💡', parcel: '发明展档案', task: '讲解员在准备发明展。帮她核对档案里的英文。' }
+  { name: '新邻里', parcel: '入住资料', task: '新邻居等着收资料。核对信封上的英文信息。' },
+  { name: '艺术馆', parcel: '展品说明卡', task: '展览快开门了。帮馆员核对展品里的英文信息。' },
+  { name: '安全站', parcel: '安全巡查包', task: '值班员要登记安全信息。帮他核对包裹里的英文内容。' },
+  { name: '运动工坊', parcel: '测试记录', task: '工坊正在做推拉实验。帮师傅核对记录上的英文。' },
+  { name: '发明馆', parcel: '发明展档案', task: '讲解员在准备发明展。帮她核对档案里的英文。' }
 ];
 const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话' };
 const byId = new Map(englishDailyQuestions.flat().map((question) => [question[0], question]));
+const carStorageKey = 'hongren.english-daily.car';
+let town;
 let day;
 let questionIds;
 let run;
@@ -53,49 +57,41 @@ function initialise() {
   render();
 }
 
-function renderRoute(answers) {
-  deliveryCount.textContent = '已送达 ' + answers.length + ' / ' + stops.length;
-  const buildings = stops.map(({ name, icon }, index) => {
-    const stop = element('li', '', 'stop');
-    const button = element('button', '', 'location');
-    const building = element('span', '', 'building');
-    const symbol = element('span', icon, 'building-icon');
-    symbol.setAttribute('aria-hidden', 'true');
-    building.append(symbol);
-    button.type = 'button';
-    const delivered = Boolean(answers[index]);
-    button.disabled = delivered;
-    if (delivered) {
-      stop.classList.add('delivered');
-      const stamp = element('span', '✓', 'stamp');
-      stamp.setAttribute('aria-hidden', 'true');
-      building.append(stamp);
-      button.setAttribute('aria-label', name + '，已送达');
-    } else if (stopOpen && index === activeIndex) {
-      button.setAttribute('aria-current', 'step');
-    }
-    button.append(building, element('span', name, 'location-name'));
-    button.addEventListener('click', () => visit(index));
-    stop.append(button);
-    return stop;
-  });
-  route.replaceChildren(...buildings);
+function startingPosition() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(carStorageKey));
+    if (saved?.day === day && Number.isInteger(saved.node) && townNodes[saved.node]) return saved.node;
+  } catch { /* The daily answers can still determine the starting point. */ }
+  return townBuildings[activeIndex - 1]?.node ?? depotNode;
 }
 
-function visit(index) {
-  if (showingFeedback || saving) return;
-  if (index !== activeIndex) {
-    const text = '这里是' + stops[index].name + '。这件包裹要送到' + stops[activeIndex].name + '。';
-    const hint = game.querySelector('.map-hint, .notice');
-    if (hint) hint.textContent = text;
-    return;
-  }
-  if (!stopOpen) {
+function setRoute(position) {
+  town.setTrip({
+    position,
+    nextStop: activeIndex,
+    completed: activeIndex,
+    canDrive: !stopOpen && activeIndex < stops.length
+  });
+}
+
+function reachPosition(node, focus = true) {
+  try {
+    sessionStorage.setItem(carStorageKey, JSON.stringify({ day, node }));
+  } catch { /* Driving still works when the browser blocks session storage. */ }
+  const destination = stops[activeIndex];
+  if (!destination) return;
+  const place = townBuildings.find((building) => building.node === node);
+  if (place === townBuildings[activeIndex]) {
     stopOpen = true;
-    route.querySelectorAll('button')[index].setAttribute('aria-current', 'step');
+    setRoute(node);
+    drivingStatus.textContent = '已到达' + destination.name;
     renderQuestion();
+    if (focus) game.querySelector('h2').focus();
+  } else if (place) {
+    drivingStatus.textContent = '这里是' + place.name + '。请开往' + destination.name + '。';
+  } else {
+    drivingStatus.textContent = '开往' + destination.name + '，在黄色停车点停靠。';
   }
-  game.querySelector('h2').focus();
 }
 
 function showParcel() {
@@ -105,11 +101,9 @@ function showParcel() {
   const icon = element('span', '📦', 'parcel-icon');
   icon.setAttribute('aria-hidden', 'true');
   const info = element('div', '', 'parcel-info');
-  info.append(heading, element('p', '送往 ' + current.name + '。在地图上找到它。'));
+  info.append(heading, element('p', '送往' + current.name + '。到站后核对英文标签。'));
   parcel.append(icon, info);
-  const hint = element('p', '', 'notice map-hint');
-  hint.setAttribute('role', 'status');
-  game.replaceChildren(parcel, hint);
+  game.replaceChildren(parcel);
 }
 
 function title(text, className) {
@@ -157,9 +151,16 @@ function render() {
   stopOpen = false;
   const answers = run?.answers ?? [];
   activeIndex = answers.length;
-  renderRoute(answers);
-  if (activeIndex === questionIds.length) showResults(answers);
-  else showParcel();
+  const position = startingPosition();
+  deliveryCount.textContent = '已送达 ' + activeIndex + ' / ' + stops.length;
+  setRoute(position);
+  if (activeIndex === questionIds.length) {
+    drivingStatus.textContent = '今日路线已走完';
+    showResults(answers);
+  } else {
+    showParcel();
+    reachPosition(position, false);
+  }
 }
 
 function renderQuestion() {
@@ -251,10 +252,14 @@ function renderQuestion() {
       delivery.prepend(box);
       delivery.addEventListener('click', async () => {
         delivery.disabled = true;
-        await flyParcel(delivery, route.querySelectorAll('.building')[activeIndex]).catch(() => {});
+        await flyParcel(delivery, town.parcelDestination(activeIndex)).catch(() => {});
         run = rewards.get().englishDaily?.[day];
         render();
-        game.querySelector('h2').focus();
+        if (activeIndex === stops.length) game.querySelector('h2').focus();
+        else {
+          drivingControls.querySelector('button').focus({ preventScroll: true });
+          document.querySelector('.town').scrollIntoView({ block: 'start' });
+        }
       });
       const result = feedback(correct, answer, correctAnswer, explanation);
       form.replaceWith(result, delivery);
@@ -268,14 +273,13 @@ function renderQuestion() {
   });
 }
 
-async function flyParcel(button, building) {
-  if (!building?.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+async function flyParcel(button, end) {
+  if (!button.animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const start = button.getBoundingClientRect();
-  const end = building.getBoundingClientRect();
   const x = start.left + start.width / 2;
   const y = start.top + start.height / 2;
-  const dx = end.left + end.width / 2 - x;
-  const dy = end.top + end.height / 2 - y;
+  const dx = end.x - x;
+  const dy = end.y - y;
   const parcel = element('span', '📦', 'flying-parcel');
   parcel.setAttribute('aria-hidden', 'true');
   parcel.style.left = x + 'px';
@@ -320,6 +324,7 @@ function showResults(answers) {
 }
 
 try {
+  town = createTownMap(route, drivingControls, reachPosition);
   initialise();
   window.addEventListener(rewards.event, () => {
     const state = rewards.get();
