@@ -154,11 +154,13 @@ window.HongrenRewards = (() => {
   }
   function recordDialogueDeskAnswers(stage, submissions) {
     const sizes = { reply: 4, ask: 4, thread: 5, u4: 5, u5: 5 };
-    if (!Object.hasOwn(sizes, stage) || !Array.isArray(submissions)) return false;
+    const isSpiral = typeof stage === 'string' && /^spiral-u[1-5]-[a-z][a-z0-9-]*$/.test(stage);
+    if (!Array.isArray(submissions) || (!isSpiral && !Object.hasOwn(sizes, stage))) return false;
     const isQuick = stage === 'reply' || stage === 'ask';
-    const isPractice = isQuick || stage === 'thread';
-    const size = sizes[stage];
-    const optionCount = isQuick ? 3 : stage === 'thread' ? 6 : 5;
+    const isPractice = isSpiral || isQuick || stage === 'thread';
+    const size = isSpiral ? submissions.length : sizes[stage];
+    const optionCount = isQuick ? 3 : isSpiral || stage === 'thread' ? 6 : 5;
+    if (isSpiral && (size < 1 || size > 5)) return false;
     if (submissions.length !== (isQuick ? 1 : size) ||
         new Set(submissions.map((entry) => entry.index)).size !== submissions.length ||
         !submissions.every(({ index, choice, correct }) => Number.isInteger(index) && index >= 0 && index < size &&

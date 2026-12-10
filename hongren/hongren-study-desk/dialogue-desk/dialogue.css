@@ -126,3 +126,16 @@ details summary { cursor: pointer; padding: .45rem 0; }
   .dialogue p { grid-template-columns: 62px minmax(0, 1fr); }
   .blank { min-height: 44px; }
 }
+
+#stage-nav .spiral-entry { color: white; background: var(--teal); border-color: var(--teal); padding-inline: 10px; }
+#stage-nav .spiral-entry span { color: var(--teal); }
+#stage-nav .spiral-entry[aria-current] { color: var(--ink); background: var(--amber); }
+.spiral-modes { display: flex; flex-wrap: wrap; gap: 7px; }
+.spiral-modes [aria-pressed="true"] { background: var(--teal); color: white; }
+.spiral-totals { color: var(--muted); font-size: .9rem; margin: .75rem 0 1rem; }
+.spiral-card-head { border-top: 1px solid var(--line); padding-top: .95rem; }
+.spiral-card-head h3 { margin: .55rem 0 0; font-size: 1.25rem; }
+.spiral-card-head .instructions { margin: .36rem 0 .75rem; }
+.spiral-source { display: flex; gap: 7px; flex-wrap: wrap; font-size: .82rem; }
+.spiral-source span { background: var(--mint); border-radius: 6px; padding: .24rem .5rem; }
+.spiral-source span + span { background: #fff0c9; }
