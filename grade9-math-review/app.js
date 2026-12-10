@@ -1,12 +1,42 @@
 "use strict";
 
 const chapters = [
-  { title: "特殊平行四边形", topics: "菱形、矩形、正方形的性质与判定" },
-  { title: "一元二次方程", topics: "解法、判别式、韦达定理与实际应用" },
-  { title: "图形的相似", topics: "相似三角形的判定与性质、测高、位似" },
-  { title: "投影与视图", topics: "平行投影、中心投影、三视图" },
-  { title: "二次函数", topics: "图象与性质、对称轴与最值、方程与应用" },
-  { title: "概率的进一步认识", topics: "列表法、树状图法、用频率估计概率" },
+  {
+    title: "特殊平行四边形",
+    topics: "菱形、矩形、正方形的性质与判定",
+    illustration: "parallelograms",
+    illustrationAlt: "矩形的角为直角，菱形的对角线互相垂直。",
+  },
+  {
+    title: "一元二次方程",
+    topics: "解法、判别式、韦达定理与实际应用",
+    illustration: "quadratic-equation",
+    illustrationAlt: "方程 x²－5x＋6＝0 有两个实数根，分别是 2 和 3。",
+  },
+  {
+    title: "图形的相似",
+    topics: "相似三角形的判定与性质、测高、位似",
+    illustration: "similarity",
+    illustrationAlt: "一大一小两个相似的直角三角形，标出了相等的对应角。",
+  },
+  {
+    title: "投影与视图",
+    topics: "平行投影、中心投影、三视图",
+    illustration: "views",
+    illustrationAlt: "正方体的主视图、左视图和俯视图都是正方形。",
+  },
+  {
+    title: "二次函数",
+    topics: "图象与性质、对称轴与最值、方程与应用",
+    illustration: "quadratic-function",
+    illustrationAlt: "坐标系内是一条开口向上的抛物线，标出了顶点和两个横轴交点。",
+  },
+  {
+    title: "概率的进一步认识",
+    topics: "列表法、树状图法、用频率估计概率",
+    illustration: "probability",
+    illustrationAlt: "两次试验的树状图，每次有 A 和 B 两种结果，共有 AA、AB、BA、BB 四个结果。",
+  },
 ];
 const questions = Array.isArray(window.mathQuestions) ? window.mathQuestions : [];
 const app = document.querySelector("#app");
@@ -64,6 +94,16 @@ function updateTabState(tab) {
   wrongCount.hidden = !mistakes.size;
 }
 
+function chapterIllustration(chapter, alt = "") {
+  const image = element("img", "chapter-illustration");
+  image.src = `chapters/${chapter.illustration}.svg`;
+  image.alt = alt;
+  image.width = 192;
+  image.height = 112;
+  image.decoding = "async";
+  return image;
+}
+
 function showChapters() {
   const hero = element("section", "hero");
   hero.append(
@@ -82,7 +122,9 @@ function showChapters() {
     numberLabel.setAttribute("aria-label", `第 ${number} 章`);
     const top = element("div", "chapter-top");
     top.append(element("h3", "", chapter.title), element("span", "tally", `${count} 题`));
-    card.append(numberLabel, top, element("p", "", chapter.topics));
+    const details = element("div", "chapter-details");
+    details.append(top, element("p", "", chapter.topics));
+    card.append(numberLabel, details, chapterIllustration(chapter));
     grid.append(card);
   });
   app.append(hero, header, grid);
@@ -109,6 +151,7 @@ function currentPage() {
       tab: "chapters",
       title: `第 ${number} 章 · ${chapter.title}`,
       subtitle: chapter.topics,
+      chapter,
       pool: questions.filter(question => question.chapter === number),
     };
   }
@@ -124,7 +167,13 @@ function render() {
     return;
   }
   const heading = element("div", "practice-heading");
-  heading.append(element("h1", "", page.title), element("p", "", page.subtitle));
+  const headingText = element("div", "practice-heading-text");
+  headingText.append(element("h1", "", page.title), element("p", "", page.subtitle));
+  heading.append(headingText);
+  if (page.chapter && !session) {
+    heading.classList.add("with-illustration");
+    heading.append(chapterIllustration(page.chapter, page.chapter.illustrationAlt));
+  }
   app.append(link("返回章节目录", "#chapters", "back"), heading);
 
   if (!session) {
