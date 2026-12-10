@@ -63,6 +63,7 @@ function quickIndex(name) {
 function done(name) {
   if (name === 'intro') return true;
   if (name === 'reply' || name === 'ask') return quickIndex(name) === quickScenarios[name].length;
+  if (name === 'thread') return balloonRound(groupCases.thread, records(name)).finished;
   return Object.keys(records(name)).length === groupCases[name]?.answers.length;
 }
 
@@ -133,11 +134,11 @@ function fillButton(index, selection, locked) {
     '<span>' + (index + 1) + '</span> ' + display + '</button>';
 }
 
-function drawLines(item, selections, locked) {
+function drawLines(item, selections, locked, play = false) {
   return '<div class="dialogue" lang="en">' + item.lines.map(([speaker, line]) => {
     const body = escapeHtml(line).replace(/\{(\d+)\}/g, (_, number) => {
       const index = Number(number) - 1;
-      const next = fillButton(index, selections[index], locked);
+      const next = fillButton(index, selections[index], locked || (play && selections[index] !== null));
       const sentence = Number.isInteger(selections[index]) ? ' <span class="inserted">' +
         escapeHtml(item.options[selections[index]]) + '</span>' : '';
       return next + sentence;
@@ -146,7 +147,7 @@ function drawLines(item, selections, locked) {
   }).join('') + '</div>';
 }
 
-function drawScans(item, selections, locked) {
+function drawScans(item, selections, locked, play = false) {
   const clips = item.scans.map(([page, x, y, right, bottom]) => {
     const width = right - x;
     const height = bottom - y;
@@ -155,23 +156,54 @@ function drawScans(item, selections, locked) {
       page + '.webp" style="width:' + 1060 / width * 100 + '%;left:' + (-x / width * 100) + '%;top:' + (-y / height * 100) + '%"></div>';
   }).join('');
   return '<div class="paper-scans">' + clips + '</div><div class="blank-strip" aria-label="原卷答题区">' +
-    selections.map((choice, index) => fillButton(index, choice, locked)).join('') + '</div>';
+    selections.map((choice, index) => fillButton(index, choice, locked || (play && choice !== null))).join('') + '</div>';
 }
 
 function options(item, selections, locked) {
-  const play = stage !== 'u4' && stage !== 'u5';
-  return '<div class="sentence-bank' + (play ? ' balloon-bank' : '') + '" aria-label="' +
-    (play ? '气球选项' : '句子选项') + '">' + item.options.map((sentence, index) => {
+  return '<div class="sentence-bank" aria-label="句子选项">' + item.options.map((sentence, index) => {
     const assigned = selections.indexOf(index);
-    const popped = play && locked && assigned >= 0 && item.answers[assigned] === index;
-    return '<button type="button" data-option="' + index + '" ' + (popped ? 'class="is-popped" ' : '') + (locked ? 'disabled ' : '') +
-      'aria-pressed="' + (!locked && Number.isInteger(activeBlank) && selections[activeBlank] === index) + '">' +
-      '<span class="letter">' + letter(index) + '</span>' +
-      (popped ? '<span class="pop-sparks" aria-hidden="true"></span>' : '') +
-      '<span class="sentence" lang="en">' + escapeHtml(sentence) + '</span>' +
-      (assigned < 0 ? '' : '<span class="assigned">第 ' + (assigned + 1) + ' 空' + (popped ? ' · 已扎破' : '') + '</span>') +
+    return '<button type="button" data-option="' + index + '" ' + (locked ? 'disabled ' : '') +
+      'aria-pressed="' + (!locked && selections[activeBlank] === index) + '">' +
+      '<span class="letter">' + letter(index) + '</span><span class="sentence" lang="en">' +
+      escapeHtml(sentence) + '</span>' + (assigned < 0 ? '' : '<span class="assigned">第 ' + (assigned + 1) + ' 空</span>') +
       '</button>';
   }).join('') + '</div>';
+}
+
+function balloonRound(item, submitted, { quick = false, legacyRetry } = {}) {
+  const legacyFinished = item.answers.length === Object.keys(submitted).length &&
+    Object.values(submitted).every((entry) => !Object.hasOwn(entry, 'solved')) &&
+    (!quick || legacyRetry !== undefined || submitted[0]?.correct);
+  const selections = item.answers.map((answer, index) => {
+    const entry = submitted[index];
+    if (entry?.correct || entry?.solved) return answer;
+    return legacyFinished ? (legacyRetry ?? entry.choice) : null;
+  });
+  return { selections, finished: !selections.includes(null) };
+}
+
+function balloonStall(item, round) {
+  const { selections, finished } = round;
+  if (finished) activeBlank = undefined;
+  else if (activeBlank === undefined || selections[activeBlank] !== null) activeBlank = selections.indexOf(null);
+
+  const count = '已补 ' + selections.filter((choice) => choice !== null).length + ' / ' + selections.length + ' 空';
+  const dialogue = item.scans ? drawScans(item, selections, finished, true) : drawLines(item, selections, finished, true);
+  const rail = item.options.map((sentence, index) => {
+    const position = selections.indexOf(index);
+    const popped = position >= 0 && item.answers[position] === index;
+    return '<div class="balloon-hook">' +
+      '<button type="button" class="hanging-balloon' + (popped ? ' is-popped' : '') + '" data-option="' + index + '" ' +
+      (finished || popped ? 'disabled ' : '') + (popped ? 'aria-label="' + letter(index) + ' 号气球已扎破"' : '') + '>' +
+      '<span class="balloon-copy"><span class="balloon-letter">' + letter(index) + '</span>' +
+      '<span class="sentence" lang="en">' + escapeHtml(sentence) + '</span></span>' +
+      '<span class="pop-sparks" aria-hidden="true"></span></button></div>';
+  }).join('');
+  return '<div class="balloon-game">' + dialogue +
+    '<div class="balloon-stall" role="group" aria-label="气球摊位">' +
+    '<div class="stall-sign"><strong>' + (finished ? '这组对话完成了' : '扎气球 · 第 ' + (activeBlank + 1) + ' 空') +
+    '</strong><span>' + count + '</span></div><div class="balloon-bank">' + rail +
+    '</div></div><p class="pop-status" role="status">' + escapeHtml(message) + '</p></div>';
 }
 
 function overlay() {
@@ -197,34 +229,22 @@ function quickCard() {
   const question = bank[index];
   const key = stage + '-' + index;
   const attempt = records(stage)[index];
-  const retry = progress.retry[key];
-  const finished = Boolean(attempt?.correct || Number.isInteger(retry));
-  const selection = finished ? [retry ?? attempt.choice] : draftFor(key, 1);
-  activeBlank = 0;
-  let response = '';
-  if (finished) {
-    const isRight = selection[0] === question.answers[0];
-    response = '<aside class="feedback ' + (isRight ? 'good' : 'review') + '" role="status"><strong>' +
-      (attempt.correct ? '首答正确 · +2 积分' : isRight ? '改对了' : '回看这一空') + '</strong><p>' +
-      escapeHtml(question.reasons[0]) + '</p>' + (isRight ? '' : '<p class="solution" lang="en">' +
-      escapeHtml(question.options[question.answers[0]]) + '</p>') +
-      (stage === 'reply' && index < 2 ? '<p>说一说，刚才是哪一个词帮你判断的？</p>' : '') + '</aside>';
-  } else if (attempt) {
-    response = '<aside class="feedback review" role="status"><strong>再想一次</strong><p>' +
-      escapeHtml(question.hint) + '</p></aside>';
-  }
+  const submitted = attempt ? { 0: attempt } : {};
+  const round = balloonRound(question, submitted, { quick: true, legacyRetry: progress.retry[key] });
   const prompt = stage === 'reply' ? '读问句，补出合适的答语。' : '读答语，找回上一句问话。';
   return heading(stageTitles[stage], '第 ' + (index + 1) + ' / ' + bank.length + ' 张对话卡 · ' + prompt) +
-    '<div class="work-area">' + drawLines(question, selection, finished) + options(question, selection, finished) + '</div>' +
-    response + overlay() + button(finished ? (index + 1 === bank.length ? '完成这一关' : '下一张对话卡')
-      : attempt ? '确认订正' : '扎这一球', finished ? 'finish-quick' : 'submit');
+    balloonStall(question, round) + (round.finished
+      ? '<aside class="feedback ' + (round.selections[0] === question.answers[0] ? 'good' : 'review') + '"><strong>' +
+        (attempt.correct ? '首答正确 · +2 积分' : '本空第一次答错') + '</strong><p>' +
+        escapeHtml(question.reasons[0]) + '</p></aside>' + button(
+          index + 1 === bank.length ? '完成这一关' : '下一张对话卡', 'finish-quick') : '');
 }
 
 function groupReview(item, stageName, submitted = records(stageName)) {
   if (Object.keys(submitted).length !== item.answers.length) return '';
   const right = Object.values(submitted).filter((entry) => entry.correct).length;
   const isSpiral = stageName.startsWith('spiral-');
-  const trialText = spiralRetry && isSpiral ? '重练答对 ' : '第一次答对 ';
+  const trialText = spiralRetry && isSpiral ? '重练时首答正确 ' : '第一次答对 ';
   return '<aside class="feedback ' + (right === item.answers.length || (!isSpiral && right >= 4) ? 'good' : 'review') + '"><strong>' + trialText +
     right + ' / ' + item.answers.length + ' 空</strong>' +
     (stageName === 'thread' || (isSpiral && !spiralRetry) ? '<p>本卡得到 ' + right * 2 + ' 积分。</p>' : '') +
@@ -233,6 +253,13 @@ function groupReview(item, stageName, submitted = records(stageName)) {
       (submitted[index].correct ? '答对' : '选了 ' + letter(submitted[index].choice) + '，正确选项是 ' + letter(correct)) +
       '</span><div class="solution" lang="en">' + escapeHtml(item.options[correct]) +
       '</div><div>' + escapeHtml(item.reasons[index]) + '</div></li>').join('') + '</ol></details></aside>';
+}
+
+function threadCard() {
+  const item = joinedScenario;
+  const round = balloonRound(item, records('thread'));
+  return heading('修好整段对话', '选中正确的气球就会爆开，再填下一空。') + balloonStall(item, round) +
+    (round.finished ? groupReview(item, 'thread') + button('挑战《好卷》原题', 'next') : '');
 }
 
 function groupCard() {
@@ -244,19 +271,16 @@ function groupCard() {
     const firstEmpty = selection.indexOf(null);
     activeBlank = firstEmpty < 0 ? 0 : firstEmpty;
   }
-  const isPaper = stage !== 'thread';
-  const title = isPaper ? item.title : '修好整段对话';
-  const instruction = (isPaper ? '5 选 5' : '6 选 5') + ' · 选空格，再选句子。整组填完后提交。';
-  const retest = isPaper ? '<label class="check"><input type="checkbox" data-retest ' +
-    (progress.retest[stage] ? 'checked ' : '') + (locked ? 'disabled ' : '') + '> 这组原题以前做过，记作复测</label>' : '';
-  const source = isPaper && locked ? '<a class="source-link" href="' + item.reference +
+  const instruction = '5 选 5 · 选空格，再选句子。整组填完后提交。';
+  const retest = '<label class="check"><input type="checkbox" data-retest ' +
+    (progress.retest[stage] ? 'checked ' : '') + (locked ? 'disabled ' : '') + '> 这组原题以前做过，记作复测</label>';
+  const source = locked ? '<a class="source-link" href="' + item.reference +
     '" target="_blank" rel="noopener">打开原卷课堂页</a>' : '';
-  return heading(title, instruction) + retest + '<div class="work-area ' + (item.scans ? 'with-scans' : '') + '">' +
+  return heading(item.title, instruction) + retest + '<div class="work-area ' + (item.scans ? 'with-scans' : '') + '">' +
     (item.scans ? drawScans(item, selection, locked) : drawLines(item, selection, locked)) +
     options(item, selection, locked) + '</div>' + groupReview(item, stage) + overlay() +
-    '<div class="actions">' + (locked ? button(stage === 'thread' ? '挑战《好卷》原题'
-      : stage === 'u4' ? '继续 U5 原题' : '查看课堂记录', 'next')
-      : button(isPaper ? '提交整组' : '扎这一组气球', 'submit') + button('清除当前空', 'clear', '', true)) + source + '</div>';
+    '<div class="actions">' + (locked ? button(stage === 'u4' ? '继续 U5 原题' : '查看课堂记录', 'next')
+      : button('提交整组', 'submit') + button('清除当前空', 'clear', '', true)) + source + '</div>';
 }
 
 function rightCount(name) {
@@ -304,7 +328,7 @@ function spiralAssessmentReady() {
   const submittedUnits = new Set();
   let submittedBlanks = 0;
   for (const item of spiralCards) {
-    if (Object.keys(records(item.id)).length !== item.answers.length) continue;
+    if (!balloonRound(item, records(item.id)).finished) continue;
     submittedUnits.add(item.unit);
     submittedBlanks += item.answers.length;
   }
@@ -322,17 +346,17 @@ function moveSpiral(retry, nextItem) {
 
 function spiralCard() {
   const pack = spiralPack();
-  const checkedCards = pack.filter((item) => Object.keys(records(item.id)).length === item.answers.length);
+  const checkedCards = pack.filter((item) => balloonRound(item, records(item.id)).finished);
   const questionCount = pack.reduce((total, { answers }) => total + answers.length, 0);
-  const checkedCount = checkedCards.reduce((total, { answers }) => total + answers.length, 0);
-  const right = checkedCards.reduce((total, item) => total + rightCount(item.id), 0);
+  const checkedCount = pack.reduce((total, item) => total + Object.keys(records(item.id)).length, 0);
+  const right = pack.reduce((total, item) => total + rightCount(item.id), 0);
   const controls = '<div class="spiral-modes" role="group" aria-label="选择回滚范围">' + spiralUnits.map(([mode, label]) =>
     button(label, 'spiral-mode', 'data-spiral-mode="' + mode + '" aria-pressed="' + (progress.spiralMode === mode) + '"', true)
   ).join('') + '</div><p class="spiral-totals">已交 ' + checkedCount + ' / ' + questionCount + ' 空　·　首答对 ' +
     right + ' 空　·　+' + right * 2 + ' 积分</p>';
   spiralPinned ??= spiralRetry ? spiralRetry.items[spiralRetry.index] : pack.find((item) => !checkedCards.includes(item));
   const item = spiralPinned;
-  const title = heading('五单元回滚', '选空格，再点气球填句子。填完一起扎，答对的气球会爆开。');
+  const title = heading('五单元回滚', '读对话，直接点写着正确句子的气球。每空首答正确加 2 积分。');
   const assessment = unlocked('u4')
     ? '<button type="button" class="button secondary" data-stage="' +
       (done('u5') ? 'results' : done('u4') ? 'u5' : 'u4') + '">去《好卷》验收</button>'
@@ -348,11 +372,7 @@ function spiralCard() {
   }
   const size = item.answers.length;
   const submitted = spiralRetry ? (spiralRetry.checked ?? {}) : records(item.id);
-  const locked = Object.keys(submitted).length === size;
-  const selections = locked
-    ? Array.from({ length: size }, (_, index) => submitted[index].choice)
-    : draftFor(item.id, size);
-  if (activeBlank === undefined) activeBlank = Math.max(0, selections.indexOf(null));
+  const round = balloonRound(item, submitted);
   const source = item.reference ? '<a class="source-link" href="' + escapeHtml(item.reference) +
     '" target="_blank" rel="noopener">' + escapeHtml(item.detail) + ' ↗</a>' : '';
   const cardTitle = '<div class="spiral-card-head"><div class="spiral-source"><span>' +
@@ -360,15 +380,12 @@ function spiralCard() {
     escapeHtml(item.title) + '</h3><p class="instructions">' +
     (spiralRetry ? '错题重练 ' + (spiralRetry.index + 1) + ' / ' + spiralRetry.items.length + ' · ' : '') +
     item.options.length + ' 选 ' + size + ' · 读上下句，选出能接上的话。</p></div>';
-  const work = item.scans ? drawScans(item, selections, locked) : drawLines(item, selections, locked);
-  return title + controls + cardTitle +
-    '<div class="work-area ' + (item.scans ? 'with-scans' : '') + '">' + work +
-    options(item, selections, locked) + '</div>' + groupReview(item, item.id, submitted) + overlay() +
-    '<div class="actions">' + (locked
+  return title + controls + cardTitle + balloonStall(item, round) +
+    (round.finished ? groupReview(item, item.id, submitted) : '') +
+    '<div class="actions">' + (round.finished
       ? button(spiralRetry ? '下一张错题卡' : '下一组气球', spiralRetry ? 'spiral-retry-next' : 'spiral-next')
-      : button(size === 1 ? '扎这一球' : '扎这一组气球', 'submit') + (size > 1 ? button('清除当前空', 'clear', '', true) : '') +
-        (!spiralRetry && questionCount - checkedCount > size ? button('稍后再做', 'spiral-skip', '', true) : '')) +
-    source + (locked && !spiralRetry ? assessment : '') + '</div>';
+      : (!spiralRetry && pack.length - checkedCards.length > 1 ? button('稍后再做', 'spiral-skip', '', true) : '')) +
+    source + (round.finished && !spiralRetry ? assessment : '') + '</div>';
 }
 
 function render() {
@@ -377,6 +394,7 @@ function render() {
   if (stage === 'intro') screen.innerHTML = intro();
   else if (stage === 'reply' || stage === 'ask') screen.innerHTML = quickCard();
   else if (stage === 'spiral') screen.innerHTML = spiralCard();
+  else if (stage === 'thread') screen.innerHTML = threadCard();
   else if (stage === 'results') screen.innerHTML = results();
   else screen.innerHTML = groupCard();
 }
@@ -406,8 +424,51 @@ function selectOption(option) {
   screen.querySelector('[data-blank="' + activeBlank + '"]')?.focus({ preventScroll: true });
 }
 
-async function submit() {
+async function chooseBalloon(option) {
   const { quick, index, item, key } = currentCard();
+  const position = activeBlank;
+  if (!Number.isInteger(position)) return;
+  const correct = option === item.answers[position];
+  let points = 0;
+  if (stage === 'spiral' && spiralRetry) {
+    const checked = spiralRetry.checked ??= {};
+    const first = checked[position] ??= { choice: option, correct, solved: false };
+    first.solved ||= correct;
+  } else {
+    const roundSize = quick ? quickScenarios[stage].length : item.answers.length;
+    saving = true;
+    try {
+      const result = await rewards.recordDialogueBalloonAnswer(quick ? stage : key, roundSize,
+        quick ? index : position, option, correct);
+      points = result?.points ?? 0;
+    } catch {
+      message = '这次作答没存好，请再点一次气球。';
+      render();
+      return;
+    } finally {
+      saving = false;
+    }
+  }
+
+  if (!correct) {
+    message = '这一空还没扎中。' + (quick ? item.hint : '再读读空格前后两句。');
+    render();
+    const missed = screen.querySelector('[data-option="' + option + '"]');
+    missed?.classList.add('miss-now');
+    missed?.focus({ preventScroll: true });
+    return;
+  }
+
+  message = '第 ' + (position + 1) + ' 空答对了！' + (points ? ' +2 积分' : '');
+  activeBlank = position + 1;
+  render();
+  screen.querySelector('[data-option="' + option + '"]')?.classList.add('pop-now');
+  const next = screen.querySelector('.hanging-balloon:not(:disabled), [data-action="finish-quick"], [data-action="spiral-next"], [data-action="spiral-retry-next"], [data-action="next"]');
+  next?.focus({ preventScroll: true });
+}
+
+async function submit() {
+  const { item, key } = currentCard();
   const selections = draftFor(key, item.answers.length);
   if (selections.includes(null)) {
     activeBlank = selections.indexOf(null);
@@ -416,42 +477,18 @@ async function submit() {
     screen.querySelector('[data-blank="' + activeBlank + '"]')?.focus();
     return;
   }
-  if (stage === 'spiral' && spiralRetry) {
-    spiralRetry.checked = Object.fromEntries(selections.map((choice, position) =>
-      [position, { choice, correct: choice === item.answers[position] }]));
-    delete progress.draft[key];
-    saveProgress();
-  } else if (quick && records(stage)[index]) {
-    progress.retry[key] = selections[0];
-    saveProgress();
-  } else {
-    const submissions = selections.map((choice, position) => ({
-      index: quick ? index : position,
-      choice,
-      correct: choice === item.answers[position]
-    }));
-    saving = true;
-    screen.querySelector('[data-action="submit"]').disabled = true;
-    try {
-      const result = await rewards.recordDialogueDeskAnswers(stage === 'spiral' ? key : stage, submissions);
-      if (result === false && (stage !== 'spiral' || !rewards.get().dialogueDesk?.[key])) {
-        throw new Error('Submission rejected');
-      }
-    } catch {
-      message = '这次没有存好，请再按一次提交。';
-      saving = false;
-      render();
-      return;
-    }
+  saving = true;
+  screen.querySelector('[data-action="submit"]').disabled = true;
+  const submissions = selections.map((choice, index) => ({ index, choice, correct: choice === item.answers[index] }));
+  try {
+    await rewards.recordDialogueDeskAnswers(stage, submissions);
+    message = '';
+  } catch {
+    message = '这次没有存好，请再按一次提交。';
+  } finally {
     saving = false;
-    if (quick || stage === 'spiral') {
-      delete progress.draft[key];
-      saveProgress();
-    }
+    render();
   }
-  message = '';
-  render();
-  screen.querySelectorAll('.is-popped').forEach((balloon) => balloon.classList.add('pop-now'));
   screen.querySelector('.feedback, .instructions')?.setAttribute('tabindex', '-1');
   screen.querySelector('.feedback, .instructions')?.focus({ preventScroll: true });
 }
@@ -466,7 +503,10 @@ document.addEventListener('click', (event) => {
     render();
     screen.querySelector('[data-blank="' + blank + '"]')?.focus({ preventScroll: true });
   }
-  if (option !== undefined) selectOption(Number(option));
+  if (option !== undefined) {
+    if (target.classList.contains('hanging-balloon')) void chooseBalloon(Number(option));
+    else selectOption(Number(option));
+  }
   if (action === 'continue') go(latestStage());
   if (action === 'next') go(nextStage());
   if (action === 'submit') void submit();
@@ -480,7 +520,7 @@ document.addEventListener('click', (event) => {
     const pack = spiralPack();
     const index = pack.indexOf(spiralPinned);
     const next = [...pack.slice(index + 1), ...pack.slice(0, index)].find((item) =>
-      Object.keys(records(item.id)).length < item.answers.length);
+      !balloonRound(item, records(item.id)).finished);
     moveSpiral(undefined, next);
   }
   if (action === 'spiral-mistakes') {

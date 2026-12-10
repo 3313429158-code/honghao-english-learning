@@ -176,6 +176,29 @@ window.HongrenRewards = (() => {
       return { points };
     });
   }
+  function recordDialogueBalloonAnswer(stage, size, index, choice, correct) {
+    const quick = stage === 'reply' || stage === 'ask';
+    const spiral = typeof stage === 'string' && /^spiral-u[1-5]-[a-z][a-z0-9-]*$/.test(stage);
+    if (!quick && stage !== 'thread' && !spiral) return false;
+    if (!Number.isInteger(size) || size < 1 || size > 5 || (!spiral && size !== (quick ? 4 : 5)) ||
+        !Number.isInteger(index) || index < 0 || index >= size ||
+        !Number.isInteger(choice) || choice < 0 || choice >= (quick ? 3 : 6) || typeof correct !== 'boolean') return false;
+
+    return update((state) => {
+      const desk = state.dialogueDesk ??= {};
+      const answers = desk[stage] ??= {};
+      const first = answers[index];
+      if (first) {
+        if (correct && !first.correct && !first.solved) first.solved = true;
+        else return false;
+        return { points: 0 };
+      }
+      answers[index] = { choice, correct, solved: correct };
+      const points = correct ? 2 : 0;
+      state.points += points;
+      return { points };
+    });
+  }
   const pointsPerPaperQuestion = 5;
   function awardPaperQuestions(questionIds) {
     if (!questionIds.length) return Promise.resolve(0);
@@ -258,6 +281,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
