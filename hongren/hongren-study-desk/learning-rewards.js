@@ -134,8 +134,8 @@ window.HongrenRewards = (() => {
   }
   function recordEnglishDailyAnswer(day, questionIds, index, answer, correct) {
     if (day !== dayKey() || !Array.isArray(questionIds) || questionIds.length !== 5 ||
-        !questionIds.every((id, position) => typeof id === 'string' &&
-          new RegExp('^u' + (position + 1) + '-[a-z-]+$').test(id)) ||
+        !questionIds.every((id) => typeof id === 'string' && /^u[1-5]-[a-z-]+$/.test(id)) ||
+        new Set(questionIds.map((id) => id.slice(0, 2))).size !== 5 ||
         !Number.isInteger(index) || index < 0 || index >= questionIds.length ||
         typeof answer !== 'string' || !answer.trim() || answer.length > 150 ||
         typeof correct !== 'boolean') return false;
@@ -143,7 +143,7 @@ window.HongrenRewards = (() => {
     return update((state) => {
       const ledger = state.englishDaily ??= {};
       const run = ledger[day] ??= { questionIds, answers: [] };
-      if (run.questionIds[index] !== questionIds[index] || run.answers.length !== index) return false;
+      if (run.answers.length !== index || run.questionIds.some((id, position) => id !== questionIds[position])) return false;
       run.answers.push({ answer, correct });
       if (correct) state.points += 2;
       return true;

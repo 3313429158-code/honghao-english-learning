@@ -7,6 +7,8 @@ const drivingControls = document.querySelector('#driving-controls');
 const drivingStatus = document.querySelector('#driving-status');
 const balance = document.querySelector('#balance');
 const deliveryCount = document.querySelector('#delivery-count');
+const modeButtons = [...document.querySelectorAll('#route-modes button')];
+const modeNote = document.querySelector('#mode-note');
 const stops = [
   { name: '新邻里', parcel: '入住资料', task: '新邻居等着收资料。核对信封上的英文信息。' },
   { name: '艺术馆', parcel: '展品说明卡', task: '展览快开门了。帮馆员核对展品里的英文信息。' },
@@ -14,7 +16,7 @@ const stops = [
   { name: '运动工坊', parcel: '测试记录', task: '工坊正在做推拉实验。帮师傅核对记录上的英文。' },
   { name: '发明馆', parcel: '发明展档案', task: '讲解员在准备发明展。帮她核对档案里的英文。' }
 ];
-const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话' };
+const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话', order: '步骤排序' };
 const byId = new Map(englishDailyQuestions.flat().map((question) => [question[0], question]));
 const carStorageKey = 'hongren.english-daily.car';
 let town;
@@ -22,6 +24,10 @@ let day;
 let questionIds;
 let run;
 let activeIndex;
+let mode = 'unit';
+let practice = false;
+let practiceRound = 0;
+const practicedIds = new Set();
 let stopOpen = false;
 let showingFeedback = false;
 let saving = false;
@@ -33,31 +39,132 @@ function element(tag, value, className) {
   return node;
 }
 
+function dayNumber() {
+  return Date.parse(day + 'T00:00:00Z') / 86400000;
+}
+
+function unitOf(id) {
+  return Number(id[1]);
+}
+
+function modeOf(ids) {
+  return ids.some((id, index) => unitOf(id) !== index + 1) ? 'mixed' : 'unit';
+}
+
 function chooseQuestions(previous) {
-  const ordinal = Date.parse(day + 'T00:00:00Z') / 86400000;
+  const ordinal = dayNumber();
   return englishDailyQuestions.map((questions, index) => {
-    const lastId = previous?.questionIds[index];
+    const unit = index + 1;
+    const lastIndex = previous?.questionIds.findIndex((id) => unitOf(id) === unit);
+    const lastId = previous?.questionIds[lastIndex];
     const last = byId.get(lastId);
-    if (last && previous.answers[index]?.correct === false) {
+    if (last && previous.answers[lastIndex]?.correct === false) {
       const variation = questions.find((question) => question[1] === last[1] && question[0] !== lastId);
       if (variation) return variation[0];
     }
-    const position = (ordinal + index * 2) % questions.length;
-    const question = questions[position];
-    return question[0] === lastId ? questions[(position + 1) % questions.length][0] : question[0];
+
+    const coreSkills = englishDailyCoreSkills[index];
+    const slot = ordinal + index * 2;
+    const coreDay = Math.floor(slot / 4) * 3 + slot % 4;
+    const vocabularyDay = slot % 4 === 3;
+    const skill = coreSkills[coreDay % coreSkills.length];
+    const pool = questions.filter((question) => vocabularyDay
+      ? !coreSkills.includes(question[1]) : question[1] === skill);
+    const available = pool.filter(([id]) => id !== lastId);
+    const options = available.length ? available : pool;
+    const rotation = vocabularyDay ? Math.floor(slot / 4) : Math.floor(coreDay / coreSkills.length);
+    return options[rotation % options.length][0];
   });
+}
+
+function orderQuestions(ids) {
+  if (mode === 'unit') return ids;
+  const order = [ids[2], ids[4], ids[0], ids[3], ids[1]];
+  const offset = (dayNumber() + practiceRound) % order.length;
+  return [...order.slice(offset), ...order.slice(0, offset)];
+}
+
+function choosePracticeQuestions() {
+  return englishDailyQuestions.map((bank, index) => {
+    const core = bank.filter((question) => englishDailyCoreSkills[index].includes(question[1]));
+    const available = core.filter(([id]) => !practicedIds.has(id));
+    const pool = available.length ? available : core;
+    if (!available.length) core.forEach(([id]) => practicedIds.delete(id));
+    const [id] = pool[Math.floor(Math.random() * pool.length)];
+    practicedIds.add(id);
+    return id;
+  });
+}
+
+function savedMode() {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(carStorageKey));
+    if (saved?.day === day && saved.mode === 'mixed') return 'mixed';
+  } catch { /* Default to the unit order if session storage is blocked. */ }
+  return 'unit';
+}
+
+function restoreRun(dailyRun) {
+  run = dailyRun;
+  if (run) {
+    questionIds = run.questionIds;
+    mode = modeOf(questionIds);
+  }
 }
 
 function initialise() {
   day = rewards.dayKey();
+  practice = false;
+  practiceRound = 0;
+  practicedIds.clear();
   const state = rewards.get();
-  run = state.englishDaily?.[day];
-  questionIds = run?.questionIds ?? chooseQuestions(state.englishDaily?.[rewards.shiftDay(day, -1)]);
+  mode = savedMode();
+  restoreRun(state.englishDaily?.[day]);
+  if (!run) questionIds = orderQuestions(chooseQuestions(state.englishDaily?.[rewards.shiftDay(day, -1)]));
   balance.textContent = state.points;
   render();
 }
 
+function selectMode(nextMode) {
+  if (saving || showingFeedback) return;
+  if (day !== rewards.dayKey()) initialise();
+  const state = rewards.get();
+  const dailyRun = state.englishDaily?.[day];
+  if (!practice && dailyRun && dailyRun.answers.length < stops.length) {
+    restoreRun(dailyRun);
+    render();
+    return;
+  }
+  if (dailyRun?.answers.length === stops.length) {
+    dailyRun.questionIds.forEach((id) => practicedIds.add(id));
+    practice = true;
+    practiceRound += 1;
+    mode = nextMode;
+    questionIds = orderQuestions(choosePracticeQuestions());
+    run = { questionIds, answers: [] };
+  } else {
+    mode = nextMode;
+    questionIds = orderQuestions(chooseQuestions(state.englishDaily?.[rewards.shiftDay(day, -1)]));
+  }
+  render();
+}
+
+function renderMode() {
+  for (const button of modeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+    button.disabled = activeIndex > 0 && activeIndex < stops.length;
+  }
+  if (activeIndex === stops.length) {
+    modeNote.textContent = '点「按单元」或「混合刷」再练一轮。加练不重复加分。';
+  } else if (practice) {
+    modeNote.textContent = '加练中 · 五站各一题';
+  } else {
+    modeNote.textContent = mode === 'mixed' ? '五个单元的题打散到五站。' : '五站依次练 U1–U5。';
+  }
+}
+
 function startingPosition() {
+  if (practice) return townBuildings[activeIndex - 1]?.node ?? depotNode;
   try {
     const saved = JSON.parse(sessionStorage.getItem(carStorageKey));
     if (saved?.day === day && Number.isInteger(saved.node) && townNodes[saved.node]) return saved.node;
@@ -75,9 +182,11 @@ function setRoute(position) {
 }
 
 function reachPosition(node, focus = true) {
-  try {
-    sessionStorage.setItem(carStorageKey, JSON.stringify({ day, node }));
-  } catch { /* Driving still works when the browser blocks session storage. */ }
+  if (!practice) {
+    try {
+      sessionStorage.setItem(carStorageKey, JSON.stringify({ day, node, mode }));
+    } catch { /* Driving still works when the browser blocks session storage. */ }
+  }
   const destination = stops[activeIndex];
   if (!destination) return;
   const place = townBuildings.find((building) => building.node === node);
@@ -96,7 +205,7 @@ function reachPosition(node, focus = true) {
 
 function showParcel() {
   const current = stops[activeIndex];
-  const heading = title('待送件 · ' + current.parcel);
+  const heading = title('待送件 · ' + (mode === 'mixed' ? '转运包裹' : current.parcel));
   const parcel = element('div', '', 'shipping-ticket');
   const icon = element('span', '📦', 'parcel-icon');
   icon.setAttribute('aria-hidden', 'true');
@@ -152,10 +261,11 @@ function render() {
   const answers = run?.answers ?? [];
   activeIndex = answers.length;
   const position = startingPosition();
+  renderMode();
   deliveryCount.textContent = '已送达 ' + activeIndex + ' / ' + stops.length;
   setRoute(position);
   if (activeIndex === questionIds.length) {
-    drivingStatus.textContent = '今日路线已走完';
+    drivingStatus.textContent = practice ? '加练路线已走完' : '今日路线已走完';
     showResults(answers);
   } else {
     showParcel();
@@ -163,25 +273,75 @@ function render() {
   }
 }
 
+function appendOrdering(form, steps) {
+  const value = document.createElement('input');
+  value.type = 'hidden';
+  value.name = 'answer';
+  const selected = [];
+  const list = element('ol', '', 'order-list');
+  list.setAttribute('aria-label', '已选择的步骤');
+  const choices = element('div', '', 'options order-options');
+  const undo = element('button', '撤回上一步', 'order-undo');
+  undo.type = 'button';
+  const rows = [2, 0, 3, 1].map((index) => {
+    const button = element('button', steps[index], 'option order-option');
+    button.type = 'button';
+    button.lang = 'en';
+    button.addEventListener('click', () => {
+      selected.push(index);
+      updateOrder();
+      const next = rows.find((row) => !row.button.disabled)?.button ?? form.querySelector('[type="submit"]');
+      next?.focus({ preventScroll: true });
+    });
+    return { index, button };
+  });
+
+  function updateOrder() {
+    value.value = selected.join(',');
+    list.replaceChildren(...selected.map((index) => {
+      const step = element('li', steps[index]);
+      step.lang = 'en';
+      return step;
+    }));
+    for (const row of rows) row.button.disabled = selected.includes(row.index);
+    undo.disabled = !selected.length;
+  }
+
+  undo.addEventListener('click', () => {
+    const last = selected.pop();
+    updateOrder();
+    rows.find((row) => row.index === last)?.button.focus({ preventScroll: true });
+  });
+  choices.append(...rows.map(({ button }) => button));
+  form.append(value, choices, list, undo);
+  updateOrder();
+}
+
+function orderText(answer, steps) {
+  return answer.split(',').map((index) => steps[Number(index)]).join(' → ');
+}
+
 function renderQuestion() {
   const current = stops[activeIndex];
   const [, , type, prompt, answersOrWord, explanation] = byId.get(questionIds[activeIndex]);
-  const correctAnswer = Array.isArray(answersOrWord) ? answersOrWord[0] : answersOrWord;
-  const heading = title(current.name + ' · ' + current.parcel);
-  const note = element('p', current.task, 'mission-note');
+  const correctAnswer = type === 'order' ? answersOrWord.map((_, index) => index).join(',')
+    : Array.isArray(answersOrWord) ? answersOrWord[0] : answersOrWord;
+  const heading = title(current.name + ' · ' + (mode === 'mixed' ? '转运包裹' : current.parcel));
+  const note = element('p', mode === 'mixed' ? '帮收件人核对转运包裹的英文标签。' : current.task, 'mission-note');
   const typeLabel = element('p', names[type], 'task-type');
   const promptNode = element('p', type === 'listen' ? '听完问句，选出合适的答语。' : prompt, 'prompt');
   promptNode.id = 'question-prompt';
-  if (type !== 'listen') promptNode.lang = 'en';
+  if (type !== 'listen' && type !== 'order') promptNode.lang = 'en';
   const form = document.createElement('form');
   const notice = element('p', '', 'notice');
   notice.setAttribute('role', 'status');
 
   if (type === 'listen') form.append(listenControls(prompt, promptNode, notice));
-  if (Array.isArray(answersOrWord)) {
+  if (type === 'order') appendOrdering(form, answersOrWord);
+  else if (Array.isArray(answersOrWord)) {
     const fieldset = element('fieldset', '', 'options');
     fieldset.setAttribute('aria-labelledby', 'question-prompt');
-    const seed = Date.parse(day + 'T00:00:00Z') / 86400000 + activeIndex;
+    const seed = dayNumber() + activeIndex + practiceRound;
     for (let offset = 0; offset < answersOrWord.length; offset++) {
       const option = answersOrWord[(offset + seed) % answersOrWord.length];
       const label = element('label', '', 'option');
@@ -224,6 +384,10 @@ function renderQuestion() {
       return;
     }
     const answer = new FormData(form).get('answer').trim();
+    if (type === 'order' && answer.split(',').length !== answersOrWord.length) {
+      notice.textContent = '请把四条步骤都选好。';
+      return;
+    }
     if (!answer) {
       notice.textContent = '请先填上答案。';
       return;
@@ -232,10 +396,14 @@ function renderQuestion() {
     saving = true;
     submit.disabled = true;
     try {
-      const recorded = await rewards.recordEnglishDailyAnswer(day, questionIds, activeIndex, answer, correct);
-      const state = rewards.get();
-      run = state.englishDaily?.[day];
-      balance.textContent = state.points;
+      let recorded = true;
+      if (practice) run.answers.push({ answer, correct });
+      else {
+        recorded = await rewards.recordEnglishDailyAnswer(day, questionIds, activeIndex, answer, correct);
+        const state = rewards.get();
+        restoreRun(state.englishDaily?.[day]);
+        balance.textContent = state.points;
+      }
       if (!recorded) {
         render();
         game.querySelector('h2').focus();
@@ -244,7 +412,8 @@ function renderQuestion() {
       showingFeedback = true;
       window.speechSynthesis?.cancel();
       if (type === 'listen') promptNode.textContent = prompt;
-      promptNode.lang = 'en';
+      if (type === 'listen') promptNode.lang = 'en';
+      for (const button of modeButtons) button.disabled = true;
       const delivery = element('button', correct ? '投递包裹' : '用正确标签投递', 'primary dispatch');
       delivery.type = 'button';
       const box = element('span', '📦');
@@ -253,7 +422,7 @@ function renderQuestion() {
       delivery.addEventListener('click', async () => {
         delivery.disabled = true;
         await flyParcel(delivery, town.parcelDestination(activeIndex)).catch(() => {});
-        run = rewards.get().englishDaily?.[day];
+        if (!practice) restoreRun(rewards.get().englishDaily?.[day]);
         render();
         if (activeIndex === stops.length) game.querySelector('h2').focus();
         else {
@@ -261,7 +430,9 @@ function renderQuestion() {
           document.querySelector('.town').scrollIntoView({ block: 'start' });
         }
       });
-      const result = feedback(correct, answer, correctAnswer, explanation);
+      const result = type === 'order'
+        ? feedback(correct, orderText(answer, answersOrWord), answersOrWord.join(' → '), explanation)
+        : feedback(correct, answer, correctAnswer, explanation);
       form.replaceWith(result, delivery);
       result.focus();
     } catch {
@@ -299,40 +470,51 @@ function feedback(correct, answer, expected, explanation) {
   const box = element('div', '', 'feedback ' + (correct ? 'correct' : 'review'));
   box.setAttribute('role', 'status');
   box.tabIndex = -1;
-  box.append(element('p', correct ? '答对了，+2 积分。' : '你的答案：' + answer + '。正确答案：' + expected + '。'),
+  box.append(element('p', correct ? (practice ? '答对了。' : '答对了，+2 积分。') : '你的答案：' + answer + '。正确答案：' + expected + '。'),
     element('p', explanation));
   return box;
 }
 
 function showResults(answers) {
   const correct = answers.filter((answer) => answer.correct).length;
-  const heading = title('今日派送完成', 'result-title');
-  const result = element('p', '5 件包裹全部送达。答对 ' + correct + ' 题，获得 ' + correct * 2 + ' 积分。', 'result-summary');
+  const heading = title(practice ? '加练完成' : '今日派送完成', 'result-title');
+  const score = practice ? ' 题。' : ' 题，获得 ' + correct * 2 + ' 积分。';
+  const result = element('p', '5 件包裹全部送达。答对 ' + correct + score, 'result-summary');
   const review = answers.flatMap(({ answer, correct }, index) => {
     if (correct) return [];
-    const [, , , prompt, options, explanation] = byId.get(questionIds[index]);
+    const [id, , type, prompt, options, explanation] = byId.get(questionIds[index]);
     const detail = document.createElement('details');
     const line = element('p', prompt, 'prompt');
-    line.lang = 'en';
-    detail.append(element('summary', 'Unit ' + (index + 1) + ' · 看解析'), line,
-      feedback(false, answer, Array.isArray(options) ? options[0] : options, explanation));
+    if (type !== 'order') line.lang = 'en';
+    const expected = type === 'order' ? options.join(' → ') : Array.isArray(options) ? options[0] : options;
+    detail.append(element('summary', 'Unit ' + unitOf(id) + ' · 看解析'), line,
+      feedback(false, type === 'order' ? orderText(answer, options) : answer, expected, explanation));
     return [detail];
   });
   const home = element('a', '回工作台', 'action primary');
   home.href = '../#english';
-  game.replaceChildren(heading, result, ...review, home);
+  const again = element('button', '再混刷一轮', 'primary');
+  again.type = 'button';
+  again.addEventListener('click', () => {
+    selectMode('mixed');
+    drivingControls.querySelector('button').focus({ preventScroll: true });
+    document.querySelector('.town').scrollIntoView({ block: 'start' });
+  });
+  const actions = element('div', '', 'controls');
+  actions.append(again, home);
+  game.replaceChildren(heading, result, ...review, actions);
 }
 
 try {
   town = createTownMap(route, drivingControls, reachPosition);
   initialise();
+  for (const button of modeButtons) button.addEventListener('click', () => selectMode(button.dataset.mode));
   window.addEventListener(rewards.event, () => {
     const state = rewards.get();
     balance.textContent = state.points;
     const latest = state.englishDaily?.[day];
-    if (!saving && !showingFeedback && latest && latest.answers.length !== activeIndex) {
-      run = latest;
-      questionIds = latest.questionIds;
+    if (!practice && !saving && !showingFeedback && latest && latest.answers.length !== activeIndex) {
+      restoreRun(latest);
       render();
     }
   });

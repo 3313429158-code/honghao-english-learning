@@ -96,3 +96,15 @@ summary { cursor: pointer; width: fit-content; }
 @media (min-width: 600px) {
   .town { padding: 20px 28px; }
 }
+
+.route-modes { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 13px; margin-top: 14px; }
+.route-modes [role="group"] { display: flex; background: #e8ecdc; padding: 3px; border-radius: 12px; }
+.route-modes button { min-height: 44px; padding: 5px 12px; border-color: transparent; background: transparent; font-size: .9rem; }
+.route-modes button[aria-pressed="true"] { background: #fffdf5; border-color: #bdd1be; color: var(--ink); box-shadow: 0 1px 3px #334d3620; }
+.route-modes button:disabled[aria-pressed="true"] { opacity: 1; }
+.route-modes p { margin: 0; color: var(--muted); font-size: .85rem; line-height: 1.45; }
+.order-option { justify-content: flex-start; text-align: left; font-weight: 520; background: #f9fbf8; }
+.order-option:disabled { text-decoration: line-through; opacity: .55; }
+.order-list { margin: 0 0 12px; padding: 8px 14px 8px 35px; border: 1px dashed #9ab5a2; border-radius: 8px; background: #edf7f1; line-height: 1.55; }
+.order-list:empty { display: none; }
+.order-undo { margin: 0 8px 8px 0; }
