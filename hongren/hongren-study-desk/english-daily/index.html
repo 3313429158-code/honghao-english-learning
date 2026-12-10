@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="宏仁的英语闯关。走过小镇五站，完成每天的英语派件。">
+  <meta name="description" content="宏仁的英语闯关。开车到小镇五站，完成每天的英语派件。">
   <title>小镇快递员 · 英语过五关</title>
-  <link rel="stylesheet" href="daily.css?v=town1">
+  <link rel="stylesheet" href="daily.css?v=drive1">
   <script src="../learning-rewards.js?v=english-daily1" defer></script>
   <script src="questions.js" defer></script>
-  <script src="daily.js?v=town1" defer></script>
+  <script src="town-map.js?v=drive1" defer></script>
+  <script src="daily.js?v=drive1" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -25,7 +26,19 @@
         <h2 id="town-title">小镇地图</h2>
         <span id="delivery-count" aria-live="polite"></span>
       </header>
-      <ol id="route" class="route" aria-label="小镇投递地点"></ol>
+      <canvas id="route" class="route" width="1080" height="764" role="img" aria-label="小镇街道、投递地点和红色快递车"></canvas>
+      <div class="driving-panel">
+        <div>
+          <p id="driving-status" class="driving-status" role="status"></p>
+          <p class="driving-instructions">点一下开到下个路口。电脑也可以按方向键。</p>
+        </div>
+        <div id="driving-controls" class="direction-pad" role="group" aria-label="驾驶方向">
+          <button type="button" data-direction="up" aria-label="向上开">↑</button>
+          <button type="button" data-direction="left" aria-label="向左开">←</button>
+          <button type="button" data-direction="down" aria-label="向下开">↓</button>
+          <button type="button" data-direction="right" aria-label="向右开">→</button>
+        </div>
+      </div>
     </section>
     <section id="game" class="question" aria-labelledby="question-title">
       <h2 id="question-title">正在打开今日路线</h2>
