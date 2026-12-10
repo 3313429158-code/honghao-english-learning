@@ -187,66 +187,158 @@ details summary { cursor: pointer; padding: .45rem 0; }
   border-bottom: 7px solid transparent;
   border-image: repeating-linear-gradient(90deg, #f6afc6 0 25px, #ffd97e 25px 50px, #b39ae9 50px 75px) 1;
 }
-.stall-sign span { font-size: .85rem; align-self: center; }
+.stall-controls { display: flex; align-items: center; gap: .7rem; }
+.stall-controls span { font-size: .82rem; }
+.sound-switch {
+  min-height: 33px; padding: 2px 9px; border-radius: 6px;
+  border: 1px solid #fff7da82; background: #fff7da15; color: #fff7da; font-size: .82rem;
+}
+.sound-switch:hover { background: #fff7da28; }
+.sound-switch[aria-pressed="false"] { border-style: dashed; }
+.sound-switch:focus-visible { outline-color: #ffe491; }
 .balloon-bank {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 138px), 1fr)); gap: 8px;
-  padding: 0 clamp(.55rem, 2vw, 1.35rem) .85rem;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 151px), 1fr)); gap: 8px;
+  padding: 0 clamp(.55rem, 2vw, 1.35rem) 1.15rem;
 }
 .balloon-hook {
   display: flex; justify-content: center; position: relative; align-items: stretch;
-  padding: 21px 0 10px; min-width: 0;
+  padding: 21px 0 12px; min-width: 0;
+  filter: drop-shadow(0 4px 3px #58406126);
 }
 .balloon-hook::before {
-  content: ""; width: 1px; height: 21px; position: absolute; top: 0; left: 50%;
-  background: #ae8e72; transform: rotate(5deg); transform-origin: top;
+  content: ""; width: 1px; height: 24px; position: absolute; top: 0; left: 50%;
+  background: #a5866c; transform: rotate(4deg); transform-origin: top;
+}
+.balloon-hook:nth-child(2)::before { height: 49px; transform: none; }
+.balloon-hook:nth-child(3)::before, .balloon-hook:nth-child(4)::before { height: 36px; }
+.balloon-hook::after {
+  content: ""; position: absolute; left: calc(50% - 6px); bottom: 4px; width: 12px; height: 12px;
+  background: linear-gradient(135deg, var(--body) 20%, var(--edge));
+  clip-path: polygon(50% 0, 63% 33%, 91% 88%, 63% 100%, 37% 100%, 9% 88%, 37% 33%);
+  pointer-events: none;
+}
+.balloon-hook:has(.is-popped)::after { opacity: 0; }
+.balloon-hook {
+  --body: #ffda80; --edge: #bf832d;
+  --foil: polygon(
+    50% 2%, 51.6% 2.6%, 52.8% 4.1%, 53.9% 6.3%, 54.9% 9%, 56% 12%, 58.8% 18.1%, 61.7% 23.2%, 65% 27%,
+    69.3% 29.7%, 75% 31%, 81% 31.8%, 87.3% 32.3%, 93.1% 33.1%, 97.4% 34.8%, 99% 38%, 98.4% 41.5%,
+    95.8% 45.8%, 91.7% 50.5%, 86.9% 55%, 82% 59%, 79% 62%, 77.1% 65.3%, 76.2% 68.9%, 76.2% 73%, 77% 78%,
+    77.8% 83.2%, 78.7% 88.7%, 78.8% 93.5%, 77.5% 96.6%, 74% 97%, 69.5% 95.7%, 64.5% 93.3%, 59.5% 90.4%,
+    54.5% 87.8%, 50% 86%, 45.5% 87.8%, 40.5% 90.4%, 35.5% 93.3%, 30.5% 95.7%, 26% 97%, 22.5% 96.6%,
+    21.2% 93.5%, 21.3% 88.7%, 22.2% 83.2%, 23% 78%, 23.8% 73%, 23.8% 68.9%, 22.9% 65.3%, 21% 62%, 18% 59%,
+    13.1% 55%, 8.3% 50.5%, 4.2% 45.8%, 1.6% 41.5%, 1% 38%, 2.6% 34.8%, 6.9% 33.1%, 12.7% 32.3%, 19% 31.8%,
+    25% 31%, 30.7% 29.7%, 35% 27%, 38.3% 23.2%, 41.2% 18.1%, 44% 12%, 45.1% 9%, 46.1% 6.3%, 47.2% 4.1%,
+    48.4% 2.6%
+  );
+}
+.balloon-hook:nth-child(2) {
+  --body: #f9aac5; --edge: #ae537f;
+  --foil: polygon(
+    50% 18%, 44.3% 10.4%, 37.4% 5.6%, 29.8% 3.5%, 22.1% 4%, 15% 7%, 8.5% 11.2%, 4.2% 16.4%, 1.8% 22.6%,
+    0.8% 29.5%, 1% 37%, 3.2% 48.5%, 8.1% 59.2%, 15.1% 69.1%, 23.6% 78.3%, 33% 87%, 37.1% 90.5%,
+    40.9% 93.5%, 44.3% 96.1%, 47.4% 97.9%, 50% 99%, 52.6% 97.9%, 55.7% 96.1%, 59.1% 93.5%, 62.9% 90.5%,
+    67% 87%, 76.4% 78.3%, 84.9% 69.1%, 91.9% 59.2%, 96.8% 48.5%, 99% 37%, 99.2% 29.5%, 98.2% 22.6%,
+    95.8% 16.4%, 91.5% 11.2%, 85% 7%, 77.9% 4%, 70.2% 3.5%, 62.6% 5.6%, 55.7% 10.4%
+  );
+}
+.balloon-hook:nth-child(3) {
+  --body: #d8befe; --edge: #8660be;
+  --foil: polygon(
+    50% 8%, 58.1% 4.3%, 66.2% 3.7%, 73.4% 6.3%, 78.6% 11.7%, 81% 20%, 89.8% 22.2%, 95.8% 27.2%,
+    98.6% 33.9%, 98.1% 41.5%, 94% 49%, 97.9% 56.6%, 98.1% 64.5%, 94.9% 71.5%, 89.1% 76.6%, 81% 79%,
+    78.8% 87.9%, 74% 93.9%, 67.3% 97.1%, 59.4% 97.1%, 51% 94%, 42.9% 97.6%, 34.8% 97.8%, 27.6% 94.6%,
+    22.4% 88.3%, 20% 79%, 11.5% 77.2%, 5.6% 72.5%, 2.4% 65.8%, 2.5% 58%, 6% 50%, 2% 42%, 1.6% 34.1%,
+    4.6% 27.2%, 10.5% 22.3%, 19% 20%, 21.8% 11.7%, 27.3% 6.3%, 34.5% 3.7%, 42.4% 4.3%
+  );
+}
+.balloon-hook:nth-child(4) {
+  --body: #b7e6fc; --edge: #4d8faf;
+  --foil: polygon(
+    11% 44%, 5.6% 47.8%, 2.4% 53.8%, 1.4% 61.1%, 2.3% 68.8%, 5% 76%, 9.5% 81.9%, 15.3% 85.5%, 22.1% 87%,
+    29.1% 86.8%, 36% 85%, 42.3% 90.9%, 50% 94.1%, 58% 94.5%, 65.7% 92.2%, 72% 87%, 80.2% 87.3%,
+    87.6% 84.9%, 93.5% 80.3%, 97.5% 73.8%, 99% 66%, 98.9% 60.3%, 97.6% 55.2%, 95.4% 50.8%, 92.4% 47.4%,
+    89% 45%, 88.7% 35.6%, 85.8% 27%, 80.7% 20.3%, 74% 16.3%, 66% 16%, 61.9% 11%, 56.2% 8%, 49.4% 7.1%,
+    42.5% 8.4%, 36% 12%, 30.2% 13.6%, 24.9% 17.1%, 20.6% 22.2%, 17.5% 28.6%, 16% 36%, 13.8% 36.9%,
+    12.2% 38.4%, 11.2% 40.2%, 10.8% 42.1%
+  );
+}
+.balloon-hook:nth-child(5) {
+  --body: #a9e8cf; --edge: #4f947b;
+  --foil: polygon(
+    50% 3%, 66.6% 4.5%, 80.2% 9.9%, 90.4% 18.7%, 96.8% 30.6%, 99% 45%, 96.5% 57.5%, 89.5% 70.3%,
+    78.9% 82.1%, 65.5% 91.7%, 50% 98%, 34.5% 91.7%, 21.1% 82.1%, 10.5% 70.3%, 3.5% 57.5%, 1% 45%,
+    3.2% 30.6%, 9.6% 18.7%, 19.8% 9.9%, 33.4% 4.5%
+  );
+}
+.balloon-hook:nth-child(6) {
+  --body: #ffc1a6; --edge: #aa6650;
+  --foil: polygon(
+    50% 4%, 65.7% 5.5%, 79% 11%, 89.2% 20.1%, 95.7% 32.6%, 98% 48%, 95.6% 63.4%, 88.9% 76.6%, 78.6% 86.9%,
+    65.4% 93.6%, 50% 96%, 34.6% 93.6%, 21.4% 86.9%, 11.1% 76.6%, 4.4% 63.4%, 2% 48%, 4.3% 32.6%,
+    10.8% 20.1%, 21% 11%, 34.3% 5.5%
+  );
 }
 .hanging-balloon {
-  --body: #ffd674; --edge: #b3712a;
-  display: grid; place-items: center;
-  position: relative;
-  isolation: isolate;
-  width: 100%; max-width: 230px; min-height: 146px;
-  padding: 20px clamp(11px, 1.5vw, 24px);
-  border: 0; border-radius: 49% 51% 47% 46% / 48% 47% 53% 52%;
+  display: grid; place-items: center; position: relative; isolation: isolate;
+  width: 100%; max-width: 225px; min-height: 174px;
+  padding: 37px 19px 36px;
+  border: 0; border-radius: 28%;
   text-align: center; background: transparent; color: #2f2044;
 }
-.balloon-hook:nth-child(2n) .hanging-balloon { --body: #f7abc4; --edge: #a44673; }
-.balloon-hook:nth-child(3n) .hanging-balloon { --body: #a3e6d1; --edge: #36816b; }
-.balloon-hook:nth-child(4n) .hanging-balloon { --body: #d5bcfc; --edge: #7959b3; }
-.balloon-hook:nth-child(5n) .hanging-balloon { --body: #acdfff; --edge: #38799e; }
-.balloon-hook:nth-child(6n) .hanging-balloon { --body: #ffc2a6; --edge: #a65e47; }
+.hanging-balloon::before, .hanging-balloon::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  clip-path: var(--foil);
+  pointer-events: none;
+}
 .hanging-balloon::before {
-  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
-  background: radial-gradient(ellipse at 23% 22%, #fffdfa9c 0 6%, transparent 10%), var(--body);
-  box-shadow: inset -7px -9px 0 color-mix(in srgb, var(--edge) 21%, transparent), 0 3px 6px #3d245327;
+  background: linear-gradient(118deg, var(--edge), var(--body) 30%, var(--edge) 66%, var(--body) 88%, var(--edge));
 }
 .hanging-balloon::after {
-  content: ""; position: absolute; left: calc(50% - 6px); top: calc(100% - 2px); width: 12px; height: 10px;
-  background: var(--edge); clip-path: polygon(50% 0, 100% 100%, 0 100%);
+  transform: scale(.975, .966);
+  background:
+    radial-gradient(ellipse 8% 4% at 22% 28%, #ffffffa8 0 23%, #ffffff32 60%, transparent 100%),
+    radial-gradient(ellipse 28% 19% at 24% 27%, #ffffff82, transparent 100%),
+    radial-gradient(ellipse 19% 20% at 75% 72%, #fff4 0%, transparent 100%),
+    linear-gradient(145deg, color-mix(in srgb, var(--body) 66%, #fff) 6%, var(--body) 44%,
+      color-mix(in srgb, var(--body) 72%, var(--edge)) 97%);
 }
-.hanging-balloon:not(:disabled):hover::before { box-shadow: inset -7px -9px 0 color-mix(in srgb, var(--edge) 28%, transparent), 0 4px 8px #3d245344; }
-.balloon-copy { display: grid; justify-items: center; align-items: center; gap: 5px; min-width: 0; }
-.balloon-letter { font-weight: 850; font-size: .83rem; }
-.hanging-balloon .sentence { font-size: .98rem; line-height: 1.25; overflow-wrap: break-word; }
+.hanging-balloon:not(:disabled):hover::after { filter: brightness(1.065) saturate(1.04); }
+.balloon-copy { display: grid; justify-items: center; align-items: center; gap: 4px; min-width: 0; width: 100%; }
+.balloon-hook:first-child .balloon-copy { max-width: 122px; }
+.balloon-letter {
+  display: grid; place-items: center;
+  min-width: 22px; height: 22px;
+  padding-inline: 4px; border-radius: 99px; background: #fff7;
+  font-weight: 820; font-size: .78rem;
+}
+.hanging-balloon .sentence { font-size: .96rem; line-height: 1.24; overflow-wrap: anywhere; }
 .hanging-balloon.is-popped::before, .hanging-balloon.is-popped::after, .is-popped .balloon-copy { opacity: 0; }
 .pop-sparks { position: absolute; top: 50%; left: 50%; width: 0; height: 0; pointer-events: none; }
 .pop-sparks::before, .pop-sparks::after {
-  content: ""; position: absolute; top: -26px; left: -26px; width: 52px; height: 52px; opacity: 0;
+  content: ""; position: absolute; opacity: 0;
+}
+.pop-sparks::before {
+  inset: -24px auto auto -24px; width: 48px; height: 48px;
   border: 3px solid var(--edge); border-radius: 50%;
 }
-.pop-sparks::after { border: 5px dotted #8356ce; }
-.pop-now::before, .pop-now .balloon-copy { animation: balloon-shell .2s ease-out both; }
-.pop-now .pop-sparks::before { animation: balloon-pop .43s .06s ease-out; }
-.pop-now .pop-sparks::after { animation: balloon-pop .55s .1s ease-out; }
+.pop-sparks::after {
+  inset: -2px auto auto -2px; width: 4px; height: 4px; border-radius: 40%;
+  box-shadow: 0 -28px 0 1px var(--edge), 23px -22px 0 1px #e1869e, 33px 0 0 0 #7751a4,
+    18px 22px 0 2px var(--edge), -7px 26px 0 0 #e48b44, -24px 12px 0 1px #549e89, -20px -17px 0 1px #7751a4;
+}
+.pop-now::before, .pop-now::after, .pop-now .balloon-copy { animation: balloon-shell .17s ease-out both; }
+.pop-now .pop-sparks::before { animation: balloon-pop .40s .055s ease-out; }
+.pop-now .pop-sparks::after { animation: balloon-pop .48s .075s ease-out; }
 .miss-now { animation: balloon-wiggle .26s ease-out; }
 @keyframes balloon-shell {
   0% { scale: .94; opacity: 1; }
   49% { scale: 1.08; opacity: 1; }
-  100% { scale: 1.16; opacity: 0; }
+  100% { scale: 1.17; opacity: 0; }
 }
 @keyframes balloon-pop {
-  from { scale: .45; opacity: 1; }
-  to { scale: 2.65; opacity: 0; }
+  from { scale: .48; opacity: 1; }
+  to { scale: 2.5; opacity: 0; }
 }
 @keyframes balloon-wiggle {
   25% { rotate: -5deg; }
@@ -255,8 +347,10 @@ details summary { cursor: pointer; padding: .45rem 0; }
 .pop-status { font-size: .94rem; font-weight: 650; color: var(--plum); margin: 0; min-height: 1.35em; }
 @media (max-width: 600px) {
   .balloon-bank { grid-template-columns: repeat(2, minmax(0, 1fr)); padding-inline: 8px; gap: 5px; }
-  .hanging-balloon { min-height: 130px; padding: 16px 13px; }
+  .hanging-balloon { min-height: 153px; padding: 33px 15px 31px; }
   .hanging-balloon .sentence { font-size: .92rem; }
+  .balloon-hook:first-child .balloon-copy { max-width: 97px; }
+  .balloon-hook:nth-child(2)::before { height: 46px; }
 }
 @media (max-width: 600px) {
   .masthead { min-height: 122px; padding-top: 31px; }
@@ -268,5 +362,5 @@ details summary { cursor: pointer; padding: .45rem 0; }
   .balloon-bunch span:nth-child(3) { left: 49px; top: 1px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pop-now::before, .pop-now .balloon-copy, .pop-now .pop-sparks::before, .pop-now .pop-sparks::after, .miss-now { animation: none; }
+  .pop-now::before, .pop-now::after, .pop-now .balloon-copy, .pop-now .pop-sparks::before, .pop-now .pop-sparks::after, .miss-now { animation: none; }
 }
