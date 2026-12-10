@@ -6,7 +6,12 @@ const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
 const chapterPracticeSize = 10;
-const workedQuestionReviews = { ...voltageQuestionReviews, ...ohmQuestionReviews, ...powerQuestionReviews };
+const workedQuestionReviews = {
+  ...voltageQuestionReviews,
+  ...ohmQuestionReviews,
+  ...powerQuestionReviews,
+  ...electricalSafetyQuestionReviews,
+};
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
 const activeQuestionIds = new Set(questionBank.map(question => question.id));
