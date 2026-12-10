@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 405 205" role="img">
+  <rect width="405" height="205" rx="12" fill="#f7fbff"/>
+  <g fill="none" stroke-linecap="round" stroke-width="2">
+    <path d="M28 158H167L314 73" stroke="#24435e"/>
+    <path d="M54 158V29" stroke="#24435e" stroke-width="4"/>
+    <path d="M54 29L263 102" stroke="#cb8732"/>
+    <path d="M167 158H278 M263 102V158" stroke="#718797" stroke-dasharray="5 5"/>
+  </g>
+  <circle cx="263" cy="102" r="3" fill="#24435e"/>
+  <g fill="#24435e" font-family="sans-serif" font-size="13" text-anchor="middle">
+    <text x="106" y="180">120 cm</text><text x="200" y="121">180 cm</text>
+    <text x="192" y="152">30°</text><text x="335" y="114">坡面影尖</text>
+    <text x="360" y="180">示意图</text>
+  </g>
+</svg>

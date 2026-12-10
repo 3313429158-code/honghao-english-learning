@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 175" role="img">
+  <rect width="390" height="175" rx="12" fill="#f7fbff"/>
+  <g fill="none" stroke-linejoin="round" stroke-width="2">
+    <path d="M40 139H350 M65 139V34 M325 139V69" stroke="#24435e"/>
+    <path d="M65 34L325 139 M65 139L325 69" stroke="#2083a2"/>
+    <path d="M221 97V139" stroke="#6b7d8c" stroke-dasharray="4 4"/>
+    <path d="M221 131H229V139" stroke="#6b7d8c"/>
+  </g>
+  <circle cx="221" cy="97" r="3" fill="#1d627c"/>
+  <g fill="#24435e" font-family="sans-serif" font-size="15" text-anchor="middle">
+    <text x="65" y="27">B′</text><text x="65" y="159">A′</text>
+    <text x="325" y="61">A</text><text x="325" y="159">B</text>
+    <text x="220" y="87">P</text><text x="221" y="159">Q</text>
+  </g>
+</svg>
