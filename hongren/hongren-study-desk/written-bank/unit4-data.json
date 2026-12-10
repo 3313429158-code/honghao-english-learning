@@ -1,0 +1,622 @@
+[
+  {
+    "id": "5",
+    "title": "看图和首字母填词",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#5-1",
+    "material": [
+      "In science class, we learn about 1. f____. They can move things! First, I play with a light toy car. I 2. ____ it away. It is 3. e____ to go far. Then I try a heavy toy truck. It is 4. d____ to move, so I have to 5. ____ it hard. Wow, forces are amazing!"
+    ],
+    "materialTitle": "玩具车实验",
+    "figure": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/assets/toy-figures.jpg",
+    "items": [
+      {
+        "label": "1",
+        "prompt": "In science class, we learn about f____. They can move things!",
+        "type": "fill",
+        "answer": "forces",
+        "tip": "learn about 后接学习的内容。下一句 They 指前面的复数名词，全文都在说能使物体移动的力。"
+      },
+      {
+        "label": "2",
+        "prompt": "I play with a light toy car. I ____ it away.",
+        "type": "fill",
+        "answer": "push",
+        "tip": "图中小车离开小朋友。push … away 表示把东西推开，空格要填表示动作的动词。"
+      },
+      {
+        "label": "3",
+        "prompt": "It is e____ to go far.",
+        "type": "fill",
+        "answer": "easy",
+        "tip": "It is + 形容词 + to do。这里用 easy 说明轻的玩具车容易走得远。"
+      },
+      {
+        "label": "4",
+        "prompt": "Then I try a heavy toy truck. It is d____ to move.",
+        "type": "fill",
+        "answer": "difficult",
+        "tip": "重的玩具卡车不容易移动。difficult 表示困难的，符合首字母和句意。"
+      },
+      {
+        "label": "5",
+        "prompt": "It is difficult to move, so I have to ____ it hard.",
+        "type": "fill",
+        "answer": "pull",
+        "tip": "图中男孩用连接物牵着卡车。have to 后面接动词原形，pull it hard 表示用力拉它。"
+      }
+    ]
+  },
+  {
+    "id": "6",
+    "title": "用单词的适当形式",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#6-1",
+    "items": [
+      {
+        "label": "1",
+        "prompt": "This box is ____ (heavy) than that one.",
+        "type": "fill",
+        "answer": "heavier",
+        "tip": "than 提示用比较级。heavy 变比较级时把 y 改成 i，再加 -er。"
+      },
+      {
+        "label": "2",
+        "prompt": "Tom is ____ (tall) boy in our class.",
+        "type": "fill",
+        "answer": "the tallest",
+        "tip": "在全班范围内找最高的男孩，要用最高级。tall 加 -est，名词 boy 前这里要有 the。"
+      },
+      {
+        "label": "3",
+        "prompt": "I see the boy ____ (pull) the heavy box.",
+        "type": "fill",
+        "answer": "pulling",
+        "tip": "see + 人 + 动词-ing 可以表示看见某人正在做某事。puller 是名词，不能表示这里正在进行的动作。"
+      },
+      {
+        "label": "4",
+        "prompt": "I use a big force to push the toy car, and it moves ____ (quick).",
+        "type": "fill",
+        "answer": "quickly",
+        "tip": "这里要用副词说明 moves 的方式。试卷考的是 quick 的副词形式，句中没有要求比较两次移动的速度。"
+      },
+      {
+        "label": "5",
+        "prompt": "Is the force big or ____ (small)?\n— It’s big. Because the ball goes a long way.",
+        "type": "fill",
+        "answer": "small",
+        "tip": "big or small 是两个并列选项。big 用的是原级，small 也用原级。"
+      }
+    ]
+  },
+  {
+    "id": "7",
+    "title": "看图判断对话",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#7-1",
+    "figure": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/assets/five-figures.jpg",
+    "items": [
+      {
+        "label": "1",
+        "prompt": "What is slower than the plane?\n— The train.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "F",
+        "tip": "图1画的是汽车。答语说火车，和图不一致。"
+      },
+      {
+        "label": "2",
+        "prompt": "Which is the heaviest of the three schoolbags?\n— Diandian’s schoolbag is the heaviest of the three.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "配图标出 Diandian；按同图参考答案，他的书包最重。句意和图相符。"
+      },
+      {
+        "label": "3",
+        "prompt": "What force is moving it, a push or a pull? Is the force small or big?\n— A big pull.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "F",
+        "tip": "配套题册同图的参考答语是 A push; big。答语的大力正确，但 pull 和图中的 push 不一致，整句判 F。"
+      },
+      {
+        "label": "4",
+        "prompt": "How do you use forces?\n— I pull the door to go out of the classroom.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "配套题册同图的参考答语用 pull the door。这里的拉门动作和图一致。"
+      },
+      {
+        "label": "5",
+        "prompt": "When do you use forces?\n— When I play the erhu, I use the push and pull.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "图5是拉二胡，答语也说在拉二胡时用到推和拉，和图相符。"
+      }
+    ]
+  },
+  {
+    "id": "8",
+    "title": "补全对话",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#8-1",
+    "material": [
+      "Longlong: Hi, Diandian. 1. ____",
+      "Diandian: Yes! I often use a push to move my desk.",
+      "Longlong: 2. ____",
+      "Diandian: It’s difficult. The desk is heavy.",
+      "Longlong: Oh! 3. ____",
+      "Diandian: Yes! I need to push very hard.",
+      "Longlong: What about pulls? When do you use a pull?",
+      "Diandian: 4. ____ It’s stuck sometimes.",
+      "Longlong: Wow! 5. ____",
+      "Diandian: It is! Forces are so useful."
+    ],
+    "materialTitle": "完整对话与选项",
+    "options": [
+      "A. I use a pull to open the door.",
+      "B. That must be a big force!",
+      "C. Do you use forces in your daily life?",
+      "D. So do you need a big force to move it?",
+      "E. Is it easy or difficult to move it?"
+    ],
+    "items": [
+      {
+        "label": "1",
+        "prompt": "Longlong: Hi, Diandian. ____\nDiandian: Yes! I often use a push to move my desk.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. I use a pull to open the door."
+          },
+          {
+            "value": "B",
+            "text": "B. That must be a big force!"
+          },
+          {
+            "value": "C",
+            "text": "C. Do you use forces in your daily life?"
+          },
+          {
+            "value": "D",
+            "text": "D. So do you need a big force to move it?"
+          },
+          {
+            "value": "E",
+            "text": "E. Is it easy or difficult to move it?"
+          }
+        ],
+        "answer": "C",
+        "tip": "这里是话题开头，先问日常生活是否用力。Diandian 用 Yes 回答，并用推桌子作例子。"
+      },
+      {
+        "label": "2",
+        "prompt": "Longlong: ____\nDiandian: It’s difficult. The desk is heavy.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. I use a pull to open the door."
+          },
+          {
+            "value": "B",
+            "text": "B. That must be a big force!"
+          },
+          {
+            "value": "C",
+            "text": "C. Do you use forces in your daily life?"
+          },
+          {
+            "value": "D",
+            "text": "D. So do you need a big force to move it?"
+          },
+          {
+            "value": "E",
+            "text": "E. Is it easy or difficult to move it?"
+          }
+        ],
+        "answer": "E",
+        "tip": "It’s difficult 直接回答 easy or difficult。it 指移动书桌这件事。"
+      },
+      {
+        "label": "3",
+        "prompt": "Longlong: Oh! ____\nDiandian: Yes! I need to push very hard.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. I use a pull to open the door."
+          },
+          {
+            "value": "B",
+            "text": "B. That must be a big force!"
+          },
+          {
+            "value": "C",
+            "text": "C. Do you use forces in your daily life?"
+          },
+          {
+            "value": "D",
+            "text": "D. So do you need a big force to move it?"
+          },
+          {
+            "value": "E",
+            "text": "E. Is it easy or difficult to move it?"
+          }
+        ],
+        "answer": "D",
+        "tip": "书桌很重，Longlong 进一步确认移动它是否需要大力。Yes 和 very hard 都能接上。"
+      },
+      {
+        "label": "4",
+        "prompt": "Longlong: What about pulls? When do you use a pull?\nDiandian: ____ It’s stuck sometimes.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. I use a pull to open the door."
+          },
+          {
+            "value": "B",
+            "text": "B. That must be a big force!"
+          },
+          {
+            "value": "C",
+            "text": "C. Do you use forces in your daily life?"
+          },
+          {
+            "value": "D",
+            "text": "D. So do you need a big force to move it?"
+          },
+          {
+            "value": "E",
+            "text": "E. Is it easy or difficult to move it?"
+          }
+        ],
+        "answer": "A",
+        "tip": "这里要答一个具体使用拉力的场景。open the door 接上前问，后一句的 it 就指门。"
+      },
+      {
+        "label": "5",
+        "prompt": "Longlong: Wow! ____\nDiandian: It is! Forces are so useful.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. I use a pull to open the door."
+          },
+          {
+            "value": "B",
+            "text": "B. That must be a big force!"
+          },
+          {
+            "value": "C",
+            "text": "C. Do you use forces in your daily life?"
+          },
+          {
+            "value": "D",
+            "text": "D. So do you need a big force to move it?"
+          },
+          {
+            "value": "E",
+            "text": "E. Is it easy or difficult to move it?"
+          }
+        ],
+        "answer": "B",
+        "tip": "对话末尾是对用力大小的感叹，下一句接着表示赞同。"
+      }
+    ]
+  },
+  {
+    "id": "9",
+    "title": "愚公移山选词填空",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#9-1",
+    "material": [
+      "Yu Gong lived near two big mountains. The mountains were very heavy, so it was 1. ____ to move them. But he wanted to move them away.",
+      "Every day, he and his family used a 2. ____ force to dig the earth and move stones. They also used a 3. ____ force to carry the earth and stones away.",
+      "They worked 4. ____ but kept working every day. They never stopped using 5. ____. At last, the mountains were moved away."
+    ],
+    "materialTitle": "愚公移山",
+    "words": [
+      "push",
+      "pull",
+      "slow",
+      "difficult",
+      "force"
+    ],
+    "items": [
+      {
+        "label": "1",
+        "prompt": "The mountains were very heavy, so it was ____ to move them.",
+        "type": "fill",
+        "answer": "difficult",
+        "tip": "was ____ to move 是 It was + 形容词 + to do 的结构。山很重，所以难以移动。"
+      },
+      {
+        "label": "2",
+        "prompt": "He and his family used a ____ force to dig the earth and move stones.",
+        "type": "fill",
+        "answer": "push",
+        "tip": "这里按词框和文章配对用 push force，表示挖土和挪石头时用的推力。"
+      },
+      {
+        "label": "3",
+        "prompt": "They also used a ____ force to carry the earth and stones away.",
+        "type": "fill",
+        "answer": "pull",
+        "tip": "原卷把运走土石的动作与 pull force 搭配。difficult 描述难易，不能说明是哪一种力。"
+      },
+      {
+        "label": "4",
+        "prompt": "They worked ____ but kept working every day.",
+        "type": "fill",
+        "answer": "slowly",
+        "tip": "这里要修饰 worked。把 slow 改为副词 slowly，表示干得慢。"
+      },
+      {
+        "label": "5",
+        "prompt": "They never stopped using ____.",
+        "type": "fill",
+        "answer": "forces",
+        "tip": "前面说了推力和拉力，这里用复数 forces 概括。"
+      }
+    ]
+  },
+  {
+    "id": "10",
+    "title": "晾衣杆说明书",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#10-1",
+    "material": [
+      "To make the rod go up: Turn the handle clockwise. This uses a pull force.",
+      "To make the rod go down: Turn the handle anti-clockwise. This uses a push force.",
+      "When you turn the handle slowly, the rod moves slowly. When you turn the handle quickly, the rod moves fast.",
+      "Safety note: Do not put many heavy clothes on the rod. They will make it difficult to move."
+    ],
+    "materialTitle": "晾衣杆说明书",
+    "items": [
+      {
+        "label": "1",
+        "prompt": "To make the rod go up, you need to turn the handle clockwise.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "第一项明确写着让杆子上升需要顺时针转把手。题干和原文一致。"
+      },
+      {
+        "label": "2",
+        "prompt": "You use a push force when you turn the handle to make the rod go down.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "说明书说下降时用 push force，所以这句话正确。"
+      },
+      {
+        "label": "3",
+        "prompt": "The underlined word “anti-clockwise” in the material means “逆时针地”.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "clockwise 是顺时针地。anti- 在这里表示相反，anti-clockwise 就是逆时针地。"
+      },
+      {
+        "label": "4",
+        "prompt": "If you turn the handle slowly, the rod will move fast.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "F",
+        "tip": "原文说慢转时杆子也慢慢移动。题干把杆子的速度换成 fast，所以不相符。"
+      },
+      {
+        "label": "5",
+        "prompt": "It is difficult to move the rod when you put too many heavy clothes on it.",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "T",
+            "text": "T"
+          },
+          {
+            "value": "F",
+            "text": "F"
+          }
+        ],
+        "answer": "T",
+        "tip": "安全提示说重衣服挂太多会使杆子难移动。题干把原因和结果都保留了。"
+      }
+    ]
+  },
+  {
+    "id": "11",
+    "title": "风箱阅读",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#11-1-1",
+    "material": [
+      "Many years ago, people used a traditional tool—the bellows to make fire burn better. It was used in old kitchens and blacksmiths’ workshops.",
+      "The bellows runs by pushes and pulls. When we pull its handle, the air goes into the bellows box. When we push the handle, the air in it is pressed out. Then the air blows the fire.",
+      "The speed of pushes and pulls makes different results. If we move the handle slowly, the air will come out gently, and the fire burns softly. If we move the handle fast, the air will run out quickly, and the fire will become much hotter and stronger.",
+      "The old bellows is simple but useful. It tells us that different forces can change the speed of air and make things work in different ways."
+    ],
+    "materialTitle": "The Old Bellows",
+    "items": [
+      {
+        "label": "1-1",
+        "prompt": "____ the handle. → Fresh air goes into the box.",
+        "type": "fill",
+        "answer": "Pull",
+        "tip": "When we pull its handle, the air goes into the bellows box。先找结果 goes into，再反查原因。"
+      },
+      {
+        "label": "1-2",
+        "prompt": "____ the handle. → Air is pressed out of the box.",
+        "type": "fill",
+        "answer": "Push",
+        "tip": "When we push the handle, the air in it is pressed out。空气被挤出和空气进箱对应不同动作。"
+      },
+      {
+        "label": "1-3",
+        "prompt": "Move the handle slowly. → The fire burns ____.",
+        "type": "fill",
+        "answer": "softly",
+        "tip": "第三段同时写风出来的状态和火烧的状态。gently 修饰风出来，softly 修饰 burns。"
+      },
+      {
+        "label": "1-4",
+        "prompt": "Move the handle ____. → The fire becomes hotter and stronger.",
+        "type": "fill",
+        "answer": "fast",
+        "tip": "原文 If we move the handle fast 后面写到火会更热、更旺。这里问的是速度。"
+      },
+      {
+        "label": "1-5",
+        "prompt": "Different ____ can change the speed of air.",
+        "type": "fill",
+        "answer": "forces",
+        "tip": "末段用 different forces 作主语。句子要填改变速度的事物，forces 是复数名词。"
+      },
+      {
+        "label": "2-1",
+        "prompt": "Where was the bellows widely used many years ago?",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. Only at homes."
+          },
+          {
+            "value": "B",
+            "text": "B. In old kitchens and workshops."
+          },
+          {
+            "value": "C",
+            "text": "C. In modern factories."
+          }
+        ],
+        "answer": "B",
+        "tip": "第一段直接说明风箱在旧时的厨房和铁匠铺使用。"
+      },
+      {
+        "label": "2-2",
+        "prompt": "What is the main idea of the passage?",
+        "type": "choice",
+        "choices": [
+          {
+            "value": "A",
+            "text": "A. How to use a bellows to make fire."
+          },
+          {
+            "value": "B",
+            "text": "B. The history of old kitchens and workshops."
+          },
+          {
+            "value": "C",
+            "text": "C. How push and pull forces work on a bellows."
+          }
+        ],
+        "answer": "C",
+        "tip": "第一段提供使用背景，第二、三段讲推拉与速度怎样影响风箱和火。A 只提用风箱生火，C 才覆盖全文重点。"
+      },
+      {
+        "label": "3",
+        "prompt": "What things in your daily life make use of forces? Write at least three.",
+        "type": "open",
+        "answer": "Opening a door, moving a chair and pushing a shopping cart.",
+        "tip": "开放题可以有多种答法。写够三件不同的事情，每一项写清楚动作和物品。"
+      }
+    ]
+  },
+  {
+    "id": "12",
+    "title": "写作 · Forces I use in my daily life",
+    "source": "https://yuan17377374946-cpu.github.io/honghao-english-learning/unit4-forces-classroom/#12-1",
+    "items": [
+      {
+        "label": "1",
+        "prompt": "Forces I use in my daily life\nWrite at least six sentences.",
+        "type": "open",
+        "answer": "I use forces every day. I push my chair under the desk. It is light, so I use a small push. At home, I pull a drawer open. I only need a small pull. I push a heavy box across the floor, so I use a big push.",
+        "tip": "先用 I push / pull + 物品 写清动作。再另起一句解释大小。读完数一数完整句子，至少六句，并检查主语、动词和句号。"
+      }
+    ]
+  }
+]
