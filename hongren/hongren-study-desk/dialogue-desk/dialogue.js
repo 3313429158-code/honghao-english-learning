@@ -1,0 +1,406 @@
+'use strict';
+
+const rewards = window.HongrenRewards;
+const screen = document.querySelector('#screen');
+const nav = document.querySelector('#stage-nav');
+const wallet = document.querySelector('#wallet-total');
+const storageKey = 'hongren.dialogue-desk.progress.v1';
+const stages = ['intro', 'reply', 'ask', 'thread', 'u4', 'u5', 'results'];
+const stageTitles = {
+  intro: '开始', reply: '接答语', ask: '找问句', thread: '补全对话',
+  u4: 'U4 原题', u5: 'U5 原题', results: '课堂记录'
+};
+const groupCases = { thread: joinedScenario, u4: forcePaper, u5: inventionPaper };
+let progress = loadProgress();
+let first = {};
+let stage;
+let activeBlank;
+let saving = false;
+let message = '';
+
+function loadProgress() {
+  try {
+    return { quick: {}, retry: {}, draft: {}, retest: {}, spoken: {}, ...JSON.parse(localStorage.getItem(storageKey)) };
+  } catch {
+    return { quick: {}, retry: {}, draft: {}, retest: {}, spoken: {} };
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(progress));
+  } catch {
+    // Keep working in this tab when the browser blocks local storage.
+  }
+}
+
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (symbol) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[symbol]));
+}
+
+function letter(index) {
+  return String.fromCharCode(65 + index);
+}
+
+function readWallet() {
+  const state = rewards.get();
+  first = state.dialogueDesk ?? {};
+  wallet.textContent = state.points ?? 0;
+}
+
+function records(name) {
+  return first[name] ?? {};
+}
+
+function quickIndex(name) {
+  return Math.min(progress.quick[name] ?? 0, Object.keys(records(name)).length);
+}
+
+function done(name) {
+  if (name === 'intro') return true;
+  if (name === 'reply' || name === 'ask') return quickIndex(name) === quickScenarios[name].length;
+  return Object.keys(records(name)).length === groupCases[name]?.answers.length;
+}
+
+function unlocked(name) {
+  const index = stages.indexOf(name);
+  return index !== -1 && stages.slice(0, index).every(done);
+}
+
+function nextStage() {
+  return stages[stages.indexOf(stage) + 1];
+}
+
+function latestStage() {
+  return stages.find((name) => !done(name)) ?? 'results';
+}
+
+function go(name) {
+  if (saving || !unlocked(name)) return;
+  message = '';
+  activeBlank = undefined;
+  history.replaceState(null, '', '#' + name);
+  stage = name;
+  render();
+  screen.querySelector('h2')?.focus();
+}
+
+function heading(title, description = '') {
+  return '<h2 id="stage-title" tabindex="-1">' + escapeHtml(title) + '</h2>' +
+    (description ? '<p class="instructions">' + escapeHtml(description) + '</p>' : '');
+}
+
+function button(text, action, extra = '', quiet = false) {
+  return '<button type="button" class="' + (quiet ? 'button secondary' : 'button primary') + '" data-action="' +
+    action + '" ' + extra + '>' + escapeHtml(text) + '</button>';
+}
+
+function navigation() {
+  nav.innerHTML = stages.map((name, index) =>
+    '<button type="button" data-stage="' + name + '" ' +
+    (stage === name ? 'aria-current="step" ' : '') + (!unlocked(name) ? 'disabled ' : '') +
+    (done(name) && name !== 'intro' ? 'data-complete ' : '') + '><span aria-hidden="true">' +
+    (index === 0 ? '·' : done(name) ? '✓' : index) + '</span>' + stageTitles[name] + '</button>'
+  ).join('');
+}
+
+function intro() {
+  return heading('把漏掉的话接回去', '读空格前后两句，找出能接上的问句或答句。') +
+    '<div class="lesson-rules"><p><strong>一般疑问句</strong><br><span lang="en">Did you bring a helmet?</span><br>确认有没有做过，答 <span lang="en">Yes, I did.</span> 或 <span lang="en">No, I didn’t.</span></p>' +
+    '<p><strong>特殊疑问句</strong><br><span lang="en">Why did you bring a helmet?</span><br>给问句要的信息。这里用 <span lang="en">Because…</span> 说原因。</p></div>' +
+    '<p class="instructions">三关共 13 空，首次答对一空加 2 积分。闯关完成后，独立做《好卷》两组原题。</p>' +
+    button(latestStage() === 'reply' ? '开始接单' : '继续作答', 'continue');
+}
+
+function fillButton(index, selection, locked) {
+  const here = activeBlank === index && !locked;
+  const display = Number.isInteger(selection) ? letter(selection) : '填入句子';
+  return '<button type="button" class="blank" data-blank="' + index + '" aria-label="第 ' + (index + 1) +
+    ' 空，' + display + '" aria-pressed="' + here + '" ' + (locked ? 'disabled' : '') + '>' +
+    '<span>' + (index + 1) + '</span> ' + display + '</button>';
+}
+
+function drawLines(item, selections, locked) {
+  return '<div class="dialogue" lang="en">' + item.lines.map(([speaker, line]) => {
+    const body = escapeHtml(line).replace(/\{(\d+)\}/g, (_, number) => {
+      const index = Number(number) - 1;
+      const next = fillButton(index, selections[index], locked);
+      const sentence = Number.isInteger(selections[index]) ? ' <span class="inserted">' +
+        escapeHtml(item.options[selections[index]]) + '</span>' : '';
+      return next + sentence;
+    });
+    return '<p><strong>' + escapeHtml(speaker) + '</strong><span>' + body + '</span></p>';
+  }).join('') + '</div>';
+}
+
+function drawScans(item, selections, locked) {
+  const clips = item.scans.map(([page, x, y, right, bottom]) => {
+    const width = right - x;
+    const height = bottom - y;
+    return '<div class="paper-clip" style="aspect-ratio:' + width + '/' + height + '"><img alt="乔家大院补全对话原卷片段" src="../unit5-paper/pages/' +
+      page + '.webp" style="width:' + 1060 / width * 100 + '%;left:' + (-x / width * 100) + '%;top:' + (-y / height * 100) + '%"></div>';
+  }).join('');
+  return '<div class="paper-scans">' + clips + '</div><div class="blank-strip" aria-label="原卷答题区">' +
+    selections.map((choice, index) => fillButton(index, choice, locked)).join('') + '</div>';
+}
+
+function options(item, selections, locked) {
+  return '<div class="sentence-bank" aria-label="句子选项">' + item.options.map((sentence, index) => {
+    const assigned = selections.indexOf(index);
+    return '<button type="button" data-option="' + index + '" ' + (locked ? 'disabled ' : '') +
+      'aria-pressed="' + (Number.isInteger(activeBlank) && selections[activeBlank] === index) + '">' +
+      '<span class="letter">' + letter(index) + '</span><span class="sentence" lang="en">' +
+      escapeHtml(sentence) + '</span>' + (assigned < 0 ? '' : '<span class="assigned">第 ' + (assigned + 1) + ' 空</span>') +
+      '</button>';
+  }).join('') + '</div>';
+}
+
+function overlay() {
+  return '<p class="notice" role="status">' + escapeHtml(message) + '</p>';
+}
+
+function firstSelections(name, size) {
+  const values = records(name);
+  return Array.from({ length: size }, (_, index) => values[index]?.choice ?? null);
+}
+
+function draftFor(key, size) {
+  const stored = progress.draft[key] ?? [];
+  return Array.from({ length: size }, (_, index) => Number.isInteger(stored[index]) ? stored[index] : null);
+}
+
+function quickCard() {
+  const index = quickIndex(stage);
+  const bank = quickScenarios[stage];
+  if (index >= bank.length) {
+    return heading(stageTitles[stage] + '已完成') + button('下一关', 'next');
+  }
+  const question = bank[index];
+  const key = stage + '-' + index;
+  const attempt = records(stage)[index];
+  const retry = progress.retry[key];
+  const finished = Boolean(attempt?.correct || Number.isInteger(retry));
+  const selection = finished ? [retry ?? attempt.choice] : draftFor(key, 1);
+  activeBlank = 0;
+  let response = '';
+  if (finished) {
+    const isRight = selection[0] === question.answers[0];
+    response = '<aside class="feedback ' + (isRight ? 'good' : 'review') + '" role="status"><strong>' +
+      (attempt.correct ? '首答正确 · +2 积分' : isRight ? '改对了' : '回看这一空') + '</strong><p>' +
+      escapeHtml(question.reasons[0]) + '</p>' + (isRight ? '' : '<p class="solution" lang="en">' +
+      escapeHtml(question.options[question.answers[0]]) + '</p>') +
+      (stage === 'reply' && index < 2 ? '<p>说一说，刚才是哪一个词帮你判断的？</p>' : '') + '</aside>';
+  } else if (attempt) {
+    response = '<aside class="feedback review" role="status"><strong>再想一次</strong><p>' +
+      escapeHtml(question.hint) + '</p></aside>';
+  }
+  const prompt = stage === 'reply' ? '读问句，补出合适的答语。' : '读答语，找回上一句问话。';
+  return heading(stageTitles[stage], '第 ' + (index + 1) + ' / ' + bank.length + ' 张对话卡 · ' + prompt) +
+    '<div class="work-area">' + drawLines(question, selection, finished) + options(question, selection, finished) + '</div>' +
+    response + overlay() + button(finished ? (index + 1 === bank.length ? '完成这一关' : '下一张对话卡')
+      : attempt ? '确认订正' : '确认这一空', finished ? 'finish-quick' : 'submit');
+}
+
+function groupReview(item, stageName) {
+  const submitted = records(stageName);
+  if (!done(stageName)) return '';
+  const right = Object.values(submitted).filter((entry) => entry.correct).length;
+  return '<aside class="feedback ' + (right >= 4 ? 'good' : 'review') + '"><strong>第一次答对 ' +
+    right + ' / ' + item.answers.length + ' 空</strong>' +
+    (stageName === 'thread' ? '<p>本关得到 ' + right * 2 + ' 积分。</p>' : '') +
+    '<details><summary>展开逐空讲评</summary><ol class="review-list">' +
+    item.answers.map((correct, index) => '<li><span class="review-result">' +
+      (submitted[index].correct ? '答对' : '选了 ' + letter(submitted[index].choice) + '，正确选项是 ' + letter(correct)) +
+      '</span><div class="solution" lang="en">' + escapeHtml(item.options[correct]) +
+      '</div><div>' + escapeHtml(item.reasons[index]) + '</div></li>').join('') + '</ol></details></aside>';
+}
+
+function groupCard() {
+  const item = groupCases[stage];
+  const size = item.answers.length;
+  const locked = done(stage);
+  const selection = locked ? firstSelections(stage, size) : draftFor(stage, size);
+  if (activeBlank === undefined) {
+    const firstEmpty = selection.indexOf(null);
+    activeBlank = firstEmpty < 0 ? 0 : firstEmpty;
+  }
+  const isPaper = stage !== 'thread';
+  const title = isPaper ? item.title : '修好整段对话';
+  const instruction = (isPaper ? '5 选 5' : '6 选 5') + ' · 选空格，再选句子。整组填完后提交。';
+  const retest = isPaper ? '<label class="check"><input type="checkbox" data-retest ' +
+    (progress.retest[stage] ? 'checked ' : '') + (locked ? 'disabled ' : '') + '> 这组原题以前做过，记作复测</label>' : '';
+  const source = isPaper && locked ? '<a class="source-link" href="' + item.reference +
+    '" target="_blank" rel="noopener">打开原卷课堂页</a>' : '';
+  return heading(title, instruction) + retest + '<div class="work-area ' + (item.scans ? 'with-scans' : '') + '">' +
+    (item.scans ? drawScans(item, selection, locked) : drawLines(item, selection, locked)) +
+    options(item, selection, locked) + '</div>' + groupReview(item, stage) + overlay() +
+    '<div class="actions">' + (locked ? button(stage === 'thread' ? '挑战《好卷》原题'
+      : stage === 'u4' ? '继续 U5 原题' : '查看课堂记录', 'next')
+      : button('提交整组', 'submit') + button('清除当前空', 'clear', '', true)) + source + '</div>';
+}
+
+function rightCount(name) {
+  return Object.values(records(name)).filter((entry) => entry.correct).length;
+}
+
+function results() {
+  const practiceCorrect = ['reply', 'ask', 'thread'].map(rightCount).reduce((sum, count) => sum + count, 0);
+  const u4 = rightCount('u4');
+  const u5 = rightCount('u5');
+  const retest = progress.retest.u4 || progress.retest.u5;
+  const core = records('u4')[0]?.correct && records('u4')[2]?.correct;
+  const teacherChecks = ['general', 'special'].every((key) => progress.spoken[key]);
+  let result = '成绩已记录，讲评时回看标出的线索。';
+  if (retest) result = '本次包含复测，按下方各组分别记录。';
+  else if (u4 + u5 >= 8 && core) result = teacherChecks ? '本节验收达标。' : '卷面达到目标，等两道口头抽查完成。';
+  const check = (id, text) => '<label class="check"><input type="checkbox" data-spoken="' + id + '" ' +
+    (progress.spoken[id] ? 'checked ' : '') + '>' + text + '</label>';
+  return heading('问讯台课堂记录', result) +
+    '<dl class="grade-sheet"><div><dt>闯关首答</dt><dd>' + practiceCorrect + ' / 13</dd></div><div><dt>获得积分</dt><dd>+' +
+    practiceCorrect * 2 + '</dd></div><div><dt>原题首答</dt><dd>' + (u4 + u5) + ' / 10</dd></div></dl>' +
+    '<p>U4 ' + u4 + ' / 5' + (progress.retest.u4 ? '（复测）' : '') +
+    '　·　U5 ' + u5 + ' / 5' + (progress.retest.u5 ? '（复测）' : '') + '</p>' +
+    '<details class="teacher-check"><summary>老师抽查两题</summary><p>让宏仁指着原文说线索，说清楚后勾选。</p>' +
+    check('general', 'U4 第 1 空或第 3 空，能说清 Yes 和后面的具体信息。') +
+    check('special', 'U5 第 1 空或第 2 空，能说清观点或 Because 对应问什么。') +
+    '<p>达标线为 8 / 10，U4 两个一般疑问句空均正确，并说清两道抽查题的依据。</p></details>' +
+    '<div class="actions">' + button('看 U4 讲评', 'review-u4', '', true) +
+    button('看 U5 讲评', 'review-u5', '', true) + '<a href="../#english">回工作台</a></div>';
+}
+
+function render() {
+  readWallet();
+  navigation();
+  if (stage === 'intro') screen.innerHTML = intro();
+  else if (stage === 'reply' || stage === 'ask') screen.innerHTML = quickCard();
+  else if (stage === 'results') screen.innerHTML = results();
+  else screen.innerHTML = groupCard();
+}
+
+function currentCard() {
+  const quick = stage === 'reply' || stage === 'ask';
+  const index = quick ? quickIndex(stage) : 0;
+  const item = quick ? quickScenarios[stage][index] : groupCases[stage];
+  const key = quick ? stage + '-' + index : stage;
+  return { quick, index, item, key };
+}
+
+function selectOption(option) {
+  const { item, key } = currentCard();
+  const selections = draftFor(key, item.answers.length);
+  const previous = selections.indexOf(option);
+  if (previous >= 0) selections[previous] = null;
+  selections[activeBlank] = option;
+  const next = selections.findIndex((choice, index) => choice === null && index > activeBlank);
+  const left = selections.indexOf(null);
+  if (next >= 0 || left >= 0) activeBlank = next >= 0 ? next : left;
+  progress.draft[key] = selections;
+  saveProgress();
+  message = '';
+  render();
+  screen.querySelector('[data-blank="' + activeBlank + '"]')?.focus({ preventScroll: true });
+}
+
+async function submit() {
+  const { quick, index, item, key } = currentCard();
+  const selections = draftFor(key, item.answers.length);
+  if (selections.includes(null)) {
+    activeBlank = selections.indexOf(null);
+    message = '先填好第 ' + (activeBlank + 1) + ' 空，再提交。';
+    render();
+    screen.querySelector('[data-blank="' + activeBlank + '"]')?.focus();
+    return;
+  }
+  if (quick && records(stage)[index]) {
+    progress.retry[key] = selections[0];
+    saveProgress();
+  } else {
+    const submissions = selections.map((choice, position) => ({
+      index: quick ? index : position,
+      choice,
+      correct: choice === item.answers[position]
+    }));
+    saving = true;
+    screen.querySelector('[data-action="submit"]').disabled = true;
+    try {
+      await rewards.recordDialogueDeskAnswers(stage, submissions);
+    } catch {
+      message = '这次没有存好，请再按一次提交。';
+      saving = false;
+      render();
+      return;
+    }
+    saving = false;
+    if (quick) {
+      delete progress.draft[key];
+      saveProgress();
+    }
+  }
+  message = '';
+  render();
+  screen.querySelector('.feedback, .instructions')?.setAttribute('tabindex', '-1');
+  screen.querySelector('.feedback, .instructions')?.focus({ preventScroll: true });
+}
+
+document.addEventListener('click', (event) => {
+  const target = event.target.closest('button');
+  if (!target || target.disabled || saving) return;
+  const { stage: destination, blank, option, action } = target.dataset;
+  if (destination) go(destination);
+  if (blank !== undefined) {
+    activeBlank = Number(blank);
+    render();
+    screen.querySelector('[data-blank="' + blank + '"]')?.focus({ preventScroll: true });
+  }
+  if (option !== undefined) selectOption(Number(option));
+  if (action === 'continue') go(latestStage());
+  if (action === 'next') go(nextStage());
+  if (action === 'submit') void submit();
+  if (action === 'review-u4') go('u4');
+  if (action === 'review-u5') go('u5');
+  if (action === 'finish-quick') {
+    progress.quick[stage] = quickIndex(stage) + 1;
+    saveProgress();
+    if (done(stage)) go(nextStage());
+    else {
+      render();
+      screen.querySelector('h2').focus();
+    }
+  }
+  if (action === 'clear') {
+    const { item, key } = currentCard();
+    const selections = draftFor(key, item.answers.length);
+    selections[activeBlank] = null;
+    progress.draft[key] = selections;
+    saveProgress();
+    render();
+    screen.querySelector('[data-blank="' + activeBlank + '"]')?.focus({ preventScroll: true });
+  }
+});
+
+screen.addEventListener('change', (event) => {
+  const input = event.target;
+  if (Object.hasOwn(input.dataset, 'retest')) progress.retest[stage] = input.checked;
+  if (input.dataset.spoken) progress.spoken[input.dataset.spoken] = input.checked;
+  saveProgress();
+  if (input.dataset.spoken) {
+    const key = input.dataset.spoken;
+    render();
+    screen.querySelector('details').open = true;
+    screen.querySelector('[data-spoken="' + key + '"]').focus({ preventScroll: true });
+  }
+});
+
+try {
+  readWallet();
+  const requested = location.hash.slice(1);
+  stage = unlocked(requested) ? requested : 'intro';
+  render();
+  window.addEventListener(rewards.event, () => {
+    if (!saving) render();
+  });
+} catch {
+  screen.innerHTML = heading('问讯台暂时打不开', '刷新页面后再试。');
+}
