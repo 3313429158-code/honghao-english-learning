@@ -19,17 +19,17 @@ function paperCard(unit, title, detail, reference, lines, options, answers, reas
 // In each textbook card the correct English choice is verbatim. The surrounding cues are practice prompts.
 const spiralTextbook = [
   [
-    textbookCard(1, 'move', 4, '读明信片 · 找到搬家地点', [['问讯员', 'Where did Rongrong’s family move to?'], ['Rongrong', '{1}']],
+    textbookCard(1, 'move', 4, '读明信片 · 找到搬家地点', [['同学', 'Where did Rongrong’s family move to?'], ['Rongrong', '{1}']],
       ['I went there last Friday.', 'We moved here to Shenzhen yesterday.', 'My parents work on Sundays.'], 1, 'Where 问地方。move to Shenzhen 是搬到深圳，yesterday 交代搬家时间。'),
-    textbookCard(1, 'band', 7, '看看新学校 · 校乐队', [['问讯员', 'What did you do last week?'], ['学生', '{1}']],
+    textbookCard(1, 'band', 7, '看看新学校 · 校乐队', [['同学', 'What did you do last week?'], ['学生', '{1}']],
       ['I joined the school band last week.', 'Yes, I did.', 'Next to the school hall.'], 0, 'What did you do 问做了什么。joined the school band 表示参加了学校乐队。'),
-    textbookCard(1, 'parents', 4, '读明信片 · 新工作', [['问讯员', 'Why did your family move to Shenzhen?'], ['Rongrong', '{1}']],
+    textbookCard(1, 'parents', 4, '读明信片 · 新工作', [['朋友', 'Why did your family move to Shenzhen?'], ['Rongrong', '{1}']],
       ['At the end of January.', 'To a small town.', 'My parents have new jobs here.'], 2, 'Why 问原因。new jobs 是新工作，回答了为什么搬。'),
-    textbookCard(1, 'first-day', 3, '上学路上 · 第一天', [['问讯员', 'What did you do yesterday?'], ['学生', '{1}']],
+    textbookCard(1, 'first-day', 3, '上学路上 · 第一天', [['同学', 'What did you do yesterday?'], ['学生', '{1}']],
       ['I met my new neighbours last month.', 'Yesterday, I went to my new school for the first time.', 'Yes, I was there.'], 1, '找 yesterday 对应的动作。went to my new school 是去了新学校。')
   ],
   [
-    textbookCard(2, 'material', 15, '美术展厅 · 再生艺术', [['问讯员', 'What do artists make recycled art from?'], ['讲解员', '{1}']],
+    textbookCard(2, 'material', 15, '美术展厅 · 再生艺术', [['参观者', 'What do artists make recycled art from?'], ['讲解员', '{1}']],
       ['Artists work in different places.', 'Yes, they do.', 'Artists make recycled art from old things.'], 2, 'What … from 问用什么材料。from old things 表示用旧物制作。'),
     textbookCard(2, 'guess', 19, '看画猜人 · 画马的画家', [['同学', 'He was a Chinese artist. He painted horses. Who is he?'], ['同学', '{1}']],
       ['Is he Xu Beihong?', 'Does he like flowers?', 'Where did he paint?'], 0, 'Who is he 要猜人物。猜到人名后，可以用 Is he …? 向同学确认。'),
@@ -39,9 +39,9 @@ const spiralTextbook = [
       ['He was a Chinese artist.', 'In the art room.', 'He painted flowers in bright colours.'], 2, 'What did … paint 问画了什么。painted flowers 作答，in bright colours 说明所用颜色。')
   ],
   [
-    textbookCard(3, 'ride', 31, '地铁站 · 问乘车步骤', [['乘客', '{1}'], ['问讯员', 'Let me show you! First, find the right place.']], 
+    textbookCard(3, 'ride', 31, '地铁站 · 问乘车步骤', [['乘客', '{1}'], ['站务员', 'Let me show you! First, find the right place.']], 
       ['Are you on the train now?', 'How do you take the underground?', 'Where is my station?'], 1, 'Let me show you 表示愿意演示做法。How 问怎么做，适合引出步骤。'),
-    textbookCard(3, 'line', 31, '地铁站 · 第二步', [['乘客', 'I found the right place. What should I do next?'], ['问讯员', '{1}']],
+    textbookCard(3, 'line', 31, '地铁站 · 第二步', [['乘客', 'I found the right place. What should I do next?'], ['站务员', '{1}']],
       ['First, find the right place.', 'Yes, you can.', 'Next, wait for the train behind the yellow line.'], 2, 'What should I do next 问接下来做什么。Next 对应第二步，behind 表示在……后面。'),
     textbookCard(3, 'ambulance', 28, '读校园新闻 · 谁帮了忙', [['同学', 'What did Xu Li do to help Wang Hao?'], ['同学', '{1}']],
       ['Xu Li, a friend of Wang Hao, called an ambulance.', 'No, he didn’t.', 'At the skatepark.'], 0, 'What did Xu Li do 问做了什么。called an ambulance 表示叫了救护车。'),
@@ -49,7 +49,7 @@ const spiralTextbook = [
       ['Next, do warm-up exercises.', 'First, put on your swimsuit and swimming cap.', 'Yes, you should.'], 1, 'What 问穿戴什么，first 指第一步。读清 swimsuit 和 swimming cap。')
   ],
   [
-    textbookCard(4, 'train', 43, '交通展 · 比一比速度', [['问讯员', 'What is slower than a plane?'], ['同学', '{1}']],
+    textbookCard(4, 'train', 43, '交通展 · 比一比速度', [['同学', 'What is slower than a plane?'], ['同学', '{1}']],
       ['Yes, a plane is fast.', 'A plane leaves on Friday.', 'A train is slower than a plane.'], 2, 'What 问哪种交通工具。slower than 用来比较谁更慢。'),
     textbookCard(4, 'youngest', 43, '家庭照片 · 找出最小的', [['同学', 'Who is the youngest in your family?'], ['同学', '{1}']],
       ['I have an older sister.', 'I am the youngest in my family.', 'Yes, I am.'], 1, 'Who 问谁。the youngest 指年龄最小的人，答语直接告诉我们是谁。'),
@@ -72,7 +72,7 @@ const spiralTextbook = [
 
 const spiralWritten = [
   [
-    writtenCard(1, 'new-neighbourhood', '搬家问讯站 · 新邻居', [
+    writtenCard(1, 'new-neighbourhood', '搬家 · 新邻居', [
       ['Tina', 'I moved to this street last month.'], ['Mia', '{1}'], ['Tina', 'Because my mum got a job here.'],
       ['Mia', 'Did you meet your neighbours on the first day?'], ['Tina', '{2} They came to say hello.'],
       ['Mia', '{3}'], ['Tina', 'We made a snowman in the park.'],
@@ -80,7 +80,7 @@ const spiralWritten = [
     ], ['Did your mum work yesterday?', 'What did you do together?', 'No, I wasn’t.', 'Why did you move here?', 'Yes, I did.'],
     [3, 4, 1, 2], ['Because 后面说原因，往上找 Why。', 'Did you…? 用 did 作简答。邻居主动来打招呼，表示碰过面。',
       '答句用 made a snowman 交代活动，问句要问做了什么。', 'Were you…? 换成 I 后用 was。后面有人陪她玩，所以用否定。']),
-    writtenCard(1, 'new-school', '学校问讯站 · 转学登记', [
+    writtenCard(1, 'new-school', '新学校 · 转学登记', [
       ['Ben', 'My first day at the new school was busy.'], ['Lily', '{1}'], ['Ben', 'Last Monday.'],
       ['Lily', 'Did you join the school band?'], ['Ben', '{2} I joined the volleyball team.'],
       ['Lily', '{3}'], ['Ben', 'In the gym behind the school hall.'],
@@ -92,7 +92,7 @@ const spiralWritten = [
       'In the gym 给地点，用 Where 提问。', 'How 问方式。写明信片是保持联系的办法。', 'Yes, I did 前面接 Did you…?，句意也要能接上。'])
   ],
   [
-    writtenCard(2, 'art-room', '美术问讯站 · 旧瓶新用', [
+    writtenCard(2, 'art-room', '美术 · 旧瓶新用', [
       ['Leo', 'Look at our recycled art!'], ['Eva', '{1}'], ['Leo', 'Two old bottles and some paper.'],
       ['Eva', 'Did you use a paintbrush?'], ['Leo', '{2} I used a piece of sponge.'],
       ['Eva', '{3}'], ['Leo', 'Because I wanted to make a gift for my dad.'],
@@ -100,7 +100,7 @@ const spiralWritten = [
     ], ['I’ll hide it in my desk.', 'Why did you make it?', 'No, I didn’t.', 'What did you use to make it?', 'Do you want to buy a gift?'],
     [3, 2, 1, 0], ['旧瓶和纸是材料，所以问 What did you use。', '用了海绵，回答画笔这个问题要用 No, I didn’t。',
       'Because 提醒我们找 Why 开头的问句。', 'Where 问放在哪里。in my desk 是地点。']),
-    writtenCard(2, 'ink-exhibition', '美术问讯站 · 水墨展', [
+    writtenCard(2, 'ink-exhibition', '美术 · 水墨展', [
       ['Guide', 'Welcome to the school art show.'], ['Amy', 'Is that an oil painting?'], ['Guide', '{1} It’s an ink painting.'],
       ['Amy', '{2}'], ['Guide', 'The girl by the window painted it.'],
       ['Amy', 'What did she paint?'], ['Guide', '{3}'],
@@ -113,7 +113,7 @@ const spiralWritten = [
       '后面用 Because 给原因，them 指前面说的鸟。', 'Can I…? 对对方说 Yes, you can。next room 也提供了线索。'])
   ],
   [
-    writtenCard(3, 'helmet-check', '安全问讯站 · 骑行准备', [
+    writtenCard(3, 'helmet-check', '安全 · 骑行准备', [
       ['Cal', 'I’m going to the skatepark with Jo.'], ['Mum', '{1}'], ['Cal', 'Yes, I did. It’s in my bag.'],
       ['Cal', 'Why do we need pads too?'], ['Mum', '{2}'],
       ['Mum', '{3}'], ['Cal', 'At the bike shop next to the park.'],
@@ -122,7 +122,7 @@ const spiralWritten = [
       'Yes, you should. Make sure it fits.', 'Can Jo ride a bike?'],
     [2, 1, 0, 3], ['Yes, I did 需要 Did 问句。It 指安全帽。', 'Why 问为什么，Because 后面说护具的作用。',
       'At the bike shop 是地点，答 Where。', 'Should I…? 回应时换成 you should。fits 表示尺寸合适。']),
-    writtenCard(3, 'station-guide', '安全问讯站 · 地铁咨询', [
+    writtenCard(3, 'station-guide', '安全 · 地铁咨询', [
       ['Visitor', 'I’ve never taken this train before.'], ['Visitor', '{1}'], ['Guide', 'Behind the yellow line, please.'],
       ['Visitor', '{2}'], ['Guide', 'No, don’t get on yet. Let the people get off first.'],
       ['Visitor', 'What do I do when the doors are closing?'], ['Guide', '{3}'],
@@ -134,7 +134,7 @@ const spiralWritten = [
       'What do I do 问怎么处理。选项要说一个动作。', 'Because 解释为什么，对应 Why。', 'Is the next train…? 用 it 回指这班车。两分钟说明很快会来。'])
   ],
   [
-    writtenCard(4, 'push-or-pull', '力与运动问讯站 · 移箱测试', [
+    writtenCard(4, 'push-or-pull', '力与运动 · 移箱测试', [
       ['Nina', 'The blue box is heavy. We need to move it.'], ['Dan', '{1}'], ['Nina', 'No, I can’t move it by myself.'],
       ['Dan', 'Which box should we move first?'], ['Nina', '{2} Then the blue one.'],
       ['Dan', '{3}'], ['Nina', 'Because it’s lighter than the blue one.'],
@@ -143,7 +143,7 @@ const spiralWritten = [
       'Do you like the colour blue?'],
     [0, 2, 3, 1], ['No, I can’t 对应 Can you…?，by myself 也提示问的是能不能独自挪动。',
       'Which box 要从箱子中选一个。', 'Because 引出原因，lighter than 解释为什么更容易挪。', 'Did you push…? 问上次用的是推还是拉。后面说拉，所以用否定。']),
-    writtenCard(4, 'ramp-race', '力与运动问讯站 · 小车赛', [
+    writtenCard(4, 'ramp-race', '力与运动 · 小车赛', [
       ['Jo', 'Let’s compare three toy cars.'], ['Ari', '{1}'], ['Jo', 'The green car moved the fastest.'],
       ['Ari', 'Did the red car move faster than the blue car?'], ['Jo', '{2} The blue car came second.'],
       ['Ari', '{3}'], ['Jo', 'Because I gave it a bigger push.'],
@@ -155,7 +155,7 @@ const spiralWritten = [
       'Because + bigger push 说明绿车快的原因。', 'How far 问距离。About two metres 给距离。', 'Yes, it is 回应 Is…?，后面的 number 提示在确认车号。'])
   ],
   [
-    writtenCard(5, 'machine-stall', '发明问讯站 · 用车运书', [
+    writtenCard(5, 'machine-stall', '发明 · 用车运书', [
       ['Bo', 'We need to take these books upstairs.'], ['May', '{1}'], ['Bo', 'Yes, there is. It’s by the door.'],
       ['May', 'Why is a cart useful here?'], ['Bo', '{2}'],
       ['May', '{3}'], ['Bo', 'Four. One at each corner.'],
@@ -164,7 +164,7 @@ const spiralWritten = [
       'No, we can’t.', 'Is there a cart we can use?'],
     [4, 1, 0, 3], ['Yes, there is 回答 Is there…?。it 指推车。', 'Why 问原因。carry the books more easily 表示搬书更省力。',
       'Four 是数量。How many 后接复数 wheels。', 'Can we…? 用 we can’t 简答。改用坡道也提示不能从楼梯上推。']),
-    writtenCard(5, 'museum-show', '发明问讯站 · 科技馆演示', [
+    writtenCard(5, 'museum-show', '发明 · 科技馆演示', [
       ['Nora', 'There are three clocks in this room.'], ['Guide', '{1}'],
       ['Nora', 'This small clock rings the most loudly.'],
       ['Nora', 'Does the big clock ring at noon?'], ['Guide', '{2} Its bell only rings at nine.'],

@@ -117,7 +117,7 @@ function navigation() {
 }
 
 function intro() {
-  return heading('把漏掉的话接回去', '读空格前后两句，找出能接上的问句或答句。') +
+  return heading('把漏掉的话接回去', '读空格前后两句，点选能接上的气球。') +
     '<div class="lesson-rules"><p><strong>一般疑问句</strong><br><span lang="en">Did you bring a helmet?</span><br>确认有没有做过，答 <span lang="en">Yes, I did.</span> 或 <span lang="en">No, I didn’t.</span></p>' +
     '<p><strong>特殊疑问句</strong><br><span lang="en">Why did you bring a helmet?</span><br>给问句要的信息。这里用 <span lang="en">Because…</span> 说原因。</p></div>' +
     '<p class="instructions">五单元回滚可以混刷，也可以挑一站单练。每空首答正确得 2 积分。</p>' +
@@ -159,12 +159,17 @@ function drawScans(item, selections, locked) {
 }
 
 function options(item, selections, locked) {
-  return '<div class="sentence-bank" aria-label="句子选项">' + item.options.map((sentence, index) => {
+  const play = stage !== 'u4' && stage !== 'u5';
+  return '<div class="sentence-bank' + (play ? ' balloon-bank' : '') + '" aria-label="' +
+    (play ? '气球选项' : '句子选项') + '">' + item.options.map((sentence, index) => {
     const assigned = selections.indexOf(index);
-    return '<button type="button" data-option="' + index + '" ' + (locked ? 'disabled ' : '') +
-      'aria-pressed="' + (Number.isInteger(activeBlank) && selections[activeBlank] === index) + '">' +
-      '<span class="letter">' + letter(index) + '</span><span class="sentence" lang="en">' +
-      escapeHtml(sentence) + '</span>' + (assigned < 0 ? '' : '<span class="assigned">第 ' + (assigned + 1) + ' 空</span>') +
+    const popped = play && locked && assigned >= 0 && item.answers[assigned] === index;
+    return '<button type="button" data-option="' + index + '" ' + (popped ? 'class="is-popped" ' : '') + (locked ? 'disabled ' : '') +
+      'aria-pressed="' + (!locked && Number.isInteger(activeBlank) && selections[activeBlank] === index) + '">' +
+      '<span class="letter">' + letter(index) + '</span>' +
+      (popped ? '<span class="pop-sparks" aria-hidden="true"></span>' : '') +
+      '<span class="sentence" lang="en">' + escapeHtml(sentence) + '</span>' +
+      (assigned < 0 ? '' : '<span class="assigned">第 ' + (assigned + 1) + ' 空' + (popped ? ' · 已扎破' : '') + '</span>') +
       '</button>';
   }).join('') + '</div>';
 }
@@ -212,7 +217,7 @@ function quickCard() {
   return heading(stageTitles[stage], '第 ' + (index + 1) + ' / ' + bank.length + ' 张对话卡 · ' + prompt) +
     '<div class="work-area">' + drawLines(question, selection, finished) + options(question, selection, finished) + '</div>' +
     response + overlay() + button(finished ? (index + 1 === bank.length ? '完成这一关' : '下一张对话卡')
-      : attempt ? '确认订正' : '确认这一空', finished ? 'finish-quick' : 'submit');
+      : attempt ? '确认订正' : '扎这一球', finished ? 'finish-quick' : 'submit');
 }
 
 function groupReview(item, stageName, submitted = records(stageName)) {
@@ -251,7 +256,7 @@ function groupCard() {
     options(item, selection, locked) + '</div>' + groupReview(item, stage) + overlay() +
     '<div class="actions">' + (locked ? button(stage === 'thread' ? '挑战《好卷》原题'
       : stage === 'u4' ? '继续 U5 原题' : '查看课堂记录', 'next')
-      : button('提交整组', 'submit') + button('清除当前空', 'clear', '', true)) + source + '</div>';
+      : button(isPaper ? '提交整组' : '扎这一组气球', 'submit') + button('清除当前空', 'clear', '', true)) + source + '</div>';
 }
 
 function rightCount(name) {
@@ -272,7 +277,7 @@ function results() {
   else if (u4 + u5 >= 8 && core) result = teacherChecks ? '本节验收达标。' : '卷面达到目标，等两道口头抽查完成。';
   const check = (id, text) => '<label class="check"><input type="checkbox" data-spoken="' + id + '" ' +
     (progress.spoken[id] ? 'checked ' : '') + '>' + text + '</label>';
-  return heading('问讯台课堂记录', result) +
+  return heading('游园会课堂记录', result) +
     '<dl class="grade-sheet"><div><dt>闯关首答</dt><dd>' + practiceCorrect + ' / 13</dd></div><div><dt>获得积分</dt><dd>+' +
     practiceCorrect * 2 + '</dd></div><div><dt>原题首答</dt><dd>' + (u4 + u5) + ' / 10</dd></div></dl>' +
     (spiralSubmitted ? '<p>五单元回滚首答对 ' + spiralCorrect + ' / ' + spiralSubmitted + ' 空　·　+' +
@@ -327,7 +332,7 @@ function spiralCard() {
     right + ' 空　·　+' + right * 2 + ' 积分</p>';
   spiralPinned ??= spiralRetry ? spiralRetry.items[spiralRetry.index] : pack.find((item) => !checkedCards.includes(item));
   const item = spiralPinned;
-  const title = heading('五单元回滚', '在五个问讯站接单，补对问句和答句。');
+  const title = heading('五单元回滚', '选空格，再点气球填句子。填完一起扎，答对的气球会爆开。');
   const assessment = unlocked('u4')
     ? '<button type="button" class="button secondary" data-stage="' +
       (done('u5') ? 'results' : done('u4') ? 'u5' : 'u4') + '">去《好卷》验收</button>'
@@ -337,8 +342,8 @@ function spiralCard() {
     ? button('重练答错的对话', 'spiral-mistakes', '', true) : '';
 
   if (!item) {
-    return title + controls + '<aside class="feedback good"><strong>这组对话卡都接完了</strong>' +
-      '<p>可以换一站，或者重新做有错空的对话卡。重练保留第一次的积分记录。</p></aside>' +
+    return title + controls + '<aside class="feedback good"><strong>这组气球挑战完成了</strong>' +
+      '<p>可以换一站玩，也可以重练答错的对话。积分按首答记录。</p></aside>' +
       '<div class="actions">' + retryButton + returnToFlow + '</div>';
   }
   const size = item.answers.length;
@@ -360,8 +365,8 @@ function spiralCard() {
     '<div class="work-area ' + (item.scans ? 'with-scans' : '') + '">' + work +
     options(item, selections, locked) + '</div>' + groupReview(item, item.id, submitted) + overlay() +
     '<div class="actions">' + (locked
-      ? button(spiralRetry ? '下一张错题卡' : '接下一单', spiralRetry ? 'spiral-retry-next' : 'spiral-next')
-      : button('提交这张对话卡', 'submit') + (size > 1 ? button('清除当前空', 'clear', '', true) : '') +
+      ? button(spiralRetry ? '下一张错题卡' : '下一组气球', spiralRetry ? 'spiral-retry-next' : 'spiral-next')
+      : button(size === 1 ? '扎这一球' : '扎这一组气球', 'submit') + (size > 1 ? button('清除当前空', 'clear', '', true) : '') +
         (!spiralRetry && questionCount - checkedCount > size ? button('稍后再做', 'spiral-skip', '', true) : '')) +
     source + (locked && !spiralRetry ? assessment : '') + '</div>';
 }
@@ -446,6 +451,7 @@ async function submit() {
   }
   message = '';
   render();
+  screen.querySelectorAll('.is-popped').forEach((balloon) => balloon.classList.add('pop-now'));
   screen.querySelector('.feedback, .instructions')?.setAttribute('tabindex', '-1');
   screen.querySelector('.feedback, .instructions')?.focus({ preventScroll: true });
 }
@@ -531,5 +537,5 @@ try {
     if (!saving) render();
   });
 } catch {
-  screen.innerHTML = heading('问讯台暂时打不开', '刷新页面后再试。');
+  screen.innerHTML = heading('游园会暂时打不开', '刷新页面后再试。');
 }
