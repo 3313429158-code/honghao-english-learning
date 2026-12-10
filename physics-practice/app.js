@@ -26,6 +26,7 @@ const workedQuestionReviews = {
   ...buoyancyQuestionReviews,
   ...mechanicalEnergyQuestionReviews,
   ...simpleMachinesQuestionReviews,
+  ...thermalEnergyQuestionReviews,
 };
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
@@ -582,6 +583,10 @@ function showRecords() {
 function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
   const page = tab();
   const session = progressState.session;
+  if (scroll && page === 'chapters') {
+    const chapterId = Number(/^#chapter-(\d+)$/.exec(location.hash)?.[1]);
+    if (chapters[chapterId - 1]) chapterReturn = { chapterId, filter: 'all' };
+  }
   updateHeader();
   if (page === 'mistakes') showMistakes();
   else if (page === 'records') showRecords();
