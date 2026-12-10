@@ -11,6 +11,7 @@ const workedQuestionReviews = {
   ...ohmQuestionReviews,
   ...powerQuestionReviews,
   ...electricalSafetyQuestionReviews,
+  ...magnetismQuestionReviews,
 };
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
