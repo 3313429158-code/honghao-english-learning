@@ -3,28 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="六上英语 U1–U5 每日小闯关">
-  <title>英语过五关</title>
-  <link rel="stylesheet" href="daily.css">
+  <meta name="description" content="宏仁的英语闯关。走过小镇五站，完成每天的英语派件。">
+  <title>小镇快递员 · 英语过五关</title>
+  <link rel="stylesheet" href="daily.css?v=town1">
   <script src="../learning-rewards.js?v=english-daily1" defer></script>
   <script src="questions.js" defer></script>
-  <script src="daily.js" defer></script>
+  <script src="daily.js?v=town1" defer></script>
 </head>
 <body>
   <header class="site-header">
     <a href="../#english">返回工作台</a>
-    <a href="../spirit-garden/">积分余额 <strong id="balance">…</strong></a>
+    <a class="wallet" href="../spirit-garden/">积分 <strong id="balance">…</strong></a>
   </header>
   <main>
     <div class="intro">
-      <h1>英语过五关</h1>
-      <p>每天 5 题，复习 U1–U5。答对一题加 2 积分。</p>
+      <h1>小镇快递员</h1>
+      <p>每天送 5 件包裹，顺路复习 U1–U5。</p>
     </div>
-    <ol id="route" class="route" aria-label="今日进度"></ol>
-    <section id="game" class="question" aria-labelledby="question-title">
-      <h2 id="question-title">正在打开今日练习</h2>
+    <section class="town" aria-labelledby="town-title">
+      <header class="town-header">
+        <h2 id="town-title">小镇地图</h2>
+        <span id="delivery-count" aria-live="polite"></span>
+      </header>
+      <ol id="route" class="route" aria-label="小镇投递地点"></ol>
     </section>
-    <noscript>开启 JavaScript 后就可以答题。</noscript>
+    <section id="game" class="question" aria-labelledby="question-title">
+      <h2 id="question-title">正在打开今日路线</h2>
+    </section>
+    <noscript>开启 JavaScript 后就可以开始送件。</noscript>
   </main>
 </body>
 </html>
