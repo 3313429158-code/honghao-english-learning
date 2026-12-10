@@ -17,12 +17,14 @@ let stage;
 let activeBlank;
 let saving = false;
 let message = '';
+let spiralPinned;
+let spiralRetry;
 
 function loadProgress() {
   try {
-    return { quick: {}, retry: {}, draft: {}, retest: {}, spoken: {}, ...JSON.parse(localStorage.getItem(storageKey)) };
+    return { quick: {}, retry: {}, draft: {}, retest: {}, spoken: {}, spiralMode: 'mixed', ...JSON.parse(localStorage.getItem(storageKey)) };
   } catch {
-    return { quick: {}, retry: {}, draft: {}, retest: {}, spoken: {} };
+    return { quick: {}, retry: {}, draft: {}, retest: {}, spoken: {}, spiralMode: 'mixed' };
   }
 }
 
@@ -65,6 +67,10 @@ function done(name) {
 }
 
 function unlocked(name) {
+  if (name === 'spiral') return true;
+  if (['u4', 'u5', 'results'].includes(name) && spiralAssessmentReady()) {
+    return name === 'u4' || (done('u4') && (name === 'u5' || done('u5')));
+  }
   const index = stages.indexOf(name);
   return index !== -1 && stages.slice(0, index).every(done);
 }
@@ -81,6 +87,8 @@ function go(name) {
   if (saving || !unlocked(name)) return;
   message = '';
   activeBlank = undefined;
+  spiralPinned = undefined;
+  spiralRetry = undefined;
   history.replaceState(null, '', '#' + name);
   stage = name;
   render();
@@ -98,7 +106,9 @@ function button(text, action, extra = '', quiet = false) {
 }
 
 function navigation() {
-  nav.innerHTML = stages.map((name, index) =>
+  nav.innerHTML = '<button type="button" class="spiral-entry" data-stage="spiral" ' +
+    (stage === 'spiral' ? 'aria-current="step"' : '') + '><span aria-hidden="true">↻</span>五单元回滚</button>' +
+    stages.map((name, index) =>
     '<button type="button" data-stage="' + name + '" ' +
     (stage === name ? 'aria-current="step" ' : '') + (!unlocked(name) ? 'disabled ' : '') +
     (done(name) && name !== 'intro' ? 'data-complete ' : '') + '><span aria-hidden="true">' +
@@ -110,8 +120,9 @@ function intro() {
   return heading('把漏掉的话接回去', '读空格前后两句，找出能接上的问句或答句。') +
     '<div class="lesson-rules"><p><strong>一般疑问句</strong><br><span lang="en">Did you bring a helmet?</span><br>确认有没有做过，答 <span lang="en">Yes, I did.</span> 或 <span lang="en">No, I didn’t.</span></p>' +
     '<p><strong>特殊疑问句</strong><br><span lang="en">Why did you bring a helmet?</span><br>给问句要的信息。这里用 <span lang="en">Because…</span> 说原因。</p></div>' +
-    '<p class="instructions">三关共 13 空，首次答对一空加 2 积分。闯关完成后，独立做《好卷》两组原题。</p>' +
-    button(latestStage() === 'reply' ? '开始接单' : '继续作答', 'continue');
+    '<p class="instructions">五单元回滚可以混刷，也可以挑一站单练。每空首答正确得 2 积分。</p>' +
+    '<div class="actions"><button type="button" class="button primary" data-stage="spiral">开始五单元回滚</button>' +
+    button(latestStage() === 'reply' ? '从 13 空热身开始' : '继续热身与原卷验收', 'continue', '', true) + '</div>';
 }
 
 function fillButton(index, selection, locked) {
@@ -139,7 +150,8 @@ function drawScans(item, selections, locked) {
   const clips = item.scans.map(([page, x, y, right, bottom]) => {
     const width = right - x;
     const height = bottom - y;
-    return '<div class="paper-clip" style="aspect-ratio:' + width + '/' + height + '"><img alt="乔家大院补全对话原卷片段" src="../unit5-paper/pages/' +
+    return '<div class="paper-clip" style="aspect-ratio:' + width + '/' + height + '"><img alt="' +
+      escapeHtml(item.title) + '的原卷片段" src="../unit5-paper/pages/' +
       page + '.webp" style="width:' + 1060 / width * 100 + '%;left:' + (-x / width * 100) + '%;top:' + (-y / height * 100) + '%"></div>';
   }).join('');
   return '<div class="paper-scans">' + clips + '</div><div class="blank-strip" aria-label="原卷答题区">' +
@@ -203,14 +215,15 @@ function quickCard() {
       : attempt ? '确认订正' : '确认这一空', finished ? 'finish-quick' : 'submit');
 }
 
-function groupReview(item, stageName) {
-  const submitted = records(stageName);
-  if (!done(stageName)) return '';
+function groupReview(item, stageName, submitted = records(stageName)) {
+  if (Object.keys(submitted).length !== item.answers.length) return '';
   const right = Object.values(submitted).filter((entry) => entry.correct).length;
-  return '<aside class="feedback ' + (right >= 4 ? 'good' : 'review') + '"><strong>第一次答对 ' +
+  const isSpiral = stageName.startsWith('spiral-');
+  const trialText = spiralRetry && isSpiral ? '重练答对 ' : '第一次答对 ';
+  return '<aside class="feedback ' + (right === item.answers.length || (!isSpiral && right >= 4) ? 'good' : 'review') + '"><strong>' + trialText +
     right + ' / ' + item.answers.length + ' 空</strong>' +
-    (stageName === 'thread' ? '<p>本关得到 ' + right * 2 + ' 积分。</p>' : '') +
-    '<details><summary>展开逐空讲评</summary><ol class="review-list">' +
+    (stageName === 'thread' || (isSpiral && !spiralRetry) ? '<p>本卡得到 ' + right * 2 + ' 积分。</p>' : '') +
+    '<details' + (isSpiral && item.answers.length === 1 ? ' open' : '') + '><summary>展开逐空讲评</summary><ol class="review-list">' +
     item.answers.map((correct, index) => '<li><span class="review-result">' +
       (submitted[index].correct ? '答对' : '选了 ' + letter(submitted[index].choice) + '，正确选项是 ' + letter(correct)) +
       '</span><div class="solution" lang="en">' + escapeHtml(item.options[correct]) +
@@ -247,6 +260,8 @@ function rightCount(name) {
 
 function results() {
   const practiceCorrect = ['reply', 'ask', 'thread'].map(rightCount).reduce((sum, count) => sum + count, 0);
+  const spiralCorrect = spiralCards.reduce((sum, item) => sum + rightCount(item.id), 0);
+  const spiralSubmitted = spiralCards.reduce((sum, item) => sum + Object.keys(records(item.id)).length, 0);
   const u4 = rightCount('u4');
   const u5 = rightCount('u5');
   const retest = progress.retest.u4 || progress.retest.u5;
@@ -260,7 +275,8 @@ function results() {
   return heading('问讯台课堂记录', result) +
     '<dl class="grade-sheet"><div><dt>闯关首答</dt><dd>' + practiceCorrect + ' / 13</dd></div><div><dt>获得积分</dt><dd>+' +
     practiceCorrect * 2 + '</dd></div><div><dt>原题首答</dt><dd>' + (u4 + u5) + ' / 10</dd></div></dl>' +
-    '<p>U4 ' + u4 + ' / 5' + (progress.retest.u4 ? '（复测）' : '') +
+    (spiralSubmitted ? '<p>五单元回滚首答对 ' + spiralCorrect + ' / ' + spiralSubmitted + ' 空　·　+' +
+      spiralCorrect * 2 + ' 积分</p>' : '') + '<p>U4 ' + u4 + ' / 5' + (progress.retest.u4 ? '（复测）' : '') +
     '　·　U5 ' + u5 + ' / 5' + (progress.retest.u5 ? '（复测）' : '') + '</p>' +
     '<details class="teacher-check"><summary>老师抽查两题</summary><p>让宏仁指着原文说线索，说清楚后勾选。</p>' +
     check('general', 'U4 第 1 空或第 3 空，能说清 Yes 和后面的具体信息。') +
@@ -270,16 +286,98 @@ function results() {
     button('看 U5 讲评', 'review-u5', '', true) + '<a href="../#english">回工作台</a></div>';
 }
 
+const spiralUnits = [
+  ['mixed', '五站混刷'], ['1', 'U1 搬家'], ['2', 'U2 艺术'],
+  ['3', 'U3 安全'], ['4', 'U4 力与运动'], ['5', 'U5 发明']
+];
+
+function spiralPack() {
+  return spiralCards.filter(({ unit }) => progress.spiralMode === 'mixed' || String(unit) === progress.spiralMode);
+}
+
+function spiralAssessmentReady() {
+  const submittedUnits = new Set();
+  let submittedBlanks = 0;
+  for (const item of spiralCards) {
+    if (Object.keys(records(item.id)).length !== item.answers.length) continue;
+    submittedUnits.add(item.unit);
+    submittedBlanks += item.answers.length;
+  }
+  return submittedUnits.size === 5 && submittedBlanks >= 10;
+}
+
+function moveSpiral(retry, nextItem) {
+  spiralPinned = nextItem;
+  spiralRetry = retry;
+  activeBlank = undefined;
+  message = '';
+  render();
+  screen.querySelector('h2')?.focus();
+}
+
+function spiralCard() {
+  const pack = spiralPack();
+  const checkedCards = pack.filter((item) => Object.keys(records(item.id)).length === item.answers.length);
+  const questionCount = pack.reduce((total, { answers }) => total + answers.length, 0);
+  const checkedCount = checkedCards.reduce((total, { answers }) => total + answers.length, 0);
+  const right = checkedCards.reduce((total, item) => total + rightCount(item.id), 0);
+  const controls = '<div class="spiral-modes" role="group" aria-label="选择回滚范围">' + spiralUnits.map(([mode, label]) =>
+    button(label, 'spiral-mode', 'data-spiral-mode="' + mode + '" aria-pressed="' + (progress.spiralMode === mode) + '"', true)
+  ).join('') + '</div><p class="spiral-totals">已交 ' + checkedCount + ' / ' + questionCount + ' 空　·　首答对 ' +
+    right + ' 空　·　+' + right * 2 + ' 积分</p>';
+  spiralPinned ??= spiralRetry ? spiralRetry.items[spiralRetry.index] : pack.find((item) => !checkedCards.includes(item));
+  const item = spiralPinned;
+  const title = heading('五单元回滚', '在五个问讯站接单，补对问句和答句。');
+  const assessment = unlocked('u4')
+    ? '<button type="button" class="button secondary" data-stage="' +
+      (done('u5') ? 'results' : done('u4') ? 'u5' : 'u4') + '">去《好卷》验收</button>'
+    : '';
+  const returnToFlow = assessment || button('回热身与原卷验收', 'continue', '', true);
+  const retryButton = right < checkedCount && !spiralRetry
+    ? button('重练答错的对话', 'spiral-mistakes', '', true) : '';
+
+  if (!item) {
+    return title + controls + '<aside class="feedback good"><strong>这组对话卡都接完了</strong>' +
+      '<p>可以换一站，或者重新做有错空的对话卡。重练保留第一次的积分记录。</p></aside>' +
+      '<div class="actions">' + retryButton + returnToFlow + '</div>';
+  }
+  const size = item.answers.length;
+  const submitted = spiralRetry ? (spiralRetry.checked ?? {}) : records(item.id);
+  const locked = Object.keys(submitted).length === size;
+  const selections = locked
+    ? Array.from({ length: size }, (_, index) => submitted[index].choice)
+    : draftFor(item.id, size);
+  if (activeBlank === undefined) activeBlank = Math.max(0, selections.indexOf(null));
+  const source = item.reference ? '<a class="source-link" href="' + escapeHtml(item.reference) +
+    '" target="_blank" rel="noopener">' + escapeHtml(item.detail) + ' ↗</a>' : '';
+  const cardTitle = '<div class="spiral-card-head"><div class="spiral-source"><span>' +
+    escapeHtml(spiralUnits[item.unit][1]) + '</span><span>' + escapeHtml(item.source) + '</span></div><h3>' +
+    escapeHtml(item.title) + '</h3><p class="instructions">' +
+    (spiralRetry ? '错题重练 ' + (spiralRetry.index + 1) + ' / ' + spiralRetry.items.length + ' · ' : '') +
+    item.options.length + ' 选 ' + size + ' · 读上下句，选出能接上的话。</p></div>';
+  const work = item.scans ? drawScans(item, selections, locked) : drawLines(item, selections, locked);
+  return title + controls + cardTitle +
+    '<div class="work-area ' + (item.scans ? 'with-scans' : '') + '">' + work +
+    options(item, selections, locked) + '</div>' + groupReview(item, item.id, submitted) + overlay() +
+    '<div class="actions">' + (locked
+      ? button(spiralRetry ? '下一张错题卡' : '接下一单', spiralRetry ? 'spiral-retry-next' : 'spiral-next')
+      : button('提交这张对话卡', 'submit') + (size > 1 ? button('清除当前空', 'clear', '', true) : '') +
+        (!spiralRetry && questionCount - checkedCount > size ? button('稍后再做', 'spiral-skip', '', true) : '')) +
+    source + (locked && !spiralRetry ? assessment : '') + '</div>';
+}
+
 function render() {
   readWallet();
   navigation();
   if (stage === 'intro') screen.innerHTML = intro();
   else if (stage === 'reply' || stage === 'ask') screen.innerHTML = quickCard();
+  else if (stage === 'spiral') screen.innerHTML = spiralCard();
   else if (stage === 'results') screen.innerHTML = results();
   else screen.innerHTML = groupCard();
 }
 
 function currentCard() {
+  if (stage === 'spiral') return { item: spiralPinned, key: spiralPinned.id };
   const quick = stage === 'reply' || stage === 'ask';
   const index = quick ? quickIndex(stage) : 0;
   const item = quick ? quickScenarios[stage][index] : groupCases[stage];
@@ -313,7 +411,12 @@ async function submit() {
     screen.querySelector('[data-blank="' + activeBlank + '"]')?.focus();
     return;
   }
-  if (quick && records(stage)[index]) {
+  if (stage === 'spiral' && spiralRetry) {
+    spiralRetry.checked = Object.fromEntries(selections.map((choice, position) =>
+      [position, { choice, correct: choice === item.answers[position] }]));
+    delete progress.draft[key];
+    saveProgress();
+  } else if (quick && records(stage)[index]) {
     progress.retry[key] = selections[0];
     saveProgress();
   } else {
@@ -325,7 +428,10 @@ async function submit() {
     saving = true;
     screen.querySelector('[data-action="submit"]').disabled = true;
     try {
-      await rewards.recordDialogueDeskAnswers(stage, submissions);
+      const result = await rewards.recordDialogueDeskAnswers(stage === 'spiral' ? key : stage, submissions);
+      if (result === false && (stage !== 'spiral' || !rewards.get().dialogueDesk?.[key])) {
+        throw new Error('Submission rejected');
+      }
     } catch {
       message = '这次没有存好，请再按一次提交。';
       saving = false;
@@ -333,7 +439,7 @@ async function submit() {
       return;
     }
     saving = false;
-    if (quick) {
+    if (quick || stage === 'spiral') {
       delete progress.draft[key];
       saveProgress();
     }
@@ -358,6 +464,28 @@ document.addEventListener('click', (event) => {
   if (action === 'continue') go(latestStage());
   if (action === 'next') go(nextStage());
   if (action === 'submit') void submit();
+  if (target.dataset.spiralMode) {
+    progress.spiralMode = target.dataset.spiralMode;
+    saveProgress();
+    moveSpiral();
+  }
+  if (action === 'spiral-next') moveSpiral();
+  if (action === 'spiral-skip') {
+    const pack = spiralPack();
+    const index = pack.indexOf(spiralPinned);
+    const next = [...pack.slice(index + 1), ...pack.slice(0, index)].find((item) =>
+      Object.keys(records(item.id)).length < item.answers.length);
+    moveSpiral(undefined, next);
+  }
+  if (action === 'spiral-mistakes') {
+    const items = spiralPack().filter((item) =>
+      Object.values(records(item.id)).some((answer) => !answer.correct));
+    moveSpiral({ items, index: 0 });
+  }
+  if (action === 'spiral-retry-next') {
+    const index = spiralRetry.index + 1;
+    moveSpiral(index < spiralRetry.items.length ? { items: spiralRetry.items, index } : undefined);
+  }
   if (action === 'review-u4') go('u4');
   if (action === 'review-u5') go('u5');
   if (action === 'finish-quick') {
@@ -396,6 +524,7 @@ screen.addEventListener('change', (event) => {
 try {
   readWallet();
   const requested = location.hash.slice(1);
+  if (!spiralUnits.some(([mode]) => mode === progress.spiralMode)) progress.spiralMode = 'mixed';
   stage = unlocked(requested) ? requested : 'intro';
   render();
   window.addEventListener(rewards.event, () => {
