@@ -25,6 +25,7 @@ const workedQuestionReviews = {
   ...pressureQuestionReviews,
   ...buoyancyQuestionReviews,
   ...mechanicalEnergyQuestionReviews,
+  ...simpleMachinesQuestionReviews,
 };
 const allQuestions = [...questionBank, ...retiredQuestions];
 const lookup = new Map(allQuestions.map(question => [question.id, question]));
