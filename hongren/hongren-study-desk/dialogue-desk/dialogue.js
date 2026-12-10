@@ -19,6 +19,8 @@ let saving = false;
 let message = '';
 let spiralPinned;
 let spiralRetry;
+let balloonAudio;
+let popNoise;
 
 function loadProgress() {
   try {
@@ -34,6 +36,60 @@ function saveProgress() {
   } catch {
     // Keep working in this tab when the browser blocks local storage.
   }
+}
+
+function prepareBalloonSound() {
+  if (progress.sound === false) return null;
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return null;
+  try {
+    balloonAudio ??= new Audio();
+    return balloonAudio.state === 'running'
+      ? Promise.resolve(balloonAudio)
+      : balloonAudio.resume().then(() => balloonAudio, () => null);
+  } catch {
+    return null;
+  }
+}
+
+async function playBalloonSound(ready, kind) {
+  const audio = await ready;
+  if (!audio || progress.sound === false || audio.state !== 'running') return;
+  const now = audio.currentTime;
+  const envelope = audio.createGain();
+  envelope.connect(audio.destination);
+
+  if (kind === 'pop') {
+    if (!popNoise) {
+      popNoise = audio.createBuffer(1, Math.ceil(audio.sampleRate * .11), audio.sampleRate);
+      const samples = popNoise.getChannelData(0);
+      for (let i = 0; i < samples.length; i++) samples[i] = Math.random() * 2 - 1;
+    }
+    const noise = audio.createBufferSource();
+    noise.buffer = popNoise;
+    const filter = audio.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(5200, now);
+    filter.frequency.exponentialRampToValueAtTime(460, now + .095);
+    noise.connect(filter).connect(envelope);
+    envelope.gain.setValueAtTime(.24, now);
+    envelope.gain.exponentialRampToValueAtTime(.001, now + .1);
+    noise.start(now);
+    noise.onended = () => { noise.disconnect(); filter.disconnect(); envelope.disconnect(); };
+    return;
+  }
+
+  const note = audio.createOscillator();
+  note.type = 'sine';
+  note.frequency.setValueAtTime(kind === 'miss' ? 350 : 650, now);
+  note.frequency.exponentialRampToValueAtTime(kind === 'miss' ? 245 : 890, now + .09);
+  envelope.gain.setValueAtTime(.001, now);
+  envelope.gain.linearRampToValueAtTime(.045, now + .008);
+  envelope.gain.exponentialRampToValueAtTime(.001, now + .12);
+  note.connect(envelope);
+  note.start(now);
+  note.stop(now + .13);
+  note.onended = () => { note.disconnect(); envelope.disconnect(); };
 }
 
 function escapeHtml(value) {
@@ -188,6 +244,7 @@ function balloonStall(item, round) {
   else if (activeBlank === undefined || selections[activeBlank] !== null) activeBlank = selections.indexOf(null);
 
   const count = '已补 ' + selections.filter((choice) => choice !== null).length + ' / ' + selections.length + ' 空';
+  const soundOn = progress.sound !== false;
   const dialogue = item.scans ? drawScans(item, selections, finished, true) : drawLines(item, selections, finished, true);
   const rail = item.options.map((sentence, index) => {
     const position = selections.indexOf(index);
@@ -202,7 +259,9 @@ function balloonStall(item, round) {
   return '<div class="balloon-game">' + dialogue +
     '<div class="balloon-stall" role="group" aria-label="气球摊位">' +
     '<div class="stall-sign"><strong>' + (finished ? '这组对话完成了' : '扎气球 · 第 ' + (activeBlank + 1) + ' 空') +
-    '</strong><span>' + count + '</span></div><div class="balloon-bank">' + rail +
+    '</strong><div class="stall-controls"><span>' + count + '</span>' +
+    '<button type="button" class="sound-switch" data-action="toggle-sound" aria-label="气球音效" aria-pressed="' + soundOn + '">' +
+    (soundOn ? '音效开' : '音效关') + '</button></div></div><div class="balloon-bank">' + rail +
     '</div></div><p class="pop-status" role="status">' + escapeHtml(message) + '</p></div>';
 }
 
@@ -429,6 +488,7 @@ async function chooseBalloon(option) {
   const position = activeBlank;
   if (!Number.isInteger(position)) return;
   const correct = option === item.answers[position];
+  const sound = prepareBalloonSound();
   let points = 0;
   if (stage === 'spiral' && spiralRetry) {
     const checked = spiralRetry.checked ??= {};
@@ -450,6 +510,7 @@ async function chooseBalloon(option) {
     }
   }
 
+  void playBalloonSound(sound, correct ? 'pop' : 'miss');
   if (!correct) {
     message = '这一空还没扎中。' + (quick ? item.hint : '再读读空格前后两句。');
     render();
@@ -497,6 +558,14 @@ document.addEventListener('click', (event) => {
   const target = event.target.closest('button');
   if (!target || target.disabled || saving) return;
   const { stage: destination, blank, option, action } = target.dataset;
+  if (action === 'toggle-sound') {
+    const enabled = progress.sound === false;
+    progress.sound = enabled;
+    saveProgress();
+    target.setAttribute('aria-pressed', String(enabled));
+    target.textContent = enabled ? '音效开' : '音效关';
+    if (enabled) void playBalloonSound(prepareBalloonSound(), 'on');
+  }
   if (destination) go(destination);
   if (blank !== undefined) {
     activeBlank = Number(blank);
