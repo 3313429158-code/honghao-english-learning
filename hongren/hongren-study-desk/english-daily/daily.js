@@ -17,13 +17,17 @@ const stops = [
   { name: '发明馆', parcel: '发明展档案', task: '讲解员在准备发明展。帮她核对档案里的英文。' }
 ];
 const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话', order: '步骤排序' };
-const byId = new Map(englishDailyQuestions.flat().map((question) => [question[0], question]));
+const byId = new Map([...englishDailyQuestions.flat(), ...englishDailyVocabulary.flat()].map((question) => [question[0], question]));
+const cardTypes = { word: '单词', phrase: '词组' };
+const legacyCount = 5;
+const cardsPerStop = 3;
 const carStorageKey = 'hongren.english-daily.car';
 let town;
 let day;
 let questionIds;
 let run;
 let activeIndex;
+let activeQuestion;
 let mode = 'unit';
 let practice = false;
 let practiceRound = 0;
@@ -47,52 +51,68 @@ function unitOf(id) {
   return Number(id[1]);
 }
 
+function cardsInStop(ids) {
+  return ids.length === legacyCount ? 1 : cardsPerStop;
+}
+
 function modeOf(ids) {
-  return ids.some((id, index) => unitOf(id) !== index + 1) ? 'mixed' : 'unit';
+  return ids.some((id, index) => unitOf(id) !== Math.floor(index / cardsInStop(ids)) + 1) ? 'mixed' : 'unit';
+}
+
+function isLexical(id) {
+  return Boolean(cardTypes[byId.get(id)?.[1]]);
 }
 
 function chooseQuestions(previous) {
   const ordinal = dayNumber();
   return englishDailyQuestions.map((questions, index) => {
     const unit = index + 1;
-    const lastIndex = previous?.questionIds.findIndex((id) => unitOf(id) === unit);
+    const lastIndex = previous?.questionIds.findIndex((id) => unitOf(id) === unit && !isLexical(id));
     const lastId = previous?.questionIds[lastIndex];
     const last = byId.get(lastId);
-    if (last && previous.answers[lastIndex]?.correct === false) {
+    const coreSkills = englishDailyCoreSkills[index];
+    if (last && coreSkills.includes(last[1]) && previous.answers[lastIndex]?.correct === false) {
       const variation = questions.find((question) => question[1] === last[1] && question[0] !== lastId);
       if (variation) return variation[0];
     }
 
-    const coreSkills = englishDailyCoreSkills[index];
     const slot = ordinal + index * 2;
-    const coreDay = Math.floor(slot / 4) * 3 + slot % 4;
-    const vocabularyDay = slot % 4 === 3;
-    const skill = coreSkills[coreDay % coreSkills.length];
-    const pool = questions.filter((question) => vocabularyDay
-      ? !coreSkills.includes(question[1]) : question[1] === skill);
+    const skill = coreSkills[slot % coreSkills.length];
+    const pool = questions.filter((question) => question[1] === skill);
     const available = pool.filter(([id]) => id !== lastId);
     const options = available.length ? available : pool;
-    const rotation = vocabularyDay ? Math.floor(slot / 4) : Math.floor(coreDay / coreSkills.length);
+    const rotation = Math.floor(slot / coreSkills.length);
     return options[rotation % options.length][0];
   });
 }
 
-function orderQuestions(ids) {
-  if (mode === 'unit') return ids;
-  const order = [ids[2], ids[4], ids[0], ids[3], ids[1]];
-  const offset = (dayNumber() + practiceRound) % order.length;
-  return [...order.slice(offset), ...order.slice(0, offset)];
+function pickPracticeCard(pool) {
+  const available = pool.filter(([id]) => !practicedIds.has(id));
+  if (!available.length) pool.forEach(([id]) => practicedIds.delete(id));
+  const options = available.length ? available : pool;
+  const [id] = options[Math.floor(Math.random() * options.length)];
+  practicedIds.add(id);
+  return id;
 }
 
-function choosePracticeQuestions() {
-  return englishDailyQuestions.map((bank, index) => {
-    const core = bank.filter((question) => englishDailyCoreSkills[index].includes(question[1]));
-    const available = core.filter(([id]) => !practicedIds.has(id));
-    const pool = available.length ? available : core;
-    if (!available.length) core.forEach(([id]) => practicedIds.delete(id));
-    const [id] = pool[Math.floor(Math.random() * pool.length)];
-    practicedIds.add(id);
-    return id;
+function buildRoute(previous) {
+  const grammar = practice ? englishDailyQuestions.map((bank, unit) =>
+    pickPracticeCard(bank.filter((question) => englishDailyCoreSkills[unit].includes(question[1]))))
+    : chooseQuestions(previous);
+  const lexical = englishDailyVocabulary.map((bank, unit) => Object.keys(cardTypes).map((type) => {
+    const pool = bank.filter((question) => question[1] === type);
+    if (practice) return pickPracticeCard(pool);
+    return pool[(dayNumber() + unit * 3) % pool.length][0];
+  }));
+  if (mode === 'unit') return grammar.flatMap((id, unit) => [...lexical[unit], id]);
+
+  const order = [2, 4, 0, 3, 1];
+  const offset = (dayNumber() + practiceRound) % order.length;
+  return order.flatMap((_, station) => {
+    const unit = order[(station + offset) % order.length];
+    const cards = [lexical[(unit + 1) % order.length][0], lexical[(unit + 2) % order.length][1], grammar[unit]];
+    const first = (station + dayNumber() + practiceRound) % cards.length;
+    return [...cards.slice(first), ...cards.slice(0, first)];
   });
 }
 
@@ -120,7 +140,7 @@ function initialise() {
   const state = rewards.get();
   mode = savedMode();
   restoreRun(state.englishDaily?.[day]);
-  if (!run) questionIds = orderQuestions(chooseQuestions(state.englishDaily?.[rewards.shiftDay(day, -1)]));
+  if (!run) questionIds = buildRoute(state.englishDaily?.[rewards.shiftDay(day, -1)]);
   balance.textContent = state.points;
   render();
 }
@@ -130,41 +150,41 @@ function selectMode(nextMode) {
   if (day !== rewards.dayKey()) initialise();
   const state = rewards.get();
   const dailyRun = state.englishDaily?.[day];
-  if (!practice && dailyRun && dailyRun.answers.length < stops.length) {
+  if (!practice && dailyRun && dailyRun.answers.length < dailyRun.questionIds.length) {
     restoreRun(dailyRun);
     render();
     return;
   }
-  if (dailyRun?.answers.length === stops.length) {
+  if (dailyRun && dailyRun.answers.length === dailyRun.questionIds.length) {
     dailyRun.questionIds.forEach((id) => practicedIds.add(id));
     practice = true;
     practiceRound += 1;
     mode = nextMode;
-    questionIds = orderQuestions(choosePracticeQuestions());
+    questionIds = buildRoute();
     run = { questionIds, answers: [] };
   } else {
     mode = nextMode;
-    questionIds = orderQuestions(chooseQuestions(state.englishDaily?.[rewards.shiftDay(day, -1)]));
+    questionIds = buildRoute(state.englishDaily?.[rewards.shiftDay(day, -1)]);
   }
-  render();
+  render(practice ? depotNode : undefined);
 }
 
 function renderMode() {
   for (const button of modeButtons) {
     button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
-    button.disabled = activeIndex > 0 && activeIndex < stops.length;
+    button.disabled = activeQuestion > 0 && activeQuestion < questionIds.length;
   }
   if (activeIndex === stops.length) {
     modeNote.textContent = '点「按单元」或「混合刷」再练一轮。加练不重复加分。';
   } else if (practice) {
-    modeNote.textContent = '加练中 · 五站各一题';
+    modeNote.textContent = '加练中 · 每站 3 张练习卡';
   } else {
-    modeNote.textContent = mode === 'mixed' ? '五个单元的题打散到五站。' : '五站依次练 U1–U5。';
+    modeNote.textContent = mode === 'mixed' ? '单词、词组和语法跨单元穿插。' : '五站依次练 U1–U5。';
   }
 }
 
 function startingPosition() {
-  if (practice) return townBuildings[activeIndex - 1]?.node ?? depotNode;
+  if (practice) return town.node;
   try {
     const saved = JSON.parse(sessionStorage.getItem(carStorageKey));
     if (saved?.day === day && Number.isInteger(saved.node) && townNodes[saved.node]) return saved.node;
@@ -255,16 +275,17 @@ function listenControls(prompt, promptNode, error) {
   return controls;
 }
 
-function render() {
+function render(positionOverride) {
   showingFeedback = false;
   stopOpen = false;
   const answers = run?.answers ?? [];
-  activeIndex = answers.length;
-  const position = startingPosition();
+  activeQuestion = answers.length;
+  activeIndex = Math.floor(activeQuestion / cardsInStop(questionIds));
+  const position = positionOverride ?? startingPosition();
   renderMode();
   deliveryCount.textContent = '已送达 ' + activeIndex + ' / ' + stops.length;
   setRoute(position);
-  if (activeIndex === questionIds.length) {
+  if (activeQuestion === questionIds.length) {
     drivingStatus.textContent = practice ? '加练路线已走完' : '今日路线已走完';
     showResults(answers);
   } else {
@@ -323,12 +344,15 @@ function orderText(answer, steps) {
 
 function renderQuestion() {
   const current = stops[activeIndex];
-  const [, , type, prompt, answersOrWord, explanation] = byId.get(questionIds[activeIndex]);
+  const [id, skill, type, prompt, answersOrWord, explanation] = byId.get(questionIds[activeQuestion]);
   const correctAnswer = type === 'order' ? answersOrWord.map((_, index) => index).join(',')
     : Array.isArray(answersOrWord) ? answersOrWord[0] : answersOrWord;
   const heading = title(current.name + ' · ' + (mode === 'mixed' ? '转运包裹' : current.parcel));
   const note = element('p', mode === 'mixed' ? '帮收件人核对转运包裹的英文标签。' : current.task, 'mission-note');
-  const typeLabel = element('p', names[type], 'task-type');
+  const cardNumber = activeQuestion % cardsInStop(questionIds) + 1;
+  const cardLabel = cardsInStop(questionIds) === 1 ? names[type]
+    : cardNumber + ' / ' + cardsInStop(questionIds) + ' · ' + (cardTypes[skill] ?? '语法 · ' + names[type]) + ' · U' + unitOf(id);
+  const typeLabel = element('p', cardLabel, 'task-type');
   const promptNode = element('p', type === 'listen' ? '听完问句，选出合适的答语。' : prompt, 'prompt');
   promptNode.id = 'question-prompt';
   if (type !== 'listen' && type !== 'order') promptNode.lang = 'en';
@@ -341,7 +365,7 @@ function renderQuestion() {
   else if (Array.isArray(answersOrWord)) {
     const fieldset = element('fieldset', '', 'options');
     fieldset.setAttribute('aria-labelledby', 'question-prompt');
-    const seed = dayNumber() + activeIndex + practiceRound;
+    const seed = dayNumber() + activeQuestion + practiceRound;
     for (let offset = 0; offset < answersOrWord.length; offset++) {
       const option = answersOrWord[(offset + seed) % answersOrWord.length];
       const label = element('label', '', 'option');
@@ -399,7 +423,7 @@ function renderQuestion() {
       let recorded = true;
       if (practice) run.answers.push({ answer, correct });
       else {
-        recorded = await rewards.recordEnglishDailyAnswer(day, questionIds, activeIndex, answer, correct);
+        recorded = await rewards.recordEnglishDailyAnswer(day, questionIds, activeQuestion, answer, correct);
         const state = rewards.get();
         restoreRun(state.englishDaily?.[day]);
         balance.textContent = state.points;
@@ -414,17 +438,21 @@ function renderQuestion() {
       if (type === 'listen') promptNode.textContent = prompt;
       if (type === 'listen') promptNode.lang = 'en';
       for (const button of modeButtons) button.disabled = true;
-      const delivery = element('button', correct ? '投递包裹' : '用正确标签投递', 'primary dispatch');
+      const readyToDeliver = (activeQuestion + 1) % cardsInStop(questionIds) === 0;
+      const nextLabel = readyToDeliver ? (correct ? '投递包裹' : '用正确标签投递') : '下一张练习卡';
+      const delivery = element('button', nextLabel, 'primary dispatch');
       delivery.type = 'button';
-      const box = element('span', '📦');
-      box.setAttribute('aria-hidden', 'true');
-      delivery.prepend(box);
+      if (readyToDeliver) {
+        const box = element('span', '📦');
+        box.setAttribute('aria-hidden', 'true');
+        delivery.prepend(box);
+      }
       delivery.addEventListener('click', async () => {
         delivery.disabled = true;
-        await flyParcel(delivery, town.parcelDestination(activeIndex)).catch(() => {});
+        if (readyToDeliver) await flyParcel(delivery, town.parcelDestination(activeIndex)).catch(() => {});
         if (!practice) restoreRun(rewards.get().englishDaily?.[day]);
         render();
-        if (activeIndex === stops.length) game.querySelector('h2').focus();
+        if (!readyToDeliver || activeIndex === stops.length) game.querySelector('h2').focus();
         else {
           drivingControls.querySelector('button').focus({ preventScroll: true });
           document.querySelector('.town').scrollIntoView({ block: 'start' });
@@ -482,12 +510,12 @@ function showResults(answers) {
   const result = element('p', '5 件包裹全部送达。答对 ' + correct + score, 'result-summary');
   const review = answers.flatMap(({ answer, correct }, index) => {
     if (correct) return [];
-    const [id, , type, prompt, options, explanation] = byId.get(questionIds[index]);
+    const [id, skill, type, prompt, options, explanation] = byId.get(questionIds[index]);
     const detail = document.createElement('details');
     const line = element('p', prompt, 'prompt');
     if (type !== 'order') line.lang = 'en';
     const expected = type === 'order' ? options.join(' → ') : Array.isArray(options) ? options[0] : options;
-    detail.append(element('summary', 'Unit ' + unitOf(id) + ' · 看解析'), line,
+    detail.append(element('summary', 'U' + unitOf(id) + ' · ' + (cardTypes[skill] ?? '语法') + ' · 看解析'), line,
       feedback(false, type === 'order' ? orderText(answer, options) : answer, expected, explanation));
     return [detail];
   });
@@ -513,7 +541,7 @@ try {
     const state = rewards.get();
     balance.textContent = state.points;
     const latest = state.englishDaily?.[day];
-    if (!practice && !saving && !showingFeedback && latest && latest.answers.length !== activeIndex) {
+    if (!practice && !saving && !showingFeedback && latest && latest.answers.length !== activeQuestion) {
       restoreRun(latest);
       render();
     }
