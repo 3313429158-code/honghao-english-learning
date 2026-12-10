@@ -113,3 +113,18 @@ summary { cursor: pointer; width: fit-content; }
 .phrase-options .option { min-width: 44px; padding-inline: 12px; }
 .phrase-list:not(:empty) { display: flex; flex-wrap: wrap; gap: 5px 7px; padding: 8px; list-style: none; }
 .phrase-list li { padding: 3px 6px; border-radius: 4px; background: white; }
+
+.exam-picture {
+  display: block;
+  width: min(166px, 100%);
+  aspect-ratio: 1;
+  margin-block: .35rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #faf7ef url("exam-pictures.webp") no-repeat;
+  background-size: 400% 500%;
+}
+.image-choices { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .45rem; }
+.image-choices .option { flex-wrap: wrap; justify-content: center; gap: .2rem; padding: .35rem; }
+.image-choices .exam-picture { width: 100%; margin: 0; border-radius: 7px; }
+.picture-letter { font-weight: 750; color: var(--ink); }
