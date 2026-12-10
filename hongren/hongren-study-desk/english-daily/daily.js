@@ -16,8 +16,8 @@ const stops = [
   { name: '运动工坊', parcel: '测试记录', task: '工坊正在做推拉实验。帮师傅核对记录上的英文。' },
   { name: '发明馆', parcel: '发明展档案', task: '讲解员在准备发明展。帮她核对档案里的英文。' }
 ];
-const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话', order: '步骤排序' };
-const byId = new Map([...englishDailyQuestions.flat(), ...englishDailyVocabulary.flat()].map((question) => [question[0], question]));
+const names = { choice: '单项选择', fill: '根据提示填空', listen: '听问句选答语', dialogue: '补全对话', order: '步骤排序', sound: '听音选择', spell: '看中文拼写', reorder: '词组排序' };
+const byId = new Map([...englishDailyQuestions.flat(), ...[...vocabularyVariants.values()].flat()].map((question) => [question[0], question]));
 const cardTypes = { word: '单词', phrase: '词组' };
 const legacyCount = 5;
 const cardsPerStop = 3;
@@ -35,6 +35,10 @@ const practicedIds = new Set();
 let stopOpen = false;
 let showingFeedback = false;
 let saving = false;
+let vocabularyAudioContext;
+let vocabularySource;
+let vocabularyPlay = 0;
+const vocabularyBuffers = new Map();
 
 function element(tag, value, className) {
   const node = document.createElement(tag);
@@ -95,14 +99,22 @@ function pickPracticeCard(pool) {
   return id;
 }
 
+function vocabularyFormat(id, category, unit) {
+  const variants = vocabularyVariants.get(id);
+  const plan = category === 'word' ? ['sound', 'spell', 'choice'] : ['reorder', 'choice', 'sound'];
+  const slot = dayNumber() + Math.floor(dayNumber() / 17) + unit + practiceRound;
+  const wanted = plan[slot % plan.length];
+  return (variants.find((question) => question[2] === wanted) ?? variants.find((question) => question[2] === 'reorder') ?? variants[0])[0];
+}
+
 function buildRoute(previous) {
   const grammar = practice ? englishDailyQuestions.map((bank, unit) =>
     pickPracticeCard(bank.filter((question) => englishDailyCoreSkills[unit].includes(question[1]))))
     : chooseQuestions(previous);
   const lexical = englishDailyVocabulary.map((bank, unit) => Object.keys(cardTypes).map((type) => {
     const pool = bank.filter((question) => question[1] === type);
-    if (practice) return pickPracticeCard(pool);
-    return pool[(dayNumber() + unit * 3) % pool.length][0];
+    const id = practice ? pickPracticeCard(pool) : pool[(dayNumber() + unit * 3) % pool.length][0];
+    return vocabularyFormat(id, type, unit);
   }));
   if (mode === 'unit') return grammar.flatMap((id, unit) => [...lexical[unit], id]);
 
@@ -156,7 +168,7 @@ function selectMode(nextMode) {
     return;
   }
   if (dailyRun && dailyRun.answers.length === dailyRun.questionIds.length) {
-    dailyRun.questionIds.forEach((id) => practicedIds.add(id));
+    dailyRun.questionIds.forEach((id) => practicedIds.add(isLexical(id) ? id.replace(/-(sound|spell|reorder)$/, '') : id));
     practice = true;
     practiceRound += 1;
     mode = nextMode;
@@ -275,7 +287,92 @@ function listenControls(prompt, promptNode, error) {
   return controls;
 }
 
+function stopVocabularyAudio() {
+  vocabularyPlay += 1;
+  if (vocabularySource) {
+    vocabularySource.stop();
+    vocabularySource = null;
+  }
+}
+
+function wordAudioBuffer(unit) {
+  if (!vocabularyBuffers.has(unit)) {
+    const loading = fetch('../word-post/audio/unit-' + unit + '.mp3')
+      .then((response) => {
+        if (!response.ok) throw new Error('Word audio unavailable');
+        return response.arrayBuffer();
+      })
+      .then((file) => vocabularyAudioContext.decodeAudioData(file))
+      .catch((failure) => {
+        vocabularyBuffers.delete(unit);
+        throw failure;
+      });
+    vocabularyBuffers.set(unit, loading);
+  }
+  return vocabularyBuffers.get(unit);
+}
+
+function vocabularyListenControls(id, details) {
+  const panel = document.createElement('div');
+  const controls = element('div', '', 'controls');
+  const play = element('button', '播放读音');
+  const reveal = element('button', '看中文提示');
+  const status = element('p', '', 'notice');
+  status.setAttribute('role', 'status');
+  play.type = 'button';
+  reveal.type = 'button';
+  play.addEventListener('click', async () => {
+    stopVocabularyAudio();
+    window.speechSynthesis?.cancel();
+    const request = vocabularyPlay;
+    status.textContent = '正在载入读音…';
+    try {
+      if (!vocabularyAudioContext) {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) throw new Error('AudioContext unavailable');
+        vocabularyAudioContext = new Audio();
+      }
+      await vocabularyAudioContext.resume();
+      const buffer = await wordAudioBuffer(unitOf(id));
+      if (request !== vocabularyPlay || !panel.isConnected) return;
+      const source = vocabularyAudioContext.createBufferSource();
+      source.buffer = buffer;
+      source.connect(vocabularyAudioContext.destination);
+      source.start(0, ...details.clip);
+      vocabularySource = source;
+      source.onended = () => {
+        if (vocabularySource === source) vocabularySource = null;
+        source.disconnect();
+      };
+      status.textContent = '';
+    } catch {
+      if (request !== vocabularyPlay || !panel.isConnected) return;
+      if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) {
+        status.textContent = '读音暂时无法播放，可以看中文提示。';
+        return;
+      }
+      const spoken = new SpeechSynthesisUtterance(details.headword);
+      spoken.lang = 'en-GB';
+      spoken.rate = .85;
+      spoken.onerror = (event) => {
+        if (!['interrupted', 'canceled'].includes(event.error) && panel.isConnected) {
+          status.textContent = '读音暂时无法播放，可以看中文提示。';
+        }
+      };
+      window.speechSynthesis.speak(spoken);
+      status.textContent = '';
+    }
+  });
+  reveal.addEventListener('click', () => {
+    status.textContent = '中文提示：' + details.meaning;
+  });
+  controls.append(play, reveal);
+  panel.append(controls, status);
+  return panel;
+}
+
 function render(positionOverride) {
+  stopVocabularyAudio();
   showingFeedback = false;
   stopOpen = false;
   const answers = run?.answers ?? [];
@@ -294,17 +391,24 @@ function render(positionOverride) {
   }
 }
 
-function appendOrdering(form, steps) {
+function appendOrdering(form, steps, isPhrase) {
   const value = document.createElement('input');
   value.type = 'hidden';
   value.name = 'answer';
   const selected = [];
   const list = element('ol', '', 'order-list');
-  list.setAttribute('aria-label', '已选择的步骤');
+  list.setAttribute('aria-label', isPhrase ? '已选词块' : '已选择的步骤');
+  if (isPhrase) list.classList.add('phrase-list');
   const choices = element('div', '', 'options order-options');
-  const undo = element('button', '撤回上一步', 'order-undo');
+  const undo = element('button', isPhrase ? '撤回一个词块' : '撤回上一步', 'order-undo');
   undo.type = 'button';
-  const rows = [2, 0, 3, 1].map((index) => {
+  const indices = steps.map((_, index) => index).reverse();
+  if (isPhrase) {
+    const offset = (dayNumber() + activeQuestion + practiceRound) % indices.length;
+    if (indices.length > 2) indices.push(...indices.splice(0, offset));
+    choices.classList.add('phrase-options');
+  }
+  const rows = (isPhrase ? indices : [2, 0, 3, 1]).map((index) => {
     const button = element('button', steps[index], 'option order-option');
     button.type = 'button';
     button.lang = 'en';
@@ -338,30 +442,45 @@ function appendOrdering(form, steps) {
   updateOrder();
 }
 
-function orderText(answer, steps) {
-  return answer.split(',').map((index) => steps[Number(index)]).join(' → ');
+function orderText(answer, steps, type) {
+  return answer.split(',').map((index) => steps[Number(index)]).join(type === 'reorder' ? ' ' : ' → ');
+}
+
+function feedbackAnswer(answer, options, type) {
+  return type === 'order' || type === 'reorder' ? orderText(answer, options, type) : answer;
+}
+
+function expectedText(options, type) {
+  if (type === 'order' || type === 'reorder') return options.join(type === 'reorder' ? ' ' : ' → ');
+  return Array.isArray(options) ? options[0] : options;
+}
+
+function normaliseAnswer(value) {
+  return value.normalize('NFKC').trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, ' ');
 }
 
 function renderQuestion() {
   const current = stops[activeIndex];
-  const [id, skill, type, prompt, answersOrWord, explanation] = byId.get(questionIds[activeQuestion]);
-  const correctAnswer = type === 'order' ? answersOrWord.map((_, index) => index).join(',')
+  const [id, skill, type, prompt, answersOrWord, explanation, details] = byId.get(questionIds[activeQuestion]);
+  const ordered = type === 'order' || type === 'reorder';
+  const correctAnswer = ordered ? answersOrWord.map((_, index) => index).join(',')
     : Array.isArray(answersOrWord) ? answersOrWord[0] : answersOrWord;
   const heading = title(current.name + ' · ' + (mode === 'mixed' ? '转运包裹' : current.parcel));
   const note = element('p', mode === 'mixed' ? '帮收件人核对转运包裹的英文标签。' : current.task, 'mission-note');
   const cardNumber = activeQuestion % cardsInStop(questionIds) + 1;
   const cardLabel = cardsInStop(questionIds) === 1 ? names[type]
-    : cardNumber + ' / ' + cardsInStop(questionIds) + ' · ' + (cardTypes[skill] ?? '语法 · ' + names[type]) + ' · U' + unitOf(id);
+    : cardNumber + ' / ' + cardsInStop(questionIds) + ' · ' + ((cardTypes[skill] ?? '语法') + ' · ' + names[type]) + ' · U' + unitOf(id);
   const typeLabel = element('p', cardLabel, 'task-type');
   const promptNode = element('p', type === 'listen' ? '听完问句，选出合适的答语。' : prompt, 'prompt');
   promptNode.id = 'question-prompt';
-  if (type !== 'listen' && type !== 'order') promptNode.lang = 'en';
+  if (!['listen', 'order', 'sound', 'spell', 'reorder'].includes(type)) promptNode.lang = 'en';
   const form = document.createElement('form');
   const notice = element('p', '', 'notice');
   notice.setAttribute('role', 'status');
 
   if (type === 'listen') form.append(listenControls(prompt, promptNode, notice));
-  if (type === 'order') appendOrdering(form, answersOrWord);
+  if (type === 'sound') form.append(vocabularyListenControls(id, details));
+  if (ordered) appendOrdering(form, answersOrWord, type === 'reorder');
   else if (Array.isArray(answersOrWord)) {
     const fieldset = element('fieldset', '', 'options');
     fieldset.setAttribute('aria-labelledby', 'question-prompt');
@@ -408,15 +527,16 @@ function renderQuestion() {
       return;
     }
     const answer = new FormData(form).get('answer').trim();
-    if (type === 'order' && answer.split(',').length !== answersOrWord.length) {
-      notice.textContent = '请把四条步骤都选好。';
+    if (ordered && (!answer || answer.split(',').length !== answersOrWord.length)) {
+      notice.textContent = type === 'reorder' ? '请把所有词块都排好。' : '请把四条步骤都选好。';
       return;
     }
     if (!answer) {
       notice.textContent = '请先填上答案。';
       return;
     }
-    const correct = answer.toLowerCase().replace(/\s+/g, ' ') === correctAnswer.toLowerCase();
+    const correct = [correctAnswer, ...(type === 'spell' ? details.alternatives ?? [] : [])]
+      .some((expected) => normaliseAnswer(answer) === normaliseAnswer(expected));
     saving = true;
     submit.disabled = true;
     try {
@@ -434,9 +554,12 @@ function renderQuestion() {
         return;
       }
       showingFeedback = true;
+      stopVocabularyAudio();
       window.speechSynthesis?.cancel();
-      if (type === 'listen') promptNode.textContent = prompt;
-      if (type === 'listen') promptNode.lang = 'en';
+      if (type === 'listen' || type === 'sound') {
+        promptNode.textContent = type === 'sound' ? details.headword : prompt;
+        promptNode.lang = 'en';
+      }
       for (const button of modeButtons) button.disabled = true;
       const readyToDeliver = (activeQuestion + 1) % cardsInStop(questionIds) === 0;
       const nextLabel = readyToDeliver ? (correct ? '投递包裹' : '用正确标签投递') : '下一张练习卡';
@@ -458,9 +581,7 @@ function renderQuestion() {
           document.querySelector('.town').scrollIntoView({ block: 'start' });
         }
       });
-      const result = type === 'order'
-        ? feedback(correct, orderText(answer, answersOrWord), answersOrWord.join(' → '), explanation)
-        : feedback(correct, answer, correctAnswer, explanation);
+      const result = feedback(correct, feedbackAnswer(answer, answersOrWord, type), expectedText(answersOrWord, type), explanation);
       form.replaceWith(result, delivery);
       result.focus();
     } catch {
@@ -510,13 +631,12 @@ function showResults(answers) {
   const result = element('p', '5 件包裹全部送达。答对 ' + correct + score, 'result-summary');
   const review = answers.flatMap(({ answer, correct }, index) => {
     if (correct) return [];
-    const [id, skill, type, prompt, options, explanation] = byId.get(questionIds[index]);
+    const [id, skill, type, prompt, options, explanation, details] = byId.get(questionIds[index]);
     const detail = document.createElement('details');
-    const line = element('p', prompt, 'prompt');
-    if (type !== 'order') line.lang = 'en';
-    const expected = type === 'order' ? options.join(' → ') : Array.isArray(options) ? options[0] : options;
+    const line = element('p', type === 'sound' ? details.headword : prompt, 'prompt');
+    if (!['order', 'reorder', 'spell'].includes(type)) line.lang = 'en';
     detail.append(element('summary', 'U' + unitOf(id) + ' · ' + (cardTypes[skill] ?? '语法') + ' · 看解析'), line,
-      feedback(false, type === 'order' ? orderText(answer, options) : answer, expected, explanation));
+      feedback(false, feedbackAnswer(answer, options, type), expectedText(options, type), explanation));
     return [detail];
   });
   const home = element('a', '回工作台', 'action primary');
