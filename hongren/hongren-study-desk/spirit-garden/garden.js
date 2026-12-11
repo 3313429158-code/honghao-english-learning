@@ -151,6 +151,16 @@ function drawCompanions(state, current) {
   }).join('');
 }
 
+const badgeSeals = { hatch: '✦', favorite: '♥', adult: '♛' };
+function badgeEmblem(pet, badge, priority = 'lazy') {
+  const portraitUrl = creatureArt.image(pet.id, badge.stage ?? 2);
+  return '<span class="badge-emblem" data-badge="' + badge.id + '" aria-hidden="true">'
+    + '<span class="badge-enamel"></span>'
+    + '<img class="badge-portrait" src="' + portraitUrl + '" width="480" height="444" loading="' + priority + '" alt="">'
+    + '<img class="badge-crest" src="art/badges/' + pet.id + '.webp" width="300" height="300" loading="' + priority + '" alt="">'
+    + '<span class="badge-seal">' + badgeSeals[badge.id] + '</span></span>';
+}
+
 function drawBadges(state) {
   let collected = 0;
   get('badge-list').innerHTML = rewards.pets.map((pet) => {
@@ -162,8 +172,8 @@ function drawBadges(state) {
       const requirement = badge.stage === undefined
         ? '喂一次' + favorite.name
         : '达到 ' + rewards.stages[badge.stage].min + ' 成长值';
-      return '<li class="pet-badge' + (unlocked ? ' unlocked' : '') + '" data-badge="' + badge.id + '">'
-        + '<div class="badge-emblem">' + portrait(pet, badge.stage ?? 2)
+      return '<li class="pet-badge' + (unlocked ? ' unlocked' : '') + '">'
+        + '<div class="badge-art">' + badgeEmblem(pet, badge)
         + '<span class="badge-stamp" role="img" aria-label="' + (unlocked ? '已点亮' : '未点亮') + '">'
         + (unlocked ? '✓' : '·') + '</span></div>'
         + '<strong>' + badge.name + '</strong><small>' + requirement + '</small></li>';
@@ -198,6 +208,7 @@ function render() {
 let busy = false;
 let animationTimer;
 let toastTimer;
+let badgeTimer;
 let reactionCount = 0;
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 function announce(message) {
@@ -206,6 +217,36 @@ function announce(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { notice.textContent = ''; }, 5000);
 }
+function hideBadgeReveal() {
+  clearTimeout(badgeTimer);
+  get('badge-reveal').hidden = true;
+  get('badge-announcement').textContent = '';
+}
+function announceFeed(result) {
+  announce(result.message);
+  if (!result.newBadges.length) return;
+  const pet = rewards.pets.find((entry) => entry.id === result.targetId);
+  const reveal = get('badge-reveal');
+  hideBadgeReveal();
+  get('badge-reveal-list').innerHTML = result.newBadges.map((badge, index) =>
+    '<li style="--pet-tint:' + pet.accent + ';--reveal-delay:' + (index * 135) + 'ms">'
+    + badgeEmblem(pet, badge, 'eager') + '<div><small>' + pet.species + '</small><strong>'
+    + badge.name + '</strong></div></li>').join('');
+  reveal.hidden = false;
+  get('badge-announcement').textContent = '点亮新徽章，' + pet.species + '，'
+    + result.newBadges.map((badge) => badge.name).join('、');
+  badgeTimer = setTimeout(() => {
+    if (!reveal.contains(document.activeElement)) hideBadgeReveal();
+  }, 7600);
+}
+get('badge-close').addEventListener('click', () => {
+  hideBadgeReveal();
+  get('pet').focus({ preventScroll: true });
+});
+get('badge-jump').addEventListener('click', () => {
+  hideBadgeReveal();
+  get('badge-title').focus({ preventScroll: true });
+});
 const reactionClasses = ['fed', 'evolved', 'hatching', 'patted', 'favorite'];
 function resetReaction() {
   clearTimeout(animationTimer);
@@ -305,13 +346,11 @@ document.addEventListener('click', async (event) => {
       const previous = Number(get('habitat').dataset.stage);
       holdFrame = !motion.matches;
       const result = await rewards.feed(food, get('pet').dataset.pet);
-      const summary = result.message + (result.newBadges.length
-        ? ' · 点亮「' + result.newBadges.map((badge) => badge.name).join('、') + '」' : '');
       const displayedFood = { ...food, growth: result.growth };
       if (get('pet').dataset.pet !== result.targetId) {
         holdFrame = false;
         render();
-        announce(summary);
+        announceFeed(result);
         return;
       }
       revealCreature();
@@ -322,7 +361,7 @@ document.addEventListener('click', async (event) => {
         const pet = rewards.pets.find((entry) => entry.id === rewards.activePet(state));
         drawFrame(rewards.stageIndex(rewards.petProgress(state).growth), pet);
         if (pet.id !== result.targetId) {
-          announce(summary);
+          announceFeed(result);
           return;
         }
       }
@@ -332,7 +371,7 @@ document.addEventListener('click', async (event) => {
       const message = result.favorite ? (result.evolved ? '长大啦！' : '') + name + flavor
         : result.evolved ? '长大啦！' : '好吃！';
       showReaction(result.evolved ? 'evolved' : 'fed', message, displayedFood, result.favorite);
-      announce(summary);
+      announceFeed(result);
     } else if (action === 'buy-decoration') {
       announce(await rewards.buyDecoration(decoration));
       get('decor-catalog').querySelector('[data-item="' + itemId + '"]').focus({ preventScroll: true });
