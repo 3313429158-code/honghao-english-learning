@@ -16,6 +16,7 @@ function button(label, handler, variant = 'secondary') {
   return control;
 }
 
+const availableStations = cityLesson.filter((station) => station.id === 'grammar');
 const lessonKey = 'hongren.unit6-city.draft.v1';
 const totalMinutes = cityLesson.reduce((total, station) => total + station.minutes, 0);
 const requiredQuestions = (station) => [
@@ -26,8 +27,8 @@ const questionIdsFor = (station) => [
   ...station.questions.map((question) => question.id),
   ...(station.guide?.map((field) => field.id) ?? [])
 ];
-const classworkIds = cityLesson.flatMap(requiredQuestions);
-const unitQuestionIds = cityLesson.flatMap(questionIdsFor);
+const classworkIds = availableStations.flatMap(requiredQuestions);
+const unitQuestionIds = availableStations.flatMap(questionIdsFor);
 const questionCount = unitQuestionIds.length;
 const grammarMinutes = unit6GrammarLesson.reduce((total, phase) => total + phase.minutes, 0);
 let local = { writing: {}, clock: { remaining: totalMinutes * 60_000, endsAt: 0 } };
@@ -62,7 +63,7 @@ function getProgress() {
 }
 function syncProgress() {
   const { points, solved } = getProgress();
-  const station = cityLesson[position];
+  const station = availableStations[position];
   const required = station.grammar ? requiredQuestions(station) : classworkIds;
   const visible = station.grammar ? questionIdsFor(station) : unitQuestionIds;
   const done = visible.filter((id) => solved[id]).length;
@@ -73,7 +74,7 @@ function syncProgress() {
   byId('progress-label').textContent = (station.grammar ? '语法独立练习 ' : '课堂必练 ') + completedInClass + ' / ' + required.length;
   byId('earned').textContent = (station.grammar ? '本专题 +' : '本课 +') + done * 2 + ' 积分';
   for (const node of byId('route').children) {
-    const station = cityLesson[Number(node.dataset.index)];
+    const station = availableStations[Number(node.dataset.index)];
     const all = requiredQuestions(station);
     const count = all.filter((id) => solved[id]).length;
     node.querySelector('.route-count').textContent = count + '/' + all.length;
@@ -565,7 +566,7 @@ function renderGuide(fields) {
 }
 
 function openStation(index, focus = false) {
-  const { id, title, pages, goal, minutes, questions, classwork, reading, scripts, timeline, guide, vocabulary, breakdown, grammar } = cityLesson[index];
+  const { id, title, pages, goal, minutes, questions, classwork, reading, scripts, timeline, guide, vocabulary, breakdown, grammar } = availableStations[index];
   position = index;
   if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
   activeQuestions = [];
@@ -576,7 +577,7 @@ function openStation(index, focus = false) {
   const body = byId('station-body');
   body.replaceChildren();
   if (grammar) {
-    add(body, renderGrammar(cityLesson[index]));
+    add(body, renderGrammar(availableStations[index]));
   } else {
     if (vocabulary) add(body, renderVocabulary());
     if (breakdown) add(body, renderBreakdown());
@@ -603,7 +604,7 @@ function openStation(index, focus = false) {
   byId('previous').textContent = '上一站';
   byId('previous').hidden = index === 0 || grammar;
   byId('next').hidden = grammar;
-  byId('next').textContent = index === cityLesson.length - 1 ? '查看课堂总结' : '下一站';
+  byId('next').textContent = index === availableStations.length - 1 ? '查看课堂总结' : '下一站';
   syncProgress();
   showClock();
   if (focus) byId('station-title').focus();
@@ -632,7 +633,7 @@ function showSummary() {
   byId('station-title').focus();
 }
 
-for (const [index, station] of cityLesson.entries()) {
+for (const [index, station] of availableStations.entries()) {
   const link = button('', () => openStation(index, true), 'route-stop');
   link.dataset.index = index;
   const icon = make('span', 'stop-icon', station.icon);
@@ -642,17 +643,17 @@ for (const [index, station] of cityLesson.entries()) {
 }
 byId('previous').addEventListener('click', () => {
   const summary = byId('next').hidden;
-  openStation(summary ? cityLesson.length - 1 : Math.max(0, position - 1), true);
+  openStation(summary ? availableStations.length - 1 : Math.max(0, position - 1), true);
 });
 byId('next').addEventListener('click', () => {
-  if (position + 1 < cityLesson.length) openStation(position + 1, true);
+  if (position + 1 < availableStations.length) openStation(position + 1, true);
   else showSummary();
 });
 window.addEventListener(rewards.event, syncProgress);
 window.addEventListener('pageshow', syncProgress);
 
 function clockContext() {
-  const inGrammar = cityLesson[position].grammar;
+  const inGrammar = availableStations[position].grammar;
   const duration = (inGrammar ? grammarMinutes : totalMinutes) * 60_000;
   const key = inGrammar ? 'grammarClock' : 'clock';
   return { timer: local[key] ??= { remaining: duration, endsAt: 0 }, duration };
@@ -680,5 +681,5 @@ byId('clock-toggle').addEventListener('click', () => {
   showClock();
 });
 setInterval(showClock, 300);
-const initial = cityLesson.findIndex((station) => '#' + station.id === location.hash);
+const initial = availableStations.findIndex((station) => '#' + station.id === location.hash);
 openStation(Math.max(0, initial));
