@@ -218,18 +218,22 @@ window.HongrenRewards = (() => {
   }
   const pointsPerPaperQuestion = 5;
   const unit6Stations = [
-    ['w1', 'w2', 'w3', 'w4', 'w5'], ['s1', 's2', 's3', 's4'], ['r1', 'r2', 'r3', 'r4'],
-    ['g1', 'g2', 'g3', 'g4'], ['l1', 'l2', 'l3', 'l4'], ['t1', 't2', 'u1', 'u2', 'u3']
+    { required: ['w4', 'w6', 'w7', 'w8'], practice: ['w1', 'w2', 'w3', 'w5', 'w9', 'w10', 'w11'] },
+    { required: ['s2', 's3', 's5', 's6'], practice: ['s1', 's4', 's7'] },
+    { required: ['r5', 'r6', 'r7', 'r3'], practice: ['r1', 'r2', 'r4'] },
+    { required: ['g1', 'g2', 'g3', 'g4'], practice: [] },
+    { required: ['l1', 'l2', 'l3', 'l4'], practice: [] },
+    { required: ['t2', 'u1', 'u2', 'u3'], practice: ['t1'] }
   ];
   function awardUnit6CityQuestion(id) {
-    const station = unit6Stations.find((questions) => questions.includes(id));
+    const station = unit6Stations.find(({ required, practice }) => required.includes(id) || practice.includes(id));
     if (!station) return false;
     return update((state) => {
       const earned = state.unit6CityScores ??= {};
       if (Object.hasOwn(earned, id)) return false;
       earned[id] = true;
       state.points += 2;
-      if (station.every((question) => earned[question])) {
+      if (station.required.every((question) => earned[question])) {
         const day = state.days[dayKey()] ??= { tasks: [], checked: false };
         if (!day.tasks.includes('city')) day.tasks.push('city');
       }
