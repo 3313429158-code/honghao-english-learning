@@ -2,7 +2,7 @@
 
 const cityLesson = [
   {
-    id: 'words', title: '认地标', icon: '🏙️', minutes: 8, pages: '词汇、词组和拼读 · p.61–65、p.79', goal: '先拆 historic building 和 a drop of water，再读一个例句，最后听写。',
+    id: 'words', title: '认地标', icon: '🏙️', minutes: 7, pages: '词汇、词组和拼读 · p.61–65、p.79', goal: '先拆 historic building 和 a drop of water，再读一个例句，最后听写。',
     classwork: ['w4', 'w6', 'w7', 'w8'],
     vocabulary: true,
     questions: [
@@ -20,7 +20,7 @@ const cityLesson = [
     ]
   },
   {
-    id: 'sentences', title: '拼课文句', icon: '🧩', minutes: 6, pages: '课文拆句 · p.64–65', goal: '先找主语和动词，再判断剩下的词组在说对象、样子还是时间。',
+    id: 'sentences', title: '拼课文句', icon: '🧩', minutes: 5, pages: '课文拆句 · p.64–65', goal: '先找主语和动词，再判断剩下的词组在说对象、样子还是时间。',
     classwork: ['s2', 's3', 's5', 's6'],
     breakdown: true,
     questions: [
@@ -34,7 +34,7 @@ const cityLesson = [
     ]
   },
   {
-    id: 'reading', title: '读懂北京', icon: '📖', minutes: 9, pages: '课本原文 · p.64–65', goal: '通读全文，点出主题句，再分别找一个能证明“古老”和“现代”的细节。',
+    id: 'reading', title: '读懂北京', icon: '📖', minutes: 8, pages: '课本原文 · p.64–65', goal: '通读全文，点出主题句，再分别找一个能证明“古老”和“现代”的细节。',
     classwork: ['r5', 'r6', 'r7', 'r3'],
     reading: true,
     questions: [
@@ -48,12 +48,24 @@ const cityLesson = [
     ]
   },
   {
-    id: 'grammar', title: '语法检票', icon: '🎫', minutes: 4, pages: 'Grammar in use · 课本顺序 p.67', goal: '先看句子讲的是人还是东西，再决定用哪个词。',
+    id: 'grammar', title: '语法检票', icon: '🎫', minutes: 7, pages: 'Grammar in use · p.67', goal: '先分清是“没有人”还是“没有东西”，再看时态和动词前面有没有 can。',
+    grammar: true,
+    classwork: ['g1', 'g5', 'g8', 'g11'],
     questions: [
       { id: 'g1', ask: '冰箱空空的。There is ___ in the fridge.', choices: ['nobody', 'no one', 'nothing'], correct: 2, hint: '这里说的是没有东西。', note: 'nothing 表示“没有东西”，用在这里符合空冰箱的情境。' },
       { id: 'g2', ask: 'Nobody is in the museum. 哪项意思相同？', choices: ['Nothing is in the museum.', 'No one is in the museum.', 'Everyone is in the museum.'], correct: 1, hint: 'nobody 指的是人。', note: 'nobody 和 no one 都可以表示“没有人”。' },
       { id: 'g3', ask: 'No one ___ in the library now.', choices: ['is', 'are', 'am'], correct: 0, hint: '把 no one 当作单数主语。', note: 'no one 作主语时，be 用单数 is。' },
-      { id: 'g4', ask: 'Nobody can ___ bored in this theatre.', choices: ['gets', 'getting', 'get'], correct: 2, hint: '圈出 can，再看它后面的动词。', note: 'can 后接动词原形 get，get bored 表示“觉得无聊”。' }
+      { id: 'g4', ask: 'Nobody can ___ bored in this theatre.', choices: ['gets', 'getting', 'get'], correct: 2, hint: '圈出 can，再看它后面的动词。', note: 'can 后接动词原形 get，get bored 表示“觉得无聊”。' },
+      { id: 'g5', type: 'blank', ask: '填空｜图书馆里没有人。', quote: '___ is in the library.', accepted: ['nobody', 'no one'], hint: '找表示“没有人”的词。一个词和两个词的写法都可以。', note: 'Nobody is in the library. / No one is in the library. 两种都对。重点是说“人”，作主语时搭配 is。' },
+      { id: 'g6', type: 'blank', ask: '填空｜打开盒子，里面什么也没有。', quote: 'There is ___ in the box.', accepted: ['nothing'], hint: '盒子里缺的是东西。', note: 'There is nothing in the box. nothing 表示“没有东西”。' },
+      { id: 'g7', type: 'blank', ask: '填空｜根据 yesterday 和括号里的 be，写出正确形式。', quote: 'Nobody ___ (be) at the bus stop yesterday.', accepted: ['was'], hint: 'yesterday 是过去，Nobody 作主语时按单数处理。', note: 'Nobody was at the bus stop yesterday. 过去用 was，换成 No one，还是用 was。' },
+      { id: 'g8', type: 'blank', ask: '填空｜用一般现在时完成句子，表示“没有人知道答案”。', quote: 'No one ___ (know) the answer.', accepted: ['knows'], hint: '先找主语 No one。一般现在时里，这个主语当单数。', note: 'No one knows the answer. know 加 -s 变成 knows。Nobody knows the answer. 也表示同一个意思。' },
+      { id: 'g9', type: 'blank', ask: '填空｜昨天城里什么事也没发生。写出括号里动词的过去式。', quote: 'Nothing ___ (happen) in the city yesterday.', accepted: ['happened'], hint: 'yesterday 告诉你事情发生在过去。', note: 'Nothing happened in the city yesterday. happen 的过去式是 happened。' },
+      { id: 'g10', type: 'correction', ask: '改错｜主语说“没有东西”。只改错的动词，再写出整句。', quote: 'Nothing work in this room.', accepted: ['nothing works in this room'], hint: '普通动词的一般现在时，遇到 Nothing 这个单数主语，要看看该不该加 -s。', note: 'Nothing works in this room. Nothing 作主语，work 用第三人称单数 works。' },
+      { id: 'g11', type: 'correction', ask: '改错｜没有人能回答这个问题。只改错的动词，再写出整句。', quote: 'Nobody can answers this question.', accepted: ['nobody can answer this question'], hint: '先圈出 can，再检查紧接着的动词。', note: 'Nobody can answer this question. can 后用 answer 原形。' },
+      { id: 'g12', type: 'correction', ask: '改错｜想说“公园里没有人”。保留 Nobody，改好句子。', quote: 'Nobody is not in the park.', accepted: ['nobody is in the park'], hint: 'Nobody 已经表示“没有人”，看看句子里哪个词重复否定了。', note: 'Nobody is in the park. Nobody 已经表达否定，用 is 就能说出“没有人”。' },
+      { id: 'g13', type: 'correction', ask: '改错｜这句只有一个拼写问题，找出来并重写整句。', quote: 'Noone was there yesterday.', accepted: ['no one was there yesterday'], hint: '表示“没有人”的 no one 是两个词。', note: 'No one was there yesterday. no 和 one 要分开写。' },
+      { id: 'g14', type: 'correction', ask: '改错｜箱子里什么也没有。只改错的 be 动词，再写出整句。', quote: 'There are nothing in the box.', accepted: ['there is nothing in the box'], hint: 'There be 后面的 nothing 按单数处理。', note: 'There is nothing in the box. nothing 搭配 is。说过去时，用 There was nothing in the box.' }
     ]
   },
   {

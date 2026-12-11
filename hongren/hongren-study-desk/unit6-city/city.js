@@ -100,6 +100,16 @@ async function award(id, ok, hint, line, setBusy) {
   }
 }
 
+const writtenQuestionFields = {
+  text: { placeholder: '输入英文', check: '核对拼写', limit: 50 },
+  blank: { placeholder: '输入空格里的词', check: '核对填空', limit: 60 },
+  correction: { placeholder: '输入改正后的整句话', check: '核对改错', limit: 180 }
+};
+
+function normalizeWrittenAnswer(value, type) {
+  const answer = value.trim().toLowerCase().replace(/\s+/g, ' ');
+  return type === 'correction' ? answer.replace(/[.。]$/, '') : answer;
+}
 function questionCard(question, index) {
   const card = make('article', 'question');
   const title = make('h3', '', (index + 1) + '. ' + (question.icon ? question.icon + ' ' : '') + question.ask);
@@ -178,22 +188,23 @@ function questionCard(question, index) {
     add(actions, reset, check);
     add(interactive, selected, tiles, actions);
     draw();
-  } else if (question.type === 'text') {
-    const form = make('form', 'row');
+  } else if (Object.hasOwn(writtenQuestionFields, question.type)) {
+    const { placeholder, check: checkLabel, limit } = writtenQuestionFields[question.type];
+    const form = make('form', question.type === 'correction' ? 'row correction-form' : 'row');
     const input = make('input', 'short-answer');
     input.lang = 'en';
     input.setAttribute('aria-labelledby', title.id);
-    input.placeholder = '输入英文';
+    input.placeholder = placeholder;
     input.autocomplete = 'off';
     input.spellcheck = false;
-    input.maxLength = 50;
+    input.maxLength = limit;
     input.required = true;
-    const check = make('button', 'primary', '核对拼写');
+    const check = make('button', 'primary', checkLabel);
     check.type = 'submit';
     add(form, input, check);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      submit(question.accepted.includes(input.value.trim().toLowerCase()));
+      submit(question.accepted.includes(normalizeWrittenAnswer(input.value, question.type)));
     });
     add(interactive, form);
   } else {
@@ -219,6 +230,42 @@ function expandable(title, className, ...content) {
   const detail = make('details', className);
   add(detail, make('summary', '', title), ...content);
   return detail;
+}
+
+function grammarExample(english, chinese) {
+  const line = make('p', 'item-example', english);
+  line.lang = 'en';
+  const example = make('div', 'grammar-example');
+  add(example, line);
+  if (chinese) add(example, make('p', 'source-note', chinese));
+  return example;
+}
+
+function renderGrammar() {
+  const panel = make('section', 'learning-panel grammar-guide');
+  add(panel, make('h3', '', '什么时候用 nothing、nobody、no one？'));
+  const words = make('div', 'grammar-words');
+  for (const item of unit6NegativeWords) {
+    const card = make('section', 'grammar-word');
+    const word = make('h4', '', item.word);
+    word.lang = 'en';
+    const uses = make('ul');
+    item.uses.forEach((use) => add(uses, make('li', '', use)));
+    add(card, word, make('p', 'grammar-meaning', item.meaning),
+      grammarExample(item.example, item.translation), expandable('更多用法', 'grammar-uses', uses));
+    add(words, card);
+  }
+  add(panel, words, make('h3', 'grammar-heading', '动词怎么搭配？'));
+  for (const item of unit6NegativeVerbs) {
+    add(panel, expandable(item.label, 'breakdown-card', make('p', '', item.rule),
+      ...item.examples.map((example) => grammarExample(example))));
+  }
+  const tip = make('aside', 'grammar-tip');
+  add(tip, make('strong', '', '改错时检查有没有多余的 not'),
+    make('p', '', '这三个词本身就带否定意思。要说“这里没有人”，用 Nobody is here. 要说“我什么也没看见”，可以说 I saw nothing. 也可以说 I didn’t see anything.'),
+    make('p', 'source-note', '做题时先分人和东西，再圈时间词或 can，最后核对动词。'));
+  add(panel, tip);
+  return panel;
 }
 
 function renderVocabulary() {
@@ -454,7 +501,7 @@ function renderGuide(fields) {
 }
 
 function openStation(index, focus = false) {
-  const { id, title, pages, goal, minutes, questions, classwork, reading, scripts, timeline, guide, vocabulary, breakdown } = cityLesson[index];
+  const { id, title, pages, goal, minutes, questions, classwork, reading, scripts, timeline, guide, vocabulary, breakdown, grammar } = cityLesson[index];
   position = index;
   if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
   activeQuestions = [];
@@ -466,6 +513,7 @@ function openStation(index, focus = false) {
   body.replaceChildren();
   if (vocabulary) add(body, renderVocabulary());
   if (breakdown) add(body, renderBreakdown());
+  if (grammar) add(body, renderGrammar());
   if (scripts) add(body, renderAudio(scripts));
   if (timeline) add(body, renderTimeline(timeline));
   const { core, extra } = renderQuestions(questions, classwork);

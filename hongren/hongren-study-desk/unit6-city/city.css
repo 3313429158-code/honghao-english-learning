@@ -231,3 +231,26 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
   .reading-tasks { grid-row: 1; }
   .evidence-header button { padding-inline: .48rem; }
 }
+
+.grammar-words {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+  gap: .65rem;
+}
+.grammar-word {
+  min-width: 0;
+  padding: .6rem .78rem;
+  border: 1px solid #d2e2db;
+  border-radius: 10px;
+  background: #fff;
+}
+.grammar-word h4 { margin: 0 0 .2rem; font-size: 1.15rem; }
+.grammar-meaning { margin: 0 0 .3rem; }
+.grammar-example p { margin: .16rem 0; }
+.grammar-uses { margin-top: .48rem; }
+.grammar-uses ul { margin: .35rem 0 .2rem; padding-inline-start: 1.11rem; }
+.grammar-uses li + li { margin-top: .35rem; }
+.grammar-guide .grammar-heading { margin: .8rem 0 .35rem; }
+.grammar-tip { margin-top: .8rem; padding: .55rem .7rem; border-radius: 9px; background: #fff5d9; }
+.grammar-tip p { margin: .22rem 0 0; }
+.correction-form .short-answer { max-width: 520px; }
