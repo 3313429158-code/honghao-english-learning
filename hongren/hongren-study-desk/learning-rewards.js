@@ -224,7 +224,7 @@ window.HongrenRewards = (() => {
   const pointsPerPaperQuestion = 5;
   const unit6Grammar = {
     required: ['g15', 'g16', 'g17', 'g18'],
-    practice: Array.from({ length: 108 }, (_, index) => 'g' + (index + 19))
+    practice: Array.from({ length: 126 }, (_, index) => 'g' + (index + 19))
   };
   const unit6Stations = [
     { required: ['w4', 'w6', 'w7', 'w8'], practice: ['w1', 'w2', 'w3', 'w5', 'w9', 'w10', 'w11'] },

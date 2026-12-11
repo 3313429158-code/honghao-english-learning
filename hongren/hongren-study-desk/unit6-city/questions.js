@@ -4,6 +4,7 @@ const unit6GrammarPracticeSets = [
   { id: 'class', title: '课堂练习', questions: [34, 19, 15, 35, 36, 37, 16, 38, 39, 17, 18, 40] },
   { id: 'words', title: '分清人和东西', questions: [41, 42, 43, 44, 45, 28, 46, 20, 47, 29, 48] },
   { id: 'be', title: '现在和过去 · is / was', questions: [49, 50, 51, 21, 52, 30, 53, 22, 54, 55] },
+  { id: 'there-be', title: 'There be 否定与疑问', questions: [127, 128, 129, 130, 131, 132, 133, 134, 135, 136] },
   { id: 'singular', title: '一般现在时 · 三单', questions: [56, 57, 23, 26, 58, 31, 32, 59, 60] },
   { id: 'can', title: 'can 后接动词原形', questions: [61, 62, 27, 63, 64, 24, 65, 33, 66] },
   { id: 'mixed', title: '混合过关', questions: [67, 68, 69, 70, 71, 72, 73, 74, 25] }
@@ -142,6 +143,33 @@ const unit6GrammarReview = [
       reviewOrder(125, '点词块，拼出“瓶子里什么也没有”。', 'in the bottle', '地点 in the bottle 放在后面。', [2, 0, 1]),
       reviewOrder(126, '点词块，拼出“门后什么也没有”。', 'behind the door', '先找 There is，再放 nothing。', [1, 0, 2])
     ]
+  },
+  {
+    id: 'there-be-negative', title: 'There be 否定句', sources: [127, 129, 132, 134],
+    variants: [
+      grammarChoice(137, '现在售票处没有售票员。选出否定形式。', 'There ___ a ticket clerk at the ticket office now.',
+        ["wasn't", "aren't", "isn't", "weren't"], 2, '找出 a ticket clerk，再看 now。', 'a ticket clerk 是单数，现在用 is，否定是 isn’t。'),
+      grammarChoice(138, '昨天下午门口没有出租车。选出否定形式。', 'There ___ any taxis at the gate yesterday afternoon.',
+        ["weren't", "isn't", "aren't", "wasn't"], 0, 'taxis 是复数。yesterday afternoon 是什么时候？', 'taxis 是复数，过去用 were，否定是 weren’t。'),
+      grammarChoice(139, '去年广场上没有喷泉。选出否定形式。', 'There ___ a fountain in the square last year.',
+        ["isn't", "weren't", "aren't", "wasn't"], 3, '先看 a fountain，再看 last year。', 'a fountain 是单数，过去用 was，否定是 wasn’t。'),
+      grammarChoice(140, '现在操场上没有孩子。选出否定形式。', 'There ___ any children on the playground now.',
+        ["weren't", "aren't", "wasn't", "isn't"], 1, 'children 表示多个孩子。再看 now。', 'children 是复数，现在用 are，否定是 aren’t。')
+    ]
+  },
+  {
+    id: 'there-be-question', title: 'There be 一般疑问句', sources: [128, 130, 131, 133, 135, 136],
+    variants: [
+      grammarChoice(141, '现在门口有一辆公交车吗？', '___ there a bus at the gate now?',
+        ['Were', 'Was', 'Is', 'Are'], 2, '先看 a bus，再看 now。', 'a bus 是单数，现在用 is。问句把 Is 放到 there 前面。'),
+      grammarChoice(142, '昨天公园里有狗吗？', '___ there any dogs in the park yesterday?',
+        ['Were', 'Are', 'Was', 'Is'], 0, '先看 dogs，再看 yesterday。', 'dogs 是复数，过去用 were。问句把 Were 放到 there 前面。'),
+      grammarChoice(143, '昨晚门口有一名保安吗？', '___ there a guard at the door last night?',
+        ['Are', 'Were', 'Is', 'Was'], 3, '先看 a guard，再看 last night。', 'a guard 是单数，过去用 was。问句把 Was 放到 there 前面。'),
+      grammarChoice(144, '选出对应的一般疑问句。', 'There are some pictures on the wall now.',
+        ['Is there any pictures on the wall now?', 'Are there any pictures on the wall now?', 'Were there any pictures on the wall now?', 'There are some pictures on the wall now.'],
+        1, '先看 pictures 和 now，再想问句把 are 放在哪。', 'pictures 是复数，现在用 are。把 Are 放到句首，这里 some 改成 any。')
+    ]
   }
 ];
 
@@ -232,7 +260,30 @@ const unit6ExtraGrammarQuestions = [
   grammarBlank(73, '没有人能看到那座塔。填 see 的正确形式。', 'No one can ___ the tower.',
     ['see'], '空格前面有没有 can？', 'can 后接原形 see。'),
   grammarBlank(74, '那时什么事也没发生。填上合适的词。', '___ happened then.',
-    ['nothing'], 'happened 说“发生”，这句讲的是事情。', 'Nothing happened then. 那时什么事也没发生。')
+    ['nothing'], 'happened 说“发生”，这句讲的是事情。', 'Nothing happened then. 那时什么事也没发生。'),
+
+  grammarChoice(127, '现在站台没有公交车。选出否定形式。', 'There ___ a bus at the stop now.',
+    ["wasn't", "aren't", "isn't", "weren't"], 2, '先看 a bus，再看 now。', 'a bus 是单数，now 表现在，用 is。否定是 isn’t。'),
+  grammarChoice(128, '去年学校附近有商店吗？', '___ there any shops near the school last year?',
+    ['Were', 'Are', 'Was', 'Is'], 0, '先看 shops，再看 last year。', 'shops 是复数，last year 表过去，用 were。问句把 Were 放到 there 前面。'),
+  grammarChoice(129, '昨天房间里没有椅子。选出否定形式。', 'There ___ any chairs in the room yesterday.',
+    ["aren't", "wasn't", "isn't", "weren't"], 3, '先看 chairs，再看 yesterday。', 'chairs 是复数，yesterday 表过去，用 were。否定是 weren’t。'),
+  grammarChoice(130, '现在你家附近有图书馆吗？', '___ there a library near your home now?',
+    ['Were', 'Is', 'Are', 'Was'], 1, '先看 a library，再看 now。', 'a library 是单数，now 表现在，用 is。问句把 Is 放到 there 前面。'),
+  grammarChoice(131, '昨天墙上有一张地图吗？', '___ there a map on the wall yesterday?',
+    ['Is', 'Are', 'Was', 'Were'], 2, '先看 a map，再看 yesterday。', 'a map 是单数，yesterday 表过去，用 was。问句把 Was 放到 there 前面。'),
+  grammarChoice(132, '现在桌上没有书。选出否定形式。', 'There ___ any books on the desk now.',
+    ["aren't", "isn't", "weren't", "wasn't"], 0, '先看 books，再看 now。', 'books 是复数，now 表现在，用 are。否定是 aren’t。'),
+  grammarChoice(133, '现在公园里有孩子吗？', '___ there any children in the park now?',
+    ['Was', 'Is', 'Were', 'Are'], 3, 'children 是单数还是复数？再看 now。', 'children 是复数，now 表现在。问句把 Are 放到 there 前面。'),
+  grammarChoice(134, '去年教室里没有钟。选出否定形式。', 'There ___ a clock in the classroom last year.',
+    ["weren't", "wasn't", "aren't", "isn't"], 1, '先看 a clock，再看 last year。', 'a clock 是单数，last year 表过去，用 was。否定是 wasn’t。'),
+  grammarChoice(135, '选出对应的一般疑问句。', 'There was a big tree in front of the house last year.',
+    ['Was there a big tree in front of the house last year?', 'Were there a big tree in front of the house last year?', 'Is there a big tree in front of the house last year?', 'There was a big tree in front of the house last year.'],
+    0, '先看 a big tree 和 last year，再想问句把 was 放在哪。', 'a big tree 是单数，last year 表过去。把 Was 放到句首。'),
+  grammarChoice(136, '选出对应的一般疑问句。', 'There are some apples in the basket now.',
+    ['Were there any apples in the basket now?', 'Is there any apples in the basket now?', 'Are there any apples in the basket now?', 'There are some apples in the basket now.'],
+    2, '先看 apples 和 now，再想问句排列。', 'apples 是复数，now 表现在。把 Are 放到句首，这里 some 改成 any。')
 ];
 
 const cityLesson = [
