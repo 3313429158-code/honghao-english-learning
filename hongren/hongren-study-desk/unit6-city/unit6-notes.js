@@ -60,52 +60,115 @@ const beijingReading = {
   ]
 };
 
-const unit6NegativeWords = [
+const unit6GrammarLesson = [
   {
-    word: 'nothing', meaning: '没有东西，也可以表示没有发生任何事',
-    example: 'There is nothing in the fridge.', translation: '冰箱里什么也没有。',
-    uses: [
-      '说一个地方空无一物，可以用 There is nothing + 地点。说过去用 There was nothing + 地点。',
-      '说什么事都没发生，可以把 Nothing 放在主语位置，如 Nothing happened. 说自己什么都没买，可以把 nothing 放在动作后面，如 I bought nothing.'
+    title: '先摸底', minutes: 5,
+    purpose: '先让宏仁自己选词、说整句，听听他卡在哪里。',
+    blocks: [
+      {
+        title: '先问两句',
+        prompts: [
+          ['盒子里什么都没有。你会用哪个词？试着说整句。', 'There is nothing in the box. 可以从 nothing 和 in the box 拼起，再补 There is。'],
+          ['换成教室里没有人。还能用同一个词吗？', 'Nobody is in the classroom. 或 No one is in the classroom.']
+        ]
+      },
+      {
+        title: '听到这些答案怎么接',
+        cues: [
+          '只说 nothing，就问：“‘盒子里有……’之前用什么开头？”等他想起 There is。',
+          '说 Nothing is in the classroom.，就问：“题目说没人，还是桌椅也都没有？”',
+          '说 Nobody are in the classroom.，先确认出发点对，圈出 are，留到动词部分请他自己改。'
+        ]
+      }
     ]
   },
   {
-    word: 'nobody', meaning: '没有人，连写成一个词',
-    example: 'Nobody is in the museum.', translation: '博物馆里没有人。',
-    uses: [
-      '说某个地方没有人，用 Nobody is / was + 地点。is 说现在，was 说过去。',
-      '说没有人做某事，可以用 Nobody + 动词。如 Nobody knows the answer. 没有人知道答案。'
+    title: '分清人和东西', minutes: 10,
+    purpose: '根据意思选词，再把词放进完整句子里。',
+    blocks: [
+      {
+        title: '同一个问题，换两种情境',
+        intro: '先看空盒子，再想象教室里还有桌椅，但人都出去了。',
+        examples: [
+          ['There is nothing in the box.', '盒子里什么也没有。nothing 表示没有东西。'],
+          ['Nobody is in the classroom.', '教室里没有人。nobody 连写。'],
+          ['No one is in the classroom.', '意思相同。no one 分开写，is 保留。']
+        ],
+        prompts: [
+          ['盒子里多了一本书，怎么说？', 'There is a book in the box. 先确认盒子里有东西，再换成 a book。']
+        ]
+      },
+      {
+        title: '换情境口答',
+        prompts: [
+          ['冰箱里什么也没有。', 'There is nothing in the fridge.'],
+          ['图书馆里没有人。', 'Nobody is in the library. 或 No one is in the library.'],
+          ['公园里没有人，试试用两个词作开头。', 'No one is in the park.'],
+          ['昨天什么事也没发生。', 'Nothing happened yesterday. 这里的 nothing 表示没有发生任何事。']
+        ],
+        cues: ['过关时连着问“书桌上什么也没有”和“教室里没有人”。让他自己选词，再各说一句。']
+      }
     ]
   },
   {
-    word: 'no one', meaning: '没有人，和 nobody 同义，分开写',
-    example: 'No one was in the park yesterday.', translation: '昨天公园里没有人。',
-    uses: [
-      '同一个意思可以换成 Nobody was in the park yesterday. 换词以后，was 保留。',
-      '两者都可以跟 can，如 No one can answer the question. 没有人能回答这个问题。'
+    title: '把动词配对', minutes: 15,
+    purpose: '每次只换一个条件。请宏仁指出决定动词形式的词，再给答案。',
+    blocks: [
+      {
+        title: '15–20 分钟 · 只换时间',
+        examples: [
+          ['Nobody is in the library now.', 'now 说现在。Nobody 按单数处理，用 is。'],
+          ['Nobody was in the library yesterday.', 'yesterday 说过去。单数主语用 was。']
+        ],
+        prompts: [
+          ['Nobody 换成 No one，昨天的句子还用哪个动词？', 'No one was in the library yesterday. 主语仍按单数处理。'],
+          ['There ___ nothing in the box now. 再把 now 换成 yesterday。', 'now 填 is，yesterday 填 was。']
+        ],
+        cues: ['听到 were 就把句子缩成 No one was there.，让他圈主语和动词，再加回地点和时间。']
+      },
+      {
+        title: '20–25 分钟 · 普通动词用三单',
+        examples: [
+          ['They know the answer.', 'They 后用 know。'],
+          ['No one knows the answer.', 'No one 作主语时，一般现在时用 knows。'],
+          ['Nobody knows the answer.', '换成 Nobody，动词仍是 knows。']
+        ],
+        prompts: [
+          ['Nobody ___ (live) here.', 'lives。先指出 Nobody 这个单数主语，再给 live 加 -s。'],
+          ['Nothing ___ (work) in this room.', 'works。Nothing 作主语也按单数处理。']
+        ]
+      },
+      {
+        title: '25–30 分钟 · 加 can，动词用原形',
+        examples: [
+          ['Nobody opens this door.', '没有人打开这扇门。普通动词用 opens。'],
+          ['Nobody can open this door.', '没有人能打开这扇门。can 后用 open。']
+        ],
+        prompts: [
+          ['No one ___ (see) the sign from here. 再在空格前加 can。', '先填 sees，加 can 后用 see。请宏仁说出到底是哪一个词改变了答案。']
+        ],
+        cues: ['一律加 -s 时，请他先圈 can，再看紧跟的动词。还能混淆“人”和“东西”时，先回到上一步用空盒子和空教室再对比一次。']
+      }
     ]
-  }
-];
-
-const unit6NegativeVerbs = [
-  {
-    label: 'be 动词',
-    rule: '这三个词作主语时按单数处理。现在用 is，过去用 was。There be 结构里的 nothing 也搭配 is 或 was。',
-    examples: ['Nobody is here now.', 'Nobody was here yesterday.', 'There was nothing on the desk.']
   },
   {
-    label: '一般现在时的普通动词',
-    rule: '这三个词作主语时，普通动词用第三人称单数。常见变化有 know → knows、work → works、have → has。',
-    examples: ['Nobody knows the answer.', 'Nothing works.']
+    title: '独立做四题', minutes: 10,
+    purpose: '自己做两道填空、两道整句改错。做完解释理由，答错时按错因挑一道同类题。',
+    practice: true
   },
   {
-    label: '过去时的普通动词',
-    rule: '先看时间，再用动词的过去式。规则动词如 happen → happened，不规则动词如 come → came。',
-    examples: ['Nothing happened yesterday.', 'No one came to the park yesterday.']
-  },
-  {
-    label: 'can / could / should + 动词原形',
-    rule: '有 can、could、should 时，紧跟在它后面的动词用原形。先找 can，再找它后面的动词。',
-    examples: ['No one can answer the question.', 'Nobody can be bored in Beijing!']
+    title: '合上提示口答', minutes: 5,
+    purpose: '只看中文，自己说完整句。最后换掉一个物品再说一遍。',
+    blocks: [
+      {
+        title: '新情境',
+        prompts: [
+          ['打开书包，里面什么也没有。', 'There is nothing in my schoolbag.'],
+          ['门锁着，没有人能打开它。', 'Nobody can open the door. 或 No one can open the door.'],
+          ['把门换成窗户，重新说第二句。', 'Nobody can open the window. 或 No one can open the window.']
+        ],
+        cues: ['听他能否自己选对词、用对动词、换了物品还能保留完整句。']
+      }
+    ]
   }
 ];

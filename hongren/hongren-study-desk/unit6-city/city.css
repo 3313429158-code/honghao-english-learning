@@ -232,25 +232,29 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
   .evidence-header button { padding-inline: .48rem; }
 }
 
-.grammar-words {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
-  gap: .65rem;
-}
-.grammar-word {
-  min-width: 0;
-  padding: .6rem .78rem;
-  border: 1px solid #d2e2db;
-  border-radius: 10px;
-  background: #fff;
-}
-.grammar-word h4 { margin: 0 0 .2rem; font-size: 1.15rem; }
-.grammar-meaning { margin: 0 0 .3rem; }
-.grammar-example p { margin: .16rem 0; }
-.grammar-uses { margin-top: .48rem; }
-.grammar-uses ul { margin: .35rem 0 .2rem; padding-inline-start: 1.11rem; }
-.grammar-uses li + li { margin-top: .35rem; }
-.grammar-guide .grammar-heading { margin: .8rem 0 .35rem; }
-.grammar-tip { margin-top: .8rem; padding: .55rem .7rem; border-radius: 9px; background: #fff5d9; }
-.grammar-tip p { margin: .22rem 0 0; }
+.grammar-timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 125px), 1fr)); gap: .45rem; }
+.grammar-step { display: grid; justify-items: start; gap: .05rem; color: var(--deep); background: #f3f8f4; border-color: #c5dcd1; }
+.grammar-step span { font-size: .84rem; font-weight: 650; }
+.grammar-step[aria-current="step"] { background: var(--deep); border-color: var(--deep); color: #fff; }
+.grammar-phase { margin-top: .85rem; padding: clamp(.75rem, 2.2vw, 1.25rem); border: 1px solid #c9dfd2; border-radius: 14px; background: #f0f7f2; }
+.grammar-phase h3 { margin: 0 0 .28rem; font-size: 1.18rem; }
+.grammar-purpose { margin: 0 0 .65rem; color: var(--muted); }
+.grammar-block, .grammar-phase .question { background: #fff; }
+.grammar-block { border: 1px solid var(--line); border-radius: 12px; margin-top: .55rem; padding: .68rem .8rem; }
+.grammar-block h4 { margin: 0 0 .28rem; }
+.grammar-block > p { margin: .2rem 0 .45rem; }
+.grammar-examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: .42rem; margin: .35rem 0; }
+.grammar-example { min-width: 0; padding: .48rem .62rem; border-radius: 8px; background: #edf7f4; }
+.grammar-example p { margin: .1rem 0; }
+.grammar-prompts { display: grid; gap: .42rem; margin-top: .5rem; }
+.grammar-prompt { border-top: 1px solid #e0ebe3; padding-top: .32rem; }
+.grammar-prompt p, .grammar-reference p { margin: .1rem 0 .28rem; }
+.grammar-reference { margin: .15rem 0 .35rem; }
+.grammar-reference p { padding: .35rem .56rem; border-left: 3px solid #78a899; background: #f2f8f4; }
+.grammar-cues { padding-left: 1.2rem; margin: .4rem 0 .2rem; }
+.grammar-cues li + li { margin-top: .32rem; }
+.grammar-controls { justify-content: space-between; margin-top: .75rem; }
+.grammar-controls .primary { margin-left: auto; }
+.grammar-followup { margin: .42rem 0 0; color: #385e56; font-size: .92rem; }
+.practice-topic { margin: 0 0 .2rem; }
 .correction-form .short-answer { max-width: 520px; }

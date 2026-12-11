@@ -22,12 +22,17 @@ const requiredQuestions = (station) => [
   ...(station.classwork ?? station.questions.map((question) => question.id)),
   ...(station.guide?.map((field) => field.id) ?? [])
 ];
+const questionIdsFor = (station) => [
+  ...station.questions.map((question) => question.id),
+  ...(station.guide?.map((field) => field.id) ?? [])
+];
 const classworkIds = cityLesson.flatMap(requiredQuestions);
-const questionCount = cityLesson.reduce((total, station) => total + station.questions.length + (station.guide?.length ?? 0), 0);
+const unitQuestionIds = cityLesson.flatMap(questionIdsFor);
+const questionCount = unitQuestionIds.length;
+const grammarMinutes = unit6GrammarLesson.reduce((total, phase) => total + phase.minutes, 0);
 let local = { writing: {}, clock: { remaining: totalMinutes * 60_000, endsAt: 0 } };
 let position = 0;
 let activeQuestions = [];
-let timerMessage = false;
 
 function storageWarning(message) {
   byId('storage-warning').hidden = false;
@@ -57,13 +62,16 @@ function getProgress() {
 }
 function syncProgress() {
   const { points, solved } = getProgress();
-  const done = Object.keys(solved).length;
-  const completedInClass = classworkIds.filter((id) => solved[id]).length;
+  const station = cityLesson[position];
+  const required = station.grammar ? requiredQuestions(station) : classworkIds;
+  const visible = station.grammar ? questionIdsFor(station) : unitQuestionIds;
+  const done = visible.filter((id) => solved[id]).length;
+  const completedInClass = required.filter((id) => solved[id]).length;
   byId('wallet').textContent = points === '—' ? points : points + ' 积分';
   byId('progress').value = completedInClass;
-  byId('progress').max = classworkIds.length;
-  byId('progress-label').textContent = '课堂必练 ' + completedInClass + ' / ' + classworkIds.length;
-  byId('earned').textContent = '本课 +' + done * 2 + ' 积分';
+  byId('progress').max = required.length;
+  byId('progress-label').textContent = (station.grammar ? '语法独立练习 ' : '课堂必练 ') + completedInClass + ' / ' + required.length;
+  byId('earned').textContent = (station.grammar ? '本专题 +' : '本课 +') + done * 2 + ' 积分';
   for (const node of byId('route').children) {
     const station = cityLesson[Number(node.dataset.index)];
     const all = requiredQuestions(station);
@@ -103,18 +111,20 @@ async function award(id, ok, hint, line, setBusy) {
 const writtenQuestionFields = {
   text: { placeholder: '输入英文', check: '核对拼写', limit: 50 },
   blank: { placeholder: '输入空格里的词', check: '核对填空', limit: 60 },
-  correction: { placeholder: '输入改正后的整句话', check: '核对改错', limit: 180 }
+  correction: { placeholder: '输入改正后的整句话', check: '核对改错', limit: 180 },
+  sentence: { placeholder: '输入完整句子', check: '核对句子', limit: 180 }
 };
 
 function normalizeWrittenAnswer(value, type) {
   const answer = value.trim().toLowerCase().replace(/\s+/g, ' ');
-  return type === 'correction' ? answer.replace(/[.。]$/, '') : answer;
+  return type === 'correction' || type === 'sentence' ? answer.replace(/[.。]$/, '') : answer;
 }
 function questionCard(question, index) {
   const card = make('article', 'question');
   const title = make('h3', '', (index + 1) + '. ' + (question.icon ? question.icon + ' ' : '') + question.ask);
   title.id = 'question-' + question.id;
   card.setAttribute('aria-labelledby', title.id);
+  if (question.topic) add(card, make('p', 'source-note practice-topic', question.topic));
   add(card, title);
   if (question.quote) {
     const quote = make('blockquote', 'english', question.quote);
@@ -124,11 +134,14 @@ function questionCard(question, index) {
   const line = feedbackLine();
   const interactive = make('div', 'answer');
   add(card, interactive, line);
+  const followup = question.followup ? make('p', 'grammar-followup', question.followup) : null;
+  if (followup) add(card, followup);
   let busy = false;
   let solved = false;
   const refresh = (records) => {
     solved = Boolean(records[question.id]);
     card.classList.toggle('solved', solved);
+    if (followup) followup.hidden = !solved;
     if (solved) showFeedback(line, 'good', '✓ 答对了 · 已记 2 积分。' + question.note);
     for (const control of interactive.querySelectorAll('button,input')) control.disabled = solved || busy;
   };
@@ -190,7 +203,7 @@ function questionCard(question, index) {
     draw();
   } else if (Object.hasOwn(writtenQuestionFields, question.type)) {
     const { placeholder, check: checkLabel, limit } = writtenQuestionFields[question.type];
-    const form = make('form', question.type === 'correction' ? 'row correction-form' : 'row');
+    const form = make('form', question.type === 'correction' || question.type === 'sentence' ? 'row correction-form' : 'row');
     const input = make('input', 'short-answer');
     input.lang = 'en';
     input.setAttribute('aria-labelledby', title.id);
@@ -241,30 +254,81 @@ function grammarExample(english, chinese) {
   return example;
 }
 
-function renderGrammar() {
-  const panel = make('section', 'learning-panel grammar-guide');
-  add(panel, make('h3', '', '什么时候用 nothing、nobody、no one？'));
-  const words = make('div', 'grammar-words');
-  for (const item of unit6NegativeWords) {
-    const card = make('section', 'grammar-word');
-    const word = make('h4', '', item.word);
-    word.lang = 'en';
-    const uses = make('ul');
-    item.uses.forEach((use) => add(uses, make('li', '', use)));
-    add(card, word, make('p', 'grammar-meaning', item.meaning),
-      grammarExample(item.example, item.translation), expandable('更多用法', 'grammar-uses', uses));
-    add(words, card);
+function renderGrammarBlock(block) {
+  const section = make('section', 'grammar-block');
+  add(section, make('h4', '', block.title));
+  if (block.intro) add(section, make('p', '', block.intro));
+  if (block.examples) {
+    const examples = make('div', 'grammar-examples');
+    for (const [english, chinese] of block.examples) add(examples, grammarExample(english, chinese));
+    add(section, examples);
   }
-  add(panel, words, make('h3', 'grammar-heading', '动词怎么搭配？'));
-  for (const item of unit6NegativeVerbs) {
-    add(panel, expandable(item.label, 'breakdown-card', make('p', '', item.rule),
-      ...item.examples.map((example) => grammarExample(example))));
+  if (block.prompts) {
+    const prompts = make('div', 'grammar-prompts');
+    for (const [prompt, answer] of block.prompts) {
+      const task = make('article', 'grammar-prompt');
+      add(task, make('p', '', prompt),
+        expandable('查看教师参考', 'grammar-reference', make('p', '', answer)));
+      add(prompts, task);
+    }
+    add(section, prompts);
   }
-  const tip = make('aside', 'grammar-tip');
-  add(tip, make('strong', '', '改错时检查有没有多余的 not'),
-    make('p', '', '这三个词本身就带否定意思。要说“这里没有人”，用 Nobody is here. 要说“我什么也没看见”，可以说 I saw nothing. 也可以说 I didn’t see anything.'),
-    make('p', 'source-note', '做题时先分人和东西，再圈时间词或 can，最后核对动词。'));
-  add(panel, tip);
+  if (block.cues) {
+    const list = make('ul', 'grammar-cues');
+    block.cues.forEach((cue) => add(list, make('li', '', cue)));
+    add(section, list);
+  }
+  return section;
+}
+
+function renderGrammar(station) {
+  const panel = make('div', 'grammar-lesson');
+  const timeline = make('nav', 'grammar-timeline');
+  timeline.setAttribute('aria-label', '45 分钟语法课安排');
+  const content = make('section', 'grammar-phase');
+  const controls = make('div', 'grammar-controls row');
+  const previous = button('上一步', () => showPhase(current - 1, true));
+  const next = button('下一步', () => showPhase(current + 1, true), 'primary');
+  let current = 0;
+
+  function showPhase(index, focus = false) {
+    if (!unit6GrammarLesson[index]) return;
+    current = index;
+    const phase = unit6GrammarLesson[index];
+    activeQuestions = [];
+    const heading = make('h3', '', phase.title);
+    heading.tabIndex = -1;
+    content.replaceChildren(heading, make('p', 'grammar-purpose', phase.purpose));
+    if (phase.blocks) phase.blocks.forEach((block) => add(content, renderGrammarBlock(block)));
+    if (phase.practice) {
+      const { core, extra } = renderQuestions(station.questions, station.classwork, '按错因选做');
+      add(content, core, extra);
+    }
+    for (const [i, step] of Array.from(timeline.children).entries()) {
+      if (i === index) step.setAttribute('aria-current', 'step');
+      else step.removeAttribute('aria-current');
+    }
+    previous.hidden = index === 0;
+    next.hidden = index === unit6GrammarLesson.length - 1;
+    if (focus) {
+      local.grammarPhase = index;
+      saveLocal();
+      syncProgress();
+      heading.focus();
+    }
+  }
+
+  let elapsed = 0;
+  for (const [index, phase] of unit6GrammarLesson.entries()) {
+    const time = elapsed + '–' + (elapsed + phase.minutes) + ' 分钟';
+    const step = button('', () => showPhase(index, true), 'grammar-step');
+    add(step, make('span', '', time), make('strong', '', phase.title));
+    add(timeline, step);
+    elapsed += phase.minutes;
+  }
+  add(controls, previous, next);
+  add(panel, timeline, content, controls);
+  showPhase(unit6GrammarLesson[local.grammarPhase] ? local.grammarPhase : 0);
   return panel;
 }
 
@@ -414,7 +478,7 @@ function openEvidence(question, submit) {
   dialog.showModal();
 }
 
-function renderQuestions(questions, classwork) {
+function renderQuestions(questions, classwork, optionalLabel = '课后巩固') {
   const first = classwork ? classwork.map((id) => questions.find((question) => question.id === id)) : questions;
   const core = make('div', 'question-stack');
   first.forEach((question, index) => add(core, questionCard(question, index)));
@@ -423,7 +487,7 @@ function renderQuestions(questions, classwork) {
   if (!optional.length) return { core };
   const stack = make('div', 'question-stack optional-content');
   optional.forEach((question, index) => add(stack, questionCard(question, index + first.length)));
-  return { core, extra: expandable('课后巩固（' + optional.length + ' 题）', 'optional-questions', stack) };
+  return { core, extra: expandable(optionalLabel + '（' + optional.length + ' 题）', 'optional-questions', stack) };
 }
 function renderAudio(scripts) {
   const section = make('section', 'audio-panel');
@@ -508,42 +572,47 @@ function openStation(index, focus = false) {
   byId('station-title').textContent = title;
   byId('station-source').textContent = pages;
   byId('station-goal').textContent = goal;
-  byId('station-time').textContent = minutes + ' 分钟';
+  byId('station-time').textContent = (grammar ? grammarMinutes : minutes) + ' 分钟';
   const body = byId('station-body');
   body.replaceChildren();
-  if (vocabulary) add(body, renderVocabulary());
-  if (breakdown) add(body, renderBreakdown());
-  if (grammar) add(body, renderGrammar());
-  if (scripts) add(body, renderAudio(scripts));
-  if (timeline) add(body, renderTimeline(timeline));
-  const { core, extra } = renderQuestions(questions, classwork);
-  if (reading) {
-    const layout = make('div', 'reading-workspace');
-    const taskPanel = make('section', 'reading-tasks');
-    add(taskPanel, make('h3', '', '原文阅读任务'), core);
-    if (extra) add(taskPanel, extra);
-    add(layout, renderReading(), taskPanel);
-    add(body, layout);
+  if (grammar) {
+    add(body, renderGrammar(cityLesson[index]));
   } else {
-    add(body, core);
-    if (guide) add(body, renderGuide(guide));
-    if (extra) add(body, extra);
+    if (vocabulary) add(body, renderVocabulary());
+    if (breakdown) add(body, renderBreakdown());
+    if (scripts) add(body, renderAudio(scripts));
+    if (timeline) add(body, renderTimeline(timeline));
+    const { core, extra } = renderQuestions(questions, classwork);
+    if (reading) {
+      const layout = make('div', 'reading-workspace');
+      const taskPanel = make('section', 'reading-tasks');
+      add(taskPanel, make('h3', '', '原文阅读任务'), core);
+      if (extra) add(taskPanel, extra);
+      add(layout, renderReading(), taskPanel);
+      add(body, layout);
+    } else {
+      add(body, core);
+      if (guide) add(body, renderGuide(guide));
+      if (extra) add(body, extra);
+    }
   }
   for (const node of byId('route').children) {
     if (Number(node.dataset.index) === index) node.setAttribute('aria-current', 'step');
     else node.removeAttribute('aria-current');
   }
-  byId('previous').hidden = index === 0;
-  byId('next').hidden = false;
+  byId('previous').textContent = '上一站';
+  byId('previous').hidden = index === 0 || grammar;
+  byId('next').hidden = grammar;
   byId('next').textContent = index === cityLesson.length - 1 ? '查看课堂总结' : '下一站';
   syncProgress();
+  showClock();
   if (focus) byId('station-title').focus();
 }
 
 function showSummary() {
   activeQuestions = [];
   const { solved } = getProgress();
-  const done = Object.keys(solved).length;
+  const done = unitQuestionIds.filter((id) => solved[id]).length;
   byId('station-source').textContent = '课后检查';
   byId('station-title').textContent = '城市探险总结';
   const completedInClass = classworkIds.filter((id) => solved[id]).length;
@@ -571,50 +640,45 @@ for (const [index, station] of cityLesson.entries()) {
   add(link, icon, make('span', 'stop-name', station.title), make('span', 'route-count'));
   add(byId('route'), link);
 }
-const resetNav = () => {
-  byId('next').hidden = false;
-  byId('previous').textContent = '上一站';
-};
 byId('previous').addEventListener('click', () => {
   const summary = byId('next').hidden;
-  resetNav();
   openStation(summary ? cityLesson.length - 1 : Math.max(0, position - 1), true);
 });
 byId('next').addEventListener('click', () => {
   if (position + 1 < cityLesson.length) openStation(position + 1, true);
   else showSummary();
 });
-byId('route').addEventListener('click', resetNav);
 window.addEventListener(rewards.event, syncProgress);
 window.addEventListener('pageshow', syncProgress);
 
+function clockContext() {
+  const inGrammar = cityLesson[position].grammar;
+  const duration = (inGrammar ? grammarMinutes : totalMinutes) * 60_000;
+  const key = inGrammar ? 'grammarClock' : 'clock';
+  return { timer: local[key] ??= { remaining: duration, endsAt: 0 }, duration };
+}
 function showClock() {
-  const { remaining, endsAt } = local.clock;
+  const { timer, duration } = clockContext();
+  const { remaining, endsAt } = timer;
   const seconds = Math.max(0, Math.ceil((endsAt ? endsAt - Date.now() : remaining) / 1000));
   byId('clock').textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0');
-  if (seconds === 0 && !timerMessage) {
-    timerMessage = true;
-    byId('clock-toggle').textContent = '重新计时';
-  }
+  byId('clock-toggle').textContent = seconds === 0 ? '重新计时'
+    : endsAt ? '暂停计时'
+    : remaining < duration ? '继续计时'
+    : '开始 ' + duration / 60_000 + ' 分钟';
 }
 byId('clock-toggle').addEventListener('click', () => {
-  const timer = local.clock;
+  const { timer, duration } = clockContext();
   if (timer.endsAt > Date.now()) {
     timer.remaining = timer.endsAt - Date.now();
     timer.endsAt = 0;
-    byId('clock-toggle').textContent = '继续计时';
   } else {
-    if (timer.endsAt || timer.remaining <= 0) timer.remaining = totalMinutes * 60_000;
+    if (timer.endsAt || timer.remaining <= 0) timer.remaining = duration;
     timer.endsAt = Date.now() + timer.remaining;
-    timerMessage = false;
-    byId('clock-toggle').textContent = '暂停计时';
   }
   saveLocal();
   showClock();
 });
-if (local.clock.endsAt > Date.now()) byId('clock-toggle').textContent = '暂停计时';
-else if (!local.clock.endsAt && local.clock.remaining < totalMinutes * 60_000) byId('clock-toggle').textContent = '继续计时';
 setInterval(showClock, 300);
-showClock();
 const initial = cityLesson.findIndex((station) => '#' + station.id === location.hash);
 openStation(Math.max(0, initial));
