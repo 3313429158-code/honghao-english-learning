@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#234137">
   <title>灵兽园 · 宏仁学习工作台</title>
-  <link rel="stylesheet" href="garden.css?v=portraits2">
-  <script src="../learning-rewards.js?v=creature-art1" defer></script>
+  <link rel="stylesheet" href="garden.css?v=badges1">
+  <script src="../learning-rewards.js?v=badges1" defer></script>
   <script src="creature-art.js?v=portraits2" defer></script>
-  <script src="garden.js?v=portraits2" defer></script>
+  <script src="garden.js?v=badges1" defer></script>
 </head>
 <body>
   <header class="garden-bar">
@@ -58,11 +58,16 @@
       </section>
     </div>
     <nav class="garden-jump" aria-label="灵兽园入口">
-      <a href="#companions">灵兽图鉴</a><a href="#bag">食物背包</a><a href="#shop">食物商店</a><a href="#decorations">布置小窝</a><a href="#album">成长图鉴</a>
+      <a href="#companions">灵兽图鉴</a><a href="#badges">灵兽徽章</a><a href="#bag">食物背包</a><a href="#shop">食物商店</a><a href="#decorations">布置小窝</a><a href="#album">成长图鉴</a>
     </nav>
     <section class="card companion-house" id="companions" aria-labelledby="companion-title">
       <div class="card-title"><h2 id="companion-title">灵兽图鉴</h2><span id="companion-count"></span></div>
       <div id="companion-list" class="companion-list"></div>
+    </section>
+    <section class="card badge-house" id="badges" aria-labelledby="badge-title">
+      <div class="card-title"><h2 id="badge-title">灵兽徽章</h2><span id="badge-count"></span></div>
+      <progress id="badge-progress" class="badge-progress" value="0" max="18" aria-label="灵兽徽章收集进度"></progress>
+      <div id="badge-list" class="badge-list"></div>
     </section>
     <div class="garden-grid">
       <section class="card bag" id="bag" aria-labelledby="bag-title">

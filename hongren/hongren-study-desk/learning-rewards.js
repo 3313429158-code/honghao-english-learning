@@ -46,6 +46,11 @@ window.HongrenRewards = (() => {
     { name: '幼年', min: 30, description: '背上长出了叶翼，尾巴也变长了。' },
     { name: '成年', min: 70, description: '戴上金叶冠，成为森林守护兽。' }
   ];
+  const petBadges = [
+    { id: 'hatch', name: '破壳之星', stage: 1 },
+    { id: 'favorite', name: '默契之心' },
+    { id: 'adult', name: '成年守护', stage: 3 }
+  ];
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
@@ -298,6 +303,13 @@ window.HongrenRewards = (() => {
   function petProgress(state, id = activePet(state)) {
     return id === 'sprout' ? { name: state.petName, growth: state.growth } : state.companions?.[id];
   }
+  function earnedPetBadges(state, id) {
+    const progress = petProgress(state, id);
+    if (!progress) return [];
+    return petBadges.filter((badge) => badge.stage === undefined
+      ? state.favoriteFed?.[id] === true
+      : progress.growth >= stages[badge.stage].min);
+  }
   function selectPet(id) {
     const pet = pets.find((entry) => entry.id === id);
     if (!pet) throw new Error('这只灵兽不在图鉴里。');
@@ -320,17 +332,23 @@ window.HongrenRewards = (() => {
       if (!progress) throw new Error('先领养这只灵兽，再给它喂食。');
       if (!state.bag[food.id]) throw new Error('背包里没有这份食物。');
       const before = stageIndex(progress.growth);
+      const badgesBefore = earnedPetBadges(state, id);
       const favorite = pets.find((pet) => pet.id === id)?.favorite === food.id;
       const growth = food.growth + (favorite ? 2 : 0);
       state.bag[food.id]--;
       const nextGrowth = progress.growth + growth;
       if (id === 'sprout') state.growth = nextGrowth;
       else progress.growth = nextGrowth;
+      if (favorite) {
+        const favoriteFed = state.favoriteFed ??= {};
+        favoriteFed[id] = true;
+      }
       const after = stageIndex(nextGrowth);
       const evolved = after > before;
       const change = evolved ? (before === 0 ? '灵兽破壳啦！ ' : '灵兽长大啦！ ') : '';
+      const newBadges = earnedPetBadges(state, id).filter((badge) => !badgesBefore.includes(badge));
       return { message: change + '喂了' + progress.name + '一份' + food.name + '，成长值 +' + growth
-        + (favorite ? '（最爱食物）' : ''), evolved, growth, favorite, targetId: id };
+        + (favorite ? '（最爱食物）' : ''), evolved, growth, favorite, newBadges, targetId: id };
     });
   }
   function buyDecoration(item) {
@@ -369,7 +387,7 @@ window.HongrenRewards = (() => {
     });
   }
   return {
-    event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, activePet, petProgress, selectPet, decorations, dailyPoints,
+    event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
     diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
