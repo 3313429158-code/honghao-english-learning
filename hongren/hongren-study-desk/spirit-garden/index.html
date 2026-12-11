@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#234137">
   <title>灵兽园 · 宏仁学习工作台</title>
-  <link rel="stylesheet" href="garden.css?v=badges1">
+  <link rel="stylesheet" href="garden.css?v=badge-crests2">
   <script src="../learning-rewards.js?v=badges1" defer></script>
   <script src="creature-art.js?v=portraits2" defer></script>
-  <script src="garden.js?v=badges1" defer></script>
+  <script src="garden.js?v=badge-crests2" defer></script>
 </head>
 <body>
   <header class="garden-bar">
@@ -65,7 +65,7 @@
       <div id="companion-list" class="companion-list"></div>
     </section>
     <section class="card badge-house" id="badges" aria-labelledby="badge-title">
-      <div class="card-title"><h2 id="badge-title">灵兽徽章</h2><span id="badge-count"></span></div>
+      <div class="card-title"><h2 id="badge-title" tabindex="-1">灵兽徽章</h2><span id="badge-count"></span></div>
       <progress id="badge-progress" class="badge-progress" value="0" max="18" aria-label="灵兽徽章收集进度"></progress>
       <div id="badge-list" class="badge-list"></div>
     </section>
@@ -90,6 +90,15 @@
       </section>
     </div>
     <p id="notice" class="notice" role="status"></p>
+    <p id="badge-announcement" class="garden-sr-only" role="status" aria-atomic="true"></p>
+    <aside id="badge-reveal" class="badge-reveal" aria-labelledby="badge-reveal-title" hidden>
+      <div class="badge-reveal-head">
+        <h2 id="badge-reveal-title">新徽章到手！</h2>
+        <button id="badge-close" type="button" aria-label="关闭新徽章提示">×</button>
+      </div>
+      <ul id="badge-reveal-list" class="badge-reveal-list"></ul>
+      <a id="badge-jump" href="#badges">查看徽章墙 <span aria-hidden="true">→</span></a>
+    </aside>
     <footer>打卡、余额和养成进度保存在当前浏览器。</footer>
   </main>
   <dialog id="pet-preview" aria-labelledby="preview-title">
