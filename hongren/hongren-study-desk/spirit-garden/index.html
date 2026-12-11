@@ -5,9 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#234137">
   <title>灵兽园 · 宏仁学习工作台</title>
-  <link rel="stylesheet" href="garden.css?v=city1">
-  <script src="../learning-rewards.js?v=city1" defer></script>
-  <script src="garden.js?v=city1" defer></script>
+  <link rel="stylesheet" href="garden.css?v=creature-art1">
+  <script src="../learning-rewards.js?v=creature-art1" defer></script>
+  <script src="creature-art.js?v=1" defer></script>
+  <script src="garden.js?v=creature-art1" defer></script>
 </head>
 <body>
   <header class="garden-bar">
@@ -31,10 +32,10 @@
           </div>
           <div class="pet-reaction" id="pet-reaction" role="status" hidden></div>
           <button class="pet" id="pet" type="button" data-action="pet" aria-label="摸摸芽芽">
-            <img id="pet-image" src="art/egg.webp" width="440" height="440" alt="">
-            <span class="companion-avatar" id="companion-avatar" aria-hidden="true" hidden></span>
+            <img id="pet-image" src="art/egg.webp" width="320" height="296" alt="">
             <span class="pet-spark" aria-hidden="true">✦</span>
           </button>
+          <div class="treat-burst" id="treat-burst" aria-hidden="true"></div>
           <span class="floating-food" id="floating-food" aria-hidden="true"></span>
           <div class="growth-points" id="growth-points" aria-hidden="true"></div>
         </div>
@@ -86,6 +87,15 @@
     <p id="notice" class="notice" role="status"></p>
     <footer>打卡、余额和养成进度保存在当前浏览器。</footer>
   </main>
+  <dialog id="pet-preview" aria-labelledby="preview-title">
+    <form method="dialog">
+      <div class="preview-header">
+        <div><h2 id="preview-title"></h2><p id="preview-favorite"></p></div>
+        <button type="submit" class="button secondary" autofocus>关闭</button>
+      </div>
+      <ol id="preview-stages" class="album"></ol>
+    </form>
+  </dialog>
   <dialog id="name-dialog" aria-labelledby="name-title">
     <form id="name-form">
       <h2 id="name-title">给灵兽取个名字</h2>

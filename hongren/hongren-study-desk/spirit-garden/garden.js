@@ -4,7 +4,6 @@ const rewards = window.HongrenRewards;
 const get = (id) => document.getElementById(id);
 const currency = { points: '积分', diamonds: '钻石' };
 const weekdays = new Intl.DateTimeFormat('zh-CN', { timeZone: 'UTC', weekday: 'short' });
-const art = ['egg', 'hatchling', 'juvenile', 'guardian'];
 const taskLinks = {
   paper: '../unit5-paper/?paper=A&resume=1',
   words: '../unit5-paper/?view=repair',
@@ -21,17 +20,30 @@ const costText = (item) => item.cost + ' ' + currency[item.currency];
 
 let holdFrame = false;
 function drawFrame(stage, pet) {
-  get('habitat').dataset.stage = stage;
-  const image = get('pet-image');
-  const avatar = get('companion-avatar');
-  image.hidden = pet.id !== 'sprout';
-  avatar.hidden = pet.id === 'sprout';
-  avatar.style.setProperty('--pet-tint', pet.accent);
-  avatar.textContent = stage === 0 ? '🥚' : pet.icon;
-  if (pet.id === 'sprout') {
-    const url = 'art/' + art[stage] + '.webp';
-    if (image.getAttribute('src') !== url) image.src = url;
+  const habitat = get('habitat');
+  habitat.dataset.stage = stage;
+  if (habitat.dataset.pet !== pet.id) {
+    resetReaction();
+    habitat.dataset.pet = pet.id;
+    habitat.style.setProperty('--pet-tint', pet.accent);
+    habitat.style.setProperty('--pet-glow', creatureArt.designs[pet.id].trim);
   }
+  const image = get('pet-image');
+  const url = creatureArt.image(pet.id, stage);
+  if (image.getAttribute('src') !== url) image.src = url;
+}
+function portrait(pet, stage) {
+  return '<img src="' + creatureArt.image(pet.id, stage) + '" width="320" height="296" loading="lazy" alt="">';
+}
+function stageCards(pet, stage) {
+  return rewards.stages.map((step, index) => {
+    const current = index === stage;
+    const locked = index > (stage ?? 0);
+    return '<li class="' + (current ? 'current' : '') + (locked ? ' locked' : '') + '"><div class="album-picture">'
+      + portrait(pet, index) + '</div><div><h3>' + step.name + (current ? ' <span>当前</span>' : '') + '</h3>'
+      + '<p>' + creatureArt.designs[pet.id].stories[index] + '</p>'
+      + (locked ? '<p class="unlock-label">' + step.min + ' 成长值解锁</p>' : '') + '</div></li>';
+  }).join('');
 }
 function drawCreature(state, stage, stock, pet, progress) {
   const next = rewards.stages[stage + 1];
@@ -86,6 +98,7 @@ function drawInventory(state, stock, pet) {
   get('inventory').innerHTML = stock.map((food) =>
     '<div class="food-row"><span><span class="food-row-icon" aria-hidden="true">' + food.icon
     + '</span><strong>' + food.name + '</strong> ×' + state.bag[food.id]
+    + (food.id === pet.favorite ? ' <small class="favorite-label">最爱</small>' : '')
     + '</span><button class="button secondary" type="button" data-action="feed" data-food="'
     + food.id + '">喂' + food.name + '</button></div>'
   ).join('') || '<p class="empty">背包空空的。给灵兽挑一份食物吧。</p>';
@@ -113,16 +126,7 @@ function drawCollection(state, stage, pet) {
       + (owned ? placed ? '收起' : '摆上' : costText(item)) + '</button></article>';
   }).join('');
   get('album-count').textContent = '已解锁 ' + (stage + 1) + ' / ' + rewards.stages.length;
-  get('stages').innerHTML = rewards.stages.map((step, index) => {
-    const unlocked = index <= stage;
-    return '<li class="' + (index === stage ? 'current' : '') + (unlocked ? '' : ' locked') + '"><div class="album-picture">'
-      + (pet.id === 'sprout' ? '<img alt="" src="art/' + art[index] + '.webp" width="440" height="440" loading="lazy">'
-        : '<span class="album-avatar" aria-hidden="true">' + (index === 0 ? '🥚' : pet.icon) + '</span>')
-      + '</div><div>'
-      + '<h3>' + step.name + (index === stage ? ' <span>当前</span>' : '') + '</h3>'
-      + '<p>' + (unlocked ? pet.id === 'sprout' ? step.description : ['还在蛋里摇一摇。', '刚刚破壳，想认识你。', '更有活力了。', '它已经成年啦！'][index]
-        : '成长值达到 ' + step.min + ' 解锁') + '</p></div></li>';
-  }).join('');
+  get('stages').innerHTML = stageCards(pet, stage);
 }
 
 function drawCompanions(state, current) {
@@ -134,8 +138,10 @@ function drawCompanions(state, current) {
     const favorite = rewards.foods.find((food) => food.id === pet.favorite);
     const label = isCurrent ? '陪伴中' : owned ? '切换陪伴' : pet.cost ? pet.cost + ' 积分领养' : '免费领养';
     return '<article class="companion-tile' + (isCurrent ? ' chosen' : '') + '" style="--pet-tint:' + pet.accent + '">'
-      + '<span class="companion-icon" aria-hidden="true">' + pet.icon + '</span><h3>' + pet.species + '</h3>'
-      + '<p>' + (favorite ? '最爱 ' + favorite.name : '森林守护兽') + '</p>'
+      + '<h3>' + pet.species + '</h3>'
+      + '<button type="button" class="portrait-button" data-action="preview" data-item="' + pet.id + '" aria-label="查看' + pet.species + '的成长">'
+      + portrait(pet, 3) + '<span>看成长</span></button>'
+      + '<p>最爱 ' + favorite.name + '</p>'
       + '<button type="button" class="button secondary" data-action="companion" data-item="' + pet.id + '"'
       + (isCurrent || (!owned && state.points < pet.cost) ? ' disabled' : '') + '>' + label + '</button></article>';
   }).join('');
@@ -167,23 +173,48 @@ function announce(message) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { notice.textContent = ''; }, 5000);
 }
-function showReaction(kind, message, food) {
+const reactionClasses = ['fed', 'evolved', 'hatching', 'patted', 'favorite'];
+function resetReaction() {
+  clearTimeout(animationTimer);
+  get('habitat').classList.remove(...reactionClasses);
+  get('pet-reaction').hidden = true;
+}
+function showReaction(kind, message, food, favorite = false) {
   const habitat = get('habitat');
   const bubble = get('pet-reaction');
+  resetReaction();
   bubble.textContent = message;
   bubble.hidden = false;
   if (food) {
     get('floating-food').textContent = food.icon;
-    get('growth-points').textContent = '+' + food.growth + ' 成长值';
+    get('growth-points').textContent = '+' + food.growth + ' 成长值' + (favorite ? '（含最爱 +2）' : '');
   }
-  clearTimeout(animationTimer);
-  habitat.classList.remove('fed', 'evolved', 'hatching', 'patted');
+  if (favorite) {
+    const { flair } = creatureArt.designs[habitat.dataset.pet];
+    const burst = get('treat-burst');
+    burst.replaceChildren(...Array.from({ length: 9 }, (_, index) => {
+      const spark = document.createElement('span');
+      const angle = (Math.PI * 2 * index) / 9;
+      spark.style.setProperty('--x', Math.round(105 * Math.cos(angle)) + 'px');
+      spark.style.setProperty('--y', Math.round(86 * Math.sin(angle) - 18) + 'px');
+      spark.style.setProperty('--lag', (index % 4) * 55 + 'ms');
+      spark.textContent = index % 3 === 0 ? '♥' : flair;
+      return spark;
+    }));
+  }
   void habitat.offsetWidth;
   habitat.classList.add(kind);
-  animationTimer = setTimeout(() => {
-    habitat.classList.remove('fed', 'evolved', 'hatching', 'patted');
-    bubble.hidden = true;
-  }, 2550);
+  if (favorite) habitat.classList.add('favorite');
+  animationTimer = setTimeout(resetReaction, favorite ? 2900 : 2550);
+}
+function previewCreature(pet) {
+  const growth = rewards.petProgress(rewards.get(), pet.id);
+  const stage = growth ? rewards.stageIndex(growth.growth) : null;
+  get('preview-title').textContent = pet.species + '的成长';
+  get('preview-favorite').textContent = '最爱 ' + rewards.foods.find((food) => food.id === pet.favorite).name;
+  get('preview-stages').innerHTML = stageCards(pet, stage);
+  get('pet-preview').style.setProperty('--pet-tint', pet.accent);
+  get('pet-preview').showModal();
 }
 function revealCreature() {
   const habitat = get('habitat');
@@ -203,6 +234,10 @@ document.addEventListener('click', async (event) => {
     const phrases = stage === 0 || get('pet').dataset.pet === 'sprout' ? reactions[stage]
       : ['它凑过来跟你打招呼！', '它开心地跳了一下。'];
     showReaction('patted', phrases[reactionCount++ % phrases.length]);
+    return;
+  }
+  if (action === 'preview') {
+    previewCreature(rewards.pets.find((pet) => pet.id === itemId));
     return;
   }
   if (action === 'rename') {
@@ -239,6 +274,8 @@ document.addEventListener('click', async (event) => {
       const result = await rewards.feed(food, get('pet').dataset.pet);
       const displayedFood = { ...food, growth: result.growth };
       if (get('pet').dataset.pet !== result.targetId) {
+        holdFrame = false;
+        render();
         announce(result.message);
         return;
       }
@@ -255,7 +292,11 @@ document.addEventListener('click', async (event) => {
         }
       }
       holdFrame = false;
-      showReaction(result.evolved ? 'evolved' : 'fed', result.evolved ? '长大啦！' : '好吃！', displayedFood);
+      const flavor = creatureArt.designs[result.targetId].flavor;
+      const name = get('pet-name').textContent;
+      const message = result.favorite ? (result.evolved ? '长大啦！' : '') + name + flavor
+        : result.evolved ? '长大啦！' : '好吃！';
+      showReaction(result.evolved ? 'evolved' : 'fed', message, displayedFood, result.favorite);
       announce(result.message);
     } else if (action === 'buy-decoration') {
       announce(await rewards.buyDecoration(decoration));
