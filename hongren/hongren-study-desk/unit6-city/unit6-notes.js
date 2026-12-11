@@ -59,3 +59,53 @@ const beijingReading = {
     ] }
   ]
 };
+
+const unit6NegativeWords = [
+  {
+    word: 'nothing', meaning: '没有东西，也可以表示没有发生任何事',
+    example: 'There is nothing in the fridge.', translation: '冰箱里什么也没有。',
+    uses: [
+      '说一个地方空无一物，可以用 There is nothing + 地点。说过去用 There was nothing + 地点。',
+      '说什么事都没发生，可以把 Nothing 放在主语位置，如 Nothing happened. 说自己什么都没买，可以把 nothing 放在动作后面，如 I bought nothing.'
+    ]
+  },
+  {
+    word: 'nobody', meaning: '没有人，连写成一个词',
+    example: 'Nobody is in the museum.', translation: '博物馆里没有人。',
+    uses: [
+      '说某个地方没有人，用 Nobody is / was + 地点。is 说现在，was 说过去。',
+      '说没有人做某事，可以用 Nobody + 动词。如 Nobody knows the answer. 没有人知道答案。'
+    ]
+  },
+  {
+    word: 'no one', meaning: '没有人，和 nobody 同义，分开写',
+    example: 'No one was in the park yesterday.', translation: '昨天公园里没有人。',
+    uses: [
+      '同一个意思可以换成 Nobody was in the park yesterday. 换词以后，was 保留。',
+      '两者都可以跟 can，如 No one can answer the question. 没有人能回答这个问题。'
+    ]
+  }
+];
+
+const unit6NegativeVerbs = [
+  {
+    label: 'be 动词',
+    rule: '这三个词作主语时按单数处理。现在用 is，过去用 was。There be 结构里的 nothing 也搭配 is 或 was。',
+    examples: ['Nobody is here now.', 'Nobody was here yesterday.', 'There was nothing on the desk.']
+  },
+  {
+    label: '一般现在时的普通动词',
+    rule: '这三个词作主语时，普通动词用第三人称单数。常见变化有 know → knows、work → works、have → has。',
+    examples: ['Nobody knows the answer.', 'Nothing works.']
+  },
+  {
+    label: '过去时的普通动词',
+    rule: '先看时间，再用动词的过去式。规则动词如 happen → happened，不规则动词如 come → came。',
+    examples: ['Nothing happened yesterday.', 'No one came to the park yesterday.']
+  },
+  {
+    label: 'can / could / should + 动词原形',
+    rule: '有 can、could、should 时，紧跟在它后面的动词用原形。先找 can，再找它后面的动词。',
+    examples: ['No one can answer the question.', 'Nobody can be bored in Beijing!']
+  }
+];
