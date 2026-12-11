@@ -19,6 +19,7 @@ const reactions = [
 const costText = (item) => item.cost + ' ' + currency[item.currency];
 
 let holdFrame = false;
+const nextPortrait = document.createElement('img');
 function drawFrame(stage, pet) {
   const habitat = get('habitat');
   habitat.dataset.stage = stage;
@@ -30,10 +31,13 @@ function drawFrame(stage, pet) {
   }
   const image = get('pet-image');
   const url = creatureArt.image(pet.id, stage);
-  if (image.getAttribute('src') !== url) image.src = url;
+  if (image.getAttribute('src') !== url) {
+    image.src = url;
+    if (rewards.stages[stage + 1]) nextPortrait.src = creatureArt.image(pet.id, stage + 1);
+  }
 }
 function portrait(pet, stage) {
-  return '<img src="' + creatureArt.image(pet.id, stage) + '" width="320" height="296" loading="lazy" alt="">';
+  return '<img src="' + creatureArt.image(pet.id, stage) + '" width="480" height="444" loading="lazy" decoding="async" alt="">';
 }
 function stageCards(pet, stage) {
   return rewards.stages.map((step, index) => {
@@ -231,8 +235,8 @@ document.addEventListener('click', async (event) => {
   const { action, food: foodId, item: itemId } = button.dataset;
   if (action === 'pet') {
     const stage = Number(get('habitat').dataset.stage);
-    const phrases = stage === 0 || get('pet').dataset.pet === 'sprout' ? reactions[stage]
-      : ['它凑过来跟你打招呼！', '它开心地跳了一下。'];
+    const pet = get('pet').dataset.pet;
+    const phrases = stage === 0 || pet === 'sprout' ? reactions[stage] : [creatureArt.designs[pet].pat];
     showReaction('patted', phrases[reactionCount++ % phrases.length]);
     return;
   }
