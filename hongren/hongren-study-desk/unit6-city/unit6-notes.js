@@ -62,22 +62,22 @@ const beijingReading = {
 
 const unit6GrammarLesson = [
   {
-    title: '先摸底', minutes: 5,
-    purpose: '先让宏仁自己选词、说整句，听听他卡在哪里。',
+    title: '先试一试', minutes: 5,
+    purpose: '先自己选词，说出完整的英语句子，再展开核对答案。',
     blocks: [
       {
-        title: '先问两句',
+        title: '用英语说两句',
         prompts: [
-          ['盒子里什么都没有。你会用哪个词？试着说整句。', 'There is nothing in the box. 可以从 nothing 和 in the box 拼起，再补 There is。'],
+          ['盒子里什么都没有。你会用哪个词？试着说整句。', 'There is nothing in the box. 先找出 nothing 和 in the box，再用 There is 把它们连起来。'],
           ['换成教室里没有人。还能用同一个词吗？', 'Nobody is in the classroom. 或 No one is in the classroom.']
         ]
       },
       {
-        title: '听到这些答案怎么接',
+        title: '卡住时可以这样想',
         cues: [
-          '只说 nothing，就问：“‘盒子里有……’之前用什么开头？”等他想起 There is。',
-          '说 Nothing is in the classroom.，就问：“题目说没人，还是桌椅也都没有？”',
-          '说 Nobody are in the classroom.，先确认出发点对，圈出 are，留到动词部分请他自己改。'
+          '如果你只想到了 nothing，试着用 There is 开头，再加上地点 in the box。',
+          '如果你用了 nothing，先想一想，题目说的是教室里没人，还是连桌椅都没有？',
+          '如果你说的是 Nobody are in the classroom.，先圈出 are。学到动词那一步时，再回来检查。'
         ]
       }
     ]
@@ -106,13 +106,13 @@ const unit6GrammarLesson = [
           ['公园里没有人，试试用两个词作开头。', 'No one is in the park.'],
           ['昨天什么事也没发生。', 'Nothing happened yesterday. 这里的 nothing 表示没有发生任何事。']
         ],
-        cues: ['过关时连着问“书桌上什么也没有”和“教室里没有人”。让他自己选词，再各说一句。']
+        cues: ['再试两句：“书桌上什么也没有”和“教室里没有人”。各选一个词，再说出整句。']
       }
     ]
   },
   {
     title: '把动词配对', minutes: 15,
-    purpose: '每次只换一个条件。请宏仁指出决定动词形式的词，再给答案。',
+    purpose: '每次只换一个条件。先说说你看到了哪个线索，再选动词。',
     blocks: [
       {
         title: '15–20 分钟 · 只换时间',
@@ -124,7 +124,7 @@ const unit6GrammarLesson = [
           ['Nobody 换成 No one，昨天的句子还用哪个动词？', 'No one was in the library yesterday. 主语仍按单数处理。'],
           ['There ___ nothing in the box now. 再把 now 换成 yesterday。', 'now 填 is，yesterday 填 was。']
         ],
-        cues: ['听到 were 就把句子缩成 No one was there.，让他圈主语和动词，再加回地点和时间。']
+        cues: ['如果你用了 were，先读短句 No one was there.，圈出主语和动词，再把地点和时间加回来。']
       },
       {
         title: '20–25 分钟 · 普通动词用三单',
@@ -134,7 +134,7 @@ const unit6GrammarLesson = [
           ['Nobody knows the answer.', '换成 Nobody，动词仍是 knows。']
         ],
         prompts: [
-          ['Nobody ___ (live) here.', 'lives。先指出 Nobody 这个单数主语，再给 live 加 -s。'],
+          ['Nobody ___ (live) here.', 'lives。Nobody 作主语时按单数处理，所以 live 要加 -s。'],
           ['Nothing ___ (work) in this room.', 'works。Nothing 作主语也按单数处理。']
         ]
       },
@@ -145,15 +145,15 @@ const unit6GrammarLesson = [
           ['Nobody can open this door.', '没有人能打开这扇门。can 后用 open。']
         ],
         prompts: [
-          ['No one ___ (see) the sign from here. 再在空格前加 can。', '先填 sees，加 can 后用 see。请宏仁说出到底是哪一个词改变了答案。']
+          ['No one ___ (see) the sign from here. 再在空格前加 can。', '先填 sees，加 can 后用 see。想想是哪个词改变了答案。']
         ],
-        cues: ['一律加 -s 时，请他先圈 can，再看紧跟的动词。还能混淆“人”和“东西”时，先回到上一步用空盒子和空教室再对比一次。']
+        cues: ['碰到 can，先把它圈出来，再检查后面的动词。如果还分不清“没人”和“没东西”，回到上一步再对比一次。']
       }
     ]
   },
   {
     title: '独立做四题', minutes: 10,
-    purpose: '自己做两道填空、两道整句改错。做完解释理由，答错时按错因挑一道同类题。',
+    purpose: '先做两道填空和两道改错。答完想想为什么这样写，遇到错题就挑一道同类题再试。',
     practice: true
   },
   {
@@ -167,7 +167,7 @@ const unit6GrammarLesson = [
           ['门锁着，没有人能打开它。', 'Nobody can open the door. 或 No one can open the door.'],
           ['把门换成窗户，重新说第二句。', 'Nobody can open the window. 或 No one can open the window.']
         ],
-        cues: ['听他能否自己选对词、用对动词、换了物品还能保留完整句。']
+        cues: ['说完检查一下：词选对了吗？动词用对了吗？换了物品以后，还是完整的一句话吗？']
       }
     ]
   }

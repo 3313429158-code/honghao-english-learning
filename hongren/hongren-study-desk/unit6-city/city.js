@@ -269,7 +269,7 @@ function renderGrammarBlock(block) {
     for (const [prompt, answer] of block.prompts) {
       const task = make('article', 'grammar-prompt');
       add(task, make('p', '', prompt),
-        expandable('查看教师参考', 'grammar-reference', make('p', '', answer)));
+        expandable('核对答案', 'grammar-reference', make('p', '', answer)));
       add(prompts, task);
     }
     add(section, prompts);
