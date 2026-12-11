@@ -17,8 +17,8 @@
 body { margin: 0; }
 [hidden] { display: none !important; }
 a { color: inherit; }
-button, textarea, input { font: inherit; }
-a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible {
+button, textarea, input, select { font: inherit; }
+a:focus-visible, button:focus-visible, textarea:focus-visible, input:focus-visible, summary:focus-visible, select:focus-visible {
   outline: 3px solid #dc7a19;
   outline-offset: 3px;
 }
@@ -324,10 +324,9 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
 }
 .word-correction-form .short-answer { width: min(100%, 15rem); }
 .study-practice .grammar-followup { margin-top: .4rem; color: #4c4562; }
-.study-practice .study-extra { justify-self: start; width: 100%; margin-top: .85rem; }
-.study-select { display: grid; gap: .3rem; margin: .62rem 0; }
-.study-select select { width: min(100%, 20rem); font: inherit; color: var(--ink); padding: .45rem; border: 1px solid #d5c6ea; border-radius: 8px; background: #fff; }
-.study-extra-question { padding-top: .35rem; }
+.study-select { display: flex; align-items: center; gap: .55rem; margin: .68rem 0 0; color: #544871; }
+.study-select span { font-weight: 750; white-space: nowrap; }
+.study-select select { width: min(100%, 19rem); min-width: 0; min-height: 44px; color: var(--ink); padding: .4rem .65rem; border: 2px solid #d5c6ea; border-radius: 10px; background: #fff; }
 .study-result { margin: .15rem 0; font-weight: 800; color: #50378d; }
 .grammar-controls { display: flex; gap: .62rem; justify-content: space-between; margin-top: .82rem; }
 .grammar-mode .grammar-controls button, .grammar-mode .study-practice .primary { min-height: 50px; border: 2px solid #d9cce9; border-bottom-width: 4px; border-radius: 14px; padding: .48rem 1.05rem; }

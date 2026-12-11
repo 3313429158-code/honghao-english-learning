@@ -1,5 +1,111 @@
 'use strict';
 
+const unit6GrammarPracticeSets = [
+  { id: 'class', title: '课堂练习', questions: [34, 19, 15, 35, 36, 37, 16, 38, 39, 17, 18, 40] },
+  { id: 'words', title: '分清人和东西', questions: [41, 42, 43, 44, 45, 28, 46, 20, 47, 29, 48] },
+  { id: 'be', title: '现在和过去 · is / was', questions: [49, 50, 51, 21, 52, 30, 53, 22, 54, 55] },
+  { id: 'singular', title: '一般现在时 · 三单', questions: [56, 57, 23, 26, 58, 31, 32, 59, 60] },
+  { id: 'can', title: 'can 后接动词原形', questions: [61, 62, 27, 63, 64, 24, 65, 33, 66] },
+  { id: 'mixed', title: '混合过关', questions: [67, 68, 69, 70, 71, 72, 73, 74, 25] }
+];
+
+const grammarBlank = (id, ask, quote, accepted, hint, note) =>
+  ({ id: 'g' + id, type: 'blank', ask, quote, accepted, hint, note });
+const grammarChoice = (id, ask, quote, choices, correct, hint, note) =>
+  ({ id: 'g' + id, ask, quote, choices, correct, hint, note });
+const grammarFix = (id, quote, wrongWord, accepted, hint, note, ask = '点出错词，只填改好的词。') =>
+  ({ id: 'g' + id, type: 'wordCorrection', ask, quote, wrongWord, accepted, hint, note });
+
+const unit6ExtraGrammarQuestions = [
+  grammarChoice(34, '钱包里什么都没有。选一个词。', 'There is ___ in my wallet.',
+    ['nobody', 'nothing'], 1, '钱包里少的是东西。', 'nothing 表示“没有任何东西”。'),
+  grammarChoice(35, '“没有人在这里。”哪个写法正确？', '___ is here.',
+    ['No one', 'Noone'], 0, '看看 no 和 one 之间要不要空格。', 'no one 分开写。'),
+  grammarChoice(36, '现在车站没有人。选一个词。', 'Nobody ___ at the station now.',
+    ['was', 'is', 'are'], 1, 'now 说的是现在，Nobody 按单数处理。', '现在用 is。'),
+  grammarBlank(37, '昨晚花园里没有人。填 be 动词。', 'No one ___ in the garden last night.',
+    ['was'], 'last night 是过去的时间。', 'No one 按单数处理，过去用 was。'),
+  grammarChoice(38, '没有人知道路。选一个词。', 'Nobody ___ the way.',
+    ['know', 'knows'], 1, '一般现在时里，Nobody 按单数处理。', 'know 加 -s，变成 knows。'),
+  grammarBlank(39, '没有人能找到钥匙。填 find 的正确形式。', 'No one can ___ the key.',
+    ['find'], '看看空格前面有没有 can。', 'can 后接原形 find。'),
+  grammarFix(40, 'No one bring lunch on Fridays.', 'bring', ['brings'],
+    'on Fridays 说的是每周的习惯。', 'No one 作主语时，bring 要加 -s。'),
+
+  grammarChoice(41, '商店关门了，店里没有人。', 'The shop is closed. There is ___ inside.',
+    ['nothing', 'nobody'], 1, '题目说店里没有哪一类？', 'nobody 表示没有人，也可以说 no one。'),
+  grammarChoice(42, '我什么也没看到。', 'I saw ___.',
+    ['no one', 'nothing'], 1, '留意“什么也没看到”。', 'nothing 表示任何东西都没看到。'),
+  grammarChoice(43, '没有人接电话。', '___ answered the phone.',
+    ['No one', 'Nothing'], 0, '想想谁能接电话。', 'No one 表示“没有人”。'),
+  grammarBlank(44, '盒子开着，里面什么都没有。', 'The box is open. There is ___ inside.',
+    ['nothing'], '空格要说没有任何东西。', '填 nothing，指空盒子里没东西。'),
+  grammarBlank(45, '操场上一个人也没有。', '___ is on the playground.',
+    ['nobody', 'no one'], '两个表示“没有人”的说法都可以。', 'Nobody 和 No one 都对。'),
+  grammarBlank(46, '“没有人赢。”把 no 和 one 写成正确的形式。', '___ won.',
+    ['no one'], 'no 和 one 中间要留一个空格。', 'No one won. “没有人赢。”'),
+  grammarFix(47, 'I found nobody in my pencil case.', 'nobody', ['nothing'],
+    '铅笔盒里找的是东西。', 'nothing 指任何东西都没找到。', '我在铅笔盒里什么都没找到。点出错词，再改好。'),
+  grammarBlank(48, '我问了一个问题，但没有人回答。', 'I asked a question, but ___ answered.',
+    ['nobody', 'no one'], '能回答问题的是人。', 'nobody 和 no one 都能填。'),
+
+  grammarChoice(49, '现在走廊没有人。', 'No one ___ in the hall now.',
+    ['are', 'is', 'was'], 1, '看 now，再看主语 No one。', 'now 表现在，No one 按单数，用 is。'),
+  grammarChoice(50, '昨天早上走廊没有人。', 'No one ___ in the hall yesterday morning.',
+    ['was', 'are', 'is'], 0, '只换了时间。昨天用过去式。', 'yesterday morning 搭配 was。'),
+  grammarBlank(51, '现在篮子里什么都没有。填 be 动词。', 'There ___ nothing in the basket now.',
+    ['is'], '现在的单数 be 动词是什么？', 'now 表现在，nothing 搭配 is。'),
+  grammarBlank(52, '一小时前门口没有人。填 be 动词。', 'Nobody ___ at the door an hour ago.',
+    ['was'], 'ago 表示“……以前”。', 'an hour ago 表过去，Nobody 搭配 was。'),
+  grammarBlank(53, '现在售票处没有人。填 be 动词。', 'There ___ nobody at the ticket office now.',
+    ['is'], '看 There 后面说的是谁，再看 now。', 'nobody 按单数处理，现在用 is。'),
+  grammarFix(54, 'No one were at the gate last night.', 'were', ['was'],
+    'last night 表过去，No one 按单数处理。', 'were → was。'),
+  grammarFix(55, 'There was nothing in my bag now.', 'was', ['is'],
+    'now 表现在，题意说包现在是空的。', 'was → is。', '包里现在什么都没有。点出错词，再改好。'),
+
+  grammarChoice(56, '没有人想买票。', 'Nobody ___ to buy a ticket.',
+    ['want', 'wants'], 1, 'Nobody 作主语，按单数处理。', '一般现在时，want → wants。'),
+  grammarBlank(57, '没人记得那个地址。填 remember 的正确形式。', 'No one ___ the address.',
+    ['remembers'], '句子在说现在的情况，No one 按单数处理。', 'remember 加 -s。'),
+  grammarBlank(58, '周一没人去那儿。填 go 的正确形式。', 'Nobody ___ there on Mondays.',
+    ['goes'], 'on Mondays 说的是每周的习惯。', 'go 的三单形式是 goes。'),
+  grammarFix(59, 'No one study here on Sundays.', 'study', ['studies'],
+    'study 末尾是辅音字母 d 加 y。', 'study → studies。把 y 改成 i，再加 -es。'),
+  grammarBlank(60, '没有人有这张地图。填 have 的正确形式。', 'Nobody ___ this map.',
+    ['has'], 'have 的三单形式有特殊拼法。', 'have → has。'),
+
+  grammarChoice(61, '没有人能帮我。', 'Nobody can ___ me.',
+    ['helps', 'help'], 1, '先看 can 后面。', 'can 后接动词原形 help。'),
+  grammarBlank(62, '没人能读懂这张地图。填 read 的正确形式。', 'No one can ___ this map.',
+    ['read'], 'can 后用动词原形。', '填 read。'),
+  grammarChoice(63, '没人能把钥匙带走。', 'Nobody can ___ the key away.',
+    ['taking', 'takes', 'take'], 2, '哪个选项是 take 的原形？', 'can 后接 take。'),
+  grammarFix(64, 'No one can carries that box alone.', 'carries', ['carry'],
+    '先看到 can，再找它后面的动词。', 'carries → carry。can 后用原形。'),
+  grammarBlank(65, '这里谁都不能借走这幅画。填 borrow 的正确形式。', 'Nobody can ___ this painting.',
+    ['borrow'], 'can 已经在空格前。', 'can 后接原形 borrow。'),
+  grammarFix(66, 'Nobody can has two seats.', 'has', ['have'],
+    '想想 has 的动词原形。', 'has → have。can 后用原形。'),
+
+  grammarBlank(67, '我在地图上什么也没找到。', 'I found ___ on the map.',
+    ['nothing'], '这里说找不到东西。', 'nothing 表示“什么也没有”。'),
+  grammarBlank(68, '昨天桥上没有人。填 be 动词。', 'Nobody ___ on the bridge yesterday.',
+    ['was'], '同时看 Nobody 和 yesterday。', 'Nobody 搭配单数，yesterday 用过去式 was。'),
+  grammarFix(69, 'Nobody can shows me the way.', 'shows', ['show'],
+    '先找情态动词 can。', 'shows → show。'),
+  grammarBlank(70, '没人每天在这儿跑步。填 run 的正确形式。', 'No one ___ here every day.',
+    ['runs'], 'every day 表习惯。No one 作主语。', 'run 加 -s，变成 runs。'),
+  grammarFix(71, 'Noone has a ticket.', 'noone', ['no one'],
+    '注意第一个词的写法。', 'Noone → No one。', '点出拼写错误，再写出正确写法。'),
+  grammarFix(72, 'There were nothing in the bag now.', 'were', ['is'],
+    'now 表现在，nothing 按单数处理。', 'were → is。', '现在袋子里什么也没有。点出错词，再改好。'),
+  grammarBlank(73, '没有人能看到那座塔。填 see 的正确形式。', 'No one can ___ the tower.',
+    ['see'], '空格前面有没有 can？', 'can 后接原形 see。'),
+  grammarBlank(74, '那时什么事也没发生。填上合适的词。', '___ happened then.',
+    ['nothing'], 'happened 说“发生”，这句讲的是事情。', 'Nothing happened then. 那时什么事也没发生。')
+];
+
 const cityLesson = [
   {
     id: 'words', title: '认地标', icon: '🏙️', minutes: 7, pages: '词汇、词组和拼读 · p.61–65、p.79', goal: '先拆 historic building 和 a drop of water，再读一个例句，最后听写。',
@@ -63,7 +169,7 @@ const cityLesson = [
       { id: 'g22', topic: '现在用 is', type: 'wordCorrection', ask: '点出错词，只填改好的词。', quote: 'Nobody are here now.', wrongWord: 'are', accepted: ['is'], hint: 'Nobody 按单数处理。now 表示现在。', note: 'are → is。Nobody 搭配 is。' },
       { id: 'g23', topic: '普通动词的三单', type: 'blank', ask: '用一般现在时填空。', quote: 'No one ___ (want) to leave.', accepted: ['wants'], hint: 'No one 按第三人称单数处理。', note: 'No one wants to leave. want 加 -s。' },
       { id: 'g24', topic: 'can 后用原形', type: 'wordCorrection', ask: '点出错词，只填改好的词。', quote: 'Nobody can sees the sign.', wrongWord: 'sees', accepted: ['see'], hint: '先找 can，再看它后面的词。', note: 'sees → see。can 后用原形。' },
-      { id: 'g25', topic: '把词拼成整句', type: 'sentence', ask: '用 nothing 和 in my bag 说一句话，表示“包里什么也没有”。', accepted: ['there is nothing in my bag', 'nothing is in my bag'], hint: '说某个地方有什么，可以从 There is 开始。', note: 'There is nothing in my bag. 先说没有东西，再接 in my bag 说明地点。' },
+      { id: 'g25', topic: '把词块排成一句话', type: 'order', ask: '点击词块，拼出“我包里什么也没有”。', tokens: ['in my bag.', 'nothing', 'There is'], correct: [2, 1, 0], hint: '先用 There is nothing，再接上地点。', note: 'There is nothing in my bag. 最后用 in my bag 说明地点。' },
       { id: 'g26', topic: '换条件再判断', type: 'blank', ask: '没有人用这把钥匙。用一般现在时填空。', quote: 'Nobody ___ (use) this key.', accepted: ['uses'], hint: '只有一个普通动词，主语是 Nobody。', note: 'Nobody uses this key. 在一般现在时里，use 的第三人称单数是 uses。' },
       { id: 'g27', topic: '加了 can，动词怎么变？', type: 'blank', ask: '没有人能用这把钥匙。填出 use 的正确形式。', quote: 'Nobody can ___ (use) this key.', accepted: ['use'], hint: '找找空格前面的 can。', note: 'can 后用 use 原形。' },
       { id: 'g28', topic: '什么事也没发生', type: 'blank', ask: '什么事也没发生。填上合适的词。', quote: '___ happened.', accepted: ['nothing'], hint: '这里说的是“事情”。', note: 'Nothing happened. nothing 也可以表示“什么事都没有”。' },
@@ -71,7 +177,8 @@ const cityLesson = [
       { id: 'g30', topic: '换成昨天', type: 'blank', ask: '昨天书架上什么都没有。填 is 或 was。', quote: 'There ___ nothing on the shelf yesterday.', accepted: ['was'], hint: '看到 yesterday，想一想用哪个过去式。', note: 'yesterday 表示过去，nothing 搭配 was。' },
       { id: 'g31', topic: '普通动词加 -s', type: 'wordCorrection', ask: '没有人喜欢这首歌。点出错词，只填改好的词。', quote: 'Nobody like this song.', wrongWord: 'like', accepted: ['likes'], hint: '这是一般现在时，Nobody 按单数处理。', note: 'like → likes。这里用第三人称单数。' },
       { id: 'g32', topic: '普通动词加 -es', type: 'wordCorrection', ask: '在这里没人看电视。点出错词，只填改好的词。', quote: 'No one watch TV here.', wrongWord: 'watch', accepted: ['watches'], hint: 'watch 以 ch 结尾，变第三人称单数时加 -es。', note: 'watch → watches。No one 按单数处理。' },
-      { id: 'g33', topic: 'can 后的 be', type: 'wordCorrection', ask: '没有人能同时待在两个地方。点出错词，只填改好的词。', quote: 'No one can is in two places at once.', wrongWord: 'is', accepted: ['be'], hint: '找找 can。哪个词是 is 的原形？', note: 'is → be。can 后连 be 动词也用原形。' }
+      { id: 'g33', topic: 'can 后的 be', type: 'wordCorrection', ask: '没有人能同时待在两个地方。点出错词，只填改好的词。', quote: 'No one can is in two places at once.', wrongWord: 'is', accepted: ['be'], hint: '找找 can。哪个词是 is 的原形？', note: 'is → be。can 后连 be 动词也用原形。' },
+      ...unit6ExtraGrammarQuestions
     ]
   },
   {

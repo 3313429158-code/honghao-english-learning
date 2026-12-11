@@ -62,14 +62,14 @@ const beijingReading = {
 
 const unit6GrammarLesson = [
   {
-    title: '开口说', minutes: 5,
+    title: '开口说', minutes: 3,
     cards: [
       { icon: '📦', title: '盒子是空的', line: '用英语说：盒子里什么都没有。', answer: 'There is nothing in the box.', tip: '从 There is 开始，再加上 in the box。' },
       { icon: '🏫', title: '教室里没有人', line: '换个词，用英语说一句。', answer: 'Nobody is in the classroom. / No one is in the classroom.', tip: '想一想，这次少的是人还是东西？' }
     ]
   },
   {
-    title: '选对词', minutes: 10,
+    title: '选对词', minutes: 8,
     cards: [
       {
         icon: '💡', title: '人，还是东西？',
@@ -112,7 +112,7 @@ const unit6GrammarLesson = [
     ]
   },
   {
-    title: '配动词', minutes: 15,
+    title: '配动词', minutes: 12,
     cards: [
       {
         icon: '🕒', title: '现在，还是昨天？',
@@ -178,7 +178,7 @@ const unit6GrammarLesson = [
     ]
   },
   {
-    title: '做四题', minutes: 10,
+    title: '做练习', minutes: 17,
     practice: true
   },
   {
