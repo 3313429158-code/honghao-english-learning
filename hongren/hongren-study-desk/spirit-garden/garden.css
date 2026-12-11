@@ -217,6 +217,47 @@ dialog input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px sol
 .portrait-button img { display: block; width: min(100%, 165px); height: auto; filter: drop-shadow(0 4px 3px #24332426); transition: transform .2s ease; }
 .portrait-button span { font-size: .8rem; font-weight: 800; text-decoration: underline; text-underline-offset: .17em; }
 .portrait-button:hover img { transform: translateY(-3px); }
+.badge-house { margin: 0 0 15px; scroll-margin-top: 12px; }
+.badge-progress {
+  display: block; appearance: none; width: 100%; height: 8px; margin: 10px 0 14px;
+  border: 0; border-radius: 999px; background-color: #e8ecdb; overflow: hidden;
+}
+.badge-progress::-webkit-progress-bar { background-color: #e8ecdb; }
+.badge-progress::-webkit-progress-value { background: linear-gradient(90deg, #51865b, #87a752); border-radius: 999px; }
+.badge-progress::-moz-progress-bar { background: linear-gradient(90deg, #51865b, #87a752); border-radius: 999px; }
+.badge-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr)); gap: 11px; }
+.badge-set { padding: 10px 12px 12px; border: 1px solid #d7dec9; border-radius: 16px; background: #faf9ed; }
+.badge-set h3 { display: flex; align-items: center; justify-content: space-between; gap: 7px; padding-bottom: 7px; border-bottom: 1px solid #e4e8d8; font-size: .93rem; }
+.badge-set h3 span { color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; }
+.badge-set ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; list-style: none; padding: 0; margin: 10px 0 0; text-align: center; }
+.pet-badge { min-width: 0; --badge-shadow: #c4cbb9; --badge-field: #eeefe4; --badge-metal: #cbcebe; }
+.pet-badge.unlocked {
+  --badge-shadow: #a29254;
+  --badge-field: color-mix(in srgb, #fffcec 45%, var(--pet-tint));
+  --badge-metal: #d1aa57;
+}
+.pet-badge.unlocked[data-badge="hatch"] { --badge-metal: #7e9f79; --badge-shadow: #6f8760; }
+.pet-badge.unlocked[data-badge="favorite"] { --badge-metal: #d98b9b; --badge-shadow: #a96377; }
+.badge-emblem {
+  position: relative; display: grid; place-items: center; isolation: isolate;
+  width: min(100%, 76px); aspect-ratio: 1; margin: 0 auto 6px; border: 3px solid var(--badge-metal);
+  border-radius: 50%; background: radial-gradient(circle at 44% 32%, #fffef5 12%, var(--badge-field) 72%);
+  box-shadow: inset 0 0 0 2px #fffdfa, 0 2px 0 var(--badge-shadow);
+}
+.badge-emblem::before {
+  content: ""; position: absolute; inset: 5px; border: 1px dashed var(--badge-metal);
+  border-radius: inherit; opacity: .7; pointer-events: none;
+}
+.badge-emblem img { position: relative; display: block; width: 82%; height: auto; filter: grayscale(1) opacity(.42); }
+.unlocked .badge-emblem img { filter: drop-shadow(0 2px 2px #40372d32); }
+.badge-stamp {
+  position: absolute; right: -3px; bottom: -2px; display: grid; place-items: center;
+  width: 19px; height: 19px; border: 2px solid #faf9ed; border-radius: 50%;
+  background: #dfe3d6; color: #576559; font-size: .75rem; font-weight: 800; line-height: 1;
+}
+.unlocked .badge-stamp { background: #3e6c49; color: #fff; }
+.pet-badge strong { display: block; font-size: .79rem; }
+.pet-badge small { display: block; color: var(--muted); font-size: .69rem; line-height: 1.28; overflow-wrap: anywhere; }
 #pet-preview { width: min(780px, calc(100% - 24px)); padding: clamp(13px, 3vw, 24px); }
 .preview-header { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 10px; }
 .preview-header h2 { font-size: clamp(1.22rem, 4vw, 1.8rem); }

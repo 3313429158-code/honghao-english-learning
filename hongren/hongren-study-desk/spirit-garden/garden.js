@@ -151,6 +151,34 @@ function drawCompanions(state, current) {
   }).join('');
 }
 
+function drawBadges(state) {
+  let collected = 0;
+  get('badge-list').innerHTML = rewards.pets.map((pet) => {
+    const earned = rewards.earnedPetBadges(state, pet.id);
+    collected += earned.length;
+    const favorite = rewards.foods.find((food) => food.id === pet.favorite);
+    const badges = rewards.petBadges.map((badge) => {
+      const unlocked = earned.includes(badge);
+      const requirement = badge.stage === undefined
+        ? '喂一次' + favorite.name
+        : '达到 ' + rewards.stages[badge.stage].min + ' 成长值';
+      return '<li class="pet-badge' + (unlocked ? ' unlocked' : '') + '" data-badge="' + badge.id + '">'
+        + '<div class="badge-emblem">' + portrait(pet, badge.stage ?? 2)
+        + '<span class="badge-stamp" role="img" aria-label="' + (unlocked ? '已点亮' : '未点亮') + '">'
+        + (unlocked ? '✓' : '·') + '</span></div>'
+        + '<strong>' + badge.name + '</strong><small>' + requirement + '</small></li>';
+    }).join('');
+    return '<article class="badge-set" style="--pet-tint:' + pet.accent + '">'
+      + '<h3>' + pet.species + '<span aria-label="已点亮 ' + earned.length + ' 枚">'
+      + earned.length + ' / ' + rewards.petBadges.length + '</span></h3><ul>' + badges + '</ul></article>';
+  }).join('');
+  const total = rewards.pets.length * rewards.petBadges.length;
+  get('badge-count').textContent = '已点亮 ' + collected + ' / ' + total + ' 枚';
+  const progress = get('badge-progress');
+  progress.max = total;
+  progress.value = collected;
+}
+
 function render() {
   const state = rewards.get();
   const pet = rewards.pets.find((entry) => entry.id === rewards.activePet(state));
@@ -161,6 +189,7 @@ function render() {
     + '<span><i aria-hidden="true">◆</i><b>' + state.diamonds + '</b> 钻石</span>';
   drawCreature(state, stage, stock, pet, progress);
   drawCompanions(state, pet);
+  drawBadges(state);
   drawCheckIn(state);
   drawInventory(state, stock, pet);
   drawCollection(state, stage, pet);
@@ -276,11 +305,13 @@ document.addEventListener('click', async (event) => {
       const previous = Number(get('habitat').dataset.stage);
       holdFrame = !motion.matches;
       const result = await rewards.feed(food, get('pet').dataset.pet);
+      const summary = result.message + (result.newBadges.length
+        ? ' · 点亮「' + result.newBadges.map((badge) => badge.name).join('、') + '」' : '');
       const displayedFood = { ...food, growth: result.growth };
       if (get('pet').dataset.pet !== result.targetId) {
         holdFrame = false;
         render();
-        announce(result.message);
+        announce(summary);
         return;
       }
       revealCreature();
@@ -291,7 +322,7 @@ document.addEventListener('click', async (event) => {
         const pet = rewards.pets.find((entry) => entry.id === rewards.activePet(state));
         drawFrame(rewards.stageIndex(rewards.petProgress(state).growth), pet);
         if (pet.id !== result.targetId) {
-          announce(result.message);
+          announce(summary);
           return;
         }
       }
@@ -301,7 +332,7 @@ document.addEventListener('click', async (event) => {
       const message = result.favorite ? (result.evolved ? '长大啦！' : '') + name + flavor
         : result.evolved ? '长大啦！' : '好吃！';
       showReaction(result.evolved ? 'evolved' : 'fed', message, displayedFood, result.favorite);
-      announce(result.message);
+      announce(summary);
     } else if (action === 'buy-decoration') {
       announce(await rewards.buyDecoration(decoration));
       get('decor-catalog').querySelector('[data-item="' + itemId + '"]').focus({ preventScroll: true });
