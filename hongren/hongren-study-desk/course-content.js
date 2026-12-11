@@ -26,6 +26,7 @@ const lessons = {
   location: {subject: 'math', title: '位置探险队', detail: '确定观测点、方向角和距离', url: classroom + 'hongren-position-20261124/'},
   circle: {subject: 'math', title: '圆的周长与面积', detail: '描外轮廓，分解组合图形', url: classroom + 'circle-boundary-classroom/'},
   semester: {subject: 'math', title: '六上全册应用题', detail: '按单元和考点选题练习', url: classroom + 'percent-detective/semester-problems.html'},
+  unitSixMetro: {subject:'english', title:'Unit 6 城市地铁大调度', detail:'单词与词组消消乐 · 配错就按页码和行号翻书做笔记', url:'unit6-metro/'},
   unitSixCity: {subject:'english', title:'Unit 6 城市探险队', detail:'45 分钟六关 · 答对一题得 2 灵兽园积分', url:'unit6-city/'},
   haojuanWritten: {subject:'english', title:'好卷笔试专项', detail:'按题型刷原题，今晚练补全对话。', url:'written-bank/?v=1#dialogue'},
   dialogueDesk: {subject:'english', title:'扎气球游园会 · 补全对话', detail:'点气球补全对话。U1–U5 共 90 空，另有《好卷》验收。', url:'dialogue-desk/?v=balloons3#spiral'},
@@ -39,7 +40,7 @@ const lessons = {
   review: {subject: 'english', title: 'Unit 1–3 复习', detail: '单词配对、短语辨析和语法回练', url: classroom + 'hongren-u1-u3-review/'}
 };
 
-const recentLessons = [lessons.unitSixCity, lessons.haojuanWritten, lessons.dialogueDesk, lessons.englishDaily, lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
+const recentLessons = [lessons.unitSixMetro, lessons.unitSixCity, lessons.haojuanWritten, lessons.dialogueDesk, lessons.englishDaily, lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
 
 const reviewTopics = {
   chinese: [
