@@ -246,90 +246,168 @@ function expandable(title, className, ...content) {
   return detail;
 }
 
-function grammarExample(english, chinese) {
-  const line = make('p', 'item-example', english);
-  line.lang = 'en';
-  const example = make('div', 'grammar-example');
-  add(example, line);
-  if (chinese) add(example, make('p', 'source-note', chinese));
-  return example;
+function renderGrammarCard(card) {
+  const body = make('div', 'study-content');
+  if (card.icon) {
+    const icon = make('div', 'study-icon', card.icon);
+    icon.setAttribute('aria-hidden', 'true');
+    add(body, icon);
+  }
+  const heading = make('h3', 'study-title', card.title);
+  heading.tabIndex = -1;
+  add(body, heading);
+  if (card.line) {
+    const line = make('p', card.lang ? 'study-line study-english' : 'study-line', card.line);
+    if (card.lang) line.lang = card.lang;
+    add(body, line);
+  }
+  if (card.examples) {
+    const group = make('div', 'study-examples');
+    for (const [label, start, word, end] of card.examples) {
+      const item = make('div', 'study-example');
+      const sentence = make('p', 'study-english');
+      sentence.lang = 'en';
+      add(sentence, start + ' ', make('mark', '', word), ' ' + end);
+      add(item, make('span', 'study-example-label', label), sentence);
+      add(group, item);
+    }
+    add(body, group);
+  }
+  if (card.choices) {
+    const choices = make('div', 'study-choices');
+    const status = feedbackLine();
+    card.choices.forEach((word, index) => {
+      const choice = button(word, () => {
+        const correct = index === card.correct;
+        for (const option of choices.children) {
+          option.classList.remove('hit', 'miss');
+          option.setAttribute('aria-pressed', String(option === choice));
+        }
+        choice.classList.add(correct ? 'hit' : 'miss');
+        showFeedback(status, correct ? 'good' : 'try', correct ? card.success : '再试一次。' + card.tip);
+      }, 'choice');
+      choice.lang = 'en';
+      choice.setAttribute('aria-pressed', 'false');
+      add(choices, choice);
+    });
+    add(body, choices, status);
+  } else {
+    const help = make('div', 'study-help');
+    if (card.tip) add(help, expandable('小提示', 'study-disclosure', make('p', '', card.tip)));
+    if (card.answer) {
+      const answer = make('p', 'study-english', card.answer);
+      answer.lang = 'en';
+      add(help, expandable('核对答案', 'study-disclosure', answer));
+    }
+    if (help.children.length) add(body, help);
+  }
+  return body;
 }
 
-function renderGrammarBlock(block) {
-  const section = make('section', 'grammar-block');
-  add(section, make('h4', '', block.title));
-  if (block.intro) add(section, make('p', '', block.intro));
-  if (block.examples) {
-    const examples = make('div', 'grammar-examples');
-    for (const [english, chinese] of block.examples) add(examples, grammarExample(english, chinese));
-    add(section, examples);
+function renderGrammarPractice(station, id, index) {
+  const question = station.questions.find((item) => item.id === id);
+  const body = make('div', 'study-content study-practice');
+  const mainCard = questionCard(question, index);
+  add(body, mainCard);
+  if (index + 1 !== station.classwork.length) return body;
+
+  const optional = station.questions.filter((item) => !station.classwork.includes(item.id));
+  const label = make('span', '', '挑一道再练');
+  const select = make('select');
+  const placeholder = make('option', '', '选一个要复习的知识点');
+  placeholder.value = '';
+  add(select, placeholder);
+  for (const [i, item] of optional.entries()) {
+    const option = make('option', '', (i + 1) + ' · ' + item.topic);
+    option.value = item.id;
+    add(select, option);
   }
-  if (block.prompts) {
-    const prompts = make('div', 'grammar-prompts');
-    for (const [prompt, answer] of block.prompts) {
-      const task = make('article', 'grammar-prompt');
-      add(task, make('p', '', prompt),
-        expandable('核对答案', 'grammar-reference', make('p', '', answer)));
-      add(prompts, task);
-    }
-    add(section, prompts);
-  }
-  if (block.cues) {
-    const list = make('ul', 'grammar-cues');
-    block.cues.forEach((cue) => add(list, make('li', '', cue)));
-    add(section, list);
-  }
-  return section;
+  const selection = make('label', 'study-select');
+  add(selection, label, select);
+  const exercise = make('div', 'study-extra-question');
+  const coreRefresh = activeQuestions.slice();
+  const extra = expandable('再练一题', 'study-disclosure study-extra', selection, exercise);
+  const showSelected = () => { mainCard.hidden = extra.open && Boolean(select.value); };
+  extra.addEventListener('toggle', showSelected);
+  select.addEventListener('change', () => {
+    activeQuestions = coreRefresh.slice();
+    const optionalIndex = optional.findIndex((item) => item.id === select.value);
+    exercise.replaceChildren();
+    if (optionalIndex >= 0) add(exercise, questionCard(optional[optionalIndex], optionalIndex));
+    showSelected();
+    syncProgress();
+  });
+  add(body, extra);
+  return body;
 }
 
 function renderGrammar(station) {
   const panel = make('div', 'grammar-lesson');
-  const timeline = make('nav', 'grammar-timeline');
-  timeline.setAttribute('aria-label', '45 分钟语法课安排');
+  const nav = make('nav', 'study-nav');
+  nav.setAttribute('aria-label', '课程环节');
+  const counter = make('span', 'study-counter');
+  const progress = make('progress', 'study-progress');
+  progress.setAttribute('aria-label', '语法课学习进度');
+  const status = make('div', 'study-status');
+  add(status, progress, counter);
   const content = make('section', 'grammar-phase');
-  const controls = make('div', 'grammar-controls row');
-  const previous = button('上一步', () => showPhase(current - 1, true));
-  const next = button('下一步', () => showPhase(current + 1, true), 'primary');
+  const controls = make('div', 'grammar-controls');
+  const previous = button('返回', () => showCard(current - 1, true));
+  const next = button('继续', () => showCard(current + 1, true), 'primary');
+  const screens = unit6GrammarLesson.flatMap((phase, phaseIndex) => (phase.practice
+    ? station.classwork.map((id, index) => ({ phaseIndex, id, index }))
+    : phase.cards.map((card, index) => ({ phaseIndex, card, index }))));
+  progress.max = screens.length;
   let current = 0;
 
-  function showPhase(index, focus = false) {
-    if (!unit6GrammarLesson[index]) return;
+  function showCard(index, focus = false) {
+    if (index < 0 || index > screens.length) return;
     current = index;
-    const phase = unit6GrammarLesson[index];
     activeQuestions = [];
-    const heading = make('h3', '', phase.title);
-    heading.tabIndex = -1;
-    content.replaceChildren(heading, make('p', 'grammar-purpose', phase.purpose));
-    if (phase.blocks) phase.blocks.forEach((block) => add(content, renderGrammarBlock(block)));
-    if (phase.practice) {
-      const { core, extra } = renderQuestions(station.questions, station.classwork, '按错因选做');
-      add(content, core, extra);
+    const screen = screens[index];
+    if (screen) {
+      const card = screen.card ? renderGrammarCard(screen.card)
+        : renderGrammarPractice(station, screen.id, screen.index);
+      content.replaceChildren(card);
+    } else {
+      const card = renderGrammarCard({ icon: '🎉', title: '语法专练完成', line: '还想练习？可以回到做题环节。' });
+      const result = make('p', 'study-result');
+      add(card, result);
+      activeQuestions.push((solved) => {
+        result.textContent = '独立练习已答对 ' + station.classwork.filter((id) => solved[id]).length + ' / ' + station.classwork.length + ' 题';
+      });
+      content.replaceChildren(card);
     }
-    for (const [i, step] of Array.from(timeline.children).entries()) {
-      if (i === index) step.setAttribute('aria-current', 'step');
+    for (const [phaseId, step] of Array.from(nav.children).entries()) {
+      if (phaseId === (screen?.phaseIndex ?? unit6GrammarLesson.length - 1)) step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
     }
+    progress.value = Math.min(index + 1, screens.length);
+    counter.textContent = progress.value + ' / ' + screens.length;
     previous.hidden = index === 0;
-    next.hidden = index === unit6GrammarLesson.length - 1;
+    next.hidden = !screen;
+    next.textContent = index === screens.length - 1 ? '完成' : '继续';
     if (focus) {
-      local.grammarPhase = index;
+      local.grammarPhase = screen?.phaseIndex ?? unit6GrammarLesson.length - 1;
+      local.grammarCard = screen?.index ?? screens[screens.length - 1].index;
       saveLocal();
       syncProgress();
-      heading.focus();
+      const heading = content.querySelector('h3');
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+      panel.scrollIntoView({ block: 'nearest' });
     }
   }
 
-  let elapsed = 0;
   for (const [index, phase] of unit6GrammarLesson.entries()) {
-    const time = elapsed + '–' + (elapsed + phase.minutes) + ' 分钟';
-    const step = button('', () => showPhase(index, true), 'grammar-step');
-    add(step, make('span', '', time), make('strong', '', phase.title));
-    add(timeline, step);
-    elapsed += phase.minutes;
+    const first = screens.findIndex((screen) => screen.phaseIndex === index);
+    add(nav, button(phase.title, () => showCard(first, true), 'study-tab'));
   }
   add(controls, previous, next);
-  add(panel, timeline, content, controls);
-  showPhase(unit6GrammarLesson[local.grammarPhase] ? local.grammarPhase : 0);
+  add(panel, nav, status, content, controls);
+  const initial = screens.findIndex((screen) => screen.phaseIndex === (local.grammarPhase ?? 0)
+    && screen.index === (local.grammarCard ?? 0));
+  showCard(Math.max(0, initial));
   return panel;
 }
 
@@ -570,6 +648,8 @@ function openStation(index, focus = false) {
   position = index;
   if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
   activeQuestions = [];
+  document.body.classList.toggle('grammar-mode', Boolean(grammar));
+  byId('title').textContent = grammar ? 'Unit 6 · 语法专练' : '城市探险队';
   byId('station-title').textContent = title;
   byId('station-source').textContent = pages;
   byId('station-goal').textContent = goal;
