@@ -62,113 +62,77 @@ const beijingReading = {
 
 const unit6GrammarLesson = [
   {
-    title: '先试一试', minutes: 5,
-    purpose: '先自己选词，说出完整的英语句子，再展开核对答案。',
-    blocks: [
+    title: '开口说', minutes: 5,
+    cards: [
+      { icon: '📦', title: '盒子是空的', line: '用英语说：盒子里什么都没有。', answer: 'There is nothing in the box.', tip: '从 There is 开始，再加上 in the box。' },
+      { icon: '🏫', title: '教室里没有人', line: '换个词，用英语说一句。', answer: 'Nobody is in the classroom. / No one is in the classroom.', tip: '想一想，这次少的是人还是东西？' }
+    ]
+  },
+  {
+    title: '选对词', minutes: 10,
+    cards: [
       {
-        title: '用英语说两句',
-        prompts: [
-          ['盒子里什么都没有。你会用哪个词？试着说整句。', 'There is nothing in the box. 先找出 nothing 和 in the box，再用 There is 把它们连起来。'],
-          ['换成教室里没有人。还能用同一个词吗？', 'Nobody is in the classroom. 或 No one is in the classroom.']
-        ]
+        icon: '💡', title: '人，还是东西？',
+        examples: [
+          ['没有东西', 'There is', 'nothing', 'in the box.'],
+          ['没有人', 'There is', 'nobody', 'in the classroom.']
+        ],
+        tip: 'nobody 连写。no one 分开写，两个都表示没有人。'
       },
       {
-        title: '卡住时可以这样想',
-        cues: [
-          '如果你只想到了 nothing，试着用 There is 开头，再加上地点 in the box。',
-          '如果你用了 nothing，先想一想，题目说的是教室里没人，还是连桌椅都没有？',
-          '如果你说的是 Nobody are in the classroom.，先圈出 are。学到动词那一步时，再回来检查。'
-        ]
+        icon: '🧊', title: '冰箱空空的',
+        line: 'There is ___ in the fridge.', lang: 'en',
+        choices: ['nothing', 'nobody', 'no one'], correct: 0,
+        success: '冰箱里没东西，用 nothing。',
+        tip: '题目说少了东西，还是少了人？'
       }
     ]
   },
   {
-    title: '分清人和东西', minutes: 10,
-    purpose: '根据意思选词，再把词放进完整句子里。',
-    blocks: [
+    title: '配动词', minutes: 15,
+    cards: [
       {
-        title: '同一个问题，换两种情境',
-        intro: '先看空盒子，再想象教室里还有桌椅，但人都出去了。',
+        icon: '🕒', title: '现在，还是昨天？',
         examples: [
-          ['There is nothing in the box.', '盒子里什么也没有。nothing 表示没有东西。'],
-          ['Nobody is in the classroom.', '教室里没有人。nobody 连写。'],
-          ['No one is in the classroom.', '意思相同。no one 分开写，is 保留。']
+          ['现在', 'Nobody', 'is', 'in the library now.'],
+          ['昨天', 'Nobody', 'was', 'in the library yesterday.']
         ],
-        prompts: [
-          ['盒子里多了一本书，怎么说？', 'There is a book in the box. 先确认盒子里有东西，再换成 a book。']
-        ]
+        tip: 'Nobody 和 No one 都按单数处理。说现在用 is，说过去用 was。'
       },
       {
-        title: '换情境口答',
-        prompts: [
-          ['冰箱里什么也没有。', 'There is nothing in the fridge.'],
-          ['图书馆里没有人。', 'Nobody is in the library. 或 No one is in the library.'],
-          ['公园里没有人，试试用两个词作开头。', 'No one is in the park.'],
-          ['昨天什么事也没发生。', 'Nothing happened yesterday. 这里的 nothing 表示没有发生任何事。']
+        icon: '💬', title: '没有人知道答案',
+        line: 'No one ___ the answer.', lang: 'en',
+        choices: ['know', 'knows'], correct: 1,
+        success: 'No one 按单数处理，所以用 knows。',
+        tip: '这是一般现在时。先去找句子的主语。'
+      },
+      {
+        icon: '🚪', title: '有 can，动词用原形',
+        examples: [
+          ['没有 can', 'Nobody', 'opens', 'this door.'],
+          ['有 can', 'Nobody can', 'open', 'this door.']
         ],
-        cues: ['再试两句：“书桌上什么也没有”和“教室里没有人”。各选一个词，再说出整句。']
+        tip: '先圈出 can，再检查它后面的词。'
+      },
+      {
+        icon: '✏️', title: 'can 后面填什么？',
+        line: 'Nobody can ___ the window.', lang: 'en',
+        choices: ['opens', 'open'], correct: 1,
+        success: '答对了！can 后面用原形 open。',
+        tip: '先找 can，再看后面的动词。'
       }
     ]
   },
   {
-    title: '把动词配对', minutes: 15,
-    purpose: '每次只换一个条件。先说说你看到了哪个线索，再选动词。',
-    blocks: [
-      {
-        title: '15–20 分钟 · 只换时间',
-        examples: [
-          ['Nobody is in the library now.', 'now 说现在。Nobody 按单数处理，用 is。'],
-          ['Nobody was in the library yesterday.', 'yesterday 说过去。单数主语用 was。']
-        ],
-        prompts: [
-          ['Nobody 换成 No one，昨天的句子还用哪个动词？', 'No one was in the library yesterday. 主语仍按单数处理。'],
-          ['There ___ nothing in the box now. 再把 now 换成 yesterday。', 'now 填 is，yesterday 填 was。']
-        ],
-        cues: ['如果你用了 were，先读短句 No one was there.，圈出主语和动词，再把地点和时间加回来。']
-      },
-      {
-        title: '20–25 分钟 · 普通动词用三单',
-        examples: [
-          ['They know the answer.', 'They 后用 know。'],
-          ['No one knows the answer.', 'No one 作主语时，一般现在时用 knows。'],
-          ['Nobody knows the answer.', '换成 Nobody，动词仍是 knows。']
-        ],
-        prompts: [
-          ['Nobody ___ (live) here.', 'lives。Nobody 作主语时按单数处理，所以 live 要加 -s。'],
-          ['Nothing ___ (work) in this room.', 'works。Nothing 作主语也按单数处理。']
-        ]
-      },
-      {
-        title: '25–30 分钟 · 加 can，动词用原形',
-        examples: [
-          ['Nobody opens this door.', '没有人打开这扇门。普通动词用 opens。'],
-          ['Nobody can open this door.', '没有人能打开这扇门。can 后用 open。']
-        ],
-        prompts: [
-          ['No one ___ (see) the sign from here. 再在空格前加 can。', '先填 sees，加 can 后用 see。想想是哪个词改变了答案。']
-        ],
-        cues: ['碰到 can，先把它圈出来，再检查后面的动词。如果还分不清“没人”和“没东西”，回到上一步再对比一次。']
-      }
-    ]
-  },
-  {
-    title: '独立做四题', minutes: 10,
-    purpose: '先做两道填空和两道改错。答完想想为什么这样写，遇到错题就挑一道同类题再试。',
+    title: '做四题', minutes: 10,
     practice: true
   },
   {
-    title: '合上提示口答', minutes: 5,
-    purpose: '只看中文，自己说完整句。最后换掉一个物品再说一遍。',
-    blocks: [
-      {
-        title: '新情境',
-        prompts: [
-          ['打开书包，里面什么也没有。', 'There is nothing in my schoolbag.'],
-          ['门锁着，没有人能打开它。', 'Nobody can open the door. 或 No one can open the door.'],
-          ['把门换成窗户，重新说第二句。', 'Nobody can open the window. 或 No one can open the window.']
-        ],
-        cues: ['说完检查一下：词选对了吗？动词用对了吗？换了物品以后，还是完整的一句话吗？']
-      }
+    title: '再说一次', minutes: 5,
+    cards: [
+      { icon: '🎒', title: '书包里什么也没有', line: '用英语说一句完整的话。', answer: 'There is nothing in my schoolbag.', tip: '说的是东西。地点是 in my schoolbag。' },
+      { icon: '🔑', title: '没有人能打开门', line: '用 nobody 或 no one 试一试。', answer: 'Nobody can open the door. / No one can open the door.' },
+      { icon: '🪟', title: '把门换成窗户', line: '再说一次刚才的句子。', answer: 'Nobody can open the window. / No one can open the window.' }
     ]
   }
 ];
