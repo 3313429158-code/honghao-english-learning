@@ -18,6 +18,11 @@ function button(label, handler, variant = 'secondary') {
 
 const lessonKey = 'hongren.unit6-city.draft.v1';
 const totalMinutes = cityLesson.reduce((total, station) => total + station.minutes, 0);
+const requiredQuestions = (station) => [
+  ...(station.classwork ?? station.questions.map((question) => question.id)),
+  ...(station.guide?.map((field) => field.id) ?? [])
+];
+const classworkIds = cityLesson.flatMap(requiredQuestions);
 const questionCount = cityLesson.reduce((total, station) => total + station.questions.length + (station.guide?.length ?? 0), 0);
 let local = { writing: {}, clock: { remaining: totalMinutes * 60_000, endsAt: 0 } };
 let position = 0;
@@ -53,15 +58,16 @@ function getProgress() {
 function syncProgress() {
   const { points, solved } = getProgress();
   const done = Object.keys(solved).length;
+  const completedInClass = classworkIds.filter((id) => solved[id]).length;
   byId('wallet').textContent = points === '—' ? points : points + ' 积分';
-  byId('progress').value = done;
-  byId('progress').max = questionCount;
-  byId('progress-label').textContent = '已答对 ' + done + ' / ' + questionCount;
+  byId('progress').value = completedInClass;
+  byId('progress').max = classworkIds.length;
+  byId('progress-label').textContent = '课堂必练 ' + completedInClass + ' / ' + classworkIds.length;
   byId('earned').textContent = '本课 +' + done * 2 + ' 积分';
   for (const node of byId('route').children) {
     const station = cityLesson[Number(node.dataset.index)];
-    const all = [...station.questions, ...(station.guide ?? [])];
-    const count = all.filter((item) => solved[item.id]).length;
+    const all = requiredQuestions(station);
+    const count = all.filter((id) => solved[id]).length;
     node.querySelector('.route-count').textContent = count + '/' + all.length;
     node.classList.toggle('complete', count === all.length);
   }
@@ -117,14 +123,24 @@ function questionCard(question, index) {
     for (const control of interactive.querySelectorAll('button,input')) control.disabled = solved || busy;
   };
   activeQuestions.push(refresh);
-  const submit = (ok) => {
+  const submit = (ok, feedback = line) => {
     if (busy || solved) return;
-    return award(question.id, ok, question.hint, line, (value) => {
+    return award(question.id, ok, question.hint, feedback, (value) => {
       busy = value;
       refresh(getProgress().solved);
     });
   };
-  if (question.type === 'order') {
+  if (question.audio) {
+    const audio = make('audio', 'dictation-audio');
+    audio.controls = true;
+    audio.preload = 'metadata';
+    audio.src = question.audio;
+    audio.setAttribute('aria-label', '听写词录音');
+    add(interactive, audio);
+  }
+  if (question.type === 'evidence') {
+    add(interactive, button('在课本原文里圈句', () => openEvidence(question, submit)));
+  } else if (question.type === 'order') {
     const sequence = [];
     const selected = make('div', 'sequence');
     selected.setAttribute('aria-live', 'polite');
@@ -199,19 +215,168 @@ function questionCard(question, index) {
   return card;
 }
 
-function renderReading(lines) {
-  const panel = make('section', 'reading');
-  const title = make('h3', '', '北京课文要点 · 阅读练习用简写');
-  add(panel, title);
-  const columns = make('div', 'reading-columns');
-  for (const [heading, paragraph] of lines) {
-    const column = make('section', 'reading-column');
-    column.lang = 'en';
-    add(column, make('h4', '', heading), make('p', '', paragraph));
-    add(columns, column);
+function expandable(title, className, ...content) {
+  const detail = make('details', className);
+  add(detail, make('summary', '', title), ...content);
+  return detail;
+}
+
+function renderVocabulary() {
+  const panel = make('section', 'vocabulary learning-panel');
+  add(panel, make('h3', '', '先学词汇和拼读'),
+    make('p', '', '课上先读两组拆词，其余词卡可按需展开。每张都有用法、例句、易错点和一题口头检查。'));
+  const chains = make('ul', 'word-chains');
+  add(chains, make('li', '', '建筑 building → 历史建筑 historic building / 现代建筑 modern building'),
+    make('li', '', '一滴 drop → 一滴水 a drop of water → 看起来像一滴水 looks like a drop of water'));
+  add(panel, chains);
+  for (const group of unit6Vocabulary) {
+    const cards = make('div', 'lexicon-cards');
+    add(cards, make('p', 'source-note', group.page));
+    for (const [term, meaning, usage, example, translation, pitfall, prompt, answerText] of group.entries) {
+      const exampleLine = make('p', 'item-example', example);
+      exampleLine.lang = 'en';
+      const item = make('div', 'lexicon-copy');
+      add(item, make('p', '', usage), exampleLine, make('p', 'translation', translation),
+        make('p', 'pitfall', '留意：' + pitfall),
+        expandable('口头检查｜' + prompt, 'lexicon-check', make('p', '', answerText)));
+      add(cards, expandable(term + ' · ' + meaning, 'lexicon-card', item));
+    }
+    add(panel, expandable(group.title + '（' + group.entries.length + ' 项）', 'lexicon-group', cards));
   }
-  add(panel, columns);
+  const phonics = make('section', 'phonics');
+  add(phonics, make('h4', '', 'ear 拼读'),
+    make('p', '', '先读起始音 y、n、h，再把它和 ear 连在一起。课本示范词是 year，near 和 hear 用来对照。'));
+  const player = make('audio');
+  player.preload = 'none';
+  const soundStatus = make('p', 'source-note');
+  soundStatus.setAttribute('role', 'status');
+  const controls = make('div', 'row');
+  for (const [word, chunks, meaning] of [
+    ['year', 'y + ear', '年'], ['near', 'n + ear', '在附近'], ['hear', 'h + ear', '听见']
+  ]) {
+    const play = button('▶ ' + word + '　' + chunks + '　' + meaning, async () => {
+      player.src = 'sound-' + word + '.mp3';
+      try {
+        await player.play();
+        soundStatus.textContent = '正在播放 ' + word + '。跟读一遍，再盖住单词拼出来。';
+      } catch {
+        soundStatus.textContent = '录音没能播放，可以请老师读一遍再跟读。';
+      }
+    });
+    add(controls, play);
+  }
+  add(phonics, controls, soundStatus, player, make('p', 'source-note',
+    '这三个词的 ear 听起来相近。遇到 bear、heart 这类词，再按单词本身的读音来拼。'));
+  add(panel, phonics);
   return panel;
+}
+
+function renderBreakdown() {
+  const panel = make('section', 'learning-panel breakdown');
+  add(panel, make('h3', '', '课文拆句讲解'));
+  const models = [
+    ['主系表 · p.64', 'Beijing is a mix of old and new.', 'Beijing 是主语，is 是系动词，a mix of old and new 是表语。先问“在说谁？”，再问“它是什么样？”'],
+    ['主谓宾＋时间 · p.64', 'People built it thousands of years ago.', 'People 是主语，built 是谓语，it 是宾语，指长城。先保留 People built it，再加回“几千年前”。'],
+    ['主系表 · p.65', "It looks like a big bird's nest!", 'It 指国家体育场，looks 是系动词，like a big bird’s nest 这一块说明“像什么”。先找到 It 指谁，再拆 big、bird’s、nest。'],
+    ['主谓宾＋时间、地点 · p.65', 'After walking around the city, you can enjoy a meal at a restaurant.', '先读 you can enjoy a meal。you 是主语，can enjoy 是谓语，a meal 是宾语。逗号前说“什么时候”，at a restaurant 说明“在哪里”。']
+  ];
+  for (const [label, sentence, description] of models) {
+    const english = make('p', 'item-example', sentence);
+    english.lang = 'en';
+    add(panel, expandable(label, 'breakdown-card', english, make('p', '', description)));
+  }
+  return panel;
+}
+
+function renderReading(onPick) {
+  const article = make('article', 'reading passage');
+  const title = make('h3', '', beijingReading.title);
+  title.lang = 'en';
+  add(article, title, make('p', 'source-note', '课本原文 · 第 64–65 页'));
+  for (const page of beijingReading.pages) {
+    const block = make('section', 'reading-page');
+    add(block, make('div', 'page-tag', 'p.' + page.page));
+    for (const section of page.sections) {
+      if (section.title) {
+        const heading = make('h4', 'passage-subtitle', section.title);
+        heading.lang = 'en';
+        add(block, heading);
+      }
+      for (const group of section.groups) {
+        const paragraph = make('p', 'english passage-paragraph');
+        paragraph.lang = 'en';
+        for (const [id, text] of group) {
+          if (paragraph.childNodes.length) paragraph.append(' ');
+          if (onPick) {
+            const pick = button(text, () => {
+              const pressed = pick.getAttribute('aria-pressed') === 'true';
+              if (onPick(id, !pressed)) pick.setAttribute('aria-pressed', String(!pressed));
+            }, 'evidence-sentence');
+            pick.setAttribute('aria-pressed', 'false');
+            add(paragraph, pick);
+          } else paragraph.append(text);
+        }
+        add(block, paragraph);
+      }
+    }
+    add(article, block);
+  }
+  return article;
+}
+
+function openEvidence(question, submit) {
+  const dialog = byId('evidence-dialog');
+  const body = byId('evidence-content');
+  const picked = new Set();
+  const target = question.evidence.length;
+  const title = make('h3', '', question.ask);
+  title.id = 'evidence-title';
+  const status = feedbackLine();
+  const count = make('span', 'evidence-count', '已选 0 / ' + target + ' 句');
+  const report = () => { count.textContent = '已选 ' + picked.size + ' / ' + target + ' 句'; };
+  const close = button('返回题目', () => dialog.close());
+  const header = make('header', 'evidence-header');
+  add(header, title, close);
+  const article = renderReading((id, selected) => {
+    if (selected && picked.size >= target) {
+      showFeedback(status, 'try', '已选满。再点一次已选句可以取消。');
+      return false;
+    }
+    if (selected) picked.add(id);
+    else picked.delete(id);
+    status.textContent = '';
+    report();
+    return true;
+  });
+  const confirm = button('核对所选原句', async () => {
+    if (picked.size !== target) {
+      showFeedback(status, 'try', '请先选够 ' + target + ' 句。');
+      return;
+    }
+    const correct = question.evidence.every((group) => group.some((id) => picked.has(id)));
+    confirm.disabled = true;
+    await submit(correct, status);
+    if (getProgress().solved[question.id]) dialog.close();
+    confirm.disabled = false;
+  }, 'primary');
+  const footer = make('footer', 'evidence-footer');
+  const actions = make('div', 'row');
+  add(actions, count, confirm);
+  add(footer, actions, status);
+  body.replaceChildren(header, article, footer);
+  dialog.showModal();
+}
+
+function renderQuestions(questions, classwork) {
+  const first = classwork ? classwork.map((id) => questions.find((question) => question.id === id)) : questions;
+  const core = make('div', 'question-stack');
+  first.forEach((question, index) => add(core, questionCard(question, index)));
+  if (!classwork) return { core };
+  const optional = questions.filter((question) => !classwork.includes(question.id));
+  if (!optional.length) return { core };
+  const stack = make('div', 'question-stack optional-content');
+  optional.forEach((question, index) => add(stack, questionCard(question, index + first.length)));
+  return { core, extra: expandable('课后巩固（' + optional.length + ' 题）', 'optional-questions', stack) };
 }
 function renderAudio(scripts) {
   const section = make('section', 'audio-panel');
@@ -251,7 +416,8 @@ function renderTimeline(timeline) {
 function renderGuide(fields) {
   const panel = make('section', 'guide');
   add(panel, make('h3', '', '我的深圳导游词'),
-    make('p', '', '先说一遍，再把三句话写下来。老师听完或看完后，按每句的要求确认。'));
+    make('p', '', '给自己一点时间想，然后自己说完整三句。老师听完后逐句确认。'),
+    make('p', 'source-note', '建议用时：想 2 分钟，说 5 分钟，换个地点或活动再说 3 分钟。'));
   for (const field of fields) {
     const row = make('article', 'guide-field');
     const label = make('label', '', field.title);
@@ -260,7 +426,7 @@ function renderGuide(fields) {
     input.lang = 'en';
     input.rows = 2;
     input.maxLength = 250;
-    input.placeholder = field.cue;
+    input.placeholder = '说完后，可以把自己说的句子写在这里。';
     input.value = local.writing[field.id] ?? '';
     label.htmlFor = input.id;
     input.addEventListener('input', () => {
@@ -268,12 +434,7 @@ function renderGuide(fields) {
       saveLocal();
     });
     const line = feedbackLine();
-    const confirm = button('老师确认这句', async () => {
-      if (!input.value.trim()) {
-        showFeedback(line, 'try', '请先写下宏仁说的完整句。');
-        input.focus();
-        return;
-      }
+    const confirm = button('老师确认已说出这句', async () => {
       await award(field.id, true, '', line, (value) => {
         confirm.disabled = value || Boolean(getProgress().solved[field.id]);
       });
@@ -282,14 +443,18 @@ function renderGuide(fields) {
       confirm.disabled = Boolean(records[field.id]);
       if (records[field.id]) showFeedback(line, 'good', '✓ 老师已确认 · 已记 2 积分。');
     });
-    add(row, label, input, make('p', 'criteria', field.check), confirm, line);
+    const writing = expandable('说完再记下来', 'guide-writing', input);
+    const cue = make('p', 'item-example', field.cue);
+    cue.lang = 'en';
+    add(row, label, make('p', 'criteria', field.check),
+      expandable('卡住了再看句首提示', 'guide-cue', cue), writing, confirm, line);
     add(panel, row);
   }
   return panel;
 }
 
 function openStation(index, focus = false) {
-  const { id, title, pages, goal, minutes, questions, reading, scripts, timeline, guide } = cityLesson[index];
+  const { id, title, pages, goal, minutes, questions, classwork, reading, scripts, timeline, guide, vocabulary, breakdown } = cityLesson[index];
   position = index;
   if (location.hash.slice(1) !== id) history.replaceState(null, '', '#' + id);
   activeQuestions = [];
@@ -299,18 +464,29 @@ function openStation(index, focus = false) {
   byId('station-time').textContent = minutes + ' 分钟';
   const body = byId('station-body');
   body.replaceChildren();
-  if (reading) add(body, renderReading(reading));
+  if (vocabulary) add(body, renderVocabulary());
+  if (breakdown) add(body, renderBreakdown());
   if (scripts) add(body, renderAudio(scripts));
   if (timeline) add(body, renderTimeline(timeline));
-  const stack = make('div', 'question-stack');
-  questions.forEach((question, i) => add(stack, questionCard(question, i)));
-  add(body, stack);
-  if (guide) add(body, renderGuide(guide));
+  const { core, extra } = renderQuestions(questions, classwork);
+  if (reading) {
+    const layout = make('div', 'reading-workspace');
+    const taskPanel = make('section', 'reading-tasks');
+    add(taskPanel, make('h3', '', '原文阅读任务'), core);
+    if (extra) add(taskPanel, extra);
+    add(layout, renderReading(), taskPanel);
+    add(body, layout);
+  } else {
+    add(body, core);
+    if (guide) add(body, renderGuide(guide));
+    if (extra) add(body, extra);
+  }
   for (const node of byId('route').children) {
     if (Number(node.dataset.index) === index) node.setAttribute('aria-current', 'step');
     else node.removeAttribute('aria-current');
   }
   byId('previous').hidden = index === 0;
+  byId('next').hidden = false;
   byId('next').textContent = index === cityLesson.length - 1 ? '查看课堂总结' : '下一站';
   syncProgress();
   if (focus) byId('station-title').focus();
@@ -322,7 +498,9 @@ function showSummary() {
   const done = Object.keys(solved).length;
   byId('station-source').textContent = '课后检查';
   byId('station-title').textContent = '城市探险总结';
-  byId('station-goal').textContent = '完成 ' + done + '/' + questionCount + ' 项 · 已记 ' + done * 2 + ' 灵兽园积分';
+  const completedInClass = classworkIds.filter((id) => solved[id]).length;
+  byId('station-goal').textContent = '课堂必练 ' + completedInClass + '/' + classworkIds.length
+    + ' · 全部任务 ' + done + '/' + questionCount + ' · 已记 ' + done * 2 + ' 灵兽园积分';
   byId('station-time').textContent = 'Unit 6';
   const panel = make('section', 'summary-panel');
   add(panel, make('p', '', '先抽查两个词组的意思，再合上课本，试着换一个地点或活动说一句。'));

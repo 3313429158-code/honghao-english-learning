@@ -142,3 +142,92 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
   .reading-columns, .audio-panel, .timeline ol { grid-template-columns: 1fr; }
   .lesson-head { gap: .42rem; }
 }
+
+.learning-panel {
+  margin-bottom: .95rem;
+  padding: clamp(.85rem, 2.6vw, 1.35rem);
+  border: 1px solid #c8dfd2;
+  border-radius: 16px;
+  background: #edf6f0;
+}
+.learning-panel h3, .reading-tasks h3 { margin: 0 0 .55rem; font-size: 1.16rem; }
+.learning-panel > p { margin: 0 0 .65rem; }
+.word-chains { padding-inline-start: 1.22rem; margin: .38rem 0 .8rem; }
+.word-chains li { margin: .25rem 0; }
+.lexicon-group, .breakdown-card {
+  margin: .46rem 0;
+  padding: .52rem .7rem;
+  background: #fff;
+  border: 1px solid #d2e2db;
+  border-radius: 10px;
+}
+.lexicon-cards { margin-top: .42rem; }
+.lexicon-card { border-top: 1px solid #dbe9df; padding: .44rem 0; }
+.lexicon-copy { padding: .1rem .7rem .24rem; }
+.lexicon-copy p, .breakdown-card p { margin: .32rem 0; }
+.item-example { font: 1.18rem/1.5 Georgia, "Times New Roman", serif; }
+.translation, .source-note { color: #436168; font-size: .89rem; }
+.pitfall { background: #fff5d9; padding: .35rem .48rem; border-radius: 7px; }
+.lexicon-check { margin-top: .45rem; }
+.phonics {
+  margin-top: .9rem;
+  border-top: 1px solid #c8dfd2;
+  padding-top: .75rem;
+}
+.phonics h4 { margin: 0 0 .27rem; font-size: 1.12rem; }
+.phonics p { margin: .3rem 0 .55rem; }
+.phonics .source-note:empty { margin: 0; }
+.dictation-audio { display: block; width: min(100%, 320px); margin: .25rem 0 .75rem; }
+.optional-questions { margin-top: .8rem; }
+.optional-questions > summary { padding: .58rem .68rem; background: #eaf4f0; border: 1px solid #d1e4dc; border-radius: 9px; }
+.optional-content { margin-top: .55rem; }
+
+.reading-workspace { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap: .85rem; align-items: start; }
+.passage { margin: 0; background: #f6f9f3; padding: clamp(.7rem,2vw,1.12rem); }
+.passage h3 { font: 700 clamp(1.26rem,3vw,1.58rem)/1.2 Georgia, "Times New Roman", serif; letter-spacing: .01em; }
+.passage .source-note { margin: .28rem 0 .64rem; }
+.reading-page { background: #fff; border-radius: 10px; padding: .7rem .82rem; margin: .6rem 0 0; }
+.page-tag { display: inline-block; border-radius: 7px; color: #215848; background: #e5f3e7; padding: .12rem .5rem; font-size: .83rem; font-weight: 800; }
+.passage-subtitle { font: 700 1.2rem/1.35 Georgia, "Times New Roman", serif; margin: .68rem 0 .15rem; }
+.passage-paragraph { margin: .45rem 0 .69rem; overflow-wrap: anywhere; }
+.passage-paragraph:last-child { margin-bottom: .25rem; }
+.guide-writing, .guide-cue { margin: .35rem 0 .63rem; }
+.guide-writing textarea { margin-top: .38rem; }
+.guide-cue p { margin: .25rem 0; }
+.guide-field label { font-size: 1.09rem; }
+
+#evidence-dialog {
+  width: min(880px, calc(100% - 20px));
+  height: min(790px, 90dvh);
+  padding: 0;
+  border: 1px solid #a9c4bb;
+  border-radius: 18px;
+  color: var(--ink);
+  background: #fff;
+}
+#evidence-dialog::backdrop { background: #143940bc; }
+#evidence-content { display: grid; height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; }
+#evidence-content .passage { overflow-y: auto; border: 0; border-radius: 0; }
+.evidence-header, .evidence-footer { padding: .65rem clamp(.65rem,2vw,1.14rem); }
+.evidence-header { display: flex; gap: .5rem; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); }
+.evidence-header h3 { margin: 0; font-size: clamp(1rem, 2.4vw, 1.18rem); }
+.evidence-header button { flex: 0 0 auto; }
+.evidence-footer { border-top: 1px solid var(--line); }
+.evidence-count { color: #135748; font-weight: 800; }
+.evidence-sentence {
+  display: inline;
+  padding: .1rem .25rem;
+  margin: .1rem .07rem;
+  background: #f0f7f5;
+  border: 1px solid #c7dfd8;
+  border-radius: 6px;
+  color: #174249;
+  font: inherit;
+  text-align: left;
+}
+.evidence-sentence[aria-pressed="true"] { color: #16422f; border-color: #278567; background: #ccebd9; box-shadow: inset 0 -2px 0 #84c6a4; }
+@media (max-width: 720px) {
+  .reading-workspace { grid-template-columns: 1fr; }
+  .reading-tasks { grid-row: 1; }
+  .evidence-header button { padding-inline: .48rem; }
+}
