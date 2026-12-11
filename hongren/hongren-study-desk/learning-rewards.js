@@ -258,6 +258,26 @@ window.HongrenRewards = (() => {
       return 1;
     });
   }
+  function recordMetroPoints(oldScore, moves) {
+    if (!Number.isSafeInteger(oldScore) || oldScore < 0 || !Array.isArray(moves)) return false;
+    return update((state) => {
+      const history = state.metroMoves ??= {};
+      let changed = false;
+      if (!state.metroPointsTransferred) {
+        state.points += oldScore;
+        state.metroPointsTransferred = true;
+        changed = true;
+      }
+      for (const {id, delta} of moves) {
+        if (typeof id !== 'string' || !/^[A-Za-z0-9_:-]{1,110}$/.test(id)
+            || (delta !== 2 && delta !== -1) || Object.hasOwn(history, id)) continue;
+        history[id] = true;
+        state.points = Math.max(0, state.points + delta);
+        changed = true;
+      }
+      return changed;
+    });
+  }
   function awardPaperQuestions(questionIds) {
     if (!questionIds.length) return Promise.resolve(0);
     return update((state) => {
@@ -388,6 +408,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
