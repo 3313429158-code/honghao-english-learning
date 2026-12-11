@@ -221,7 +221,7 @@ window.HongrenRewards = (() => {
     { required: ['w4', 'w6', 'w7', 'w8'], practice: ['w1', 'w2', 'w3', 'w5', 'w9', 'w10', 'w11'] },
     { required: ['s2', 's3', 's5', 's6'], practice: ['s1', 's4', 's7'] },
     { required: ['r5', 'r6', 'r7', 'r3'], practice: ['r1', 'r2', 'r4'] },
-    { required: ['g15', 'g16', 'g17', 'g18'], practice: Array.from({ length: 56 }, (_, index) => 'g' + (index + 19)) },
+    { required: ['g15', 'g16', 'g17', 'g18'], practice: Array.from({ length: 108 }, (_, index) => 'g' + (index + 19)) },
     { required: ['g1', 'g5', 'g8', 'g11'], practice: ['g2', 'g3', 'g4', 'g6', 'g7', 'g9', 'g10', 'g12', 'g13', 'g14'] },
     { required: ['l1', 'l2', 'l3', 'l4'], practice: [] },
     { required: ['t2', 'u1', 'u2', 'u3'], practice: ['t1'] }

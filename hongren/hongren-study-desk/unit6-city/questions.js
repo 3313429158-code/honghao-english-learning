@@ -16,6 +16,135 @@ const grammarChoice = (id, ask, quote, choices, correct, hint, note) =>
 const grammarFix = (id, quote, wrongWord, accepted, hint, note, ask = '点出错词，只填改好的词。') =>
   ({ id: 'g' + id, type: 'wordCorrection', ask, quote, wrongWord, accepted, hint, note });
 
+const reviewOrder = (id, ask, location, hint, order) => {
+  const words = ['There is', 'nothing', location + '.'];
+  return {
+    id: 'g' + id, type: 'order', ask, tokens: order.map((index) => words[index]),
+    correct: words.map((_, index) => order.indexOf(index)),
+    hint, note: 'There is nothing ' + location + '. 地点放在句末。'
+  };
+};
+
+const unit6GrammarReview = [
+  {
+    id: 'things', title: '没有东西或事情', sources: [19, 28, 34, 42, 44, 47, 67, 74],
+    variants: [
+      grammarBlank(75, '抽屉里什么都没有。', 'There is ___ in the drawer.', ['nothing'], '这里说的是东西。', '抽屉是空的，用 nothing。'),
+      grammarFix(76, 'I bought nobody at the market.', 'nobody', ['nothing'], '买的是东西。', 'I bought nothing. 我什么都没买。', '我在市场什么都没买。点出错词，再改好。'),
+      grammarBlank(77, '午饭后什么事都没发生。', '___ happened after lunch.', ['nothing'], '这里说的是事情。', 'Nothing happened. 什么事也没发生。'),
+      grammarBlank(78, '我在口袋里什么也没找到。', 'I found ___ in my pocket.', ['nothing'], '口袋里装的是东西。', '填 nothing，表示什么东西都没找到。')
+    ]
+  },
+  {
+    id: 'people', title: '没有人', sources: [15, 29, 41, 43, 45, 48],
+    variants: [
+      grammarBlank(79, '没有人来参加聚会。', '___ came to the party.', ['nobody', 'no one'], '来参加聚会的是人。', 'Nobody 和 No one 都可以。'),
+      grammarFix(80, 'I saw nothing at the door.', 'nothing', ['nobody', 'no one'], '中文说没看到人。', '表示没看到任何人，用 nobody 或 no one。', '我在门口一个人也没看到。点出错词，再改好。'),
+      grammarBlank(81, '没有人帮了那只小狗。', '___ helped the little dog.', ['nobody', 'no one'], '想想谁没有做这个动作。', '没人帮忙，用 Nobody 或 No one。'),
+      grammarBlank(82, '我在礼堂里没看到任何人。', 'I saw ___ in the hall.', ['nobody', 'no one'], '这里是“没有人”。', 'nobody 和 no one 都能放在 saw 后。')
+    ]
+  },
+  {
+    id: 'spelling', title: 'no one 的拼写', sources: [20, 35, 46, 71],
+    variants: [
+      grammarFix(83, 'Noone knows my name.', 'noone', ['no one'], '看句首的写法。', 'No 和 one 分开写。', '点出拼错的地方，填正确写法。'),
+      grammarBlank(84, '用 no 和 one 填空。', '___ wanted the last apple.', ['no one'], '想想要不要留空格。', 'No one 分开写。'),
+      grammarFix(85, 'Noone answered my letter.', 'noone', ['no one'], '注意两个词之间的空格。', 'Noone → No one。', '点出拼错的地方，填正确写法。'),
+      grammarBlank(86, '用 no 和 one 填空。', '___ played the piano.', ['no one'], '“没有人”的这种写法有两个词。', 'No one played the piano.')
+    ]
+  },
+  {
+    id: 'present', title: '现在用 is', sources: [22, 36, 49, 51, 53, 55, 72],
+    variants: [
+      grammarBlank(87, '现在这个房间里没有人。填 be 动词。', 'No one ___ in this room now.', ['is'], 'now 表现在，No one 按单数。', '这里用 is。'),
+      grammarFix(88, 'There are nothing under the bed now.', 'are', ['is'], 'now 表现在，nothing 按单数。', 'are → is。'),
+      grammarBlank(89, '现在柜子里什么都没有。填 be 动词。', 'There ___ nothing in the cupboard now.', ['is'], '看时间，再看 nothing。', 'nothing 搭配 is。'),
+      grammarFix(90, 'Nobody were at the front desk now.', 'were', ['is'], '这里说现在。', 'Nobody 按单数处理，用 is。')
+    ]
+  },
+  {
+    id: 'past', title: '过去用 was', sources: [18, 21, 30, 37, 50, 52, 54, 68],
+    variants: [
+      grammarBlank(91, '昨晚厨房里什么也没有。填 be 动词。', 'There ___ nothing in the kitchen last night.', ['was'], 'last night 说的是过去。', 'nothing 按单数处理，过去用 was。'),
+      grammarFix(92, 'No one were at the pool yesterday.', 'were', ['was'], 'yesterday 是过去，No one 按单数。', 'were → was。'),
+      grammarBlank(93, '刚才电梯里没有人。填 be 动词。', 'Nobody ___ in the lift a minute ago.', ['was'], 'ago 表示以前。', '过去用 was。'),
+      grammarFix(94, 'There is nothing on the menu yesterday.', 'is', ['was'], 'yesterday 表过去。', 'is → was。')
+    ]
+  },
+  {
+    id: 'third-s', title: '普通动词加 -s', sources: [16, 23, 26, 31, 38, 40, 56, 57, 70],
+    variants: [
+      grammarBlank(95, '填 need 的正确形式。', 'No one ___ a coat in summer.', ['needs'], 'No one 作主语，这里说一般情况。', 'need → needs。'),
+      grammarFix(96, 'Nobody play football here on Fridays.', 'play', ['plays'], 'on Fridays 表每周的习惯。', 'play → plays。'),
+      grammarBlank(97, '填 speak 的正确形式。', 'Nobody ___ English at home.', ['speaks'], 'Nobody 作单数主语。', 'speak → speaks。'),
+      grammarFix(98, 'No one drink tea with lunch here.', 'drink', ['drinks'], '句子说的是习惯。', 'drink → drinks。')
+    ]
+  },
+  {
+    id: 'third-es', title: '普通动词加 -es', sources: [32, 58],
+    variants: [
+      grammarBlank(99, '填 wash 的正确形式。', 'No one ___ the cups after lunch.', ['washes'], 'wash 以 sh 结尾。', 'wash 加 -es。'),
+      grammarFix(100, 'Nobody fix bikes here on Mondays.', 'fix', ['fixes'], 'fix 以 x 结尾。', 'fix → fixes。'),
+      grammarBlank(101, '填 teach 的正确形式。', 'Nobody ___ art here on Sundays.', ['teaches'], 'teach 以 ch 结尾。', 'teach → teaches。'),
+      grammarFix(102, 'No one go to the park on Fridays.', 'go', ['goes'], '这里说的是每周的习惯。', 'go → goes。')
+    ]
+  },
+  {
+    id: 'third-y', title: '三单变 y 为 i 再加 -es', sources: [59],
+    variants: [
+      grammarBlank(103, '填 carry 的正确形式。', 'No one ___ a schoolbag on Sports Day.', ['carries'], 'carry 末尾是 r 加 y。', 'carry → carries。'),
+      grammarFix(104, 'Nobody try this game on weekends.', 'try', ['tries'], 'try 末尾是 r 加 y。', 'try → tries。'),
+      grammarBlank(105, '填 fly 的正确形式。', 'Nobody ___ a kite here in winter.', ['flies'], 'fly 末尾是 l 加 y。', 'fly → flies。'),
+      grammarFix(106, 'No one tidy this room on Saturdays.', 'tidy', ['tidies'], 'tidy 末尾是 d 加 y。', 'tidy → tidies。')
+    ]
+  },
+  {
+    id: 'third-has', title: 'have 的三单是 has', sources: [60],
+    variants: [
+      grammarBlank(107, '填 have 的正确形式。', 'No one ___ a blue umbrella.', ['has'], '要用 have 的三单。', 'have → has。'),
+      grammarFix(108, 'Nobody have a ticket for this train.', 'have', ['has'], 'Nobody 按单数处理。', 'have → has。'),
+      grammarBlank(109, '填 have 的正确形式。', 'Nobody ___ a spare pencil.', ['has'], 'have 的三单是特殊形式。', '这里填 has。'),
+      grammarFix(110, 'No one have time to stop.', 'have', ['has'], 'No one 按单数处理。', 'have → has。')
+    ]
+  },
+  {
+    id: 'can', title: 'can 后接动词原形', sources: [17, 24, 27, 39, 61, 62, 63, 64, 65, 69, 73],
+    variants: [
+      grammarBlank(111, '填 draw 的正确形式。', 'No one can ___ a perfect circle.', ['draw'], '先找 can。', 'can 后接原形 draw。'),
+      grammarFix(112, 'Nobody can closes the big gate.', 'closes', ['close'], '检查 can 后面的词。', 'closes → close。'),
+      grammarBlank(113, '填 hear 的正确形式。', 'Nobody can ___ the bell from here.', ['hear'], '看看空格前的 can。', 'can 后面填原形 hear。'),
+      grammarFix(114, 'No one can climbs this tree.', 'climbs', ['climb'], 'can 后用原形。', 'climbs → climb。')
+    ]
+  },
+  {
+    id: 'can-be', title: 'can 后用 be', sources: [33],
+    variants: [
+      grammarBlank(115, '填 be 的正确形式。', 'Nobody can ___ right all the time.', ['be'], 'can 后用原形。', '填 be，表示“没人能一直正确”。'),
+      grammarFix(116, 'No one can is first every time.', 'is', ['be'], 'is 的原形是什么？', 'can 后接 be。'),
+      grammarBlank(117, '填 be 的正确形式。', 'Nobody can ___ ready in ten seconds.', ['be'], '空格前有 can。', 'can 后用 be。'),
+      grammarFix(118, 'Nobody can are in three places at once.', 'are', ['be'], 'are 的原形是 be。', 'are → be。')
+    ]
+  },
+  {
+    id: 'can-have', title: 'can 后用 have', sources: [66],
+    variants: [
+      grammarBlank(119, '填 have 的正确形式。', 'No one can ___ a second turn today.', ['have'], 'can 后用原形。', '填 have。'),
+      grammarFix(120, 'Nobody can has both prizes.', 'has', ['have'], 'has 的原形是什么？', 'has → have。'),
+      grammarBlank(121, '填 have 的正确形式。', 'Nobody can ___ all the stickers.', ['have'], '空格前有 can。', 'can 后接 have。'),
+      grammarFix(122, 'No one can has lunch in this room.', 'has', ['have'], '先看 can，再检查后面的动词。', 'has → have。')
+    ]
+  },
+  {
+    id: 'order', title: '用 There is nothing 组句', sources: [25],
+    variants: [
+      reviewOrder(123, '点词块，拼出“桌底下什么也没有”。', 'under the table', '先说没有东西，再说地点。', [1, 2, 0]),
+      reviewOrder(124, '点词块，拼出“架子上什么也没有”。', 'on the shelf', '从 There is 开始。', [0, 2, 1]),
+      reviewOrder(125, '点词块，拼出“瓶子里什么也没有”。', 'in the bottle', '地点 in the bottle 放在后面。', [2, 0, 1]),
+      reviewOrder(126, '点词块，拼出“门后什么也没有”。', 'behind the door', '先找 There is，再放 nothing。', [1, 0, 2])
+    ]
+  }
+];
+
 const unit6ExtraGrammarQuestions = [
   grammarChoice(34, '钱包里什么都没有。选一个词。', 'There is ___ in my wallet.',
     ['nobody', 'nothing'], 1, '钱包里少的是东西。', 'nothing 表示“没有任何东西”。'),

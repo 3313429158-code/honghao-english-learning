@@ -179,7 +179,7 @@ function wordCorrection(question, line, submit, isSolved) {
   return exercise;
 }
 
-function questionCard(question, index, { review = false, onAttempt } = {}) {
+function questionCard(question, index, { review = false, reviewResult, onAttempt } = {}) {
   const card = make('article', 'question');
   const title = make('h3', '', (index + 1) + '. ' + (question.icon ? question.icon + ' ' : '') + question.ask);
   title.id = 'question-' + question.id;
@@ -198,8 +198,8 @@ function questionCard(question, index, { review = false, onAttempt } = {}) {
   if (followup) add(card, followup);
   let busy = false;
   let solved = false;
-  let reviewed = false;
-  let earnedBeforeReview = false;
+  let reviewed = reviewResult === 'clean' || reviewResult === 'corrected';
+  let earnedBeforeReview = reviewed;
   const isSolved = (records) => review ? reviewed : Boolean(records[question.id]);
   const refresh = (records) => {
     solved = isSolved(records);
@@ -393,19 +393,32 @@ function renderGrammar(station) {
   const content = make('section', 'grammar-phase');
   const controls = make('div', 'grammar-controls');
   const previous = button('返回', () => showCard(current - 1, true));
-  const next = button('继续', () => showCard(current + 1, true), 'primary');
+  const next = button('继续', () => {
+    if (canContinueReview()) showPractice();
+    else showCard(current + 1, true);
+  }, 'primary');
 
   const practicePhase = unit6GrammarLesson.findIndex((phase) => phase.practice);
   const groups = unit6GrammarPracticeSets;
   const questions = new Map(station.questions.map((question) => [question.id, question]));
   const mistakes = local.grammarMistakes ??= {};
+  const reviewRounds = local.grammarReviewRounds ??= {};
   const retryGroup = 'mistakes';
   const classGroup = groups[0];
   let groupId = groups.some((group) => group.id === local.grammarSet) || local.grammarSet === retryGroup
     ? local.grammarSet : classGroup.id;
-  let groupIds = [];
+  let practiceCards = [];
   let screens = [];
   let current = 0;
+  const pendingCategories = () => unit6GrammarReview.filter((category) =>
+    category.sources.some((id) => mistakes['g' + id]));
+  const answered = (result) => result === 'clean' || result === 'corrected';
+  const finishedPair = (round) => Object.values(round.answers).filter(answered).length === 2;
+  const canContinueReview = () => {
+    const round = screens[current]?.round;
+    return round && finishedPair(round) && screens[current + 1]?.phaseIndex !== practicePhase
+      && pendingCategories().length > 0;
+  };
 
   const groupPicker = make('select');
   const pickerLabel = make('label', 'study-select');
@@ -419,25 +432,41 @@ function renderGrammar(station) {
   reviewOption.value = retryGroup;
   add(groupPicker, reviewOption);
   const showMistakeCount = () => {
-    reviewOption.textContent = '错题重练 · ' + Object.keys(mistakes).length + ' 题';
+    reviewOption.textContent = '错题重练 · ' + pendingCategories().length + ' 类';
   };
   showMistakeCount();
 
+  function makeReviewCards() {
+    return pendingCategories().flatMap((category) => {
+      let round = reviewRounds[category.id] ??= { pair: 0, answers: {} };
+      if (finishedPair(round)) {
+        round = reviewRounds[category.id] = { pair: 1 - round.pair, answers: {} };
+      }
+      const pairStart = round.pair * 2;
+      return category.variants.slice(pairStart, pairStart + 2)
+        .map((question) => ({ id: question.id, question, category, round }));
+    });
+  }
+
   function buildScreens() {
     const group = groups.find((entry) => entry.id === groupId);
-    groupIds = group ? group.questions.map((id) => 'g' + id) : Object.keys(mistakes).filter((id) => questions.has(id));
+    practiceCards = group ? group.questions.map((id) => ({ id: 'g' + id })) : makeReviewCards();
     screens = unit6GrammarLesson.flatMap((phase, phaseIndex) => {
       if (!phase.practice) return phase.cards.map((card, index) => ({ phaseIndex, card, index }));
-      if (!groupIds.length) return [{ phaseIndex, index: 0 }];
-      return groupIds.map((id, index) => ({ phaseIndex, id, index }));
+      if (!practiceCards.length) return [{ phaseIndex, index: 0 }];
+      return practiceCards.map((card, index) => ({ ...card, phaseIndex, index }));
     });
+  }
+
+  function firstPendingReview() {
+    return Math.max(0, practiceCards.findIndex(({ id, round }) => !answered(round.answers[id])));
   }
 
   function showPractice() {
     buildScreens();
     const first = screens.findIndex((screen) => screen.phaseIndex === practicePhase);
     const solved = getProgress().solved;
-    const pending = groupId === retryGroup ? 0 : groupIds.findIndex((id) => !solved[id]);
+    const pending = groupId === retryGroup ? firstPendingReview() : practiceCards.findIndex(({ id }) => !solved[id]);
     showCard(first + Math.max(0, pending), true);
   }
   groupPicker.addEventListener('change', () => {
@@ -445,25 +474,58 @@ function renderGrammar(station) {
     showPractice();
   });
 
+  function renderPracticeCard(screen) {
+    const { id, index, question, category, round } = screen;
+    const body = make('div', 'study-content study-practice');
+    if (!category) {
+      add(body, questionCard(questions.get(id), index, {
+        onAttempt(correct) {
+          if (correct) return;
+          mistakes[id] = true;
+          showMistakeCount();
+          saveLocal();
+        }
+      }));
+      return body;
+    }
+
+    const result = make('p', 'study-result review-result');
+    result.setAttribute('role', 'status');
+    const showReviewResult = () => {
+      if (!finishedPair(round)) return;
+      const passed = Object.values(round.answers).every((answer) => answer === 'clean');
+      result.textContent = passed ? '这类两题都一次答对了。' : '这类还需巩固，下轮会换两道题。';
+    };
+    const onAttempt = (correct) => {
+      round.answers[id] = correct ? (round.answers[id] === 'wrong' ? 'corrected' : 'clean') : 'wrong';
+      if (finishedPair(round) && Object.values(round.answers).every((answer) => answer === 'clean')) {
+        for (const source of category.sources) delete mistakes['g' + source];
+        reviewRounds[category.id] = { pair: 1 - round.pair, answers: {} };
+      }
+      showReviewResult();
+      showMistakeCount();
+      if (screens[current] === screen && canContinueReview()) next.textContent = '再练一轮';
+      saveLocal();
+    };
+    add(body, questionCard({ ...question, topic: '变式练习 · ' + category.title }, index, {
+      review: true,
+      reviewResult: round.answers[id],
+      onAttempt
+    }), result);
+    showReviewResult();
+    return body;
+  }
+
   function showCard(index, focus = false) {
     if (index < 0 || index > screens.length) return;
     current = index;
     activeQuestions = [];
     const screen = screens[index];
     const inPractice = screen?.phaseIndex === practicePhase;
-    const review = groupId === retryGroup;
     pickerLabel.hidden = !inPractice;
     groupPicker.value = groupId;
     if (screen?.id) {
-      const body = make('div', 'study-content study-practice');
-      const onAttempt = (correct) => {
-        if (!correct) mistakes[screen.id] = true;
-        else if (review) delete mistakes[screen.id];
-        showMistakeCount();
-        saveLocal();
-      };
-      add(body, questionCard(questions.get(screen.id), screen.index, { review, onAttempt }));
-      content.replaceChildren(body);
+      content.replaceChildren(renderPracticeCard(screen));
     } else if (inPractice) {
       content.replaceChildren(renderGrammarCard({ icon: '✓', title: '暂时没有错题', line: '换一组继续练吧。' }));
     } else if (screen) {
@@ -485,7 +547,7 @@ function renderGrammar(station) {
       else step.removeAttribute('aria-current');
     }
     const currentCount = inPractice ? (screen.id ? screen.index + 1 : 0) : Math.min(index + 1, screens.length);
-    const totalCount = inPractice ? groupIds.length : screens.length;
+    const totalCount = inPractice ? practiceCards.length : screens.length;
     progress.max = Math.max(1, totalCount);
     progress.value = currentCount;
     progress.setAttribute('aria-label', inPractice ? '题组进度' : '语法课学习进度');
@@ -493,7 +555,7 @@ function renderGrammar(station) {
     previous.hidden = index === 0;
     next.hidden = !screen;
     next.textContent = inPractice
-      ? (screens[index + 1]?.phaseIndex === practicePhase ? '下一题' : '去口答')
+      ? (screens[index + 1]?.phaseIndex === practicePhase ? '下一题' : canContinueReview() ? '再练一轮' : '去口答')
       : (index === screens.length - 1 ? '完成' : '继续');
     if (focus) {
       local.grammarSet = groupId;
@@ -518,9 +580,9 @@ function renderGrammar(station) {
   add(panel, nav, pickerLabel, status, content, controls);
   buildScreens();
   let savedIndex = local.grammarCard ?? 0;
-  if (local.grammarPhase === practicePhase && groupId === retryGroup) savedIndex = 0;
+  if (local.grammarPhase === practicePhase && groupId === retryGroup) savedIndex = firstPendingReview();
   if (local.grammarPhase === practicePhase && !local.grammarSet) {
-    savedIndex = Math.max(0, groupIds.indexOf(station.classwork[savedIndex]));
+    savedIndex = Math.max(0, practiceCards.findIndex(({ id }) => id === station.classwork[savedIndex]));
   }
   const initial = screens.findIndex((screen) => screen.phaseIndex === (local.grammarPhase ?? 0) && screen.index === savedIndex);
   showCard(Math.max(0, initial));

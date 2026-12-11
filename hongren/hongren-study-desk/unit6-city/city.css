@@ -328,6 +328,8 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
 .study-select span { font-weight: 750; white-space: nowrap; }
 .study-select select { width: min(100%, 19rem); min-width: 0; min-height: 44px; color: var(--ink); padding: .4rem .65rem; border: 2px solid #d5c6ea; border-radius: 10px; background: #fff; }
 .study-result { margin: .15rem 0; font-weight: 800; color: #50378d; }
+.review-result { justify-self: start; margin-top: .65rem; }
+.review-result:empty { display: none; }
 .grammar-controls { display: flex; gap: .62rem; justify-content: space-between; margin-top: .82rem; }
 .grammar-mode .grammar-controls button, .grammar-mode .study-practice .primary { min-height: 50px; border: 2px solid #d9cce9; border-bottom-width: 4px; border-radius: 14px; padding: .48rem 1.05rem; }
 .grammar-mode .grammar-controls .primary, .grammar-mode .study-practice .primary { color: #fff; background: #5a41a7; border-color: #43307d; }
