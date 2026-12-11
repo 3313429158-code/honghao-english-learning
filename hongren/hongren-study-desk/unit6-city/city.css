@@ -301,6 +301,28 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
 .study-practice .question h3 { font-size: clamp(1.21rem, 3vw, 1.52rem); line-height: 1.43; }
 .study-practice blockquote { margin: .5rem 0 .95rem; padding: .72rem .88rem; border: 0; border-radius: 12px; background: #f3edff; font: 700 clamp(1.22rem, 3.5vw, 1.5rem)/1.42 'Trebuchet MS', 'Arial', sans-serif; }
 .study-practice .short-answer { min-height: 48px; border: 2px solid #dacde9; border-radius: 12px; }
+.study-practice .word-correction-words { display: flex; flex-wrap: wrap; gap: .4rem; }
+.word-correction-tile {
+  min-height: 44px;
+  padding: .24rem .62rem;
+  border: 2px solid #d9cde9;
+  border-bottom-width: 4px;
+  border-radius: 11px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.word-correction-tile[aria-pressed="true"] {
+  border-color: #8c6bc5;
+  background: #eadcfa;
+  color: #41277c;
+}
+.word-correction-tile.corrected {
+  border-color: #87b798;
+  background: #e3f5e8;
+  color: #205539;
+}
+.word-correction-form .short-answer { width: min(100%, 15rem); }
 .study-practice .grammar-followup { margin-top: .4rem; color: #4c4562; }
 .study-practice .study-extra { justify-self: start; width: 100%; margin-top: .85rem; }
 .study-select { display: grid; gap: .3rem; margin: .62rem 0; }

@@ -120,6 +120,65 @@ function normalizeWrittenAnswer(value, type) {
   const answer = value.trim().toLowerCase().replace(/\s+/g, ' ');
   return type === 'correction' || type === 'sentence' ? answer.replace(/[.。]$/, '') : answer;
 }
+
+function wordCorrection(question, line, submit) {
+  const exercise = make('div', 'word-correction');
+  const words = make('blockquote', 'english word-correction-words');
+  words.lang = 'en';
+  const form = make('form', 'row word-correction-form');
+  form.hidden = true;
+  const input = make('input', 'short-answer');
+  input.lang = 'en';
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.maxLength = 35;
+  input.placeholder = '只填改好的词';
+  input.required = true;
+  const check = make('button', 'primary', '检查');
+  check.type = 'submit';
+  add(form, input, check);
+  add(exercise, words, form);
+
+  const tiles = [];
+  let selected = null;
+  let submittedReplacement;
+  let incorrectWordTile;
+  for (const part of question.quote.matchAll(/([A-Za-z]+(?:['’][A-Za-z]+)*)([^A-Za-z\s]*)/g)) {
+    const [, word, punctuation] = part;
+    const tile = button(word + punctuation, () => {
+      if (selected !== word.toLowerCase()) input.value = '';
+      selected = word.toLowerCase();
+      input.setAttribute('aria-label', '把 ' + word + ' 改成什么？');
+      for (const other of tiles) other.setAttribute('aria-pressed', String(other === tile));
+      line.textContent = '';
+      form.hidden = false;
+      input.focus();
+    }, 'word-correction-tile');
+    tile.setAttribute('aria-pressed', 'false');
+    if (word.toLowerCase() === question.wrongWord) incorrectWordTile = { tile, word, punctuation };
+    tiles.push(tile);
+    add(words, tile);
+  }
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const replacement = normalizeWrittenAnswer(input.value, 'wordCorrection');
+    const correct = selected === question.wrongWord && question.accepted.includes(replacement);
+    if (correct) submittedReplacement = replacement;
+    return submit(correct);
+  });
+  activeQuestions.push((records) => {
+    if (!records[question.id]) return;
+    form.hidden = true;
+    const { tile, word, punctuation } = incorrectWordTile;
+    const replacement = submittedReplacement ?? question.accepted[0];
+    tile.textContent = (word[0] === word[0].toUpperCase()
+      ? replacement[0].toUpperCase() + replacement.slice(1) : replacement) + punctuation;
+    for (const other of tiles) other.setAttribute('aria-pressed', 'false');
+    tile.classList.add('corrected');
+  });
+  return exercise;
+}
+
 function questionCard(question, index) {
   const card = make('article', 'question');
   const title = make('h3', '', (index + 1) + '. ' + (question.icon ? question.icon + ' ' : '') + question.ask);
@@ -127,7 +186,7 @@ function questionCard(question, index) {
   card.setAttribute('aria-labelledby', title.id);
   if (question.topic) add(card, make('p', 'source-note practice-topic', question.topic));
   add(card, title);
-  if (question.quote) {
+  if (question.quote && question.type !== 'wordCorrection') {
     const quote = make('blockquote', 'english', question.quote);
     quote.lang = 'en';
     add(card, quote);
@@ -202,6 +261,8 @@ function questionCard(question, index) {
     add(actions, reset, check);
     add(interactive, selected, tiles, actions);
     draw();
+  } else if (question.type === 'wordCorrection') {
+    add(interactive, wordCorrection(question, line, submit));
   } else if (Object.hasOwn(writtenQuestionFields, question.type)) {
     const { placeholder, check: checkLabel, limit } = writtenQuestionFields[question.type];
     const form = make('form', question.type === 'correction' || question.type === 'sentence' ? 'row correction-form' : 'row');
@@ -267,7 +328,8 @@ function renderGrammarCard(card) {
       const item = make('div', 'study-example');
       const sentence = make('p', 'study-english');
       sentence.lang = 'en';
-      add(sentence, start + ' ', make('mark', '', word), ' ' + end);
+      if (start) add(sentence, start + ' ');
+      add(sentence, make('mark', '', word), end.startsWith('.') ? end : ' ' + end);
       add(item, make('span', 'study-example-label', label), sentence);
       add(group, item);
     }
@@ -309,8 +371,6 @@ function renderGrammarPractice(station, id, index) {
   const body = make('div', 'study-content study-practice');
   const mainCard = questionCard(question, index);
   add(body, mainCard);
-  if (index + 1 !== station.classwork.length) return body;
-
   const optional = station.questions.filter((item) => !station.classwork.includes(item.id));
   const label = make('span', '', '挑一道再练');
   const select = make('select');
@@ -326,7 +386,7 @@ function renderGrammarPractice(station, id, index) {
   add(selection, label, select);
   const exercise = make('div', 'study-extra-question');
   const coreRefresh = activeQuestions.slice();
-  const extra = expandable('再练一题', 'study-disclosure study-extra', selection, exercise);
+  const extra = expandable('加练 ' + optional.length + ' 题', 'study-disclosure study-extra', selection, exercise);
   const showSelected = () => { mainCard.hidden = extra.open && Boolean(select.value); };
   extra.addEventListener('toggle', showSelected);
   select.addEventListener('change', () => {

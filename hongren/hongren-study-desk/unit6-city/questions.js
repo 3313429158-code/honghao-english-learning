@@ -55,17 +55,23 @@ const cityLesson = [
     questions: [
       { id: 'g15', type: 'blank', ask: '走进博物馆，里面没有人。填上合适的词。', quote: '___ is in the museum.', accepted: ['nobody', 'no one'], hint: '这里说的是人。可以用一个词，也可以用两个词。', note: 'Nobody is in the museum. 和 No one is in the museum. 都正确。no one 分开写。', followup: '换用另一个正确说法，再读一遍完整句子。' },
       { id: 'g16', type: 'blank', ask: '没有人住在这里。用一般现在时填空。', quote: 'No one ___ (live) here.', accepted: ['lives'], hint: '圈出主语 No one。它作主语时按单数处理。', note: 'No one lives here. 一般现在时里，live 用第三人称单数 lives。', followup: '如果加上 can，说“没有人能住这里”，lives 要怎么变？' },
-      { id: 'g17', type: 'correction', ask: '找出写错的动词，重写整句。', quote: 'Nobody can opens the window.', accepted: ['nobody can open the window'], hint: '先找到 can，检查它后面的动词。', note: 'Nobody can open the window. can 后面用 open 原形。', followup: '把 window 换成 door，重新说整句。' },
-      { id: 'g18', type: 'correction', ask: '昨天桌上什么都没有。改正 be 动词，重写整句。', quote: 'There were nothing on the desk yesterday.', accepted: ['there was nothing on the desk yesterday'], hint: '先找时间词，再看 nothing 搭配单数还是复数。', note: 'There was nothing on the desk yesterday. yesterday 表示过去，nothing 搭配单数 was。', followup: '把 yesterday 换成 now，was 又该换成什么？' },
+      { id: 'g17', type: 'wordCorrection', ask: '点出错词，只填改好的词。', quote: 'Nobody can opens the window.', wrongWord: 'opens', accepted: ['open'], hint: '找找 can 后面的动词。', note: 'opens → open。can 后用原形。' },
+      { id: 'g18', type: 'wordCorrection', ask: '点出错词，只填改好的词。', quote: 'There were nothing on the desk yesterday.', wrongWord: 'were', accepted: ['was'], hint: 'yesterday 表示过去。nothing 按单数处理。', note: 'were → was。nothing 在这里搭配 was。' },
       { id: 'g19', topic: '区分人和东西', type: 'blank', ask: '冰箱是空的。填上合适的词。', quote: 'There is ___ in the fridge.', accepted: ['nothing'], hint: '这里说的是没有东西。', note: 'There is nothing in the fridge. nothing 表示“什么东西都没有”。' },
-      { id: 'g20', topic: 'no one 的拼写', type: 'correction', ask: '改正拼写，重写整句。', quote: 'Noone was at the bus stop.', accepted: ['no one was at the bus stop'], hint: '检查开头。题目要练的是两个词的写法。', note: 'No one was at the bus stop. no one 分开写。' },
+      { id: 'g20', topic: 'no one 的拼写', type: 'wordCorrection', ask: '点出拼错的地方，填正确写法。', quote: 'Noone was at the bus stop.', wrongWord: 'noone', accepted: ['no one'], hint: '检查句首。正确的写法分成两个词。', note: 'Noone → No one。no 和 one 分开写。' },
       { id: 'g21', topic: '过去用 was', type: 'blank', ask: '用括号里的动词填空。', quote: 'Nobody ___ (be) in the park yesterday.', accepted: ['was'], hint: 'Nobody 按单数处理，yesterday 表示过去。', note: 'Nobody was in the park yesterday. 单数主语用过去式 was。' },
-      { id: 'g22', topic: '现在用 is', type: 'correction', ask: '改正 be 动词，重写整句。', quote: 'Nobody are here now.', accepted: ['nobody is here now'], hint: 'Nobody 是单数主语。这里说的是现在。', note: 'Nobody is here now. Nobody 搭配 is。' },
+      { id: 'g22', topic: '现在用 is', type: 'wordCorrection', ask: '点出错词，只填改好的词。', quote: 'Nobody are here now.', wrongWord: 'are', accepted: ['is'], hint: 'Nobody 按单数处理。now 表示现在。', note: 'are → is。Nobody 搭配 is。' },
       { id: 'g23', topic: '普通动词的三单', type: 'blank', ask: '用一般现在时填空。', quote: 'No one ___ (want) to leave.', accepted: ['wants'], hint: 'No one 按第三人称单数处理。', note: 'No one wants to leave. want 加 -s。' },
-      { id: 'g24', topic: 'can 后用原形', type: 'correction', ask: '改正动词，重写整句。', quote: 'Nobody can sees the sign.', accepted: ['nobody can see the sign'], hint: '先圈 can，再改它后面的词。', note: 'Nobody can see the sign. can 后用 see 原形。' },
+      { id: 'g24', topic: 'can 后用原形', type: 'wordCorrection', ask: '点出错词，只填改好的词。', quote: 'Nobody can sees the sign.', wrongWord: 'sees', accepted: ['see'], hint: '先找 can，再看它后面的词。', note: 'sees → see。can 后用原形。' },
       { id: 'g25', topic: '把词拼成整句', type: 'sentence', ask: '用 nothing 和 in my bag 说一句话，表示“包里什么也没有”。', accepted: ['there is nothing in my bag', 'nothing is in my bag'], hint: '说某个地方有什么，可以从 There is 开始。', note: 'There is nothing in my bag. 先说没有东西，再接 in my bag 说明地点。' },
       { id: 'g26', topic: '换条件再判断', type: 'blank', ask: '没有人用这把钥匙。用一般现在时填空。', quote: 'Nobody ___ (use) this key.', accepted: ['uses'], hint: '只有一个普通动词，主语是 Nobody。', note: 'Nobody uses this key. 在一般现在时里，use 的第三人称单数是 uses。' },
-      { id: 'g27', topic: '换条件再判断', type: 'blank', ask: '没有人能用这把钥匙。加了 can，重新填空。', quote: 'Nobody can ___ (use) this key.', accepted: ['use'], hint: '和上一题比，这里多了 can。', note: 'Nobody can use this key. can 后用 use 原形。' }
+      { id: 'g27', topic: '加了 can，动词怎么变？', type: 'blank', ask: '没有人能用这把钥匙。填出 use 的正确形式。', quote: 'Nobody can ___ (use) this key.', accepted: ['use'], hint: '找找空格前面的 can。', note: 'can 后用 use 原形。' },
+      { id: 'g28', topic: '什么事也没发生', type: 'blank', ask: '什么事也没发生。填上合适的词。', quote: '___ happened.', accepted: ['nothing'], hint: '这里说的是“事情”。', note: 'Nothing happened. nothing 也可以表示“什么事都没有”。' },
+      { id: 'g29', topic: '电话里的是人还是东西？', type: 'wordCorrection', ask: '没有人打电话。点出用错的词，再改好。', quote: 'Nothing called me.', wrongWord: 'nothing', accepted: ['nobody', 'no one'], hint: '在这里，打电话的是人。', note: 'Nobody 和 No one 都表示“没有人”。' },
+      { id: 'g30', topic: '换成昨天', type: 'blank', ask: '昨天书架上什么都没有。填 is 或 was。', quote: 'There ___ nothing on the shelf yesterday.', accepted: ['was'], hint: '看到 yesterday，想一想用哪个过去式。', note: 'yesterday 表示过去，nothing 搭配 was。' },
+      { id: 'g31', topic: '普通动词加 -s', type: 'wordCorrection', ask: '没有人喜欢这首歌。点出错词，只填改好的词。', quote: 'Nobody like this song.', wrongWord: 'like', accepted: ['likes'], hint: '这是一般现在时，Nobody 按单数处理。', note: 'like → likes。这里用第三人称单数。' },
+      { id: 'g32', topic: '普通动词加 -es', type: 'wordCorrection', ask: '在这里没人看电视。点出错词，只填改好的词。', quote: 'No one watch TV here.', wrongWord: 'watch', accepted: ['watches'], hint: 'watch 以 ch 结尾，变第三人称单数时加 -es。', note: 'watch → watches。No one 按单数处理。' },
+      { id: 'g33', topic: 'can 后的 be', type: 'wordCorrection', ask: '没有人能同时待在两个地方。点出错词，只填改好的词。', quote: 'No one can is in two places at once.', wrongWord: 'is', accepted: ['be'], hint: '找找 can。哪个词是 is 的原形？', note: 'is → be。can 后连 be 动词也用原形。' }
     ]
   },
   {
