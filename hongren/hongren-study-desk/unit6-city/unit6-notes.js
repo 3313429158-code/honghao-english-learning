@@ -77,7 +77,7 @@ const unit6GrammarLesson = [
           ['没有东西', 'There is', 'nothing', 'in the box.'],
           ['没有人', 'There is', 'nobody', 'in the classroom.']
         ],
-        tip: 'nobody 连写。no one 分开写，两个都表示没有人。'
+        tip: '说东西用 nothing。说人用 nobody 或 no one。'
       },
       {
         icon: '🧊', title: '冰箱空空的',
@@ -85,6 +85,29 @@ const unit6GrammarLesson = [
         choices: ['nothing', 'nobody', 'no one'], correct: 0,
         success: '冰箱里没东西，用 nothing。',
         tip: '题目说少了东西，还是少了人？'
+      },
+      {
+        icon: '👋', title: '没有人，可以怎么说？',
+        examples: [
+          ['一个词', '', 'Nobody', 'called me.'],
+          ['两个词', '', 'No one', 'called me.']
+        ],
+        line: '这两句都表示「没有人给我打电话」。'
+      },
+      {
+        icon: '🚌', title: '哪个拼法正确？',
+        line: '___ was at the bus stop.', lang: 'en',
+        choices: ['Noone', 'No one'], correct: 1,
+        success: 'No one 分开写。Nobody 是另一个正确说法。',
+        tip: '注意 no 和 one 之间的空格。'
+      },
+      {
+        icon: '💭', title: 'nothing 也能说「没事」',
+        examples: [
+          ['没有东西', 'I found', 'nothing', 'in the bag.'],
+          ['没发生什么事', '', 'Nothing', 'happened.']
+        ],
+        tip: '看句子在说人、东西，还是事情。'
       }
     ]
   },
@@ -107,6 +130,29 @@ const unit6GrammarLesson = [
         tip: '这是一般现在时。先去找句子的主语。'
       },
       {
+        icon: '🧸', title: 'nothing 也搭配 is 或 was',
+        examples: [
+          ['现在', 'There', 'is', 'nothing on the desk now.'],
+          ['昨天', 'There', 'was', 'nothing on the desk yesterday.']
+        ],
+        tip: 'nothing 按单数处理。看时间决定用 is 还是 was。'
+      },
+      {
+        icon: '📚', title: '看到 yesterday，要用哪个？',
+        line: 'No one ___ in the library yesterday.', lang: 'en',
+        choices: ['is', 'was', 'were'], correct: 1,
+        success: 'yesterday 是过去。No one 按单数处理，用 was。',
+        tip: '先看时间，再看 No one 按单数还是复数。'
+      },
+      {
+        icon: '🔍', title: '普通动词怎么变？',
+        examples: [
+          ['like 加 -s', 'Nobody', 'likes', 'this song.'],
+          ['watch 加 -es', 'No one', 'watches', 'TV here.']
+        ],
+        tip: '一般现在时里，主语是 Nobody 或 No one 时，普通动词用第三人称单数形式。'
+      },
+      {
         icon: '🚪', title: '有 can，动词用原形',
         examples: [
           ['没有 can', 'Nobody', 'opens', 'this door.'],
@@ -120,6 +166,14 @@ const unit6GrammarLesson = [
         choices: ['opens', 'open'], correct: 1,
         success: '答对了！can 后面用原形 open。',
         tip: '先找 can，再看后面的动词。'
+      },
+      {
+        icon: '📍', title: 'can 后面也能用 be',
+        examples: [
+          ['没有 can', 'Nobody', 'is', 'here now.'],
+          ['有 can', 'Nobody can', 'be', 'in two places at once.']
+        ],
+        tip: 'be 是 is 的原形。第二句说「没人能同时待在两个地方」。'
       }
     ]
   },
@@ -132,7 +186,8 @@ const unit6GrammarLesson = [
     cards: [
       { icon: '🎒', title: '书包里什么也没有', line: '用英语说一句完整的话。', answer: 'There is nothing in my schoolbag.', tip: '说的是东西。地点是 in my schoolbag。' },
       { icon: '🔑', title: '没有人能打开门', line: '用 nobody 或 no one 试一试。', answer: 'Nobody can open the door. / No one can open the door.' },
-      { icon: '🪟', title: '把门换成窗户', line: '再说一次刚才的句子。', answer: 'Nobody can open the window. / No one can open the window.' }
+      { icon: '🪟', title: '把门换成窗户', line: '再说一次刚才的句子。', answer: 'Nobody can open the window. / No one can open the window.' },
+      { icon: '🕒', title: '把时间换成昨天', line: '用英语说「昨天教室里没有人」。', tip: '先选表示「没有人」的词，再想过去式。', answer: 'Nobody was in the classroom yesterday. / No one was in the classroom yesterday.' }
     ]
   }
 ];
