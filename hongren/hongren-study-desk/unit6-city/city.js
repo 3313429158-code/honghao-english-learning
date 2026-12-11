@@ -121,7 +121,7 @@ function normalizeWrittenAnswer(value, type) {
   return type === 'correction' || type === 'sentence' ? answer.replace(/[.。]$/, '') : answer;
 }
 
-function wordCorrection(question, line, submit) {
+function wordCorrection(question, line, submit, isSolved) {
   const exercise = make('div', 'word-correction');
   const words = make('blockquote', 'english word-correction-words');
   words.lang = 'en';
@@ -167,7 +167,7 @@ function wordCorrection(question, line, submit) {
     return submit(correct);
   });
   activeQuestions.push((records) => {
-    if (!records[question.id]) return;
+    if (!isSolved(records)) return;
     form.hidden = true;
     const { tile, word, punctuation } = incorrectWordTile;
     const replacement = submittedReplacement ?? question.accepted[0];
@@ -179,7 +179,7 @@ function wordCorrection(question, line, submit) {
   return exercise;
 }
 
-function questionCard(question, index) {
+function questionCard(question, index, { review = false, onAttempt } = {}) {
   const card = make('article', 'question');
   const title = make('h3', '', (index + 1) + '. ' + (question.icon ? question.icon + ' ' : '') + question.ask);
   title.id = 'question-' + question.id;
@@ -198,20 +198,36 @@ function questionCard(question, index) {
   if (followup) add(card, followup);
   let busy = false;
   let solved = false;
+  let reviewed = false;
+  let earnedBeforeReview = false;
+  const isSolved = (records) => review ? reviewed : Boolean(records[question.id]);
   const refresh = (records) => {
-    solved = Boolean(records[question.id]);
+    solved = isSolved(records);
     card.classList.toggle('solved', solved);
     if (followup) followup.hidden = !solved;
-    if (solved) showFeedback(line, 'good', '✓ 答对了 · 已记 2 积分。' + question.note);
+    if (solved) {
+      const result = earnedBeforeReview ? '✓ 这次答对了。' : '✓ 答对了 · 已记 2 积分。';
+      showFeedback(line, 'good', result + question.note);
+    }
     for (const control of interactive.querySelectorAll('button,input')) control.disabled = solved || busy;
   };
   activeQuestions.push(refresh);
-  const submit = (ok, feedback = line) => {
+  const submit = async (ok, feedback = line) => {
     if (busy || solved) return;
-    return award(question.id, ok, question.hint, feedback, (value) => {
-      busy = value;
-      refresh(getProgress().solved);
-    });
+    earnedBeforeReview = review && Boolean(getProgress().solved[question.id]);
+    if (!ok || !earnedBeforeReview) {
+      await award(question.id, ok, question.hint, feedback, (value) => {
+        busy = value;
+        refresh(getProgress().solved);
+      });
+    }
+    if (ok && getProgress().solved[question.id]) {
+      reviewed = true;
+      onAttempt?.(true);
+      if (review) syncProgress();
+    } else if (!ok) {
+      onAttempt?.(false);
+    }
   };
   if (question.audio) {
     const audio = make('audio', 'dictation-audio');
@@ -255,14 +271,14 @@ function questionCard(question, index) {
         showFeedback(line, 'try', '把所有词块放进去再核对。');
         return;
       }
-      submit(sequence.every((value, i) => value === question.correct[i]));
+      return submit(sequence.every((value, i) => value === question.correct[i]));
     }, 'primary');
     const actions = make('div', 'row');
     add(actions, reset, check);
     add(interactive, selected, tiles, actions);
     draw();
   } else if (question.type === 'wordCorrection') {
-    add(interactive, wordCorrection(question, line, submit));
+    add(interactive, wordCorrection(question, line, submit, isSolved));
   } else if (Object.hasOwn(writtenQuestionFields, question.type)) {
     const { placeholder, check: checkLabel, limit } = writtenQuestionFields[question.type];
     const form = make('form', question.type === 'correction' || question.type === 'sentence' ? 'row correction-form' : 'row');
@@ -279,7 +295,7 @@ function questionCard(question, index) {
     add(form, input, check);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      submit(question.accepted.includes(normalizeWrittenAnswer(input.value, question.type)));
+      return submit(question.accepted.includes(normalizeWrittenAnswer(input.value, question.type)));
     });
     add(interactive, form);
   } else {
@@ -295,7 +311,7 @@ function questionCard(question, index) {
     });
     add(interactive, list);
     activeQuestions.push((records) => {
-      if (records[question.id]) list.children[question.correct].classList.add('hit');
+      if (isSolved(records)) list.children[question.correct].classList.add('hit');
     });
   }
   return card;
@@ -366,75 +382,101 @@ function renderGrammarCard(card) {
   return body;
 }
 
-function renderGrammarPractice(station, id, index) {
-  const question = station.questions.find((item) => item.id === id);
-  const body = make('div', 'study-content study-practice');
-  const mainCard = questionCard(question, index);
-  add(body, mainCard);
-  const optional = station.questions.filter((item) => !station.classwork.includes(item.id));
-  const label = make('span', '', '挑一道再练');
-  const select = make('select');
-  const placeholder = make('option', '', '选一个要复习的知识点');
-  placeholder.value = '';
-  add(select, placeholder);
-  for (const [i, item] of optional.entries()) {
-    const option = make('option', '', (i + 1) + ' · ' + item.topic);
-    option.value = item.id;
-    add(select, option);
-  }
-  const selection = make('label', 'study-select');
-  add(selection, label, select);
-  const exercise = make('div', 'study-extra-question');
-  const coreRefresh = activeQuestions.slice();
-  const extra = expandable('加练 ' + optional.length + ' 题', 'study-disclosure study-extra', selection, exercise);
-  const showSelected = () => { mainCard.hidden = extra.open && Boolean(select.value); };
-  extra.addEventListener('toggle', showSelected);
-  select.addEventListener('change', () => {
-    activeQuestions = coreRefresh.slice();
-    const optionalIndex = optional.findIndex((item) => item.id === select.value);
-    exercise.replaceChildren();
-    if (optionalIndex >= 0) add(exercise, questionCard(optional[optionalIndex], optionalIndex));
-    showSelected();
-    syncProgress();
-  });
-  add(body, extra);
-  return body;
-}
-
 function renderGrammar(station) {
   const panel = make('div', 'grammar-lesson');
   const nav = make('nav', 'study-nav');
   nav.setAttribute('aria-label', '课程环节');
   const counter = make('span', 'study-counter');
   const progress = make('progress', 'study-progress');
-  progress.setAttribute('aria-label', '语法课学习进度');
   const status = make('div', 'study-status');
   add(status, progress, counter);
   const content = make('section', 'grammar-phase');
   const controls = make('div', 'grammar-controls');
   const previous = button('返回', () => showCard(current - 1, true));
   const next = button('继续', () => showCard(current + 1, true), 'primary');
-  const screens = unit6GrammarLesson.flatMap((phase, phaseIndex) => (phase.practice
-    ? station.classwork.map((id, index) => ({ phaseIndex, id, index }))
-    : phase.cards.map((card, index) => ({ phaseIndex, card, index }))));
-  progress.max = screens.length;
+
+  const practicePhase = unit6GrammarLesson.findIndex((phase) => phase.practice);
+  const groups = unit6GrammarPracticeSets;
+  const questions = new Map(station.questions.map((question) => [question.id, question]));
+  const mistakes = local.grammarMistakes ??= {};
+  const retryGroup = 'mistakes';
+  const classGroup = groups[0];
+  let groupId = groups.some((group) => group.id === local.grammarSet) || local.grammarSet === retryGroup
+    ? local.grammarSet : classGroup.id;
+  let groupIds = [];
+  let screens = [];
   let current = 0;
+
+  const groupPicker = make('select');
+  const pickerLabel = make('label', 'study-select');
+  add(pickerLabel, make('span', '', '题组'), groupPicker);
+  for (const group of groups) {
+    const option = make('option', '', group.title + ' · ' + group.questions.length + ' 题');
+    option.value = group.id;
+    add(groupPicker, option);
+  }
+  const reviewOption = make('option', '', '错题重练');
+  reviewOption.value = retryGroup;
+  add(groupPicker, reviewOption);
+  const showMistakeCount = () => {
+    reviewOption.textContent = '错题重练 · ' + Object.keys(mistakes).length + ' 题';
+  };
+  showMistakeCount();
+
+  function buildScreens() {
+    const group = groups.find((entry) => entry.id === groupId);
+    groupIds = group ? group.questions.map((id) => 'g' + id) : Object.keys(mistakes).filter((id) => questions.has(id));
+    screens = unit6GrammarLesson.flatMap((phase, phaseIndex) => {
+      if (!phase.practice) return phase.cards.map((card, index) => ({ phaseIndex, card, index }));
+      if (!groupIds.length) return [{ phaseIndex, index: 0 }];
+      return groupIds.map((id, index) => ({ phaseIndex, id, index }));
+    });
+  }
+
+  function showPractice() {
+    buildScreens();
+    const first = screens.findIndex((screen) => screen.phaseIndex === practicePhase);
+    const solved = getProgress().solved;
+    const pending = groupId === retryGroup ? 0 : groupIds.findIndex((id) => !solved[id]);
+    showCard(first + Math.max(0, pending), true);
+  }
+  groupPicker.addEventListener('change', () => {
+    groupId = groupPicker.value;
+    showPractice();
+  });
 
   function showCard(index, focus = false) {
     if (index < 0 || index > screens.length) return;
     current = index;
     activeQuestions = [];
     const screen = screens[index];
-    if (screen) {
-      const card = screen.card ? renderGrammarCard(screen.card)
-        : renderGrammarPractice(station, screen.id, screen.index);
-      content.replaceChildren(card);
+    const inPractice = screen?.phaseIndex === practicePhase;
+    const review = groupId === retryGroup;
+    pickerLabel.hidden = !inPractice;
+    groupPicker.value = groupId;
+    if (screen?.id) {
+      const body = make('div', 'study-content study-practice');
+      const onAttempt = (correct) => {
+        if (!correct) mistakes[screen.id] = true;
+        else if (review) delete mistakes[screen.id];
+        showMistakeCount();
+        saveLocal();
+      };
+      add(body, questionCard(questions.get(screen.id), screen.index, { review, onAttempt }));
+      content.replaceChildren(body);
+    } else if (inPractice) {
+      content.replaceChildren(renderGrammarCard({ icon: '✓', title: '暂时没有错题', line: '换一组继续练吧。' }));
+    } else if (screen) {
+      content.replaceChildren(renderGrammarCard(screen.card));
     } else {
-      const card = renderGrammarCard({ icon: '🎉', title: '语法专练完成', line: '还想练习？可以回到做题环节。' });
+      const card = renderGrammarCard({ icon: '🎉', title: '语法专练完成', line: '可以回到练习，继续做混合题或重练错题。' });
       const result = make('p', 'study-result');
       add(card, result);
       activeQuestions.push((solved) => {
-        result.textContent = '独立练习已答对 ' + station.classwork.filter((id) => solved[id]).length + ' / ' + station.classwork.length + ' 题';
+        const classCorrect = classGroup.questions.filter((id) => solved['g' + id]).length;
+        const allCorrect = station.questions.filter(({ id }) => solved[id]).length;
+        result.textContent = '课堂练习 ' + classCorrect + ' / ' + classGroup.questions.length
+          + ' · 全部题组 ' + allCorrect + ' / ' + questions.size;
       });
       content.replaceChildren(card);
     }
@@ -442,12 +484,19 @@ function renderGrammar(station) {
       if (phaseId === (screen?.phaseIndex ?? unit6GrammarLesson.length - 1)) step.setAttribute('aria-current', 'step');
       else step.removeAttribute('aria-current');
     }
-    progress.value = Math.min(index + 1, screens.length);
-    counter.textContent = progress.value + ' / ' + screens.length;
+    const currentCount = inPractice ? (screen.id ? screen.index + 1 : 0) : Math.min(index + 1, screens.length);
+    const totalCount = inPractice ? groupIds.length : screens.length;
+    progress.max = Math.max(1, totalCount);
+    progress.value = currentCount;
+    progress.setAttribute('aria-label', inPractice ? '题组进度' : '语法课学习进度');
+    counter.textContent = currentCount + ' / ' + totalCount;
     previous.hidden = index === 0;
     next.hidden = !screen;
-    next.textContent = index === screens.length - 1 ? '完成' : '继续';
+    next.textContent = inPractice
+      ? (screens[index + 1]?.phaseIndex === practicePhase ? '下一题' : '去口答')
+      : (index === screens.length - 1 ? '完成' : '继续');
     if (focus) {
+      local.grammarSet = groupId;
       local.grammarPhase = screen?.phaseIndex ?? unit6GrammarLesson.length - 1;
       local.grammarCard = screen?.index ?? screens[screens.length - 1].index;
       saveLocal();
@@ -460,13 +509,20 @@ function renderGrammar(station) {
   }
 
   for (const [index, phase] of unit6GrammarLesson.entries()) {
-    const first = screens.findIndex((screen) => screen.phaseIndex === index);
-    add(nav, button(phase.title, () => showCard(first, true), 'study-tab'));
+    add(nav, button(phase.title, () => {
+      if (phase.practice) showPractice();
+      else showCard(screens.findIndex((screen) => screen.phaseIndex === index), true);
+    }, 'study-tab'));
   }
   add(controls, previous, next);
-  add(panel, nav, status, content, controls);
-  const initial = screens.findIndex((screen) => screen.phaseIndex === (local.grammarPhase ?? 0)
-    && screen.index === (local.grammarCard ?? 0));
+  add(panel, nav, pickerLabel, status, content, controls);
+  buildScreens();
+  let savedIndex = local.grammarCard ?? 0;
+  if (local.grammarPhase === practicePhase && groupId === retryGroup) savedIndex = 0;
+  if (local.grammarPhase === practicePhase && !local.grammarSet) {
+    savedIndex = Math.max(0, groupIds.indexOf(station.classwork[savedIndex]));
+  }
+  const initial = screens.findIndex((screen) => screen.phaseIndex === (local.grammarPhase ?? 0) && screen.index === savedIndex);
   showCard(Math.max(0, initial));
   return panel;
 }
