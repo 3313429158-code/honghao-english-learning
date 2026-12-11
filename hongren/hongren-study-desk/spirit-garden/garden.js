@@ -8,7 +8,8 @@ const art = ['egg', 'hatchling', 'juvenile', 'guardian'];
 const taskLinks = {
   paper: '../unit5-paper/?paper=A&resume=1',
   words: '../unit5-paper/?view=repair',
-  review: '../#review'
+  review: '../#review',
+  city: '../unit6-city/'
 };
 const reactions = [
   ['蛋壳轻轻晃了两下。', '里面的小家伙在动！'],
@@ -19,24 +20,32 @@ const reactions = [
 const costText = (item) => item.cost + ' ' + currency[item.currency];
 
 let holdFrame = false;
-function drawFrame(stage) {
+function drawFrame(stage, pet) {
   get('habitat').dataset.stage = stage;
   const image = get('pet-image');
-  const url = 'art/' + art[stage] + '.webp';
-  if (image.getAttribute('src') !== url) image.src = url;
+  const avatar = get('companion-avatar');
+  image.hidden = pet.id !== 'sprout';
+  avatar.hidden = pet.id === 'sprout';
+  avatar.style.setProperty('--pet-tint', pet.accent);
+  avatar.textContent = stage === 0 ? '🥚' : pet.icon;
+  if (pet.id === 'sprout') {
+    const url = 'art/' + art[stage] + '.webp';
+    if (image.getAttribute('src') !== url) image.src = url;
+  }
 }
-function drawCreature(state, stage, stock) {
+function drawCreature(state, stage, stock, pet, progress) {
   const next = rewards.stages[stage + 1];
-  get('pet-name').textContent = state.petName;
+  get('pet-name').textContent = progress.name;
   get('stage-name').textContent = rewards.stages[stage].name;
-  get('pet').setAttribute('aria-label', '摸摸' + state.petName);
-  if (!holdFrame) drawFrame(stage);
-  get('growth-info').textContent = next ? '距离' + next.name + '还差 ' + (next.min - state.growth) : '已成为森林守护兽';
-  get('growth-tally').textContent = state.growth + (next ? ' / ' + next.min : '') + ' 成长值';
-  get('growth').max = next?.min ?? state.growth;
-  get('growth').value = state.growth;
+  get('pet').setAttribute('aria-label', '摸摸' + progress.name);
+  if (!holdFrame) drawFrame(stage, pet);
+  get('growth-info').textContent = next ? '距离' + next.name + '还差 ' + (next.min - progress.growth) : '已长成成年灵兽';
+  get('growth-tally').textContent = progress.growth + (next ? ' / ' + next.min : '') + ' 成长值';
+  get('growth').max = next?.min ?? progress.growth;
+  get('growth').value = progress.growth;
   for (const prop of get('garden-props').children) prop.hidden = !state.placed.includes(prop.dataset.prop);
-  const preferred = stock[0];
+  get('pet').dataset.pet = pet.id;
+  const preferred = stock.find((food) => food.id === pet.favorite) ?? stock[0];
   const actions = get('pet-actions');
   const layout = preferred
     ? '<button class="button warm" type="button" data-action="feed" data-food="' + preferred.id + '">喂' + preferred.name + '</button>'
@@ -72,7 +81,7 @@ function drawCheckIn(state) {
   get('check').textContent = record?.checked ? '✓ 今天已打卡' : record?.tasks.length ? '打卡领 ' + rewards.dailyPoints + ' 积分' : '完成学习后打卡';
 }
 
-function drawInventory(state, stock) {
+function drawInventory(state, stock, pet) {
   get('bag-count').textContent = Object.values(state.bag).reduce((total, quantity) => total + quantity, 0) + ' 份食物';
   get('inventory').innerHTML = stock.map((food) =>
     '<div class="food-row"><span><span class="food-row-icon" aria-hidden="true">' + food.icon
@@ -83,13 +92,14 @@ function drawInventory(state, stock) {
   get('catalog').innerHTML = rewards.foods.map((food) =>
     '<article class="product" data-product="' + food.id + '"><span class="food-icon" aria-hidden="true">'
     + food.icon + '</span><h3>' + food.name + '</h3><p>成长值 +' + food.growth
+    + (food.id === pet.favorite ? ' · 最爱额外 +2' : '')
     + '</p><button class="button secondary" type="button" data-action="buy" data-food="' + food.id
     + '" ' + (state[food.currency] < food.cost ? 'disabled' : '') + ' aria-label="用 ' + costText(food)
     + ' 兑换' + food.name + '">' + costText(food) + '</button></article>'
   ).join('');
 }
 
-function drawCollection(state, stage) {
+function drawCollection(state, stage, pet) {
   get('decor-count').textContent = '已拥有 ' + state.owned.length + ' / ' + rewards.decorations.length + ' 件';
   get('decor-catalog').innerHTML = rewards.decorations.map((item) => {
     const owned = state.owned.includes(item.id);
@@ -106,22 +116,44 @@ function drawCollection(state, stage) {
   get('stages').innerHTML = rewards.stages.map((step, index) => {
     const unlocked = index <= stage;
     return '<li class="' + (index === stage ? 'current' : '') + (unlocked ? '' : ' locked') + '"><div class="album-picture">'
-      + '<img alt="" src="art/' + art[index] + '.webp" width="440" height="440" loading="lazy"></div><div>'
+      + (pet.id === 'sprout' ? '<img alt="" src="art/' + art[index] + '.webp" width="440" height="440" loading="lazy">'
+        : '<span class="album-avatar" aria-hidden="true">' + (index === 0 ? '🥚' : pet.icon) + '</span>')
+      + '</div><div>'
       + '<h3>' + step.name + (index === stage ? ' <span>当前</span>' : '') + '</h3>'
-      + '<p>' + (unlocked ? step.description : '成长值达到 ' + step.min + ' 解锁') + '</p></div></li>';
+      + '<p>' + (unlocked ? pet.id === 'sprout' ? step.description : ['还在蛋里摇一摇。', '刚刚破壳，想认识你。', '更有活力了。', '它已经成年啦！'][index]
+        : '成长值达到 ' + step.min + ' 解锁') + '</p></div></li>';
+  }).join('');
+}
+
+function drawCompanions(state, current) {
+  const count = rewards.pets.filter((pet) => rewards.petProgress(state, pet.id)).length;
+  get('companion-count').textContent = '已领养 ' + count + ' / ' + rewards.pets.length;
+  get('companion-list').innerHTML = rewards.pets.map((pet) => {
+    const owned = Boolean(rewards.petProgress(state, pet.id));
+    const isCurrent = current.id === pet.id;
+    const favorite = rewards.foods.find((food) => food.id === pet.favorite);
+    const label = isCurrent ? '陪伴中' : owned ? '切换陪伴' : pet.cost ? pet.cost + ' 积分领养' : '免费领养';
+    return '<article class="companion-tile' + (isCurrent ? ' chosen' : '') + '" style="--pet-tint:' + pet.accent + '">'
+      + '<span class="companion-icon" aria-hidden="true">' + pet.icon + '</span><h3>' + pet.species + '</h3>'
+      + '<p>' + (favorite ? '最爱 ' + favorite.name : '森林守护兽') + '</p>'
+      + '<button type="button" class="button secondary" data-action="companion" data-item="' + pet.id + '"'
+      + (isCurrent || (!owned && state.points < pet.cost) ? ' disabled' : '') + '>' + label + '</button></article>';
   }).join('');
 }
 
 function render() {
   const state = rewards.get();
-  const stage = rewards.stageIndex(state.growth);
+  const pet = rewards.pets.find((entry) => entry.id === rewards.activePet(state));
+  const progress = rewards.petProgress(state, pet.id);
+  const stage = rewards.stageIndex(progress.growth);
   const stock = rewards.foods.filter((food) => state.bag[food.id] > 0);
   get('wallet').innerHTML = '<span><i aria-hidden="true">★</i><b>' + state.points + '</b> 积分</span>'
     + '<span><i aria-hidden="true">◆</i><b>' + state.diamonds + '</b> 钻石</span>';
-  drawCreature(state, stage, stock);
+  drawCreature(state, stage, stock, pet, progress);
+  drawCompanions(state, pet);
   drawCheckIn(state);
-  drawInventory(state, stock);
-  drawCollection(state, stage);
+  drawInventory(state, stock, pet);
+  drawCollection(state, stage, pet);
 }
 
 let busy = false;
@@ -167,12 +199,16 @@ document.addEventListener('click', async (event) => {
   if (!button || busy) return;
   const { action, food: foodId, item: itemId } = button.dataset;
   if (action === 'pet') {
-    const phrases = reactions[Number(get('habitat').dataset.stage)];
+    const stage = Number(get('habitat').dataset.stage);
+    const phrases = stage === 0 || get('pet').dataset.pet === 'sprout' ? reactions[stage]
+      : ['它凑过来跟你打招呼！', '它开心地跳了一下。'];
     showReaction('patted', phrases[reactionCount++ % phrases.length]);
     return;
   }
   if (action === 'rename') {
-    get('name-input').value = rewards.get().petName;
+    const state = rewards.get();
+    get('name-dialog').dataset.pet = rewards.activePet(state);
+    get('name-input').value = rewards.petProgress(state).name;
     get('name-error').textContent = '';
     get('name-dialog').showModal();
     get('name-input').select();
@@ -186,7 +222,10 @@ document.addEventListener('click', async (event) => {
   const decoration = rewards.decorations.find((entry) => entry.id === itemId);
   busy = true;
   try {
-    if (action === 'check') {
+    if (action === 'companion') {
+      announce(await rewards.selectPet(itemId));
+      revealCreature();
+    } else if (action === 'check') {
       const result = await rewards.checkIn();
       announce('打卡成功！ +' + result.points + ' 积分' + (result.diamonds ? '，+' + result.diamonds + ' 钻石' : ''));
       get('check-title').tabIndex = -1;
@@ -197,15 +236,26 @@ document.addEventListener('click', async (event) => {
     } else if (action === 'feed') {
       const previous = Number(get('habitat').dataset.stage);
       holdFrame = !motion.matches;
-      const result = await rewards.feed(food);
+      const result = await rewards.feed(food, get('pet').dataset.pet);
+      const displayedFood = { ...food, growth: result.growth };
+      if (get('pet').dataset.pet !== result.targetId) {
+        announce(result.message);
+        return;
+      }
       revealCreature();
       if (result.evolved && holdFrame) {
-        showReaction('hatching', previous === 0 ? '蛋壳裂开了！' : '叶翼亮起来了！', food);
+        showReaction('hatching', previous === 0 ? '蛋壳裂开了！' : '又长大了一点！', displayedFood);
         await new Promise((resolve) => setTimeout(resolve, 510));
-        drawFrame(rewards.stageIndex(rewards.get().growth));
+        const state = rewards.get();
+        const pet = rewards.pets.find((entry) => entry.id === rewards.activePet(state));
+        drawFrame(rewards.stageIndex(rewards.petProgress(state).growth), pet);
+        if (pet.id !== result.targetId) {
+          announce(result.message);
+          return;
+        }
       }
       holdFrame = false;
-      showReaction(result.evolved ? 'evolved' : 'fed', result.evolved ? '长大啦！' : '好吃！', food);
+      showReaction(result.evolved ? 'evolved' : 'fed', result.evolved ? '长大啦！' : '好吃！', displayedFood);
       announce(result.message);
     } else if (action === 'buy-decoration') {
       announce(await rewards.buyDecoration(decoration));
@@ -226,7 +276,7 @@ get('name-form').addEventListener('submit', async (event) => {
   if (busy) return;
   busy = true;
   try {
-    const name = await rewards.rename(get('name-input').value);
+    const name = await rewards.rename(get('name-input').value, get('name-dialog').dataset.pet);
     get('name-dialog').close();
     announce('以后就叫它' + name + '啦！');
   } catch (error) {

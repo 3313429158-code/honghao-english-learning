@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#234137">
   <title>灵兽园 · 宏仁学习工作台</title>
-  <link rel="stylesheet" href="garden.css?v=grove2">
-  <script src="../learning-rewards.js?v=grove2" defer></script>
-  <script src="garden.js?v=grove2" defer></script>
+  <link rel="stylesheet" href="garden.css?v=city1">
+  <script src="../learning-rewards.js?v=city1" defer></script>
+  <script src="garden.js?v=city1" defer></script>
 </head>
 <body>
   <header class="garden-bar">
@@ -32,6 +32,7 @@
           <div class="pet-reaction" id="pet-reaction" role="status" hidden></div>
           <button class="pet" id="pet" type="button" data-action="pet" aria-label="摸摸芽芽">
             <img id="pet-image" src="art/egg.webp" width="440" height="440" alt="">
+            <span class="companion-avatar" id="companion-avatar" aria-hidden="true" hidden></span>
             <span class="pet-spark" aria-hidden="true">✦</span>
           </button>
           <span class="floating-food" id="floating-food" aria-hidden="true"></span>
@@ -56,8 +57,12 @@
       </section>
     </div>
     <nav class="garden-jump" aria-label="灵兽园入口">
-      <a href="#bag">食物背包</a><a href="#shop">食物商店</a><a href="#decorations">布置小窝</a><a href="#album">成长图鉴</a>
+      <a href="#companions">灵兽图鉴</a><a href="#bag">食物背包</a><a href="#shop">食物商店</a><a href="#decorations">布置小窝</a><a href="#album">成长图鉴</a>
     </nav>
+    <section class="card companion-house" id="companions" aria-labelledby="companion-title">
+      <div class="card-title"><h2 id="companion-title">灵兽图鉴</h2><span id="companion-count"></span></div>
+      <div id="companion-list" class="companion-list"></div>
+    </section>
     <div class="garden-grid">
       <section class="card bag" id="bag" aria-labelledby="bag-title">
         <div class="card-title"><h2 id="bag-title">食物背包</h2><span id="bag-count"></span></div>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#124552">
+  <title>城市探险队 · 六上英语 Unit 6</title>
+  <link rel="stylesheet" href="city.css">
+  <script src="../learning-rewards.js?v=city1" defer></script>
+  <script src="questions.js" defer></script>
+  <script src="city.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div><a href="../">学习工作台</a><a class="garden-link" href="../spirit-garden/"><span aria-hidden="true">✦</span> 灵兽园 <b id="wallet">—</b></a></div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="title">
+      <div class="hero-copy">
+        <div class="unit">六上英语 · Unit 6</div>
+        <h1 id="title">城市探险队</h1>
+        <p lang="en">What is a city?</p>
+        <div class="class-tools"><button type="button" id="clock-toggle">开始 45 分钟</button><time id="clock">45:00</time></div>
+      </div>
+      <div class="cityscape" aria-hidden="true">
+        <div class="sun"></div><div class="cloud"></div><div class="tower"></div>
+        <div class="buildings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="water"></div><div class="boat"></div>
+      </div>
+    </section>
+    <div class="progressbar"><span id="progress-label"></span><progress id="progress" value="0" max="1" aria-label="答对进度"></progress><span id="earned"></span></div>
+    <nav id="route" aria-label="六站路线"></nav>
+    <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+    <section class="lesson" id="lesson" aria-labelledby="station-title">
+      <header class="lesson-head">
+        <div><p class="eyebrow" id="station-source"></p><h2 id="station-title" tabindex="-1"></h2><p id="station-goal"></p></div>
+        <span class="clock-chip" id="station-time"></span>
+      </header>
+      <div id="station-body"></div>
+      <footer class="lesson-footer"><button type="button" id="previous" class="secondary">上一站</button><button type="button" id="next">下一站</button></footer>
+    </section>
+    <footer class="footnote">课本第 61–72 页 · 每题第一次答对 +2 灵兽园积分</footer>
+  </main>
+</body>
+</html>
