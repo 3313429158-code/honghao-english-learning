@@ -324,7 +324,9 @@ textarea, .short-answer { width: 100%; border-radius: 9px; padding: .5rem .6rem;
 }
 .word-correction-form .short-answer { width: min(100%, 15rem); }
 .study-practice .grammar-followup { margin-top: .4rem; color: #4c4562; }
-.study-select { display: flex; align-items: center; gap: .55rem; margin: .68rem 0 0; color: #544871; }
+.study-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .3rem .65rem; margin-top: .68rem; }
+.study-select { display: flex; min-width: 0; align-items: center; gap: .55rem; color: #544871; }
+.study-scoring { color: #544871; font-weight: 700; }
 .study-select span { font-weight: 750; white-space: nowrap; }
 .study-select select { width: min(100%, 19rem); min-width: 0; min-height: 44px; color: var(--ink); padding: .4rem .65rem; border: 2px solid #d5c6ea; border-radius: 10px; background: #fff; }
 .study-result { margin: .15rem 0; font-weight: 800; color: #50378d; }

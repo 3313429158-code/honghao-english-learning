@@ -217,11 +217,15 @@ window.HongrenRewards = (() => {
     });
   }
   const pointsPerPaperQuestion = 5;
+  const unit6Grammar = {
+    required: ['g15', 'g16', 'g17', 'g18'],
+    practice: Array.from({ length: 108 }, (_, index) => 'g' + (index + 19))
+  };
   const unit6Stations = [
     { required: ['w4', 'w6', 'w7', 'w8'], practice: ['w1', 'w2', 'w3', 'w5', 'w9', 'w10', 'w11'] },
     { required: ['s2', 's3', 's5', 's6'], practice: ['s1', 's4', 's7'] },
     { required: ['r5', 'r6', 'r7', 'r3'], practice: ['r1', 'r2', 'r4'] },
-    { required: ['g15', 'g16', 'g17', 'g18'], practice: Array.from({ length: 108 }, (_, index) => 'g' + (index + 19)) },
+    unit6Grammar,
     { required: ['g1', 'g5', 'g8', 'g11'], practice: ['g2', 'g3', 'g4', 'g6', 'g7', 'g9', 'g10', 'g12', 'g13', 'g14'] },
     { required: ['l1', 'l2', 'l3', 'l4'], practice: [] },
     { required: ['t2', 'u1', 'u2', 'u3'], practice: ['t1'] }
@@ -239,6 +243,14 @@ window.HongrenRewards = (() => {
         if (!day.tasks.includes('city')) day.tasks.push('city');
       }
       return 2;
+    });
+  }
+  function deductUnit6GrammarPoint(id) {
+    if (!unit6Grammar.required.includes(id) && !unit6Grammar.practice.includes(id)) return false;
+    return update((state) => {
+      if (state.points <= 0) return 0;
+      state.points = Math.max(0, state.points - 1);
+      return 1;
     });
   }
   function awardPaperQuestions(questionIds) {
@@ -358,6 +370,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();

@@ -93,17 +93,23 @@ function showFeedback(line, type, text) {
   line.textContent = text;
 }
 async function award(id, ok, hint, line, setBusy) {
-  if (!ok) {
+  if (!ok && !availableStations[position].grammar) {
     showFeedback(line, 'try', '再试一次。' + hint);
     return;
   }
   setBusy(true);
   try {
-    const credited = await rewards.awardUnit6CityQuestion(id);
-    if (credited !== 2 && !getProgress().solved[id]) throw new Error('Unit 6 reward was unavailable');
+    if (ok) {
+      const credited = await rewards.awardUnit6CityQuestion(id);
+      if (credited !== 2 && !getProgress().solved[id]) throw new Error('Unit 6 reward was unavailable');
+    } else {
+      const deducted = await rewards.deductUnit6GrammarPoint(id);
+      if (deducted === false) throw new Error('Unit 6 grammar deduction was unavailable');
+      showFeedback(line, 'try', (deducted ? '答错了，扣 1 积分。' : '答错了，积分已是 0。') + hint);
+    }
     syncProgress();
   } catch {
-    showFeedback(line, 'try', '答案正确。积分暂时存不下来，请重试。');
+    showFeedback(line, 'try', ok ? '答案正确。积分暂时存不下来，请重试。' : '再试一次。' + hint);
   } finally {
     setBusy(false);
   }
@@ -162,6 +168,10 @@ function wordCorrection(question, line, submit, isSolved) {
   form.addEventListener('submit', (event) => {
     event.preventDefault();
     const replacement = normalizeWrittenAnswer(input.value, 'wordCorrection');
+    if (!replacement) {
+      showFeedback(line, 'try', '先填一个词再检查。');
+      return;
+    }
     const correct = selected === question.wrongWord && question.accepted.includes(replacement);
     if (correct) submittedReplacement = replacement;
     return submit(correct);
@@ -214,6 +224,7 @@ function questionCard(question, index, { review = false, reviewResult, onAttempt
   activeQuestions.push(refresh);
   const submit = async (ok, feedback = line) => {
     if (busy || solved) return;
+    if (!ok) onAttempt?.(false);
     earnedBeforeReview = review && Boolean(getProgress().solved[question.id]);
     if (!ok || !earnedBeforeReview) {
       await award(question.id, ok, question.hint, feedback, (value) => {
@@ -225,8 +236,6 @@ function questionCard(question, index, { review = false, reviewResult, onAttempt
       reviewed = true;
       onAttempt?.(true);
       if (review) syncProgress();
-    } else if (!ok) {
-      onAttempt?.(false);
     }
   };
   if (question.audio) {
@@ -295,7 +304,12 @@ function questionCard(question, index, { review = false, reviewResult, onAttempt
     add(form, input, check);
     form.addEventListener('submit', (event) => {
       event.preventDefault();
-      return submit(question.accepted.includes(normalizeWrittenAnswer(input.value, question.type)));
+      const answer = normalizeWrittenAnswer(input.value, question.type);
+      if (!answer) {
+        showFeedback(line, 'try', '先填答案再检查。');
+        return;
+      }
+      return submit(question.accepted.includes(answer));
     });
     add(interactive, form);
   } else {
@@ -423,6 +437,8 @@ function renderGrammar(station) {
   const groupPicker = make('select');
   const pickerLabel = make('label', 'study-select');
   add(pickerLabel, make('span', '', '题组'), groupPicker);
+  const practiceToolbar = make('div', 'study-toolbar');
+  add(practiceToolbar, pickerLabel, make('small', 'study-scoring', '答错 −1 · 首次答对 +2'));
   for (const group of groups) {
     const option = make('option', '', group.title + ' · ' + group.questions.length + ' 题');
     option.value = group.id;
@@ -522,7 +538,7 @@ function renderGrammar(station) {
     activeQuestions = [];
     const screen = screens[index];
     const inPractice = screen?.phaseIndex === practicePhase;
-    pickerLabel.hidden = !inPractice;
+    practiceToolbar.hidden = !inPractice;
     groupPicker.value = groupId;
     if (screen?.id) {
       content.replaceChildren(renderPracticeCard(screen));
@@ -577,7 +593,7 @@ function renderGrammar(station) {
     }, 'study-tab'));
   }
   add(controls, previous, next);
-  add(panel, nav, pickerLabel, status, content, controls);
+  add(panel, nav, practiceToolbar, status, content, controls);
   buildScreens();
   let savedIndex = local.grammarCard ?? 0;
   if (local.grammarPhase === practicePhase && groupId === retryGroup) savedIndex = firstPendingReview();
