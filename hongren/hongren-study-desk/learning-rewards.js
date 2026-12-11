@@ -9,14 +9,31 @@ window.HongrenRewards = (() => {
   const tasks = {
     paper: '提交一组语法题或一大题试卷',
     words: '玩完一轮单词邮局或生词修理铺',
-    review: '做完一道工作台错题重练'
+    review: '做完一道工作台错题重练',
+    city: '完成第六单元城市探险队的一站'
   };
   const foods = [
     { id: 'dew', name: '甜露冻', icon: '🍮', currency: 'points', cost: 5, growth: 2 },
     { id: 'berry', name: '晴露莓', icon: '🫐', currency: 'points', cost: 10, growth: 4 },
     { id: 'melon', name: '蜜糖瓜', icon: '🍈', currency: 'points', cost: 15, growth: 7 },
     { id: 'cake', name: '蜂蜜松饼', icon: '🥞', currency: 'points', cost: 20, growth: 10 },
-    { id: 'fruit', name: '星芒果', icon: '⭐', currency: 'diamonds', cost: 1, growth: 18 }
+    { id: 'fruit', name: '星芒果', icon: '⭐', currency: 'diamonds', cost: 1, growth: 18 },
+    { id: 'apple-chip', name: '苹果脆片', icon: '🍎', currency: 'points', cost: 3, growth: 2 },
+    { id: 'carrot-roll', name: '胡萝卜卷', icon: '🥕', currency: 'points', cost: 6, growth: 3 },
+    { id: 'seaweed-bun', name: '海苔饭团', icon: '🍙', currency: 'points', cost: 8, growth: 4 },
+    { id: 'blueberry-yogurt', name: '蓝莓酸奶', icon: '🥛', currency: 'points', cost: 11, growth: 5 },
+    { id: 'bamboo-cookie', name: '竹叶饼干', icon: '🥠', currency: 'points', cost: 13, growth: 6 },
+    { id: 'peach-jelly', name: '蜜桃果冻', icon: '🍑', currency: 'points', cost: 16, growth: 8 },
+    { id: 'corn-bowl', name: '玉米浓汤', icon: '🌽', currency: 'points', cost: 18, growth: 9 },
+    { id: 'moon-parfait', name: '月光芭菲', icon: '🍨', currency: 'diamonds', cost: 1, growth: 18 }
+  ];
+  const pets = [
+    { id: 'sprout', name: '芽芽', species: '叶翼兽', icon: '🌱', accent: '#d9edb2', cost: 0 },
+    { id: 'bunny', name: '雪球', species: '云朵兔', icon: '🐰', accent: '#f6dce8', cost: 0, favorite: 'carrot-roll' },
+    { id: 'otter', name: '啵啵', species: '海浪水獭', icon: '🦦', accent: '#cdecef', cost: 12, favorite: 'seaweed-bun' },
+    { id: 'fox', name: '橘灯', species: '火尾狐', icon: '🦊', accent: '#f8dfbc', cost: 20, favorite: 'peach-jelly' },
+    { id: 'panda', name: '团团', species: '竹影熊猫', icon: '🐼', accent: '#dfe8c1', cost: 28, favorite: 'bamboo-cookie' },
+    { id: 'owl', name: '月羽', species: '月光猫头鹰', icon: '🦉', accent: '#e8dcf5', cost: 36, favorite: 'blueberry-yogurt' }
   ];
   const decorations = [
     { id: 'lamp', name: '蘑菇夜灯', icon: '🍄', currency: 'points', cost: 15, description: '在草地左边亮起一盏小灯' },
@@ -200,6 +217,25 @@ window.HongrenRewards = (() => {
     });
   }
   const pointsPerPaperQuestion = 5;
+  const unit6Stations = [
+    ['w1', 'w2', 'w3', 'w4', 'w5'], ['s1', 's2', 's3', 's4'], ['r1', 'r2', 'r3', 'r4'],
+    ['g1', 'g2', 'g3', 'g4'], ['l1', 'l2', 'l3', 'l4'], ['t1', 't2', 'u1', 'u2', 'u3']
+  ];
+  function awardUnit6CityQuestion(id) {
+    const station = unit6Stations.find((questions) => questions.includes(id));
+    if (!station) return false;
+    return update((state) => {
+      const earned = state.unit6CityScores ??= {};
+      if (Object.hasOwn(earned, id)) return false;
+      earned[id] = true;
+      state.points += 2;
+      if (station.every((question) => earned[question])) {
+        const day = state.days[dayKey()] ??= { tasks: [], checked: false };
+        if (!day.tasks.includes('city')) day.tasks.push('city');
+      }
+      return 2;
+    });
+  }
   function awardPaperQuestions(questionIds) {
     if (!questionIds.length) return Promise.resolve(0);
     return update((state) => {
@@ -237,15 +273,47 @@ window.HongrenRewards = (() => {
       return '已把' + food.name + '放进背包。';
     });
   }
-  function feed(food) {
+  function activePet(state) {
+    const id = state.activePetId;
+    if (id && state.companions?.[id] && pets.some((pet) => pet.id === id)) return id;
+    return 'sprout';
+  }
+  function petProgress(state, id = activePet(state)) {
+    return id === 'sprout' ? { name: state.petName, growth: state.growth } : state.companions?.[id];
+  }
+  function selectPet(id) {
+    const pet = pets.find((entry) => entry.id === id);
+    if (!pet) throw new Error('这只灵兽不在图鉴里。');
     return update((state) => {
+      const adopted = !petProgress(state, id);
+      if (adopted) {
+        if (state.points < pet.cost) throw new Error('积分还不够，先做几题再来领养。');
+        state.points -= pet.cost;
+        const companions = state.companions ??= {};
+        companions[id] = { name: pet.name, growth: 0 };
+      }
+      state.activePetId = id;
+      return adopted ? '领养成功！' + pet.name + '有新家啦。' : '已切换到' + petProgress(state, id).name + '。';
+    });
+  }
+  function feed(food, targetId) {
+    return update((state) => {
+      const id = targetId ?? 'sprout';
+      const progress = petProgress(state, id);
+      if (!progress) throw new Error('先领养这只灵兽，再给它喂食。');
       if (!state.bag[food.id]) throw new Error('背包里没有这份食物。');
-      const before = stageIndex(state.growth);
+      const before = stageIndex(progress.growth);
+      const favorite = pets.find((pet) => pet.id === id)?.favorite === food.id;
+      const growth = food.growth + (favorite ? 2 : 0);
       state.bag[food.id]--;
-      state.growth += food.growth;
-      const after = stageIndex(state.growth);
-      const change = after > before ? (before === 0 ? '灵兽破壳啦！' : '灵兽长大啦！') : '';
-      return { message: (change ? change + ' ' : '') + '喂了' + food.name + '，成长值 +' + food.growth, evolved: after > before };
+      const nextGrowth = progress.growth + growth;
+      if (id === 'sprout') state.growth = nextGrowth;
+      else progress.growth = nextGrowth;
+      const after = stageIndex(nextGrowth);
+      const evolved = after > before;
+      const change = evolved ? (before === 0 ? '灵兽破壳啦！ ' : '灵兽长大啦！ ') : '';
+      return { message: change + '喂了' + progress.name + '一份' + food.name + '，成长值 +' + growth
+        + (favorite ? '（最爱食物）' : ''), evolved, growth, targetId: id };
     });
   }
   function buyDecoration(item) {
@@ -269,18 +337,22 @@ window.HongrenRewards = (() => {
       return '已摆上' + item.name + '。';
     });
   }
-  function rename(value) {
+  function rename(value, targetId) {
     const name = value.trim();
     if (!name || Array.from(name).length > 12 || /[\p{Cc}\p{Cf}]/u.test(name)) {
       throw new Error('名字请填 1 到 12 个字。');
     }
     return update((state) => {
-      state.petName = name;
+      const id = targetId ?? 'sprout';
+      const progress = petProgress(state, id);
+      if (!progress) throw new Error('先领养这只灵兽。');
+      if (id === 'sprout') state.petName = name;
+      else progress.name = name;
       return name;
     });
   }
   return {
-    event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, activePet, petProgress, selectPet, decorations, dailyPoints,
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
