@@ -28,7 +28,7 @@ window.HongrenRewards = (() => {
     { id: 'moon-parfait', name: '月光芭菲', icon: '🍨', currency: 'diamonds', cost: 1, growth: 18 }
   ];
   const pets = [
-    { id: 'sprout', name: '芽芽', species: '叶翼兽', icon: '🌱', accent: '#d9edb2', cost: 0 },
+    { id: 'sprout', name: '芽芽', species: '叶翼兽', icon: '🌱', accent: '#d9edb2', cost: 0, favorite: 'berry' },
     { id: 'bunny', name: '雪球', species: '云朵兔', icon: '🐰', accent: '#f6dce8', cost: 0, favorite: 'carrot-roll' },
     { id: 'otter', name: '啵啵', species: '海浪水獭', icon: '🦦', accent: '#cdecef', cost: 12, favorite: 'seaweed-bun' },
     { id: 'fox', name: '橘灯', species: '火尾狐', icon: '🦊', accent: '#f8dfbc', cost: 20, favorite: 'peach-jelly' },
@@ -42,7 +42,7 @@ window.HongrenRewards = (() => {
   ];
   const stages = [
     { name: '灵兽蛋', min: 0, description: '蛋壳上长出了两片小叶子。' },
-    { name: '初生', min: 10, description: '刚从蛋壳钻出来，额头有两片嫩芽。' },
+    { name: '破壳', min: 10, description: '刚从蛋壳钻出来，额头有两片嫩芽。' },
     { name: '幼年', min: 30, description: '背上长出了叶翼，尾巴也变长了。' },
     { name: '成年', min: 70, description: '戴上金叶冠，成为森林守护兽。' }
   ];
@@ -313,7 +313,7 @@ window.HongrenRewards = (() => {
       const evolved = after > before;
       const change = evolved ? (before === 0 ? '灵兽破壳啦！ ' : '灵兽长大啦！ ') : '';
       return { message: change + '喂了' + progress.name + '一份' + food.name + '，成长值 +' + growth
-        + (favorite ? '（最爱食物）' : ''), evolved, growth, targetId: id };
+        + (favorite ? '（最爱食物）' : ''), evolved, growth, favorite, targetId: id };
     });
   }
   function buyDecoration(item) {
