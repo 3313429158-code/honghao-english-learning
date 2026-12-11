@@ -74,6 +74,7 @@ progress::-webkit-progress-value { background: #2c8266; }
 progress::-moz-progress-bar { background: #2c8266; }
 #earned { color: #26654e; }
 #route { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .6rem; margin-bottom: 1.3rem; }
+#route:has(> :only-child) { grid-template-columns: minmax(0, 13rem); }
 .route-stop { min-width: 0; display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: .45rem; justify-items: start; text-align: left; color: var(--deep); background: #fff; border-color: var(--line); padding: .65rem .68rem; box-shadow: 0 3px 0 #cfdfd8; }
 .route-stop[aria-current="step"] { background: var(--deep); color: #fff; border-color: var(--deep); box-shadow: 0 3px 0 #0c3640; }
 .route-stop.complete:not([aria-current]) { background: #dff2e5; border-color: #91c4a6; }
