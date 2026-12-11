@@ -45,10 +45,10 @@ h1 { font-size: clamp(1.7rem, 3.5vw, 2.8rem); line-height: 1.16; letter-spacing:
 .name-button:hover { background: #395a3c; }
 .habitat { flex: 1; min-height: clamp(320px, 36vw, 450px); position: relative; isolation: isolate; overflow: hidden; background: #557544 url("art/grove.webp") center 57% / cover no-repeat; }
 .habitat::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, #14342658, transparent 37%); z-index: -1; pointer-events: none; }
-.pet { border: 0; padding: 0; background: transparent; position: absolute; z-index: 2; left: 50%; bottom: 4%; translate: -50% 0; width: min(49%, 325px); aspect-ratio: 1; transform-origin: 50% 89%; }
+.pet { border: 0; padding: 0; background: transparent; position: absolute; z-index: 2; left: 50%; bottom: 4%; translate: -50% 0; width: min(49%, 325px); aspect-ratio: 480 / 444; transform-origin: 50% 94%; }
 .pet:focus-visible { outline-offset: -7px; outline-color: #ffe486; border-radius: 22%; }
-.pet::before { content: ""; position: absolute; width: 61%; height: 10%; border-radius: 50%; background: #12372ba0; filter: blur(7px); left: 20%; bottom: 5%; z-index: -1; }
-.pet img { display: block; width: 100%; height: auto; filter: drop-shadow(0 8px 10px #1b382846); }
+.pet::before { content: ""; position: absolute; inset: auto 17% 2%; height: 9%; border-radius: 50%; background: #18341d89; filter: blur(8px); z-index: -1; }
+.pet img { display: block; width: 100%; height: auto; filter: drop-shadow(0 5px 8px #192f255c); }
 [data-stage="0"] .pet { width: min(42%, 250px); }
 [data-stage="1"] .pet { width: min(51%, 300px); }
 [data-stage="2"] .pet { width: min(56%, 335px); }
@@ -203,7 +203,8 @@ dialog input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px sol
 .companion-tile {
   display: flex; flex-direction: column; align-items: center; text-align: center;
   min-width: 0; padding: 10px 7px 8px; border: 1px solid #87997b65; border-radius: 15px;
-  background: linear-gradient(175deg, #fffef7, var(--pet-tint) 82%);
+  background: radial-gradient(ellipse at 50% 44%, #fffdf3 0%, transparent 66%),
+    linear-gradient(172deg, #fffef7, var(--pet-tint) 88%);
 }
 .companion-tile.chosen { outline: 2px solid #508657; outline-offset: -2px; }
 .companion-tile h3 { font-size: .99rem; }
@@ -213,17 +214,18 @@ dialog input { width: 100%; min-height: 42px; padding: 8px 10px; border: 1px sol
   display: grid; place-items: center; align-content: center; width: 100%; color: #254e39;
   background: none; border: 0; padding: 0 3px 3px; border-radius: 11px;
 }
-.portrait-button img { display: block; width: min(100%, 160px); height: auto; transition: transform .2s ease; }
+.portrait-button img { display: block; width: min(100%, 165px); height: auto; filter: drop-shadow(0 4px 3px #24332426); transition: transform .2s ease; }
 .portrait-button span { font-size: .8rem; font-weight: 800; text-decoration: underline; text-underline-offset: .17em; }
 .portrait-button:hover img { transform: translateY(-3px); }
-.pet img { filter: drop-shadow(0 8px 12px #192f2595); }
-.habitat[data-pet] .pet::before { display: none; }
 #pet-preview { width: min(780px, calc(100% - 24px)); padding: clamp(13px, 3vw, 24px); }
 .preview-header { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 10px; }
 .preview-header h2 { font-size: clamp(1.22rem, 4vw, 1.8rem); }
 .preview-header p { color: #36563d; }
 #pet-preview .album-picture { background: radial-gradient(ellipse at 52% 38%, #fffef2, var(--pet-tint)); }
 #pet-preview .album-picture img { max-width: 175px; }
+@media (prefers-reduced-motion: reduce) {
+  .portrait-button img { transition: none; }
+}
 .album .unlock-label { margin-top: 4px; font-size: .75rem; color: #365839; }
 .album li.locked { border-style: dashed; }
 .favorite-label { border-radius: 20px; color: #754128; background: #ffe0b0; padding: 1px 5px; font-size: .74rem; font-weight: 800; }
