@@ -289,7 +289,7 @@ const chapter16Labs = (() => {
     const rheostat = kind === 'sample' && id === 60;
     const visual = {
       power: apparatusImage('battery01'),
-      switch: `<button class="lab-switch-toggle" data-lab-action="switch" type="button" aria-label="闭合开关">${apparatusImage('switch01', 'data-switch-photo')}</button>`,
+      switch: `<button class="lab-switch-toggle" data-lab-action="switch" type="button" aria-label="闭合开关" title="轻点开关，拖动可移动">${apparatusImage('switch01', 'data-switch-photo')}</button>`,
       lamp: `<div class="lab-bulb" aria-hidden="true">${apparatusImage('lamp01')}${apparatusImage('lamp11', 'data-lit-lamp')}<span></span></div>`,
       resistor: '<div class="lab-resistor-housing"><span></span></div>',
       sample: rheostat
@@ -298,11 +298,11 @@ const chapter16Labs = (() => {
     };
     return `<section class="lab-device lab-${kind} ${meter ? 'lab-meter' : ''} ${kind === 'sample' ? (rheostat ? 'lab-rheostat' : 'lab-specimen') : ''}" data-device="${deviceId}" aria-label="${name}">
       <div class="lab-device-heading">
-        <h3 data-lab-drag>${name}</h3>
+        <h3>${name}</h3>
         <button class="lab-device-remove" type="button" data-lab-action="remove-device" aria-label="移除${name}" title="移除${name}">×</button>
       </div>
-      <div class="lab-hardware" data-lab-drag>
-        ${meter ? `${apparatusImage('meter01')}<button class="lab-dial" type="button" data-lab-action="meter" aria-label="放大${name}表盘"><canvas width="440" height="230" aria-hidden="true"></canvas></button>` : visual[kind]}
+      <div class="lab-hardware">
+        ${meter ? `${apparatusImage('meter01')}<button class="lab-dial" type="button" data-lab-action="meter" aria-label="放大${name}表盘" title="轻点放大，拖动可移动"><canvas width="440" height="230" aria-hidden="true"></canvas></button>` : visual[kind]}
         <div class="lab-terminals">${pins.map(([pin, label, shape]) => `<button type="button" class="lab-terminal${kind === 'sample' ? ' lab-photo-terminal' : ''}" data-pin="${pin}" data-pin-type="${shape}" aria-label="${name} ${label}接线柱"><span>${label}</span></button>`).join('')}</div>
       </div>
       <div class="lab-instrument-value" data-device-reading></div>
@@ -328,7 +328,7 @@ const chapter16Labs = (() => {
       </div>
       <div class="lab-layout">
         <div class="lab-bench">
-          <div class="lab-bench-heading"><strong>接线台</strong><span>拖器材名称调整摆放，点两端或拖接线柱接线。</span>${btn('projection','投屏模式')}</div>
+          <div class="lab-bench-heading"><strong>接线台</strong><span>拖器材本体可移动，点两端或拖接线柱可接线。</span>${btn('projection','投屏模式')}</div>
           <div class="lab-equipment" role="group" aria-label="添加器材">
             <strong>添加器材</strong>
             ${[...Object.keys(equipment), 'sample'].map(kind => `<button type="button" class="button" data-lab-action="add-device" data-kind="${kind}" aria-label="添加${kit(id, kind).name}">＋ ${kit(id, kind).name}</button>`).join('')}
@@ -790,11 +790,16 @@ const chapter16Labs = (() => {
       continue() { if (hasCompleted()) next(); },
     };
 
-    let lastDrag = 0;
+    let suppressPointerClick = false;
+    board.addEventListener('click', event => {
+      if (!suppressPointerClick || event.detail === 0) return;
+      suppressPointerClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    }, { capture: true });
     panel.addEventListener('click', event => {
       const pin = event.target.closest('[data-pin]')?.dataset.pin;
       if (pin) {
-        if (performance.now() - lastDrag < 240) return;
         if (state.pending && state.pending !== pin) connect(state.pending, pin);
         else {
           state.pending = state.pending === pin ? '' : pin;
@@ -818,34 +823,43 @@ const chapter16Labs = (() => {
     note.addEventListener('input', () => { state.observation = note.value; saveCurrent(); });
 
     board.addEventListener('pointerdown', event => {
-      const title = event.target.closest('[data-lab-drag]');
+      if (!event.isPrimary || event.button !== 0) return;
+      suppressPointerClick = false;
       const pin = event.target.closest('[data-pin]');
-      if (!title && !pin || event.button !== 0) return;
-      if (!pin && event.target.closest('button,input')) return;
+      const block = pin ? null : event.target.closest('[data-device]');
+      if (!pin && (!block || event.target.closest('.lab-device-remove, input'))) return;
+      cancelDrag?.();
       const pointer = event.pointerId, sx = event.clientX, sy = event.clientY;
-      const device = pin ? null : title?.closest('[data-device]')?.dataset.device;
-      const original = device ? devicePosition(device) : null;
+      const start = board.getBoundingClientRect();
+      const device = block?.dataset.device;
+      const [x, y] = device ? devicePosition(device) : [0, 0];
+      const grabX = sx - start.left - x * start.width / 100;
+      const grabY = sy - start.top - y * start.height / boardRows;
       let dragged = false;
       const move = movement => {
         if (movement.pointerId !== pointer) return;
-        const dx = movement.clientX - sx, dy = movement.clientY - sy;
         if (!dragged) {
-          if (Math.hypot(dx, dy) < 6) return;
-          if (device) rememberBench();
+          if (Math.hypot(movement.clientX - sx, movement.clientY - sy) < 6) return;
           dragged = true;
+          suppressPointerClick = true;
+          board.setPointerCapture(pointer);
+          if (block) {
+            rememberBench();
+            block.classList.add('lab-device-moving');
+          }
         }
-        if (!device) {
+        if (pin) {
           dragLead = { pin: pin.dataset.pin, x: movement.clientX, y: movement.clientY };
           showWireLines();
           return;
         }
         const box = board.getBoundingClientRect();
-        const deviceBox = blocks.get(device).getBoundingClientRect();
+        const deviceBox = block.getBoundingClientRect();
         const insetX = deviceBox.width / box.width * 50 + 1;
         const insetY = (deviceBox.height / 2 + 5) / box.height * boardRows;
         state.layouts[layoutMode].positions[device] = [
-          limit(original[0] + dx / box.width * 100, insetX, 100 - insetX),
-          limit(original[1] + dy / box.height * boardRows, insetY, boardRows - insetY),
+          limit((movement.clientX - box.left - grabX) / box.width * 100, insetX, 100 - insetX),
+          limit((movement.clientY - box.top - grabY) / box.height * boardRows, insetY, boardRows - insetY),
         ];
         positionDevices();
       };
@@ -853,23 +867,25 @@ const chapter16Labs = (() => {
         window.removeEventListener('pointermove', move);
         window.removeEventListener('pointerup', stop);
         window.removeEventListener('pointercancel', stop);
+        board.removeEventListener('lostpointercapture', stop);
+        if (board.hasPointerCapture(pointer)) board.releasePointerCapture(pointer);
+        block?.classList.remove('lab-device-moving');
         dragLead = null;
         cancelDrag = undefined;
       }
       function stop(up) {
-        if (up.pointerId !== pointer) return;
+        if (up.pointerId !== pointer || (up.type === 'lostpointercapture' && up.target !== board)) return;
         cleanup();
         showWireLines();
         if (!dragged || !pin || up.type !== 'pointerup') return;
-        lastDrag = performance.now();
         const target = document.elementFromPoint(up.clientX, up.clientY)?.closest('[data-pin]');
         if (target && board.contains(target)) connect(pin.dataset.pin, target.dataset.pin);
       }
-      cancelDrag?.();
       cancelDrag = cleanup;
       window.addEventListener('pointermove', move);
       window.addEventListener('pointerup', stop);
       window.addEventListener('pointercancel', stop);
+      board.addEventListener('lostpointercapture', stop);
     });
     const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(fitBoard) : null;
     observer?.observe(board);
