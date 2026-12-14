@@ -139,8 +139,8 @@ const openMindMapChapters = new Set();
 function mindMapChapter({id, points}) {
   const {title} = chapters[id - 1];
   const rows = points.map(([point, method]) => `<li>
-    <h3>${safe(point)}</h3>
-    <p><span>怎么考</span> ${safe(method)}</p>
+    <h3>${formatPhysicsText(point)}</h3>
+    <p><span class="map-method-label">怎么考</span> ${formatPhysicsText(method)}</p>
   </li>`).join('');
   return `<details class="map-chapter" data-chapter="${id}"${openMindMapChapters.has(id) ? ' open' : ''}>
     <summary><small>第 ${id} 章</small><strong>${safe(title)}</strong></summary>

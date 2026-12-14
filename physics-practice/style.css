@@ -525,6 +525,9 @@ body {
 .option-verdict.is-correct { color: #156444; }
 .option-verdict.is-wrong { color: #9b3046; }
 .mistake-explanation { margin-top: .45rem; }
+.physics-symbol { white-space: nowrap; }
+.physics-symbol sub { font-size: .75em; line-height: 0; }
+.physics-division { padding-inline: .1em; }
 
 .review-schedule { margin-block: 25px; }
 .review-weeks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
@@ -669,7 +672,7 @@ body {
 .map-points li + li { border-top: 1px solid var(--line); }
 .map-points h3 { margin: 0 0 .15rem; font-size: .96rem; line-height: 1.45; }
 .map-points p { margin: 0; color: var(--muted); font-size: .9rem; }
-.map-points p span { font-weight: 680; color: var(--map-accent); white-space: nowrap; }
+.map-method-label { font-weight: 680; color: var(--map-accent); white-space: nowrap; }
 .map-practice { color: var(--map-accent); }
 .map-examples { margin-top: 24px; }
 .map-examples h2 { margin: 0 0 .55rem; font-size: 1.2rem; }
