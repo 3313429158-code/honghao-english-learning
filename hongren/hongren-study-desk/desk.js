@@ -467,7 +467,10 @@ function dailyMathPanel() {
   const wallet = window.HongrenRewards;
   let balance;
   try { balance = wallet?.get(); } catch { /* Exercise progress is independent of the wallet. */ }
-  const detail = {
+  const detail = math.challengeDay(day) ? {
+    quantity: '反向列式、单位“1”与多步判断',
+    mental: '10 道灵活计算与 5 道单位换算'
+  } : {
     quantity: '百分数应用与上册其他单元轮练',
     mental: '小数四则、互化、观察约分和单位换算'
   };
@@ -485,7 +488,8 @@ function dailyMathPanel() {
     const reward = '今日已得 ' + math.rewardText(earned?.points ?? 0, earned?.diamonds ?? 0);
     const url = math.link(id, day);
     const restart = id === 'quantity' && (done || math.isStarted(run)) ?
-      '<div class="action-row"><a class="text-button" href="' + esc(url + '&restart=1') + '">重新练</a></div>' : '';
+      '<div class="action-row"><a class="text-button" href="' + esc(url + '&restart=1') + '">' +
+        (math.canSwitch(id, day, run) ? '做新版数量关系' : '重新练') + '</a></div>' : '';
     return '<div><a class="lesson-entry" data-daily-math="' + id + '" href="' + esc(url) + '"><strong>' + task.title
       + '</strong><span class="muted">' + detail[id] + '</span><span>' + status + ' · '
        + done + ' / ' + total + ' 题' + time + '</span>'

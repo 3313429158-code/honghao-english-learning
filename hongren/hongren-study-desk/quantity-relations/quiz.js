@@ -80,7 +80,11 @@ function shuffle(items, dayNumber) {
 function itemsFor(index, run = savedRound ?? empty()) {
   if (!today) return quantityBank[index].questions;
   const dayNumber = daily.dayNumber(day);
-  if (run.schedule === daily.currentQuantitySchedule || (!daily.isStarted(run) && !run.answers.length)) {
+  const fresh = !daily.isStarted(run) && !run.answers.length;
+  if (run.schedule === daily.challengeVersion || (fresh && daily.challengeDay(day))) {
+    return HongrenDailyChallenges.relationSets[daily.challengeIndex(day)];
+  }
+  if (run.schedule === daily.currentQuantitySchedule || fresh) {
     return percentMix(dayNumber);
   }
   if (daily.count('quantity', run) === daily.tasks.quantity.count) return mixedItems(dayNumber);
@@ -139,6 +143,7 @@ function nav() {
   todayMode.textContent = '今日 ' + total + ' 题';
   (today ? todayMode : chapterMode).setAttribute('aria-current', 'page');
   restartLink.href = todayLink + '&restart=1';
+  restartLink.textContent = today && daily.canSwitch('quantity', day, savedRound) ? '做新版数量关系' : '重新练今日 10 题';
   restartLink.hidden = !today || restartRequested || !(daily.isStarted(savedRound) || savedRound.answers.length);
   if (!today) chapterSelect.value = String(chapter);
 }
@@ -155,7 +160,7 @@ function render(focus = false) {
   }
   if (today && !daily.isStarted(savedRound) && !daily.isSubmitted('quantity', savedRound)) {
     const total = daily.count('quantity', savedRound);
-    const detail = total === daily.tasks.quantity.count ? '5 道百分数应用，5 道上册其他单元轮换。' : '';
+    const detail = daily.challengeDay(day) ? '先判断单位“1”、数量变化和列式顺序。' : total === daily.tasks.quantity.count ? '5 道百分数应用，5 道上册其他单元轮换。' : '';
     game.innerHTML = '<h2 id="game-title" tabindex="-1">今日数量关系闯关</h2>' +
       '<p class="result-text">共 ' + total + ' 题。' + detail + '做完后统一提交，再重练错题。</p>' +
       '<div class="action-row"><button class="button primary" type="button" data-action="start">开始闯关</button></div>';
