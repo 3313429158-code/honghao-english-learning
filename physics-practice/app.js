@@ -6,6 +6,28 @@ const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
 const chapterPracticeSize = 10;
+const reviewWeeks = [
+  [
+    { date: '2026-12-14', chapter: 16 },
+    { date: '2026-12-15', chapter: 17 },
+    { date: '2026-12-16', chapter: 18 },
+  ],
+  [
+    { date: '2026-12-21', chapter: 19 },
+    { date: '2026-12-22', chapter: 20 },
+    { date: '2026-12-23', chapter: 21 },
+  ],
+  [
+    { date: '2026-12-28', chapter: 22 },
+    { date: '2026-12-29', chapter: 13, note: '接着刷未做题。' },
+    { date: '2026-12-30', chapter: 14 },
+  ],
+  [
+    { date: '2027-01-04', title: '综合物理实验题', note: '伏安法测电阻、测小灯泡功率，练连线、读表和故障判断。' },
+    { date: '2027-01-05', title: '综合应用题', note: '练电能表、电热和电功率，写完整的计算步骤。' },
+    { date: '2027-01-06', title: '非选择题小测', note: '混合填空、作图、简答、实验和应用题。' },
+  ],
+];
 const workedQuestionReviews = {
   ...voltageQuestionReviews,
   ...ohmQuestionReviews,
@@ -140,8 +162,9 @@ function updateHeader() {
   const count = document.querySelector('#wrong-count');
   count.textContent = wrong || '';
   count.setAttribute('aria-label', wrong ? wrong + ' 道待重练' : '');
+  const current = location.hash === '#review-schedule' ? 'review-schedule' : tab();
   for (const link of document.querySelectorAll('nav a')) {
-    if (link.dataset.tab === tab()) link.setAttribute('aria-current', 'page');
+    if (link.dataset.tab === current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
   }
   document.querySelector('#storage-note').textContent = storageAvailable
@@ -178,6 +201,32 @@ function chapterCard(chapter) {
   </article>`;
 }
 
+function reviewSchedule() {
+  const weekdays = ['周一', '周二', '周三'];
+  const weeks = reviewWeeks.map((lessons, week) => {
+    const rows = lessons.map(({ date, chapter: chapterId, title, note }, day) => {
+      const [, month, dateOfMonth] = date.split('-');
+      const chapter = chapters.find(item => item.id === chapterId);
+      const lesson = chapter
+        ? `<a href="#chapter-${chapter.id}">第${chapter.id}章《${safe(chapter.title)}》</a>`
+        : `<strong>${safe(title)}</strong>`;
+      return `<li>
+        <time datetime="${date}">${Number(month)}/${Number(dateOfMonth)} ${weekdays[day]}</time>
+        <div>${lesson}${note ? `<p>${safe(note)}</p>` : ''}</div>
+      </li>`;
+    }).join('');
+    return `<div class="review-week"><h3>第 ${week + 1} 周</h3><ul>${rows}</ul></div>`;
+  }).join('');
+  return `<section id="review-schedule" class="review-schedule" aria-labelledby="review-schedule-title">
+    <div class="section-heading">
+      <div><h2 id="review-schedule-title" tabindex="-1">物理复习日程</h2>
+      <p>每周一、二、三上课，每节 45 分钟。前三周刷章节选择题，每节先做 10 题，讲完错题还有时间就再刷一组。</p></div>
+    </div>
+    <div class="review-weeks">${weeks}</div>
+    <p class="review-note"><a href="#chapter-15">第15章《电流和电路》</a>已做完，抽空回看错题。章节题刷完后再开专项，1 月 11–13 日预留三节课补进度。</p>
+  </section>`;
+}
+
 function showChapters() {
   const choices = ['全部章节', ...volumes].map((name, i) => {
     const value = i === 0 ? 'all' : String(i - 1);
@@ -201,6 +250,7 @@ function showChapters() {
       <canvas class="scope"></canvas>
     </div>
   </section>
+  ${reviewSchedule()}
   ${summaryStats()}
   <section aria-labelledby="chapter-title">
     <div class="section-heading catalog-heading">
@@ -598,10 +648,12 @@ function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
     showChapters();
   }
   const chapter = chapterReturn && main.querySelector(`#chapter-${chapterReturn.chapterId}`);
-  const focusTarget = chapter?.querySelector('.start-button') ?? main;
+  const schedule = location.hash === '#review-schedule' ? main.querySelector('#review-schedule') : null;
+  const focusTarget = schedule?.querySelector('h2') ?? chapter?.querySelector('.start-button') ?? main;
   if (focus) focusTarget.focus({ preventScroll: true });
   if (!scroll) return;
-  if (!chapter) window.scrollTo(0, 0);
+  if (schedule) schedule.scrollIntoView();
+  else if (!chapter) window.scrollTo(0, 0);
   else {
     const offset = chapterReturn.width === window.innerWidth ? chapterReturn.offset : 24;
     window.scrollTo(0, window.scrollY + chapter.getBoundingClientRect().top - offset);
