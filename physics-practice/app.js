@@ -2,7 +2,7 @@
 
 const volumes = ['八年级上册', '八年级下册', '九年级全一册'];
 const chapterNumbers = '一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四 十五 十六 十七 十八 十九 二十 二十一 二十二'.split(' ');
-const tabNames = ['chapters', 'mistakes', 'records', 'practice'];
+const tabNames = ['chapters', 'mind-map', 'mistakes', 'records', 'practice'];
 const storageKey = 'sz-physics-practice-v1';
 const letters = 'ABCD';
 const chapterPracticeSize = 10;
@@ -641,6 +641,7 @@ function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
   updateHeader();
   if (page === 'mistakes') showMistakes();
   else if (page === 'records') showRecords();
+  else if (page === 'mind-map') showPhysicsMindMap(main);
   else if (page === 'practice' && session?.completed) showResult(session);
   else if (page === 'practice' && session) showQuiz(session);
   else {
