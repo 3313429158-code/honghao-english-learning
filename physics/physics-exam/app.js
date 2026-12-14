@@ -273,5 +273,7 @@ async function lesson(id,mode){
   }
 }
 const id=Number(params.get("id"));
-if(experiments[id])lesson(id,params.get("mode"));
+if([59,60].includes(id)&&(!params.get("mode")||params.get("mode")==="demo")){
+  location.replace(new URL("../../physics-practice/#experiment-"+id,location.href));
+}else if(experiments[id])lesson(id,params.get("mode"));
 else overview();
