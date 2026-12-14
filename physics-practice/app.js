@@ -192,7 +192,7 @@ function chapterCard(chapter) {
     <canvas class="chapter-art" data-apparatus="${chapter.id}" aria-hidden="true"></canvas>
     <p class="chapter-number">${chapterLabel(chapter.id)}</p>
     <h4>${safe(chapter.title)}</h4>
-    <p class="topic-list">${safe(topics)}</p>
+    <p class="topic-list">${formatPhysicsText(topics)}</p>
     <p class="chapter-progress">${safe(status)}</p>
     <div class="actions">
       <button class="button" data-action="guide" data-id="${chapter.id}" aria-label="${safe(chapter.title)}考点与考法">考点与考法</button>
@@ -342,7 +342,7 @@ function showGuide(id) {
   if (!chapter) return;
   const descriptions = chapter.skills.map(skill => {
     const [heading, ...body] = skill.split('：');
-    return `<dt>${safe(heading)}</dt><dd>${safe(body.join('：'))}</dd>`;
+    return `<dt>${formatPhysicsText(heading)}</dt><dd>${formatPhysicsText(body.join('：'))}</dd>`;
   }).join('');
   const basic = chapter.questions.filter(question => question.level === '基础').length;
   const advanced = chapter.questions.length - basic;
@@ -406,11 +406,11 @@ function questionFigure(id) {
   const rows = questionTables[id];
   if (!rows) {
     const description = safe(figureDescriptions[id]);
-    return `<figure class="figure"><canvas data-kind="${safe(id)}" role="img" aria-label="${description}">${description}</canvas></figure>`;
+    return `<figure class="figure"><canvas data-kind="${safe(id)}" role="img" aria-label="${description}">${formatPhysicsText(figureDescriptions[id])}</canvas></figure>`;
   }
-  const header = rows[0].map(value => `<th scope="col">${safe(value)}</th>`).join('');
+  const header = rows[0].map(value => `<th scope="col">${formatPhysicsText(value)}</th>`).join('');
   const body = rows.slice(1).map(([name, ...values]) =>
-    `<tr><th scope="row">${safe(name)}</th>${values.map(value => `<td>${safe(value)}</td>`).join('')}</tr>`,
+    `<tr><th scope="row">${formatPhysicsText(name)}</th>${values.map(value => `<td>${formatPhysicsText(value)}</td>`).join('')}</tr>`,
   ).join('');
   return `<div class="table-frame figure practice-table"><table aria-label="题目数据"><thead><tr>${header}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -422,16 +422,16 @@ function pickPracticeQuestions(questions, count) {
 }
 
 function explanationParagraphs(explanation) {
-  return explanation.split('\n').map(line => `<p>${safe(line)}</p>`).join('');
+  return explanation.split('\n').map(line => `<p>${formatPhysicsText(line)}</p>`).join('');
 }
 
 function explainQuestion(question) {
   const walkthrough = workedQuestionReviews[question.id]?.walkthrough ?? circuitWalkthroughs[question.id];
   if (!walkthrough) return explanationParagraphs(question.explanation);
   const [clue, ...steps] = walkthrough;
-  const introduction = `<p><b>题干线索</b>　${safe(clue)}</p>`;
-  if (steps.length === 1) return introduction + `<p><b>判断过程</b>　${safe(steps[0])}</p>`;
-  const items = steps.map(step => `<li>${safe(step)}</li>`).join('');
+  const introduction = `<p><b>题干线索</b>　${formatPhysicsText(clue)}</p>`;
+  if (steps.length === 1) return introduction + `<p><b>判断过程</b>　${formatPhysicsText(steps[0])}</p>`;
+  const items = steps.map(step => `<li>${formatPhysicsText(step)}</li>`).join('');
   return introduction + `<p><b>解题步骤</b></p><ol class="solution-steps">${items}</ol>`;
 }
 
@@ -452,21 +452,11 @@ function optionReview(question, choices, answer) {
     const correct = option === 0;
     const selected = option === answer;
     return `<li>
-      <strong>${label}${safe(question.options[option])}</strong>
-      <p><span class="option-verdict ${correct ? 'is-correct' : 'is-wrong'}">${correct ? '正确' : '错误'}${selected && !correct ? ' · 你的选择' : ''}</span>${safe(notes[option])}</p>
+      <strong>${label}${formatPhysicsText(question.options[option])}</strong>
+      <p><span class="option-verdict ${correct ? 'is-correct' : 'is-wrong'}">${correct ? '正确' : '错误'}${selected && !correct ? ' · 你的选择' : ''}</span>${formatPhysicsText(notes[option])}</p>
     </li>`;
   }).join('');
   return `<section class="option-review" aria-label="逐项解析"><h2>逐项解析</h2><ul>${review}</ul></section>`;
-}
-
-function renderHighlights(text, ranges = []) {
-  let html = '';
-  let cursor = 0;
-  for (const [start, end] of ranges) {
-    html += safe(text.slice(cursor, start)) + `<mark>${safe(text.slice(start, end))}</mark>`;
-    cursor = end;
-  }
-  return html + safe(text.slice(cursor));
 }
 
 function readKeywordSelection() {
@@ -521,7 +511,7 @@ function updateKeywordMark(erase) {
 
   window.getSelection()?.removeAllRanges();
   keywordSelection = null;
-  block.innerHTML = renderHighlights(block.textContent, parts[part]);
+  block.innerHTML = formatPhysicsText(lookup.get(questionId)[part], parts[part]);
   status.textContent = erase ? '已擦除选中文字的标记。' : '已标记选中的文字。';
   storeProgress();
 }
@@ -543,7 +533,7 @@ function showQuiz(session) {
     const checked = option === (marked ? answer : draft);
     return `<label class="option ${style}">
       <input type="radio" name="answer" value="${option}" ${checked ? 'checked' : ''} ${marked ? 'disabled' : ''}>
-      <span class="letter">${letters[i]}</span><span class="option-text">${safe(question.options[option])}</span>
+      <span class="letter">${letters[i]}</span><span class="option-text">${formatPhysicsText(question.options[option])}</span>
       ${status ? `<span class="option-state">${status}</span>` : ''}
     </label>`;
   }).join('');
@@ -552,7 +542,7 @@ function showQuiz(session) {
     ${explainQuestion(question)}
   </div>` : '';
   const review = marked ? optionReview(question, item.options, answer) : '';
-  const hint = `<div class="hint-box" id="hint" ${hintOpen && !marked ? '' : 'hidden'}><strong>解题提示</strong><p>${safe(question.hint)}</p></div>`;
+  const hint = `<div class="hint-box" id="hint" ${hintOpen && !marked ? '' : 'hidden'}><strong>解题提示</strong><p>${formatPhysicsText(question.hint)}</p></div>`;
   const button = marked
     ? `<button class="button primary" data-action="next">${session.index === session.order.length - 1 ? '查看本轮结果' : '下一题'}</button>`
     : `<button class="button primary" data-action="submit" ${draft === null ? 'disabled' : ''}>提交答案</button>`;
@@ -565,10 +555,10 @@ function showQuiz(session) {
       <progress value="${result.answered}" max="${session.order.length}" aria-label="本轮已答题目"></progress>
     </div>
     <article class="question">
-      <div class="level">${safe(question.level)} · ${marked ? safe(question.topic) : '单选题'}</div>
+      <div class="level">${safe(question.level)} · ${marked ? formatPhysicsText(question.topic) : '单选题'}</div>
       ${examSource(question.source, marked)}
-      <h1 data-mark-part="stem">${renderHighlights(question.stem, annotations?.stem)}</h1>
-      ${question.conditions ? `<p class="question-conditions" data-mark-part="conditions">${renderHighlights(question.conditions, annotations?.conditions)}</p>` : ''}
+      <h1 data-mark-part="stem">${formatPhysicsText(question.stem, annotations?.stem)}</h1>
+      ${question.conditions ? `<p class="question-conditions" data-mark-part="conditions">${formatPhysicsText(question.conditions, annotations?.conditions)}</p>` : ''}
       <div class="actions keyword-tools" role="group" aria-label="题目关键词标记">
         <button class="button" data-action="highlight" aria-describedby="keyword-status">荧光笔</button>
         <button class="button" data-action="erase-highlight" aria-describedby="keyword-status">擦除</button>
@@ -608,12 +598,12 @@ function showMistakes() {
   }
   const entries = wrong.map(question => {
     const answer = progressState.latest[question.id];
-    return `<details class="mistake"><summary>${safe(chapterLabel(question.chapter) + ' · ' + question.topic)}</summary>
+    return `<details class="mistake"><summary>${formatPhysicsText(chapterLabel(question.chapter) + ' · ' + question.topic)}</summary>
       ${examSource(question.source, true)}
-      <p class="mistake-stem">${safe(question.stem)}${question.figure ? ' <small>图示信息：' + safe(figureDescriptions[question.figure]) + '</small>' : ''}</p>
-      ${question.conditions ? `<p class="question-conditions">${safe(question.conditions)}</p>` : ''}
-      <p><small>你的选择</small>${safe(question.options[answer])}</p>
-      <p><small>正确选项</small>${safe(question.options[0])}</p>
+      <p class="mistake-stem">${formatPhysicsText(question.stem)}${question.figure ? ' <small>图示信息：' + formatPhysicsText(figureDescriptions[question.figure]) + '</small>' : ''}</p>
+      ${question.conditions ? `<p class="question-conditions">${formatPhysicsText(question.conditions)}</p>` : ''}
+      <p><small>你的选择</small>${formatPhysicsText(question.options[answer])}</p>
+      <p><small>正确选项</small>${formatPhysicsText(question.options[0])}</p>
       <div class="mistake-explanation"><small>解析</small>${explainQuestion(question)}</div>
       ${optionReview(question, progressState.latestOptionOrder?.[question.id], answer)}
       ${activeQuestionIds.has(question.id) ? `<p><button class="button" data-action="retry-one" data-id="${question.id}">重练这题</button></p>` : '<p><small>已归档</small></p>'}</details>`;
