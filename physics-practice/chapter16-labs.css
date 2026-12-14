@@ -31,26 +31,39 @@ body:has(.chapter16-lab.lab-projection) { overflow: hidden; }
 .lab-bench-heading span { flex: 1 1 14rem; color: var(--muted); font-size: .94rem; }
 .lab-bench-heading button { margin-left: auto; min-height: 40px; }
 .lab-bench-heading strong { font-size: 1.12rem; }
-.lab-bench-heading button[hidden] { display: none; }
+.lab-equipment {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem;
+  padding: .1rem .75rem .6rem;
+}
+.lab-equipment strong { margin-right: .2rem; font-size: .93rem; }
+.lab-equipment .button { min-height: 38px; padding: .22rem .55rem; font-size: .9rem; }
+.lab-equipment .button:disabled { opacity: .65; }
 .lab-board {
-  position: relative; height: clamp(500px, 45cqw, 650px); isolation: isolate; overflow: hidden;
+  position: relative; height: calc(clamp(500px, 45cqw, 650px) + var(--extra-rows, 0) * clamp(220px, 21cqw, 310px)); isolation: isolate; overflow: hidden;
   border-block: 1px solid #806448;
   background: radial-gradient(ellipse at 38% 24%,#fff7dc27,transparent 69%,#42280f31),
     #c29b71 url("lab-apparatus/maple-bench.webp") center / cover;
   box-shadow: inset 0 2px 8px #5c3d2c80;
 }
-.lab-board.lab-compact { height: clamp(520px, 133cqw, 810px); }
-.lab-projection .lab-board:not(.lab-compact) { height: clamp(500px, calc(100dvh - 165px), 900px); }
+.lab-board.lab-compact { height: calc(clamp(535px, 123cqw, 735px) + var(--extra-rows, 0) * clamp(170px, 40cqw, 245px)); }
+.lab-projection .lab-board:not(.lab-compact) { height: calc(clamp(500px, calc(100dvh - 225px), 840px) + var(--extra-rows, 0) * 260px); }
 .lab-board > canvas { position: absolute; width: 100%; height: 100%; inset: 0; z-index: 3; pointer-events: none; }
 .lab-device {
-  transform: translate(-50%,-50%); position: absolute; width: min(27%, 354px); z-index: 2;
+  transform: translate(-50%,-50%); position: absolute; width: min(20%, 235px); z-index: 2;
   text-align: center; user-select: none;
 }
-.lab-board:not(.lab-compact) .lab-rheostat { width: min(29%, 386px); }
-.lab-compact .lab-device { width: min(44%, 272px); }
+.lab-board:not(.lab-compact) .lab-rheostat { width: min(22%, 258px); }
+.lab-compact .lab-device { width: min(40%, 209px); }
+.lab-device-heading { display: flex; align-items: center; justify-content: center; gap: .22rem; margin-bottom: .25rem; }
+.lab-device-remove {
+  display: grid; place-items: center; width: 30px; height: 30px; padding: 0; flex: 0 0 30px;
+  font-size: 1.12rem; line-height: 1; border: 1px solid #624a35; border-radius: 50%;
+  color: #49362a; background: #fff5e8eb; cursor: pointer;
+}
+.lab-device-remove:is(:hover,:focus-visible) { color: #9c302a; background: #fff; border-color: #9c302a; }
 .lab-device h3 {
-  display: inline-block; margin: 0 0 .25rem; padding: .11rem .46rem; border-radius: 4px;
-  font-size: clamp(.86rem, 1.55cqw, 1.15rem); line-height: 1.3; font-weight: 720;
+  display: inline-block; margin: 0; padding: .11rem .46rem; border-radius: 4px;
+  font-size: clamp(.82rem, 1.4cqw, 1.04rem); line-height: 1.3; font-weight: 720;
   color: #35281f; background: #fff4dfeb; cursor: grab; touch-action: none;
 }
 .lab-device [data-lab-drag]:active { cursor: grabbing; }
@@ -66,7 +79,7 @@ body:has(.chapter16-lab.lab-projection) { overflow: hidden; }
 .lab-terminals { position: absolute; inset: 0; pointer-events: none; z-index: 4; }
 .lab-terminal {
   position: absolute; left: var(--pin-x); top: var(--pin-y); transform: translate(-50%,-50%);
-  width: clamp(38px, 4.3cqw, 54px); height: clamp(38px, 4.3cqw, 54px); padding: 0; background: transparent; border: 0; border-radius: 50%;
+  width: clamp(35px, 3.6cqw, 45px); height: clamp(35px, 3.6cqw, 45px); padding: 0; background: transparent; border: 0; border-radius: 50%;
   pointer-events: auto; touch-action: none; cursor: crosshair; color: #302d25;
 }
 .lab-terminal::before {
@@ -89,26 +102,44 @@ body:has(.chapter16-lab.lab-projection) { overflow: hidden; }
 .lab-photo-terminal::before { border: 0; background: transparent; box-shadow: none; }
 .lab-photo-terminal:not(.connected)::after { display: none; }
 
-.lab-terminal:is([data-pin="p+"],[data-pin="a+"],[data-pin="v+"])::before {
+.lab-terminal:is([data-pin-type="p+"],[data-pin-type="a+"],[data-pin-type="v+"])::before {
   background: radial-gradient(circle at 34% 27%,#ffa389 0 12%,#cb664c 21%,#9d3d2c 63%,#6c3022 100%);
 }
-.lab-terminal:is([data-pin="p-"],[data-pin="a-"],[data-pin="v-"])::before {
+.lab-terminal:is([data-pin-type="p-"],[data-pin-type="a-"],[data-pin-type="v-"])::before {
   background: radial-gradient(circle at 34% 27%,#b9b4a5 0 9%,#6f6b62 21%,#37372f 65%,#26261d 100%);
 }
-[data-pin="p+"] { --pin-x: 4%; --pin-y: 57%; }
-[data-pin="p-"] { --pin-x: 96%; --pin-y: 60%; }
-[data-pin="s1"] { --pin-x: 20%; --pin-y: 66%; }
-[data-pin="s2"] { --pin-x: 81%; --pin-y: 67%; }
-[data-pin="l1"] { --pin-x: 10%; --pin-y: 59%; }
-[data-pin="l2"] { --pin-x: 91%; --pin-y: 63%; }
-:is([data-pin="a+"],[data-pin="v+"]) { --pin-x: 13%; --pin-y: 64%; }
-:is([data-pin="a-"],[data-pin="v-"]) { --pin-x: 86%; --pin-y: 70%; }
-[data-pin="w1"] { --pin-x: 14.4%; --pin-y: 51.05%; }
-[data-pin="w2"] { --pin-x: 85.6%; --pin-y: 51.05%; }
-[data-pin="rC"] { --pin-x: 10.63%; --pin-y: 25.04%; }
-[data-pin="rD"] { --pin-x: 89.37%; --pin-y: 25.04%; }
-[data-pin="rA"] { --pin-x: 10.63%; --pin-y: 77.05%; }
-[data-pin="rB"] { --pin-x: 89.37%; --pin-y: 77.05%; }
+[data-pin-type="p+"] { --pin-x: 4%; --pin-y: 57%; }
+[data-pin-type="p-"] { --pin-x: 96%; --pin-y: 60%; }
+[data-pin-type="s1"] { --pin-x: 20%; --pin-y: 66%; }
+[data-pin-type="s2"] { --pin-x: 81%; --pin-y: 67%; }
+[data-pin-type="l1"] { --pin-x: 10%; --pin-y: 59%; }
+[data-pin-type="l2"] { --pin-x: 91%; --pin-y: 63%; }
+:is([data-pin-type="a+"],[data-pin-type="v+"]) { --pin-x: 13%; --pin-y: 64%; }
+:is([data-pin-type="a-"],[data-pin-type="v-"]) { --pin-x: 86%; --pin-y: 70%; }
+[data-pin-type="w1"] { --pin-x: 14.4%; --pin-y: 51.05%; }
+[data-pin-type="w2"] { --pin-x: 85.6%; --pin-y: 51.05%; }
+[data-pin-type="rC"] { --pin-x: 10.63%; --pin-y: 25.04%; }
+[data-pin-type="rD"] { --pin-x: 89.37%; --pin-y: 25.04%; }
+[data-pin-type="rA"] { --pin-x: 10.63%; --pin-y: 77.05%; }
+[data-pin-type="rB"] { --pin-x: 89.37%; --pin-y: 77.05%; }
+[data-pin-type="d1"] { --pin-x: 12%; --pin-y: 53%; }
+[data-pin-type="d2"] { --pin-x: 88%; --pin-y: 53%; }
+.lab-resistor .lab-hardware { aspect-ratio: 2 / 1; }
+.lab-resistor-housing {
+  position: absolute; inset: 13% 3%; border-radius: 7px; border: 1px solid #4a554d;
+  background: linear-gradient(160deg,#8a998b,#67796d 60%,#465349);
+  box-shadow: inset 0 2px 2px #bed0b7, inset 0 -4px 2px #29352f9c, 2px 5px 5px #39291978;
+}
+.lab-resistor-housing::before {
+  content: ''; position: absolute; inset: 49% 10% auto; height: 7%;
+  background: linear-gradient(#f8e4b5,#b79a62,#57472d); border-radius: 4px;
+}
+.lab-resistor-housing span {
+  position: absolute; inset: 30% 25%; border-radius: 7px;
+  background: linear-gradient(#fff9d771,transparent 43%,#38211e90),
+    linear-gradient(90deg,#d5bd94 21%,#5d382e 21% 29%,#222827 29% 36%,#d5bd94 36% 42%,#222827 42% 49%,#d5bd94 49% 75%,#b19947 75% 83%,#d5bd94 83%);
+  box-shadow: 0 3px 3px #292018a3;
+}
 .lab-switch-toggle { position: absolute; inset: 0; border: 0; background: transparent; padding: 0; cursor: pointer; }
 .lab-switch-toggle:focus-visible, .lab-dial:focus-visible { outline: 2px solid #14657a; }
 .lab-dial {
