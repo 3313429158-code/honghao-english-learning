@@ -61,6 +61,8 @@ let filter = 'all';
 let draft = null;
 let hintOpen = false;
 let keywordSelection = null;
+let chapter16Bench = null;
+let pendingChapter16Practice = null;
 
 function loadProgress() {
   try {
@@ -117,6 +119,7 @@ function shuffle(items) {
 
 function tab() {
   const target = location.hash.slice(1);
+  if (/^experiment-(59|60)$/.test(target)) return 'experiments';
   return tabNames.includes(target) ? target : 'chapters';
 }
 
@@ -162,7 +165,7 @@ function updateHeader() {
   const count = document.querySelector('#wrong-count');
   count.textContent = wrong || '';
   count.setAttribute('aria-label', wrong ? wrong + ' 道待重练' : '');
-  const current = location.hash === '#review-schedule' ? 'review-schedule' : tab();
+  const current = location.hash === '#review-schedule' ? 'review-schedule' : tab() === 'experiments' ? 'chapters' : tab();
   for (const link of document.querySelectorAll('nav a')) {
     if (link.dataset.tab === current) link.setAttribute('aria-current', 'page');
     else link.removeAttribute('aria-current');
@@ -188,15 +191,17 @@ function chapterCard(chapter) {
   const status = result.answered
     ? `已做 ${result.answered}/${chapter.questions.length} · 正确率 ${percentage(result.correct, result.answered)}`
     : `${chapter.questions.length} 道单选题`;
+  const prelab = chapter.id === 16;
   return `<article class="chapter" id="chapter-${chapter.id}">
     <canvas class="chapter-art" data-apparatus="${chapter.id}" aria-hidden="true"></canvas>
     <p class="chapter-number">${chapterLabel(chapter.id)}</p>
     <h4>${safe(chapter.title)}</h4>
     <p class="topic-list">${formatPhysicsText(topics)}</p>
     <p class="chapter-progress">${safe(status)}</p>
+    ${prelab ? '<a class="lab-chapter-entry" href="#experiment-59">课前实验 59 · 60</a>' : ''}
     <div class="actions">
       <button class="button" data-action="guide" data-id="${chapter.id}" aria-label="${safe(chapter.title)}考点与考法">考点与考法</button>
-      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="随机练习${safe(chapter.title)} ${count} 题">刷 ${count} 题</button>
+      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="${prelab && !chapter16Labs.complete() ? '先做实验，再' : ''}随机练习${safe(chapter.title)} ${count} 题">${prelab && !chapter16Labs.complete() ? '先实验，再刷题' : `刷 ${count} 题`}</button>
     </div>
   </article>`;
 }
@@ -394,6 +399,13 @@ function begin(questions, title, { back = 'chapters', chapterReturn = null } = {
   hintOpen = false;
   storeProgress();
   navigate('practice');
+}
+
+function startChapterPractice(id, level, short, chapterReturn = chapterReturnPosition(id)) {
+  const chapter = chapters[id - 1];
+  const questions = level ? chapter.questions.filter(question => question.level === level) : chapter.questions;
+  const title = chapterLabel(chapter.id) + ' · ' + chapter.title + (level ? ' · ' + level : '');
+  begin(short ? pickPracticeQuestions(questions, chapterPracticeSize) : questions, title, { chapterReturn });
 }
 
 function drawCurrentFigure() {
@@ -624,6 +636,9 @@ function showRecords() {
 function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
   const page = tab();
   const session = progressState.session;
+  chapter16Bench?.destroy();
+  chapter16Bench = null;
+  if (page !== 'experiments') pendingChapter16Practice = null;
   if (scroll && page === 'chapters') {
     const chapterId = Number(/^#chapter-(\d+)$/.exec(location.hash)?.[1]);
     if (chapters[chapterId - 1]) chapterReturn = { chapterId, filter: 'all' };
@@ -632,6 +647,15 @@ function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
   if (page === 'mistakes') showMistakes();
   else if (page === 'records') showRecords();
   else if (page === 'mind-map') showPhysicsMindMap(main);
+  else if (page === 'experiments') {
+    const id = Number(location.hash.slice('#experiment-'.length));
+    chapter16Bench = chapter16Labs.mount(main, id, () => {
+      const start = pendingChapter16Practice;
+      pendingChapter16Practice = null;
+      if (start) start();
+      else startChapterPractice(16, null, true);
+    });
+  }
   else if (page === 'practice' && session?.completed) showResult(session);
   else if (page === 'practice' && session) showQuiz(session);
   else {
@@ -694,11 +718,15 @@ document.addEventListener('click', event => {
   if (action === 'guide') showGuide(Number(id));
   if (action === 'close') guide.close();
   if (action === 'start') {
-    const chapter = chapters[Number(id) - 1];
-    const questions = level ? chapter.questions.filter(question => question.level === level) : chapter.questions;
-    const title = chapterLabel(chapter.id) + ' · ' + chapter.title + (level ? ' · ' + level : '');
-    const chapterReturn = chapterReturnPosition(chapter.id);
-    begin(short ? pickPracticeQuestions(questions, chapterPracticeSize) : questions, title, { chapterReturn });
+    const chapterId = Number(id);
+    if (chapterId === 16 && !chapter16Labs.complete()) {
+      const position = chapterReturnPosition(chapterId);
+      pendingChapter16Practice = () => startChapterPractice(chapterId, level, short, position);
+      if (guide.open) guide.close();
+      navigate(chapter16Labs.done(59) ? 'experiment-60' : 'experiment-59');
+    } else {
+      startChapterPractice(chapterId, level, short);
+    }
   }
   if (action === 'mix') {
     begin(pickPracticeQuestions(questionBank, 12), '全册混刷');
