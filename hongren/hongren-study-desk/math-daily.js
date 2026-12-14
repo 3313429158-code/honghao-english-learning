@@ -7,12 +7,18 @@ const HongrenMathDaily = (() => {
   const previousMentalBank = 'semester-mix-v1';
   const currentMentalBank = 'semester-mix-v2';
   const currentQuantitySchedule = 'percent-mix-v1';
+  const challengeVersion = 'reasoning-20261214';
+  const challengeStart = '2026-12-14';
+  const challengeEnd = '2026-12-18';
+  const challengeDay = day => day >= challengeStart && day <= challengeEnd;
+  const challengeIndex = day => dayNumber(day) - dayNumber(challengeStart);
+  const challengeRun = run => run.schedule === challengeVersion || run.bankVersion === challengeVersion;
   const formatter = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit'
   });
   const tasks = {
-    quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily&v=math-fixes2'},
-    mental: {count: 10, title: '每日口算', url: 'mental-math/?v=math-fixes2'}
+    quantity: {count: 10, title: '数量关系闯关', url: 'quantity-relations/?mode=daily&v=reasoning-20261214'},
+    mental: {count: 10, title: '每日口算', url: 'mental-math/?v=reasoning-20261214'}
   };
 
   function dayKey(date = new Date()) {
@@ -32,8 +38,19 @@ const HongrenMathDaily = (() => {
     return key('quantity', day) + '.restart';
   }
 
+  function challengeKey(task, day) {
+    return key(task, day) + '.challenge';
+  }
+
+  function recordKey(task, day, run) {
+    if (challengeRun(run)) return challengeKey(task, day);
+    return task === 'quantity' && run.restart ? quantityRestartKey(day) : key(task, day);
+  }
+
   function read(task, day = dayKey()) {
     try {
+      const updated = JSON.parse(localStorage.getItem(challengeKey(task, day)));
+      if (challengeRun(updated ?? {}) && Array.isArray(updated.answers)) return updated;
       // Older open tabs can still write their original attempt without changing a restarted one.
       if (task === 'quantity') {
         const restarted = JSON.parse(localStorage.getItem(quantityRestartKey(day)));
@@ -47,7 +64,7 @@ const HongrenMathDaily = (() => {
 
   const hasTime = value => Number.isFinite(value) && value >= 0;
   const isStarted = run => hasTime(run.startedAt);
-  const hasMentalUnits = run => run.unitConversions || run.bankVersion === currentMentalBank ||
+  const hasMentalUnits = run => run.unitConversions || run.bankVersion === challengeVersion || run.bankVersion === currentMentalBank ||
     (run.bankVersion === previousMentalBank && (!hasTime(run.submittedAt) || run.answers.length === 15));
   function count(task, run) {
     if (task === 'quantity' && !run.schedule && (isStarted(run) || run.answers.length > 0)) return 5;
@@ -63,20 +80,21 @@ const HongrenMathDaily = (() => {
 
   function save(task, day, run) {
     const previous = read(task, day);
+    if (challengeRun(previous) && !challengeRun(run)) return previous;
     if (task === 'mental' && previous.unitConversions && !run.unitConversions) return previous;
     if ((previous.restart && previous.restart !== run.restart) || isSubmitted(task, previous)) return previous;
     const advanced = previous.answers.length > run.answers.length;
     const next = {...(advanced ? previous : run)};
     if (isStarted(previous)) next.startedAt = previous.startedAt;
-    try { localStorage.setItem(next.restart ? quantityRestartKey(day) : key(task, day), JSON.stringify(next)); }
+    try { localStorage.setItem(recordKey(task, day, next), JSON.stringify(next)); }
     catch { /* The current attempt remains available in memory. */ }
     return next;
   }
 
   function restartQuantity(day, run = read('quantity', day)) {
-    const next = {answers: [], cursor: 0, startedAt: Date.now(), schedule: currentQuantitySchedule,
+    const next = {answers: [], cursor: 0, startedAt: Date.now(), schedule: challengeDay(day) ? challengeVersion : currentQuantitySchedule,
       restart: Math.max(read('quantity', day).restart ?? 0, run.restart ?? 0) + 1};
-    try { localStorage.setItem(quantityRestartKey(day), JSON.stringify(next)); }
+    try { localStorage.setItem(recordKey('quantity', day, next), JSON.stringify(next)); }
     catch { /* The restarted attempt remains available in memory. */ }
     return next;
   }
@@ -84,9 +102,23 @@ const HongrenMathDaily = (() => {
   function begin(task, day, run = read(task, day)) {
     if (isStarted(run) || isSubmitted(task, run)) return run;
     const next = {...run, startedAt: Date.now()};
-    if (task === 'quantity' && !run.answers.length) next.schedule = currentQuantitySchedule;
-    if (task === 'mental' && !run.answers.length) next.bankVersion = currentMentalBank;
+    if (task === 'quantity' && !run.answers.length) next.schedule = challengeDay(day) ? challengeVersion : currentQuantitySchedule;
+    if (task === 'mental' && !run.answers.length) next.bankVersion = challengeDay(day) ? challengeVersion : currentMentalBank;
     return save(task, day, next);
+  }
+
+  function canSwitch(task, day, run) {
+    return day === dayKey() && challengeDay(day) && !challengeRun(run) &&
+      (isStarted(run) || isSubmitted(task, run) || run.answers.length > 0);
+  }
+
+  function startMentalChallenge(day) {
+    const current = read('mental', day);
+    if (!canSwitch('mental', day, current)) return current;
+    const next = {answers: [], cursor: 0, startedAt: Date.now(), bankVersion: challengeVersion, unitConversions:true};
+    try { localStorage.setItem(challengeKey('mental', day), JSON.stringify(next)); }
+    catch { /* The new attempt can still run in memory. */ }
+    return next;
   }
 
   function submit(task, day, run) {
@@ -161,7 +193,7 @@ const HongrenMathDaily = (() => {
     const original = isSubmitted(task, current) ? current : submitted;
     if (original.review?.completed || original.review?.answers?.length > review.answers.length) return original;
     const next = {...original, review};
-    try { localStorage.setItem(submitted.restart ? quantityRestartKey(day) : key(task, day), JSON.stringify(next)); }
+    try { localStorage.setItem(recordKey(task, day, next), JSON.stringify(next)); }
     catch { /* The review remains available in memory. */ }
     return next;
   }
@@ -208,9 +240,9 @@ const HongrenMathDaily = (() => {
     document.addEventListener('visibilitychange', update);
   }
 
-  return {tasks, mentalBankVersion, previousMentalBank, currentMentalBank, currentQuantitySchedule, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
+  return {tasks, challengeDay, challengeIndex, challengeVersion, challengeRun, canSwitch, startMentalChallenge, mentalBankVersion, previousMentalBank, currentMentalBank, currentQuantitySchedule, dayKey, dayNumber, read, save, begin, restartQuantity, submit, extendMentalUnits, saveReview, settleReward, rewardText, rewardRule, showReward,
     saveQuantityReview: (day, submitted, review) => saveReview('quantity', day, submitted, review), count, isStarted, isSubmitted, elapsed,
-    link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) ||
+    link, exerciseDay, pinDay, timer, matches: (eventKey, task, day) => eventKey === key(task, day) || eventKey === challengeKey(task, day) ||
       (task === 'quantity' && eventKey === quantityRestartKey(day)),
     isKey: key => key?.startsWith(prefix)};
 })();

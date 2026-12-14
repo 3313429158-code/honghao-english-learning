@@ -189,6 +189,7 @@ function makePlan(answered) {
 }
 
 function itemList(run) {
+  if (run.bankVersion === daily.challengeVersion) return HongrenDailyChallenges.calcSets[daily.challengeIndex(day)];
   if (run.bankVersion === daily.currentMentalBank) return currentBank;
   if (run.bankVersion === daily.previousMentalBank) return semesterBank.slice(0, daily.count('mental', run));
   if (run.bankVersion === daily.mentalBankVersion) {
@@ -212,7 +213,7 @@ function read() {
   const stored = daily.read('mental', day);
   const total = daily.count('mental', stored);
   const indexes = stored.questionIndexes;
-  const fresh = {...empty(), bankVersion:daily.currentMentalBank, unitConversions:true};
+  const fresh = {...empty(), bankVersion:daily.challengeDay(day) ? daily.challengeVersion : daily.currentMentalBank, unitConversions:true};
   if (!daily.isStarted(stored) && !stored.answers.length) return fresh;
   const validPlan = Array.isArray(indexes) && indexes.length === total &&
     new Set(indexes).size === total && indexes.every(index => Number.isInteger(index) && legacyBank[index]);
@@ -288,6 +289,11 @@ function answerPad(hasFraction) {
     number(0) + '</div>';
 }
 
+function switchButton() {
+  return daily.canSwitch('mental', day, first) && !retry
+    ? '<button class="button secondary" type="button" data-action="switch-challenge">做新版计算题</button>' : '';
+}
+
 function render(focus = false) {
   if (!daily.isStarted(first) && !daily.isSubmitted('mental', first)) {
     target.innerHTML = '<h2 id="practice-title" tabindex="-1">今日口算</h2><p class="score">共 ' +
@@ -302,7 +308,7 @@ function render(focus = false) {
     target.innerHTML = '<h2 id="practice-title" tabindex="-1">还有一步，提交口算</h2><p class="score">' +
       set.length + ' 道题的答案都已记录。</p><p id="error" class="error" role="alert" hidden></p>' +
       '<div class="action-row"><button class="button secondary" type="button" data-action="check-last">检查最后一题</button>' +
-      '<button class="button primary" type="button" data-action="submit-round">提交本轮</button></div>';
+      '<button class="button primary" type="button" data-action="submit-round">提交本轮</button>' + switchButton() + '</div>';
     if (focus) target.querySelector('[data-action="submit-round"]').focus();
     return;
   }
@@ -332,7 +338,7 @@ function form(active, set, question) {
     '</p><div class="exercise">' + editor + '</div><p id="error" role="alert" class="error" hidden></p>' +
     answerPad(hasFractionAnswer) + '<div class="action-row">' +
     (active.cursor > 0 ? '<button class="button secondary" type="button" data-action="previous">上一题</button>' : '') +
-    '<button class="button primary" type="submit">' + label + '</button></div></form>';
+    '<button class="button primary" type="submit">' + label + '</button>' + switchButton() + '</div></form>';
 }
 
 function summary() {
@@ -357,7 +363,7 @@ function summary() {
     '<div class="action-row">' +
     (day === daily.dayKey() && first.bankVersion === daily.mentalBankVersion && !first.unitConversions
       ? '<button class="button primary" type="button" data-action="add-units">补做 5 道单位换算</button>' : '') +
-    (wrong.length && !done ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +
+    switchButton() + (wrong.length && !done ? '<button class="button primary" type="button" data-action="retry">重练错题</button>' : '') +
     '<a class="button secondary" href="../quantity-relations/?mode=daily">去做今日数量关系题</a><a class="button secondary" href="../#home">回工作台首页</a></div>' +
     reviewList;
 }
@@ -459,6 +465,11 @@ target.addEventListener('click', event => {
   if (action === 'start') {
     first = daily.begin('mental', day, first);
     daily.pinDay(day);
+  }
+  if (action === 'switch-challenge') {
+    first = daily.startMentalChallenge(day);
+    daily.pinDay(day);
+    retry = null;
   }
   if (action === 'add-units') {
     first = daily.extendMentalUnits(day);
