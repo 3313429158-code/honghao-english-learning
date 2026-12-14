@@ -9,15 +9,15 @@ const chapter16Labs = (() => {
   };
   const names = { 59: '比较不同材料导线的电阻', 60: '练习使用滑动变阻器' };
   const fixedDevices = [
-    { id: 'power', name: '电源', pins: [['p+', '＋'], ['p-', '−']], at: [16.7, 23] },
-    { id: 'switch', name: '开关', pins: [['s1', '1'], ['s2', '2']], at: [50, 23] },
-    { id: 'ammeter', name: '电流表', pins: [['a+', '＋'], ['a-', '−']], at: [83.3, 23] },
-    { id: 'lamp', name: '小灯泡', pins: [['l1', '1'], ['l2', '2']], at: [16.7, 75] },
-    { id: 'voltmeter', name: '电压表', pins: [['v+', '＋'], ['v-', '−']], at: [83.3, 75] },
+    { id: 'power', name: '电源', pins: [['p+', '＋'], ['p-', '−']], at: [16.7, 26] },
+    { id: 'switch', name: '开关', pins: [['s1', '1'], ['s2', '2']], at: [50, 26] },
+    { id: 'ammeter', name: '电流表', pins: [['a+', '＋'], ['a-', '−']], at: [83.3, 26] },
+    { id: 'lamp', name: '小灯泡', pins: [['l1', '1'], ['l2', '2']], at: [16.7, 72.3] },
+    { id: 'voltmeter', name: '电压表', pins: [['v+', '＋'], ['v-', '−']], at: [83.3, 72.3] },
   ];
   const samples = {
-    59: { id: 'sample', name: '待测导线', pins: [['w1', '1'], ['w2', '2']], at: [50, 75] },
-    60: { id: 'sample', name: '滑动变阻器', pins: [['rC', 'C'], ['rD', 'D'], ['rA', 'A'], ['rB', 'B']], at: [50, 75] },
+    59: { id: 'sample', name: '待测导线', pins: [['w1', '1'], ['w2', '2']], at: [50, 72.3] },
+    60: { id: 'sample', name: '滑动变阻器', pins: [['rC', 'C'], ['rD', 'D'], ['rA', 'A'], ['rB', 'B']], at: [50, 72.3] },
   };
   const leadColors = ['#a5302a', '#2e4e68', '#a2602c', '#30604c', '#673f70', '#383730'];
   const storagePrefix = 'sz-physics-chapter16-labs-v1-';
@@ -191,9 +191,8 @@ const chapter16Labs = (() => {
   const complete = () => [59, 60].every(done);
   const pairKey = (a, b) => [a, b].sort().join(':');
 
-  function apparatusImage(name, hook = '') {
-    // These cutouts are the classroom apparatus used in Experiment 51.
-    return `<img class="lab-apparatus-photo" src="lab-apparatus/${name}.webp" alt="" draggable="false" ${hook}>`;
+  function apparatusImage(name, hook = '', style = '') {
+    return `<img class="lab-apparatus-photo ${style}" src="lab-apparatus/${name}.webp" alt="" draggable="false" ${hook}>`;
   }
 
   function meterFace(canvas, value, full, unit) {
@@ -249,15 +248,15 @@ const chapter16Labs = (() => {
       switch: `<button class="lab-switch-toggle" data-lab-action="switch" type="button" aria-label="闭合开关">${apparatusImage('switch01', 'data-switch-photo')}</button>`,
       lamp: `<div class="lab-bulb" aria-hidden="true">${apparatusImage('lamp01')}${apparatusImage('lamp11', 'data-lit-lamp')}<span></span></div>`,
       sample: rheostat
-        ? '<div class="lab-rheostat-base"></div><div class="lab-slider-coil"><span></span><input aria-label="滑动变阻器滑片" data-param="position" type="range" min="0" max="100" step="1"></div>'
-        : '<div class="lab-specimen-base"></div><div class="lab-wire-specimen"><span></span></div>',
+        ? `${apparatusImage('rheostat')}<span class="lab-rheostat-plate" data-lab-display="capacity"></span>${apparatusImage('slider', '', 'lab-handle-art')}<input aria-label="滑动变阻器滑片" data-param="position" type="range" min="0" max="100" step="1">`
+        : `${apparatusImage('specimen')}<div class="lab-wire-specimen"></div>`,
     };
     const display = kind === 'power' ? 'supply' : kind === 'sample' ? (rheostat ? 'position' : 'sample') : kind;
-    return `<section class="lab-device lab-${kind} ${meter ? 'lab-meter' : ''} ${rheostat ? 'lab-rheostat' : ''}" data-device="${kind}" aria-label="${name}">
+    return `<section class="lab-device lab-${kind} ${meter ? 'lab-meter' : ''} ${kind === 'sample' ? (rheostat ? 'lab-rheostat' : 'lab-specimen') : ''}" data-device="${kind}" aria-label="${name}">
       <h3 data-lab-drag>${name}</h3>
       <div class="lab-hardware" data-lab-drag>
         ${meter ? `${apparatusImage('meter01')}<button class="lab-dial" type="button" data-lab-action="meter" data-meter="${kind}" aria-label="放大${name}表盘"><canvas width="440" height="230" aria-hidden="true"></canvas></button>` : visual[kind]}
-        <div class="lab-terminals">${pins.map(([pin, label]) => `<button type="button" class="lab-terminal" data-pin="${pin}" aria-label="${name} ${label}接线柱"><span>${label}</span></button>`).join('')}</div>
+        <div class="lab-terminals">${pins.map(([pin, label]) => `<button type="button" class="lab-terminal${kind === 'sample' ? ' lab-photo-terminal' : ''}" data-pin="${pin}" aria-label="${name} ${label}接线柱"><span>${label}</span></button>`).join('')}</div>
       </div>
       <div class="lab-instrument-value" data-lab-display="${display}"></div>
     </section>`;
@@ -282,7 +281,7 @@ const chapter16Labs = (() => {
       </div>
       <div class="lab-layout">
         <div class="lab-bench">
-          <div class="lab-bench-heading"><strong>接线台</strong><span>点两端接线；也可拖接线柱和器材标题。</span></div>
+          <div class="lab-bench-heading"><strong>接线台</strong><span>点两端或拖动接线柱接线，拖器材名称可调整摆放。</span>${btn('projection','投屏模式')}</div>
           <div class="lab-board"><canvas aria-hidden="true"></canvas>${state.devices.map(device => deviceMarkup(device, id)).join('')}</div>
           <p class="lab-circuit-status" role="status"></p>
           <div class="lab-tools">${btn('undo','撤销接线')}${btn('clear','拆掉全部导线')}${btn('example','接线示范')}</div>
@@ -329,6 +328,20 @@ const chapter16Labs = (() => {
     const panel = container.querySelector('.chapter16-lab');
     const board = panel.querySelector('.lab-board');
     const canvas = board.querySelector('canvas');
+    const projectionButton = panel.querySelector('[data-lab-action="projection"]');
+    projectionButton.setAttribute('aria-pressed', 'false');
+    function setProjection(active) {
+      panel.classList.toggle('lab-projection', active);
+      projectionButton.textContent = active ? '退出投屏' : '投屏模式';
+      projectionButton.setAttribute('aria-pressed', String(active));
+      if (active) panel.scrollTop = 0;
+    }
+    function exitProjection(event) {
+      if (event.key === 'Escape' && !event.defaultPrevented && !panel.querySelector('dialog[open]')) {
+        setProjection(false);
+      }
+    }
+    panel.addEventListener('keydown', exitProjection);
     const pins = new Map([...panel.querySelectorAll('[data-pin]')].map(element => [element.dataset.pin, element]));
     const blocks = new Map([...panel.querySelectorAll('[data-device]')].map(element => [element.dataset.device, element]));
     const controls = [...panel.querySelectorAll('[data-param]')];
@@ -373,11 +386,20 @@ const chapter16Labs = (() => {
         draw.moveTo(ax, ay);
         draw.bezierCurveTo(ax, ay + drop, bx, by + drop, bx, by);
         draw.strokeStyle = '#46302166';
-        draw.lineWidth = 7;
+        draw.lineWidth = 8;
         draw.stroke();
         draw.strokeStyle = leadColors[index % leadColors.length];
-        draw.lineWidth = 4.6;
+        draw.lineWidth = 5.4;
         draw.stroke();
+        draw.strokeStyle = '#fff1cb3d';
+        draw.lineWidth = 1.1;
+        draw.stroke();
+        for (const [x, y] of [[ax, ay], [bx, by]]) {
+          draw.beginPath();
+          draw.arc(x, y, 4.4, 0, Math.PI * 2);
+          draw.fillStyle = '#222522';
+          draw.fill();
+        }
       });
       if (dragLead) {
         const [x, y] = position(dragLead.pin);
@@ -403,7 +425,7 @@ const chapter16Labs = (() => {
     }
 
     function fitBoard() {
-      const compactBoard = board.clientWidth <= 510;
+      const compactBoard = board.clientWidth <= 610;
       if (state.compactBoard !== compactBoard) {
         state.compactBoard = compactBoard;
         board.classList.toggle('lab-compact', compactBoard);
@@ -454,11 +476,13 @@ const chapter16Labs = (() => {
       display('switch', state.power ? '已闭合' : '已断开');
       display('sample', materials[state.material].name);
       display('position', state.position + '%');
+      display('capacity', state.capacity + ' Ω');
       display('resistance', resistance === null ? branch.name : `${id === 60 ? branch.name + ' · ' : ''}${resistance.toFixed(2)} Ω`);
       blocks.get('lamp').style.setProperty('--brightness', protectedCircuit ? 0 : limit(Math.sqrt(result.power / .6), 0, 1));
-      blocks.get('sample').style.setProperty('--material-color', materials[state.material].color);
-      blocks.get('sample').style.setProperty('--sample-width', `${limit(22 + state.length * 25, 25, 90)}%`);
-      blocks.get('sample').style.setProperty('--sample-height', `${4 + state.area * 26}px`);
+      const sample = blocks.get('sample');
+      sample.style.setProperty('--slider-position', state.position);
+      sample.style.setProperty('--material-color', materials[state.material].color);
+      sample.style.setProperty('--sample-height', `${2 + state.area * 28}px`);
       for (const [name, value, max, unit] of [['ammeter',result.current,state.ampRange,'A'],['voltmeter',result.voltage,6,'V']]) {
         meterFace(blocks.get(name).querySelector('.lab-dial canvas'), protectedCircuit ? null : value, max, unit);
       }
@@ -544,6 +568,7 @@ const chapter16Labs = (() => {
     }
 
     const actions = {
+      projection() { setProjection(!panel.classList.contains('lab-projection')); },
       switch() { state.power = !state.power; refreshMeasurements(); },
       meter(button) {
         const current = button.dataset.meter === 'ammeter';
@@ -649,7 +674,10 @@ const chapter16Labs = (() => {
     refreshWires();
     refreshMeasurements();
     return {
-      destroy: () => { observer?.disconnect(); cancelAnimationFrame(wiringFrame); },
+      destroy: () => {
+        observer?.disconnect();
+        cancelAnimationFrame(wiringFrame);
+      },
     };
   }
 
