@@ -9,9 +9,9 @@ const chapter16Labs = (() => {
   };
   const names = { 59: '比较不同材料导线的电阻', 60: '练习使用滑动变阻器' };
   const fixedDevices = [
-    { id: 'power', name: '电源', pins: [['p+', '＋'], ['p-', '−']], at: [16.7, 20] },
-    { id: 'switch', name: '开关', pins: [['s1', '1'], ['s2', '2']], at: [50, 20] },
-    { id: 'ammeter', name: '电流表', pins: [['a+', '＋'], ['a-', '−']], at: [83.3, 20] },
+    { id: 'power', name: '电源', pins: [['p+', '＋'], ['p-', '−']], at: [16.7, 23] },
+    { id: 'switch', name: '开关', pins: [['s1', '1'], ['s2', '2']], at: [50, 23] },
+    { id: 'ammeter', name: '电流表', pins: [['a+', '＋'], ['a-', '−']], at: [83.3, 23] },
     { id: 'lamp', name: '小灯泡', pins: [['l1', '1'], ['l2', '2']], at: [16.7, 75] },
     { id: 'voltmeter', name: '电压表', pins: [['v+', '＋'], ['v-', '−']], at: [83.3, 75] },
   ];
@@ -19,8 +19,7 @@ const chapter16Labs = (() => {
     59: { id: 'sample', name: '待测导线', pins: [['w1', '1'], ['w2', '2']], at: [50, 75] },
     60: { id: 'sample', name: '滑动变阻器', pins: [['rC', 'C'], ['rD', 'D'], ['rA', 'A'], ['rB', 'B']], at: [50, 75] },
   };
-  const paperColor = '#f0f6fa';
-  const leadColors = ['#b03938', '#155998', '#974a1b', '#21705c', '#673f86', '#344f63'];
+  const leadColors = ['#a5302a', '#2e4e68', '#a2602c', '#30604c', '#673f70', '#383730'];
   const storagePrefix = 'sz-physics-chapter16-labs-v1-';
   const memory = new Map();
   const stateSessions = new Map();
@@ -192,16 +191,75 @@ const chapter16Labs = (() => {
   const complete = () => [59, 60].every(done);
   const pairKey = (a, b) => [a, b].sort().join(':');
 
+  function apparatusImage(name, hook = '') {
+    // These cutouts are the classroom apparatus used in Experiment 51.
+    return `<img class="lab-apparatus-photo" src="lab-apparatus/${name}.webp" alt="" draggable="false" ${hook}>`;
+  }
+
+  function meterFace(canvas, value, full, unit) {
+    const context = canvas?.getContext('2d');
+    if (!context) return;
+    const w = canvas.width, h = canvas.height;
+    const cx = w / 2, cy = h * .85, radius = h * .61;
+    const toPoint = (part, reach) => {
+      const angle = part * Math.PI * .38;
+      return [cx + Math.sin(angle) * reach, cy - Math.cos(angle) * reach];
+    };
+    function stroke(from, to, color, width) {
+      context.beginPath();
+      context.moveTo(...from);
+      context.lineTo(...to);
+      context.lineWidth = width;
+      context.strokeStyle = color;
+      context.stroke();
+    }
+    context.clearRect(0, 0, w, h);
+    const dial = context.createLinearGradient(0, 0, 0, h);
+    dial.addColorStop(0, '#faf7e9');
+    dial.addColorStop(1, '#e9e2cd');
+    context.fillStyle = dial;
+    context.fillRect(0, 0, w, h);
+    context.textAlign = 'center';
+    context.textBaseline = 'middle';
+    context.fillStyle = '#2d3531';
+    context.font = `600 ${h * .117}px system-ui, sans-serif`;
+    for (let i = -15; i <= 15; i++) {
+      const major = i % 5 === 0, part = i / 15;
+      stroke(toPoint(part, radius * (major ? .78 : .88)), toPoint(part, radius), '#374039', major ? 2.6 : 1.2);
+      if (major) {
+        const label = Number((part * full).toFixed(2));
+        context.fillText(String(label), ...toPoint(part, radius * 1.2));
+      }
+    }
+    context.font = `700 ${h * .15}px system-ui, sans-serif`;
+    context.fillText(unit, cx, cy - radius * .25);
+    if (value !== null) stroke([cx, cy], toPoint(Math.max(-1, Math.min(1, value / full)), radius * .96), '#a9382b', 4);
+    context.fillStyle = '#4b4940';
+    context.beginPath();
+    context.arc(cx, cy, h * .025, 0, 2 * Math.PI);
+    context.fill();
+  }
+
   function deviceMarkup(device, id) {
-    return `<section class="lab-device lab-${device.id} ${id === 60 && device.id === 'sample' ? 'lab-rheostat' : ''}" data-device="${device.id}" aria-label="${device.name}">
-      <h3 data-lab-drag>${device.name}</h3>
-      ${device.id === 'power' ? '<div class="lab-battery" data-lab-display="supply"></div>' : ''}
-      ${device.id === 'switch' ? '<button class="lab-switch-toggle" data-lab-action="switch" type="button"></button>' : ''}
-      ${device.id === 'lamp' ? '<div class="lab-bulb" aria-hidden="true"><span></span></div><div class="lab-instrument-value" data-lab-display="lamp"></div>' : ''}
-      ${device.id === 'ammeter' || device.id === 'voltmeter' ? `<div class="lab-dial" aria-hidden="true"><i></i><span></span></div><div class="lab-instrument-value" data-lab-display="${device.id}"></div>` : ''}
-      ${device.id === 'sample' && id === 59 ? '<div class="lab-wire-specimen"><span></span></div><div class="lab-instrument-value" data-lab-display="sample"></div>' : ''}
-      ${device.id === 'sample' && id === 60 ? '<div class="lab-slider-coil"><input aria-label="滑动变阻器滑片" data-param="position" type="range" min="0" max="100" step="1"></div><div class="lab-instrument-value" data-lab-display="position"></div>' : ''}
-      <div class="lab-terminals">${device.pins.map(([pin, label]) => `<button type="button" class="lab-terminal" data-pin="${pin}" aria-label="${device.name} ${label}接线柱">${label}</button>`).join('')}</div>
+    const { id: kind, name, pins } = device;
+    const meter = kind === 'ammeter' || kind === 'voltmeter';
+    const rheostat = kind === 'sample' && id === 60;
+    const visual = {
+      power: apparatusImage('battery01'),
+      switch: `<button class="lab-switch-toggle" data-lab-action="switch" type="button" aria-label="闭合开关">${apparatusImage('switch01', 'data-switch-photo')}</button>`,
+      lamp: `<div class="lab-bulb" aria-hidden="true">${apparatusImage('lamp01')}${apparatusImage('lamp11', 'data-lit-lamp')}<span></span></div>`,
+      sample: rheostat
+        ? '<div class="lab-rheostat-base"></div><div class="lab-slider-coil"><span></span><input aria-label="滑动变阻器滑片" data-param="position" type="range" min="0" max="100" step="1"></div>'
+        : '<div class="lab-specimen-base"></div><div class="lab-wire-specimen"><span></span></div>',
+    };
+    const display = kind === 'power' ? 'supply' : kind === 'sample' ? (rheostat ? 'position' : 'sample') : kind;
+    return `<section class="lab-device lab-${kind} ${meter ? 'lab-meter' : ''} ${rheostat ? 'lab-rheostat' : ''}" data-device="${kind}" aria-label="${name}">
+      <h3 data-lab-drag>${name}</h3>
+      <div class="lab-hardware" data-lab-drag>
+        ${meter ? `${apparatusImage('meter01')}<button class="lab-dial" type="button" data-lab-action="meter" data-meter="${kind}" aria-label="放大${name}表盘"><canvas width="440" height="230" aria-hidden="true"></canvas></button>` : visual[kind]}
+        <div class="lab-terminals">${pins.map(([pin, label]) => `<button type="button" class="lab-terminal" data-pin="${pin}" aria-label="${name} ${label}接线柱"><span>${label}</span></button>`).join('')}</div>
+      </div>
+      <div class="lab-instrument-value" data-lab-display="${display}"></div>
     </section>`;
   }
 
@@ -260,6 +318,12 @@ const chapter16Labs = (() => {
         <div>${id === 59 ? '<a class="button" href="#experiment-60">去做 60 号实验</a>' : '<a class="button" href="#experiment-59">回到 59 号实验</a>'}
           ${btn('continue','开始第16章刷题','primary')}</div>
       </div>
+      <dialog class="lab-meter-dialog" aria-labelledby="lab-meter-title">
+        <h2 id="lab-meter-title"></h2>
+        <canvas width="660" height="330" aria-hidden="true"></canvas>
+        <p></p>
+        ${btn('close-meter','关闭表盘')}
+      </dialog>
     </section>`;
 
     const panel = container.querySelector('.chapter16-lab');
@@ -274,6 +338,7 @@ const chapter16Labs = (() => {
     const rows = panel.querySelector('tbody');
     const journalNote = panel.querySelector('.lab-journal-note');
     const note = panel.querySelector('[data-lab-note]');
+    const meterDialog = panel.querySelector('.lab-meter-dialog');
     const draw = canvas.getContext('2d');
     note.value = state.observation;
     for (const input of controls) input.value = state[input.dataset.param];
@@ -307,11 +372,11 @@ const chapter16Labs = (() => {
         draw.beginPath();
         draw.moveTo(ax, ay);
         draw.bezierCurveTo(ax, ay + drop, bx, by + drop, bx, by);
-        draw.strokeStyle = paperColor;
-        draw.lineWidth = 6;
+        draw.strokeStyle = '#46302166';
+        draw.lineWidth = 7;
         draw.stroke();
         draw.strokeStyle = leadColors[index % leadColors.length];
-        draw.lineWidth = 3.1;
+        draw.lineWidth = 4.6;
         draw.stroke();
       });
       if (dragLead) {
@@ -335,6 +400,19 @@ const chapter16Labs = (() => {
       }
       cancelAnimationFrame(wiringFrame);
       wiringFrame = requestAnimationFrame(showWireLines);
+    }
+
+    function fitBoard() {
+      const compactBoard = board.clientWidth <= 510;
+      if (state.compactBoard !== compactBoard) {
+        state.compactBoard = compactBoard;
+        board.classList.toggle('lab-compact', compactBoard);
+        const smallPositions = { power: [26, 17], switch: [74, 17], lamp: [26, 48], sample: [74, 48], ammeter: [26, 80], voltmeter: [74, 80] };
+        state.layout = Object.fromEntries(state.devices.map(device => [device.id, [...(compactBoard ? smallPositions[device.id] : device.at)]]));
+      } else {
+        board.classList.toggle('lab-compact', compactBoard);
+      }
+      positionDevices();
     }
 
     function refreshWires() {
@@ -373,6 +451,7 @@ const chapter16Labs = (() => {
       display('ammeter', ammeter);
       display('voltmeter', voltmeter);
       display('lamp', protectedCircuit || result.power < .001 ? '熄灭' : result.power < .10 ? '微亮' : '发光');
+      display('switch', state.power ? '已闭合' : '已断开');
       display('sample', materials[state.material].name);
       display('position', state.position + '%');
       display('resistance', resistance === null ? branch.name : `${id === 60 ? branch.name + ' · ' : ''}${resistance.toFixed(2)} Ω`);
@@ -380,16 +459,15 @@ const chapter16Labs = (() => {
       blocks.get('sample').style.setProperty('--material-color', materials[state.material].color);
       blocks.get('sample').style.setProperty('--sample-width', `${limit(22 + state.length * 25, 25, 90)}%`);
       blocks.get('sample').style.setProperty('--sample-height', `${4 + state.area * 26}px`);
-      for (const [name, value, max] of [['ammeter',result.current,state.ampRange],['voltmeter',result.voltage,6]]) {
-        const dial = blocks.get(name).querySelector('.lab-dial');
-        const angle = protectedCircuit ? 0 : limit(value / max, -1, 1) * 62;
-        dial.style.setProperty('--angle', angle + 'deg');
+      for (const [name, value, max, unit] of [['ammeter',result.current,state.ampRange,'A'],['voltmeter',result.voltage,6,'V']]) {
+        meterFace(blocks.get(name).querySelector('.lab-dial canvas'), protectedCircuit ? null : value, max, unit);
       }
 
       const power = panel.querySelector('.lab-switch-toggle');
       power.classList.toggle('is-closed', state.power);
-      power.textContent = state.power ? '已闭合' : '已断开';
+      power.setAttribute('aria-label', state.power ? '断开开关' : '闭合开关');
       power.setAttribute('aria-pressed', String(state.power));
+      power.querySelector('[data-switch-photo]').src = `lab-apparatus/${state.power ? 'switch11' : 'switch01'}.webp`;
       const descriptions = {
         short: '电源短路。断开开关，检查电源正负极之间有没有被导线直接连通。',
         overload: '模拟保护已切断过大的电流。检查是否绕过了小灯泡，或把电流表直接接在电源两端。',
@@ -467,6 +545,16 @@ const chapter16Labs = (() => {
 
     const actions = {
       switch() { state.power = !state.power; refreshMeasurements(); },
+      meter(button) {
+        const current = button.dataset.meter === 'ammeter';
+        const unit = current ? 'A' : 'V', full = current ? state.ampRange : 6;
+        const value = result.status === 'short' || result.status === 'overload' ? null : current ? result.current : result.voltage;
+        meterDialog.querySelector('h2').textContent = current ? '电流表 · 放大读数' : '电压表 · 放大读数';
+        meterDialog.querySelector('p').textContent = `中央为零，右偏为正，左偏为负。每小格 ${Number((full / 15).toFixed(2))} ${unit}。`;
+        meterFace(meterDialog.querySelector('canvas'), value, full, unit);
+        meterDialog.showModal();
+      },
+      'close-meter'() { meterDialog.close(); },
       clear() { if (state.leads.length) changeWires([]); },
       undo() {
         if (!state.undo.length) return;
@@ -513,6 +601,7 @@ const chapter16Labs = (() => {
       const title = event.target.closest('[data-lab-drag]');
       const pin = event.target.closest('[data-pin]');
       if (!title && !pin || event.button !== 0) return;
+      if (!pin && event.target.closest('button,input')) return;
       const pointer = event.pointerId, sx = event.clientX, sy = event.clientY;
       const device = title?.closest('[data-device]')?.dataset.device;
       const original = device ? [...state.layout[device]] : null;
@@ -553,8 +642,9 @@ const chapter16Labs = (() => {
       window.addEventListener('pointerup', stop);
       window.addEventListener('pointercancel', stop);
     });
-    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(showWireLines) : null;
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(fitBoard) : null;
     observer?.observe(board);
+    fitBoard();
     renderRows();
     refreshWires();
     refreshMeasurements();
