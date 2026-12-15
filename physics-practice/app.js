@@ -119,7 +119,7 @@ function shuffle(items) {
 
 function tab() {
   const target = location.hash.slice(1);
-  if (/^experiment-(59|60)$/.test(target)) return 'experiments';
+  if (/^experiment-(59|60|61|62)$/.test(target)) return 'experiments';
   return tabNames.includes(target) ? target : 'chapters';
 }
 
@@ -191,17 +191,19 @@ function chapterCard(chapter) {
   const status = result.answered
     ? `已做 ${result.answered}/${chapter.questions.length} · 正确率 ${percentage(result.correct, result.answered)}`
     : `${chapter.questions.length} 道单选题`;
-  const prelab = chapter.id === 16;
+  const prelab = [16,17].includes(chapter.id);
+  const labModule = chapter.id===17 ? chapter17Labs : chapter16Labs;
+  const firstLab = chapter.id===17?61:59;
   return `<article class="chapter" id="chapter-${chapter.id}">
     <canvas class="chapter-art" data-apparatus="${chapter.id}" aria-hidden="true"></canvas>
     <p class="chapter-number">${chapterLabel(chapter.id)}</p>
     <h4>${safe(chapter.title)}</h4>
     <p class="topic-list">${formatPhysicsText(topics)}</p>
     <p class="chapter-progress">${safe(status)}</p>
-    ${prelab ? '<a class="lab-chapter-entry" href="#experiment-59">课前实验 59 · 60</a>' : ''}
+    ${prelab ? '<a class="lab-chapter-entry" href="#experiment-'+firstLab+'">课前实验 '+firstLab+' · '+(firstLab+1)+'</a>' : ''}
     <div class="actions">
       <button class="button" data-action="guide" data-id="${chapter.id}" aria-label="${safe(chapter.title)}考点与考法">考点与考法</button>
-      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="${prelab && !chapter16Labs.complete() ? '先做实验，再' : ''}随机练习${safe(chapter.title)} ${count} 题">${prelab && !chapter16Labs.complete() ? '先实验，再刷题' : `刷 ${count} 题`}</button>
+      <button class="button start-button" data-action="start" data-id="${chapter.id}" data-short="true" aria-label="${prelab && !labModule.complete() ? '先做实验，再' : ''}随机练习${safe(chapter.title)} ${count} 题">${prelab && !labModule.complete() ? '先实验，再刷题' : `刷 ${count} 题`}</button>
     </div>
   </article>`;
 }
@@ -649,11 +651,11 @@ function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
   else if (page === 'mind-map') showPhysicsMindMap(main);
   else if (page === 'experiments') {
     const id = Number(location.hash.slice('#experiment-'.length));
-    chapter16Bench = chapter16Labs.mount(main, id, () => {
+    chapter16Bench = (id>=61?chapter17Labs:chapter16Labs).mount(main, id, () => {
       const start = pendingChapter16Practice;
       pendingChapter16Practice = null;
       if (start) start();
-      else startChapterPractice(16, null, true);
+      else startChapterPractice(id>=61?17:16, null, true);
     });
   }
   else if (page === 'practice' && session?.completed) showResult(session);
@@ -719,11 +721,13 @@ document.addEventListener('click', event => {
   if (action === 'close') guide.close();
   if (action === 'start') {
     const chapterId = Number(id);
-    if (chapterId === 16 && !chapter16Labs.complete()) {
+    const labs=chapterId===17?chapter17Labs:chapter16Labs;
+    const first=chapterId===17?61:59;
+    if ([16,17].includes(chapterId) && !labs.complete()) {
       const position = chapterReturnPosition(chapterId);
       pendingChapter16Practice = () => startChapterPractice(chapterId, level, short, position);
       if (guide.open) guide.close();
-      navigate(chapter16Labs.done(59) ? 'experiment-60' : 'experiment-59');
+      navigate('experiment-'+(labs.done(first)?first+1:first));
     } else {
       startChapterPractice(chapterId, level, short);
     }
@@ -791,3 +795,4 @@ window.addEventListener('hashchange', event => {
 });
 removeRetiredQuestionsFromSession();
 render();
+

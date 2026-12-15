@@ -1,0 +1,15 @@
+.lab17-mode { display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding:10px 14px; margin:0 0 12px; border:1px solid #bfd7e6; border-radius:10px; background:#f2f8fb; }
+.lab17-mode label,.lab17-assess label { display:flex; align-items:center; gap:8px; font-weight:650; }
+.lab17-mode select,.lab17-assess select { border:1px solid #a9c4d7; border-radius:6px; padding:8px; color:#163a58; background:#fff; font:inherit; }
+.lab17-mode p { flex:1; min-width:220px; margin:0; font-size:.92rem; }
+.lab17-valid { margin:0; padding:7px 8px; color:#385d69; background:#edf7f7; border-radius:6px; font-size:.88rem; grid-column:1/-1; }
+.lab17-charts { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:12px; margin:18px 0 8px; }
+.lab17-charts > div { min-width:0; border:1px solid #c9dfef; border-radius:8px; background:white; padding:12px; }
+.lab17-charts h3 { font-size:1.02rem; margin:0 0 6px; }
+.lab17-chart { display:block; width:100%; height:auto; }
+.lab17-ok { color:#086747; font-weight:700; }
+.lab17-bad { color:#a34928; min-width:10rem; }
+.lab17-assess { display:grid; gap:10px; margin-top:12px; padding:12px; background:#eff6ff; border-radius:8px; }
+.lab17-assess h3,.lab17-assess p { margin:0; }
+.lab17-assess[hidden] { display:none!important; }
+@media(max-width:640px){ .lab17-mode{display:grid;gap:6px}.lab17-mode p{min-width:0}.lab17-assess label{flex-wrap:wrap} }
