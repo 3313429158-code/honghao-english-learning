@@ -1,0 +1,88 @@
+/* Practice workspace: keep questions and a generous handwriting sheet side by side. */
+#main:has(.quiz-workspace) { width: min(1580px, calc(100% - 48px)); }
+.quiz:has(.quiz-workspace) { max-width: none; }
+.quiz-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  align-items: start;
+  gap: 14px;
+  margin-top: 12px;
+}
+.quiz-workspace > .question { margin-top: 0; min-width: 0; padding: clamp(16px, 2.1vw, 27px); }
+.quiz-workspace .question h1 { font-size: clamp(1.2rem, 2vw, 1.65rem); }
+.scratchpad-jump { margin-left: auto; }
+.scratchpad {
+  min-width: 0;
+  background: #fff;
+  border: 1px solid #b7d5e9;
+  border-radius: 12px;
+  padding: 12px;
+  color: var(--ink);
+}
+.scratchpad-top { background: #fff; padding: 2px 0 10px; }
+.scratchpad-title {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; margin-bottom: 11px;
+}
+.scratchpad-title h2 { margin: 0 0 2px; font-size: 1.18rem; line-height: 1.35; }
+.scratchpad-title p { margin: 0; font-size: .85rem; color: var(--muted); }
+.scratch-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+.scratch-tool-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.scratch-btn, .scratch-width select, .scratch-swatch {
+  border: 1px solid #bfd7e9; border-radius: 6px; background: #f6faff; color: #254b6a;
+  min-height: 38px; font: inherit; font-size: .86rem; font-weight: 650;
+}
+.scratch-btn { padding: 6px 10px; white-space: nowrap; }
+.scratch-btn:hover:not(:disabled), .scratch-btn[aria-pressed="true"] {
+  background: #e1f0ff; border-color: #76afd4; color: #085b98;
+}
+.scratch-btn:disabled { opacity: .42; cursor: default; }
+.scratch-clear { color: #9b3b43; }
+.scratch-swatch { width: 36px; padding: 0; display: inline-grid; place-items: center; }
+.scratch-swatch::before {
+  content: ''; width: 17px; height: 17px; border-radius: 50%; background: var(--swatch);
+}
+.scratch-swatch[aria-pressed="true"] { background: #e8f4ff; outline: 2px solid #64a9de; outline-offset: -2px; }
+.scratch-width { display: inline-flex; align-items: center; gap: 4px; color: var(--muted); font-size: .85rem; }
+.scratch-width select { padding: 4px; }
+.scratch-paper {
+  width: 100%;
+  border: 1px solid #c9dfef; border-radius: 8px; background: #fff; overflow: hidden;
+}
+.scratch-paper[data-grid="true"] {
+  background-image: linear-gradient(to right, #e3edf5 1px, transparent 1px),
+    linear-gradient(to bottom, #e3edf5 1px, transparent 1px);
+  background-size: 4% 3.076923%;
+}
+.scratch-paper canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 10 / 13;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair;
+}
+.scratch-paper canvas[data-tool="eraser"] { cursor: cell; }
+.scratch-paper canvas:focus-visible { outline-offset: -3px; }
+.scratchpad-foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 8px;
+  color: var(--muted); font-size: .76rem; padding-top: 8px;
+}
+.scratchpad-foot [data-pad-status] { color: #0b6b54; }
+body.scratchpad-open { overflow: hidden; }
+.scratchpad.scratchpad-expanded {
+  position: fixed; inset: 8px; z-index: 10000; overflow: auto; overscroll-behavior: contain;
+  box-shadow: 0 0 0 100vmax #10243b91; padding: 12px 18px; margin: 0;
+}
+.scratchpad-expanded .scratchpad-top { position: sticky; top: -12px; z-index: 1; padding: 12px 0; border-bottom: 1px solid #dceaf4; }
+.scratchpad-expanded .scratch-paper { max-width: 1300px; margin: 10px auto 0; }
+.scratchpad-expanded .scratchpad-foot { max-width: 1300px; margin-inline: auto; }
+@media (max-width: 1000px) {
+  #main:has(.quiz-workspace) { width: min(800px, calc(100% - 26px)); }
+  .quiz-workspace { grid-template-columns: minmax(0, 1fr); }
+  .quiz-workspace > .question { padding: clamp(14px, 3vw, 22px); }
+  .quiz-workspace .question h1 { font-size: clamp(1.19rem, 4vw, 1.68rem); }
+}
+@media (max-width: 600px) {
+  .scratchpad { padding: 10px; }
+  .scratch-btn, .scratch-width select, .scratch-swatch { min-height: 42px; }
+  .scratchpad-expanded { inset: 4px !important; padding: 10px !important; }
+  .scratchpad-expanded .scratchpad-top { top: -10px; padding: 10px 0; }
+  .scratchpad-jump { margin-left: 0; }
+}
