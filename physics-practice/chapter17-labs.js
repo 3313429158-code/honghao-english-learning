@@ -333,10 +333,10 @@ const chapter17Labs = (() => {
     </section>`;
   }
 
-  function mount(container, id, next) {
+  function mount(container, id, next, { standalone = false } = {}) {
     const state = stateSessions.get(id) ?? createState(id, read(id));
     stateSessions.set(id, state);
-    const hasCompleted = () => [61, 62].every(lab => lab === id ? state.complete : done(lab));
+    const hasCompleted = () => standalone ? state.complete : [61, 62].every(lab => lab === id ? state.complete : done(lab));
     const challenge = id === 61
       ? '保持定值电阻不变，调节滑片，记录至少五组不同电压与电流。'
       : '更换定值电阻后先观察电压变化，再亲手调节滑片恢复目标电压。';
@@ -344,8 +344,8 @@ const chapter17Labs = (() => {
     let result, branch, wiringFrame, dragLead;
     container.innerHTML = `<section class="chapter16-lab" aria-labelledby="ch16-lab-title">
       <div class="lab-page-head">
-        <div><p class="lab-path">第17章 · 先做实验</p><h1 id="ch16-lab-title">${id} 号 · ${names[id]}</h1><p>${challenge}</p></div>
-        <a class="button" href="#chapter-17">返回第17章</a>
+        <div><p class="lab-path">${standalone ? '第17章 · 欧姆定律实验' : '第17章 · 先做实验'}</p><h1 id="ch16-lab-title">${id} 号 · ${names[id]}</h1><p>${challenge}</p></div>
+        ${standalone ? '' : '<a class="button" href="#chapter-17">返回第17章</a>'}
       </div>
       <div class="lab-tabs" role="navigation" aria-label="课前实验">
         ${[61,62].map(lab => `<a href="#experiment-${lab}" ${lab === id ? 'aria-current="page"' : ''}>${lab} 号 · ${names[lab]} <span data-lab-done="${lab}"></span></a>`).join('')}
@@ -395,7 +395,7 @@ const chapter17Labs = (() => {
       <div class="lab-finish">
         <p role="status" data-lab-display="completion"></p>
         <div>${id === 61 ? '<a class="button" href="#experiment-62">去做 62 号实验</a>' : '<a class="button" href="#experiment-61">回到 61 号实验</a>'}
-          ${btn('continue','开始第17章刷题','primary')}</div>
+          ${btn('continue',standalone ? '查看本次实验记录' : '开始第17章刷题','primary')}</div>
       </div>
       <dialog class="lab-meter-dialog" aria-labelledby="lab-meter-title">
         <h2 id="lab-meter-title"></h2>
@@ -688,7 +688,7 @@ const chapter17Labs = (() => {
       panel.querySelector('[data-param="fixed"]').disabled=state.closedSwitches.size>0;
       cancelAnimationFrame(wiringFrame);wiringFrame=requestAnimationFrame(showWireLines);
       panel.querySelector('[data-lab-action="continue"]').disabled = !hasCompleted();
-      display('completion', hasCompleted() ? '两个实验都已操作，可以开始刷题。'
+      display('completion', hasCompleted() ? (standalone ? '本实验已完成，已记录至少 5 组不同的有效条件。' : '两个实验都已操作，可以开始刷题。')
         : state.complete ? '本实验已完成，可以继续另一个实验。'
         : '已记录 '+evidence(state)+' / 5 组不同的有效条件。请继续实验。');
       for (const mark of panel.querySelectorAll('[data-lab-done]')) {
