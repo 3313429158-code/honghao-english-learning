@@ -531,6 +531,8 @@ function updateKeywordMark(erase) {
 }
 
 function showQuiz(session) {
+  const canDraw = typeof physicsScratchpad !== 'undefined';
+  if (canDraw) physicsScratchpad.unmount();
   keywordSelection = null;
   const item = session.order[session.index];
   const question = lookup.get(item.id);
@@ -562,13 +564,13 @@ function showQuiz(session) {
     : `<button class="button primary" data-action="submit" ${draft === null ? 'disabled' : ''}>提交答案</button>`;
   const hintButton = marked ? '' : `<button class="button" data-action="hint" aria-expanded="${hintOpen}" aria-controls="hint">${hintOpen ? '收起提示' : '看提示'}</button>`;
   main.innerHTML = `<section class="quiz">
-    <div class="quiz-head"><a class="button" href="#${session.back}">${session.back === 'mistakes' ? '返回错题本' : '返回章节'}</a><strong>${safe(session.title)}</strong></div>
+    <div class="quiz-head"><a class="button" href="#${session.back}">${session.back === 'mistakes' ? '返回错题本' : '返回章节'}</a><strong>${safe(session.title)}</strong>${canDraw ? '<button class="button scratchpad-jump" type="button" data-scratch-jump>打开草稿板</button>' : ''}</div>
     <div class="quiz-progress">
       <canvas class="quiz-apparatus" data-apparatus="${question.chapter}" aria-hidden="true"></canvas>
       <div class="quiz-meta"><span>第 <b>${session.index + 1}</b> / ${session.order.length} 题</span><span>本轮正确率 <b>${percentage(result.correct, result.answered)}</b>${result.answered ? `（${result.correct}/${result.answered}）` : ''}</span></div>
       <progress value="${result.answered}" max="${session.order.length}" aria-label="本轮已答题目"></progress>
     </div>
-    <article class="question">
+    ${canDraw ? '<div class="quiz-workspace">' : ''}<article class="question">
       <div class="level">${safe(question.level)} · ${marked ? formatPhysicsText(question.topic) : '单选题'}</div>
       ${examSource(question.source, marked)}
       <h1 data-mark-part="stem">${formatPhysicsText(question.stem, annotations?.stem)}</h1>
@@ -584,10 +586,11 @@ function showQuiz(session) {
       ${feedback}
       ${review}
       <div class="actions bottom-actions"><div>${hintButton}</div>${button}</div>
-    </article>
+    </article>${canDraw ? '<aside class="scratchpad" aria-label="本题手写草稿区"></aside></div>' : ''}
   </section>`;
   drawCurrentFigure();
   renderApparatus(main);
+  if (canDraw) physicsScratchpad.mount(main.querySelector('.scratchpad'), item.id, main.querySelector('[data-scratch-jump]'));
 }
 
 function showResult(session) {
@@ -636,6 +639,7 @@ function showRecords() {
 }
 
 function render({ scroll = true, focus = true, chapterReturn = null } = {}) {
+  if (typeof physicsScratchpad !== 'undefined') physicsScratchpad.unmount();
   const page = tab();
   const session = progressState.session;
   chapter16Bench?.destroy();
