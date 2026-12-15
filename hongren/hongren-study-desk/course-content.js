@@ -14,6 +14,7 @@ const courseSummaries = {
 
 const classroom = 'https://yuan17377374946-cpu.github.io/honghao-english-learning/';
 const lessons = {
+  mathThinkingLab: {subject: 'math', title: '数学思维训练室 · 基础 / 进阶 / 挑战', detail: '六上 1,110 道分层练习 · 百分数 210 题 · 互动数学实验', url: 'math-thinking-lab/'},
   quantityRelations: {subject: 'math', title: '数量关系闯关 · 读题选算式', detail: '北师大版六上全册，含购物与储蓄专项', url: 'quantity-relations/'},
   mentalMath: {subject: 'math', title: '每日口算', detail: '小数四则、互化、百分数和约分，另有 5 道单位换算', url: 'mental-math/'},
   stationeryShop: {subject: 'math', title: '宏仁的文具店', detail: '开店练百分数、折扣、利润和利息，答对得积分', url: '../math/stationery-shop/'},
@@ -40,7 +41,7 @@ const lessons = {
   review: {subject: 'english', title: 'Unit 1–3 复习', detail: '单词配对、短语辨析和语法回练', url: classroom + 'hongren-u1-u3-review/'}
 };
 
-const recentLessons = [lessons.unitSixMetro, lessons.unitSixCity, lessons.haojuanWritten, lessons.dialogueDesk, lessons.englishDaily, lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
+const recentLessons = [lessons.mathThinkingLab, lessons.unitSixMetro, lessons.unitSixCity, lessons.haojuanWritten, lessons.dialogueDesk, lessons.englishDaily, lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
 
 const reviewTopics = {
   chinese: [
