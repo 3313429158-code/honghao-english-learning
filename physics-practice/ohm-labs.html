@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>宏浩物理实验室 · 欧姆定律（61、62号）</title>
+<link rel="stylesheet" href="style.css?v=formula-1">
+<link rel="stylesheet" href="chapter16-labs.css?v=drag-bench-1">
+<link rel="stylesheet" href="chapter17-labs.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-inner">
+    <strong>宏浩物理实验室 · 欧姆定律</strong>
+  </div>
+</header>
+<main id="main" class="wrap" tabindex="-1"></main>
+<footer class="wrap footer"><p>实验记录保存在当前浏览器，可导出 CSV 数据。</p></footer>
+<script src="chapter17-labs.js?v=standalone-1"></script>
+<script>
+'use strict';
+let bench;
+function showExperiment() {
+  bench?.destroy();
+  const id = location.hash === '#experiment-62' ? 62 : 61;
+  bench = chapter17Labs.mount(document.querySelector('#main'), id,
+    () => document.querySelector('.lab-journal').scrollIntoView({behavior:'smooth'}),
+    {standalone:true});
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', showExperiment);
+showExperiment();
+</script>
+</body>
+</html>
