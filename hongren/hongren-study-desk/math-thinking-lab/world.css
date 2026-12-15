@@ -7,3 +7,5 @@
 @media(max-width:720px){.tier-grid{grid-template-columns:1fr;gap:8px}.tier-card{padding:11px;min-height:80px}.tier-card small{margin:3px 0}.tier-card .progress{max-width:100%}.shop-layout{grid-template-columns:1fr}.shop-entry{padding:11px;gap:9px}.shop-entry b{font-size:17px}.shop-entry small{font-size:12px}.shop-entry>strong{font-size:12px}.shop-emoji{font-size:25px;padding:6px}.step-field{padding:8px;gap:7px}.step-field>span{font-size:14px}.step-field input{font-size:16px;min-width:84px}.tier-report-grid{gap:8px}.shop-hero{padding:17px}.shop-hero h1{font-size:26px}.shop-hero>span{font-size:40px}}
 
 .desk-return{display:block;padding:8px 16px;text-align:center;background:#e4f2ec;color:#1f6357;font-weight:700;font-size:14px;text-decoration:none;line-height:1.5}.desk-return:hover,.desk-return:focus-visible{background:#cde7df;text-decoration:underline}
+
+.topic-mission span{max-width:100%;white-space:normal;overflow-wrap:anywhere;line-height:1.45;font-size:14px}.topic-mission{min-height:112px}
