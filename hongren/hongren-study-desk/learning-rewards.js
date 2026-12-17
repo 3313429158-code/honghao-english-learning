@@ -281,10 +281,10 @@ window.HongrenRewards = (() => {
   // Award the first recorded attempt of each Unit 6 city-writing question once.
   // Independent writing is teacher-assessed and is not auto-awarded.
   function recordUnit6WritingAnswers(submissions) {
-    const sizes = { words: 24, phrases: 24, sentences: 26, errors: 20, reading: 5 };
-    if (!Array.isArray(submissions) || submissions.length > 99 ||
+    const sizes = { words: 24, phrases: 24, sentences: 26, errors: 20, reading: 5, writing: 2 };
+    if (!Array.isArray(submissions) || submissions.length > 101 ||
         !submissions.every(({id, correct, delta}) => {
-          const match = typeof id === 'string' && /^(words|phrases|sentences|errors|reading)-(\d{1,2})$/.exec(id);
+          const match = typeof id === 'string' && /^(words|phrases|sentences|errors|reading|writing)-(\d{1,2})$/.exec(id);
           return !!match && Number(match[2]) < sizes[match[1]] &&
             String(Number(match[2])) === match[2] && typeof correct === 'boolean' &&
             (delta === undefined || (correct ? delta === 2 : delta === -1 || delta === -10));
