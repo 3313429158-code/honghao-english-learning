@@ -283,17 +283,18 @@ window.HongrenRewards = (() => {
   function recordUnit6WritingAnswers(submissions) {
     const sizes = { words: 24, phrases: 24, sentences: 26, errors: 20, reading: 5 };
     if (!Array.isArray(submissions) || submissions.length > 99 ||
-        !submissions.every(({id, correct}) => {
+        !submissions.every(({id, correct, delta}) => {
           const match = typeof id === 'string' && /^(words|phrases|sentences|errors|reading)-(\d{1,2})$/.exec(id);
           return !!match && Number(match[2]) < sizes[match[1]] &&
-            String(Number(match[2])) === match[2] && typeof correct === 'boolean';
+            String(Number(match[2])) === match[2] && typeof correct === 'boolean' &&
+            (delta === undefined || (correct ? delta === 2 : delta === -1 || delta === -10));
         }) || new Set(submissions.map(({id}) => id)).size !== submissions.length) return false;
     return update((state) => {
       const ledger = state.unit6WritingScores ??= {};
       let changed = false;
-      for (const {id, correct} of submissions) {
+      for (const {id, correct, delta: submittedDelta} of submissions) {
         if (Object.hasOwn(ledger, id)) continue;
-        const delta = correct ? 2 : -1;
+        const delta = submittedDelta ?? (correct ? 2 : -1);
         ledger[id] = {correct, delta};
         state.points = Math.max(0, state.points + delta);
         changed = true;
