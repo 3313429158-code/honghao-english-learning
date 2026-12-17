@@ -13,6 +13,20 @@
 @media(max-width:1000px){.reading-mode .dashboard{grid-template-columns:180px minmax(0,1fr)}.reading-mode .content{padding:14px}.article-pane,.question-pane{padding:11px}.read-grid{gap:8px}}
 @media(max-width:760px){.reading-mode .dashboard{display:block}.read-intro{flex-wrap:wrap;gap:6px}.read-intro h2{font-size:21px}.reading-score{padding:5px 8px}.read-grid{display:block}.read-grid[data-read-pane="article"] .question-pane,.read-grid[data-read-pane="questions"] .article-pane{display:none}.article-pane,.question-pane{max-height:none;overflow:visible;padding:13px}.read-toggle{display:flex;position:sticky;top:0;background:#fff;z-index:5;gap:8px;margin:12px 0;padding:6px 0}.read-toggle button{flex:1;border:1px solid var(--line);border-radius:9px;padding:9px;font-size:14px;font-weight:700}.read-toggle button.on{background:var(--mint);border-color:var(--teal);color:var(--teal)}.question-number{font-size:16px}.read-paragraph p{font-size:17px}.reading-mode .card{overflow:visible}.reading-mode .card-top{border-radius:22px 22px 0 0}}
 
+
+/* Vocabulary review: all four choices revealed only after the answer is checked. */
+.vocab-review{margin-top:14px;padding:16px;border:1px solid #d5e2df;border-radius:14px;background:#f4f9f7}
+.vocab-review h3{margin:0 0 10px;font-size:16px;color:#184c48}
+.vocab-review-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vocab-review-item{display:flex;align-items:center;min-width:0;gap:9px;border:1px solid #d8e2df;border-radius:10px;background:#fff;padding:10px 11px}
+.vocab-review-item.correct{border-color:#70b7a6;background:#e6f6ed}
+.vocab-review-letter{display:grid;place-items:center;flex:none;width:25px;height:25px;background:#eaf1ed;border-radius:6px;font-size:13px;font-weight:700;color:#54736a}
+.vocab-review-pair{flex:1;min-width:0}
+.vocab-review-pair strong{display:block;color:#183c43;font-size:17px;overflow-wrap:anywhere;line-height:1.4}
+.vocab-review-pair small{display:block;color:#536a64;font-size:14px;line-height:1.4;margin-top:3px;overflow-wrap:anywhere}
+.vocab-review-audio{flex:none;border:1px solid #d5e2df;border-radius:8px;background:#fff;padding:7px;cursor:pointer;font-size:16px}
+.vocab-review-audio:hover{background:#e3f1ec}
+@media(max-width:620px){.vocab-review-grid{grid-template-columns:1fr}.vocab-review{padding:12px}}
 </style></head><body>
 <header><div class="brand"><div class="brand-icon">✎</div><div><strong>宏仁 · 英语写作训练</strong><small>沪教六上 Unit 6 · What is a city?</small></div></div><div class="head-actions"><a href="../index.html#home">返回工作台</a><a class="garden" id="gardenPoints" href="../spirit-garden/">灵兽园积分</a><span class="points" id="points">★ 0 训练积分</span><button id="sourceBtn">试卷原题</button><button id="headReview">错题本</button><button id="teacherBtn">教师查看</button></div></header>
 <main class="wrap"><section class="hero"><div><h1>City Writing Journey</h1><p>从单词到作文：广州带练，南京迁移。</p></div><div class="route"><div class="stop">广州 · A卷</div><div class="rail"></div><div class="stop">南京 · B卷</div></div></section>
@@ -52,15 +66,22 @@ function qOptions(q,index,kind){let a=q.slice(2,6);let shift=(index*3+defs.findI
 function getItem(){if(retry){let [k,i]=retry[retryPos];return{k,i,q:BANK[k][i]}}let k=defs[state.stage][0],i=state.pos[k];return{k,i,q:BANK[k]?.[i]}}
 function wrap(top,html){$("card").innerHTML='<div class="card-top">'+top+'</div><div class="content">'+html+'</div>'}
 function bar(k,i){return '<span class="progress-text">'+(retry?'错题重练':defs[state.stage][1])+'</span><div class="bar"><i style="width:'+Math.min(100,100*(retry?(retryPos+(retryResult?1:0))/retry.length:count(k)/total(k)))+'%"></i></div><span class="progress-text">'+(retry?(retryPos+1)+' / '+retry.length:Math.min(i+1,total(k))+' / '+total(k))+'</span>'}
+const WORD_GLOSS={"不到":"less than","东方":"east","习俗":"custom","享受；喜欢":"enjoy","人口":"population","人口；生活":"population; life","亿":"hundred million","位置":"location","住在":"live in","公园":"park","冷冻的":"frozen","北方":"north","千":"thousand","卖":"sell","南方":"south","博物馆":"museum","危险的":"dangerous","参观":"visit","参观；游览":"visit","古代的":"ancient","古老的":"old / ancient","咸水鸭":"salted duck","品尝":"taste / try","商场":"shopping centre","国":"country","地区":"area / region","地图":"map","地铁":"underground / metro","城市":"city","塔":"tower","大约":"about","安静的":"quiet","宽阔的":"wide","寒冷的":"cold","山":"mountain","广场":"square","建筑":"building","建筑物":"building","建筑；建造":"building; build","建造":"build","忘记":"forget","恰好":"exactly","搬家":"move house","新鲜的":"fresh","无聊的":"boring","景点；旅行":"sight; travel","有历史意义的":"historic","有名的":"famous","桥":"bridge","活动":"activity","海洋":"ocean","游乐园":"amusement park","点心":"dim sum","烤过的":"roasted","煮过的":"boiled","特别的":"special","现代的":"modern","甜的":"sweet","用盐处理过的":"salted","百":"hundred","百万":"million","省":"province","米饭":"rice","绿茶":"green tea","美味的":"delicious","茶":"tea","著名的":"famous","街道":"street","西方":"west","超过":"over","邀请":"invite","顾客":"customer","食物":"food","饮品；喝":"drink","饮料":"drink / beverage","首都":"capital","首都；省会":"capital","鸭":"duck","鼓":"drum"};
+function vocabReview(q,options){
+ return '<section class="vocab-review" aria-label="四个选项的词义"><h3>四个选项 · 英汉对照</h3><div class="vocab-review-grid">'+options.map((a,n)=>{
+ const en=a===q[2]?q[1]:WORD_GLOSS[a];
+ return '<div class="vocab-review-item '+(a===q[2]?'correct':'')+'"><span class="vocab-review-letter">'+String.fromCharCode(65+n)+'</span><div class="vocab-review-pair"><strong>'+esc(en)+'</strong><small>'+esc(a)+(a===q[2]?' · 正确答案':'')+'</small></div><button class="vocab-review-audio" data-vocab-audio="'+n+'" aria-label="朗读 '+esc(en)+'">🔊</button></div>'
+ }).join('')+'</div></section>'
+}
 function render(){updateNav();const wrapEl=document.querySelector(".wrap");if(wrapEl)wrapEl.classList.toggle("reading-mode",!retry&&state.stage===5);if(!retry&&state.stage===5){renderReading();return;}if(!retry&&state.stage===4){renderWriting();return;}if(retry&&retryPos>=retry.length){renderSummary(true);return}const {k,i,q}=getItem();if(!q){renderSummary(false);return}const r=retry?retryResult:record(k,i);let tag='<span class="tag '+(q[0]==="B"?"b":"")+'">'+PAPER[q[0]].name+' · '+q[0]+'卷</span>';
 if(k==="errors"){renderError(q,k,i,r,tag);return}
 const options=qOptions(q,i,k);let prompt=k==="words"?"请选择正确词义":k==="phrases"?"请选择正确英文词组":"选出最准确、语法正确的句子";
 let html=tag+'<div class="hint">'+prompt+'</div><div class="prompt-line"><h2 class="'+(k==="words"?"en":"")+'">'+esc(q[1])+'</h2>'+(k==="words"?'<button class="speak" id="sound">🔊 读单词</button>':'')+'</div><div class="choices">'+options.map((a,n)=>'<button class="choice '+(r?(a===q[2]?"correct":a===r.answer?"incorrect":""):"")+'" data-option="'+n+'" '+(r?"disabled":"")+'><span class="letter">'+String.fromCharCode(65+n)+'</span><span>'+esc(a)+'</span></button>').join("")+'</div>';
-if(r)html+=feedback(r.ok,q[2],q[6],r.answer)+(k!=="words"?'<button id="readAnswer" class="speak">🔊 听正确表达</button>':"");
+if(r)html+=feedback(r.ok,q[2],q[6],r.answer)+(k==="words"?vocabReview(q,options):'<button id="readAnswer" class="speak">🔊 听正确表达</button>');
 html+=bottom(k,i,!!r);
 wrap(bar(k,i),html);
 if($("sound"))$("sound").onclick=()=>speak(q[1]);if($("readAnswer"))$("readAnswer").onclick=()=>speak(q[2]);
-document.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>finish(k,i,options[+b.dataset.option]===q[2],options[+b.dataset.option]));bindBottom(k,i,!!r)
+document.querySelectorAll("[data-option]").forEach(b=>b.onclick=()=>finish(k,i,options[+b.dataset.option]===q[2],options[+b.dataset.option]));document.querySelectorAll("[data-vocab-audio]").forEach(b=>b.onclick=()=>{const a=options[+b.dataset.vocabAudio];speak(a===q[2]?q[1]:WORD_GLOSS[a])});bindBottom(k,i,!!r)
 }
 function feedback(ok,answer,why,given){return '<div class="feedback '+(ok?"":"bad")+'" role="status"><strong>'+(ok?"✓ 答对啦！":"再想一想")+'</strong>'+(!ok&&given?'<p>你的答案：'+esc(given)+'</p>':"")+'<p class="answer">正确答案：'+esc(answer)+'</p><p>'+esc(why)+'</p></div>'}
 function finish(k,i,ok,answer){let r={ok,answer};if(retry){retryResult=r;if(ok&&record(k,i))record(k,i).mastered=true;}else{if(record(k,i))return;state.records[k+"-"+i]=r;state.points=Math.max(0,state.points+(ok?2:-1))}save();syncRewards();playTone(ok);render()}
