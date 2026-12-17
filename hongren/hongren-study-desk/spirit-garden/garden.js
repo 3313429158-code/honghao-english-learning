@@ -410,6 +410,8 @@ function refresh() {
   }
 }
 window.addEventListener(rewards.event, refresh);
+// Reflect wallet changes from practice pages open in another tab immediately.
+window.addEventListener('storage', (event) => { if (event.key === 'hongren.spirit-garden.v1') refresh(); });
 window.addEventListener('focus', refresh);
 window.addEventListener('pageshow', refresh);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
