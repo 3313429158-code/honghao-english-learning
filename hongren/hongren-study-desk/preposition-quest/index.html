@@ -11,6 +11,7 @@
 @media(max-width:650px){.top-inner,.wrap{width:calc(100% - 24px)}.wrap{padding-top:13px}.hero{padding:16px}.examples,.cloze-grid{grid-template-columns:1fr}.step{font-size:.79rem}.answer-grid{grid-template-columns:1fr}.option{min-height:47px}.hero-path{display:none}.guide-tabs .tab{flex:1;padding-inline:5px}.tab{font-size:.88rem}.panel{border-radius:17px}.cloze-grid{gap:0}}
 @media(prefers-reduced-motion:no-preference){.primary,.option,.tab{transition:background .16s}}
 .paper-menu .tile{display:flex;flex-direction:column;align-items:flex-start}.paper-menu h4{font-size:1.05rem;margin:0}.paper-menu .tile .actions{margin-top:auto;padding-top:6px}.paper-tabs{margin:0 0 13px}.word-bank{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 12px}.word-bank span{padding:3px 9px;background:#e5efdf;border-radius:8px;border:1px solid #d0e1ce;font-weight:700}.text-answer{margin-top:9px}.text-answer label{display:block;margin-bottom:4px}.text-answer input{width:100%;min-height:50px;font:inherit;background:white;color:var(--ink);padding:8px 12px;border:1px solid #aebfb3;border-radius:11px}.text-answer input:disabled{background:#f5f8f3;color:var(--ink)}
+.method-routine{background:var(--mint);border:1px solid var(--line);border-radius:14px;margin:14px 0 19px;padding:10px 14px}.method-routine ol{margin:5px 0;padding-left:24px}.method-routine li+li{margin-top:4px}.demo-card summary{cursor:pointer;color:var(--pine);font-weight:740;padding:5px 0;min-height:37px}.demo-card[open] summary{border-bottom:1px solid var(--line);margin-bottom:6px}
 </style>
 </head>
 <body>
@@ -75,6 +76,14 @@ const papers = {
   B:{unit:6, letter:'B', title:'杭州的变化', instruction:'读短文，选择正确的选项补全短文。', text:clozeTextB, questions:clozeB}
 };
 const cloze = Object.values(papers).flatMap(paper=>paper.questions);
+const clozeMethods = [
+  ['名词单复数和词性','先看空格前后。many 提示可数名词用复数。a tiny ___ 需要一个单数名词。空格在给名词加说明时，再想想是不是要填形容词。','many great inventions / the most basic ones','Unit 5 A 卷 · 第 1、2 空 · 第 22 页'],
+  ['时态和主谓一致','找句子里的时间，再找是谁在做。There be 句型里，看看 be 后面紧跟的名词。','Many years ago → lived / There are lovely lotus flowers','Unit 6 B 卷 · 第 1 空 · 第 27 页 / A 卷 · 第 4 空 · 第 26 页'],
+  ['动词原形还是 -ing','圈出空格前的词。try to、begin to 后接动词原形。without 后接动作时，用动词的 -ing 形式。','tried to invent / began to grow / without going','Unit 5 B 卷 · 第 1 空 · 第 24 页 / Unit 6 B 卷 · 第 2 空 · 第 28 页 / A 卷 · 第 5 空 · 第 26 页'],
+  ['固定搭配和短语','把空格前后的词一起读。判断是哪个动作，再看这个动作常和哪些词搭配。词库给的是短语时，把需要的词写全。','take a trip / push down one end','Unit 6 A 卷 · 第 3 空 · 第 26 页 / Unit 5 A 卷 · 第 4 空 · 第 22 页'],
+  ['数量表达','先读明白数字在数什么。几个数量词都能接在数字后面时，回到短文，用前后内容判断数量级。','About 12 million people','Unit 6 B 卷 · 第 5 空 · 第 28 页'],
+  ['根据上下文选词','读完空格所在的句子，再读前后一句。but 常提示语意转变，冒号后面经常会解释前面的内容。','But there was a problem: …','Unit 5 B 卷 · 第 4 空 · 第 24 页']
+];
 const lessons = [
   ['时间','先找后面的时间词。具体某一天用 on；一段时间或年份常用 in；时刻常用 at。“某时之后”用 after。',[
     ['I got up early <mark>in the morning</mark>.','早上这一段时间。','Unit 1 · 第 2 页'],
@@ -187,11 +196,25 @@ function paperTabs(active){
   return '<div class="guide-tabs paper-tabs" aria-label="好卷卷别">'
     +Object.entries(papers).filter(([,paper])=>paper.unit===papers[active].unit).map(([key,paper])=>
       btn(paper.letter+' 卷 · '+paper.title,'paper','tab','data-paper="'+key+'" aria-pressed="'+(key===active)+'"')).join('')
-    +btn('全部试卷','cloze','tab')+'</div>';
+    +btn('全部试卷','cloze','tab')+btn('完形方法','cloze-guide','tab')+'</div>';
+}
+function renderClozeGuide(){
+  return '<h2 tabindex="-1">先学完形方法</h2><p>A 卷从词库选词，还要写对词形。B 卷把选项放回句子，用上下文判断。</p>'
+    +'<div class="actions">'+btn('去选 A / B 卷','cloze')+'</div>'
+    +'<div class="method-routine"><h3>每一空怎么想</h3><ol>'
+    +'<li><strong>扫一遍短文。</strong>先说说它在写谁、讲什么。</li>'
+    +'<li><strong>看空格前后。</strong>圈出时间词、主语或固定搭配，想想这里需要什么样的词。</li>'
+    +'<li><strong>填回去读。</strong>两个答案都像时，再读前后一句，看看哪个意思更通顺。</li>'
+    +'</ol></div><h3>常见考法</h3><div class="examples">'
+    +clozeMethods.map(([title,method,example,source])=>'<article class="tile"><h3>'+escapeText(title)+'</h3><p>'+escapeText(method)+'</p><p class="en" lang="en">'+escapeText(example)+'</p><p class="source">'+escapeText(source)+'</p></article>').join('')
+    +'</div><h3>上课先讲两空</h3><div class="examples">'
+    +'<details class="tile demo-card"><summary>从空格旁边找线索</summary><p class="en" lang="en">Many great _____ help us in our daily lives.</p><p>问他：哪个词告诉你要写复数？看到 <strong>many</strong>，就知道要把 invention 改成 <strong>inventions</strong>。</p><p class="source">Unit 5 A 卷 · 第 1 空 · 第 22 页</p></details>'
+    +'<details class="tile demo-card"><summary>从后一句找线索</summary><p class="en" lang="en">But there was a _____: children didn’t know how to blow bubbles with it.</p><p>问他：冒号后说孩子们不会吹泡泡，这说明遇到了什么？填 <strong>problem</strong>。</p><p class="source">Unit 5 B 卷 · 第 4 空 · 第 24 页</p></details>'
+    +'</div><div class="actions">'+btn('去选 A / B 卷','cloze')+'</div>';
 }
 function renderClozeMenu(){
   const saved=ledger();
-  return '<h2 tabindex="-1">好卷完形 · Unit 5 / 6</h2><p>四篇共 '+cloze.length+' 空。选择一卷开始或继续。</p>'
+  return '<h2 tabindex="-1">好卷完形 · Unit 5 / 6</h2><p>四篇共 '+cloze.length+' 空。选择一卷开始或继续。</p><div class="guide-tabs">'+btn('回到完形方法','cloze-guide','tab')+'</div>'
     +[5,6].map(unit=>'<h3>Unit '+unit+'</h3><div class="examples paper-menu">'
     +Object.entries(papers).filter(([,paper])=>paper.unit===unit).map(([key,paper])=>{
       const count=paper.questions.filter(q=>saved[q.id]).length;
@@ -235,7 +258,7 @@ function renderQuiz(){
 }
 function renderEnd(){
   const done=allScored(); const correct=done.filter(x=>x.correct).length;
-  if(view==='practice-end') return '<h2 tabindex="-1">课文原句练完了</h2><p>到短文里找时间词、句子前后的搭配，再选答案。</p><div class="actions">'+btn('进入好卷完形','cloze')+btn('回到用法归纳','study','secondary')+'</div>'+selectBank();
+  if(view==='practice-end') return '<h2 tabindex="-1">课文原句练完了</h2><p>到短文里找时间词、句子前后的搭配，再选答案。</p><div class="actions">'+btn('进入好卷完形','cloze-guide')+btn('回到用法归纳','study','secondary')+'</div>'+selectBank();
   return '<h2 tabindex="-1">'+(review?'错题重练完成':'本轮闯关完成')+'</h2><div class="summary-numbers">'
     +'<div class="stat">累计答对<strong>'+correct+'</strong></div><div class="stat">累计答错<strong>'+(done.length-correct)+'</strong></div>'
     +'<div class="stat">实际积分变动<strong>'+done.reduce((n,v)=>n+v.applied,0)+'</strong></div></div>'
@@ -244,7 +267,7 @@ function renderEnd(){
 }
 function render(focus=false){
   balance();renderSteps();
-  el('screen').innerHTML=view==='study'?renderStudy():view==='cloze-menu'?renderClozeMenu():view==='quiz'||view==='cloze'?renderQuiz():renderEnd();
+  el('screen').innerHTML=view==='study'?renderStudy():view==='cloze-guide'?renderClozeGuide():view==='cloze-menu'?renderClozeMenu():view==='quiz'||view==='cloze'?renderQuiz():renderEnd();
   if(focus) headingFocus();
 }
 function start(questions, mode, testing=false){
@@ -260,7 +283,7 @@ async function act(action,value){
   if(action==='step'){
     if(value===0){goStudy();return;}
     if(value===1){start(quick,'quick');return;}
-    if(value===2){view='cloze-menu';review=false;render(true);}
+    if(value===2){view='cloze-guide';review=false;render(true);}
     return;
   }
   if(action==='lesson'||action==='next-lesson'){lesson=action==='lesson'?value:Math.min(lesson+1,3);render();el('screen').querySelector('.tab[aria-pressed=true]')?.focus();return;}
@@ -269,7 +292,7 @@ async function act(action,value){
   if(action==='bank'){
     unitChoice=el('unit').value;start(unitChoice==='all'?bank:bank.filter(q=>q.unit===Number(unitChoice)),'bank');return;
   }
-  if(action==='cloze'){view='cloze-menu';review=false;render(true);return;}
+  if(action==='cloze'||action==='cloze-guide'){view=action==='cloze'?'cloze-menu':'cloze-guide';review=false;render(true);return;}
   if(action==='paper'){
     const paper=papers[value];
     if(paper) start(paper.questions,'cloze');
