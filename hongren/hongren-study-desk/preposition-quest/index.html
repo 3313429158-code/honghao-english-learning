@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#163e35">
+<title>介词探险站 · 六上英语</title>
+<style>
+:root{--ink:#19362d;--muted:#4a625b;--paper:#fffdf8;--ground:#f0f4e9;--line:#d5e1d6;--mint:#e4f2e8;--pine:#155a44;--navy:#163e35;--peach:#fff0d7;--rust:#a23524;--round:22px;--shadow:0 5px 0 #dce5d8}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink);font:500 16px/1.6 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}button,select{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #925700;outline-offset:3px}button:disabled{cursor:default;opacity:.54}html{scroll-padding-top:16px}.top{background:var(--navy);color:#fff}.top-inner,.wrap{width:min(100% - 36px,1020px);margin-inline:auto}.top-inner{min-height:68px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0}.brand{display:flex;align-items:center;gap:12px;font-weight:820}.brand-mark{display:grid;place-items:center;background:#d2f1df;color:var(--navy);width:38px;height:38px;border-radius:11px;font-size:21px}.balance{background:#fff0d7;color:#50342a;font-weight:800;border:1px solid #f8d9a9;padding:6px 11px;border-radius:10px;text-decoration:none;white-space:nowrap;font-size:.87rem}.wrap{padding:24px 0 40px}.hero{position:relative;overflow:hidden;background:#dceee1;border:1px solid #bfd9c7;border-radius:var(--round);padding:23px 23px 22px;margin-bottom:18px}.hero h1{font-size:clamp(1.7rem,5vw,2.6rem);line-height:1.2;margin:0 0 7px;letter-spacing:-.035em}.hero p{margin:0;color:#31594b;max-width:28rem}.hero-path{position:absolute;width:36%;height:66%;right:-4%;top:18%;border:7px dashed #8cbba5;border-radius:70% 45%;transform:rotate(-14deg);opacity:.34;pointer-events:none}.stepper{display:grid;grid-template-columns:repeat(3,1fr);margin:0 0 18px;gap:8px}.step{border:1px solid var(--line);border-bottom:3px solid #cedccf;border-radius:13px;background:#f8fbf5;color:#3b574d;min-height:45px;font-weight:720;padding:7px 5px;font-size:.9rem}.step[aria-current=step]{background:var(--pine);border-color:#104430;color:white}.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--round);box-shadow:var(--shadow);padding:clamp(15px,3.1vw,30px)}.panel h2{margin:0 0 9px;font-size:clamp(1.25rem,4vw,1.75rem);line-height:1.3}.panel h3{margin:0;font-size:1.06rem}.panel p{margin:.45rem 0 .65rem}.guide-tabs,.actions,.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.guide-tabs{margin:0 0 15px}.tab,.thin{background:#f6faf5;border:1px solid var(--line);border-radius:10px;padding:7px 12px;color:var(--ink);min-height:44px}.tab[aria-pressed=true]{background:var(--mint);border-color:#79aa92;font-weight:850}.examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:13px 0}.tile{padding:12px 13px;background:#f5f8ef;border:1px solid var(--line);border-radius:14px;min-width:0}.tile p{margin:5px 0}.tile .en{font-size:1.03rem;line-height:1.45;font-weight:670}.tile mark{background:#d1edda;border-radius:4px;padding:1px 3px;color:var(--navy)}.source,.eyebrow{font-size:.86rem;color:var(--muted)}.actions{margin-top:16px}.actions>*{min-height:45px}.primary,.secondary{border:1px solid var(--pine);border-bottom:4px solid #0e4534;border-radius:12px;padding:9px 15px;background:var(--pine);color:#fff;font-weight:800}.secondary{background:#fffdf8;color:var(--ink);border-color:var(--line);border-bottom-color:#c9d8cc}.primary:active,.secondary:active{transform:translateY(1px)}.meta{justify-content:space-between;margin:0 0 8px}.points{font-weight:820;color:#34554a}.progress{height:9px;border-radius:9px;background:var(--mint);overflow:hidden;margin-bottom:15px}.progress span{display:block;height:100%;background:#257f5e;border-radius:inherit}.sentence{font-size:clamp(1.26rem,4.5vw,1.84rem);line-height:1.52;color:#1f3c32}.blank{display:inline-block;color:#11634b;font-weight:850;white-space:nowrap}.answer-grid{display:grid;gap:9px;margin-top:11px;grid-template-columns:repeat(3,minmax(0,1fr))}.option{min-height:54px;padding:8px 11px;text-align:left;background:#f8fbf7;border:1px solid #c7d7ce;border-bottom:3px solid #bed0c4;border-radius:13px;color:var(--ink);overflow-wrap:anywhere}.option b{display:inline-grid;place-items:center;font-size:.82rem;margin-right:8px;width:24px;height:25px;border-radius:6px;background:#e8eee6}.option[aria-pressed=true]{border-color:var(--pine);background:#e1f1e6}.option.correct{border-color:#24865d;background:#d9f0df}.option.incorrect{border-color:#b05243;background:#fbe7df}.option:disabled{opacity:1}.mark-box{background:var(--mint);border:1px solid #a9d4b9;border-radius:13px;padding:10px 13px;margin:14px 0 0}.mark-box.err{background:#fff0e7;border-color:#e0ad9e}.mark-box p{margin:4px 0}.passage{background:#f5f8ef;border:1px solid var(--line);border-radius:14px;padding:10px 13px;margin-bottom:16px;line-height:1.72}.passage p{margin:.5rem 0}.passage .active-gap{background:#ffe3a5;color:#513709;border-radius:5px;padding:0 4px}.cloze-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:17px;align-items:start}.cloze-grid .answer-grid{grid-template-columns:1fr}.toast{color:var(--rust);font-size:1rem}.select{background:white;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:7px 10px;max-width:100%;min-height:45px}.summary-numbers{display:flex;gap:11px;flex-wrap:wrap;margin:14px 0}.stat{background:var(--mint);border-radius:12px;padding:9px 13px;min-width:100px}.stat strong{display:block;font-size:1.6rem;color:var(--pine)}.guide-foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.bank-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:650px){.top-inner,.wrap{width:calc(100% - 24px)}.wrap{padding-top:13px}.hero{padding:16px}.examples,.cloze-grid{grid-template-columns:1fr}.step{font-size:.79rem}.answer-grid{grid-template-columns:1fr}.option{min-height:47px}.hero-path{display:none}.guide-tabs .tab{flex:1;padding-inline:5px}.tab{font-size:.88rem}.panel{border-radius:17px}.cloze-grid{gap:0}}
+@media(prefers-reduced-motion:no-preference){.primary,.option,.tab{transition:background .16s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner"><div class="brand"><span class="brand-mark" aria-hidden="true">✦</span> 六上英语 · 期末复习</div><span id="balance"></span></div></header>
+<main class="wrap">
+<section class="hero"><div class="hero-path" aria-hidden="true"></div><h1>介词探险站</h1><p>看懂介词在句子里表示什么，再从课文走到试卷。</p></section>
+<nav id="steps" class="stepper" aria-label="关卡"></nav>
+<section class="panel" id="screen" aria-label="当前内容"></section>
+</main>
+<script>
+'use strict';
+const bank = [{"id":"book-1","unit":1,"stem":"I got up early ~ the morning.","options":["at","in","on"],"correct":1,"clue":"早上这段时间","why":"in the morning 表示在早上，属于一天中的一段时间。","source":"沪教版六上 · Unit 1 · 第 2 页"},{"id":"book-2","unit":1,"stem":"~ that, we lived in Beijing.","options":["At","Before","After"],"correct":1,"clue":"在搬去上海之前","why":"上下句先提到搬家，再回到搬家前的住处。Before that 意思是在那之前。","source":"沪教版六上 · Unit 1 · 第 3 页"},{"id":"book-3","unit":1,"stem":"It was cold ~ Shenyang.","options":["to","in","from"],"correct":1,"clue":"在沈阳","why":"in + 城市，表示情况发生或存在于这个地方。","source":"沪教版六上 · Unit 1 · 第 4 页"},{"id":"book-4","unit":1,"stem":"~ Saturday, Ningning, Yuanyuan and I are going to play in a concert and raise money for homeless animals.","options":["At","In","On"],"correct":2,"clue":"在星期六","why":"Saturday 是具体的一天，前面用 on。","source":"沪教版六上 · Unit 1 · 第 5 页"},{"id":"book-5","unit":1,"stem":"I moved ~ a house near a park.","options":["from","to","at"],"correct":1,"clue":"搬到了新家","why":"move to 后面接搬去的目的地。","source":"沪教版六上 · Unit 1 · 第 7 页"},{"id":"book-6","unit":1,"stem":"I moved to a house ~ a park.","options":["inside","through","near"],"correct":2,"clue":"房子在公园附近","why":"near 表示离得近。near a park 整组补充说明房子的位置。","source":"沪教版六上 · Unit 1 · 第 7 页"},{"id":"book-7","unit":1,"stem":"I like to take a nap ~ it.","options":["under","on","across"],"correct":0,"clue":"睡在树下，it 指前面提到的树","why":"under 表示在某物下方。这里整句话说喜欢在那棵树下小睡。","source":"沪教版六上 · Unit 1 · 第 7 页"},{"id":"book-8","unit":1,"stem":"Some people may move ~ more space.","options":["with","for","into"],"correct":1,"clue":"为了有更多空间","why":"for more space 交代搬家的原因。","source":"沪教版六上 · Unit 1 · 第 11 页"},{"id":"book-9","unit":2,"stem":"Artists make recycled art ~ old things.","options":["from","about","for"],"correct":0,"clue":"用旧东西制作再生艺术品","why":"make ... from ... 表示用某种原材料制成某物。","source":"沪教版六上 · Unit 2 · 第 15 页"},{"id":"book-10","unit":2,"stem":"Almost everyone enjoys looking ~ works of art.","options":["to","at","from"],"correct":1,"clue":"欣赏艺术品","why":"look at 表示看。works of art 指艺术作品。","source":"沪教版六上 · Unit 2 · 第 16 页"},{"id":"book-11","unit":2,"stem":"He was good ~ ink painting.","options":["of","at","on"],"correct":1,"clue":"擅长水墨画","why":"be good at 整组记，at 后面接擅长的事。","source":"沪教版六上 · Unit 2 · 第 17 页"},{"id":"book-12","unit":2,"stem":"He liked to paint proud animals, ~ lions and horses.","options":["such as","instead of","because of"],"correct":0,"clue":"举例，像狮子和马","why":"such as 用来举例，后面直接接例子。","source":"沪教版六上 · Unit 2 · 第 17 页"},{"id":"book-13","unit":2,"stem":"He is famous ~ using bright colours.","options":["at","for","of"],"correct":1,"clue":"因为使用鲜亮色彩而出名","why":"be famous for 接出名的原因。这里 for 后面用 using。","source":"沪教版六上 · Unit 2 · 第 17 页"},{"id":"book-14","unit":2,"stem":"My sister is painting colourful fish ~ stones.","options":["near","inside","on"],"correct":2,"clue":"把彩色的鱼画在石头表面","why":"on stones 强调画的位置在石头表面。","source":"沪教版六上 · Unit 2 · 第 22 页"},{"id":"book-15","unit":2,"stem":"Some look ~ butterflies and some look like flowers.","options":["at","from","like"],"correct":2,"clue":"有些看起来像蝴蝶","why":"look like 说看起来像什么，look at 说在看什么。","source":"沪教版六上 · Unit 2 · 第 22 页"},{"id":"book-16","unit":2,"stem":"She is running ~ the living room!","options":["through","near","in front of"],"correct":0,"clue":"从客厅里穿过去","why":"through 强调穿过内部空间。这里讲小狗一路跑过客厅。","source":"沪教版六上 · Unit 2 · 第 23 页"},{"id":"book-17","unit":3,"stem":"Here are some swimming tips ~ you.","options":["from","at","for"],"correct":2,"clue":"给你的游泳小提示","why":"tips for you 说明这些提示是给谁的。","source":"沪教版六上 · Unit 3 · 第 27 页"},{"id":"book-18","unit":3,"stem":"He was in a game with his friends and went ~ a small stone on the road.","options":["around","over","under"],"correct":1,"clue":"从小石头上方越过去","why":"go over 在这里表示越过。on the road 是说石头在路面上。","source":"沪教版六上 · Unit 3 · 第 28 页"},{"id":"book-19","unit":3,"stem":"Xu Li, a friend of Wang Hao, called ~ help.","options":["at","for","after"],"correct":1,"clue":"呼叫求助","why":"call for help 是求助时可以整体记住的搭配。","source":"沪教版六上 · Unit 3 · 第 28 页"},{"id":"book-20","unit":3,"stem":"Then, they took him to the hospital ~ an X-ray.","options":["for","of","from"],"correct":0,"clue":"去医院做什么","why":"to the hospital 表示目的地，for an X-ray 表示目的。","source":"沪教版六上 · Unit 3 · 第 29 页"},{"id":"book-21","unit":3,"stem":"He is now resting ~ home.","options":["from","at","to"],"correct":1,"clue":"在家休息","why":"at home 是在家的常用表达。","source":"沪教版六上 · Unit 3 · 第 29 页"},{"id":"book-22","unit":3,"stem":"Next, wait ~ the train behind the yellow line.","options":["for","to","of"],"correct":0,"clue":"等火车","why":"wait for 后面接等待的人或事物。","source":"沪教版六上 · Unit 3 · 第 31 页"},{"id":"book-23","unit":3,"stem":"Next, wait for the train ~ the yellow line.","options":["across","behind","above"],"correct":1,"clue":"在黄线后面","why":"behind 是在后面。这句话中 for the train 和 behind the yellow line 各有作用。","source":"沪教版六上 · Unit 3 · 第 31 页"},{"id":"book-24","unit":3,"stem":"Always check your helmet ~ using.","options":["after","before","without"],"correct":1,"clue":"使用之前","why":"before 表示在前。课本这里用 before + using。","source":"沪教版六上 · Unit 3 · 第 31 页"},{"id":"book-25","unit":4,"stem":"When we push, it moves people or things away ~ us.","options":["with","to","from"],"correct":2,"clue":"推开，离我们更远","why":"away from 表示远离。from 后接作为出发点或参照点的人和物。","source":"沪教版六上 · Unit 4 · 第 40 页"},{"id":"book-26","unit":4,"stem":"When we pull, it moves people or things ~ us.","options":["towards","away from","above"],"correct":0,"clue":"朝我们这边移动","why":"towards 表示朝向，正好和前面的 away from 对照。","source":"沪教版六上 · Unit 4 · 第 40 页"},{"id":"book-27","unit":4,"stem":"A force can change the speed ~ things.","options":["for","of","about"],"correct":1,"clue":"物体的速度","why":"the speed of things 表示物体的速度。of 连接速度和具有这个速度的事物。","source":"沪教版六上 · Unit 4 · 第 41 页"},{"id":"book-28","unit":4,"stem":"A car is faster ~ a bus.","options":["with","from","than"],"correct":2,"clue":"小汽车比公共汽车快","why":"faster than 是比较结构。比较的另一方放在 than 后面。","source":"沪教版六上 · Unit 4 · 第 43 页"},{"id":"book-29","unit":4,"stem":"They pushed each other ~ a long time and got tired.","options":["about","for","at"],"correct":1,"clue":"持续了很长时间","why":"for a long time 回答持续多久。这里的 for 跟表示时长的词组。","source":"沪教版六上 · Unit 4 · 第 46 页"},{"id":"book-30","unit":4,"stem":"They pushed each other ~ the same force.","options":["about","with","under"],"correct":1,"clue":"用同样的力互相推","why":"with 说明用什么方式或力量。","source":"沪教版六上 · Unit 4 · 第 47 页"},{"id":"book-31","unit":4,"stem":"They pushed until they both fell ~ the river below the bridge.","options":["out of","near","into"],"correct":2,"clue":"掉进河里","why":"into 强调从外面进入里面。题中的 until 连接后面的整小句。","source":"沪教版六上 · Unit 4 · 第 47 页"},{"id":"book-32","unit":4,"stem":"They pushed until they both fell into the river ~ the bridge.","options":["below","on","above"],"correct":0,"clue":"桥下方的河","why":"below 说明河和桥的相对位置。","source":"沪教版六上 · Unit 4 · 第 47 页"},{"id":"book-33","unit":5,"stem":"Bicycles, cars and trains help people travel fast ~ land.","options":["on","in","into"],"correct":0,"clue":"在陆地上","why":"on land 是在陆地上。课文同段还有 on water 和 in the sky。","source":"沪教版六上 · Unit 5 · 第 51 页"},{"id":"book-34","unit":5,"stem":"Hot-air balloons and planes help people travel ~ the sky.","options":["in","at","on"],"correct":0,"clue":"在天空中","why":"in the sky 把天空看作一个空间。","source":"沪教版六上 · Unit 5 · 第 51 页"},{"id":"book-35","unit":5,"stem":"~ an old clock or watch, you can also see tiny wheels.","options":["Inside","Outside","Above"],"correct":0,"clue":"在钟表里面","why":"Inside 表示在物体内部，句首首字母大写。","source":"沪教版六上 · Unit 5 · 第 53 页"},{"id":"book-36","unit":5,"stem":"On it, you can go ~ a high place to a low place quickly.","options":["for","to","from"],"correct":2,"clue":"从高处到低处，it 指滑梯","why":"from 后面是起点，to 后面是终点。","source":"沪教版六上 · Unit 5 · 第 53 页"},{"id":"book-37","unit":5,"stem":"People in wheelchairs use ramps to go into and ~ buildings.","options":["out of","close to","by"],"correct":0,"clue":"进出楼房","why":"into 是进入，out of 是从里面出来。","source":"沪教版六上 · Unit 5 · 第 53 页"},{"id":"book-38","unit":5,"stem":"One day, when Lu Ban was ~ work on a mountain, a leaf cut his finger.","options":["to","in","at"],"correct":2,"clue":"当时正在劳作","why":"at work 是常用搭配。on a mountain 另行说明劳作地点。","source":"沪教版六上 · Unit 5 · 第 58 页"},{"id":"book-39","unit":5,"stem":"There were many teeth ~ the leaf, and the teeth were sharp.","options":["on","inside","under"],"correct":0,"clue":"小齿长在叶子上","why":"on the leaf 表示小齿在叶子上。","source":"沪教版六上 · Unit 5 · 第 58 页"},{"id":"book-40","unit":5,"stem":"Many have a great influence ~ the world.","options":["of","into","around"],"correct":2,"clue":"在世界各地","why":"around the world 是世界各地。around 在这里表示范围。","source":"沪教版六上 · Unit 5 · 第 59 页"},{"id":"book-41","unit":6,"stem":"I go ~ school by underground.","options":["to","in","from"],"correct":0,"clue":"去上学","why":"go to school 说明去哪里。","source":"沪教版六上 · Unit 6 · 第 63 页"},{"id":"book-42","unit":6,"stem":"I go to school ~ underground.","options":["by","on","in"],"correct":0,"clue":"坐地铁的方式","why":"by underground 说明交通方式，交通工具前直接用 underground。","source":"沪教版六上 · Unit 6 · 第 63 页"},{"id":"book-43","unit":6,"stem":"The streets are busy ~ shoppers.","options":["with","for","from"],"correct":0,"clue":"街上满是购物的人","why":"be busy with 在这里表示到处都是、很热闹。","source":"沪教版六上 · Unit 6 · 第 63 页"},{"id":"book-44","unit":6,"stem":"Beijing is a mix ~ old and new.","options":["of","about","for"],"correct":0,"clue":"新与旧的交融","why":"a mix of 意思是某些事物的混合。of 后面说混合的是哪些事物。","source":"沪教版六上 · Unit 6 · 第 64 页"},{"id":"book-45","unit":6,"stem":"You can learn ~ China's history at the Palace Museum.","options":["at","by","about"],"correct":2,"clue":"了解有关中国历史的知识","why":"learn about 后面接了解到的主题。at the Palace Museum 交代地点。","source":"沪教版六上 · Unit 6 · 第 64 页"},{"id":"book-46","unit":6,"stem":"You can learn about China's history ~ the Palace Museum.","options":["from","at","to"],"correct":1,"clue":"在故宫博物院这个地方","why":"这里把故宫博物院当作活动地点，课文用 at。","source":"沪教版六上 · Unit 6 · 第 64 页"},{"id":"book-47","unit":6,"stem":"Visit ~ the Olympic Park.","options":["at","to","不填"],"correct":2,"clue":"参观奥林匹克公园","why":"visit 可以直接接参观的地方。go to 则用 to 引出目的地。","source":"沪教版六上 · Unit 6 · 第 65 页"},{"id":"book-48","unit":6,"stem":"No one should visit Beijing ~ trying Beijing roast duck.","options":["before","without","by"],"correct":1,"clue":"来北京总要尝尝烤鸭","why":"without trying 是没有尝试。整句意思是来北京的人都应该尝尝烤鸭。","source":"沪教版六上 · Unit 6 · 第 65 页"},{"id":"book-49","unit":6,"stem":"Nobody can get into this zoo ~ 4:30 p.m.","options":["after","at","before"],"correct":0,"clue":"下午四点半以后","why":"after 回答在某个时间之后。at 4:30 p.m. 则指四点半这个时间点。","source":"沪教版六上 · Unit 6 · 第 67 页"},{"id":"book-50","unit":6,"stem":"~ the city, you can see the Great Wall.","options":["Outside","Inside","Across"],"correct":0,"clue":"在城外能看到长城","why":"Outside the city 表示在城外。这里是在交代看长城的地点。","source":"沪教版六上 · Unit 6 · 第 64 页"}];
+const quick = [1,4,7,14,23,26,42,49].map(n=>bank[n-1]);
+const clozeText = [
+  'Many years ago, Hangzhou was a small city. Not many people {1} there. The streets were quiet and the buildings were not very tall.',
+  'In the 1990s, Hangzhou began to {2}. More people came to live and work here. They built new roads, tall buildings and beautiful parks. The city grew fast.',
+  'Today, Hangzhou is a modern {3}. You can see historic buildings by the West Lake. You can also see modern buildings and shopping centres. Many people {4} the West Lake every year. They also like to try Longjing tea and the local food.',
+  'About 12 {5} people live in Hangzhou now. They make the city a wonderful place to live. No one can get bored here!'
+];
+const cloze = [
+  [['live','lived','lives'],1,'Many years ago 提示过去，用 lived。主语 people 是复数。'],
+  [['grow','grew','growing'],0,'began 已经表示过去，began to 后接动词原形 grow。后面 The city grew fast 进一步说明城市在发展。'],
+  [['village','megacity','town'],1,'Today 和 modern 表示现在。后面还提到现代建筑、购物中心和约 1200 万人口，所以选 megacity。'],
+  [['visit','visited','visiting'],0,'every year 表示经常发生的事，主语 Many people 是复数，用 visit。visit 后面直接接 the West Lake。'],
+  [['thousand','million','hundred'],1,'前面介绍杭州是一座现代大城市，所以选 million。12 million 表示 1200 万，million 前有具体数字时用单数。']
+].map(([options, correct, why],i)=>({id:'hz-'+(i+1),options,correct,why,number:i+1,source:'《荣德基好卷》Unit 6 B 卷 · 第 27–28 页'}));
+const lessons = [
+  ['时间','先找后面的时间词。具体某一天用 on；一段时间或年份常用 in；时刻常用 at。“某时之后”用 after。',[
+    ['I got up early <mark>in the morning</mark>.','早上这一段时间。','Unit 1 · 第 2 页'],
+    ['<mark>On Saturday</mark>, Ningning, Yuanyuan and I are going to play in a concert and raise money for homeless animals.','星期六是具体的一天。','Unit 1 · 第 5 页'],
+    ['Nobody can get into this zoo <mark>after 4:30 p.m.</mark>','after 4:30 p.m. 表示四点半以后；at 4:30 p.m. 表示四点半那个时刻。','Unit 6 · 第 67 页，扫描页脚为 43']
+  ]],
+  ['地点','in 可以强调在里面或在某个范围内；on 常用于表面；at 可以把某处当作一个活动地点。再看句子要说清楚哪一种位置。',[
+    ['Nobody is <mark>in the museum</mark>.','博物馆里面没有人。','Unit 6 · 第 67 页'],
+    ['My sister is painting colourful fish <mark>on stones</mark>.','把彩色的鱼画在石头表面。','Unit 2 · 第 22 页'],
+    ["You can learn about China's history <mark>at the Palace Museum</mark>.",'故宫博物院是了解历史的活动地点。','Unit 6 · 第 64 页'],
+    ['Next, wait for the train <mark>behind the yellow line</mark>.','behind 表示在黄线后面。','Unit 3 · 第 31 页']
+  ]],
+  ['方向','先问从哪儿出发、往哪儿走、有没有穿进或穿出某处。from 表示起点，to 表示目的地，towards 表示朝向，through 表示穿过。',[
+    ['When we pull, it moves people or things <mark>towards us</mark>.','把东西朝我们这边拉。','Unit 4 · 第 40 页'],
+    ['She is running <mark>through the living room</mark>!','从客厅内部穿过去。','Unit 2 · 第 23 页'],
+    ['On it, you can go <mark>from a high place to a low place</mark> quickly.','from 接起点，to 接终点。','Unit 5 · 第 53 页'],
+    ['People in wheelchairs use ramps to go <mark>into</mark> and <mark>out of</mark> buildings.','into 是进入，out of 是出来。','Unit 5 · 第 53 页']
+  ]],
+  ['搭配','这类题把前后几个词一起读。先看动词或词组，再问后面接的是什么。',[
+    ['I go <mark>to school by underground</mark>.','to school 回答去哪儿；by underground 回答怎么去。','Unit 6 · 第 63 页'],
+    ['Beijing is <mark>a mix of</mark> old and new.','a mix of 整组读，后面说混合了什么。','Unit 6 · 第 64 页'],
+    ['He is <mark>famous for</mark> using bright colours.','for 后面说出名的原因。','Unit 2 · 第 17 页'],
+    ['<mark>Visit the Olympic Park</mark>.','visit 直接接参观的地方。','Unit 6 · 第 65 页']
+  ]]
+];
+const gardenKey = 'hongren.spirit-garden.v1';
+const offlineKey = 'hongren-preposition-quest-offline.v1';
+const ledgerName = 'prepositionQuestAnswers20261218';
+const live = location.hostname === '3313429158-code.github.io'
+  && location.pathname.startsWith('/honghao-english-learning/hongren/hongren-study-desk/');
+const scoreKey = live ? gardenKey : offlineKey;
+const letters = 'ABC';
+const el = id => document.getElementById(id);
+const escapeText = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let view = 'study', lesson = 0, queue = quick, cursor = 0, picked = null, busy = false, error = '';
+let round = 'quick', review = false, reviewed = {}, clozeUnlocked = false, approved = false, unitChoice = 'all';
+let memory = {points:0};
+let volatile = false;
+function loadScore(){
+  if(volatile) return memory;
+  try {
+    const state = JSON.parse(localStorage.getItem(scoreKey)??'null');
+    return state && typeof state==='object' && !Array.isArray(state) ? state : {points:0};
+  } catch {return {points:0};}
+}
+function ledger(){return loadScore()[ledgerName]??{};}
+function allScored(){return Object.values(ledger()).filter(v=>v && typeof v.delta==='number');}
+function balance(){
+  const value=Number(loadScore().points)||0;
+  el('balance').innerHTML=live
+    ? '<a class="balance" href="../spirit-garden/" target="_blank" rel="noopener">灵兽园 · '+value+' 分</a>'
+    : '<span class="balance">本机积分 · '+value+' 分</span>';
+}
+async function record(q, choice){
+  const correct = choice===q.correct;
+  const delta = correct ? 2 : -5;
+  const save = () => {
+    const state = live ? (JSON.parse(localStorage.getItem(scoreKey)??'null') ?? {points:0}) : loadScore();
+    if(typeof state!=='object' || Array.isArray(state)) throw new Error('Invalid rewards data');
+    const bankLedger = state[ledgerName] ??= {};
+    if(Object.hasOwn(bankLedger,q.id)) return bankLedger[q.id];
+    const before = Number(state.points)||0;
+    state.points = Math.max(0,before+delta);
+    const item = {choice,correct,delta,applied:state.points-before};
+    bankLedger[q.id]=item;
+    try {localStorage.setItem(scoreKey,JSON.stringify(state));}
+    catch(e){if(live) throw e; memory=state; volatile=true;}
+    window.dispatchEvent(new Event('hongren-rewards-change'));
+    return item;
+  };
+  return navigator.locks ? navigator.locks.request(scoreKey,save) : save();
+}
+function headingFocus(){el('screen').querySelector('h2')?.focus({preventScroll:true});}
+function renderSteps(){
+  const group = view==='study' ? 0 : view==='cloze' || view==='summary' ? 2 : 1;
+  el('steps').innerHTML = ['归纳用法','课文原句','好卷完形'].map((name,i)=>
+    '<button type="button" class="step" data-action="step" data-value="'+i+'" '+(i===group?'aria-current="step" ':'')
+    + ((i===1&&!approved)||(i===2&&!clozeUnlocked)?'disabled ':'')+'>'+name+'</button>').join('');
+}
+function btn(label,action,kind='primary',extra=''){return '<button type="button" class="'+kind+'" data-action="'+action+'" '+extra+'>'+label+'</button>';}
+function selectBank(){
+  return '<div class="bank-row"><label for="unit">课文题库</label><select class="select" id="unit">'
+    +'<option value="all" '+(unitChoice==='all'?'selected':'')+'>全册 50 题</option>'
+    +[1,2,3,4,5,6].map(n=>'<option value="'+n+'" '+(unitChoice==n?'selected':'')+'>Unit '+n+'</option>').join('')
+    +'</select>'+btn('打开题库','bank','secondary')+'</div>';
+}
+function renderStudy(){
+  const [title,rule,examples]=lessons[lesson];
+  return '<h2 tabindex="-1">先归纳用法</h2><div class="guide-tabs" aria-label="用法分类">'
+    +lessons.map(([t],i)=>'<button type="button" class="tab" aria-pressed="'+(lesson===i)+'" data-action="lesson" data-value="'+i+'">'+t+'</button>').join('')
+    +'</div><h3>'+title+'</h3><p>'+rule+'</p><div class="examples">'
+    +examples.map(([sentence, why, source])=>'<article class="tile"><p class="en" lang="en">'+sentence+'</p><p>'+why+'</p><span class="source">'+source+'</span></article>').join('')
+    +'</div><div class="guide-foot"><p class="source">选定后再提交。答对 +2 分，答错 −5 分，积分余额最低 0 分。</p><div class="actions">'
+    +(lesson<lessons.length-1?btn('下一类','next-lesson','secondary'):'')
+    +btn('开始课堂 8 题','quick')+'</div>'+selectBank()+'</div>';
+}
+function markupSentence(q){return escapeText(q.stem).replace('~','<span class="blank">______</span>');}
+function passage(q,entry){
+  return '<div class="passage" lang="en" aria-label="完形填空短文">'+clozeText.map(p=>'<p>'+escapeText(p).replace(/\{(\d)\}/g,(_,d)=>{
+    const i=Number(d);
+    const answer = i===q.number ? entry : ledger()[cloze[i-1].id];
+    return '<span class="blank '+(i===q.number?'active-gap':'')+'">('+i+') '+(answer?escapeText(cloze[i-1].options[cloze[i-1].correct]):'____')+'</span>';
+  })+'</p>').join('')+'</div>';
+}
+function renderQuiz(){
+  const q=queue[cursor]; if(!q) return '';
+  const entry=review ? reviewed[q.id] : ledger()[q.id];
+  const chosen=entry ? entry.choice : picked;
+  const current=q.id.startsWith('hz-');
+  const options=q.options.map((o,i)=>{
+    const style=entry?(i===q.correct?' correct':i===chosen?' incorrect':''):'';
+    return '<button type="button" class="option'+style+'" data-action="pick" data-value="'+i+'" aria-pressed="'+(chosen===i)+'" '+(entry||busy?'disabled':'')+'><b>'+letters[i]+'</b>'+escapeText(o)+'</button>';
+  }).join('');
+  const normalScore=entry?.correct?'+2':'−5';
+  const feedback=entry ? '<div class="mark-box '+(entry.correct?'':'err')+'" id="feedback" tabindex="-1" role="status"><strong>'
+    +(entry.correct?'答对了':'正确答案是 '+letters[q.correct]+' · '+escapeText(q.options[q.correct]))
+    +(review?'': ' · '+normalScore+' 分')
+    +'</strong><p>'+escapeText(q.why)+'</p>'
+    +(!review&&entry.applied!==entry.delta?'<p>余额最低 0，本题实际扣 '+Math.abs(entry.applied)+' 分。</p>':'')
+    +'</div>' : '';
+  const controls='<div class="answer-grid" aria-label="选项">'+options+'</div>'+feedback
+    +(error?'<p class="toast" role="alert">'+escapeText(error)+'</p>':'')
+    +'<div class="actions">'+(entry ? btn(cursor+1===queue.length?(current?'看成绩':'完成本轮'):'下一题','next') :
+      btn(busy?'正在记分…':'提交答案','submit','primary',picked===null||busy?'disabled':''))
+    +(cursor>0?btn('上一题','prev','secondary',busy?'disabled':''):'')+'</div>';
+  const source=escapeText(q.source);
+  const title=review?'错题重练':current?'读短文，选答案':round==='quick'?'课堂练习':'课文原句题库';
+  return '<div class="meta"><span class="eyebrow">第 '+(cursor+1)+' / '+queue.length+' 题</span><span class="points">答对 +2 · 答错 −5</span></div>'
+    +'<div class="progress" aria-label="当前进度"><span style="width:'+Math.round((cursor+1)*100/queue.length)+'%"></span></div>'
+    +'<h2 tabindex="-1">'+title+'</h2><p class="source">'+source+(review?' · 练习模式':'')+'</p>'
+    +(current?'<div class="cloze-grid">'+passage(q,entry)+'<div><h3>填第 '+q.number+' 空</h3>'+controls+'</div></div>'
+      :'<div lang="en" class="sentence">'+markupSentence(q)+'</div><p>'+escapeText(q.clue)+'</p>'+controls);
+}
+function renderEnd(){
+  const done=allScored(); const correct=done.filter(x=>x.correct).length;
+  if(view==='practice-end') return '<h2 tabindex="-1">课文原句练完了</h2><p>到短文里找时间词、句子前后的搭配，再选答案。</p><div class="actions">'+btn('进入好卷完形','cloze')+btn('回到用法归纳','study','secondary')+'</div>'+selectBank();
+  return '<h2 tabindex="-1">'+(review?'错题重练完成':'本轮闯关完成')+'</h2><div class="summary-numbers">'
+    +'<div class="stat">累计答对<strong>'+correct+'</strong></div><div class="stat">累计答错<strong>'+(done.length-correct)+'</strong></div>'
+    +'<div class="stat">实际积分变动<strong>'+done.reduce((n,v)=>n+v.applied,0)+'</strong></div></div>'
+    +'<div class="actions">'+(done.some(v=>!v.correct)?btn('重练错题','review'):'')
+    +btn('回到用法归纳','study','secondary')+'</div>'+selectBank();
+}
+function render(focus=false){
+  balance();renderSteps();
+  el('screen').innerHTML=view==='study'?renderStudy():view==='quiz'||view==='cloze'?renderQuiz():renderEnd();
+  if(focus) headingFocus();
+}
+function start(questions, mode, testing=false){
+  approved=true; queue=questions; round=mode; review=testing;
+  reviewed={}; picked=null; error='';
+  view=mode==='cloze'?'cloze':'quiz';
+  cursor=0; render(true);
+}
+function goStudy(){view='study';review=false;error='';render(true);}
+async function act(action,value){
+  if(busy) return;
+  if(action==='step'){
+    if(value===0){goStudy();return;}
+    if(value===1&&approved){start(quick,'quick');return;}
+    if(value===2&&clozeUnlocked) start(cloze,'cloze');
+    return;
+  }
+  if(action==='lesson'||action==='next-lesson'){lesson=action==='lesson'?value:Math.min(lesson+1,3);render();el('screen').querySelector('.tab[aria-pressed=true]')?.focus();return;}
+  if(action==='study'){goStudy();return;}
+  if(action==='quick'){start(quick,'quick');return;}
+  if(action==='bank'){
+    unitChoice=el('unit').value;start(unitChoice==='all'?bank:bank.filter(q=>q.unit===Number(unitChoice)),'bank');return;
+  }
+  if(action==='cloze'){if(clozeUnlocked)start(cloze,'cloze');return;}
+  if(action==='review'){
+    const wrong=[...bank,...cloze].filter(q=>ledger()[q.id]?.correct===false);
+    if(wrong.length)start(wrong,'review',true);return;
+  }
+  if(action==='pick'){
+    picked=value;error='';render();el('screen').querySelector('[data-action=pick][aria-pressed=true]')?.focus();return;
+  }
+  if(action==='submit'&&picked!==null){
+    const q=queue[cursor];const choice=picked;
+    busy=true;error='';render();
+    try{
+      if(review)reviewed[q.id]={choice,correct:choice===q.correct};
+      else await record(q,choice);
+    }catch{error='积分未写入。请重试这道题。';}
+    finally{busy=false;render();el('feedback')?.focus();}
+    return;
+  }
+  if(action==='prev'){cursor--;picked=null;error='';render(true);return;}
+  if(action==='next'){
+    picked=null;error='';
+    if(cursor+1<queue.length){cursor++;render(true);return;}
+    if(round==='cloze'||review)view='summary';
+    else {clozeUnlocked=true;view='practice-end';}
+    render(true);
+  }
+}
+document.body.addEventListener('click', e=>{
+  const button=e.target.closest('button[data-action]');
+  if(button&&!button.disabled) void act(button.dataset.action,Number(button.dataset.value));
+});
+window.addEventListener('storage',e=>{if(e.key===scoreKey)balance();});
+render();
+</script>
+</body>
+</html>
