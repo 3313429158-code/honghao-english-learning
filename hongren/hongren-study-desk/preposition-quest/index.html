@@ -71,7 +71,7 @@ const letters = 'ABC';
 const el = id => document.getElementById(id);
 const escapeText = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let view = 'study', lesson = 0, queue = quick, cursor = 0, picked = null, busy = false, error = '';
-let round = 'quick', review = false, reviewed = {}, clozeUnlocked = false, approved = false, unitChoice = 'all';
+let round = 'quick', review = false, reviewed = {}, unitChoice = 'all';
 let memory = {points:0};
 let volatile = false;
 function loadScore(){
@@ -112,8 +112,7 @@ function headingFocus(){el('screen').querySelector('h2')?.focus({preventScroll:t
 function renderSteps(){
   const group = view==='study' ? 0 : view==='cloze' || view==='summary' ? 2 : 1;
   el('steps').innerHTML = ['归纳用法','课文原句','好卷完形'].map((name,i)=>
-    '<button type="button" class="step" data-action="step" data-value="'+i+'" '+(i===group?'aria-current="step" ':'')
-    + ((i===1&&!approved)||(i===2&&!clozeUnlocked)?'disabled ':'')+'>'+name+'</button>').join('');
+    '<button type="button" class="step" data-action="step" data-value="'+i+'" '+(i===group?'aria-current="step"':'')+'>'+name+'</button>').join('');
 }
 function btn(label,action,kind='primary',extra=''){return '<button type="button" class="'+kind+'" data-action="'+action+'" '+extra+'>'+label+'</button>';}
 function selectBank(){
@@ -184,7 +183,7 @@ function render(focus=false){
   if(focus) headingFocus();
 }
 function start(questions, mode, testing=false){
-  approved=true; queue=questions; round=mode; review=testing;
+  queue=questions; round=mode; review=testing;
   reviewed={}; picked=null; error='';
   view=mode==='cloze'?'cloze':'quiz';
   cursor=0; render(true);
@@ -194,8 +193,8 @@ async function act(action,value){
   if(busy) return;
   if(action==='step'){
     if(value===0){goStudy();return;}
-    if(value===1&&approved){start(quick,'quick');return;}
-    if(value===2&&clozeUnlocked) start(cloze,'cloze');
+    if(value===1){start(quick,'quick');return;}
+    if(value===2) start(cloze,'cloze');
     return;
   }
   if(action==='lesson'||action==='next-lesson'){lesson=action==='lesson'?value:Math.min(lesson+1,3);render();el('screen').querySelector('.tab[aria-pressed=true]')?.focus();return;}
@@ -204,7 +203,7 @@ async function act(action,value){
   if(action==='bank'){
     unitChoice=el('unit').value;start(unitChoice==='all'?bank:bank.filter(q=>q.unit===Number(unitChoice)),'bank');return;
   }
-  if(action==='cloze'){if(clozeUnlocked)start(cloze,'cloze');return;}
+  if(action==='cloze'){start(cloze,'cloze');return;}
   if(action==='review'){
     const wrong=[...bank,...cloze].filter(q=>ledger()[q.id]?.correct===false);
     if(wrong.length)start(wrong,'review',true);return;
@@ -227,7 +226,7 @@ async function act(action,value){
     picked=null;error='';
     if(cursor+1<queue.length){cursor++;render(true);return;}
     if(round==='cloze'||review)view='summary';
-    else {clozeUnlocked=true;view='practice-end';}
+    else view='practice-end';
     render(true);
   }
 }
