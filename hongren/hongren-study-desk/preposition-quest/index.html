@@ -20,6 +20,15 @@
 .original-examples{margin-top:19px}
 .original-examples .tile{background:#f8f5ec;border-color:#e4dcc9}
 .original-examples .source{color:#685331;font-weight:720}
+.stepper{grid-template-columns:repeat(4,minmax(0,1fr))}
+.note-editor{margin:10px 0 0;border:1px solid #c4d8cb;border-radius:12px;background:#f2f8f1;padding:10px 12px}
+.note-editor summary{font-weight:800;color:var(--pine);cursor:pointer;min-height:30px}
+.note-editor label{display:block;margin:7px 0 4px}
+.note-editor textarea{display:block;width:100%;min-height:90px;padding:8px 10px;font:inherit;color:var(--ink);background:white;border:1px solid #8ca79a;border-radius:8px;resize:vertical}
+.note-editor .actions{margin-top:8px}
+.note-status{font-size:.9rem;color:var(--pine)}
+.notebook{display:grid;gap:10px;margin-top:12px}
+.notebook .en{overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -156,6 +165,7 @@ const originalExamples = [
 const gardenKey = 'hongren.spirit-garden.v1';
 const offlineKey = 'hongren-preposition-quest-offline.v1';
 const ledgerName = 'prepositionQuestAnswers20261218';
+const noteKey = id => 'hongren.preposition-quest.note.v1.'+id;
 const live = location.hostname === '3313429158-code.github.io'
   && location.pathname.startsWith('/honghao-english-learning/hongren/hongren-study-desk/');
 const scoreKey = live ? gardenKey : offlineKey;
@@ -175,6 +185,7 @@ function loadScore(){
 }
 function ledger(){return loadScore()[ledgerName]??{};}
 function allScored(){return Object.values(ledger()).filter(v=>v && typeof v.delta==='number');}
+function wrongQuestions(saved=ledger()){return [...bank,...cloze].filter(q=>saved[q.id]?.correct===false);}
 const correctAnswer = q => q.options ? q.options[q.correct] : q.correct;
 const hasAnswer = q => q.options ? picked!==null : typeof picked==='string' && picked.trim()!=='';
 function balance(){
@@ -204,8 +215,8 @@ async function record(q, choice){
 }
 function headingFocus(){el('screen').querySelector('h2')?.focus({preventScroll:true});}
 function renderSteps(){
-  const group = view==='study' ? 0 : view.startsWith('cloze') || view==='summary' ? 2 : 1;
-  el('steps').innerHTML = ['归纳用法','课文原句','好卷完形'].map((name,i)=>
+  const group = view==='notebook' ? 3 : view==='study' ? 0 : view.startsWith('cloze') || view==='summary' ? 2 : 1;
+  el('steps').innerHTML = ['归纳用法','课文原句','好卷完形','错题笔记'].map((name,i)=>
     '<button type="button" class="step" data-action="step" data-value="'+i+'" '+(i===group?'aria-current="step"':'')+'>'+name+'</button>').join('');
 }
 function btn(label,action,kind='primary',extra=''){return '<button type="button" class="'+kind+'" data-action="'+action+'" '+extra+'>'+label+'</button>';}
@@ -229,6 +240,31 @@ function renderStudy(){
     +btn('开始课堂 8 题','quick')+'</div>'+selectBank()+'</div>';
 }
 function markupSentence(q){return escapeText(q.stem).replace('~','<span class="blank">______</span>');}
+function renderNote(q){
+  let text='';
+  try {text=localStorage.getItem(noteKey(q.id))??'';} catch {}
+  const id=escapeText(q.id);
+  return '<details class="note-editor"><summary>'+(text?'查看或修改笔记':'记错题笔记')+'</summary>'
+    +'<form data-note-id="'+id+'"><label for="note-'+id+'">我错在哪儿？下次怎么看？</label>'
+    +'<textarea id="note-'+id+'" name="note" rows="3" maxlength="500">'+escapeText(text)+'</textarea>'
+    +'<div class="actions"><button type="submit" class="secondary">保存笔记</button><span class="note-status" role="status"></span></div></form></details>';
+}
+function renderNotebook(){
+  const saved=ledger();
+  const wrong=wrongQuestions(saved);
+  return '<h2 tabindex="-1">错题笔记</h2>'+(wrong.length
+    ? '<p>展开每道题就能写或改笔记。笔记保存在当前浏览器。</p><div class="actions">'+btn('重练错题','review')+'</div><div class="notebook">'
+      +wrong.map(q=>{
+        const {choice}=saved[q.id];
+        const prompt=q.paper
+          ? escapeText(papers[q.paper].text.find(p=>p.includes('{'+q.number+'}'))??'').replace(/\{(\d+)\}/g,(_,n)=>Number(n)===q.number?'<mark>('+n+') ____</mark>':'('+n+') ____')
+          : markupSentence(q);
+        return '<article class="tile"><h3 class="source">'+escapeText(q.source)+(q.paper?' · 第 '+q.number+' 空':'')+'</h3>'
+          +'<p class="en" lang="en">'+prompt+'</p><p>我的答案 <strong lang="en">'+escapeText((q.options?q.options[choice]:choice)??'')+'</strong>，正确答案 <strong lang="en">'+escapeText(correctAnswer(q))+'</strong></p>'
+          +'<p>'+escapeText(q.why)+'</p>'+renderNote(q)+'</article>';
+      }).join('')+'</div>'
+    : '<p>答错的题会出现在这里。你也可以在答题时直接记笔记。</p>');
+}
 function passage(q,entry){
   const paper=papers[q.paper];
   const answers=review ? reviewed : ledger();
@@ -289,7 +325,7 @@ function renderQuiz(){
     +'</strong><p>'+escapeText(q.why)+'</p>'
     +(!review&&entry.applied!==entry.delta?'<p>余额最低 0，本题实际扣 '+Math.abs(entry.applied)+' 分。</p>':'')
     +'</div>' : '';
-  const controls=answerInput+feedback
+  const controls=answerInput+feedback+(entry?.correct===false?renderNote(q):'')
     +(error?'<p class="toast" role="alert">'+escapeText(error)+'</p>':'')
     +'<div class="actions">'+(entry ? btn(cursor+1===queue.length?(current?'看成绩':'完成本轮'):'下一题','next') :
       btn(busy?'正在记分…':'提交答案','submit','primary',!hasAnswer(q)||busy?'disabled':''))
@@ -314,7 +350,7 @@ function renderEnd(){
 }
 function render(focus=false){
   balance();renderSteps();
-  el('screen').innerHTML=view==='study'?renderStudy():view==='cloze-guide'?renderClozeGuide():view==='cloze-menu'?renderClozeMenu():view==='quiz'||view==='cloze'?renderQuiz():renderEnd();
+  el('screen').innerHTML=view==='study'?renderStudy():view==='notebook'?renderNotebook():view==='cloze-guide'?renderClozeGuide():view==='cloze-menu'?renderClozeMenu():view==='quiz'||view==='cloze'?renderQuiz():renderEnd();
   if(focus) headingFocus();
 }
 function start(questions, mode, testing=false){
@@ -331,6 +367,7 @@ async function act(action,value){
     if(value===0){goStudy();return;}
     if(value===1){start(quick,'quick');return;}
     if(value===2){view='cloze-guide';review=false;render(true);}
+    if(value===3){view='notebook';render(true);}
     return;
   }
   if(action==='lesson'||action==='next-lesson'){lesson=action==='lesson'?value:Math.min(lesson+1,3);render();el('screen').querySelector('.tab[aria-pressed=true]')?.focus();return;}
@@ -346,7 +383,7 @@ async function act(action,value){
     return;
   }
   if(action==='review'){
-    const wrong=[...bank,...cloze].filter(q=>ledger()[q.id]?.correct===false);
+    const wrong=wrongQuestions();
     if(wrong.length)start(wrong,'review',true);return;
   }
   if(action==='pick'){
@@ -374,6 +411,19 @@ async function act(action,value){
 document.body.addEventListener('click', e=>{
   const button=e.target.closest('button[data-action]');
   if(button&&!button.disabled) void act(button.dataset.action,button.dataset.paper??Number(button.dataset.value));
+});
+document.body.addEventListener('submit',e=>{
+  const form=e.target;
+  if(!form.matches('form[data-note-id]')) return;
+  e.preventDefault();
+  const note=form.elements.note.value.trim();
+  const status=form.querySelector('.note-status');
+  if(!note){status.textContent='先写一条笔记再保存。';return;}
+  try {
+    localStorage.setItem(noteKey(form.dataset.noteId),note);
+    form.closest('details').querySelector('summary').textContent='查看或修改笔记';
+    status.textContent='笔记已保存。';
+  } catch {status.textContent='笔记未保存，请检查浏览器设置后再试。';}
 });
 document.body.addEventListener('input',e=>{
   if(e.target.id!=='cloze-answer') return;
