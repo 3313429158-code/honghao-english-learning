@@ -12,18 +12,23 @@ main{min-width:0;padding:34px clamp(17px,4vw,52px) 70px;max-width:1160px;width:1
 @media(max-width:900px){:root{--navw:210px}.grid3{grid-template-columns:1fr 1fr}.sidebar{padding:20px 10px}header{padding:0 16px}.panel{padding:17px}.hero{padding:25px}}@media(max-width:720px){header{position:static;height:auto;min-height:62px;padding:12px 14px;gap:5px}.brand strong{font-size:16px}.toplinks a:first-child{display:none}.layout{display:block}.sidebar{position:sticky;top:0;z-index:15;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:6px 10px;overflow-x:auto;scrollbar-width:thin;background:#f5f7f3f5}.side-caption,.rail-progress{display:none}nav{display:flex;width:max-content;gap:4px}.navitem{white-space:nowrap;padding:8px 10px;min-width:0}.navitem .num{display:none}.navitem .done{margin-left:2px}main{padding:15px 12px 42px}.hero{border-radius:17px;padding:22px 19px}.section-head{margin:19px 0 8px}.section-head h2{font-size:24px}.panel{padding:14px;margin:12px 0}.grid2,.grid3{grid-template-columns:1fr}.controls{gap:8px}.control{padding:8px}.calc-chain{grid-template-columns:1fr;gap:4px}.calc-chain .arrow{transform:rotate(90deg);font-size:20px}.stage canvas{aspect-ratio:1.85/1}.quiz-stem{font-size:18px}.quiz-head{align-items:flex-start}.toplinks{gap:8px}.toplinks a{font-size:12px}.stat{min-width:90px}.stat strong{font-size:20px}.module-footer small{display:none}.module{scroll-margin-top:64px}}
 @media(max-width:390px){.controls{grid-template-columns:1fr}.navitem{font-size:13px}.toplinks a{max-width:80px;white-space:normal;line-height:1.3}.hero-meta span{font-size:10px}.pill{font-size:10px}.panel .stage{padding:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+/* Preserve canvas geometry and add an optional detail view on narrow displays. */
+.stage{padding:0;background:#e6eef2;border-color:#cbdbe3;border-radius:14px;box-shadow:inset 0 1px 2px #ffffffa0;position:relative}
+.stage canvas,.stage canvas.tall{aspect-ratio:auto!important;height:auto;width:100%;display:block}
+.stage-zoom{display:none}
+@media(max-width:720px){.stage-zoom{display:inline-flex;border:0;background:transparent;color:#40728a;font-size:12px;margin:3px 0 7px;padding:4px 6px;align-items:center;gap:5px}.stage.zoomed{overflow-x:auto;overscroll-behavior-x:contain}.stage.zoomed canvas{min-width:690px}.stage.zoomed canvas#stateCanvas,.stage.zoomed canvas#forceCanvas{min-width:500px}}
 </style></head>
 <body><header><div class="brand"><span class="brand-symbol" aria-hidden="true">◈</span><div><strong>热能探索实验室</strong><small>九年级物理 · 内能与内能的利用</small></div></div><div class="toplinks"><a href="../physics-practice/" data-origin="bank">原章节题库</a><a href="physics-catalog.html" data-origin="lab">全部实验</a></div></header>
 <div class="layout"><aside class="sidebar"><div class="side-caption">课堂路线</div><nav id="nav"></nav><div class="rail-progress"><strong>我的复习进度</strong><div class="track"><i id="rail-bar" style="width:0"></i></div><span id="rail-text">已完成 0 / 7 模块</span></div></aside>
 <main>
 <div class="hero"><div class="eyebrow">第13章 × 第14章 · 45分钟复习</div><h1>热能探索实验室</h1><p>先观察，再解释；用数据验证规律，用公式解决问题。</p><div class="hero-meta"><span>7 个学习模块</span><span>137 道原题</span><span>实验与答题记录自动保存</span></div></div>
 <section id="m1" class="module active"><div class="section-head"><div><h2>微观世界</h2><p>物质构成、分子热运动、扩散、分子间作用力</p></div><span class="pill">第13章</span></div>
-<div class="panel"><h3>温度如何影响扩散？</h3><p class="muted">两杯水的体积、墨水量相等；只改变温度。模型以彩色小粒子表示墨水分子的运动区域。</p><div class="stage"><canvas id="diffCanvas" width="880" height="400" aria-label="冷水与热水扩散示意动画"></canvas></div><div class="controls"><div class="control"><label for="coldTemp">甲杯温度 <output id="coldOut">15 ℃</output></label><input id="coldTemp" type="range" min="5" max="70" value="15"></div><div class="control"><label for="hotTemp">乙杯温度 <output id="hotOut">60 ℃</output></label><input id="hotTemp" type="range" min="5" max="70" value="60"></div></div><div class="actions"><button class="btn primary" id="diffPlay">开始扩散</button><button class="btn" id="diffReset">恢复初态</button><button class="btn" id="diffRecord">记录观察</button><span class="status" id="diffClock">时间 0.0 s</span></div><div class="scroll-table"><table><thead><tr><th>组次</th><th>甲温度</th><th>乙温度</th><th>时间</th><th>模型扩散距离</th></tr></thead><tbody id="diffRecords"></tbody></table></div><details class="labref"><summary>对照实验 &amp; 解释</summary><p>温度较高的一杯平均扩散更快，说明分子无规则热运动更剧烈。扩散不等于肉眼可见物体的机械运动，也可能发生在固体之间。</p><a class="btn" href="physics-thermal-diffusion.html" target="_blank" rel="noopener" data-origin="lab">原实验43 · 温度与扩散</a></details></div>
+<div class="panel"><h3>温度如何影响扩散？</h3><p class="muted">两杯水的体积、墨水量相等；只改变温度。观察蓝色墨水的扩散区域；粒子位置与下方扩散距离由同一模型计算。</p><div class="stage"><canvas id="diffCanvas" width="880" height="400" aria-label="冷水与热水扩散示意动画"></canvas></div><div class="controls"><div class="control"><label for="coldTemp">甲杯温度 <output id="coldOut">15 ℃</output></label><input id="coldTemp" type="range" min="5" max="70" value="15"></div><div class="control"><label for="hotTemp">乙杯温度 <output id="hotOut">60 ℃</output></label><input id="hotTemp" type="range" min="5" max="70" value="60"></div></div><div class="actions"><button class="btn primary" id="diffPlay">开始扩散</button><button class="btn" id="diffReset">恢复初态</button><button class="btn" id="diffRecord">记录观察</button><span class="status" id="diffClock">时间 0.0 s</span></div><div class="scroll-table"><table><thead><tr><th>组次</th><th>甲温度</th><th>乙温度</th><th>时间</th><th>模型扩散距离</th></tr></thead><tbody id="diffRecords"></tbody></table></div><details class="labref"><summary>对照实验 &amp; 解释</summary><p>温度较高的一杯平均扩散更快，说明分子无规则热运动更剧烈。扩散不等于肉眼可见物体的机械运动，也可能发生在固体之间。</p><a class="btn" href="physics-thermal-diffusion.html" target="_blank" rel="noopener" data-origin="lab">原实验43 · 温度与扩散</a></details></div>
 <div class="grid2"><div class="panel"><h3>固、液、气三态</h3><p class="muted">切换状态，观察分子平均间距和运动（示意模型，粒子尺寸非真实比例）。</p><div class="seg" id="states"><button class="active" data-state="solid">固体</button><button data-state="liquid">液体</button><button data-state="gas">气体</button></div><div class="stage" style="margin-top:12px"><canvas id="stateCanvas" width="500" height="275" aria-label="分子三态模型"></canvas></div><div class="goodbox" id="stateText">固体：分子彼此靠近，在平衡位置附近振动，通常有固定形状和体积。</div></div>
 <div class="panel"><h3>分子引力与斥力</h3><p class="muted">改变两个分子的距离，观察合力方向。滑块距离是教学模型的相对值。</p><div class="stage"><canvas id="forceCanvas" width="500" height="275" aria-label="分子间作用力示意"></canvas></div><div class="control" style="margin-top:10px"><label for="distance">相对间距 <output id="distanceOut">1.0</output></label><input id="distance" type="range" min="65" max="170" value="100"></div><div class="goodbox" id="force-result"></div></div></div><div class="mini-q" data-mini="molecular"></div><div class="module-footer"><small>理解规律后进入内能模块。</small><button class="btn primary finish" data-module="1">完成 · 下一模块 →</button></div></section>
 <section id="m2" class="module"><div class="section-head"><div><h2>认识内能</h2><p>热传递和做功，辨清温度、内能、热量</p></div><span class="pill">第13章</span></div><div class="panel"><h3>改变内能的四个情境</h3><div class="seg" id="scenarioNav"><button class="active" data-scenario="0">热水袋</button><button data-scenario="1">搓手</button><button data-scenario="2">压缩空气</button><button data-scenario="3">气体膨胀</button></div><div class="stage" style="margin:12px 0"><canvas id="scenarioCanvas" width="760" height="330" aria-label="改变物体内能情境"></canvas></div><div class="grid2"><div class="control"><label for="scenarioWay">改变内能的途径</label><select id="scenarioWay"><option value="">先选择</option><option value="heat">热传递</option><option value="work">做功</option></select></div><div class="control"><label for="scenarioChange">研究对象的内能</label><select id="scenarioChange"><option value="">先选择</option><option value="up">增加</option><option value="down">减少</option></select></div></div><div class="actions"><button class="btn primary" id="scenarioCheck">验证预测</button><button class="btn" id="scenarioDemo">演示一次</button></div><div id="scenario-result" class="hintbox">先明确研究的是哪个物体，再判断能量的流向。</div><details class="labref"><summary>进入真实操作型旧实验</summary><a class="btn" href="physics-gas-internal-energy.html" target="_blank" rel="noopener" data-origin="lab">原实验44 · 做功改变气体内能</a><p class="note">在线只模拟实验，不建议自行操作加压玻璃容器或高温装置。</p></details></div>
 <div class="panel"><h3>三个概念为什么不一样？</h3><div class="scroll-table"><table><thead><tr><th>概念</th><th>表示什么</th><th>正确说法</th></tr></thead><tbody><tr><td>温度</td><td>冷热程度，与分子热运动平均程度有关</td><td>水的温度是40 ℃</td></tr><tr><td>内能</td><td>物体中所有分子的热运动动能和分子势能总和</td><td>冰块也具有内能</td></tr><tr><td>热量</td><td>热传递时转移的能量</td><td>水吸收了4200 J热量</td></tr></tbody></table></div><div class="hintbox">吸热不等于一定升温：冰熔化时吸热，温度可以不变，但内能增加；温度高不一定总内能大，还要考虑质量、物质和状态。</div></div><div class="mini-q" data-mini="internal"></div><div class="module-footer"><small>切记：热传递由温度差决定，不是由总内能决定。</small><button class="btn primary finish" data-module="2">完成 · 下一模块 →</button></div></section>
-<section id="m3" class="module"><div class="section-head"><div><h2>比热容实验室</h2><p>变量控制、温度计读数、温度—时间图像、热量计算</p></div><span class="pill">重点实验</span></div><div class="panel"><h3>两种液体的吸热能力</h3><p class="muted">理想模型：两杯质量、初温、加热功率相同；忽略热损失与相变。改变液体种类、质量或功率后重新实验。</p><div class="controls"><div class="control"><label for="liquidA">甲液体</label><select id="liquidA"><option value="water">水</option><option value="oil">食用油</option><option value="kerosene">煤油</option></select></div><div class="control"><label for="liquidB">乙液体</label><select id="liquidB"><option value="oil">食用油</option><option value="water">水</option><option value="kerosene">煤油</option></select></div><div class="control"><label for="heatMass">每杯质量 <output id="massOut">200 g</output></label><input id="heatMass" type="range" min="100" max="500" step="50" value="200"></div><div class="control"><label for="heatPower">每个加热器功率 <output id="powerOut">50 W</output></label><input id="heatPower" type="range" min="10" max="80" step="5" value="50"></div><div class="control"><label for="heatInitial">初温 <output id="initialOut">20 ℃</output></label><input id="heatInitial" type="range" min="15" max="30" value="20"></div><div class="control"><label for="heatTime">加热时间 <output id="timeOut">0 s</output></label><input id="heatTime" type="range" min="0" max="120" step="1" value="0"></div></div><div class="stage"><canvas id="heatCanvas" width="840" height="375" aria-label="液体加热与温度计读数"></canvas></div><div class="readout"><div class="stat"><small>甲杯温度</small><strong id="tempA">20.0 ℃</strong></div><div class="stat"><small>乙杯温度</small><strong id="tempB">20.0 ℃</strong></div><div class="stat"><small>每杯吸热量</small><strong id="heatQ">0 J</strong></div></div><div class="actions"><button class="btn primary" id="heatPlay">开始加热</button><button class="btn" id="heatReset">重新实验</button><button class="btn" id="heatRecord">记录这一组</button></div><h4>温度—时间曲线</h4><div class="stage"><canvas id="heatGraph" width="840" height="340" aria-label="温度随加热时间变化"></canvas></div><div class="scroll-table"><table><thead><tr><th>组次</th><th>物质(甲/乙)</th><th>质量</th><th>功率</th><th>加热时长</th><th>温升(甲/乙)</th><th>每杯吸热</th></tr></thead><tbody id="heatRecords"></tbody></table></div><textarea class="field" id="heatNote" placeholder="我的总结：对比第…组和第…组，只改变了……我发现……"></textarea><details class="labref"><summary>实验结论与旧实验42</summary><p>相同质量、相同吸热量时，比热容较大的物质温升较小；升高相同温度时，比热容较大的物质吸热更多。通过加热时间反映吸热量，是转换法。</p><a class="btn" href="physics-specific-heat.html" data-origin="lab" target="_blank" rel="noopener">原实验42 · 人工读数与记录</a></details></div><div class="panel"><h3>热量计算</h3><div class="formula">Q = c m Δt<small>c：J/(kg·℃)　m：kg　Δt：℃　Q：J</small></div><p>水的比热容约为 <strong>4.2×10³ J/(kg·℃)</strong>；意味着1 kg水每升高1 ℃，约吸收4200 J热量。降温放热时取初温减末温。</p><div class="grid3"><div class="cardlet"><h4>汽车水冷</h4><p class="muted">质量和升温相同时，水能带走较多热量。</p></div><div class="cardlet"><h4>暖气供热</h4><p class="muted">相同降温时，水可释放较多热量。</p></div><div class="cardlet"><h4>沿海温差</h4><p class="muted">水的比热容较大，相同热量下温度变化较小。</p></div></div></div><div class="mini-q" data-mini="specific"></div><div class="module-footer"><small>先辨控制变量，再用公式判断。</small><button class="btn primary finish" data-module="3">完成 · 下一模块 →</button></div></section>
+<section id="m3" class="module"><div class="section-head"><div><h2>比热容实验室</h2><p>变量控制、温度计读数、温度—时间图像、热量计算</p></div><span class="pill">重点实验</span></div><div class="panel"><h3>两种液体的吸热能力</h3><p class="muted">理想模型：两杯质量、初温、加热功率相同；忽略热损失与相变。装液体积按常见密度近似显示（同质量不一定同体积）。</p><div class="controls"><div class="control"><label for="liquidA">甲液体</label><select id="liquidA"><option value="water">水</option><option value="oil">食用油</option><option value="kerosene">煤油</option></select></div><div class="control"><label for="liquidB">乙液体</label><select id="liquidB"><option value="oil">食用油</option><option value="water">水</option><option value="kerosene">煤油</option></select></div><div class="control"><label for="heatMass">每杯质量 <output id="massOut">200 g</output></label><input id="heatMass" type="range" min="100" max="500" step="50" value="200"></div><div class="control"><label for="heatPower">每个加热器功率 <output id="powerOut">50 W</output></label><input id="heatPower" type="range" min="10" max="80" step="5" value="50"></div><div class="control"><label for="heatInitial">初温 <output id="initialOut">20 ℃</output></label><input id="heatInitial" type="range" min="15" max="30" value="20"></div><div class="control"><label for="heatTime">加热时间 <output id="timeOut">0 s</output></label><input id="heatTime" type="range" min="0" max="120" step="1" value="0"></div></div><div class="stage"><canvas id="heatCanvas" width="840" height="375" aria-label="液体加热与温度计读数"></canvas></div><div class="readout"><div class="stat"><small>甲杯温度</small><strong id="tempA">20.0 ℃</strong></div><div class="stat"><small>乙杯温度</small><strong id="tempB">20.0 ℃</strong></div><div class="stat"><small>每杯吸热量</small><strong id="heatQ">0 J</strong></div></div><div class="actions"><button class="btn primary" id="heatPlay">开始加热</button><button class="btn" id="heatReset">重新实验</button><button class="btn" id="heatRecord">记录这一组</button></div><h4>温度—时间曲线</h4><div class="stage"><canvas id="heatGraph" width="840" height="340" aria-label="温度随加热时间变化"></canvas></div><div class="scroll-table"><table><thead><tr><th>组次</th><th>物质(甲/乙)</th><th>质量</th><th>功率</th><th>加热时长</th><th>温升(甲/乙)</th><th>每杯吸热</th></tr></thead><tbody id="heatRecords"></tbody></table></div><textarea class="field" id="heatNote" placeholder="我的总结：对比第…组和第…组，只改变了……我发现……"></textarea><details class="labref"><summary>实验结论与旧实验42</summary><p>相同质量、相同吸热量时，比热容较大的物质温升较小；升高相同温度时，比热容较大的物质吸热更多。通过加热时间反映吸热量，是转换法。</p><a class="btn" href="physics-specific-heat.html" data-origin="lab" target="_blank" rel="noopener">原实验42 · 人工读数与记录</a></details></div><div class="panel"><h3>热量计算</h3><div class="formula">Q = c m Δt<small>c：J/(kg·℃)　m：kg　Δt：℃　Q：J</small></div><p>水的比热容约为 <strong>4.2×10³ J/(kg·℃)</strong>；意味着1 kg水每升高1 ℃，约吸收4200 J热量。降温放热时取初温减末温。</p><div class="grid3"><div class="cardlet"><h4>汽车水冷</h4><p class="muted">质量和升温相同时，水能带走较多热量。</p></div><div class="cardlet"><h4>暖气供热</h4><p class="muted">相同降温时，水可释放较多热量。</p></div><div class="cardlet"><h4>沿海温差</h4><p class="muted">水的比热容较大，相同热量下温度变化较小。</p></div></div></div><div class="mini-q" data-mini="specific"></div><div class="module-footer"><small>先辨控制变量，再用公式判断。</small><button class="btn primary finish" data-module="3">完成 · 下一模块 →</button></div></section>
 <section id="m4" class="module"><div class="section-head"><div><h2>能量转化与守恒</h2><p>在生活现象中追踪能量的去向</p></div><span class="pill">第14章</span></div><div class="panel"><h3>能量配对挑战</h3><div id="matchPrompt" class="formula" style="margin-bottom:14px"></div><div class="energy-pair"><div><label class="labelsmall" for="energyFrom">开始的能量</label><select id="energyFrom"></select></div><span class="arrow">→</span><div><label class="labelsmall" for="energyTo">主要转化后的能量</label><select id="energyTo"></select></div></div><div class="actions"><button id="matchCheck" class="btn primary">检查答案</button><button id="matchNext" class="btn">下一个情境</button><span class="status" id="matchIndex"></span></div><div id="match-result" class="hintbox">先判定能量形式，再观察是否发生转化。</div></div>
 <div class="panel"><h3>为什么小球越弹越低？</h3><p class="muted">封闭系统近似模型：每次反弹后，机械能的一部分转移为小球与地面的内能。总能量始终为100单位。</p><div class="stage"><canvas id="ballCanvas" width="740" height="330" aria-label="小球反弹高度与能量转化"></canvas></div><div class="meterbars" style="margin-top:12px"><div><div class="meterlabel"><span>机械能</span><span id="mechVal">100</span></div><div class="bartrack"><span id="mechBar" class="metal" style="width:100%"></span></div></div><div><div class="meterlabel"><span>转化后的内能</span><span id="thermalVal">0</span></div><div class="bartrack"><span id="thermalBar" class="thermal" style="width:0"></span></div></div></div><div class="actions"><button class="btn primary" id="bounce">反弹一次</button><button class="btn" id="ballReset">重置</button><strong id="totalEnergy">总能量 100</strong></div><div class="goodbox">机械能减小不代表能量消失；能量只是转化或转移，总量仍然守恒。</div></div><div class="mini-q" data-mini="conserve"></div><div class="module-footer"><small>能量不凭空产生或消失。</small><button class="btn primary finish" data-module="4">完成 · 下一模块 →</button></div></section>
 <section id="m5" class="module"><div class="section-head"><div><h2>热机工作室</h2><p>看活塞、判气门、找能量转化，理解四冲程</p></div><span class="pill">重点实验</span></div><div class="panel"><div class="seg" id="engineType"><button class="active" data-engine="petrol">汽油机</button><button data-engine="diesel">柴油机</button></div><div class="seg" id="strokeNav" style="margin-top:8px"><button class="active" data-stroke="0">吸气</button><button data-stroke="1">压缩</button><button data-stroke="2">做功</button><button data-stroke="3">排气</button></div><div class="stage" style="margin-top:13px"><canvas id="engineCanvas" width="840" height="475" class="tall" aria-label="汽油机与柴油机四冲程剖面示意动画"></canvas></div><div class="readout"><div class="stat"><small>当前冲程</small><strong id="strokeName">吸气</strong></div><div class="stat"><small>已完成冲程</small><strong id="strokeCount">0</strong></div><div class="stat"><small>曲轴累计转动</small><strong id="turnCount">0.0 圈</strong></div><div class="stat"><small>做功次数</small><strong id="powerCount">0</strong></div></div><div class="controls"><div class="control"><label for="engineSpeed">演示速度 <output id="engineSpeedOut">1.0×</output></label><input id="engineSpeed" type="range" min="50" max="200" step="25" value="100"></div><div class="control"><label for="rpm">实际转速（换算题）</label><input id="rpm" type="number" min="0" max="20000" value="1200" step="60"></div></div><div class="actions"><button class="btn primary" id="enginePlay">连续运行</button><button class="btn" id="engineNext">下一冲程</button><button class="btn" id="engineReset">清零</button></div><div class="goodbox" id="engineExplain"></div><div class="note" id="rpmResult">单缸四冲程发动机每分钟做功600次。</div><div class="scroll-table"><table><thead><tr><th>冲程</th><th>活塞方向</th><th>进气门</th><th>排气门</th><th>关键过程</th></tr></thead><tbody><tr><td>吸气</td><td>下</td><td>开</td><td>关</td><td>吸入混合气（柴油机吸入空气）</td></tr><tr><td>压缩</td><td>上</td><td>关</td><td>关</td><td>机械能→内能</td></tr><tr><td>做功</td><td>下</td><td>关</td><td>关</td><td>燃烧、气体膨胀，内能→机械能</td></tr><tr><td>排气</td><td>上</td><td>关</td><td>开</td><td>排出废气</td></tr></tbody></table></div><details class="labref"><summary>旧实验45 · 转动曲轴操作 &amp; 原理</summary><a class="btn" href="physics-engine-strokes.html" target="_blank" rel="noopener" data-origin="lab">打开原实验45</a><p>一个循环4个冲程，曲轴转2圈，活塞往复2次，对外做有用功1次。注意：吸气、压缩、排气依赖飞轮惯性等维持运行；汽油机点火，柴油机压燃。</p></details></div><div class="panel"><h3>新版教材：简易热机模型</h3><p>认识热源、工作物质、输出部件三者：热源使工作物质获得内能，工作物质膨胀并推动部件做功。线上用动画观察原理，不进行加压和加热实体实验。</p><div class="calc-chain"><div class="formula">热源<small>燃烧释放能量</small></div><span class="arrow">→</span><div class="formula">工作物质<small>气体内能改变</small></div><span class="arrow">→</span><div class="formula">动力部件<small>内能→机械能</small></div></div></div><div class="mini-q" data-mini="engine"></div><div class="module-footer"><small>看气门状态＋活塞运动方向，不单凭火花判断。</small><button class="btn primary finish" data-module="5">完成 · 下一模块 →</button></div></section>
@@ -52,43 +57,103 @@ $$('.finish').forEach(b=>b.onclick=()=>{const n=+b.dataset.module;if(!state.done
 const origin='https://3313429158-code.github.io/honghao-english-learning/';
 if(location.protocol==='file:')$$('[data-origin]').forEach(a=>{const h=a.getAttribute('href');a.href=origin+(h.startsWith('../')?h.slice(3):'physics/'+h)});
 function lerp(a,b,t){return a+(b-a)*t}function clamp(v,a,b){return Math.max(a,Math.min(b,v))}function val(id){return Number($(id).value)}function fmt(v,d=1){return Number(v).toFixed(d)}
-function ctx(id){const c=$(id);return [c.getContext('2d'),c.width,c.height]}
+// Precision illustration tools. All scene coordinates use original logical sizes.
+function ctx(id){
+ const c=$(id); if(!c.dataset.logicalWidth){c.dataset.logicalWidth=c.width;c.dataset.logicalHeight=c.height;c.style.aspectRatio=c.width+'/'+c.height;const r=Math.min(2,Math.max(1,window.devicePixelRatio||1));c.width=Math.round(+c.dataset.logicalWidth*r);c.height=Math.round(+c.dataset.logicalHeight*r)}
+ const w=+c.dataset.logicalWidth,h=+c.dataset.logicalHeight,g=c.getContext('2d');g.setTransform(c.width/w,0,0,c.height/h,0,0);return [g,w,h]
+}
+
 function rect(g,x,y,w,h,fill,stroke=null,r=8){g.beginPath();g.roundRect(x,y,w,h,r);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
 function txt(g,t,x,y,size=15,col='#24483d',align='center',bold=false){g.fillStyle=col;g.font=(bold?'650 ':'')+size+'px system-ui,sans-serif';g.textAlign=align;g.textBaseline='middle';g.fillText(t,x,y)}
 function line(g,x,y,a,b,stroke='#5e8276',lw=2,dash=[]){g.beginPath();g.moveTo(x,y);g.lineTo(a,b);g.strokeStyle=stroke;g.lineWidth=lw;g.setLineDash(dash);g.stroke();g.setLineDash([])}
 function circle(g,x,y,r,fill,stroke=null){g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill();if(stroke){g.strokeStyle=stroke;g.lineWidth=2;g.stroke()}}
 function arrow(g,x,y,a,b,color='#d78049',lw=4){line(g,x,y,a,b,color,lw);let p=Math.atan2(b-y,a-x);g.beginPath();g.moveTo(a,b);g.lineTo(a-12*Math.cos(p-.45),b-12*Math.sin(p-.45));g.lineTo(a-12*Math.cos(p+.45),b-12*Math.sin(p+.45));g.closePath();g.fillStyle=color;g.fill()}
-function clear(g,w,h){g.clearRect(0,0,w,h);const grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#f8fcf6');grad.addColorStop(1,'#e4eee3');g.fillStyle=grad;g.fillRect(0,0,w,h)}
-function vessel(g,cx,top,w,h,fill,level=.73){
- const x=cx-w/2;g.save();g.beginPath();g.roundRect(x,top,w,h,[5,5,17,17]);g.clip();
- const grad=g.createLinearGradient(x,0,x+w,0);grad.addColorStop(0,'#ffffffa0');grad.addColorStop(.17,fill);grad.addColorStop(.75,fill);grad.addColorStop(1,'#ffffff75');g.fillStyle=grad;g.fillRect(x,top+h*(1-level),w,h*level);g.restore();
- g.beginPath();g.moveTo(x-7,top);g.lineTo(x,top);g.lineTo(x,top+h-15);g.quadraticCurveTo(x,top+h,x+15,top+h);g.lineTo(x+w-15,top+h);g.quadraticCurveTo(x+w,top+h,x+w,top+h-15);g.lineTo(x+w,top);g.lineTo(x+w+7,top);g.strokeStyle='#7ca39a';g.lineWidth=3;g.stroke();for(let i=0;i<6;i++)line(g,x+10,top+22+i*(h-35)/6,x+(i%2?21:29),top+22+i*(h-35)/6,'#82a7a0',1.5);
- return {left:x+3,right:x+w-3,top:top+h*(1-level)+5,bottom:top+h-6};
+function grad(g,x,y,a,b,stops){let p=g.createLinearGradient(x,y,a,b);stops.forEach(([n,c])=>p.addColorStop(n,c));return p}
+function radial(g,x,y,r,stops){let p=g.createRadialGradient(x,y,0,x,y,r);stops.forEach(([n,c])=>p.addColorStop(n,c));return p}
+function ellipse(g,x,y,rx,ry,fill,stroke=null,lw=1){g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);if(fill){g.fillStyle=fill;g.fill()}if(stroke){g.lineWidth=lw;g.strokeStyle=stroke;g.stroke()}}
+function glow(g,x,y,r,color){g.fillStyle=radial(g,x,y,r,[[0,color],[1,'#ffffff00']]);g.fillRect(x-r,y-r,r*2,r*2)}
+function steel(g,x,w){return grad(g,x,0,x+w,0,[[0,'#667680'],[.1,'#b7c5cd'],[.24,'#f4f8f9'],[.48,'#a4b2bd'],[.64,'#d7e0e5'],[.86,'#81919c'],[1,'#536773']])}
+function sphere(g,x,y,r,color='#22a496'){ellipse(g,x+r*.16,y+r*.3,r*.98,r*.9,'#32485b18');g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=radial(g,x-r*.32,y-r*.38,r*1.46,[[0,'#fff'],[.15,color],[.64,color],[1,'#1e3d52']]);g.fill();g.lineWidth=.65;g.strokeStyle='#274b5e40';g.stroke();ellipse(g,x-r*.31,y-r*.4,r*.16,r*.10,'#ffffffbc')}
+function screw(g,x,y,r=6){ellipse(g,x,y,r,r,steel(g,x-r,2*r),'#62737e');line(g,x-r*.55,y+r*.3,x+r*.55,y-r*.3,'#677986',1.5)}
+function clear(g,w,h){
+ g.clearRect(0,0,w,h);g.fillStyle=grad(g,0,0,0,h,[[0,'#f9fbfd'],[.72,'#e9eff2'],[1,'#d7e1e6']]);g.fillRect(0,0,w,h);
+ g.fillStyle=radial(g,w*.45,h*.19,w*.74,[[0,'#ffffffda'],[1,'#ffffff00']]);g.fillRect(0,0,w,h);
+ // faint graph-paper calibration against an uncluttered lab bench
+ g.save();g.globalAlpha=.25;for(let x=20;x<w;x+=32)line(g,x,0,x,h,'#c9d8df',.6);for(let y=20;y<h;y+=32)line(g,0,y,w,y,'#c9d8df',.6);g.restore()
 }
+function bench(g,w,y,h){g.fillStyle=grad(g,0,y,0,h,[[0,'#cbd7df'],[.13,'#eef3f6'],[1,'#c8d4db']]);g.fillRect(0,y,w,h-y);line(g,0,y,w,y,'#aabcc8',1);line(g,0,y+3,w,y+3,'#ffffffaa',1)}
+function tag(g,t,x,y,c='#3f7180',size=14){g.font='650 '+size+'px system-ui,sans-serif';const ww=g.measureText(t).width+24;rect(g,x-ww/2,y-15,ww,30,'#ffffffda','#cbd9df',15);txt(g,t,x,y,size,c,'center',true)}
+function callout(g,t,x,y,ax,ay,align='left',c='#42606d'){let ex=align==='left'?x-8:x+8;line(g,ax,ay,ex,ay,'#8099a6',1.2);line(g,ex,ay,ex,y,'#8099a6',1.2);ellipse(g,ax,ay,2.5,2.5,c);txt(g,t,x,y,13,c,align,true)}
+function flow(g,x,y,a,b,c,phase=0){line(g,x,y,a,b,c+'55',2,[5,5]);const dx=a-x,dy=b-y;for(let i=0;i<3;i++){let t=(phase+i/3)%1;let f=Math.min(.97,t+.09);arrow(g,x+dx*t,y+dy*t,x+dx*f,y+dy*f,c,2.6)}}
+// Tall graduated borosilicate beaker, viewed slightly from above.
+function vessel(g,cx,top,w,h,fill,level=.73,capacity=200){
+ const x=cx-w/2,rx=w/2,ry=10,bottom=top+h,surface=top+h*(1-level),inner=x+7;
+ ellipse(g,cx+4,bottom+7,w*.64,17,'#354d6220');ellipse(g,cx+4,bottom+7,w*.47,10,'#354d6219');
+ // translucent back wall and bottom
+ g.beginPath();g.moveTo(x,top);g.lineTo(x+5,bottom-16);g.quadraticCurveTo(cx,bottom+22,x+w-5,bottom-16);g.lineTo(x+w,top);g.closePath();g.fillStyle=grad(g,x,top,x+w,top,[[0,'#b1ced866'],[.17,'#f9ffffa0'],[.52,'#d1e7ed18'],[.86,'#e5f4fa66'],[1,'#8fb4c866']]);g.fill();
+ g.save();g.beginPath();g.moveTo(x+4,surface);g.lineTo(x+9,bottom-16);g.quadraticCurveTo(cx,bottom+12,x+w-9,bottom-16);g.lineTo(x+w-4,surface);g.closePath();g.clip();
+ g.fillStyle=grad(g,x,surface,x+w,bottom,[[0,'#ffffff70'],[.19,fill],[.74,fill],[1,'#ffffff55']]);g.fillRect(x,surface,w,h);
+ g.fillStyle=grad(g,0,surface,0,bottom,[[0,'#ffffff15'],[.67,'#ffffff00'],[1,'#4b859b20']]);g.fillRect(x,surface,w,h);g.restore();
+ ellipse(g,cx,surface,rx-5,ry-1,fill,'#759eae88',1);ellipse(g,cx,surface-1,rx-8,ry-3,'#ffffff22');
+ // outer rim, graduation and front-wall highlights
+ ellipse(g,cx,top,rx+2,ry,'#ffffff45','#6e9aaa',1.7);ellipse(g,cx,top,rx-6,ry-4,null,'#a6c7d4',1.5);
+ g.beginPath();g.moveTo(x-1,top+2);g.lineTo(x+4,bottom-16);g.quadraticCurveTo(cx,bottom+23,x+w-4,bottom-16);g.lineTo(x+w+1,top+2);g.strokeStyle='#7299ab';g.lineWidth=2.1;g.stroke();
+ line(g,x+11,top+15,x+15,bottom-25,'#ffffffbf',3.2);line(g,x+w-13,top+16,x+w-17,bottom-28,'#ffffff95',2);
+ for(let i=1;i<=8;i++){let y=bottom-20-i*(h-40)/9;line(g,inner+5,y,inner+(i%2?18:27),y,'#507a8b99',1.2);if(i%2===0)txt(g,String(i*capacity/8),inner+31,y,9,'#587988','left')}
+ txt(g,'mL',inner+12,top+22,9,'#587988','left');return {left:x+8,right:x+w-8,top:surface+6,bottom:bottom-8,surface};
+}
+function glassFront(g,cx,top,w,h){const x=cx-w/2;g.save();g.globalAlpha=.72;line(g,x+12,top+22,x+16,top+h-30,'#fff',3);line(g,x+w-13,top+25,x+w-17,top+h-27,'#fff',2);g.restore()}
+
 function tableRows(id,arr,fn,n){$(id).innerHTML=arr.length?arr.map((o,i)=>'<tr>'+fn(o,i).map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+n+'" class="muted">还没有记录，完成一组操作后点击记录。</td></tr>'}
 let diffTime=0,diffRunning=false,diffGroups=[];
 function resetDiff(){diffTime=0;diffRunning=false;const seed=Array.from({length:110},()=>({x:(Math.random()-.5)*14,y:(Math.random()-.5)*14}));diffGroups=[seed.map(p=>({...p})),seed.map(p=>({...p}))];$('diffPlay').textContent='开始扩散';$('diffClock').textContent='时间 0.0 s'}
 function diffRadius(j){return Math.sqrt(diffGroups[j].reduce((s,p)=>s+p.x*p.x+p.y*p.y,0)/diffGroups[j].length)}
 function diffFrame(dt){
- let [g,w,h]=ctx('diffCanvas');clear(g,w,h);const temps=[val('coldTemp'),val('hotTemp')],cs=[250,630];const steps=diffGroups[0].map(()=>({dx:(Math.random()-.5)*Math.sqrt(12),dy:(Math.random()-.5)*Math.sqrt(12)}));
- for(let j=0;j<2;j++){const col=j===0?'#4a9dbf':'#d78449';txt(g,j===0?'甲杯 · '+temps[j]+' ℃':'乙杯 · '+temps[j]+' ℃',cs[j],31,22,col,'center',true);rect(g,cs[j]-140,47,280,303,'#eef6efa0','#c9ded3',15);const b=vessel(g,cs[j],79,205,247,'#b6dbdc99',.83);if(diffRunning){for(let i=0;i<diffGroups[j].length;i++){let p=diffGroups[j][i],v=Math.sqrt(dt)*Math.sqrt(temps[j]+15)*1.7;p.x+=steps[i].dx*v;p.y+=steps[i].dy*v;if(Math.abs(p.x)>94)p.x=Math.sign(p.x)*(188-Math.abs(p.x));if(Math.abs(p.y)>92)p.y=Math.sign(p.y)*(184-Math.abs(p.y))}}let rad=diffRadius(j);
- let cy=205;g.save();g.beginPath();g.rect(b.left,b.top,b.right-b.left,b.bottom-b.top);g.clip();for(const p of diffGroups[j])circle(g,cs[j]+p.x,cy+p.y,3.1,'#436acb99');g.restore();if(diffTime<.1){circle(g,cs[j],cy,9,'#274cb9a0')}txt(g,'模型均方根扩散距离：'+Math.round(rad),cs[j],367,16,'#2c6556','center',true)}
+ let [g,w,h]=ctx('diffCanvas');clear(g,w,h);bench(g,w,327,h);const temps=[val('coldTemp'),val('hotTemp')],cs=[246,634];const steps=diffGroups[0].map(()=>({dx:(Math.random()-.5)*Math.sqrt(12),dy:(Math.random()-.5)*Math.sqrt(12)}));
+ for(let j=0;j<2;j++){
+ const c=cs[j],col=j===0?'#267aab':'#c36b32';tag(g,(j===0?'甲杯':'乙杯')+' · '+temps[j]+' ℃',c,30,col,19);
+ const b=vessel(g,c,75,221,248,'#b4dce6aa',.80),cy=(b.top+b.bottom)/2;const bx=100,by=Math.floor((b.bottom-b.top)/2)-6;
+ if(diffRunning){for(let i=0;i<diffGroups[j].length;i++){let p=diffGroups[j][i],v=Math.sqrt(dt)*Math.sqrt(temps[j]+15)*1.7;p.x+=steps[i].dx*v;p.y+=steps[i].dy*v;if(Math.abs(p.x)>bx)p.x=Math.sign(p.x)*(2*bx-Math.abs(p.x));if(Math.abs(p.y)>by)p.y=Math.sign(p.y)*(2*by-Math.abs(p.y))}}
+ const rad=diffRadius(j);g.save();g.beginPath();g.roundRect(b.left,b.top,b.right-b.left,b.bottom-b.top,[3,3,14,14]);g.clip();
+ // Each visible ink speck corresponds to a simulated particle. A soft plume makes dispersion readable.
+ for(const p of diffGroups[j]){let px=c+p.x,py=cy+p.y;g.fillStyle=radial(g,px,py,5.6,[[0,'#214cb555'],[.45,'#3866c638'],[1,'#315dce00']]);g.fillRect(px-6,py-6,12,12)}
+ for(const p of diffGroups[j])ellipse(g,c+p.x,cy+p.y,1.8,1.8,'#224da9b0');
+ if(diffTime<.12)ellipse(g,c,cy,8,6,'#163f9cbd');g.restore();glassFront(g,c,75,221,248);
+ // small scale and temperature cue, no fictitious temperature reading
+ rect(g,c+124,118,8,146,'#e8eff3','#92a7b4',4);const filled=146*(temps[j]-5)/65;rect(g,c+124,264-filled,8,filled||1,col,null,3);ellipse(g,c+128,265,8,8,col,'#fff',1.2);
+ txt(g,'温度',c+128,101,12,'#6a8290');
+ txt(g,'扩散距离（模型单位）',c,350,13,'#5d7583');txt(g,String(Math.round(rad)),c,374,24,col,'center',true);
+ }
  if(diffRunning){diffTime+=dt;if(diffTime>=22){diffTime=22;diffRunning=false;$('diffPlay').textContent='重新开始'}}
  $('diffClock').textContent='时间 '+fmt(diffTime)+' s';$('coldOut').textContent=temps[0]+' ℃';$('hotOut').textContent=temps[1]+' ℃';
 }
+
 function renderDiffRecords(){tableRows('diffRecords',state.diffRecords,(o,i)=>[i+1,o.a+' ℃',o.b+' ℃',fmt(o.t)+' s',o.ra+' / '+o.rb],5)}
 resetDiff();renderDiffRecords();
 $('diffPlay').onclick=()=>{if(diffTime>=22)resetDiff();diffRunning=!diffRunning;$('diffPlay').textContent=diffRunning?'暂停':'继续扩散'};
 $('diffReset').onclick=resetDiff;['coldTemp','hotTemp'].forEach(k=>$(k).oninput=()=>resetDiff());$('diffRecord').onclick=()=>{if(diffTime<=0){$('diffClock').textContent='请先开始扩散';return}state.diffRecords.push({a:val('coldTemp'),b:val('hotTemp'),t:diffTime,ra:Math.round(diffRadius(0)),rb:Math.round(diffRadius(1))});save();renderDiffRecords()};
 let particleState='solid',particles=Array.from({length:48},(_,i)=>({vx:Math.random()-.5,vy:Math.random()-.5,x:Math.random()*440+30,y:Math.random()*220+25,phase:Math.random()*6.28})),stateTime=0;
-function drawStates(dt){let [g,w,h]=ctx('stateCanvas');clear(g,w,h);rect(g,23,20,w-46,h-40,'#f1f7ee','#a8c6b6',12);stateTime+=dt;const n=particleState==='gas'?24:48;
- for(let i=0;i<n;i++){let p=particles[i],x,y;if(particleState==='solid'){x=159+(i%8)*25+Math.sin(stateTime*7+p.phase)*2.6;y=85+Math.floor(i/8)*25+Math.cos(stateTime*8+p.phase)*2.6}else{let speed=particleState==='gas'?75:32;p.x+=p.vx*speed*dt;p.y+=p.vy*speed*dt;const bounds=particleState==='gas'?[36,w-36,33,h-33]:[75,w-75,115,h-34];if(p.x<bounds[0]||p.x>bounds[1]){p.x=clamp(p.x,bounds[0],bounds[1]);p.vx*=-1}if(p.y<bounds[2]||p.y>bounds[3]){p.y=clamp(p.y,bounds[2],bounds[3]);p.vy*=-1}x=p.x;y=p.y}
- let rad=particleState==='gas'?6:9;circle(g,x,y,rad,'#3a9d90');circle(g,x-2,y-3,rad*.25,'#b5e7da');
+function drawStates(dt){let [g,w,h]=ctx('stateCanvas');clear(g,w,h);stateTime+=dt;const n=48,x0=38,x1=w-38,y0=24,y1=h-32;
+ rect(g,x0,y0,x1-x0,y1-y0,grad(g,x0,y0,x1,y1,[[0,'#f5fafd'],[1,'#d9e8ec']]),'#8faebb',11);line(g,x0+8,y0+7,x1-8,y0+7,'#ffffffcc',2);
+ const s=particleState==='solid',l=particleState==='liquid';
+ if(s){rect(g,143,60,214,164,'#bbd7df59','#a2c2ce',6);for(let i=0;i<6;i++)line(g,159,72+i*26,341,72+i*26,'#8aabb951',1);for(let i=0;i<8;i++)line(g,159+i*26,72,159+i*26,202,'#8aabb951',1)}
+ if(l){g.fillStyle=grad(g,0,112,0,y1,[[0,'#c5e8ea66'],[1,'#7dc0cb66']]);g.fillRect(x0+4,112,x1-x0-8,y1-116);line(g,x0+4,112,x1-4,112,'#85b4c2',1.6,[5,4])}
+ for(let i=0;i<n;i++){let p=particles[i],x,y;if(s){x=159+(i%8)*26+Math.sin(stateTime*7+p.phase)*2;y=72+Math.floor(i/8)*26+Math.cos(stateTime*8+p.phase)*2}else{let speed=l?45:110;p.x+=p.vx*speed*dt;p.y+=p.vy*speed*dt;const bounds=l?[x0+13,x1-13,125,y1-13]:[x0+10,x1-10,y0+10,y1-10];if(p.x<bounds[0]||p.x>bounds[1]){p.x=clamp(p.x,bounds[0],bounds[1]);p.vx*=-1}if(p.y<bounds[2]||p.y>bounds[3]){p.y=clamp(p.y,bounds[2],bounds[3]);p.vy*=-1}x=p.x;y=p.y;if(!l&&i%5===0)line(g,x-p.vx*26,y-p.vy*26,x,y,'#438da877',1.5)}
+ sphere(g,x,y,l||s?9:5.5,s?'#45a899':l?'#398dc5':'#708dc2')
  }
- if(particleState==='liquid')line(g,45,104,w-45,104,'#8bc3bd',2,[4,4]);txt(g,({solid:'相对有序 · 位置附近振动',liquid:'间距较近 · 可相对移动',gas:'分子较稀疏 · 自由运动'})[particleState],w/2,h-8,12,'#567a6b');
+ txt(g,({solid:'位置附近振动',liquid:'分子相对移动',gas:'间距较大，无规则运动'})[particleState],w/2,h-12,14,'#395a6b','center',true)
 }
+
 $('states').onclick=e=>{let b=e.target.closest('[data-state]');if(!b)return;particleState=b.dataset.state;$$('[data-state]').forEach(x=>x.classList.toggle('active',x===b));$('stateText').textContent=({solid:'固体：分子彼此靠近，在平衡位置附近振动，通常有固定形状和体积。',liquid:'液体：分子依然较靠近，但可相对移动，通常有固定体积而没有固定形状。',gas:'气体：分子平均间距较大、无规则运动较自由，通常没有固定形状和固定体积。'})[particleState]};
-function drawForce(){let [g,w,h]=ctx('forceCanvas');clear(g,w,h);let d=val('distance')/100,$out=$('distanceOut');$out.textContent=fmt(d,2);const x=250,y=126,sep=100*d;line(g,65,y,435,y,'#aec7b9',1,[5,5]);circle(g,x-sep/2,y,32,'#52ad99','#2a7c69');circle(g,x+sep/2,y,32,'#52ad99','#2a7c69');circle(g,x-sep/2-7,y-9,8,'#c4eadb');circle(g,x+sep/2-7,y-9,8,'#c4eadb');let len=clamp(Math.abs(d-1)*100,8,65);if(d<.99){arrow(g,x-sep/2-38,y,x-sep/2-38-len,y,'#df8454');arrow(g,x+sep/2+38,y,x+sep/2+38+len,y,'#df8454');$('force-result').textContent='距离过小：斥力的作用更明显，合力表现为排斥。'}else if(d>1.01){arrow(g,x-sep/2,y-42,x-sep/2+len,y-42,'#327b75');arrow(g,x+sep/2,y-42,x+sep/2-len,y-42,'#327b75');$('force-result').textContent='距离较大：引力占优势；很远时相互作用会非常弱。'}else{$('force-result').textContent='平衡距离：引力和斥力相互平衡，合力近似为零。'}line(g,x-sep/2,190,x+sep/2,190,'#647c70');line(g,x-sep/2,182,x-sep/2,199,'#647c70');line(g,x+sep/2,182,x+sep/2,199,'#647c70');txt(g,'相对间距 '+fmt(d,2),250,211,15,'#24483d','center',true);txt(g,'两种作用力同时存在，箭头表示合力方向',250,244,13,'#637c70')}
+function drawForce(){let [g,w,h]=ctx('forceCanvas');clear(g,w,h);let d=val('distance')/100;$('distanceOut').textContent=fmt(d,2);const x=250,y=119,sep=115*d,a=x-sep/2,b=x+sep/2;
+ line(g,45,y,455,y,'#9bb0bc',1,[4,5]);sphere(g,a,y,31,'#40a7a4');sphere(g,b,y,31,'#40a7a4');
+ let len=d<.99?clamp((1-d)*150,12,62):clamp(72*(d-1)*Math.exp(-2*(d-1)),9,38);
+ if(d<.99){arrow(g,a-36,y,a-36-len,y,'#ce713b',4);arrow(g,b+36,y,b+36+len,y,'#ce713b',4);tag(g,'合力：斥力',250,36,'#b8683a');$('force-result').textContent='距离过小：斥力的作用更明显，合力表现为排斥。'}
+ else if(d>1.01){arrow(g,a,y-41,a+len,y-41,'#247b99',4);arrow(g,b,y-41,b-len,y-41,'#247b99',4);tag(g,'合力：引力',250,36,'#287d96');$('force-result').textContent='距离较大：引力占优势；很远时相互作用会非常弱。'}
+ else{tag(g,'合力近似为零',250,36,'#3b7d73');$('force-result').textContent='平衡距离：引力和斥力相互平衡，合力近似为零。'}
+ line(g,a,155,a,207,'#7d99a8',1,[3,4]);line(g,b,155,b,207,'#7d99a8',1,[3,4]);line(g,a,198,b,198,'#547989',1.6);line(g,a,191,a,205,'#547989',1.5);line(g,b,191,b,205,'#547989',1.5);txt(g,'相对间距 '+fmt(d,2),250,221,17,'#35566a','center',true);txt(g,'箭头表示合力方向',250,254,13,'#708895')
+}
+
 $('distance').oninput=drawForce;drawForce();
 let scenario=0,scenarioAge=0,scenarioAnimate=false;
 const scenarios=[
@@ -97,11 +162,45 @@ const scenarios=[
  {title:'研究对象：被压缩的空气',way:'work',change:'up',explain:'外界对气体做功；快速压缩时热交换很少，气体内能增加、温度升高。'},
  {title:'研究对象：膨胀气体',way:'work',change:'down',explain:'气体对外做功；快速膨胀时内能减小、温度降低，可使水蒸气液化成白雾。'}
 ];
-function drawScenario(dt){let [g,w,h]=ctx('scenarioCanvas');clear(g,w,h);if(scenarioAnimate){scenarioAge=clamp(scenarioAge+dt/1.3,0,1);if(scenarioAge>=1)scenarioAnimate=false}const a=scenarioAge;txt(g,scenarios[scenario].title,w/2,29,19,'#285e50','center',true);
- if(scenario===0){rect(g,160,80,190,195,'#ce6658','#9c4b3d',40);rect(g,220,53,70,41,'#a84339',null,7);for(let i=0;i<5;i++){line(g,184,100+i*28,329,100+i*28,'#d88b7d',3)}rect(g,480,134,120,95,'#eab28f','#bd9171',25);for(let i=0;i<4;i++)rect(g,462+i*30,89,25,83,'#efbfa0','#bd9171',12);for(let i=0;i<3;i++)arrow(g,360,128+i*35,470,128+i*35,'#df8742',3);txt(g,'热水袋',254,298,15);txt(g,'手',541,298,15)}
- else if(scenario===1){let shift=Math.sin(a*25)*21;rect(g,190+shift,116,190,65,'#eebd9a','#c5997a',33);rect(g,377-shift,176,190,65,'#efc2a5','#c5997a',33);arrow(g,210,93,340,93,'#4f9386');arrow(g,540,265,410,265,'#4f9386');circle(g,380,177,25,'#f7b35e88');txt(g,'摩擦做功',380,307,17,'#9c652f','center',true)}
- else {let top=63,base=265,px=380,cy=scenario===2?lerp(100,183,a):lerp(190,88,a);const left=275,wide=210;rect(g,left,top,wide,base-top,'#d8edf2','#7da3a8',8);rect(g,left+9,cy+18,wide-18,base-cy-25,scenario===2?'#eec5939c':'#b7dacfaa',null,4);for(let i=0;i<40;i++){let xx=293+(i*57)%174,yy=cy+25+(i*33)%Math.max(12,base-cy-30);circle(g,xx,yy,3,scenario===2?'#ce7949':'#529ea1')}rect(g,left+3,cy,wide-6,17,'#788d91','#496a6b',5);line(g,px,cy,px,cy-45,'#657b86',12);rect(g,px-55,cy-52,110,13,'#8c9da2',null,4);if(scenario===2)arrow(g,540,85,540,180,'#d9884a',5);else{arrow(g,540,205,540,90,'#4d9b92',5);if(a>.7){for(let i=0;i<14;i++)circle(g,300+(i*39)%155,cy+35+(i*27)%99,11,'#ffffffa0')}}txt(g,scenario===2?'压缩：外界对气体做功':'膨胀：气体对外做功',380,299,16,'#365f55','center',true);}
+function hand(g,x,y,angle=0,scale=1,flip=false,warm=0){
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(flip?-scale:scale,scale);const skin=grad(g,-45,-50,60,80,[[0,'#fff0d4'],[.3,'#f0c49e'],[.72,'#dca47d'],[1,'#b78062']]);
+ // wrist, palm and four fingers in one continuous outline
+ g.beginPath();g.moveTo(-29,89);g.lineTo(-31,43);g.bezierCurveTo(-59,31,-72,1,-55,-8);g.bezierCurveTo(-46,-12,-36,2,-28,9);
+ g.lineTo(-31,-54);g.quadraticCurveTo(-31,-72,-21,-73);g.quadraticCurveTo(-10,-72,-10,-56);g.lineTo(-8,-15);
+ g.lineTo(-5,-75);g.quadraticCurveTo(-3,-89,7,-88);g.quadraticCurveTo(17,-87,17,-74);g.lineTo(15,-13);
+ g.lineTo(22,-67);g.quadraticCurveTo(24,-82,34,-79);g.quadraticCurveTo(44,-77,42,-64);g.lineTo(36,-10);
+ g.lineTo(45,-44);g.quadraticCurveTo(48,-57,57,-53);g.quadraticCurveTo(66,-49,61,-37);g.lineTo(51,32);g.quadraticCurveTo(48,55,30,65);g.lineTo(29,89);g.closePath();g.fillStyle=skin;g.fill();g.strokeStyle='#af8169';g.lineWidth=1.7;g.stroke();
+ g.beginPath();g.moveTo(-19,25);g.quadraticCurveTo(5,5,29,17);g.moveTo(-4,54);g.quadraticCurveTo(12,31,33,36);g.strokeStyle='#b57f6560';g.lineWidth=1.5;g.stroke();
+ if(warm>0)glow(g,5,15,44,'#ed8d42'+Math.round(warm*72).toString(16).padStart(2,'0'));
+ rect(g,-30,74,61,34,grad(g,-30,0,31,0,[[0,'#657d92'],[.5,'#b3c6d6'],[1,'#61778c']]),'#788c9b',3);g.restore()
 }
+function drawScenario(dt){
+ let [g,w,h]=ctx('scenarioCanvas');clear(g,w,h);bench(g,w,286,h);if(scenarioAnimate){scenarioAge=clamp(scenarioAge+dt/1.3,0,1);if(scenarioAge>=1)scenarioAnimate=false}
+ const a=scenarioAge;tag(g,scenarios[scenario].title,w/2,26,'#426b7c',16);
+ if(scenario===0){
+ ellipse(g,237,278,108,13,'#50647726');
+ // Ribbed rubber hot-water bottle, stopper and moulded edge
+ g.beginPath();g.moveTo(191,72);g.quadraticCurveTo(172,77,154,92);g.quadraticCurveTo(141,103,141,133);g.lineTo(141,242);g.quadraticCurveTo(141,273,174,274);g.lineTo(303,274);g.quadraticCurveTo(335,274,335,241);g.lineTo(335,126);g.quadraticCurveTo(335,104,315,91);g.lineTo(276,72);g.closePath();g.fillStyle=grad(g,141,72,335,274,[[0,'#f29b7b'],[.25,'#c95844'],[.58,'#ad4539'],[1,'#78372f']]);g.fill();g.strokeStyle='#90443b';g.lineWidth=2.5;g.stroke();
+ rect(g,210,56,55,32,grad(g,210,0,265,0,[[0,'#7b4840'],[.4,'#e2a692'],[1,'#8f4a3f']]),'#834940',5);for(let i=0;i<5;i++)line(g,213,61+i*4,262,61+i*4,'#a35b4b',1.3);
+ for(let i=0;i<9;i++){let x=164+i*19;line(g,x,122,x,247,'#7e363866',2);line(g,x+3,124,x+3,245,'#f9a48a8c',1)}
+ hand(g,532,187,-Math.PI*.48,.96,true,a);
+ if(a>0){for(let k=0;k<3;k++)flow(g,350,129+k*38,452,129+k*38,'#d77b42',(a*2+k*.2)%1)}else{for(let k=0;k<3;k++)arrow(g,353,129+k*38,447,129+k*38,'#d1a27b',2)}
+ txt(g,'高温热水袋',238,307,16,'#9a5241','center',true);txt(g,'温度较低的手',540,307,16,'#5a7484','center',true);
+ }else if(scenario===1){
+ let shift=Math.sin(a*23)*24;ellipse(g,380,280,201,14,'#475c6a23');hand(g,314+shift,159,Math.PI*.52,1.04,false,a);hand(g,446-shift,198,-Math.PI*.5,1.04,true,a);if(a>0)glow(g,380,174,75,'#f3a25655');arrow(g,238,75,390,75,'#398a9c',3);arrow(g,534,265,382,265,'#398a9c',3);txt(g,'双手相互摩擦',380,307,16,'#6c6250','center',true)
+ }else{
+ const top=66,base=271,left=264,right=496,px=380,cy=scenario===2?lerp(114,189,a):lerp(189,114,a);
+ ellipse(g,px,278,142,12,'#4c637328');rect(g,left-12,top,right-left+24,base-top,grad(g,left,top,right,base,[[0,'#b4ced966'],[.18,'#fff9'],[.57,'#d5eaf159'],[1,'#8eacbd88']]),'#7899aa',12);
+ rect(g,left+5,cy+20,right-left-10,base-cy-24,grad(g,0,cy,0,base,[[0,scenario===2?'#edb27a8c':'#9fd1de9c'],[1,scenario===2?'#f5dfb47d':'#cfeaf0a0']]),null,6);
+ for(let i=0;i<42;i++){let x=left+18+(i*47)%199,y=cy+27+(i*31)%Math.max(11,base-cy-33);sphere(g,x,y,3.3,scenario===2?'#c97b48':'#4d98b7')}
+ rect(g,left+3,cy,right-left-6,18,steel(g,left+3,right-left-6),'#5a7787',4);line(g,px,cy,px,cy-56,'#425f70',15);line(g,px-3,cy,px-3,cy-56,'#c4d6e0',4);rect(g,px-63,cy-61,126,14,steel(g,px-63,126),'#6f8998',5);
+ line(g,left+4,top+7,left+4,base-9,'#fff9',3);for(let i=0;i<8;i++)line(g,right-14,top+15+i*23,right-5,top+15+i*23,'#7799ac',1.2);
+ if(scenario===2){arrow(g,557,89,557,177,'#d18445',5);txt(g,'外力压缩',572,195,15,'#b56b38','left',true)}
+ else{arrow(g,557,205,557,117,'#358ba5',5);txt(g,'气体推动',570,103,15,'#39869a','left',true);if(a>.6)for(let i=0;i<20;i++){let xx=left+26+(i*67)%184,yy=cy+34+(i*37)%Math.max(18,base-cy-43);glow(g,xx,yy,17,'#ffffff8c')}}
+ txt(g,scenario===2?'压缩空气':'气体膨胀、体积增大',380,306,16,'#456a7d','center',true)
+ }
+}
+
 function selectScenario(n){scenario=n;scenarioAge=0;scenarioAnimate=false;$$('[data-scenario]').forEach(b=>b.classList.toggle('active',+b.dataset.scenario===n));$('scenarioWay').value='';$('scenarioChange').value='';$('scenario-result').className='hintbox';$('scenario-result').textContent='先明确研究的是哪个物体，再判断能量的流向。';drawScenario(0)}
 $('scenarioNav').onclick=e=>{let b=e.target.closest('[data-scenario]');if(b)selectScenario(+b.dataset.scenario)}
 $('scenarioDemo').onclick=()=>{scenarioAge=0;scenarioAnimate=true}
@@ -110,9 +209,36 @@ const liquids={water:{name:'水',c:4200,color:'#75bfd7'},oil:{name:'食用油',c
 let heatRunning=false,heatElapsed=0;
 function heatModel(t=heatElapsed){const a=liquids[$('liquidA').value],b=liquids[$('liquidB').value],m=val('heatMass')/1000,p=val('heatPower'),init=val('heatInitial'),q=p*t;return {a,b,m,p,init,q,t,A:init+q/(a.c*m),B:init+q/(b.c*m)}}
 function updateHeatButton(){$('heatPlay').textContent=heatRunning?'暂停加热':heatElapsed>=120?'重新开始':heatElapsed>0?'继续加热':'开始加热'}
-function thermometer(g,x,y,T,h=190){const left=x-9,top=y;rect(g,left,top,18,h,'#fcfff9','#6c9187',8);const start=y+h-18,end=y+10;let scale=v=>start-(v/100)*(start-end);line(g,x,scale(0),x,scale(T),'#c85c4a',5);circle(g,x,y+h-9,10,'#bf5b4c','#96a49b');for(let i=0;i<=100;i+=10){let yy=scale(i);line(g,x+8,yy,x+14,yy,'#537869',1);if(i%20===0)txt(g,i,x+25,yy,10,'#477567')}txt(g,'℃',x+28,y-4,12)}
-function renderHeatStage(){let [g,w,h]=ctx('heatCanvas'),o=heatModel();clear(g,w,h);[o.a,o.b].forEach((l,j)=>{const cx=j?620:220,T=j?o.B:o.A;txt(g,(j?'乙 · ':'甲 · ')+l.name,cx,23,22,j?'#9b752e':'#367e8b','center',true);vessel(g,cx,60,190,230,l.color+'b3',.72);rect(g,cx-69,104,14,159,'#566e70','#2f5156',5);for(let i=0;i<6;i++)circle(g,cx-62,167+i*16,3,heatRunning?'#ffd49a':'#a3b0a7');rect(g,cx-87,291,173,17,'#6e8980',null,4);let grad=g.createLinearGradient(cx-62,0,cx+57,0);grad.addColorStop(0,'#bfd3c6');grad.addColorStop(.5,'#f3f6eb');grad.addColorStop(1,'#739287');rect(g,cx-70,309,140,22,grad,'#67887d',7);thermometer(g,cx+52,43,T,218);if(heatRunning){for(let i=0;i<3;i++)arrow(g,cx-52+i*17,251,cx-52+i*17,217,'#dd934d',2)}txt(g,fmt(T)+' ℃',cx,350,23,j?'#9b752e':'#367e8b','center',true);txt(g,Math.round(o.m*1000)+' g · '+o.p+' W',cx,369,11,'#59786b')});}
-function heatGraph(){let [g,w,h]=ctx('heatGraph'),o=heatModel();clear(g,w,h);const x0=62,y0=h-45,x1=w-28,y1=37,tmax=120,end=Math.max(5,Math.ceil((Math.max(heatModel(120).A,heatModel(120).B)-o.init)/10)*10),top=o.init+end;const X=t=>x0+t/tmax*(x1-x0),Y=T=>y0-(T-o.init)/end*(y0-y1);for(let i=0;i<=4;i++){let v=o.init+end*i/4;line(g,x0,Y(v),x1,Y(v),'#d4e4d8',1);txt(g,fmt(v,0),x0-12,Y(v),12,'#45695e','right')}for(let t=0;t<=120;t+=20){line(g,X(t),y0,X(t),y1,'#dbe8dc',1);txt(g,t,X(t),y0+15,12)}line(g,x0,y0,x1,y0,'#53766c',2);line(g,x0,y0,x0,y1,'#53766c',2);txt(g,'温度 / ℃',x0,y1-13,12,'#24483d','left',true);txt(g,'加热时间 / s',x1,y0+27,12,'#24483d','right');const t=heatElapsed;line(g,X(0),Y(o.init),X(t),Y(o.A),'#358ca5',4);line(g,X(0),Y(o.init),X(t),Y(o.B),'#c8923a',4);circle(g,X(t),Y(o.A),4,'#358ca5');circle(g,X(t),Y(o.B),4,'#c8923a');txt(g,'甲 '+o.a.name,190,17,13,'#358ca5','left',true);txt(g,'乙 '+o.b.name,306,17,13,'#c8923a','left',true)}
+function thermometer(g,x,y,T,h=209){
+ const bulbY=y+h-8,high=y+12,low=bulbY-17,scale=v=>low-clamp(v,0,100)/100*(low-high);
+ rect(g,x-8,y,16,h-8,grad(g,x-8,0,x+8,0,[[0,'#afc5ce'],[.3,'#fff'],[.65,'#f9fcfd'],[1,'#a8c0cd']]),'#758f9d',7);
+ ellipse(g,x,bulbY,8.7,10.4,'#f9feff','#7895a4',1.3);line(g,x,low,x,scale(T),'#b73e38',4);line(g,x,low,x,bulbY,'#b73e38',4);ellipse(g,x,bulbY,5.7,7.7,'#d34c40');
+ for(let i=0;i<=100;i+=5){let yy=scale(i);line(g,x+7,yy,x+(i%20===0?19:12),yy,'#466a7c',1);if(i%20===0)txt(g,i,x+23,yy,10,'#466a7c','left')}
+ txt(g,'℃',x+24,y-1,11,'#506e7b','left');line(g,x-4,y+9,x-4,bulbY-14,'#ffffffb0',1.5);
+}
+function renderHeatStage(){let [g,w,h]=ctx('heatCanvas'),o=heatModel();clear(g,w,h);bench(g,w,309,h);
+ [o.a,o.b].forEach((l,j)=>{
+ const cx=j?618:222,T=j?o.B:o.A,color=j?'#a97327':'#287da0';tag(g,(j?'乙杯 · ':'甲杯 · ')+l.name,cx,24,color,18);
+ ellipse(g,cx,315,137,13,'#26485e22');rect(g,cx-117,284,234,26,steel(g,cx-117,234),'#718b9a',7);rect(g,cx-101,290,202,8,'#eaf0f3',null,3);
+ const density=l.name==='水'?1:l.name==='食用油'?.91:.8;const capacity=o.m<=.25?400:800;const volume=o.m*1000/density;vessel(g,cx,72,209,212,l.color+'a0',clamp((volume/capacity)*.91+.06,.14,.88),capacity);
+ // identical submersible electrical heaters, connected to low voltage model supplies
+ const hx=cx-53,ht=62,hy=262;
+ g.beginPath();g.moveTo(hx-8,ht);g.bezierCurveTo(hx-9,40,hx-117,37,hx-130,85);g.lineTo(hx-130,320);g.quadraticCurveTo(hx-130,336,cx-92,336);g.strokeStyle='#405863';g.lineWidth=3.5;g.stroke();
+ rect(g,hx-14,ht,28,37,'#344b59','#243b48',5);line(g,hx-6,ht+5,hx-6,ht+31,'#7e919c',2);
+ rect(g,hx-9,95,18,hy-95,steel(g,hx-9,18),'#728c98',6);
+ const hot=heatRunning||heatElapsed>0;
+ for(let i=0;i<6;i++){let yy=231+i*5;ellipse(g,hx,yy,9,2.4,hot&&heatRunning?'#e38e47':'#82959e','#5b6e78',1)}
+ if(heatRunning){glow(g,hx,235,44,'#ffbe6844');for(let i=0;i<3;i++){let x=hx+23+i*13;g.beginPath();g.moveTo(x,252);g.bezierCurveTo(x+10,238,x-8,220,x+3,206);g.strokeStyle='#d98742ad';g.lineWidth=1.9;g.stroke();arrow(g,x+3,215,x+3,205,'#d98742',1.5)}}
+ thermometer(g,cx+44,46,T,226);glassFront(g,cx,72,209,212);
+ rect(g,cx-92,318,184,37,'#263f4d','#19313f',8);rect(g,cx-99,330,11,12,'#405863','#243b48',3);ellipse(g,cx-72,336,4,4,heatRunning?'#77dfaa':'#8196a2');txt(g,fmt(T)+' ℃',cx,337,24,'#dffafa','center',true);txt(g,o.p+' W  ·  '+Math.round(o.m*1000)+' g',cx,365,12,color,'center',true);
+ });
+}
+function heatGraph(){let [g,w,h]=ctx('heatGraph'),o=heatModel();clear(g,w,h);const x0=65,y0=h-46,x1=w-31,y1=52,tmax=120,end=Math.max(5,Math.ceil((Math.max(heatModel(120).A,heatModel(120).B)-o.init)/10)*10);const X=t=>x0+t/tmax*(x1-x0),Y=T=>y0-(T-o.init)/end*(y0-y1);rect(g,x0,y1,x1-x0,y0-y1,'#ffffffd7','#d2dfe6',5);
+ for(let i=0;i<=4;i++){let v=o.init+end*i/4;line(g,x0,Y(v),x1,Y(v),'#d9e4ea',1);txt(g,fmt(v,Number.isInteger(v)?0:1),x0-10,Y(v),12,'#547180','right')}for(let t=0;t<=120;t+=20){line(g,X(t),y0,X(t),y1,'#e1eaf0',1);txt(g,t,X(t),y0+15,12,'#547180')}line(g,x0,y0,x1,y0,'#7793a3',1.7);line(g,x0,y0,x0,y1,'#7793a3',1.7);txt(g,'温度 / ℃',x0,y1-13,12,'#365568','left',true);txt(g,'加热时间 / s',x1,y0+32,12,'#365568','right');
+ const t=heatElapsed,ca='#267fae',cb='#bc812e';line(g,X(t),y0,X(t),y1,'#688d9c',1,[4,4]);line(g,X(0),Y(o.init),X(t),Y(o.A),ca,3.5);line(g,X(0),Y(o.init),X(t),Y(o.B),cb,3.5);ellipse(g,X(t),Y(o.A),5,5,ca,'#fff',1.5);ellipse(g,X(t),Y(o.B),5,5,cb,'#fff',1.5);
+ line(g,225,24,249,24,ca,4);txt(g,'甲 '+o.a.name,258,24,13,ca,'left',true);line(g,382,24,406,24,cb,4);txt(g,'乙 '+o.b.name,415,24,13,cb,'left',true);txt(g,Math.round(t)+' s',x1,24,13,'#53707f','right',true)
+}
+
 function updateHeat(){let o=heatModel();$('massOut').textContent=Math.round(o.m*1000)+' g';$('powerOut').textContent=o.p+' W';$('initialOut').textContent=o.init+' ℃';$('timeOut').textContent=Math.round(heatElapsed)+' s';$('heatTime').value=Math.round(heatElapsed);$('tempA').textContent=fmt(o.A)+' ℃';$('tempB').textContent=fmt(o.B)+' ℃';$('heatQ').textContent=Math.round(o.q).toLocaleString()+' J';renderHeatStage();heatGraph();updateHeatButton()}
 function renderHeatRecords(){tableRows('heatRecords',state.heatRecords,(o,i)=>[i+1,o.a+' / '+o.b,o.m+' g',o.p+' W',o.t+' s',fmt(o.da)+' / '+fmt(o.db)+' ℃',Math.round(o.q)+' J'],7)}
 $('heatPlay').onclick=()=>{if(heatElapsed>=120)heatElapsed=0;heatRunning=!heatRunning;updateHeat()};
@@ -137,27 +263,92 @@ function renderMatch(){const o=matches[matchI];$('matchPrompt').textContent=o[0]
 $('matchCheck').onclick=()=>{const o=matches[matchI];let a=$('energyFrom').value,b=$('energyTo').value;if(!a||!b){$('match-result').textContent='请先选择两种能量。';return}const ok=a===o[1]&&b===o[2];$('match-result').className=ok?'goodbox':'hintbox';$('match-result').textContent=(ok?'正确！':'正确关系是：')+o[1]+' → '+o[2]+'。'+o[3]};
 $('matchNext').onclick=()=>{matchI=(matchI+1)%matches.length;renderMatch()};renderMatch();
 let ballEnergy=100,ballAge=1,ballOld=100,bouncing=false;
-function drawBall(dt){let [g,w,h]=ctx('ballCanvas');clear(g,w,h);const floor=h-38,top=50,gx=w/2;line(g,47,floor,w-47,floor,'#6d8b7b',4);for(let i=0;i<11;i++)line(g,60+i*57,floor+2,70+i*57,floor+18,'#a4b6a5',2);let e=ballEnergy/100,hg=215*e,y=floor-22-hg;
- if(bouncing){ballAge+=dt/1.4;if(ballAge>=1){ballAge=1;bouncing=false}if(ballAge<.5){let p=ballAge*2;y=floor-22-(215*ballOld/100)*(1-p*p)}else{let p=(ballAge-.5)*2;y=floor-22-hg*(2*p-p*p)}}
- for(let n=0;n<=4;n++){const eg=Math.pow(.68,n);line(g,92,floor-22-215*eg,260,floor-22-215*eg,'#97b0a1',1,[4,5]);txt(g,'第'+n+'次顶点',91,floor-22-215*eg,12,'#647e6d','right')}
- circle(g,gx,y,22,'#dd995d','#b36f3d');circle(g,gx-7,y-7,6,'#f5d6a7');txt(g,'动能＋重力势能',w/2,22,15,'#426b57','center',true);txt(g,'当前机械能 '+Math.round(ballEnergy),w-140,90,16,'#265a4d','center',true);
+function drawBall(dt){let [g,w,h]=ctx('ballCanvas');clear(g,w,h);const floor=h-38,gx=w/2;bench(g,w,floor,h);
+ let e=ballEnergy/100,hg=215*e,y=floor-22-hg;
+ if(bouncing){const oldAge=ballAge;ballAge=Math.min(1,ballAge+dt/1.4);if(oldAge<.5&&ballAge>=.5){ballEnergy=ballOld*.68;updateBall();hg=215*ballEnergy/100}if(ballAge>=1){bouncing=false}if(ballAge<.5){let p=ballAge*2;y=floor-22-(215*ballOld/100)*(1-p*p)}else{let p=(ballAge-.5)*2;y=floor-22-hg*(2*p-p*p)}}
+ // measuring ruler and successive predicted maximum heights
+ for(let i=0;i<=10;i++){let yy=floor-i*21.5;line(g,44,yy,62+(i%2===0?8:0),yy,'#6d899b',1.2);if(i%2===0)txt(g,(i*10)+'%',39,yy,10,'#6b8697','right')}line(g,45,floor,45,floor-215,'#6d899b',1.5);
+ for(let n=0;n<=4;n++){let eg=Math.pow(.68,n),yy=floor-22-215*eg;line(g,95,yy,gx-35,yy,'#92a9b7',1,[5,5]);txt(g,'第'+n+'次顶点',89,yy,12,'#637e90','right')}
+ const yy=floor-22-hg;line(g,gx+31,yy,gx+139,yy,'#bb824a',1.4,[4,4]);txt(g,'回弹高度',gx+149,yy,13,'#b27b40','left',true);
+ const shadowRadius=15+18*(1-(floor-22-y)/215);ellipse(g,gx,floor+4,shadowRadius,5,'#4b637438');sphere(g,gx,y,22,'#db9a51');
+ if(bouncing&&Math.abs(y-(floor-22))<13){glow(g,gx,floor,50,'#f4b35a55');for(let k=0;k<5;k++)line(g,gx-29+k*14,floor,gx-45+k*22,floor-10,'#df9b4e',2)}
+ tag(g,'机械能 '+Math.round(ballEnergy)+' / 100',w-131,30,'#3a7487',15);tag(g,'内能 '+Math.round(100-ballEnergy)+' / 100',w-131,67,'#b17535',15)
 }
+
 function updateBall(){let a=Math.round(ballEnergy),b=100-a;$('mechVal').textContent=a;$('thermalVal').textContent=b;$('mechBar').style.width=a+'%';$('thermalBar').style.width=b+'%'}
-$('bounce').onclick=()=>{if(bouncing)return;ballOld=ballEnergy;ballEnergy*=.68;ballAge=0;bouncing=true;updateBall()};$('ballReset').onclick=()=>{ballEnergy=100;ballAge=1;bouncing=false;updateBall();drawBall(0)};updateBall();
+$('bounce').onclick=()=>{if(bouncing)return;ballOld=ballEnergy;ballAge=0;bouncing=true;updateBall()};$('ballReset').onclick=()=>{ballEnergy=100;ballAge=1;bouncing=false;updateBall();drawBall(0)};updateBall();
 let engine='petrol',stroke=0,strokeCompleted=0,enginePowerCompleted=0,enginePhase=0,engineRunning=false;
 const strokeTitles=['吸气','压缩','做功','排气'];
 function updateEngineButton(){$('enginePlay').textContent=engineRunning?'暂停运行':'连续运行'}
 function engineInfo(){let isD=engine==='diesel',descs=[isD?'进气门开启，活塞下行，只吸入空气。':'进气门开启，活塞下行，吸入汽油与空气的混合气。','两气门关闭，活塞上行。外界对气体做功：机械能→内能。',isD?'压缩结束时喷油并压燃，高温气体膨胀，推动活塞向下做功。':'压缩结束时火花塞点火，高温气体膨胀，推动活塞向下做功。','排气门开启，活塞上行，将废气排出。'];$('strokeName').textContent=strokeTitles[stroke];$('strokeCount').textContent=strokeCompleted;$('turnCount').textContent=fmt(strokeCompleted/2)+' 圈';$('powerCount').textContent=enginePowerCompleted;$('engineExplain').textContent=descs[stroke];$('engineSpeedOut').textContent=fmt(val('engineSpeed')/100)+'×';$$('[data-stroke]').forEach(b=>b.classList.toggle('active',+b.dataset.stroke===stroke));updateEngineButton();let r=val('rpm');$('rpmResult').textContent=Number.isFinite(r)&&r>=0?'单缸四冲程发动机：曲轴每分钟 '+r+' 圈，做功 '+fmt(r/2,r%2?1:0)+' 次。每2圈完成一个做功冲程。':'请输入非负转速。'}
 function nextStroke(){strokeCompleted++;if(stroke===2)enginePowerCompleted++;stroke=(stroke+1)%4;enginePhase=0;engineInfo()}
-function renderEngine(dt){if(engineRunning){enginePhase+=dt*(val('engineSpeed')/100)/1.55;if(enginePhase>=1)nextStroke()}let [g,w,h]=ctx('engineCanvas');clear(g,w,h);const cx=420,top=74,cylW=211,bottom=351;let piston=(stroke===0||stroke===2)?lerp(140,254,enginePhase):lerp(254,140,enginePhase);let col=['#78c7d0','#dcca91','#f4b56b','#c4c6bd'][stroke];let left=cx-cylW/2;
- const grad=g.createLinearGradient(left,0,left+cylW,0);grad.addColorStop(0,'#90a5a6');grad.addColorStop(.19,'#d4e0db');grad.addColorStop(.5,'#f8fbf5');grad.addColorStop(.86,'#9ab0aa');grad.addColorStop(1,'#6e8c86');rect(g,left-13,top-10,cylW+26,bottom-top+10,grad,'#66887d',19);rect(g,left+10,top+15,cylW-20,bottom-top-25,'#e8f0e7','#597c73',5);g.save();g.beginPath();g.rect(left+11,top+16,cylW-22,piston-top-16);g.clip();g.fillStyle=col;g.fillRect(left+10,top+15,cylW-20,piston-top-13);for(let i=0;i<40;i++){let xx=left+20+(i*41)%172,yy=top+21+(i*29)%(Math.max(10,piston-top-26));circle(g,xx,yy,3,stroke===2?'#ed7e39':stroke===3?'#899692':'#509298')}g.restore();
- rect(g,left+13,piston,cylW-26,31,'#8da4a3','#4a6d6b',5);line(g,left+16,piston+8,left+cylW-16,piston+8,'#d9e3dc',3);line(g,left+16,piston+22,left+cylW-16,piston+22,'#5f7f79',2);let crankY=391,angle=((stroke+enginePhase)*Math.PI),crankX=cx+Math.sin(angle)*30,crankEndY=crankY-Math.cos(angle)*30;line(g,cx,piston+31,crankX,crankEndY,'#587a73',12);circle(g,cx,crankY,47,'#a8bbb2','#42665c');circle(g,cx,crankY,32,'#d5e0d6','#7b9587');line(g,cx,crankY,crankX,crankEndY,'#416b61',9);circle(g,crankX,crankEndY,7,'#2d5b50');circle(g,cx,crankY,8,'#45695d');txt(g,'曲轴',cx,457,13,'#416b61');
- line(g,left+45,top-38,left+45,top+13,'#6e8d83',10);line(g,left+cylW-45,top-38,left+cylW-45,top+13,'#6e8d83',10);let openIn=stroke===0,openOut=stroke===3;rect(g,left+25,top+10+(openIn?11:0),40,8,openIn?'#45a47b':'#7b8b83',null,4);rect(g,left+cylW-65,top+10+(openOut?11:0),40,8,openOut?'#45a47b':'#7b8b83',null,4);
- line(g,left-70,top-9,left+35,top-9,'#8da6a1',15);line(g,left+cylW-35,top-9,left+cylW+70,top-9,'#8da6a1',15);if(openIn)arrow(g,left-61,top-9,left+18,top-9,'#2f9d90',4);if(openOut)arrow(g,left+cylW-18,top-9,left+cylW+61,top-9,'#88918d',4);
- rect(g,cx-15,top-40,30,43,engine==='diesel'?'#9d8462':'#c1d1c5','#5b7d70',5);line(g,cx,top+4,cx,top+19,'#728778',5);if(stroke===2){if(engine==='petrol'){g.beginPath();g.moveTo(cx,top+23);g.lineTo(cx-13,top+46);g.lineTo(cx+4,top+42);g.lineTo(cx-4,top+62);g.lineTo(cx+21,top+34);g.lineTo(cx+3,top+38);g.closePath();g.fillStyle='#ffe698';g.fill()}else{for(let i=0;i<7;i++)line(g,cx,top+20,cx-42+i*14,top+55,'#b78c36',2)}}
- txt(g,engine==='diesel'?'喷油嘴':'火花塞',cx,17,14,'#315b50','center',true);txt(g,'进气门 '+(openIn?'开':'关'),122,top+20,16,'#406e60','left',true);line(g,220,top+20,left+22,top+20,'#83aa99',1.5);txt(g,'排气门 '+(openOut?'开':'关'),630,top+20,16,'#406e60','left',true);line(g,left+cylW-20,top+20,622,top+20,'#83aa99',1.5);
- const down=stroke===0||stroke===2;arrow(g,668,down?150:250,668,down?250:150,stroke===2?'#d9863f':'#328878',5);txt(g,down?'活塞下行':'活塞上行',680,286,15,'#315d53','center',true);txt(g,stroke===2?'内能→机械能':stroke===1?'机械能→内能':stroke===0?'气体进入气缸':'废气排出',145,270,16,'#5e796b','center',true);
+function renderEngine(dt){
+ if(engineRunning){enginePhase+=dt*(val('engineSpeed')/100)/1.55;if(enginePhase>=1)nextStroke()}
+ let [g,w,h]=ctx('engineCanvas');clear(g,w,h);bench(g,w,447,h);
+ const cx=420,headY=78,top=111,left=321,right=519,crankY=387,R=57,L=157,angle=(stroke+enginePhase)*Math.PI;
+ // Mechanical geometry: crank angle -> wrist pin location via fixed-length connecting rod.
+ let crankX=cx+Math.sin(angle)*R,crankEndY=crankY-Math.cos(angle)*R,wristY=crankEndY-Math.sqrt(L*L-(crankX-cx)**2),piston=wristY-17;
+ const inOpen=stroke===0,outOpen=stroke===3,isDiesel=engine==='diesel',down=stroke===0||stroke===2;
+ const color=['#73b7d1','#dbba79','#e9914e','#9aa6af'][stroke],dark=['#2f85af','#b68b38','#c3572d','#778894'][stroke];
+ // Cast aluminium block and open crankcase, with a cutaway chamber.
+ ellipse(g,cx,450,158,14,'#314c6030');
+ rect(g,292,100,256,335,steel(g,292,256),'#5d7584',17);
+ for(let i=0;i<8;i++){let y=119+i*22;rect(g,278,y,13,10,'#9daeb8','#748b98',3);rect(g,549,y,13,10,'#9daeb8','#748b98',3)}
+ rect(g,309,305,222,122,grad(g,309,305,531,427,[[0,'#d1dce2'],[.42,'#8196a3'],[1,'#546b7a']]),'#5b7382',15);
+ rect(g,left,top,right-left,231,grad(g,left,0,right,0,[[0,'#647e8e'],[.06,'#c8d4dc'],[.16,'#e7eef2'],[.85,'#dce8ed'],[.96,'#a3b6c1'],[1,'#5b7686']]),'#577687',5);
+ g.save();g.beginPath();g.rect(left+7,top+1,right-left-14,Math.max(3,piston-top-1));g.clip();
+ g.fillStyle=grad(g,0,top,0,piston,[[0,color+'c2'],[1,color+'48']]);g.fillRect(left,top,right-left,piston-top);
+ if(stroke===2){const pulse=1-enginePhase;glow(g,cx,top+19,120,'#ff9c4290');glow(g,cx,top+13,62,'#fff0a6b0');if(enginePhase<.37){let r=18+enginePhase*90;for(let k=0;k<12;k++){let a=k*Math.PI/6,t=top+17;line(g,cx+Math.cos(a)*r*.25,t+Math.sin(a)*r*.2,cx+Math.cos(a)*r,t+Math.sin(a)*r*.7,'#ffe6a2',2)}}}
+ const H=Math.max(8,piston-top-12);
+ for(let i=0;i<55;i++){let xx=left+14+((i*47+enginePhase*(stroke===0?23:7))%170),yy=top+8+((i*31+enginePhase*(stroke===3?-36:23)+500)%H);let rr=stroke===2?2.7:2.1;ellipse(g,xx,yy,rr,rr,i%4===0&&stroke===0&&!isDiesel?'#c39344':dark+'b0')}
+ g.restore();
+ // crankshaft behind piston, steel crank web and rod bearings.
+ ellipse(g,cx,crankY,70,66,'#3e596a55','#8197a4',1);ellipse(g,cx,crankY,61,61,steel(g,cx-61,122),'#4a6475',2);ellipse(g,cx,crankY,47,47,'#5c7889','#dae3e8',1.4);
+ g.save();g.translate(cx,crankY);g.rotate(angle);ellipse(g,0,-24,26,35,steel(g,-26,52),'#526d7e',2);ellipse(g,0,25,36,24,'#a5b8c3','#536f7f',1.7);g.restore();
+ line(g,cx,wristY,crankX,crankEndY,'#456375',22);line(g,cx,wristY,crankX,crankEndY,'#d7e3e9',17);line(g,cx,wristY,crankX,crankEndY,'#95aaba',6);ellipse(g,crankX,crankEndY,13,13,steel(g,crankX-13,26),'#304c60',2);ellipse(g,crankX,crankEndY,4,4,'#405b6b');ellipse(g,cx,crankY,13,13,steel(g,cx-13,26),'#4d6b7b',1.7);
+ // Piston crown, compression rings, wrist pin.
+ rect(g,left+8,piston,right-left-16,39,steel(g,left+8,right-left-16),'#4d697b',6);
+ for(const yy of [piston+7,piston+14,piston+21]){line(g,left+10,yy,right-10,yy,'#415b6b',3);line(g,left+10,yy+2,right-10,yy+2,'#dce6ec',1)}
+ ellipse(g,cx,wristY,12,12,steel(g,cx-12,24),'#486677',1.5);ellipse(g,cx,wristY,6,6,'#526a7a');
+ // Head casting, two independent gas passages and valve seats.
+ rect(g,293,headY-9,254,47,steel(g,293,254),'#607b8a',10);
+ rect(g,373,headY-2,94,37,'#a9bbc6','#617d8d',7);
+ const ports=[{x:359,open:inOpen,side:-1,label:'进气门'},{x:481,open:outOpen,side:1,label:'排气门'}];
+ for(const p of ports){
+   const edge=p.x+p.side*97, c=p.side===-1?'#398fac':'#7c8d98';
+   // pipe outer wall and a curved open lumen connected to its valve
+   g.beginPath();g.moveTo(edge,80);g.lineTo(p.x+p.side*21,80);g.quadraticCurveTo(p.x,80,p.x,109);g.strokeStyle='#728b99';g.lineWidth=37;g.lineCap='round';g.stroke();
+   g.beginPath();g.moveTo(edge,80);g.lineTo(p.x+p.side*21,80);g.quadraticCurveTo(p.x,80,p.x,109);g.strokeStyle=p.open?(p.side===-1?'#b4deeb':'#c3cdd2'):'#c4d1d8';g.lineWidth=25;g.stroke();g.lineCap='butt';
+   const dy=p.open?12:0;
+   // valve stem and spring, head sits in the seat when closed
+   rect(g,p.x-4,44+dy,8,68,steel(g,p.x-4,8),'#657d8b',2);
+   for(let k=0;k<5;k++)ellipse(g,p.x,50+k*6,12,3,null,'#536e80',2);
+   rect(g,p.x-18,106+dy,36,7,steel(g,p.x-18,36),'#4c6979',3);
+   if(p.open){
+     if(p.side===-1){flow(g,edge-6,80,p.x-14,80,c,enginePhase);flow(g,p.x,88,p.x,146,c,(enginePhase+.2)%1)}
+     else{flow(g,p.x,148,p.x,88,c,enginePhase);flow(g,p.x+14,80,edge+6,80,c,(enginePhase+.2)%1)}
+   }
+   screw(g,p.x+p.side*52,headY+33,5);
+ }
+ // plug or injector
+ rect(g,cx-10,40,20,48,isDiesel?steel(g,cx-10,20):'#f4f3e9','#546e7e',4);
+ for(let i=0;i<5;i++)line(g,cx-12,48+i*5,cx+12,48+i*5,'#81939d',1.5);
+ rect(g,cx-14,84,28,10,steel(g,cx-14,28),'#536e7e',2);rect(g,cx-4,94,8,18,'#536e7e',null,2);
+ if(stroke===2&&enginePhase<.38){
+ if(!isDiesel){g.beginPath();g.moveTo(cx,112);g.lineTo(cx-12,129);g.lineTo(cx+3,125);g.lineTo(cx-2,141);g.lineTo(cx+17,120);g.lineTo(cx+3,123);g.closePath();g.fillStyle='#fff4ad';g.fill();g.strokeStyle='#d3a348';g.lineWidth=1.6;g.stroke()}
+ else for(let k=-3;k<=3;k++)line(g,cx,111,cx+k*9,145,'#e3ad55',1.8)
+ }
+ // readable leaders and motion indicators 
+ tag(g,strokeTitles[stroke]+'冲程',123,32,dark,17);tag(g,engine==='diesel'?'柴油机':'汽油机',716,32,'#47677a',15);
+ callout(g,'进气门 · '+(inOpen?'开':'关'),54,120,340,110,'left',inOpen?'#287e91':'#566d7d');callout(g,'排气门 · '+(outOpen?'开':'关'),791,120,500,110,'right',outOpen?'#287e91':'#566d7d');
+ txt(g,isDiesel?'喷油嘴':'火花塞',cx,19,14,'#345b70','center',true);line(g,cx,27,cx,39,'#8298a8',1.1);
+ callout(g,'活塞',785,204,right-11,piston+17,'right');callout(g,'连杆',64,344,cx+(crankX-cx)*.4,wristY+(crankEndY-wristY)*.4,'left');callout(g,'曲轴',791,410,cx+52,crankY,'right');
+ arrow(g,640,down?190:280,640,down?280:190,stroke===2?'#cf733f':'#2d879e',5);txt(g,down?'向下运动':'向上运动',640,300,14,dark,'center',true);
+ let lab=stroke===2?'内能 → 机械能':stroke===1?'机械能 → 内能':stroke===0?(isDiesel?'吸入空气':'吸入混合气'):'排出废气';
+ txt(g,lab,145,239,17,dark,'center',true);txt(g,'第 '+(stroke+1)+' / 4 冲程',145,263,12,'#718995');txt(g,'曲轴旋转方向',cx,463,12,'#506b7b','center',true)
+ g.beginPath();g.arc(cx,crankY,76,-Math.PI*.32,Math.PI*.2);g.strokeStyle='#347d94';g.lineWidth=2;g.stroke();const ex=cx+Math.cos(Math.PI*.2)*76,ey=crankY+Math.sin(Math.PI*.2)*76;arrow(g,ex+5,ey-9,ex,ey,'#347d94',2)
 }
+
 $('engineType').onclick=e=>{let b=e.target.closest('[data-engine]');if(!b)return;engine=b.dataset.engine;$$('[data-engine]').forEach(x=>x.classList.toggle('active',x===b));engineInfo();renderEngine(0)};
 $('strokeNav').onclick=e=>{let b=e.target.closest('[data-stroke]');if(!b)return;engineRunning=false;stroke=+b.dataset.stroke;strokeCompleted=0;enginePowerCompleted=0;enginePhase=0;engineInfo();renderEngine(0)}
 $('enginePlay').onclick=()=>{engineRunning=!engineRunning;engineInfo()};$('engineNext').onclick=()=>{engineRunning=false;nextStroke();renderEngine(0)};$('engineReset').onclick=()=>{engineRunning=false;stroke=0;strokeCompleted=0;enginePowerCompleted=0;enginePhase=0;engineInfo();renderEngine(0)};['engineSpeed','rpm'].forEach(id=>$(id).oninput=engineInfo);engineInfo();renderEngine(0);
@@ -186,6 +377,7 @@ $('showRecords').onclick=()=>{let el=$('quizRecords');el.classList.toggle('hide'
 refreshStats();updateNav();
 let last=performance.now(),heatTick=0;
 function frame(now){const dt=Math.min((now-last)/1000,.06);last=now;if(activeModule===1){diffFrame(dt);drawStates(dt)}if(activeModule===2)drawScenario(dt);if(activeModule===3&&heatRunning){heatElapsed+=dt*12;if(heatElapsed>=120){heatElapsed=120;heatRunning=false}heatTick+=dt;if(heatTick>=.08||!heatRunning){heatTick=0;updateHeat()}}if(activeModule===4)drawBall(dt);if(activeModule===5)renderEngine(dt);requestAnimationFrame(frame)}
+document.querySelectorAll('.stage:has(canvas)').forEach(stage=>{let b=document.createElement('button');b.type='button';b.className='stage-zoom';b.textContent='放大实验细节';b.setAttribute('aria-expanded','false');stage.after(b);b.onclick=()=>{let on=stage.classList.toggle('zoomed');b.textContent=on?'恢复全景（可左右滑动）':'放大实验细节';b.setAttribute('aria-expanded',String(on));if(!on)stage.scrollLeft=0}});
 go(location.hash.match(/^#m([1-7])$/)?.[1]||1,false);requestAnimationFrame(frame);
 </script>
 </body></html>
