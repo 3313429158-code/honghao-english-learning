@@ -24,6 +24,9 @@ main{min-width:0;padding:34px clamp(17px,4vw,52px) 70px;max-width:1160px;width:1
 .component-lab{scroll-margin-top:94px}.component-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin:14px 0}.component-card{min-width:0;border:1px solid #d6e4e8;border-radius:13px;padding:12px;background:#f6fafb;display:flex;flex-direction:column;gap:9px}.component-card.diesel{background:#fffbf4;border-color:#ebdfc9}.component-card-title{display:flex;gap:8px;justify-content:space-between;align-items:baseline;flex-wrap:wrap}.component-card-title h4{color:#275b72;margin:0;font-size:17px}.component-card-title span{color:#557986;font-size:12px;white-space:nowrap}.component-card.diesel .component-card-title h4,.component-card.diesel .component-card-title span{color:#96642c}.component-photo{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:14px;background:white;border:1px solid #e1e8eb;border-radius:9px;padding:10px;min-height:236px;flex:1}.component-photo img{width:100%;height:220px;object-fit:contain;display:block;border-radius:4px}.component-photo ul{padding-left:17px;margin:7px 0;font-size:13px;color:#415b65;line-height:1.56}.component-photo strong{font-size:14px;color:#294e60}.component-photo small{font-size:11px;color:#607680;line-height:1.5;display:block}.component-photo.injector-photo{grid-template-columns:1fr;gap:7px}.component-photo.injector-photo img{height:128px}.component-photo.injector-photo ul{margin:4px 0}.component-credit{font-size:10px;line-height:1.5;color:#697d83}.component-credit a{color:#607d84}.component-demo-title{margin-top:22px}.component-seg button{font-size:13px}.component-animation .stage{margin:0;background:#edf3f5}.component-animation .stage canvas{min-width:0}.component-condition{display:grid;gap:5px;color:#4b6771;font-size:13px;font-weight:650}.component-condition select{width:100%;min-width:0;font-size:14px}.component-result{line-height:1.6;font-size:13px;color:#315d70;background:#eaf4f7;border-radius:8px;padding:10px;min-height:94px}.component-card.diesel .component-result{background:#f9edda;color:#795c38}.component-result strong{display:block;margin-bottom:4px}.component-animation{margin-bottom:3px}.component-legend{padding-top:5px}.component-card .stage-zoom{display:none}
 @media(max-width:720px){.component-lab{scroll-margin-top:70px}.component-grid{grid-template-columns:1fr;gap:10px}.component-photo{grid-template-columns:105px minmax(0,1fr);min-height:210px}.component-photo img{height:210px}.component-photo.injector-photo img{height:auto;max-height:190px}.component-card{padding:10px}.component-seg{display:grid;grid-template-columns:1fr 1fr}.component-result{min-height:0}.component-animation .stage canvas{width:100%}.component-card .stage-zoom{display:inline-flex;margin:0;padding:4px 6px}.component-animation .stage.zoomed canvas{min-width:440px}}
 
+.ignition-traits{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}.ignition-traits>div{border:1px solid #d6e5e9;background:#f2f8fa;padding:14px;border-radius:10px}.ignition-traits>div+div{border-color:#ebdfc7;background:#fff8ec}.ignition-traits strong{display:block;font-size:16px;color:#285e74;margin-bottom:5px}.ignition-traits>div+div strong{color:#98672d}.ignition-traits span{font-size:14px;color:#48636b;line-height:1.65}.cause-modes button{font-size:13px;line-height:1.5}.cause-meter{display:grid;grid-template-columns:1fr auto;gap:6px;color:#526c77;font-size:12px}.cause-meter strong{color:#9b632c}.cause-meter .bartrack{grid-column:1/-1;height:8px}.cause-meter .bartrack span{height:100%;display:block;border-radius:10px;background:linear-gradient(90deg,#6dabc6,#efa35b)}.cause-grid .stage canvas{width:100%;min-width:0}.cause-grid .component-result{min-height:98px}.cause-grid .stage-zoom{display:none}
+@media(max-width:720px){.ignition-traits{grid-template-columns:1fr;gap:8px}.cause-modes{display:grid;grid-template-columns:1fr;gap:4px}.cause-grid .stage-zoom{display:inline-flex;margin:0;padding:4px 6px}.cause-grid .stage.zoomed canvas{min-width:440px}.cause-grid .component-result{min-height:0}.cause-meter{font-size:12px}}
+
 </style></head>
 <body><header><div class="brand"><span class="brand-symbol" aria-hidden="true">◈</span><div><strong>热能探索实验室</strong><small>九年级物理 · 内能与内能的利用</small></div></div><div class="toplinks"><a href="../physics-practice/" data-origin="bank">原章节题库</a><a href="physics-catalog.html" data-origin="lab">全部实验</a></div></header>
 <div class="layout"><aside class="sidebar"><div class="side-caption">课堂路线</div><nav id="nav"></nav><div class="rail-progress"><strong>我的复习进度</strong><div class="track"><i id="rail-bar" style="width:0"></i></div><span id="rail-text">已完成 0 / 7 模块</span></div></aside>
@@ -45,7 +48,7 @@ main{min-width:0;padding:34px clamp(17px,4vw,52px) 70px;max-width:1160px;width:1
   <h4>点击零件，认识发动机</h4>
   <div class="engine-parts" id="engineParts"><button class="btn active" data-part="cylinder">气缸</button><button class="btn" data-part="piston">活塞</button><button class="btn" data-part="rod">连杆</button><button class="btn" data-part="crank">曲轴</button><button class="btn" data-part="valves">进排气门</button><button class="btn" data-part="ignition">点火／喷油装置</button></div>
   <div class="goodbox" id="partExplanation" role="status">气缸：气体被压缩、燃烧和膨胀的空间，活塞就在里面上下运动。</div>
-  <p class="note">可以在下面的机械剖面中找到对应零件；蓝绿色标线标出当前所选零件。</p><button class="btn" id="openComponentLab">看火花塞与喷油嘴的实物和放大动画 ↓</button>
+  <p class="note">可以在下面的机械剖面中找到对应零件；蓝绿色标线标出当前所选零件。</p><button class="btn" id="openComponentLab">看火花塞与喷油嘴的实物和放大动画 ↓</button> <button class="btn" id="openCauseLab">为什么点燃与压燃不同？ ↓</button>
 </div>
 <div class="panel"><h3>单机剖面 · 观察活塞、气门和曲轴</h3><div class="seg" id="engineType"><button class="active" data-engine="petrol">汽油机</button><button data-engine="diesel">柴油机</button></div><div class="seg" id="strokeNav" style="margin-top:8px"><button class="active" data-stroke="0">吸气</button><button data-stroke="1">压缩</button><button data-stroke="2">做功</button><button data-stroke="3">排气</button></div><div class="stage" style="margin-top:13px"><canvas id="engineCanvas" width="840" height="475" class="tall" aria-label="汽油机与柴油机四冲程剖面示意动画"></canvas></div><div class="readout"><div class="stat"><small>当前冲程</small><strong id="strokeName">吸气</strong></div><div class="stat"><small>已完成冲程</small><strong id="strokeCount">0</strong></div><div class="stat"><small>曲轴累计转动（约）</small><strong id="turnCount">0.0 圈</strong></div><div class="stat"><small>做功次数</small><strong id="powerCount">0</strong></div></div><div class="controls"><div class="control"><label for="engineSpeed">演示速度 <output id="engineSpeedOut">1.0×</output></label><input id="engineSpeed" type="range" min="50" max="200" step="25" value="100"></div><div class="control"><label for="rpm">实际转速（换算题）</label><input id="rpm" type="number" min="0" max="20000" value="1200" step="60"></div></div><div class="actions"><button class="btn primary" id="enginePlay">连续运行</button><button class="btn" id="engineStep">演示本冲程</button><button class="btn" id="engineNext">直接下一冲程</button><button class="btn" id="engineReset">清零</button></div><div class="goodbox" id="engineExplain"></div><div class="note" id="rpmResult">单缸四冲程发动机每分钟做功600次。</div><div class="scroll-table"><table id="engineStrokeTable"><thead><tr><th>冲程</th><th>活塞方向</th><th>进气门</th><th>排气门</th><th>关键过程</th></tr></thead><tbody><tr><td>吸气</td><td>下</td><td>开</td><td>关</td><td>吸入混合气（柴油机吸入空气）</td></tr><tr><td>压缩</td><td>上</td><td>关</td><td>关</td><td>机械能→内能</td></tr><tr><td>做功</td><td>下</td><td>关</td><td>关</td><td>燃烧、气体膨胀，内能→机械能</td></tr><tr><td>排气</td><td>上</td><td>关</td><td>开</td><td>排出废气</td></tr></tbody></table></div><details class="labref"><summary>旧实验45 · 转动曲轴操作 &amp; 原理</summary><a class="btn" href="physics-engine-strokes.html" target="_blank" rel="noopener" data-origin="lab">打开原实验45</a><p>一个循环4个冲程，曲轴转2圈，活塞往复2次，对外做有用功1次。注意：吸气、压缩、排气依赖飞轮惯性等维持运行；汽油机点火，柴油机压燃。</p></details></div><div class="panel engine-compare-panel" id="engineComparison">
  <h3>汽油机与柴油机：同屏比较四个冲程</h3>
@@ -113,6 +116,39 @@ main{min-width:0;padding:34px clamp(17px,4vw,52px) 70px;max-width:1160px;width:1
  <p class="note"><strong>别混淆：</strong>现代电喷汽油机也有喷油器，负责供油；仍需要火花塞点燃。柴油机的喷油嘴不产生火花。此处模拟的是压缩末期到做功开始的定性过程；未模拟点火电压、喷射压力、实际喷油控制或飞轮拖动失火后的活塞运动。</p>
  <div class="mini-q" id="componentMini"><h4>现在来判断</h4><p>如果柴油仍然正常喷出，但空气温度不足，能否保证正常压燃？</p><div class="choices"><button class="choice" data-component-answer="0"><strong>A</strong>能，喷油嘴会点火</button><button class="choice" data-component-answer="1"><strong>B</strong>不能，还需要足够高的空气温度</button></div><div class="note" id="componentMiniFeedback" role="status"></div></div>
 </div>
+<div class="panel component-lab" id="ignitionCause">
+ <h3>为什么不能把两种点火方式直接互换？</h3>
+ <p class="muted">两种燃料对发动机的要求不一样。汽油机希望混合气等到指定时刻才被电火花点燃；柴油机则希望喷入高温空气的燃油能够较快自行着火。</p>
+ <div class="ignition-traits">
+  <div><strong>汽油：较易挥发</strong><span>容易与空气形成混合气。汽油强调抗自燃、抗爆震的性能，适合通过电火花控制着火。</span></div>
+  <div><strong>柴油：较易压燃</strong><span>相对不易挥发，但适合在高温高压空气中自燃。喷成细小雾滴能促进与空气混合。</span></div>
+ </div>
+ <div class="hintbox"><strong>易挥发 ≠ 易自燃。</strong> 挥发是液体变成气体的物态变化；自燃是在适宜条件下不靠外部电火花发生燃烧，是化学变化。燃料组成、温度、压强和混合状态都会影响着火。</div>
+ <h4>对照实验：改变设计，观察着火时机</h4>
+ <p class="muted">先看正常设计，再选择两个假设情景。观察活塞是否已经接近气缸顶部、哪里有燃料、哪里发生燃烧。这里把复杂的真实发动机简化为一次压缩和做功过程。</p>
+ <div class="seg cause-modes" id="causeModes"><button class="active" data-cause-mode="0">正常设计</button><button data-cause-mode="1">假设汽油机过强压缩</button><button data-cause-mode="2">假设柴油提前混入</button></div>
+ <div class="component-grid cause-grid" style="margin-top:12px">
+  <article class="component-card petrol">
+   <div class="component-card-title"><h4>汽油机</h4><span id="causeGasMode">混合气＋火花塞</span></div>
+   <div class="stage"><canvas id="causeGasCanvas" width="440" height="364" aria-label="汽油机压缩混合气及着火时机教学动画"></canvas></div>
+   <div class="cause-meter"><span>压缩升温程度（示意）</span><strong id="causeGasTemp"></strong><div class="bartrack"><span id="causeGasBar"></span></div></div>
+   <div class="component-result" id="causeGasResult" role="status"></div>
+  </article>
+  <article class="component-card diesel">
+   <div class="component-card-title"><h4>柴油机</h4><span id="causeDieselMode">纯空气＋喷油嘴</span></div>
+   <div class="stage"><canvas id="causeDieselCanvas" width="440" height="364" aria-label="柴油机压缩空气、喷油自燃及着火时机教学动画"></canvas></div>
+   <div class="cause-meter"><span>压缩升温程度（示意）</span><strong id="causeDieselTemp"></strong><div class="bartrack"><span id="causeDieselBar"></span></div></div>
+   <div class="component-result" id="causeDieselResult" role="status"></div>
+  </article>
+ </div>
+ <div class="compare-legend"><span><i style="background:#438eae"></i>空气</span><span><i style="background:#bd8c26"></i>燃油</span><span><i style="background:#e88940"></i>燃烧后的高温气体</span></div>
+ <div class="control"><label for="causeTime">压缩 → 着火 → 做功 <output id="causeTimeOut">压缩开始</output></label><input id="causeTime" type="range" min="0" max="100" value="0" step="1"></div>
+ <div class="actions"><button class="btn primary" id="causePlay">播放对照</button><button class="btn" id="causeCompression">观察压缩中段</button><button class="btn" id="causeIgnition">观察压缩末期</button><button class="btn" id="causeReset">重置</button></div>
+ <div class="goodbox" id="causeSummary" role="status"></div>
+ <p class="note">温度条、活塞位置、燃烧时刻均为定性示意，不代表真实温度、压缩比或控制参数。假设情景展示一种可能出现的异常着火，并非必然在某一时刻发生；汽油机真实爆震还可能是正常点火后未燃混合气发生自燃，不能把所有异常自燃都叫作提前点火。真实发动机的燃油和点火策略由专门设计与控制决定。</p>
+ <div class="mini-q" id="causeMini"><h4>检查是否真正理解</h4><p>柴油机为什么要在压缩接近结束时才喷入柴油？</p><div class="choices"><button class="choice" data-cause-answer="0"><strong>A</strong>因为喷油嘴要用电火花点燃柴油</button><button class="choice" data-cause-answer="1"><strong>B</strong>先让空气被压缩升温，再控制燃油进入的时机，使燃烧发生在合适阶段</button><button class="choice" data-cause-answer="2"><strong>C</strong>因为柴油易挥发，所以不需要空气</button></div><div class="note" id="causeMiniFeedback" role="status"></div></div>
+ <details class="labref"><summary>延伸：辛烷值与十六烷值（非初中必背）</summary><p>汽油的辛烷值用于衡量抗爆震性能；柴油的十六烷值用于表征压燃着火性能。它们不是热值，也不是挥发速度，不能简单理解为哪种燃料更“厉害”。</p><p class="note">原理参考：<a href="https://www.energy.gov/cmei/vehicles/articles/internal-combustion-engine-basics" target="_blank" rel="noopener">美国能源部：内燃机基础</a> · <a href="https://www.eia.gov/energyexplained/gasoline/octane-in-depth.php" target="_blank" rel="noopener">美国能源信息署：辛烷值与异常燃烧</a> · <a href="https://www.energy.gov/cmei/fuels/text-version-co-optima-webinar-how-can-fuels-and-combustion-reduce-pollutants-future" target="_blank" rel="noopener">美国能源部：柴油燃料特性</a></p></details>
+</div>
 <div class="panel" id="flywheelLab">
  <h3>只有一次做功，为什么曲轴能一直转？</h3>
  <p class="muted">单缸机的飞轮与曲轴一起旋转。发动机先由起动装置启动；做功冲程中飞轮储存一部分转动动能，其他冲程需要消耗这部分能量。多缸机还可让多个气缸交替做功。</p>
@@ -144,7 +180,7 @@ function updateNav(){
  $('nav').innerHTML=moduleNames.map((s,i)=>'<button class="navitem '+(activeModule===i+1?'active':'')+'" data-go="'+(i+1)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span>'+s+'</span><span class="done">'+(state.done.includes(i+1)?'✓':'')+'</span></button>').join('');
  $('rail-bar').style.width=Math.min(100,state.done.length/7*100)+'%';$('rail-text').textContent='已完成 '+state.done.length+' / 7 模块';
 }
-function go(n,scroll=true){n=Math.min(7,Math.max(1,Number(n)||1));activeModule=n;$$('.module').forEach((e,i)=>e.classList.toggle('active',i+1===n));updateNav();try{history.replaceState(null,'','#m'+n)}catch{}if(scroll)$('m'+n).scrollIntoView({block:'start',behavior:'instant'});if(n!==1&&diffRunning){diffRunning=false;diffDirty=true;$('diffPlay').textContent='继续扩散';labStatus('diffStatus','离开模块时已暂停，可继续实验。')}if(n!==3){heatRunning=false;updateHeatButton()}if(n!==5){engineRunning=false;engineSingle=false;updateEngineButton();stopCompare();stopFly();stopComponents()}if(n===7)refreshStats()}
+function go(n,scroll=true){n=Math.min(7,Math.max(1,Number(n)||1));activeModule=n;$$('.module').forEach((e,i)=>e.classList.toggle('active',i+1===n));updateNav();try{history.replaceState(null,'','#m'+n)}catch{}if(scroll)$('m'+n).scrollIntoView({block:'start',behavior:'instant'});if(n!==1&&diffRunning){diffRunning=false;diffDirty=true;$('diffPlay').textContent='继续扩散';labStatus('diffStatus','离开模块时已暂停，可继续实验。')}if(n!==3){heatRunning=false;updateHeatButton()}if(n!==5){engineRunning=false;engineSingle=false;updateEngineButton();stopCompare();stopFly();stopComponents();stopCause()}if(n===7)refreshStats()}
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 $$('.finish').forEach(b=>b.onclick=()=>{const n=+b.dataset.module;if(!state.done.includes(n))state.done.push(n);save();if(n<7)go(n+1);else{updateNav();b.textContent='已完成 ✓';b.classList.add('active')}});
 const origin='https://3313429158-code.github.io/honghao-english-learning/';
@@ -458,7 +494,7 @@ function renderEngine(dt){
 $('engineType').onclick=e=>{let b=e.target.closest('[data-engine]');if(!b)return;engine=b.dataset.engine;$$('[data-engine]').forEach(x=>x.classList.toggle('active',x===b));engineInfo();renderEngine(0)};
 $('strokeNav').onclick=e=>{let b=e.target.closest('[data-stroke]');if(!b)return;engineRunning=false;engineSingle=false;stroke=+b.dataset.stroke;strokeCompleted=0;enginePowerCompleted=0;enginePhase=0;engineInfo();renderEngine(0)}
 function pauseMainEngine(){if(engineRunning){engineRunning=false;engineSingle=false;updateEngineButton()}}
-$('enginePlay').onclick=()=>{if(!engineRunning){stopCompare();stopFly();stopComponents()}engineRunning=!engineRunning;engineSingle=false;engineInfo()};$('engineStep').onclick=()=>{stopCompare();stopFly();stopComponents();engineSingle=true;engineRunning=true;engineInfo()};$('engineNext').onclick=()=>{engineRunning=false;engineSingle=false;nextStroke();renderEngine(0)};$('engineReset').onclick=()=>{engineRunning=false;engineSingle=false;stroke=0;strokeCompleted=0;enginePowerCompleted=0;enginePhase=0;engineInfo();renderEngine(0)};['engineSpeed','rpm'].forEach(id=>$(id).oninput=engineInfo);engineInfo();renderEngine(0);
+$('enginePlay').onclick=()=>{if(!engineRunning){stopCompare();stopFly();stopComponents();stopCause()}engineRunning=!engineRunning;engineSingle=false;engineInfo()};$('engineStep').onclick=()=>{stopCompare();stopFly();stopComponents();stopCause();engineSingle=true;engineRunning=true;engineInfo()};$('engineNext').onclick=()=>{engineRunning=false;engineSingle=false;nextStroke();renderEngine(0)};$('engineReset').onclick=()=>{engineRunning=false;engineSingle=false;stroke=0;strokeCompleted=0;enginePowerCompleted=0;enginePhase=0;engineInfo();renderEngine(0)};['engineSpeed','rpm'].forEach(id=>$(id).oninput=engineInfo);engineInfo();renderEngine(0);
 // The two-engine and flywheel demonstrations share the same ideal four-stroke sequence,
 // but preserve their own controls and don't change the main laboratory's progress.
 const enginePartNotes={cylinder:'气缸：气体被压缩、燃烧和膨胀的空间，活塞就在里面上下运动。',piston:'活塞：吸气和做功时向下，压缩和排气时向上。做功时高温高压气体主动推动它。',rod:'连杆：一端连接活塞，另一端连接曲轴，把力传给曲轴。',crank:'曲轴：将活塞的往复运动变为旋转运动；四冲程完整循环转两圈。',valves:'进排气门：吸气时进气门开，排气时排气门开；压缩、做功时两门都关。',ignition:'点火／喷油装置：汽油机用火花塞点燃混合气；柴油机用喷油嘴将柴油喷入高温压缩空气，使柴油自燃。'};
@@ -538,8 +574,8 @@ function drawCompare(dt){
 }
 function stopCompare(){if(compRunning){compRunning=false;compSingle=false;compareInfo()}}
 $('compareNav').onclick=e=>{let b=e.target.closest('[data-compare]');if(!b)return;compRunning=false;compSingle=false;compStroke=+b.dataset.compare;compPhase=compStroke===2?.12:.5;compareInfo();drawCompare(0)};
-$('comparePlay').onclick=()=>{if(compRunning){stopCompare();return}pauseMainEngine();stopFly();stopComponents();compRunning=true;compSingle=false;if(compPhase>=1){compStroke=(compStroke+1)%4;compPhase=0}compareInfo();drawCompare(0)};
-$('compareStep').onclick=()=>{pauseMainEngine();stopFly();stopComponents();compPhase=0;compRunning=true;compSingle=true;compareInfo();drawCompare(0)};
+$('comparePlay').onclick=()=>{if(compRunning){stopCompare();return}pauseMainEngine();stopFly();stopComponents();stopCause();compRunning=true;compSingle=false;if(compPhase>=1){compStroke=(compStroke+1)%4;compPhase=0}compareInfo();drawCompare(0)};
+$('compareStep').onclick=()=>{pauseMainEngine();stopFly();stopComponents();stopCause();compPhase=0;compRunning=true;compSingle=true;compareInfo();drawCompare(0)};
 $('compareReset').onclick=()=>{compStroke=0;compPhase=0;compRunning=false;compSingle=false;compareInfo();drawCompare(0)};
 $('compareTime').oninput=()=>{const chosen=val('compareTime')/100;stopCompare();compPhase=chosen;drawCompare(0)};
 compareInfo();drawCompare(0);
@@ -571,7 +607,7 @@ function drawFly(dt){
 }
 function stopFly(){if(flyRunning){flyRunning=false;flyInfo()}}
 $('flyNav').onclick=e=>{let b=e.target.closest('[data-fly]');if(!b)return;flyStroke=+b.dataset.fly;flyPhase=.5;flyRunning=false;flyDone=false;flyStarted=false;flyInfo();drawFly(0)};
-$('flyPlay').onclick=()=>{if(flyRunning){stopFly();return}if(flyDone||!flyStarted){flyStroke=0;flyPhase=0;flyDone=false}flyStarted=true;pauseMainEngine();stopCompare();stopComponents();flyRunning=true;flyInfo();drawFly(0)};
+$('flyPlay').onclick=()=>{if(flyRunning){stopFly();return}if(flyDone||!flyStarted){flyStroke=0;flyPhase=0;flyDone=false}flyStarted=true;pauseMainEngine();stopCompare();stopComponents();stopCause();flyRunning=true;flyInfo();drawFly(0)};
 $('flyReset').onclick=()=>{flyStroke=0;flyPhase=0;flyRunning=false;flyDone=false;flyStarted=false;flyInfo();drawFly(0)};
 $('flyMini').onclick=e=>{let b=e.target.closest('[data-flyanswer]');if(!b)return;$$('#flyMini .choice').forEach(x=>{x.classList.toggle('correct',x.dataset.flyanswer==='1');x.classList.toggle('wrong',x===b&&b.dataset.flyanswer!=='1')});$('flyMiniFeedback').textContent=(b.dataset.flyanswer==='1'?'正确！':'再想想：')+'惯性使飞轮继续转动，但不能提供新的能量；无燃料做功补充、且存在能量损耗时，发动机会逐渐停下。'};
 flyInfo();drawFly(0);
@@ -730,7 +766,7 @@ function stopComponents(){if(componentRunning){componentRunning=false;componentU
 function componentSeek(p){componentRunning=false;componentPhase=Math.max(0,Math.min(1,p));componentUpdate(true);drawComponents()}
 $('componentSteps').onclick=e=>{let b=e.target.closest('[data-component-step]');if(b)componentSeek(componentStages[+b.dataset.componentStep])};
 $('componentTime').oninput=e=>componentSeek(+e.target.value/100);
-$('componentPlay').onclick=()=>{if(componentRunning){stopComponents();return}pauseMainEngine();stopCompare();stopFly();if(componentPhase>=1)componentPhase=0;componentRunning=true;componentUpdate(true);drawComponents()};
+$('componentPlay').onclick=()=>{if(componentRunning){stopComponents();return}pauseMainEngine();stopCompare();stopFly();stopCause();if(componentPhase>=1)componentPhase=0;componentRunning=true;componentUpdate(true);drawComponents()};
 $('componentNext').onclick=()=>componentSeek(componentStages[(componentStage(componentPhase)+1)%4]);
 $('componentReset').onclick=()=>{$('sparkCondition').value='on';$('injectorCondition').value='hot';componentSeek(0)};
 ['sparkCondition','injectorCondition'].forEach(id=>$(id).onchange=()=>{stopComponents();componentUpdate(true);drawComponents()});
@@ -738,8 +774,91 @@ $('componentMini').onclick=e=>{let b=e.target.closest('[data-component-answer]')
 $('openComponentLab').onclick=()=>$('componentLab').scrollIntoView({block:'start',behavior:'smooth'});
 componentUpdate(true);drawComponents(0);
 
+// Qualitative timing lab: two engines, matched progression from compression to power.
+let causeMode=0,causePhase=0,causeRunning=false;
+const causeClips=(p)=>Math.min(1,Math.max(0,p));
+function causeModel(type,p){
+ const gas=type==='gas',risk=(gas&&causeMode===1)||(!gas&&causeMode===2),strong=!gas||causeMode===1,top=.72,early=.55;
+ const comp=causeClips(p/top),down=causeClips((p-top)/(1-top)),curve=comp*comp*(3-2*comp);
+ const heat= .19+curve*(strong?.74:.43), ignite=risk?early:gas?top:.76;
+ // A plausible early/self-ignition in the hypothetical scenario, not a prediction of actual timing.
+ const burn=p>=ignite,flame=causeClips((p-ignite)/.17),spray=!gas&&!risk&&p>=top&&p<.90,fuel=gas||risk||p>=top,spark=gas&&!risk&&p>=top&&p<.82;
+ const piston=287-(strong?125:106)*curve+96*down;
+ return {gas,risk,strong,comp,down,heat,ignite,burn,flame,spray,fuel,spark,piston,up:p<top};
+}
+function causeStatus(type,p){
+ const m=causeModel(type,p),gas=m.gas;
+ if(!gas&&!m.risk&&m.spray&&!m.burn)return ['柴油开始雾化','压缩已接近结束；喷油嘴把柴油喷入高温空气，油滴与空气混合，随后自行着火。'];
+ if(p<m.ignite){
+  if(m.risk)return gas?['过强压缩混合气','汽油和空气已提前混合。压缩过强会提高温度、压强，增加不受控制自燃的风险。']:['柴油已经提前进入','气缸中不再只有空气，继续强烈压缩时燃料可能在计划喷油前自行着火。'];
+  return gas?['压缩已经混合的汽油与空气','混合气升温，但正常设计要避免其擅自着火，让火花塞控制点火。']:['先压缩纯空气','强烈压缩使空气内能增加，温度变高；没有燃油进入，没有燃料可燃烧。'];
+ }
+ if(m.risk&&p<.72)return ['可能过早自燃！','活塞仍向上运动，高温气体却已经膨胀，产生不合时机的压力，妨碍压缩。此画面只展示一种可能的异常情形。'];
+ if(m.risk)return ['燃烧时机失去正常控制','过早放热使气缸内压力变化不合适，不能像正常设计那样平稳输出动力。'];
+ if(p<.86)return gas?['火花塞控制着火时机','电火花在压缩末期引燃混合气，燃烧开始，气压升高。']:['现在才喷入柴油','压缩空气已经很热；柴油雾化并与空气混合后自燃，喷油时机控制燃烧的开始。'];
+ return ['恰当时机输出动力','高温燃气膨胀推动活塞下行，内能转化为机械能。'];
+}
+function causeDrawOne(type,p){
+ const m=causeModel(type,p),[g,w,h]=ctx(m.gas?'causeGasCanvas':'causeDieselCanvas'),cx=220,top=95,py=m.piston,bodyColor=m.risk?'#a66d42':'#577e8b';clear(g,w,h);
+ // Cutaway cylinder. TDC line is a visual reference for timing, not a scale.
+ rect(g,112,top-8,216,230,steel(g,112,216),'#687f8e',10);
+ rect(g,128,top+6,184,216,'#dfeaf0','#8ba5b2',4);
+ g.save();g.beginPath();g.rect(132,top+9,176,Math.max(1,py-top-9));g.clip();
+ const thermal=m.heat,base=m.burn?'#f9c38e':thermal>.74?'#fbe7ba':thermal>.42?'#dce9e9':'#d7eaf3';
+ g.fillStyle=base;g.fillRect(132,top+9,176,py-top-9);
+ if(m.burn){let r=20+m.flame*220;g.fillStyle=radial(g,cx,top+19,r,[[0,'#fff7b2'],[.39,'#ffc57c'],[.75,'#e9863eae'],[1,'#e8873c00']]);g.fillRect(132,top+9,176,py-top)}
+ for(let j=0;j<46;j++){let room=Math.max(1,py-top-19),x=139+((j*47.93+Math.sin(p*19+j)*6)%160+160)%160,y=top+14+((j*17.41+Math.cos(p*15+j)*5)%room+room)%room;let burning=m.burn&&Math.hypot(x-cx,y-top-16)<20+m.flame*220;let fuel=m.fuel&&j%5===0;
+  ellipse(g,x,y,burning?2.8:2.4,burning?2.8:2.4,burning?'#cd7031':fuel?'#bd8c26':'#438eae')
+ }g.restore();
+ // Point of near top dead center.
+ let mark=287-(m.strong?125:106);line(g,80,mark,110,mark,'#9aaeb6',1.5,[3,3]);line(g,330,mark,354,mark,'#9aaeb6',1.5,[3,3]);txt(g,'压缩末期参考',8,mark-11,12,'#617e88','left',true);
+ // Spark plug or injector at the same functional location.
+ if(m.gas){rect(g,206,30,28,68,'#f4f4e9','#7791a0',5);for(let y=38;y<64;y+=6)line(g,207,y,233,y,'#90a6b1',1.6);rect(g,204,68,32,27,steel(g,204,32),'#607c8b',3);rect(g,217,94,6,21,'#8096a4','#547385',1);line(g,233,95,233,122,'#718898',4);line(g,233,122,225,122,'#718898',4);
+  if(m.spark){glow(g,222,119,25,'#fff2a9dd');g.strokeStyle='#8a63d2';g.lineWidth=4;g.beginPath();g.moveTo(220,114);g.lineTo(225,116);g.lineTo(220,119);g.lineTo(229,122);g.stroke();g.strokeStyle='#fff4b6';g.lineWidth=1.6;g.stroke()}
+  callout(g,'火花塞',425,55,234,48,'right')
+ }else{rect(g,204,30,32,61,steel(g,204,32),'#607c8a',5);rect(g,215,40,10,54,'#deb95b','#a27c2e',2);rect(g,215,91,10,19,'#879caa','#5c7a89',2);
+  if(m.spray){for(let j=0;j<13;j++){let d=8+((p*6+j*.13)%1)*34,dx=(j%5-2)*.22*d;ellipse(g,220+dx,111+d,2,2,'#bb8b29')}}
+  callout(g,'喷油嘴',425,55,236,48,'right')
+ }
+ rect(g,133,py,174,28,steel(g,133,174),'#55798a',4);line(g,136,py+7,304,py+7,'#496879',1.8);ellipse(g,cx,py+15,8,8,'#7894a4','#dbe5ec',1.3);line(g,cx,py+24,cx,341,'#587886',15);line(g,cx,py+24,cx,341,'#d5e2e9',9);
+ // Large arrows distinguish direction of the piston and gas force.
+ if(m.up){arrow(g,359,Math.min(305,py+24),359,Math.max(120,py-25),'#3d8da6',3);txt(g,'上行',372,Math.max(112,py-34),13,'#347b91','left',true)}
+ else{arrow(g,359,py-23,359,py+24,'#cf7c3e',3);txt(g,'下行',372,py-24,13,'#ae6a30','left',true)}
+ if(m.risk&&m.burn&&m.up){arrow(g,85,115,85,py-6,'#c55d42',4);txt(g,'气体',22,110,13,'#af5038','left',true);txt(g,'膨胀',22,126,13,'#af5038','left',true)}
+ const label=m.burn?(m.risk&&m.up?'过早着火风险':m.risk?'异常燃烧':m.gas?'火花点燃':'压燃'):(m.spray?'正在雾化':m.fuel?'燃油已混入':'只有空气');
+ tag(g,label,cx,19,m.burn?'#a95927':'#3c7286',14);
+ txt(g,m.up?'压缩冲程':'做功冲程',cx,352,15,bodyColor,'center',true);
+ txt(g,m.gas?'汽油机':'柴油机',14,19,16,bodyColor,'left',true);
+ if(m.risk)txt(g,'假设情景',425,19,13,'#a85e35','right',true);
+}
+function causeUpdate(force=false){
+ const p=causePhase;
+ $('causeTime').value=Math.round(p*100);$('causeTimeOut').textContent=p<.12?'压缩开始':p<.54?'正在压缩':p<.72?'接近压缩末期':p<.86?'压缩末期 / 着火':'做功阶段';
+ $('causePlay').textContent=causeRunning?'暂停':p>=1?'再播放一次':p>0?'播放 / 继续':'播放对照';
+ $$('#causeModes button').forEach((b,i)=>b.classList.toggle('active',i===causeMode));
+ $('causeGasMode').textContent=causeMode===1?'假设：过强压缩混合气':'混合气＋火花塞';$('causeDieselMode').textContent=causeMode===2?'假设：燃油提前混入':'纯空气＋喷油嘴';
+ for(const [type,stem] of [['gas','causeGas'],['diesel','causeDiesel']]){
+  let m=causeModel(type,p);$(stem+'Bar').style.width=(m.heat*100)+'%';
+  $(stem+'Temp').textContent=m.heat>.75?'较高':m.heat>.4?'升高中':'较低';
+  let t=causeStatus(type,p);if(force||$(stem+'Result').dataset.state!==t[0]){$(stem+'Result').dataset.state=t[0];$(stem+'Result').innerHTML='<strong>'+t[0]+'</strong>'+t[1]}
+ }
+ let summary=causeMode===0?'正常设计：汽油机通过火花塞控制点火，柴油机先对空气做功升温、再控制喷油，两者都让燃烧发生在合适的阶段。':causeMode===1?'只把汽油机压缩得更强不是简单替代方案：混合气已在缸内，过强压缩会增加异常自燃风险。汽油的抗自燃能力和受控火花点火是设计重点。':'如果柴油在强烈压缩前便已混入，燃烧可能提前且难以控制。先只压缩空气、接近压缩末期才喷油，才能更好地控制着火。';
+ if($('causeSummary').textContent!==summary)$('causeSummary').textContent=summary;
+}
+function drawCause(dt=0){if(causeRunning){causePhase=Math.min(1,causePhase+dt/5);if(causePhase>=1)causeRunning=false}causeDrawOne('gas',causePhase);causeDrawOne('diesel',causePhase);causeUpdate()}
+function stopCause(){if(causeRunning){causeRunning=false;causeUpdate()}}
+function seekCause(p){causeRunning=false;causePhase=causeClips(p);causeUpdate(true);drawCause()}
+$('causeModes').onclick=e=>{let b=e.target.closest('[data-cause-mode]');if(b){causeMode=+b.dataset.causeMode;seekCause(0)}};
+$('causeTime').oninput=e=>seekCause(+e.target.value/100);
+$('causeCompression').onclick=()=>seekCause(.61);$('causeIgnition').onclick=()=>seekCause(.775);
+$('causeReset').onclick=()=>{causeMode=0;seekCause(0)};
+$('causePlay').onclick=()=>{if(causeRunning){stopCause();return}pauseMainEngine();stopCompare();stopFly();stopComponents();if(causePhase>=1)causePhase=0;causeRunning=true;causeUpdate(true);drawCause()};
+$('causeMini').onclick=e=>{let b=e.target.closest('[data-cause-answer]');if(!b)return;$$('#causeMini .choice').forEach(x=>{x.classList.toggle('correct',x.dataset.causeAnswer==='1');x.classList.toggle('wrong',x===b&&x.dataset.causeAnswer!=='1')});$('causeMiniFeedback').textContent=(b.dataset.causeAnswer==='1'?'正确！':'再比较正常与提前混入柴油的动画：')+'只压缩空气，先升温，再在合适时机加燃油，可以让柴油在高温空气中受控压燃。'};
+$('openCauseLab').onclick=()=>$('ignitionCause').scrollIntoView({block:'start',behavior:'smooth'});
+causeUpdate(true);drawCause(0);
+
 let last=performance.now(),heatTick=0,lastModule=0;
-function frame(now){if(now-last<31){requestAnimationFrame(frame);return}const dt=Math.min((now-last)/1000,.08);last=now;const switched=lastModule!==activeModule;lastModule=activeModule;if(activeModule===1){if(diffRunning||diffDirty||switched)diffFrame(dt);drawStates(dt)}if(activeModule===2&&(scenarioAnimate||switched))drawScenario(dt);if(activeModule===3&&heatRunning){heatElapsed+=dt*12;if(heatElapsed>=120){heatElapsed=120;heatRunning=false;labStatus('heatStatus','加热完成，可记录这组数据。','ok')}heatTick+=dt;if(heatTick>=.08||!heatRunning){heatTick=0;updateHeat()}}if(activeModule===4&&(bouncing||switched))drawBall(dt);if(activeModule===5){if(engineRunning||switched)renderEngine(dt);if(compRunning||switched)drawCompare(dt);if(flyRunning||switched)drawFly(dt);if(componentRunning||switched)drawComponents(dt)}requestAnimationFrame(frame)}
+function frame(now){if(now-last<31){requestAnimationFrame(frame);return}const dt=Math.min((now-last)/1000,.08);last=now;const switched=lastModule!==activeModule;lastModule=activeModule;if(activeModule===1){if(diffRunning||diffDirty||switched)diffFrame(dt);drawStates(dt)}if(activeModule===2&&(scenarioAnimate||switched))drawScenario(dt);if(activeModule===3&&heatRunning){heatElapsed+=dt*12;if(heatElapsed>=120){heatElapsed=120;heatRunning=false;labStatus('heatStatus','加热完成，可记录这组数据。','ok')}heatTick+=dt;if(heatTick>=.08||!heatRunning){heatTick=0;updateHeat()}}if(activeModule===4&&(bouncing||switched))drawBall(dt);if(activeModule===5){if(engineRunning||switched)renderEngine(dt);if(compRunning||switched)drawCompare(dt);if(flyRunning||switched)drawFly(dt);if(componentRunning||switched)drawComponents(dt);if(causeRunning||switched)drawCause(dt)}requestAnimationFrame(frame)}
 
 document.querySelectorAll('.stage:has(canvas)').forEach(stage=>{let b=document.createElement('button');b.type='button';b.className='stage-zoom';b.textContent='放大实验细节';b.setAttribute('aria-expanded','false');stage.after(b);b.onclick=()=>{let on=stage.classList.toggle('zoomed');b.textContent=on?'恢复全景（可左右滑动）':'放大实验细节';b.setAttribute('aria-expanded',String(on));if(!on)stage.scrollLeft=0}});
 go(location.hash.match(/^#m([1-7])$/)?.[1]||1,false);requestAnimationFrame(frame);if(activeModule===5&&new URLSearchParams(location.search).has('components'))requestAnimationFrame(()=>$('componentLab').scrollIntoView({block:'start'}));
