@@ -147,7 +147,7 @@ function drawStates(dt){let [g,w,h]=ctx('stateCanvas');clear(g,w,h);stateTime+=d
 $('states').onclick=e=>{let b=e.target.closest('[data-state]');if(!b)return;particleState=b.dataset.state;$$('[data-state]').forEach(x=>x.classList.toggle('active',x===b));$('stateText').textContent=({solid:'固体：分子彼此靠近，在平衡位置附近振动，通常有固定形状和体积。',liquid:'液体：分子依然较靠近，但可相对移动，通常有固定体积而没有固定形状。',gas:'气体：分子平均间距较大、无规则运动较自由，通常没有固定形状和固定体积。'})[particleState]};
 function drawForce(){let [g,w,h]=ctx('forceCanvas');clear(g,w,h);let d=val('distance')/100;$('distanceOut').textContent=fmt(d,2);const x=250,y=119,sep=115*d,a=x-sep/2,b=x+sep/2;
  line(g,45,y,455,y,'#9bb0bc',1,[4,5]);sphere(g,a,y,31,'#40a7a4');sphere(g,b,y,31,'#40a7a4');
- let len=d<.99?clamp((1-d)*150,12,62):clamp(72*(d-1)*Math.exp(-2*(d-1)),9,38);
+ let len=d<.99?clamp((1-d)*150,12,62):clamp(110*(d-1)*Math.exp(-1.5*(d-1)),24,43);
  if(d<.99){arrow(g,a-36,y,a-36-len,y,'#ce713b',4);arrow(g,b+36,y,b+36+len,y,'#ce713b',4);tag(g,'合力：斥力',250,36,'#b8683a');$('force-result').textContent='距离过小：斥力的作用更明显，合力表现为排斥。'}
  else if(d>1.01){arrow(g,a,y-41,a+len,y-41,'#247b99',4);arrow(g,b,y-41,b-len,y-41,'#247b99',4);tag(g,'合力：引力',250,36,'#287d96');$('force-result').textContent='距离较大：引力占优势；很远时相互作用会非常弱。'}
  else{tag(g,'合力近似为零',250,36,'#3b7d73');$('force-result').textContent='平衡距离：引力和斥力相互平衡，合力近似为零。'}
@@ -267,9 +267,9 @@ function drawBall(dt){let [g,w,h]=ctx('ballCanvas');clear(g,w,h);const floor=h-3
  let e=ballEnergy/100,hg=215*e,y=floor-22-hg;
  if(bouncing){const oldAge=ballAge;ballAge=Math.min(1,ballAge+dt/1.4);if(oldAge<.5&&ballAge>=.5){ballEnergy=ballOld*.68;updateBall();hg=215*ballEnergy/100}if(ballAge>=1){bouncing=false}if(ballAge<.5){let p=ballAge*2;y=floor-22-(215*ballOld/100)*(1-p*p)}else{let p=(ballAge-.5)*2;y=floor-22-hg*(2*p-p*p)}}
  // measuring ruler and successive predicted maximum heights
- for(let i=0;i<=10;i++){let yy=floor-i*21.5;line(g,44,yy,62+(i%2===0?8:0),yy,'#6d899b',1.2);if(i%2===0)txt(g,(i*10)+'%',39,yy,10,'#6b8697','right')}line(g,45,floor,45,floor-215,'#6d899b',1.5);
- for(let n=0;n<=4;n++){let eg=Math.pow(.68,n),yy=floor-22-215*eg;line(g,95,yy,gx-35,yy,'#92a9b7',1,[5,5]);txt(g,'第'+n+'次顶点',89,yy,12,'#637e90','right')}
- const yy=floor-22-hg;line(g,gx+31,yy,gx+139,yy,'#bb824a',1.4,[4,4]);txt(g,'回弹高度',gx+149,yy,13,'#b27b40','left',true);
+ for(let i=0;i<=10;i++){let yy=floor-22-i*21.5;line(g,44,yy,62+(i%2===0?8:0),yy,'#6d899b',1.2);if(i%2===0)txt(g,(i*10)+'%',39,yy,10,'#6b8697','right')}line(g,45,floor-22,45,floor-237,'#6d899b',1.5);
+ for(let n=0;n<=4;n++){let eg=Math.pow(.68,n),yy=floor-22-215*eg;line(g,169,yy,gx-35,yy,'#92a9b7',1,[5,5]);txt(g,'第'+n+'次顶点',82,yy,12,'#637e90','left')}
+ const yy=floor-22-hg;line(g,gx+31,yy,gx+95,yy,'#bb824a',1.4,[4,4]);txt(g,'回弹高度',gx+36,Math.min(floor-7,yy+16),12,'#b27b40','left',true);
  const shadowRadius=15+18*(1-(floor-22-y)/215);ellipse(g,gx,floor+4,shadowRadius,5,'#4b637438');sphere(g,gx,y,22,'#db9a51');
  if(bouncing&&Math.abs(y-(floor-22))<13){glow(g,gx,floor,50,'#f4b35a55');for(let k=0;k<5;k++)line(g,gx-29+k*14,floor,gx-45+k*22,floor-10,'#df9b4e',2)}
  tag(g,'机械能 '+Math.round(ballEnergy)+' / 100',w-131,30,'#3a7487',15);tag(g,'内能 '+Math.round(100-ballEnergy)+' / 100',w-131,67,'#b17535',15)
