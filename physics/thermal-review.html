@@ -35,7 +35,7 @@ main{min-width:0;padding:34px clamp(17px,4vw,52px) 70px;max-width:1160px;width:1
 <script>
 'use strict';
 const $=id=>document.getElementById(id), $$=s=>Array.from(document.querySelectorAll(s));
-const STORE='thermal-review-13-14-v1', defaults={done:[],latest:{},sessions:[],diffRecords:[],heatRecords:[],heatNote:''};
+const STORE='thermal-review-13-14-v1'+(new URLSearchParams(location.search).has('qa')?'-qa':''), defaults={done:[],latest:{},sessions:[],diffRecords:[],heatRecords:[],heatNote:''};
 let saved;try{saved=JSON.parse(localStorage.getItem(STORE)||'null')}catch{}let state={...defaults,...(saved||{})};
 function save(){try{localStorage.setItem(STORE,JSON.stringify(state))}catch{}}
 function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
