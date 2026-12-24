@@ -1,0 +1,277 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#135e52"><title>特殊四边形 · 错题几何课堂</title><style>
+:root{--ink:#172c32;--muted:#62757a;--green:#135e52;--green2:#e4f2ee;--blue:#2563b3;--orange:#d97b24;--paper:#f5f8f7;--border:#d9e2df;--red:#ac4036;--star:#e69a22;background:var(--paper);font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;color:var(--ink);font-size:16px}
+*{box-sizing:border-box}body{margin:0}button{font:inherit;cursor:pointer;min-height:42px;border:1px solid var(--border);background:white;color:var(--ink);border-radius:8px;padding:8px 13px;font-weight:600;transition:background .12s,border .12s}button:hover{background:#eff8f5;border-color:#9dbdb3}button:focus-visible,input:focus-visible{outline:3px solid #71a8f0;outline-offset:3px}button:disabled{opacity:.46;cursor:default}button.primary{background:var(--green);color:white;border-color:var(--green)}button.primary:hover{background:#0e4b41}button.small{min-height:35px;padding:5px 9px;font-size:14px}.bar{min-height:76px;padding:12px clamp(16px,3.4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:16px;background:white;border-bottom:1px solid var(--border)}.brand{display:flex;align-items:center;gap:13px}.brand-icon{display:grid;place-items:center;background:var(--green);color:white;border-radius:12px;width:47px;height:47px;font-size:36px;line-height:1}.brand h1{font-size:23px;margin:0;letter-spacing:.025em}.brand p{font-size:13px;margin:3px 0;color:var(--muted)}.shell{max-width:1600px;margin:0 auto;padding:20px clamp(16px,2.5vw,40px) 36px;display:grid;grid-template-columns:258px minmax(0,1fr);gap:20px;align-items:start}.sidebar{position:sticky;top:18px;background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;max-height:calc(100vh - 36px);display:flex;flex-direction:column}.side-top{display:flex;align-items:center;justify-content:space-between;padding:17px 15px 12px}.side-top h2{font-size:18px;margin:0}.side-top span{font-size:13px;color:var(--muted)}.filter-row{display:flex;gap:5px;padding:0 11px 10px}.filter{font-size:12px;min-height:32px;padding:5px 7px;white-space:nowrap;font-weight:500}.filter.active{background:var(--green2);color:var(--green);border-color:#88b8aa}.sort{background:#f5f8f7;border:0;border-radius:0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;align-items:center;min-height:34px;font-weight:500;padding:5px 15px}.question-list{overflow-y:auto;min-height:0;flex:1}.qitem{display:grid;grid-template-columns:41px 1fr;gap:6px;width:100%;border:0;border-bottom:1px solid #edf1ef;border-radius:0;text-align:left;padding:11px 12px;min-height:58px;line-height:1.2;background:white;font-weight:500}.qitem.active{background:var(--green2);box-shadow:inset 4px 0 var(--green)}.qitem:hover{background:#eff7f4}.qno{font-weight:750;font-size:20px;color:var(--green);align-self:center}.qname{font-size:13.5px;display:block;line-height:1.25;overflow:hidden}.qstars{font-size:13px;letter-spacing:1px;color:var(--star);margin-top:5px;display:block}.qstars .empty,.rating .empty{color:#c7d2ce}.side-bottom{padding:12px 14px;background:#f1f8f5;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}.side-bottom b{font-size:13px;color:var(--green)}.side-bottom p{line-height:1.6;margin:4px 0 0}.workspace{min-width:0}.question-panel,.model-panel,.explain-panel{background:white;border:1px solid var(--border);border-radius:14px}.question-panel{padding:21px 24px;margin-bottom:16px}.q-header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid var(--border);padding-bottom:15px}.qmeta{font-size:13px;color:var(--muted);font-weight:600}.q-header h2{font-size:clamp(20px,2.1vw,30px);margin:5px 0 0;line-height:1.3}.rating{text-align:right;flex-shrink:0;display:flex;flex-direction:column;gap:5px}.rating span:first-child{font-size:21px;color:var(--star);letter-spacing:1px;white-space:nowrap}.rating .level{font-size:14px;color:var(--muted)}.rating.hard .level{color:var(--red);font-weight:700}.prompt{font-size:18px;line-height:1.7;margin:16px 0 14px;font-weight:500}.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.option{display:flex;gap:7px;align-items:center;justify-content:flex-start;text-align:left;min-height:49px;font-size:16px;font-weight:500;padding:10px}.option strong{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#edf3f1;color:var(--green);flex-shrink:0;font-size:14px}.option.correct{background:#e4f7e9;border-color:#479d63;color:#155f30}.option.incorrect{background:#fff0ec;border-color:#d69789;color:#a43529}.feedback{color:var(--green);font-size:14px;min-height:0;margin-top:7px}.feedback:empty{margin:0}.answerline{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:9px;min-height:35px}.text-btn{border:0;padding:2px 0;color:var(--green);background:transparent;min-height:31px;font-size:14px;text-decoration:underline;text-underline-offset:3px}.text-btn:hover{background:transparent}.answerline span{font-size:14px;color:var(--green);font-weight:650}.model-area{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(310px,.9fr);gap:16px;align-items:start}.panel-head{padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--border)}.panel-head h3{font-size:18px;margin:0 0 4px}.panel-head span{font-size:13px;color:var(--muted)}.board{position:relative;padding:12px 12px 6px;background:#fcfefd;background-image:linear-gradient(#e9efed 1px,transparent 1px),linear-gradient(90deg,#e9efed 1px,transparent 1px);background-size:25px 25px;overflow:hidden}.board canvas{display:block;width:100%;height:auto;aspect-ratio:920/560;min-height:230px;touch-action:none}.legend{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;font-size:12px;color:var(--muted);padding:6px}.legend span{display:flex;align-items:center;gap:5px}.legend i{height:3px;width:20px;background:#29474e}.legend .helper{background:#3b8d85}.legend .focus{background:#e88a2a}.controls:empty,.metrics:empty{display:none}.controls{border-top:1px solid var(--border);padding:13px 16px;display:grid;gap:11px}.control-row{display:grid;grid-template-columns:110px 1fr 68px;gap:10px;align-items:center}.control-row label{font-size:14px;color:var(--ink);font-weight:600}.control-row input{width:100%;accent-color:var(--green)}.control-row output{text-align:right;font-size:14px;font-variant-numeric:tabular-nums;color:var(--green);font-weight:600}.control-actions{display:flex;flex-wrap:wrap;gap:7px}.metrics{padding:12px 16px;background:#f1f8f5;border-radius:0 0 14px 14px;display:flex;gap:18px;flex-wrap:wrap;color:var(--green);font-size:14px}.metric strong{font-size:17px;margin-left:3px}.explain-panel{overflow:hidden}.step-dots{display:flex;gap:7px;padding:13px 16px 0}.step-dot{border-radius:50%;width:34px;min-height:34px;padding:0;font-size:14px;border-color:#c9d7d2}.step-dot.active{background:var(--green);color:white;border-color:var(--green)}.step-dot.done{background:#e4f2ee;color:var(--green);border-color:#a0c7ba}.step-content{padding:15px 17px;min-height:215px;font-size:17px;line-height:1.7}.step-content h4{margin:0 0 10px;font-size:20px;color:var(--green)}.step-content p{margin:0 0 10px}.step-content .formula{font-family:"Microsoft YaHei",sans-serif;font-weight:700;color:#154b80;background:#eef5fc;padding:12px 14px;border-left:3px solid #4682c5;border-radius:3px;line-height:1.55}.step-content .all-item{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);font-size:15px}.all-item h4{font-size:16px}.step-actions{display:flex;gap:10px;padding:0 16px 15px}.step-actions button{flex:1}.tip{border-top:1px solid #f0dbcc;background:#fff7ee;padding:13px 16px;font-size:14px;line-height:1.65;color:#794e29}.tip b{color:#a45420}.lesson-nav{display:flex;align-items:center;justify-content:space-between;margin:16px 0 0;color:var(--muted);font-size:14px}.lesson-nav button{min-width:90px}.projected .shell{grid-template-columns:minmax(0,1fr);max-width:1500px}.projected #sidebar{display:none}.projected .prompt{font-size:21px}.projected .step-content{font-size:20px}.projected canvas{max-height:61vh}
+@media(max-width:1150px){.shell{grid-template-columns:220px minmax(0,1fr);gap:15px}.model-area{grid-template-columns:1fr}.model-panel .board canvas{max-height:530px}.options{grid-template-columns:repeat(2,minmax(0,1fr))}.step-content{min-height:145px}.sidebar{max-height:calc(100vh - 36px)}}@media(max-width:680px){.bar{padding:10px 13px}.brand-icon{width:40px;height:40px}.brand h1{font-size:20px}.brand p{font-size:12px}.shell{display:flex;flex-direction:column;padding:10px 10px 24px;gap:10px}.sidebar{position:static;max-height:unset;width:100%;border-radius:11px}.side-top{padding:11px 12px 8px}.filter-row{padding:0 12px 8px}.question-list{display:grid;grid-auto-flow:column;grid-auto-columns:114px;overflow:auto;max-height:95px}.qitem{grid-template-columns:1fr;gap:3px;border-right:1px solid var(--border);padding:10px;min-height:83px}.qno{font-size:18px}.qname{font-size:12px}.qstars{margin-top:4px;font-size:12px}.side-bottom{display:none}.workspace{width:100%}.question-panel{padding:14px 13px}.q-header h2{font-size:22px}.qmeta{font-size:12px}.rating span:first-child{font-size:18px}.rating .level{font-size:12px}.prompt{font-size:16px}.options{gap:6px}.option{font-size:14px;min-height:46px;padding:8px;line-height:1.25}.model-area{gap:14px}.board{padding:5px}.board canvas{min-height:190px}.control-row{grid-template-columns:90px 1fr 54px}.control-row label{font-size:13px}.projected .prompt{font-size:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style></head>
+<body><header class="bar"><div class="brand"><span class="brand-icon">◇</span><div><h1>特殊四边形</h1><p>13道错题 · 几何模型讲解</p></div></div><button id="projection" class="plain">投屏模式</button></header>
+<main class="shell"><aside id="sidebar" class="sidebar"><div class="side-top"><h2>题目目录</h2><span id="count">13题</span></div><div class="filter-row"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="easy">1–2星</button><button class="filter" data-filter="mid">3星</button><button class="filter" data-filter="hard">4–5星</button></div><button id="sort" class="sort">按难度排序 <span>⇅</span></button><div id="questionList" class="question-list"></div><div class="side-bottom"><b>今晚建议</b><p>先讲判定与基本性质，再讲旋转、面积和动点。第54题留作拔高。</p></div></aside>
+<section class="workspace"><div class="question-panel"><div class="q-header"><div><div id="qmeta" class="qmeta"></div><h2 id="qtopic"></h2></div><div id="rating" class="rating"></div></div><div id="prompt" class="prompt"></div><div id="options" class="options"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="answerline"><button id="showAnswer" class="text-btn">查看原作答与正确答案</button><span id="answer" hidden></span></div></div>
+<div class="model-area"><section class="model-panel"><div class="panel-head"><div><h3>几何模型</h3><span id="diagramHint">按讲解步骤显示辅助线</span></div><button id="resetModel" class="plain small">重置模型</button></div><div class="board"><canvas id="diagram" width="920" height="560" aria-label="可交互几何图形"></canvas><div class="legend"><span><i class="base"></i>原图</span><span><i class="helper"></i>辅助线</span><span><i class="focus"></i>当前关系</span></div></div><div id="controls" class="controls"></div><div id="metrics" class="metrics" aria-live="polite"></div></section>
+<section class="explain-panel"><div class="panel-head"><div><h3>分步讲解</h3><span id="stepCount">观察题目</span></div><button id="allSteps" class="plain small">展开全部</button></div><div id="stepNav" class="step-dots"></div><div id="stepText" class="step-content"></div><div class="step-actions"><button id="prevStep" class="plain">上一步</button><button id="nextStep" class="primary">开始讲解</button></div><div id="pitfall" class="tip"></div></section></div>
+<footer class="lesson-nav"><button id="prevQ" class="plain">上一题</button><span id="position"></span><button id="nextQ" class="primary">下一题</button></footer></section></main><script>
+const Q=[
+{n:53,stars:2,topic:"垂直平分线与正方形",q:"平行四边形 ABCD 中，AB=BC 且 AB⊥BC。E 在 CD 越过 D 的延长线上，过 C 作 CF⊥AE 于 F。若 F 是 AE 的中点，CE=8√2，ABCD 的面积是多少？",opts:["16","32","64","128"],wrong:"D",ans:"C",hint:"先判断 ABCD 是什么特殊四边形，再观察 F 的两个条件。",steps:[["先判定正方形","邻边 AB=BC 且 AB⊥BC，原图是平行四边形，故 ABCD 是正方形。","AB=BC=CD=DA"],["找到垂直平分线","F 是 AE 中点，CF⊥AE。垂直平分线上的点到两端点距离相等。","CA=CE=8√2"],["利用对角线","设边长 a，直角三角形 ABC 由勾股定理得 AC²=2a²。","2a²=(8√2)²=128"],["计算面积","要求的是正方形的面积，不是对角线平方。","S=a²=64，选 C"]],pit:"128 是对角线平方，正方形面积是它的一半。"},
+{n:54,stars:5,topic:"动点轨迹与圆的最值",q:"菱形 ABCD 的边长为 4，∠ABC=60°。E 在 BC 上，F 为 AE 中点，G 在 DE 上且 FG=FE（G 与 E 不重合）。CG 的最小值是多少？",opts:["2","2√3","√3+2","2√3−2"],wrong:"B",ans:"D",hint:"拖动 E，观察 G 的运动轨迹：G 并不是随意运动的。",steps:[["从中点和等长找圆","FA=FE=FG，因此 A、E、G 在以 F 为圆心、AE 为直径的圆上。直径所对圆周角是直角。","∠AGE=90°"],["找到固定圆","D、G、E 共线，所以 ∠AGD=90°。G 始终在以 AD 为直径的固定圆上，圆心 M 是 AD 中点。","MG=AD/2=2"],["求 C 到圆心的距离","作 CM⊥AD。∠CDA=60°，CD=4，垂足就是 M；DM=2，用勾股定理。","CM=√(4²−2²)=2√3"],["找最近点","C 在圆外，从 C 到圆心 M 连线与圆的近侧交点距离最短。当 G、C、M 共线时取到。此时 E 在 BC 内。","CG最小=2√3−2，选 D"]],pit:"2√3 是 C 到圆心的距离，圆的半径 2 还要减去。"},
+{n:55,stars:4,topic:"直角相似与中点",q:"正方形 ABCD 的边长为 3。E 在对角线 AC 上，经 E 作 BE 的垂线，与 CD 交于 F，与 BC 越过 C 的延长线交于 G。若 F 是 EG 的中点，则 EG 多长？",opts:["4","2√5","5","3√2"],wrong:"D",ans:"B",hint:"F 是中点是关键。过 E 作水平辅助线 EK，交 BC 于 K。",steps:[["设未知量","设 E 的坐标为 (t,t)，AB、BC 均为 3。过 E 作 EK⊥BC，K 在 BC 上。","BK=t，EK=3−t"],["利用中点","F 是 EG 中点且 F 在 CD 上，CD 的高度为 3。E 到 CD 的距离等于 G 到 CD 的距离。","CG=3−t；KG=2(3−t)"],["利用直角相似","BE⊥EG，EK⊥BK。∠EBK=∠GEK，两个直角三角形 BKE 与 EKG 相似。","BK/EK=EK/KG=1/2 ⇒ t=1"],["勾股计算","因此 EK=2、KG=4。在直角三角形 EKG 中用勾股定理。","EG=√(2²+4²)=2√5，选 B"]],pit:"EG 不是正方形的对角线！中点条件才能把两个未知量联系起来。"},
+{n:56,stars:3,topic:"等面积求高",q:"一个大正方形 ABCD 由四个全等的直角三角形和中央的小正方形拼成。△ABE 是其中一个，AB 为斜边，AE=4，BE=3，E 位于大正方形内。求 △CDE 的面积。",opts:["6","13/2","15/2","25/2"],wrong:"C",ans:"B",hint:"先求大正方形的边长，再求 E 到 CD 的垂直距离。",steps:[["用勾股定理求边长","△ABE 的直角边分别为 4 和 3，AB 是斜边。","AB=√(4²+3²)=5"],["等面积法","过 E 作 EK⊥AB。△ABE 的面积可以用两直角边，也可以用底 AB 与高 EK。","½×4×3=½×5×EK ⇒ EK=12/5"],["求另一段高","AB 与 CD 平行，相距 5；延长 EK 交 CD 于 L，KL=5。","EL=5−12/5=13/5"],["算面积","CD=5，三角形 CDE 的高是 EL，而不是 AE 或 BE。","S=½×5×13/5=13/2，选 B"]],pit:"两直角边 4 和 3 不是 △CDE 的高；要先用等面积法。"},
+{n:60,stars:4,topic:"双角平分线",q:"矩形 ABCD 中，∠BAD 的角平分线交 BC 于 E，且 ED 平分 ∠AEC。若 AB=2，求 △ADE 的面积。",opts:["2","2√2","4","4√2"],wrong:"D",ans:"B",hint:"找角平分线上的点，分别向角的两边作垂线。",steps:[["第一个角平分线","∠BAD=90°，AE 平分它，所以 ∠BAE=45°。△ABE 为等腰直角三角形。","BE=AB=2"],["第二个角平分线","D 在 ∠AEC 的平分线 ED 上。作 DK⊥AE，因为 DC⊥EC，D 到角两边的距离分别为 DK、DC。","DK=DC=2"],["构造等腰直角三角形","△ADK 中，∠DAK=45°，∠AKD=90°，所以 AD 是等腰直角三角形的斜边。","AD=√2×DK=2√2"],["求面积","以 AD 为底，E 到 AD 的距离等于 AB=2。","S△ADE=½×2√2×2=2√2，选 B"]],pit:"角平分线说的是到两边的垂直距离相等，不是随意两条连线。"},
+{n:62,stars:4,topic:"外角定理与菱形面积",q:"平行四边形 ABCD 的对角线交于 O，且 ∠AOD=2∠OAB。过 D 作 AC 的平行线，过 C 作 BD 的平行线，两线交于 P。若 AD=6，AC=10，求菱形 CODP 的面积。",opts:["15","24","30","48"],wrong:"C",ans:"B",hint:"角度关系是突破口；先判断 ABCD 的形状。",steps:[["用三角形外角","OD 是 OB 的反向延长线，∠AOD 是 △AOB 的外角。","∠AOD=∠OAB+∠ABO"],["证明两对角线相等","又 ∠AOD=2∠OAB，因此 ∠OAB=∠ABO，OA=OB。平行四边形对角线互相平分。","AC=BD ⇒ ABCD 是矩形"],["求矩形面积","AD=6，AC=10，用勾股定理求 AB。","AB=√(10²−6²)=8，面积=48"],["面积转化","对角线将矩形分成四个等面积三角形，S△COD=12。CODP 是由两块等面积三角形组成的菱形。","S菱形=2×12=24，选 B"]],pit:"菱形并不等于整个矩形；先求出底部那个小三角形的面积。"},
+{n:63,stars:2,topic:"菱形判定",q:"矩形 ABCD 的对角线 AC 中点为 O。过 O 作 AC 的垂线，分别交 AB、CD 于 E、F，且 E、F 在相应边上。连接 A、E、C、F，得到的四边形一定是哪一种？",opts:["正方形","菱形","等腰梯形","直角梯形"],wrong:"C",ans:"B",hint:"看四边形 AECF 的两条对角线是哪两条。",steps:[["找中点","O 是 AC 的中点。","AO=OC"],["用平行线找相等的角","AB∥CD，并且 AC⊥EF。","∠EAO=∠FCO，∠AOE=∠COF=90°"],["证明另一条对角线也平分","△AOE 与 △COF 两角及夹边对应相等，ASA 全等。","OE=OF"],["选判定条件","两条对角线互相平分，且互相垂直，所以 AECF 是菱形。没有 AC=EF 的条件。","一定是菱形，选 B"]],pit:"垂直平分判菱形；若再有对角线相等，才一定是正方形。"},
+{n:65,stars:4,topic:"60°旋转与等边三角形",q:"平行四边形 ABCD 满足 AB=BC=4，∠ABC=60°。E 在 BC 上且 BE=1。过 A 作射线 AF，使 ∠EAF=60° 且射线交 CD 于 F。△EAF 的三条边有什么关系？",opts:["仅 AE=EF","AE=AF=EF","仅 AF=EF","EF=2AE"],wrong:"A",ans:"B",hint:"点击播放旋转：看 △ABE 绕 A 旋转 60° 后，B 和 E 分别去哪。",steps:[["构造等边三角形","AB=BC 且夹角 ∠ABC=60°，所以 △ABC 是等边三角形。","AB=AC，∠BAC=60°"],["绕 A 旋转 60°","将 △ABE 向 AC 一侧旋转 60°。B 旋转后恰好与 C 重合。","B → C"],["找到 E 的对应点","BC 的方向随旋转转到 CD 方向；E 的对应点恰在 CD 上，且 AE 与它的连线夹角为 60°。","E → F，CF=BE=1；AE=AF"],["证明等边","AE=AF，且 ∠EAF=60°。等腰三角形顶角为 60° 时是等边三角形。","AE=AF=EF，选 B"]],pit:"不只是两边相等；两边相等且夹角为60°，三个角都为60°。"},
+{n:66,stars:2,topic:"对角线互相垂直平分",q:"Rt△ABC 中，∠ACB=90°，D 是 AB 的中点。过 D 作 AB 的垂线交 BC 于 E，在 DE 越过 D 的延长线上取 F，使 DF=DE。四边形 AEBF 一定是什么图形？",opts:["一般的等腰梯形","一定是正方形","一定是矩形","一定是菱形"],wrong:"B",ans:"D",hint:"AEBF 的两条对角线是 AB 与 EF。看它们的关系。",steps:[["找两个中点","D 是 AB 的中点，又 DE=DF，E、D、F 共线。","AD=DB；DE=DF"],["先判平行四边形","AB、EF 是四边形 AEBF 的对角线，且互相平分。","AEBF 是平行四边形"],["再用垂直条件","AB⊥EF，平行四边形的对角线互相垂直可以判定菱形。","AEBF 是菱形"],["排除正方形","题目没有 AB=EF 的条件，因此不一定是正方形或矩形。","选 D"]],pit:"对角线垂直平分只保证菱形；相等才能进一步判定正方形。"},
+{n:69,stars:3,topic:"90°旋转模型",q:"正方形 ABCD 和正方形 AEFG 共用顶点 A。沿各自的顺序绕行时方向相同。将较小的正方形绕 A 转过一个角度后，线段 BE 和 DG 的关系是什么？",opts:["BE=2DG","DG=2BE","BE=DG","只有两正方形边长相等时才相等"],wrong:"A",ans:"C",hint:"拖动角度，无论小正方形怎么转，观察 BE 和 DG 的长度。",steps:[["找两组等边","两个正方形分别满足 AB=AD、AE=AG。","∠BAD=∠EAG=90°"],["找同向旋转","AB 转到 AD 和 AE 转到 AG 都是同方向旋转90°。","B ↔ D，E ↔ G"],["整体旋转三角形","将 △ABE 绕 A 旋转90°，对应到 △ADG。旋转保持图形形状和大小。","△ABE≌△ADG"],["对应线段相等","BE 对应 DG，不受小正方形旋转角度影响。","BE=DG，选 C"]],pit:"不是两个正方形全等，而是两个三角形全等。"},
+{n:74,stars:1,topic:"菱形对角线平分内角",q:"在一个40°角的两条边上，以顶点 A 为起点各截取1个单位，得到 B、D。分别以 B、D 为圆心、以1为半径画弧，取不同于 A 的交点 C。求 ∠BDC。",opts:["64°","66°","68°","70°"],wrong:"B",ans:"D",hint:"由两次截取和圆弧半径，你能找到几条相等的边？",steps:[["读出四条边相等","AB=AD=1；圆弧半径说明 BC=DC=1。","AB=BC=CD=DA"],["判定菱形","四条边相等的四边形是菱形，邻角互补。","∠ADC=180°−40°=140°"],["利用对角线性质","菱形的对角线 BD 平分 D 点的内角。","∠ADB=∠BDC"],["计算角度","只需将 D 点内角除以2。","∠BDC=140°÷2=70°，选 D"]],pit:"不能直接拿40°除以2；先求 D 点的内角。"},
+{n:77,stars:3,topic:"中位线与动点最大值",q:"矩形 ABCD 的 AB=8、AD=6。E、F 分别在 AD、CD 上运动，允许取端点。G 是 BE 的中点，H 是 EF 的中点。求 GH 的最大值。",opts:["4","5","6","10"],wrong:"A",ans:"B",hint:"拖动 E 和 F：试着找 GH 到底受谁影响。",steps:[["连 BF","G 是 BE 中点，H 是 EF 中点，把它们放到同一个 △BEF 中。","BG=GE；EH=HF"],["应用中位线","GH 是 △BEF 的中位线。","GH∥BF，GH=½BF"],["寻找 BF 最大值","F 在 CD 上，BC=6，CF≤8。在直角 △BCF 中用勾股定理。","BF²=6²+CF²≤100"],["取端点","F 与 D 重合时 BF=BD=10。E 的位置不影响结果。","GH最大=10/2=5，选 B"]],pit:"不是 AB 的一半。要先用中位线转化为 BF，再找最大值。"},
+{n:81,stars:3,topic:"面积不变量",q:"平行四边形 ABCD 中，E、G 分别是 AD、BC 的中点。F、H 分别在 AB、CD 内运动，且 AF=CH。下列哪个量一定不变？",opts:["EFGH 的周长","∠EFG 的大小","EFGH 的面积","FH 的长度"],wrong:"A",ans:"C",hint:"拖动 F，H 将同步移动；观察面积、周长、角度和 FH。",steps:[["连接 EG","E、G 是 AD、BC 中点。由于 AD∥BC 且 AD=BC，AE∥BG、AE=BG。","ABGE 是平行四边形"],["固定底边","EG∥AB∥CD，且 EG=AB，所以 EG 固定。","EG 的长度不变"],["固定两侧的高","F、H 在两条固定平行线上，到 EG 的垂直距离恒定。△EFG、△EHG 同底等高。","S△EFG、S△EHG 各自固定"],["两块面积相加","四边形面积等于 EG 两侧三角形的面积之和。","S EFGH=½S ABCD，一定不变，选 C"]],pit:"周长、角度、FH 会改变；固定底与固定高才是面积不变的关键。"}
+];
+
+</script><script>
+"use strict";
+const $=id=>document.getElementById(id), root=document.body;
+const levels=["","基础","基础应用","中等","较难","综合压轴"];
+const lessons=Q.slice().sort((a,b)=>a.n-b.n);
+let current=74, filter="all", sortDifficulty=true, step=0, expanded=false, revealed=false, selected="", anim=0;
+const defaults={e54:1.1,rot65:0,rot69:-22,e77:2,f77:2.7,f81:2};
+let state={...defaults};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const active=()=>lessons.find(q=>q.n===current);
+const visible=()=>lessons.filter(q=>filter==="all"||(filter==="easy"&&q.stars<=2)||(filter==="mid"&&q.stars===3)||(filter==="hard"&&q.stars>=4)).sort((a,b)=>sortDifficulty?a.stars-b.stars||a.n-b.n:a.n-b.n);
+const stars=n=>"★".repeat(n)+'<span class="empty">'+"☆".repeat(5-n)+'</span>';
+function drawList(){
+ const list=visible(); $("count").textContent=list.length+"题";
+ $("questionList").innerHTML=list.map(q=>'<button class="qitem '+(q.n===current?'active':'')+'" data-n="'+q.n+'" aria-label="第'+q.n+'题，'+q.stars+'星，'+esc(q.topic)+'"><span class="qno">'+q.n+'</span><span><span class="qname">'+esc(q.topic)+'</span><span class="qstars">'+stars(q.stars)+'</span></span></button>').join("");
+ document.querySelectorAll(".qitem").forEach(b=>b.addEventListener("click",()=>choose(Number(b.dataset.n))));
+ $("sort").innerHTML=(sortDifficulty?"按难度排序":"按原题号排序")+" <span>⇅</span>";
+ const i=list.findIndex(q=>q.n===current);$("prevQ").disabled=i<=0;$("nextQ").disabled=i<0||i===list.length-1;
+ $("position").textContent=(i+1)+" / "+list.length+" 题";
+}
+function choose(n){
+ cancelAnimationFrame(anim);current=n;step=0;expanded=false;revealed=false;selected="";state={...defaults};
+ render();const el=document.querySelector(".qitem.active");if(el)el.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function render(){
+ const q=active();drawList();
+ $("qmeta").textContent="原题第 "+q.n+" 题";
+ $("qtopic").textContent=q.topic;
+ $("rating").className="rating"+(q.stars>=4?" hard":"");
+ $("rating").innerHTML='<span>'+stars(q.stars)+'</span><span class="level">'+q.stars+' / 5 星 · '+levels[q.stars]+'</span>';
+ $("prompt").textContent=q.q;
+ $("diagramHint").textContent=[54,65,69,77,81].includes(q.n)?"可以调节下方参数，观察图形变化":"按讲解步骤显示关键关系";
+ $("options").innerHTML=q.opts.map((o,i)=>'<button class="option" data-a="'+"ABCD"[i]+'"><strong>'+"ABCD"[i]+'</strong>'+esc(o)+'</button>').join("");
+ document.querySelectorAll(".option").forEach(b=>b.addEventListener("click",()=>{selected=b.dataset.a;revealed=true;updateAnswers()}));
+ updateAnswers();renderSteps();renderControls();draw();
+}
+function updateAnswers(){
+ const q=active();
+ document.querySelectorAll(".option").forEach(b=>{b.classList.toggle("correct",revealed&&b.dataset.a===q.ans);b.classList.toggle("incorrect",revealed&&selected===b.dataset.a&&selected!==q.ans)});
+ $("answer").hidden=!revealed;$("answer").textContent="学生原作答："+q.wrong+"　正确答案："+q.ans+"（"+q.opts["ABCD".indexOf(q.ans)]+"）";
+ $("showAnswer").textContent=revealed?"隐藏答案":"查看原作答与正确答案";
+ $("feedback").textContent=selected?(selected===q.ans?"答对了，接着看图形和推理。":"这次选了 "+selected+"，正确选项是 "+q.ans+"，来看看对应的关键关系。"):"";
+ $("feedback").style.color=selected&&selected!==q.ans?"#a63c33":"#135e52";
+}
+function renderSteps(){
+ const q=active();
+ $("stepCount").textContent=expanded?"全部四步":step===0?"观察题目":"第 "+step+" / 4 步";
+ $("allSteps").textContent=expanded?"收起全部":"展开全部";
+ $("stepNav").innerHTML=[0,1,2,3,4].map(i=>'<button class="step-dot '+((expanded||i===step)?"active":i<step?"done":"")+'" data-step="'+i+'" title="'+(i===0?"观察":"第"+i+"步")+'">'+(i===0?"看":i)+'</button>').join("");
+ document.querySelectorAll(".step-dot").forEach(b=>b.addEventListener("click",()=>setStep(Number(b.dataset.step))));
+ if(expanded){
+  $("stepText").innerHTML=q.steps.map((s,i)=>'<div class="all-item"><h4>'+String(i+1)+'. '+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><div class="formula">'+esc(s[2])+'</div></div>').join("");
+ }else if(step===0){
+  $("stepText").innerHTML='<h4>先观察图形</h4><p>'+esc(q.hint)+'</p><p style="font-size:14px;color:var(--muted)">先让学生说出已知条件和可能用到的性质，再点击开始讲解。</p>';
+ }else{const s=q.steps[step-1];$("stepText").innerHTML='<h4>'+step+'. '+esc(s[0])+'</h4><p>'+esc(s[1])+'</p><div class="formula">'+esc(s[2])+'</div>';}
+ $("prevStep").disabled=step===0&&!expanded;$("nextStep").textContent=step===0?"开始讲解":step===4?"再看一遍":"下一步";
+ $("pitfall").innerHTML=expanded||step===4?"<b>易错提醒：</b>"+esc(q.pit):"<b>讲课提示：</b>先说理由，再写结论。";
+}
+function setStep(s){
+ expanded=false;step=Math.max(0,Math.min(4,s));if(step===4){revealed=true;updateAnswers()}renderSteps();draw();
+}
+$("showAnswer").addEventListener("click",()=>{revealed=!revealed;if(!revealed)selected="";updateAnswers()});
+$("prevStep").addEventListener("click",()=>setStep(expanded?0:step-1));
+$("nextStep").addEventListener("click",()=>setStep(step===4?0:step+1));
+$("allSteps").addEventListener("click",()=>{expanded=!expanded;if(expanded){revealed=true;updateAnswers()}renderSteps();draw()});
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+ filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(e=>e.classList.toggle("active",e===b));const v=visible();if(!v.some(x=>x.n===current))choose(v[0].n);else drawList()
+}));
+$("sort").addEventListener("click",()=>{sortDifficulty=!sortDifficulty;drawList()});
+$("prevQ").addEventListener("click",()=>{const l=visible(),i=l.findIndex(q=>q.n===current);if(i>0)choose(l[i-1].n)});
+$("nextQ").addEventListener("click",()=>{const l=visible(),i=l.findIndex(q=>q.n===current);if(i<l.length-1)choose(l[i+1].n)});
+$("projection").addEventListener("click",()=>{root.classList.toggle("projected");$("projection").textContent=root.classList.contains("projected")?"退出投屏":"投屏模式"});
+$("resetModel").addEventListener("click",()=>{cancelAnimationFrame(anim);state={...defaults};step=0;expanded=false;revealed=false;selected="";updateAnswers();renderControls();renderSteps();draw()});
+document.addEventListener("keydown",e=>{if(["INPUT","BUTTON","SELECT","TEXTAREA"].includes(document.activeElement?.tagName))return;if(e.key==="ArrowRight")$("nextStep").click();if(e.key==="ArrowLeft")$("prevStep").click()});
+function slider(key,label,min,max,stepSize,unit=""){
+ return '<div class="control-row"><label for="'+key+'">'+label+'</label><input id="'+key+'" type="range" min="'+min+'" max="'+max+'" step="'+stepSize+'" value="'+state[key]+'" aria-label="'+label+'"><output id="o-'+key+'">'+Number(state[key]).toFixed(stepSize<1?2:0)+unit+'</output></div>'
+}
+function renderControls(){
+ let n=current, c="", buttons="";
+ if(n===54){c=slider("e54","移动 E（BE）",0,4,.01);buttons='<button class="plain small" id="min54">定位最小值</button>'}
+ if(n===65){c=slider("rot65","旋转角度",0,60,1,"°");buttons='<button class="primary small" id="play65">播放 60° 旋转</button>'}
+ if(n===69){c=slider("rot69","小正方形角度",-180,180,1,"°");buttons='<button class="plain small" id="turn69">自动转动</button>'}
+ if(n===77){c=slider("e77","移动 E（DE）",0,6,.05)+slider("f77","移动 F（DF）",0,8,.05);buttons='<button class="plain small" id="max77">取最大值：F=D</button>'}
+ if(n===81){c=slider("f81","移动 F（AF）",.05,5.95,.05);buttons='<button class="plain small" id="move81">演示面积不变</button>'}
+ $("controls").innerHTML=c+(buttons?'<div class="control-actions">'+buttons+'</div>':"");
+ ["e54","rot65","rot69","e77","f77","f81"].forEach(k=>{const input=$(k);if(input)input.addEventListener("input",()=>{cancelAnimationFrame(anim);state[k]=Number(input.value);syncSlider(k);draw()})});
+ if($("min54"))$("min54").onclick=()=>{state.e54=6-2*Math.sqrt(3);syncSlider("e54");setStep(4)};
+ if($("max77"))$("max77").onclick=()=>{state.f77=0;syncSlider("f77");setStep(4)};
+ if($("play65"))$("play65").onclick=()=>{state.rot65=0;step=2;expanded=false;renderSteps();animateValue("rot65",0,60,1250,()=>setStep(3))};
+ if($("turn69"))$("turn69").onclick=()=>{step=3;renderSteps();animateValue("rot69",-180,180,2700)};
+ if($("move81"))$("move81").onclick=()=>{step=3;renderSteps();animateValue("f81",.05,5.95,2100)};
+}
+function syncSlider(k){
+ let node=$(k);if(!node)return;node.value=state[k];$("o-"+k).textContent=Number(state[k]).toFixed(k.startsWith("rot")?0:2)+(k.startsWith("rot")?"°":"");
+}
+function animateValue(k,a,b,duration,done){
+ cancelAnimationFrame(anim);let start=null;
+ function frame(now){if(start===null)start=now;let t=Math.min(1,(now-start)/duration);state[k]=a+(b-a)*t;syncSlider(k);draw();if(t<1)anim=requestAnimationFrame(frame);else if(done)done()}
+ anim=requestAnimationFrame(frame);
+}
+const canvas=$("diagram"),ctx=canvas.getContext("2d"),W=920,H=560;
+const C={ink:"#29474e",green:"#23897c",orange:"#e27b19",blue:"#286abd",gray:"#9caeab",fill:"rgba(51,137,122,.10)",focus:"rgba(226,123,25,.12)",white:"#fcfefd"};
+const dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+function rot(p,deg){let t=deg*Math.PI/180;return [p[0]*Math.cos(t)-p[1]*Math.sin(t),p[0]*Math.sin(t)+p[1]*Math.cos(t)]}
+function showMetric(items){$("metrics").innerHTML=items.map(([k,v])=>'<span class="metric">'+esc(k)+' <strong>'+esc(v)+'</strong></span>').join("")}
+function draw(){
+ const s=expanded?4:step,n=current,r3=Math.sqrt(3),p={},shapes=[],numeric=[],rightAngles=[],angleMarks=[],hide=new Set();let fixedBounds=null,metric=[];
+ const path=(names,col=C.ink,close=false,fill=null,dash=false,width=3.2)=>shapes.push({typ:"path",names:names.split(" "),col,close,fill,dash,width});
+ const seg=(a,b,col=C.ink,dash=false,w=3.2)=>path(a+" "+b,col,false,null,dash,w);
+ const poly=(names,col=C.ink,fill=null)=>path(names,col,true,fill,false,3.2);
+ const circ=(center,r,col=C.green,dash=true)=>shapes.push({typ:"circle",center,r,col,dash});
+ const right=(a,b,c,col=C.green)=>rightAngles.push({a,b,c,col});
+ const angle=(a,b,c,label,col=C.orange)=>angleMarks.push({a,b,c,label,col});
+ const note=(label,where,dx=0,dy=0,color=C.blue)=>numeric.push({label,where,dx,dy,color});
+ const assign=o=>Object.assign(p,o);
+ const hi=(a,b,at)=>seg(a,b,s===at||s===4?C.orange:C.green,false,4);
+ const aux=(a,b,at=1)=>{if(s>=at)seg(a,b,s===at?C.orange:C.green,true,3.1)};
+ if(n===53){
+  assign({A:[0,8],B:[0,0],C:[8,0],D:[8,8],E:[8,8*Math.SQRT2],F:[4,(8+8*Math.SQRT2)/2]});
+  poly("A B C D",s===1?C.orange:C.ink,s===1?C.focus:null);seg("D","E");seg("A","E");seg("C","F",s===2?C.orange:C.ink);right("A","F","C");right("A","B","C");
+  if(s>=2){hi("A","F",2);hi("F","E",2);seg("A","C",s===2?C.orange:C.green,true,4)}
+  if(s>=3){hi("A","B",3);hi("B","C",3);note("a",mid(p.A,p.B),-24,0);note("a",mid(p.B,p.C),0,26)}
+  if(s===4)poly("A B C D",C.orange,C.focus);note("8√2",mid(p.C,p.E),36,0);
+ }else if(n===54){
+  const E=[state.e54,0],A=[2,2*r3],D=[6,2*r3],v=[D[0]-E[0],D[1]],w=[A[0]-E[0],A[1]],k=(v[0]*w[0]+v[1]*w[1])/(v[0]**2+v[1]**2),G=[E[0]+k*v[0],E[1]+k*v[1]];
+  assign({A,B:[0,0],C:[4,0],D,E,F:mid(A,E),G,M:[4,2*r3]});fixedBounds=[-.6,6.6,-.25,5.8];
+  poly("A B C D");seg("A","E");seg("E","D");seg("F","G",s===1?C.orange:C.ink);seg("C","G",s===4?C.orange:C.blue,false,4.5);
+  if(s>=1){circ("F",dist(p.F,p.E),s===1?C.orange:C.gray);seg("A","G",C.green);right("A","G","E",C.green);note("FA=FE=FG",p.F,-58,-33)}
+  if(s>=2){circ("M",2,s===2?C.orange:C.green);seg("M","G",C.green,true,3.2);note("r=2",mid(p.M,p.G),20,-10)}else hide.add("M");
+  if(s>=3){seg("C","M",s===3?C.orange:C.green,true,4);right("A","M","C");note("CM=2√3",[4,.60],83,0)}
+  note("AD=4",[5,2*r3],18,-22);angle("A","B","C","60°",C.blue);
+  metric=[["BE",state.e54.toFixed(3)],["当前 CG",dist(p.C,p.G).toFixed(3)],["最小值（理论）",s===4?"2√3−2 ≈ 1.464":"移动 E 观察"]];
+ }else if(n===55){
+  assign({A:[0,0],B:[3,0],C:[3,3],D:[0,3],E:[1,1],F:[2,3],G:[3,5],K:[3,1]});
+  poly("A B C D");seg("A","C",C.gray,true);seg("C","G");seg("B","E");seg("E","G",s===4?C.orange:C.ink);right("B","E","G");note("3",mid(p.A,p.B),0,25);
+  if(s>=1){aux("E","K");right("E","K","B");note("3−t",mid(p.E,p.K),0,-18);note("t",mid(p.B,p.K),31,0)}else hide.add("K");
+  if(s>=2){hi("E","F",2);hi("F","G",2);note("等长",p.F,-45,-14)}
+  if(s>=3){poly("B K E",s===3?C.orange:C.green,C.fill);poly("E K G",s===3?C.orange:C.green,C.focus);}
+  if(s===4){note("2",mid(p.E,p.K),0,22);note("4",mid(p.K,p.G),28,0)}
+ }else if(n===56){
+  assign({A:[0,0],B:[5,0],C:[5,5],D:[0,5],E:[3.2,2.4],K:[3.2,0],L:[3.2,5]});
+  poly("A B C D");poly("A E B",s===1?C.orange:C.ink,s===1?C.focus:null);right("A","E","B");poly("D E C",s===4?C.orange:C.ink,s===4?C.focus:null);note("4",mid(p.A,p.E),-13,-14);note("3",mid(p.B,p.E),25,4);
+  if(s>=1)note("5",mid(p.A,p.B),0,25);
+  if(s>=2){hi("E","K",2);right("E","K","A");note("12/5",mid(p.E,p.K),32,0)}else hide.add("K");
+  if(s>=3){hi("E","L",3);right("E","L","D");note("13/5",mid(p.E,p.L),38,0)}else hide.add("L");
+ }else if(n===60){
+  assign({A:[0,0],B:[2,0],C:[2,2*Math.SQRT2],D:[0,2*Math.SQRT2],E:[2,2],K:[Math.SQRT2,Math.SQRT2]});
+  poly("A B C D");seg("A","E");seg("D","E");note("2",mid(p.A,p.B),0,25);
+  if(s>=1){poly("A B E",s===1?C.orange:C.green,s===1?C.focus:null);angle("B","A","E","45°");note("2",mid(p.B,p.E),28,0)}
+  if(s>=2){hi("D","K",2);right("D","K","A");right("D","C","E");hi("D","C",2);note("2",mid(p.D,p.K),-25,-15)}else hide.add("K");
+  if(s>=3){poly("A D K",s===3?C.orange:C.green,s===3?C.focus:null);note("2√2",mid(p.A,p.D),-37,0)}
+  if(s===4)poly("A D E",C.orange,C.focus)
+ }else if(n===62){
+  assign({A:[0,6],B:[8,6],C:[8,0],D:[0,0],O:[4,3],P:[4,-3]});
+  poly("A B C D",s>=2?C.green:C.ink);seg("A","C");seg("B","D");poly("C O D P",s===4?C.orange:C.ink,s===4?C.focus:null);note("6",mid(p.A,p.D),-28,0);
+  if(s>=1){poly("A O B",s===1?C.orange:C.green,s===1?C.focus:null);angle("A","O","D","2α");angle("O","A","B","α")}
+  if(s>=2){hi("A","O",2);hi("O","B",2)}
+  if(s>=3){note("8",mid(p.A,p.B),0,-23);right("A","D","C");note("AC=10",mid(p.O,p.C),35,-18)}
+  if(s>=4){poly("C O D",C.orange,C.focus);seg("C","D",C.orange);note("12",[(p.C[0]+p.O[0]+p.D[0])/3,1],0,0);note("12",[4,-1],0,0)}
+ }else if(n===63){
+  assign({A:[0,3],B:[6,3],C:[6,0],D:[0,0],O:[3,1.5],E:[3.75,3],F:[2.25,0]});
+  poly("A B C D");poly("A E C F",s===4?C.orange:C.ink,s===4?C.focus:null);seg("A","C",s===1?C.orange:C.green,true);seg("E","F",C.green,true);right("A","O","E");
+  if(s>=1){hi("A","O",1);hi("O","C",1)}
+  if(s>=2){angle("E","A","O","α");angle("F","C","O","α")}
+  if(s>=3){poly("A O E",s===3?C.orange:C.green,C.fill);poly("C O F",s===3?C.orange:C.green,C.fill);hi("E","O",3);hi("O","F",3)}
+ }else if(n===65){
+  assign({A:[0,0],B:[4,0],C:[2,2*r3],D:[-2,2*r3],E:[3.5,r3/2],F:[1,2*r3]});
+  poly("A B C D");seg("A","E");seg("A","F");seg("E","F",s===4?C.orange:C.ink);note("1",mid(p.B,p.E),25,4);
+  if(s>=1){poly("A B C",s===1?C.orange:C.green,s===1?C.focus:null);angle("C","A","B","60°",C.blue)}
+  if(s>=2||state.rot65>0){
+   p["B′"]=rot(p.B,state.rot65);p["E′"]=rot(p.E,state.rot65);
+   poly("A B E",C.green,C.fill);poly("A B′ E′",C.orange,C.focus);circ("A",dist(p.A,p.E),C.gray,true);
+   if(state.rot65<1||state.rot65>59){hide.add("B′");hide.add("E′")}
+  }
+  if(s>=3){note("1",mid(p.C,p.F),0,-22);hi("A","E",3);hi("A","F",3);angle("E","A","F","60°")}
+  if(s===4)poly("A E F",C.orange,C.focus);
+  metric=[["旋转角",Math.round(state.rot65)+"°"],["AE",dist(p.A,p.E).toFixed(2)],["AF",dist(p.A,p.F).toFixed(2)],["EF",dist(p.E,p.F).toFixed(2)]];
+ }else if(n===66){
+  assign({A:[0,3],B:[5,0],C:[0,0],D:[2.5,1.5],E:[1.6,0],F:[3.4,3]});
+  poly("A B C");poly("A E B F",s>=3?C.orange:C.ink,s>=3?C.focus:null);seg("E","F",s===1?C.orange:C.green,true);right("A","C","B");right("A","D","E");
+  if(s>=1){hi("A","D",1);hi("D","B",1);hi("E","D",1);hi("D","F",1)}
+  if(s>=2)seg("A","B",s===2?C.orange:C.green,true,4)
+ }else if(n===69){
+  const E=rot([2.3,0],state.rot69),G=rot([0,2.3],state.rot69);
+  assign({A:[0,0],B:[4,0],C:[4,4],D:[0,4],E,G,F:[E[0]+G[0],E[1]+G[1]]});fixedBounds=[-3.5,4.5,-3.5,4.5];
+  poly("A B C D");poly("A E F G",C.green,C.fill);seg("B","E",C.orange,false,4.8);seg("D","G",C.blue,false,4.8);
+  if(s>=1){hi("A","B",1);hi("A","D",1);hi("A","E",1);hi("A","G",1)}
+  if(s>=2){angle("B","A","D","90°",C.blue);angle("E","A","G","90°",C.green)}
+  if(s>=3){poly("A B E",C.orange,C.focus);poly("A D G",C.blue,"rgba(40,106,189,.10)")}
+  metric=[["示例 BE",dist(p.B,p.E).toFixed(3)],["示例 DG",dist(p.D,p.G).toFixed(3)],["差",Math.abs(dist(p.B,p.E)-dist(p.D,p.G)).toFixed(3)]];
+ }else if(n===74){
+  const D=[Math.cos(40*Math.PI/180),Math.sin(40*Math.PI/180)];assign({A:[0,0],B:[1,0],C:[1+D[0],D[1]],D});
+  poly("A B C D",s>=1?C.orange:C.ink,s===2?C.focus:null);angle("B","A","D","40°",C.blue);note("1",mid(p.A,p.B),0,25);
+  if(s>=1){note("1",mid(p.A,p.D),-14,-17);note("1",mid(p.D,p.C),0,-23);note("1",mid(p.C,p.B),16,18)}
+  if(s>=2)angle("A","D","C","140°",C.green);
+  if(s>=3){seg("B","D",C.blue,false,4.4);angle("B","D","C","70°",C.orange)}
+ }else if(n===77){
+  const E=[0,state.e77],F=[state.f77,0],B=[8,6];assign({A:[0,6],B,C:[8,0],D:[0,0],E,F,G:mid(B,E),H:mid(E,F)});
+  poly("A B C D");seg("B","E");seg("E","F");seg("G","H",C.orange,false,4.5);note("8",mid(p.A,p.B),0,-23);note("6",mid(p.A,p.D),-25,0);right("B","C","D");
+  if(s>=1)seg("B","F",s===1?C.orange:C.blue,false,4.1);
+  if(s>=2){poly("B E F",C.green,C.fill);seg("G","H",C.orange,false,4.5)}
+  if(s>=3){seg("B","D",C.green,true,3);poly("B C F",s===3?C.orange:C.blue,C.focus);note("CF="+(8-state.f77).toFixed(2),mid(p.C,p.F),0,28)}
+  if(s===4)note("最长 BD=10",mid(p.B,p.D),0,-20);
+  metric=[["BF",dist(p.B,p.F).toFixed(3)],["GH",dist(p.G,p.H).toFixed(3)],["BF / 2",(dist(p.B,p.F)/2).toFixed(3)]];
+ }else if(n===81){
+  const F=[state.f81,0],Hpt=[7.4-state.f81,3];assign({A:[0,0],B:[6,0],C:[7.4,3],D:[1.4,3],E:[.7,1.5],G:[6.7,1.5],F,H:Hpt,X:[F[0],1.5],Y:[Hpt[0],1.5]});
+  poly("A B C D");poly("E F G H",C.blue,"rgba(40,106,189,.13)");seg("E","G",s>=1?C.orange:C.green,true,4);hide.add("X");hide.add("Y");
+  if(s>=1){hi("A","E",1);hi("B","G",1)}
+  if(s>=2){hi("A","B",2);hi("D","C",2);note("EG 固定",mid(p.E,p.G),0,-18)}
+  if(s>=3){seg("F","X",C.orange,true,3.5);seg("H","Y",C.orange,true,3.5);right("F","X","E");right("H","Y","G");poly("E F G",C.orange,"rgba(226,123,25,.13)");poly("E H G",C.green,C.fill);note("h/2",mid(p.F,p.X),25,0);note("h/2",mid(p.H,p.Y),25,0)}
+  const a=[p.E[0]-p.F[0],p.E[1]-p.F[1]],b=[p.G[0]-p.F[0],p.G[1]-p.F[1]];
+  const ang=Math.acos(Math.max(-1,Math.min(1,(a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b)))))*180/Math.PI;
+  metric=[["示例面积","9.000（不变）"],["周长",(dist(p.E,p.F)+dist(p.F,p.G)+dist(p.G,p.H)+dist(p.H,p.E)).toFixed(2)],["∠EFG",ang.toFixed(1)+"°"],["FH",dist(p.F,p.H).toFixed(2)]];
+ }
+ // Fit all the mathematical geometry into a stable logical canvas.
+ let xmin,xmax,ymin,ymax;
+ if(fixedBounds)[xmin,xmax,ymin,ymax]=fixedBounds;else{
+  const coords=Object.entries(p).filter(([k])=>!hide.has(k)).map(([,v])=>v);
+  xmin=Math.min(...coords.map(v=>v[0]));xmax=Math.max(...coords.map(v=>v[0]));ymin=Math.min(...coords.map(v=>v[1]));ymax=Math.max(...coords.map(v=>v[1]));
+ }
+ let scale=Math.min((W-190)/(xmax-xmin||1),(H-142)/(ymax-ymin||1));const center=[(xmin+xmax)/2,(ymin+ymax)/2];
+ const T=a=>[W/2+(a[0]-center[0])*scale,H/2-(a[1]-center[1])*scale];
+ const get=k=>T(p[k]);const ratio=Math.min(2,window.devicePixelRatio||1);
+ canvas.width=W*ratio;canvas.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,W,H);ctx.lineJoin="round";ctx.lineCap="round";
+ for(const sh of shapes){
+  ctx.save();ctx.strokeStyle=sh.col;ctx.lineWidth=sh.width||2.6;ctx.setLineDash(sh.dash?[10,7]:[]);ctx.beginPath();
+  if(sh.typ==="circle"){const [x,y]=get(sh.center);ctx.arc(x,y,sh.r*scale,0,Math.PI*2);ctx.stroke();}
+  else if(sh.names.every(k=>p[k])){sh.names.forEach((name,i)=>{const [x,y]=get(name);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});if(sh.close)ctx.closePath();if(sh.fill){ctx.fillStyle=sh.fill;ctx.fill()}ctx.stroke()}
+  ctx.restore();
+ }
+ function text(txt,x,y,color=C.ink,size=23,weight="650"){
+  ctx.save();ctx.font=weight+" "+size+"px 'Microsoft YaHei','PingFang SC',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.strokeStyle=C.white;ctx.lineWidth=6;ctx.strokeText(txt,x,y);ctx.fillStyle=color;ctx.fillText(txt,x,y);ctx.restore();
+ }
+ for(const m of rightAngles){if(!p[m.a]||!p[m.b]||!p[m.c])continue;const a=get(m.a),b=get(m.b),c=get(m.c);let d1=dist(a,b),d2=dist(c,b);if(d1<14||d2<14)continue;let l=Math.min(17,d1*.34,d2*.34);let u=[(a[0]-b[0])/d1*l,(a[1]-b[1])/d1*l],v=[(c[0]-b[0])/d2*l,(c[1]-b[1])/d2*l];ctx.strokeStyle=m.col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(b[0]+u[0],b[1]+u[1]);ctx.lineTo(b[0]+u[0]+v[0],b[1]+u[1]+v[1]);ctx.lineTo(b[0]+v[0],b[1]+v[1]);ctx.stroke()}
+ for(const m of angleMarks){
+  const a=get(m.a),b=get(m.b),c=get(m.c);let q=Math.atan2(a[1]-b[1],a[0]-b[0]),d=Math.atan2(c[1]-b[1],c[0]-b[0])-q;while(d>Math.PI)d-=2*Math.PI;while(d< -Math.PI)d+=2*Math.PI;
+  let radius=32;if(Math.abs(d)<.4)radius=44;ctx.strokeStyle=m.col;ctx.lineWidth=2.8;ctx.beginPath();ctx.arc(b[0],b[1],radius,q,q+d,d<0);ctx.stroke();let a2=q+d/2;text(m.label,b[0]+Math.cos(a2)*(radius+22),b[1]+Math.sin(a2)*(radius+22),m.col,19,"600");
+ }
+ const labelOffsets={53:{A:[-20,-18],B:[-23,18],C:[22,22],D:[21,-9],E:[18,-20],F:[-12,-24]},54:{A:[-22,-14],B:[-20,20],C:[19,22],D:[20,-10],E:[0,23],F:[-21,-9],G:[20,-10],M:[0,-24]},55:{A:[-22,20],B:[20,24],C:[21,-7],D:[-23,-15],E:[-22,-14],F:[-18,-19],G:[19,-20],K:[24,7]},56:{A:[-20,20],B:[20,20],C:[20,-17],D:[-20,-17],E:[18,-14],K:[16,22],L:[15,-17]},60:{A:[-22,22],B:[19,22],C:[22,-18],D:[-22,-19],E:[22,0],K:[-18,18]},62:{A:[-20,-18],B:[20,-18],C:[23,14],D:[-23,14],O:[0,-24],P:[18,22]},63:{A:[-20,-16],B:[20,-15],C:[20,20],D:[-20,20],O:[-25,-14],E:[0,-21],F:[0,23]},65:{A:[-23,22],B:[22,19],C:[19,-18],D:[-23,-15],E:[21,-13],F:[0,-22],"B′":[20,-20],"E′":[15,-18]},66:{A:[-20,-20],B:[19,22],C:[-20,22],D:[2,-25],E:[-4,22],F:[18,-20]},69:{A:[-19,22],B:[20,16],C:[20,-20],D:[-20,-20],E:[4,24],F:[21,-10],G:[-21,-7]},74:{A:[-20,20],B:[9,24],C:[19,-18],D:[-15,-20]},77:{A:[-22,-18],B:[22,-18],C:[22,22],D:[-22,22],E:[-22,0],F:[0,25],G:[0,-23],H:[-20,15]},81:{A:[-20,22],B:[20,22],C:[20,-20],D:[-20,-20],E:[-24,0],G:[24,0],F:[0,24],H:[0,-23]}}[n]||{};
+ let points=Object.keys(p).filter(k=>!hide.has(k));let groups=[];
+ for(const k of points){let existing=groups.find(g=>dist(get(g[0]),get(k))<10);if(existing)existing.push(k);else groups.push([k])}
+ for(const grp of groups){const k=grp[0],v=get(k),off=labelOffsets[k]||[16,-15];ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(v[0],v[1],4.5,0,Math.PI*2);ctx.fill();text(grp.join("="),v[0]+off[0],v[1]+off[1],C.ink,22)}
+ for(const m of numeric){const [x,y]=T(m.where);text(m.label,x+m.dx,y+m.dy,m.color,21,"600")}
+ showMetric(metric);
+}
+render();
+
+</script></body></html>
+
