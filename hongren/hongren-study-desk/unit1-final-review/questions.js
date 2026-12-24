@@ -622,4 +622,125 @@ for(let i=0;i<questions.length;i++){
  }else questions[i]=sixGradeBank[id]||current;
 }
 
+// V5 final teaching pass: prioritize classroom targets, retain simple language,
+// preserve score history, and make every selected contrast match an actual context.
+const v4Bank=Object.fromEntries(questions.map(q=>[q.id,{...q,choices:[...q.choices]}]));
+const finalBank=Object.fromEntries(Object.entries(sixGradeBank).map(([id,q])=>[id,{...q,choices:[...q.choices]}]));
+const finalChanges=new Set();
+function polish(short,patch){
+ const id='u1-'+short,q=finalBank[id];if(!q)throw Error('Unknown polish item '+id);
+ if(patch.options){
+  let raw=patch.options.split('|');if(raw.length!==q.choices.length)throw Error('Polish option count '+id);
+  const right=raw.shift();q.choices=q.choices.map((_,i)=>i===q.answer?right:raw.shift());
+ }
+ for(const [k,v] of Object.entries(patch))if(k!=='options')q[k]=v;
+ finalChanges.add(id);
+}
+// Vocabulary: short clues, plausible alternatives without unrelated advanced vocabulary.
+polish('w01',{prompt:'We moved to a new flat. The people next door came to say hello. We went to ___.' ,options:'meet our neighbours|meet our classmates|visit our old friends|join the school band',why:'next door 是隔壁，住在附近的人是 neighbours，所以是 meet our neighbours。'});
+polish('w02',{prompt:'I know nobody at my new school. I want to know more pupils and be their friends. I want to ___.',options:'make new friends|meet my old friends|stay in touch with my old friends|go home',why:'nobody 表示在新学校谁也不认识；classmates 是新同学，目标是结交新朋友。'});
+polish('w03',{prompt:'It is winter. The children are on the ice. They want to ___.',options:'go ice skating|go skiing|go swimming|play volleyball',why:'on the ice 表示在冰面上；go ice skating 滑冰，go skiing 滑雪，go swimming 游泳。'});
+polish('w03-v',{prompt:'My friends put on their ice skates. We played on the ice. What did we do?',options:'We went ice skating.|We went skiing.|We went swimming.|We played volleyball.',why:'ice skates 是冰鞋，on the ice 是在冰面上；过去式是 went ice skating。',support:'ice skates：冰鞋'});
+polish('w04-v',{prompt:'We made a lot of snowballs. Then we threw them at each other. Which sentence is right?',options:'We threw snowballs.|We made a snowman.|We went skiing.|We played volleyball.',why:'them 指 snowballs；throw snowballs at each other 表互相扔雪球。'});
+polish('w05-v',{prompt:'Today is June 1st. I moved here on May 1st. I moved here one month ___.',options:'ago|later|from now|next month',why:'以现在 June 1st 为参照，May 1st 是一个月前，one month ago。'});
+polish('w06-v',{prompt:'I am in Shenzhen. I want to send my friend a card with a picture and a short message. I can send a ___.',options:'postcard|birthday gift|schoolbag|book',why:'card with a picture and a short message 指寄给朋友的明信片 postcard。'});
+polish('w09-v',{prompt:'阅读这个明信片格式：Dear Feifei, … Love, Rongrong. Rongrong 署名后又补写了一句话。应使用什么标记？',options:'PS|Dear|To|Love',why:'PS 放在署名之后，表示附言；Dear 是称呼，Love 是结尾问候。'});
+polish('w10-v',{prompt:'Some cats have no home. We will raise money to help them. What kind of cats are they?',options:'homeless cats|sleepy cats|happy cats|lonely cats',why:'no home 是关键，homeless 表示没有住所；lonely 表示感到孤单。'});
+polish('w12',{prompt:'We sold postcards to get money from other people for homeless dogs. We wanted to ___.',options:'raise money|spend money|save money|buy postcards',why:'通过卖明信片从别人那里筹钱，即 raise money；spend 是花钱，save 是存钱或省钱。'});
+polish('w12-v',{prompt:'People will buy tickets for our concert. The money will help homeless dogs. We want to ___.',options:'raise money|spend money on tickets|save money on tickets|buy tickets',why:'通过售票筹集资金帮助动物是 raise money，不是自己买票或省票钱。',support:'tickets：票'});
+polish('w14',{prompt:'Dad has a new job in Shenzhen. We will leave our old home and live there. We will ___.',options:'move there|go there for a day|go there for a holiday|go back to our old home',why:'leave our old home and live there 表示迁居，不是短期游玩。'});
+polish('w16-v',{prompt:'We went to school on Saturday to listen to the band. It played many songs for us. We went to a ___.',options:'concert|football match|swimming lesson|PE lesson',why:'听乐队演奏歌曲，参加的是 concert（音乐会）。'});
+polish('w19-v',{prompt:'It is cold. I need warm clothes with long sleeves to wear under my coat. I need a ___.',options:'sweater|scarf|hat|glove',why:'long sleeves 是长袖，穿在外套里面的是 sweater（毛衣），其他是围巾、帽子、手套。',support:'sleeves：袖子'});
+polish('w21-v',{prompt:'School is closed for seven days at the Spring Festival. We have no lessons. We are on ___.',options:'holiday|a school trip|a school day|a music lesson',why:'连续多天没有课程说明是 holiday（假期），并未说参加学校旅行。'});
+polish('w22-v',{prompt:'Jim got up very early. Now he can’t keep his eyes open. He feels ___.',options:'sleepy|hungry|lonely|excited',why:'起得早、眼睛都快睁不开，说明 sleepy（困倦）；hungry 是饿。'});
+polish('w24-v',{prompt:'School buses help children get to school. Which word best describes what the buses provide?',options:'service|holiday|game|concert',why:'校车为儿童提供出行服务，service 意为服务。',support:'provide：提供'});
+polish('w25-v',{prompt:'The playground is big. Lots of children can run there at the same time. There is lots of ___.',options:'space|food|money|water',why:'big、run、at the same time 都说明有充足的 space（空间）。'});
+// Phrase pairs: the distractors reflect common real errors, not random unrelated words.
+polish('p02-v',{prompt:'I usually ___ at six and have breakfast at seven. Yesterday I stayed in bed until nine.',options:'get up|get on|get off|get to school',why:'stayed in bed 表示还在床上，考 get up 起床；get on/off 是上/下交通工具。'});
+polish('p03-v',{prompt:'We played in the snow yesterday. We ___ a snowman and ___ snowballs.',options:'made; threw|make; throw|threw; made|made; throw',why:'yesterday 用过去式；堆雪人 make→made，扔雪球 throw→threw。'});
+polish('p04',{prompt:'I study ___ with my classmates after school. We help ___ with homework.',options:'together; each other|each other; together|alone; together|together; alone',why:'together 作方式状语，表示一起；each other 是 help 的宾语，表示互相。'});
+polish('p05',{prompt:'The children smiled ___ each other. Then they threw snowballs ___ each other to hit their friends.',options:'at; at|to; to|with; for|at; to',why:'smile at 朝……微笑；throw at 朝某人扔（想击中），throw to 扔给（想让对方接住）。题中 to hit their friends 明确是 at。'});
+polish('p06',{prompt:'We moved here on Monday. Two days ___, on Wednesday, we met our neighbours. Today is Friday. We moved here four days ___.',options:'later; ago|ago; ago|ago; later|later; later',why:'周一向后两天到周三，two days later；今天周五向前四天到周一，four days ago。'});
+polish('p07-v',{prompt:'I joined the school band yesterday. ___, I was not a member of the band.',options:'Before that|After that|From then on|Tomorrow',why:'昨天加入，加入前不是成员，Before that 表示在那之前。',support:'member：成员'});
+polish('p08-v',{prompt:'It was my first visit to Happy Valley last Saturday. I went there ___.',options:'for the first time|at the first time|on the first time|in the first time',why:'for the first time 为第一次；at first 表示起初，不是“第一次”。'});
+polish('p10',{prompt:'I lost my postcard yesterday and looked ___ it. I found it! Now I am looking ___ the picture on it.',options:'for; at|at; for|after; at|for; after',why:'lost 表丢了，look for 寻找；found it 已经找到，look at 看图片。look after 是照顾。'});
+polish('p11',{prompt:'“我独自一人，但并不孤独。” I am ___ at home, but I don’t feel ___.',options:'alone; lonely|lonely; alone|alone; alone|lonely; lonely',why:'alone 说的是客观独处；lonely 说的是主观孤独。原句前肯定独处、后否定孤独。'});
+polish('p14',{prompt:'I want to become a member of the volleyball team and play in a match. I want to ___ the team and ___ a match.',options:'join; take part in|take part in; join|join in; take part|take part; join in',why:'join + 团队，表示成为成员；take part in + 比赛/活动，表示参加。',support:'member：成员'});
+polish('p14-v',{prompt:'I will ___ the school band and I will ___ a concert with it.',options:'join; play in|join in; play in|join; play to|take part in; play to',why:'join the school band 是加入乐队；play in a concert 是在音乐会上演奏。'});
+polish('p16',{prompt:'Our school band will play ___ a concert. Mum and Dad will listen ___ the music.',options:'in; to|to; in|in; at|on; for',why:'play in a concert 是课文搭配；listen to music 是固定搭配。play at a concert 在实际英语中也可用，本题不把 at 作为竞争选项。'});
+polish('p19-v',{prompt:'Saturday is our concert day. We can’t wait ___ Saturday, and we can’t wait ___ in the concert.',options:'for; to play|to; play|for; playing|at; to play',why:'Saturday 是名词，用 for；play 是动词，用 to play。'});
+polish('p20',{prompt:'I am sleepy. Class starts in ten minutes. I want to ___ a nap ___ class.',options:'take; before|make; before|do; after|take; because',why:'take a nap 表小睡（have a nap 也可）；十分钟后上课，before class 指上课前。'});
+polish('p21',{prompt:'They played volleyball ___ the beach and swam ___ the sea.',options:'on; in|in; on|to; on|to; at',why:'on the beach 强调在沙滩上；in the sea 表在海里。at the beach 也可表示地点，本题不设置它为错误选项。'});
+polish('p23',{prompt:'We like two winter sports: skiing and ice skating. We enjoy ___ winter sports, ___ skiing and ice skating.',options:'doing; such as|to do; such as|do; because of|doing; instead of',why:'enjoy 后接动名词 doing；skiing 和 ice skating 是举例，用 such as。'});
+polish('p25-v',{prompt:'There ___ lots of water in the lake, but there ___ only a few boats on it.',options:'is; are|are; is|is; is|are; are',why:'water 是不可数名词，用 there is；boats 是复数，用 there are。'});
+polish('p26-v',{prompt:'I read about Shenzhen in my book. My new teacher tells me more about it. I learn ___ Shenzhen and learn ___ my teacher.',options:'about; from|from; about|to; with|about; to',why:'learn about Shenzhen 表了解深圳；learn from my teacher 表从老师那里学习。'});
+// Grammar: test two known points together where useful; maintain explicit time clues.
+polish('g01',{prompt:'Last year Dad ___ a new job in Shenzhen, so we ___ here.',options:'found; moved|find; move|found; move|find; moved',why:'last year 给出过去时标志，find→found，move→moved；so 后也是过去动作。'});
+polish('g02',{prompt:'I usually ___ ice skating in winter, and last Sunday I ___ skiing.',options:'go; went|went; go|go; go|goes; went',why:'usually 表示现在的习惯，I + go；last Sunday 表过去，go→went。'});
+polish('g03-v',{prompt:'Yesterday I ___ up early and ___ a snowman. It was fun.',options:'got; made|get; make|got; make|getted; maked',why:'yesterday 表过去；get→got，make→made，不能直接加 -ed。'});
+polish('g06-v',{prompt:'There ___ a small park near my old home last year. There ___ two big parks near my home now.',options:'was; are|were; are|is; was|was; is',why:'last year + a small park 用 was；now + two big parks 用 are。'});
+polish('g07',{prompt:'Yesterday there ___ two new pupils in our class. One of them ___ from Shenyang.',options:'were; was|was; was|were; were|are; is',why:'two new pupils 是复数，过去用 were；one of them 指其中一个人，过去用 was。'});
+polish('g08',{prompt:'选择正确描述昨天发生的事情的句子。',options:'I didn’t go ice skating, but I made a snowman.|I didn’t went ice skating, but I made a snowman.|I didn’t go ice skating, but I make a snowman.|I not went ice skating, but I made a snowman.',why:'didn’t 后动词还原 go；但后面的肯定过去动作要用 made。'});
+polish('g10',{prompt:'My sister usually ___ a coat in winter, but yesterday she ___ a sweater.',options:'wears; wore|wear; wore|wore; wears|wears; wear',why:'usually + she 要用 wears；yesterday 用 wear 的不规则过去式 wore。'});
+polish('g12',{prompt:'Rongrong feels ___ when she reads the postcard. She smiles ___.',options:'happy; happily|happily; happy|happy; happy|happily; happily',why:'feel 是系动词，happy 作表语；smile 是动作，happily 是副词，修饰 smiles。'});
+polish('g13',{prompt:'The photo makes ___ very ___.',options:'me; happy|I; happy|me; happily|my; happiness',why:'make + 宾格 + 形容词：me 是宾语，happy 是宾补，说明 me 的状态；I 是主格，happily 是副词。'});
+polish('g14',{prompt:'It is warm today. Tom ___ to wear a coat, but he ___ to take an umbrella because it is raining.',options:'doesn’t need; needs|don’t need; need|doesn’t needs; needs|doesn’t need; need',why:'he/Tom 三单肯定句用 needs；否定句用 doesn’t + 原形 need。need to + 动词原形。'});
+polish('g16',{prompt:'Lily can ___ volleyball. Her brother often ___ football after school.',options:'play; plays|plays; play|play; play|to play; plays',why:'can 后用动词原形 play；her brother 是第三人称单数，一般现在时用 plays。'});
+polish('g16-v',{prompt:'My friend can ___ the piano. She usually ___ it after school.',options:'play; plays|plays; plays|play; play|playing; plays',why:'can 后接原形 play；usually + she 表习惯，动词用三单 plays。'});
+polish('g17',{prompt:'I felt lonely ___ I knew nobody here, ___ I joined the band to make friends.',options:'because; so|so; because|because; because|but; because',why:'没有朋友是孤独的原因，所以用 because；加入乐队是因此采取的行动，用 so。'});
+polish('g17-v',{prompt:'It was cold in Shenyang, ___ I wore a coat. I didn’t need one in Shenzhen ___ it was warmer.',options:'so; because|because; so|but; so|so; but',why:'寒冷是原因、穿外套是结果，用 so；深圳暖和解释为什么不需要外套，用 because。'});
+polish('g19-v',{prompt:'Last winter Lily ___ with her grandma. These days she ___ with her parents.',options:'lived; lives|lives; lived|lived; live|live; lives',why:'Last winter 是过去 lived；these days 说明目前状态，she + lives。'});
+polish('g22',{prompt:'I want ___ about Shenzhen. My friend wants ___ me around the city.',options:'to learn; to show|learn; show|learning; showing|to learn; showing',why:'want(s) to + 动词原形；主语 I 或 my friend 都不改变 to 后动词形式。',support:'show sb. around：带某人参观'});
+// Sentence patterns: use the original, then require a clear comprehension or structure decision.
+polish('s02',{prompt:'We moved here to Shenzhen yesterday. My parents have new jobs here. 从这两句看，搬家的原因是什么？',options:'My parents have new jobs here.|School has started.|It was cold in Shenyang.|I feel lonely.',why:'第一句是搬家，第二句给出原因：父母在深圳有新工作，而不是天气或学校。'});
+polish('s03-v',{prompt:'It is warm in Shenzhen. 其中 warm 属于哪种句子成分？',options:'表语|宾语|宾语补足语|地点状语',why:'It 是主语，is 是系动词，warm 是表语；in Shenzhen 才是地点状语。'});
+polish('s06',{prompt:'I feel lonely. 下列哪一句也属于主系表句型？',options:'The weather is cold.|I miss my old friends.|We moved here yesterday.|The photo makes me happy.',why:'I feel lonely 和 The weather is cold 都是主语+系动词+表语。其余分别是主谓宾、主谓（加状语）、主谓宾宾补。'});
+polish('s08-v',{prompt:'I miss my old friends so much. 哪项句子成分分析正确？',options:'my old friends 是宾语，so much 是程度状语。|so much 是宾语。|my old friends 是主语。|miss 是表语。',why:'I 主语，miss 谓语，my old friends 是宾语，so much 表想念的程度。'});
+polish('s11',{prompt:'Ningning and Yuanyuan from the band invited me to Happy Valley this weekend. 完整主语是哪一部分？',options:'Ningning and Yuanyuan from the band|Ningning and Yuanyuan invited me|the band|me',why:'from the band 修饰宁宁、圆圆，两个人连同修饰语构成完整主语。invited 是谓语。'});
+polish('s13-v',{prompt:'They are going to play in a concert and raise money. are going to 后的两个计划动作是什么？',options:'play in a concert; raise money|play volleyball; raise money|play in a concert; buy a coat|join the band; play volleyball',why:'are going to 表示将来计划，后接动词原形；and 连接 play in a concert、raise money。'});
+polish('s15',{prompt:"Rongrong 写给 Feifei 的明信片原句：I can't wait for the holiday so I can meet you! 她为什么盼望假期？",options:'她想见 Feifei。|她不想再见 Feifei。|她要搬回沈阳。|她想加入排球队。',why:'you 指收信人 Feifei；so I can meet you 说明期待假期是为了见到朋友。'});
+// Good-volume original passage stays untouched. The original exercise's target words are retained.
+polish('r02',{options:'lived|lives|live|living',why:'Before that 提醒先前居住地，用过去式 lived；live in + 城市。'});
+polish('r04',{why:'can 后接动词原形；express feelings 表达感受。先判 can + 原形，再看 painting 的语境。'});
+polish('r05',{options:'artist|art|artists|painting',why:'a famous 后接单数职业名词；artist 画家，art/painting 是艺术或绘画，artists 为复数。'});
+polish('r05-v',{prompt:'She likes painting. She wants to be an ___ and draw pictures for her job.',options:'artist|art|artists|painting',why:'an 后接单数名词 artist（画家）；art、painting 是活动或事物，artists 是复数。'});
+polish('r07-v',{prompt:'Which sentence shows Alice lived in another city before?',options:'Alice moved to a new city last September.|Alice played volleyball.|Alice helped dogs.|Alice wrote postcards.',why:'第一句 moved to a new city last September 是直接依据。'});
+polish('r08-v',{prompt:'When did Alice join the team?',options:'A week after she met Lucy.|On her first day at school.|Before she moved.|A month after she met Lucy.',why:'先在 first day at school 认识 Lucy，a week later 加入排球队。'});
+polish('r09-v',{prompt:'短文没有告诉我们哪项信息？',options:'How much money the girls raised.|When they helped dogs.|Which animals they helped.|Who helped the dogs.',why:'短文说 next Saturday、homeless dogs 和 Alice and Lucy，但没有说筹款，更未提金额。'});
+polish('r10',{prompt:'Alice has many new friends, but she still writes postcards to her old friends. What does this tell us?',options:'She keeps in touch with her old friends.|She has no new friends.|She does not write to her old friends.|She wants to move again.',why:'but ... still 表示虽然认识新朋友，仍给老朋友写明信片、保持联系。'});
+polish('r10-v',{prompt:'Now Alice has many new friends, but she still writes postcards to her old friends. “still” 在这里表示什么？',options:'仍然|从不|很少|不再',why:'but ... still 在此说明虽然有新朋友，仍然与旧朋友联系。'});
+// Keep previously attempted IDs with their actual old question snapshots.
+// The first time V5 loads, freeze classroom order for stations the learner has already started.
+const historicalV5=(()=>{
+ const storageKey='hongren.unit1-review.v5.historical-ids';
+ const snapshot=()=>Object.keys(scored);
+ try{const raw=window.localStorage.getItem(storageKey);if(raw!==null){const saved=JSON.parse(raw);if(Array.isArray(saved))return new Set(saved);}
+ const saved=snapshot();window.localStorage.setItem(storageKey,JSON.stringify(saved));return new Set(saved);
+ }catch{return new Set(snapshot())}
+})();
+for(let i=0;i<questions.length;i++){
+ const q=questions[i],id=q.id;
+ if(historicalV5.has(id)&&Object.hasOwn(scored,id))questions[i]={...v4Bank[id],historyNotice:'此前已作答，保留原题记录和积分。未做题使用本次优化版。'};
+ else questions[i]=finalBank[id]||q;
+}
+const coreIds={
+ w:[1,2,3,4,5,6,7,8,9,10,11,12,13],
+ p:[1,5,6,8,9,10,12,13,15,16,17,19],
+ g:[1,3,6,7,8,9,10,11,13,14,16,17],
+ s:[1,3,4,5,7,10,13,14],
+ r:[1,2,3,4,5]
+};
+const coreOrder=(()=>{
+ const storageKey='hongren.unit1-review.v5.core-order';
+ const build=()=>Object.fromEntries(stations.map(st=>{
+   const alreadyStarted=Object.keys(scored).some(id=>id.startsWith('u1-'+st.key)&&!id.endsWith('-v'));
+   // Preserve previous current/extra classification if a station was already attempted.
+   const nums=alreadyStarted?Array.from({length:st.goal},(_,i)=>i+1):coreIds[st.key];
+   return [st.key,nums.map(n=>'u1-'+st.key+pad(n))];
+ }));
+ try{const raw=window.localStorage.getItem(storageKey);if(raw!==null){const saved=JSON.parse(raw);if(stations.every(st=>Array.isArray(saved[st.key])&&saved[st.key].length===st.goal&&new Set(saved[st.key]).size===st.goal&&saved[st.key].every(id=>questions.some(q=>q.id===id&&q.key===st.key&&!q.variant))))return saved;}
+ const value=build();window.localStorage.setItem(storageKey,JSON.stringify(value));return value;
+ }catch{return build()}
+})();
+
 const byId=Object.fromEntries(questions.map(q=>[q.id,q]));
