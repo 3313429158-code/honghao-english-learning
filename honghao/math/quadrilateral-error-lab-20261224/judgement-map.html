@@ -6,11 +6,41 @@
 main{max-width:1450px;margin:auto;padding:22px clamp(15px,3vw,42px) 40px}.layout{display:grid;grid-template-columns:minmax(350px,.95fr) minmax(0,1.25fr);align-items:start;gap:18px}.panel{background:white;border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}.panelhead{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:17px 19px;border-bottom:1px solid var(--border)}.panelhead h2{margin:0;font-size:20px}.panelhead span{color:var(--muted);font-size:12px}.mapbody{padding:17px 14px 20px;background-image:linear-gradient(#d8e3df72 1px,transparent 1px),linear-gradient(90deg,#d8e3df72 1px,transparent 1px);background-size:22px 22px;background-color:#f9fcfa}.start{padding:8px 14px;background:#eef2f3;border:1px solid #cbd7d9;border-radius:7px;text-align:center;margin:0 auto;width:max-content;font-size:16px;font-weight:700}.edge{display:flex;flex-direction:column;align-items:center;min-height:31px;justify-content:center;color:#546e70;font-size:12px;font-weight:600;line-height:1.45;text-align:center}.edge:before{content:"";width:2px;height:10px;background:#a5b9b8}.edge:after{content:"";border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #819c97;margin-top:3px}.edge span{background:#f9fcfa;padding:1px 7px}.shape-card{--color:var(--blue);--tint:#eaf1fc;display:grid;position:relative;text-align:center;grid-template-columns:1fr;gap:2px;align-content:center;width:100%;padding:9px 8px 8px;border:1px solid color-mix(in srgb,var(--color),white 60%);border-radius:10px;background:#fff;color:var(--ink);min-height:102px;box-shadow:0 2px 6px #25445108;transition:background .15s,border-color .15s}.shape-card:hover,.shape-card[aria-pressed="true"]{background:var(--tint);border:2px solid var(--color);padding:8px 7px 7px}.shape-card[aria-pressed="true"]:after{content:"";position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--color)}.shape-card .mini{height:49px;display:grid;place-items:center}.shape-card .mini svg{height:100%;width:100%;max-width:115px}.shape-card strong{color:var(--color);font-size:19px;line-height:1.3}.shape-card small{font-size:12px;color:var(--muted)}.single{width:67%;margin:0 auto}.branch{display:grid;grid-template-columns:1fr 1fr;gap:9px}.forkline{position:relative;height:17px;margin:0 25%}.forkline:before{content:"";position:absolute;left:50%;width:2px;top:0;height:9px;background:#a5b9b8}.forkline:after{content:"";position:absolute;top:8px;left:0;right:0;height:9px;border:solid #a5b9b8;border-width:2px 2px 0;border-radius:5px 5px 0 0}.merge{transform:rotate(180deg)}.merge:before{height:9px}.shape-card[data-shape=rect]{--color:var(--green);--tint:#e6f3ec}.shape-card[data-shape=rhomb]{--color:var(--orange);--tint:#fff0e1}.shape-card[data-shape=square]{--color:var(--violet);--tint:#f0eafb}.mapfoot{font-size:13px;color:var(--muted);padding:10px 18px 14px;border-top:1px solid var(--border)}
 .detail{--accent:var(--blue);--tint:#eaf1fc}.detailheading{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:18px 20px;border-bottom:1px solid var(--border)}.detailheading h2{font-size:26px;margin:0;color:var(--accent);line-height:1.2}.detailheading p{margin:6px 0 0;color:var(--muted);font-size:14px}.detailheading .count{white-space:nowrap;color:var(--accent);background:var(--tint);font-size:13px;padding:6px 9px;border-radius:6px}.detailbody{padding:15px 18px 20px}.conditiongroup{margin-bottom:13px}.conditiongroup h3{font-size:13px;color:var(--muted);margin:0 0 6px;letter-spacing:.02em}.criterion{width:100%;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:9px 11px;margin:5px 0;border:1px solid var(--border);background:#fff;border-radius:7px;min-height:42px;text-align:left;font-size:15px;font-weight:580}.criterion:hover{border-color:var(--accent)}.criterion.active{color:var(--accent);background:var(--tint);border-color:var(--accent)}.criterion .arrow{font-size:18px;color:var(--accent);font-weight:500;line-height:1}.explainer{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center;border:1px solid var(--border);border-radius:10px;background:#f9fcfb;padding:10px 12px}.diagram{position:relative;display:grid;place-items:center;min-height:156px;background-color:white;background-image:linear-gradient(#d9e5e35a 1px,transparent 1px),linear-gradient(90deg,#d9e5e35a 1px,transparent 1px);background-size:18px 18px;border:1px solid #e0e9e5;border-radius:6px}.diagram svg{width:100%;height:auto;max-height:210px}.explain h4{margin:0 0 7px;font-size:16px;color:var(--accent)}.formula{font-weight:700;font-size:16px;line-height:1.6;color:var(--ink);margin:0 0 6px}.reason{font-size:14px;margin:0;color:var(--muted);line-height:1.6}.warning{margin-top:12px;padding:10px 11px;border-left:3px solid #d9973c;background:#fff6e7;font-size:14px;color:#795323}.warning b{font-weight:700}.cases{margin-top:18px}.casegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:14px 17px}.case{border:1px solid var(--border);border-radius:9px;overflow:hidden}.case summary{cursor:pointer;font-weight:650;padding:12px 13px;min-height:52px;color:#a34b39;background:#fffaf6}.case[open] summary{border-bottom:1px solid var(--border)}.casecontent{padding:8px 13px 13px}.casecontent svg{width:100%;height:110px;display:block}.casecontent p{font-size:14px;margin:5px 0;color:var(--muted)}.casecontent strong{color:#a34b39}.toolbar{display:flex;align-items:center;gap:8px}.print{border:1px solid var(--border);border-radius:7px;background:#fff;min-height:36px;padding:7px 10px;color:var(--green);font-size:13px;font-weight:650}.print:hover{background:#e6f2ec}
 @media(max-width:900px){.layout{grid-template-columns:minmax(300px,.9fr) minmax(0,1.1fr)}.explainer{grid-template-columns:1fr}.diagram{min-height:140px}.diagram svg{max-height:155px}.detailbody{padding:12px}.panelhead{padding:14px}.detailheading{padding:16px}.casegrid{gap:8px;padding:12px}}@media(max-width:690px){.top{padding:11px 12px}.brand h1{font-size:19px}.logo{width:36px;height:36px}.brand p{font-size:12px}.navlink{font-size:12px;padding:8px}.layout{grid-template-columns:1fr;gap:13px}main{padding:12px 10px 24px}.mapbody{padding:12px}.panelhead span{font-size:11px}.casegrid{grid-template-columns:1fr}.explainer{grid-template-columns:1fr 1fr;gap:8px}.diagram{min-height:120px}.detailheading h2{font-size:23px}.criterion{font-size:14px}.formula{font-size:14px}.reason{font-size:13px}.mapfoot{padding:9px 12px}.print{display:none}}@media(max-width:360px){.explainer{grid-template-columns:1fr}.brand p{display:none}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}@media print{body{background:white}.top{padding:0 0 10px}.navlink,.print{display:none}.layout{display:block}.panel{box-shadow:none;margin-bottom:10px;break-inside:avoid}.mapbody{background-image:none}.casegrid{grid-template-columns:repeat(3,1fr)}}
+
+/* Judgement practice — keep the same teaching palette and mobile layout. */
+.trapquiz{margin-top:18px}
+.trapquiz .panelhead{align-items:center;flex-wrap:wrap}
+.quizprogress{display:flex;align-items:center;gap:10px;padding:12px 19px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.quizscore{font-size:14px;font-weight:650;color:var(--green)}
+.quizbar{height:7px;min-width:70px;flex:1;background:#e5edeb;border-radius:9px;overflow:hidden}
+.quizbar span{display:block;height:100%;width:0%;background:var(--green);transition:width .2s}
+.quizreset{font-size:13px;font-weight:650;border:1px solid var(--border);color:var(--green);background:white;padding:7px 12px;border-radius:7px;min-height:34px}
+.quizreset:hover{background:#e6f3ec}
+.quizgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px 18px}
+.quizcard{border:1px solid var(--border);border-radius:10px;padding:14px;min-width:0;background:#fff}
+.quizcard .quizquestion{margin:0 0 12px;font-weight:650;font-size:16px;line-height:1.65}
+.quiznumber{display:inline-block;margin-right:8px;color:var(--green);font-weight:750}
+.quizchoices{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.quizchoice{font:inherit;min-height:44px;border:1px solid var(--border);background:#f9fcfb;border-radius:8px;padding:8px;font-weight:650}
+.quizchoice:not(:disabled):hover{border-color:var(--green);background:#e6f3ec}
+.quizchoice:disabled{cursor:default;opacity:1}
+.quizchoice.correct{border-color:#25805e;color:#135e52;background:#e3f4e9}
+.quizchoice.wrong{border-color:#b85445;color:#a03c2f;background:#fff0e9}
+.quizfeedback{margin-top:12px;border-top:1px solid var(--border);padding-top:10px;font-size:14px;line-height:1.65;color:var(--ink)}
+.quizfeedback[hidden]{display:none}
+.quizfeedback strong{display:block;color:var(--green);font-size:15px;margin-bottom:4px}
+.quizfeedback.bad strong{color:#a33f31}
+.quizfeedback p{margin:0}
+.quizfeedback svg{display:block;width:100%;height:138px;margin-top:8px}
+.quizsummary{margin:0 18px 16px;padding:12px 14px;background:#e6f3ec;border:1px solid #a8cdbb;border-radius:8px;color:var(--green);font-weight:650}
+.quizsummary[hidden]{display:none}
+@media(max-width:690px){.quizgrid{grid-template-columns:1fr;padding:12px;gap:10px}.quizprogress{padding:11px 12px}.quizcard{padding:12px}.quizcard .quizquestion{font-size:16px}.trapquiz{margin-top:13px}}
+@media print{.quizgrid{grid-template-columns:1fr 1fr}.quizcard{break-inside:avoid}.quizreset,.quizbar{display:none}.trapquiz{break-inside:auto}}
 </style></head>
 <body><header class="top"><div class="brand"><div class="logo">◇</div><div><h1>特殊四边形判定思维导图</h1><p>从已知条件找到判定方法</p></div></div><a class="navlink" href="./index.html">返回错题课堂</a></header>
 <main><div class="layout"><section class="panel map"><div class="panelhead"><h2>判定关系图</h2><span>点击图形卡片查看条件</span></div><div class="mapbody"><div class="start">任意四边形</div><div class="edge"><span>满足五种判定之一</span></div><div class="single"><button class="shape-card" data-shape="para" aria-pressed="true"><span class="mini"></span><strong>平行四边形</strong><small>5 种基本判定</small></button></div><div class="forkline"></div><div class="branch edges"><div class="edge"><span>一角直角 / 对角线相等</span></div><div class="edge"><span>邻边相等 / 对角线垂直</span></div></div><div class="branch"><button class="shape-card" data-shape="rect" aria-pressed="false"><span class="mini"></span><strong>矩形</strong><small>从平行四边形出发</small></button><button class="shape-card" data-shape="rhomb" aria-pressed="false"><span class="mini"></span><strong>菱形</strong><small>从平行四边形出发</small></button></div><div class="branch"><div class="edge"><span>邻边相等 / 对角线垂直</span></div><div class="edge"><span>一角直角 / 对角线相等</span></div></div><div class="forkline merge"></div><div class="single"><button class="shape-card" data-shape="square" aria-pressed="false"><span class="mini"></span><strong>正方形</strong><small>既是矩形又是菱形</small></button></div></div><div class="mapfoot">箭头上的条件任选其一即可；判断时，先确认出发图形。</div></section>
 <section class="panel detail" id="detail"><div class="detailheading"><div><h2 id="title"></h2><p id="subtitle"></p></div><span id="count" class="count"></span></div><div class="detailbody"><div id="conditions"></div><div class="explainer" aria-live="polite"><div id="diagram" class="diagram"></div><div class="explain"><h4 id="conditionTitle"></h4><p id="formula" class="formula"></p><p id="reason" class="reason"></p></div></div><div id="warning" class="warning"></div></div></section></div>
-<section class="panel cases"><div class="panelhead"><h2>容易混淆的判定</h2><span>点开反例，看看为什么不能判断</span></div><div class="casegrid" id="cases"></div></section></main><script>
+<section class="panel trapquiz" id="judgement-practice"><div class="panelhead"><h2>易错判定 · 随堂练习</h2><span>先判断能否一定推出，再看理由</span></div><div class="quizprogress"><span class="quizscore" id="quizScore" aria-live="polite">已答 0 / 12 · 正确 0</span><div class="quizbar" aria-hidden="true"><span id="quizFill"></span></div><button class="quizreset" id="quizReset" type="button">重新练习</button></div><div class="quizgrid" id="quizGrid"></div><p class="quizsummary" id="quizSummary" aria-live="polite" hidden></p></section><section class="panel cases"><div class="panelhead"><h2>容易混淆的判定</h2><span>点开反例，看看为什么不能判断</span></div><div class="casegrid" id="cases"></div></section></main><script>
 const DATA={
 para:{name:"平行四边形",color:"#275da8",tint:"#eaf1fc",sub:"从普通四边形出发，满足下列任意一个条件即可。",warn:"只知道一组对边平行不够；平行且相等时必须是同一组对边。",groups:[{from:"已知：四边形 ABCD",items:[
 ["两组对边分别平行","AB ∥ CD，AD ∥ BC","直接使用平行四边形的定义。两组对边都必须平行。","parallel"],
@@ -71,5 +101,70 @@ function selectShape(key,scroll=false){current=key;const data=DATA[key];$("detai
 document.querySelectorAll(".shape-card").forEach(b=>{const key=b.dataset.shape;b.querySelector(".mini").innerHTML=geom(key,"",true,DATA[key].color);b.addEventListener("click",()=>selectShape(key,true))});
 const cases=[["对角线相等 ≠ 矩形","trap","diagEqual","等腰梯形的两条对角线相等，但对角线不互相平分，因此不一定是矩形。"],["对角线垂直 ≠ 菱形","kite","perp","风筝形的对角线垂直，但没有互相平分，四边也不一定相等。"],["一组邻边相等 ≠ 菱形","kite","adjacent","风筝形有相等的邻边，但并非四边都相等。还需要平行四边形这个前提。"]];
 $("cases").innerHTML=cases.map(c=>'<details class="case"><summary>'+c[0]+'</summary><div class="casecontent">'+geom(c[1],c[2],false,"#a34b39")+'<p>'+c[3]+'</p></div></details>').join("");
-selectShape("para")
+selectShape("para");
+
+/* Judgment questions distinguish a premise from a property. */
+const JUDGEMENT_QUIZ=[
+ {q:"四边形 ABCD 中，AC = BD。一定能判定 ABCD 是矩形吗？",ok:false,why:"不一定。对角线相等还需要平行四边形这一前提。等腰梯形的对角线也相等，但它不是矩形。",fig:["trap","diagEqual"]},
+ {q:"四边形 ABCD 中，AB ∥ CD，AD = BC。一定能判定 ABCD 是平行四边形吗？",ok:false,why:"不一定。平行且相等必须是同一组对边。等腰梯形可以满足 AB ∥ CD、AD = BC。",fig:["trap","oppEqual"]},
+ {q:"已知 ABCD 是平行四边形，AC ⊥ BD。一定能判定 ABCD 是菱形吗？",ok:true,why:"一定。平行四边形的对角线本来就互相平分，再满足垂直，便可以判定菱形。",fig:["rhomb","bisectPerp"]},
+ {q:"四边形 ABCD 中，AB ∥ CD，AB = CD。一定能判定 ABCD 是平行四边形吗？",ok:true,why:"一定。同一组对边平行且相等，是平行四边形的直接判定条件。",fig:["para","onePair"]},
+ {q:"四边形 ABCD 的四条边都相等。一定能判定 ABCD 是正方形吗？",ok:false,why:"不一定。四边相等只能保证它是菱形。还要有一个直角，或两条对角线相等，才能进一步判定正方形。",fig:["rhomb","allEqual"]},
+ {q:"已知 ABCD 是平行四边形，AC = BD。一定能判定 ABCD 是矩形吗？",ok:true,why:"一定。平行四边形的对角线相等，可以判定为矩形。和第1题相比，关键是多出了平行四边形的前提。",fig:["rect","diagEqual"]},
+ {q:"四边形 ABCD 的对角线交于 O，AC ⊥ BD，BO = DO。一定能判定 ABCD 是菱形吗？",ok:false,why:"不一定。现在只知道 BD 被平分，还不知道 AO = CO。两条对角线必须互相平分，才可先判定平行四边形。风筝形是反例。",fig:["kite","perp"]},
+ {q:"已知 ABCD 是矩形，AC ⊥ BD。一定能判定 ABCD 是正方形吗？",ok:true,why:"一定。矩形已经有四个直角，且是平行四边形；对角线垂直又使它成为菱形，所以它是正方形。",fig:["square","perp"]},
+ {q:"四边形 ABCD 中，AC = BD 且 AC ⊥ BD。一定能判定 ABCD 是正方形吗？",ok:false,why:"不一定。两条对角线相等且垂直，仍然不能保证互相平分。图中 AC = BD，但 AO ≠ CO，因此不是正方形。",fig:["equalperpkite",""]},
+ {q:"四边形 ABCD 的对角线交于 O，AO = CO，BO = DO，AC = BD，且 AC ⊥ BD。一定能判定 ABCD 是正方形吗？",ok:true,why:"一定。互相平分先判定平行四边形；对角线相等判定矩形；对角线垂直判定菱形。既是矩形又是菱形，就是正方形。",fig:["square","bisectEqualPerp"]},
+ {q:"四边形 ABCD 中，AC ⊥ BD。一定能判定 ABCD 是菱形吗？",ok:false,why:"不一定。对角线垂直是菱形的性质，但普通四边形的对角线垂直，不代表四边相等。风筝形就是反例。",fig:["kite","perp"]},
+ {q:"已知 ABCD 是菱形，AC = BD。一定能判定 ABCD 是正方形吗？",ok:true,why:"一定。菱形本来就是平行四边形，对角线相等又可判定矩形，因此它既是菱形又是矩形。",fig:["square","diagEqual"]}
+];
+let quizAnswers=Array(JUDGEMENT_QUIZ.length).fill(null);
+function quizFigure(item){
+ if(item.fig[0]==="equalperpkite")return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="对角线相等、垂直但不互相平分的反例"><polygon points="150,15 230,55 150,175 70,55" fill="#fff0e1" stroke="#304a52" stroke-width="2.6"/><path d="M150 15V175 M70 55H230" stroke="#a34b39" stroke-width="2.5" fill="none"/><path d="M150 65H160V55" stroke="#a34b39" stroke-width="2" fill="none"/><path d="M143 95H157 M110 48V62" stroke="#a34b39" stroke-width="2.5"/><circle cx="150" cy="55" r="3" fill="#304a52"/><g font-size="13" font-weight="700" fill="#304a52"><text x="150" y="12" text-anchor="middle">A</text><text x="238" y="59">B</text><text x="150" y="188" text-anchor="middle">C</text><text x="58" y="59" text-anchor="end">D</text><text x="163" y="50">O</text></g></svg>';
+ // For the trapezoid with equal legs, mark the parallel bases and equal legs only.
+ if(item.fig[0]==="trap"&&item.fig[1]==="oppEqual")return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="等腰梯形，上下底平行，两腰相等"><polygon points="78,30 222,30 272,160 28,160" fill="#fff0e1" stroke="#304a52" stroke-width="2.6"/><path d="M147 24l8 6-8 6 M147 154l8 6-8 6 M45 92l16 6 M239 98l16-6" stroke="#a34b39" stroke-width="2.5" fill="none"/><g font-size="14" font-weight="700" fill="#304a52"><text x="68" y="25">A</text><text x="227" y="25">B</text><text x="278" y="173">C</text><text x="13" y="173">D</text></g></svg>';
+ return geom(item.fig[0],item.fig[1],false,item.ok?"#135e52":"#a34b39")
+}
+function quizUpdate(){
+ const total=JUDGEMENT_QUIZ.length,answered=quizAnswers.filter(a=>a!==null).length,score=quizAnswers.filter((a,i)=>a!==null&&a===JUDGEMENT_QUIZ[i].ok).length;
+ $("quizScore").textContent="已答 "+answered+" / "+total+" · 正确 "+score;
+ $("quizFill").style.width=100*answered/total+"%";
+ $("quizSummary").hidden=answered!==total;
+ if(answered===total)$("quizSummary").textContent=score===total?"全部正确！已能准确区分出发图形和附加条件。":"完成：答对 "+score+" / "+total+" 题。复盘红色错题时，先问自己是否遗漏了平行四边形或对角线互相平分的前提。";
+}
+function quizChoose(i,value){
+ if(quizAnswers[i]!==null)return;
+ quizAnswers[i]=value;
+ const item=JUDGEMENT_QUIZ[i],card=$("quizGrid").children[i],right=value===item.ok;
+ card.querySelectorAll(".quizchoice").forEach(b=>{
+  const v=b.dataset.value==="true";
+  b.disabled=true;
+  if(v===item.ok)b.classList.add("correct");
+  else if(v===value)b.classList.add("wrong");
+ });
+ const feedback=card.querySelector(".quizfeedback");
+ feedback.classList.toggle("bad",!right);
+ feedback.querySelector("strong").textContent=(right?"答对了！":"判断错误。")+" 正确答案："+(item.ok?"一定能":"不一定能");
+ feedback.querySelector("p").textContent=item.why;
+ feedback.querySelector(".quizfigure").innerHTML=quizFigure(item);
+ feedback.hidden=false;
+ quizUpdate();
+}
+function quizRender(){
+ $("quizGrid").replaceChildren();
+ JUDGEMENT_QUIZ.forEach((item,i)=>{
+  const card=document.createElement("article");card.className="quizcard";
+  const question=document.createElement("p");question.className="quizquestion";
+  const number=document.createElement("span");number.className="quiznumber";number.textContent=String(i+1).padStart(2,"0")+".";
+  question.append(number,document.createTextNode(item.q));card.append(question);
+  const choices=document.createElement("div");choices.className="quizchoices";
+  [{value:true,label:"一定能"},{value:false,label:"不一定能"}].forEach(({value,label})=>{
+   const b=document.createElement("button");b.type="button";b.className="quizchoice";b.dataset.value=String(value);b.textContent=label;b.addEventListener("click",()=>quizChoose(i,value));choices.append(b)
+  });card.append(choices);
+  const feedback=document.createElement("div");feedback.className="quizfeedback";feedback.hidden=true;feedback.setAttribute("aria-live","polite");feedback.innerHTML='<strong></strong><p></p><div class="quizfigure"></div>';card.append(feedback);$("quizGrid").append(card);
+ });quizUpdate()
+}
+$("quizReset").addEventListener("click",()=>{quizAnswers.fill(null);quizRender();$("judgement-practice").scrollIntoView({behavior:"smooth",block:"start"})});
+quizRender();
+
 </script></body></html>
