@@ -12,7 +12,7 @@ function save(){try{local.active=active;local.mode=mode;localStorage.setItem(key
 function showAlert(message){const a=$('#syncAlert');a.classList.toggle('hidden',!message);a.textContent=message||''}
 function state(){try{return wallet?.get()||{};}catch{return {}}}
 function ledger(){return state().unit1ReviewScores||{}}
-function baseItems(s){return questions.filter(q=>q.key===s&&!q.variant)}
+function baseItems(s){const list=questions.filter(q=>q.key===s&&!q.variant),first=coreOrder[s]||[];return [...first.map(id=>byId[id]).filter(Boolean),...list.filter(q=>!first.includes(q.id))]}
 function required(s){const station=stations.find(x=>x.key===s);return baseItems(s).slice(0,station.goal)}
 function items(){return mode==='main'?required(active):baseItems(active).slice(stations.find(x=>x.key===active).goal)}
 function completed(q,l=ledger()){return Object.hasOwn(l,q.id)}
@@ -35,12 +35,27 @@ function firstUnanswered(list){let i=list.findIndex(q=>!completed(q));return i<0
 function openStation(s,m=mode){active=s;mode=m;view='quiz';variant=null;reviewing=false;temporary=null;retryMode=false;index=firstUnanswered(items());save();render();$('#screen').scrollIntoView({block:'start',behavior:'smooth'});}
 function answerText(q,choice){return q.choices[choice]??'未作答'}
 function currentQuestion(){return variant?byId[variant]:items()[index]}
+function completedSentence(q){
+  let stem=q.prompt;
+  const blankNo=Number(q.id.slice(4,6));
+  if(q.key==='r'&&!q.variant&&blankNo>=1&&blankNo<=5&&q.passage){
+    const mark='('+blankNo+')';
+    const sentence=q.passage.split(/(?<=[.!?])\s+/).find(x=>x.includes(mark));
+    if(sentence)stem=sentence.replace(new RegExp('\\('+blankNo+'\\)\\s*_{3,}'),'___');
+  }
+  const parts=stem.split(/_{3,}/),n=parts.length-1;
+  if(n<1)return '';
+  const values=q.choices[q.answer].split(';').map(x=>x.trim());
+  if(values.length!==n)return '';
+  const sentence=parts.map((part,i)=>esc(part)+(i<n?'<b class="filled">'+esc(values[i])+'</b>':'')).join('');
+  return '<div class="rebuild"><b>完整句子：</b><p>'+sentence+'</p></div>';
+}
 function feedback(q,r){
   const correct=r.correct,actual=r.delta,answer=q.choices[q.answer],label=correct?'答对了！':'先看解析，再做变式';
   const analysis=q.why;
   const historyNote=q.historyNotice?'<p class="subtle"><b>历史版本说明：</b>'+esc(q.historyNotice)+'</p>':'';
   const details=q.original&&!q.variant?'<div class="original"><b>课文原句 · '+esc(q.page)+'</b><p>'+esc(q.original)+'</p><p>'+esc(q.translation)+'</p><p><b>句子结构：</b>'+esc(q.structure)+'</p><p>'+esc(q.analysis)+'</p></div>':'';
-  return '<div class="feedback '+(correct?'':'bad')+'" role="status"><h3><span>'+label+'</span><span>'+(actual>0?'+'+actual:actual<0?String(actual):'0')+' 积分</span></h3><p><b>正确答案：</b>'+esc(answer)+'</p><p>'+esc(analysis)+'</p>'+historyNote+details+'</div>';
+  return '<div class="feedback '+(correct?'':'bad')+'" role="status"><h3><span>'+label+'</span><span>'+(actual>0?'+'+actual:actual<0?String(actual):'0')+' 积分</span></h3><p><b>正确答案：</b>'+esc(answer)+'</p>'+completedSentence(q)+'<p>'+esc(analysis)+'</p>'+historyNote+details+'</div>';
 }
 function renderQuiz(){
   const list=items(),l=ledger(),s=stations.find(x=>x.key===active);
@@ -57,7 +72,7 @@ function renderQuiz(){
   const support=q.support?'<div class="subtle" style="margin:10px 0;line-height:1.6"><b>词汇提示：</b>'+esc(q.support)+'</div>':'';
   const recent=variant?'错题变式 · '+q.origin:(mode==='main'?'课堂必练':'课后加练')+' · '+(index+1)+' / '+list.length;
   const actions=r&&!allowRetry?'<div class="footer-actions"><button class="secondary" data-action="'+(variant?'back':'prev')+'">'+(variant?'返回原题':'上一题')+'</button><div style="display:flex;gap:7px;flex-wrap:wrap">'+(!r.correct&&!q.variant?'<button class="primary" data-action="variant">做一道同类题 →</button>':!r.correct&&q.variant?'<button class="primary" data-action="retry">再次订正</button>':'')+'<button class="'+(!r.correct&&!q.variant?'secondary':'primary')+'" data-action="'+(variant?'back':'next')+'">'+(variant?'返回并继续':index===list.length-1?'查看本站总结':'下一题 →')+'</button></div></div>':'<div class="footer-actions"><button class="secondary" data-action="'+(variant?'back':'prev')+'">'+(variant?'返回原题':'上一题')+'</button><span class="subtle">'+(allowRetry?'变式再次订正不重复加扣分':'选择后立即判分，并同步灵兽园')+'</span><button class="secondary" data-action="next" '+(variant?'disabled':'')+'>暂跳过 →</button></div>';
-  screen.innerHTML='<div class="quiz-layout"><article class="box '+(r?.correct?'confetti':'')+'"><div class="q-head"><small>'+esc(s.title)+' / '+esc(recent)+'</small><span class="source">'+esc(q.page)+'</span></div><div class="progress"><span style="width:'+done/list.length*100+'%"></span></div>'+passage+support+'<div class="prompt">'+esc(q.prompt)+'</div><div class="choices">'+buttons+'</div>'+(r&&!allowRetry?feedback(q,r):'')+actions+'</article><aside class="box side"><h3>'+esc(s.place)+'</h3><p>'+esc(s.description)+'</p><div class="big">'+done+' / '+list.length+'</div><div class="subtle">首次答对 '+correct+' 题</div><div class="tiles">'+list.map((item,i)=>'<button class="tile '+(l[item.id]?(l[item.id].correct?'done':'miss'):'')+' '+(!variant&&i===index?'active':'')+'" data-jump="'+i+'" aria-label="第'+(i+1)+'题">'+(i+1)+'</button>').join('')+'</div><button class="secondary" data-action="summary">本站总结</button><p>答错后自动收录错题。做完变式仍可回课本订正，不重复结算同一题。</p></aside></div>';
+  screen.innerHTML='<div class="quiz-layout"><article class="box '+(r?.correct?'confetti':'')+'"><div class="q-head"><small>'+esc(s.title)+' / '+esc(recent)+'</small><span class="source">'+esc(q.page)+'</span></div><div class="progress"><span style="width:'+done/list.length*100+'%"></span></div>'+support+passage+'<div class="prompt '+(q.prompt.length>125?'compact':'')+'">'+esc(q.prompt).replace(/_{3,}/g,'<span class="blank">___</span>')+'</div><div class="choices">'+buttons+'</div>'+(r&&!allowRetry?feedback(q,r):'')+actions+'</article><aside class="box side"><h3>'+esc(s.place)+'</h3><p>'+esc(s.description)+'</p><div class="big">'+done+' / '+list.length+'</div><div class="subtle">首次答对 '+correct+' 题</div><div class="tiles">'+list.map((item,i)=>'<button class="tile '+(l[item.id]?(l[item.id].correct?'done':'miss'):'')+' '+(!variant&&i===index?'active':'')+'" data-jump="'+i+'" aria-label="第'+(i+1)+'题">'+(i+1)+'</button>').join('')+'</div><button class="secondary" data-action="summary">本站总结</button><p>答错后自动收录错题。做完变式仍可回课本订正，不重复结算同一题。</p></aside></div>';
 }
 async function submit(choice){
   if(busy||view!=='quiz'||!wallet?.recordUnit1ReviewAnswer)return;
