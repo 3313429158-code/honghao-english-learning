@@ -278,6 +278,19 @@ window.HongrenRewards = (() => {
       return changed;
     });
   }
+  // Unit 1 final review: settle each unique question (including its variant) once.
+  function recordUnit1ReviewAnswer(id, choice, correct) {
+    if (typeof id !== 'string' || !/^u1-(w|p|g|s|r)\d{2}(?:-v)?$/.test(id) ||
+        !Number.isInteger(choice) || choice < 0 || choice > 3 || typeof correct !== 'boolean') return false;
+    return update((state) => {
+      const ledger = state.unit1ReviewScores ??= {};
+      if (Object.hasOwn(ledger, id)) return false;
+      const before = state.points;
+      state.points = Math.max(0, before + (correct ? 2 : -5));
+      ledger[id] = { choice, correct, delta: state.points - before, date: dayKey() };
+      return ledger[id];
+    });
+  }
   // Award the first recorded attempt of each Unit 6 city-writing question once.
   // Independent writing is teacher-assessed and is not auto-awarded.
   function recordUnit6WritingAnswers(submissions) {
@@ -432,6 +445,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordUnit1ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
