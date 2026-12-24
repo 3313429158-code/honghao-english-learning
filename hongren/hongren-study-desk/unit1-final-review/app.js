@@ -53,9 +53,11 @@ function completedSentence(q){
 function feedback(q,r){
   const correct=r.correct,actual=r.delta,answer=q.choices[q.answer],label=correct?'答对了！':'先看解析，再做变式';
   const analysis=q.why;
+  const targetTab=({w:'words',p:'phrases',g:'grammar',s:'text',r:'text'})[q.key]||'words';
+  const knowledgeLink='<a class="knowledge-backlink" href="knowledge.html?tab='+targetTab+'&amp;q='+encodeURIComponent(q.origin||q.id)+'">回顾对应知识点</a>';
   const historyNote=q.historyNotice?'<p class="subtle"><b>历史版本说明：</b>'+esc(q.historyNotice)+'</p>':'';
   const details=q.original&&!q.variant?'<div class="original"><b>课文原句 · '+esc(q.page)+'</b><p>'+esc(q.original)+'</p><p>'+esc(q.translation)+'</p><p><b>句子结构：</b>'+esc(q.structure)+'</p><p>'+esc(q.analysis)+'</p></div>':'';
-  return '<div class="feedback '+(correct?'':'bad')+'" role="status"><h3><span>'+label+'</span><span>'+(actual>0?'+'+actual:actual<0?String(actual):'0')+' 积分</span></h3><p><b>正确答案：</b>'+esc(answer)+'</p>'+completedSentence(q)+'<p>'+esc(analysis)+'</p>'+historyNote+details+'</div>';
+  return '<div class="feedback '+(correct?'':'bad')+'" role="status"><h3><span>'+label+'</span><span>'+(actual>0?'+'+actual:actual<0?String(actual):'0')+' 积分</span></h3><p><b>正确答案：</b>'+esc(answer)+'</p>'+completedSentence(q)+'<p>'+esc(analysis)+'</p>'+historyNote+details+knowledgeLink+'</div>';
 }
 function renderQuiz(){
   const list=items(),l=ledger(),s=stations.find(x=>x.key===active);
@@ -113,8 +115,18 @@ function exportRecords(){
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||busy)return;if(b.dataset.station){openStation(b.dataset.station,'main');return}if(b.dataset.answer!==undefined){submit(Number(b.dataset.answer));return}if(b.dataset.jump!==undefined){index=Number(b.dataset.jump);variant=null;temporary=null;render();return}if(b.dataset.variant){showVariant(b.dataset.variant,true);return}if(b.dataset.action)act(b.dataset.action)});
 $('#mainMode').onclick=()=>openStation(active,'main');$('#allMode').onclick=()=>openStation(active,'all');
 $('#wrongBtn').onclick=()=>{view='wrongs';variant=null;temporary=null;render();screen.scrollIntoView({block:'start',behavior:'smooth'})};
-$('#studyBtn').onclick=()=>{view='study';variant=null;temporary=null;render();screen.scrollIntoView({block:'start',behavior:'smooth'})};
+$('#studyBtn').onclick=()=>{location.href='knowledge.html'};
 screen.addEventListener('input',e=>{if(e.target.dataset.note){local.notes[e.target.dataset.note]=e.target.value;save()}});
 if(wallet?.event)window.addEventListener(wallet.event,()=>{if(!busy)render();else chrome()});
 document.addEventListener('keydown',e=>{if(view!=='quiz'||e.repeat||/INPUT|TEXTAREA|BUTTON|SELECT/.test(e.target.tagName))return;if(/^[1-4]$/.test(e.key)){const b=screen.querySelector('[data-answer="'+(Number(e.key)-1)+'"]');if(b&&!b.disabled){e.preventDefault();b.click()}}});
-index=firstUnanswered(items());render();
+index=firstUnanswered(items());
+const linkedId=new URLSearchParams(location.search).get('q');
+if(linkedId&&byId[linkedId]&&!byId[linkedId].variant){
+  const target=byId[linkedId];active=target.key;
+  mode=required(active).some(q=>q.id===linkedId)?'main':'all';
+  const i=items().findIndex(q=>q.id===linkedId);
+  if(i>=0){index=i;save();}
+}
+render();
+if(linkedId&&byId[linkedId])requestAnimationFrame(()=>screen.scrollIntoView({block:'start'}));
+
