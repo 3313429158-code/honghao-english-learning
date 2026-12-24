@@ -5,7 +5,7 @@
 
 </style></head>
 <body><header class="bar"><div class="brand"><span class="brand-icon">◇</span><div><h1>特殊四边形</h1><p>13道错题 · 几何模型讲解</p></div></div><button id="projection" class="plain">投屏模式</button></header>
-<main class="shell"><aside id="sidebar" class="sidebar"><div class="side-top"><h2>题目目录</h2><span id="count">13题</span></div><div class="filter-row"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="easy">1–2星</button><button class="filter" data-filter="mid">3星</button><button class="filter" data-filter="hard">4–5星</button></div><button id="sort" class="sort">按难度排序 <span>⇅</span></button><div id="questionList" class="question-list"></div><div class="side-bottom"><b>今晚建议</b><p>先讲判定与基本性质，再讲旋转、面积和动点。第54题留作拔高。</p></div></aside>
+<main class="shell"><aside id="sidebar" class="sidebar"><div class="side-top"><h2>题目目录</h2><span id="count">13题</span></div><div class="filter-row"><button class="filter active" data-filter="all">全部</button><button class="filter" data-filter="easy">1–2星</button><button class="filter" data-filter="mid">3星</button><button class="filter" data-filter="hard">4–5星</button></div><button id="sort" class="sort">按原题号排序 <span>⇅</span></button><div id="questionList" class="question-list"></div><div class="side-bottom"><b>今晚建议</b><p>先讲判定与基本性质，再讲旋转、面积和动点。第54题留作拔高。</p></div></aside>
 <section class="workspace"><div class="question-panel"><div class="q-header"><div><div id="qmeta" class="qmeta"></div><h2 id="qtopic"></h2></div><div id="rating" class="rating"></div></div><div id="prompt" class="prompt"></div><div id="options" class="options"></div><div id="feedback" class="feedback" aria-live="polite"></div><div class="answerline"><button id="showAnswer" class="text-btn">查看原作答与正确答案</button><span id="answer" hidden></span></div></div>
 <div class="model-area"><section class="model-panel"><div class="panel-head"><div><h3>几何模型</h3><span id="diagramHint">按讲解步骤显示辅助线</span></div><button id="resetModel" class="plain small">重置模型</button></div><div class="board"><canvas id="diagram" width="920" height="560" aria-label="可交互几何图形"></canvas><div class="legend"><span><i class="base"></i>原图</span><span><i class="helper"></i>辅助线</span><span><i class="focus"></i>当前关系</span></div></div><div id="controls" class="controls"></div><div id="metrics" class="metrics" aria-live="polite"></div></section>
 <section class="explain-panel"><div class="panel-head"><div><h3>分步讲解</h3><span id="stepCount">观察题目</span></div><button id="allSteps" class="plain small">展开全部</button></div><div id="stepNav" class="step-dots"></div><div id="stepText" class="step-content"></div><div class="step-actions"><button id="prevStep" class="plain">上一步</button><button id="nextStep" class="primary">开始讲解</button></div><div id="pitfall" class="tip"></div></section></div>
@@ -31,7 +31,7 @@ const Q=[
 const $=id=>document.getElementById(id), root=document.body;
 const levels=["","基础","基础应用","中等","较难","综合压轴"];
 const lessons=Q.slice().sort((a,b)=>a.n-b.n);
-let current=74, filter="all", sortDifficulty=true, step=0, expanded=false, revealed=false, selected="", anim=0;
+let current=lessons[0].n, filter="all", sortDifficulty=false, step=0, expanded=false, revealed=false, selected="", anim=0;
 const defaults={e54:1.1,rot65:0,rot69:-22,e77:2,f77:2.7,f81:2};
 let state={...defaults};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -92,7 +92,7 @@ $("prevStep").addEventListener("click",()=>setStep(expanded?0:step-1));
 $("nextStep").addEventListener("click",()=>setStep(step===4?0:step+1));
 $("allSteps").addEventListener("click",()=>{expanded=!expanded;if(expanded){revealed=true;updateAnswers()}renderSteps();draw()});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
- filter=b.dataset.filter;document.querySelectorAll(".filter").forEach(e=>e.classList.toggle("active",e===b));const v=visible();if(!v.some(x=>x.n===current))choose(v[0].n);else drawList()
+ filter=b.dataset.filter;if(filter==="all")sortDifficulty=false;document.querySelectorAll(".filter").forEach(e=>e.classList.toggle("active",e===b));const v=visible();if(!v.some(x=>x.n===current))choose(v[0].n);else drawList()
 }));
 $("sort").addEventListener("click",()=>{sortDifficulty=!sortDifficulty;drawList()});
 $("prevQ").addEventListener("click",()=>{const l=visible(),i=l.findIndex(q=>q.n===current);if(i>0)choose(l[i-1].n)});
