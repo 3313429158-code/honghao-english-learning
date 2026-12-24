@@ -277,7 +277,166 @@ upgrade('r',[
 ['What does the word “still” in the last sentence suggest?','Although she has new friends, she continues to contact her old friends.|She stopped contacting her old friends after meeting Lucy.|She only writes to Lucy now.|She has never moved to a different city.','What can we infer from the last sentence?','Alice values her old friendships even though she has made new friends.|Alice no longer likes her old friends.|Alice writes to her old friends because she has no new friends.|Alice plans to leave Shenzhen next month.','but ... still 表示虽然有了新朋友，仍保持与老朋友的联系。'],
 ['Which title best fits the WHOLE passage?','New City, New Friends, Old Friendships|How to Play Volleyball Well|A Saturday at the Pet Centre|Writing Postcards for the First Time','What is the main change described in the passage?','Alice went from missing familiar people to enjoying life with new friends while keeping in touch with old ones.|Alice stopped playing volleyball and started helping dogs full-time.|Alice lost all her old friends when she moved.|Alice moved back to her old city after joining the team.','主旨覆盖整篇：搬家、适应新校园、结交朋友、保持联系，而不是某项活动。']
 ]);
-// A few precision fixes: avoid two equally valid answers or accidental hints.
+// V3 review: check all 100 base items and 100 variants for a unique best answer.
+// Keep historical question text for already scored items; new attempts use audited text.
+const v2ById=Object.fromEntries(revised.map(q=>[q.id,{...q,choices:[...q.choices]}]));
+const auditChanges=new Set();
+function refine(short,patch) {
+  const id='u1-'+short,q=revised.find(x=>x.id===id);
+  if(!q)throw Error('Unknown audit question: '+id);
+  if(patch.replace){
+    for(const [old,next] of Object.entries(patch.replace)){
+      if(!q.choices.includes(old))throw Error('Option not found '+id+': '+old);
+      q.choices=q.choices.map(c=>c===old?next:c);
+    }
+  }
+  for(const [k,v] of Object.entries(patch))if(k!=='replace')q[k]=v;
+  auditChanges.add(id);
+}
+// Vocabulary: context must make the intended meaning explicit.
+refine('w01',{prompt:'We moved into a new flat yesterday. Mum wanted to say hello to the people who live next door and whom we had never met before. We went downstairs to ___.'});
+refine('w01-v',{prompt:'The family who live in the flat next door came to introduce themselves. We had never met them before. Which word describes the people who live next door?',replace:{neighbours:'neighbours'},why:'neighbours 是住在附近的人；题中 the flat next door（隔壁的公寓）是决定性线索。'});
+refine('w02',{prompt:'I knew nobody at my new school. After I joined the school band, I got to know several classmates well and we became close. I began to ___.',why:'make new friends 表示结交新朋友；became close 说明建立了新的友谊，而不是与旧朋友联系。'});
+refine('w02-v',{prompt:'Ben was new to the class. He talked to the other pupils every day because he wanted them to become his friends. He wanted to ___.',why:'make friends with sb. 表示和某人交朋友；become his friends 直接说明目的。'});
+refine('w03',{prompt:'The lake was frozen. We put on skates and glided across the ice for fun. We had no skis, hockey stick or puck. We decided to ___.',why:'go ice skating 是去滑冰。skates 与在冰上滑行是线索；没有冰球杆或冰球，所以不是 play ice hockey。'});
+refine('w03-v',{prompt:'Some children are gliding around an ice rink on skates. They have no hockey sticks and are not using skis. What are they doing?',replace:{'go ice skating':'ice skating','go skiing':'skiing','play ice hockey':'playing ice hockey','go sledding':'sledding'},why:'ice skating 指滑冰；ice rink（溜冰场）和 skates 是线索。ice skating 也可以在室内进行，不一定需要结冰的湖。'});
+refine('w05-v',{prompt:'It is exactly two weeks since Jane arrived in Shenzhen. She arrived two weeks ___.',why:'以现在为参照往前推两周，使用 two weeks ago；later 表从特定时间往后，from now 表从现在往后。'});
+refine('w07',{prompt:'The new school was full of children, but I did not know anyone yet and wished I had a friend to talk to. I felt ___.'});
+refine('w07-v',{why:'although 表示虽然。她身边有人，却没有可倾诉的人，所以感到 lonely，而不一定是 alone。'});
+refine('w08',{prompt:'My old classmates live far away, and I cannot see them now. I wish they were here. I still ___ them, so I look at our photos and write to them.',why:'wish they were here 表明想念。miss sb. 是想念某人；meet sb. 表示见面、invite sb. 表示邀请。'});
+refine('w08-v',{why:'I miss my old friend. 表示我想念老朋友；meet 表示见到，invite 表示邀请，join 表示加入。'});
+refine('w14',{prompt:'Dad got a job in another city. Our whole family sold our old flat, bought a new home there and decided to live there permanently. We decided to ___ there.',why:'move 表示搬家、迁居；sold our old flat、bought a new home、live there permanently 都说明不是短期访问。'});
+refine('w18',{prompt:'Rongrong, Ningning and Yuanyuan practise playing musical instruments together at school. They all belong to the school ___.',why:'play musical instruments 是演奏乐器；band 是乐队，choir 是合唱团，sports club 是体育社团。'});
+refine('w18-v',{why:'play different musical instruments together 表示一起演奏乐器，因此是 band（乐队）。'});
+refine('w19-v',{prompt:'Which knitted item has sleeves, covers the torso and can be worn under a coat?',why:'sweater 是有袖子的针织上衣，穿在身上；scarf 围脖子，gloves 戴手上，cap 戴头上。'});
+refine('w21',{prompt:'School will be closed for several weeks in January. I can visit my old friends during the ___.',why:'school will be closed for several weeks 说明学校放假，during the holiday 表示假期期间。'});
+refine('w24',{prompt:'Hospitals provide medical care, schools provide education and buses provide transport. These are examples of public ___.',why:'医疗、教育和公交是为公众提供的 services（服务）；spaces 指空间，activities 指活动。'});
+refine('w25',{prompt:'We have a net and a ball, but the flat is too small for volleyball practice. There is not enough ___ to move around.',why:'too small、to move around 说明空间不足；设备已经具备，不能选 equipment。'});
+refine('w26-v',{why:'neighbour 的定义是居住在附近的人，next door 是直接线索；同班、亲属或队友关系都不是 neighbour 的定义。'});
+// Phrases and prepositions: clarify direction, intent, time or meaning; avoid falsely banning valid alternatives.
+refine('p01-v',{prompt:'Jane used to live in a small town. She left it and now lives in a larger city. Last year she moved ___ her old town ___ the larger city.',why:'from 后接出发地 her old town；to 后接目的地 the larger city。不可根据两个地名直接猜方向。'});
+refine('p02',{why:'got up 是起床；put on my coat 是穿上外套的动作。got on/off 表上车/下车，wear 表穿着状态，不与 on 连用。'});
+refine('p02-v',{prompt:'I usually ___ early in the morning and brush my teeth straight away, but yesterday I stayed in bed until nine.',why:'起床后刷牙、昨天一直待在床上说明在考 get up（起床），不是 get on/off（上下车）。'});
+refine('p03-v',{why:'make a snowman 是堆雪人；throw snowballs 是扔雪球。两个固定搭配均正确才可选。'});
+refine('p04-v',{prompt:'We worked on one shared project as a group, not separately. We finished the project ___.',why:'as a group / not separately 说明一起完成，用 together；each other 是彼此，不能直接作 finished 的方式状语。'});
+refine('p05',{prompt:'The children smiled ___ each other. Then they had a snowball fight and threw snowballs ___ each other, trying to hit one another.',why:'smile at sb. 朝某人微笑；throw sth. at sb. 朝某人扔、意在击中；throw sth. to sb. 扔给某人接住。第二空的 trying to hit one another 明确排除 to。'});
+refine('p05-v',{why:'to hit him 表示想击中 Ben，用 throw ... at；so he could catch them 表示让 Tom 接住，用 throw ... to。两空意图不同。'});
+refine('p06-v',{prompt:'Exactly two months have passed since they moved to Shenzhen. They moved here two months ___, and they still live here.',why:'从现在往前推 two months，故用 ago；later 必须从另一个已知时间向后推。'});
+refine('p07-v',{why:'I moved to Shenzhen last year 是转折时间点；原先的家在 Shenyang，用 Before that（在那之前）。'});
+refine('p08-v',{why:'for the first time 是固定搭配，意为第一次。at first 表示起初，不是 at the first time。'});
+refine('p09',{why:'write a postcard to sb. 给某人写明信片；stay in touch with sb. 与某人保持联系。两个 to/with 分属不同搭配。'});
+refine('p09-v',{why:'keep in touch with sb. = stay in touch with sb. 与某人保持联系，with 后接联系对象。'});
+refine('p10-v',{why:'父母不在，需要照顾弟弟（look after），不是仅仅看着弟弟（look at）。look for 是寻找。'});
+refine('p11',{prompt:'She was alone but enjoyed reading by herself. She did not feel the sadness of having no company. Which adjective names that specific feeling of sadness?',replace:{'alone at home':'alone','sleepy from staying up late':'sleepy','excited about the concert':'bored'},why:'lonely 指因缺少陪伴而感到孤独；alone 是客观上的独处状态，不一定 lonely。sleepy 是困倦，bored 是无聊。'});
+refine('p11-v',{why:'alone 客观上一个人；lonely 主观上孤独。原中文是否定后者，不是前者。'});
+refine('p12',{prompt:'It is much warmer in Shenzhen, but rain is expected today. I don’t need ___ a thick coat, but I need ___ an umbrella.',why:'实义动词 need 后接 to + 动词原形。天气暖不需要穿厚衣服；有雨则需要带伞。don’t need to wear 与 need to take 均符合语法。'});
+refine('p12-v',{why:'need(s) to do sth. 表示需要做某事；doesn’t need to do sth. 表示不需要做某事。两空都要 to wear。'});
+refine('p13',{why:'become a member of the band 明确考 join + 组织。join in / take part in 通常接活动，attend 表出席。'});
+refine('p13-v',{why:'become a member 表成为成员，故 join the team。watch 是观看比赛而非成为队员。'});
+refine('p14-v',{why:'join the team（加入团队）；take part in a match（参加比赛）。介词 in 必须保留。'});
+refine('p15-v',{why:'invite sb. to do sth.（邀请某人做某事），这里 to have dinner = 一起吃饭；invite 后不能直接接 have/ having。'});
+refine('p16',{prompt:'As a member of the school band, I will take part as a performer and play ___ a concert on Saturday. My parents will listen ___ the music.',replace:{'at; for':'on; for'},why:'课文使用 play in a concert 表示参加音乐会演奏；listen to music 是固定搭配。现实英语中 play at a concert 也可表示在音乐会上演奏，本题不把它当成错误用法。'});
+refine('p16-v',{replace:{'on; in':'for; in'},why:'play in a school concert 表示参加学校音乐会演奏；listen to another band 表示聆听另一支乐队。play at a concert 在合适语境也可成立，但此题不设 at 为竞争答案。'});
+refine('p17-v',{why:'raise money for + 受益者或筹款对象；the animal centre 是受帮助的机构。for 不表示筹款来源，此处 from 不合适。'});
+refine('p18-v',{why:'look for = 寻找；homes for homeless cats = 为无家可归的猫找家。两个 for 用法不同。'});
+refine('p19',{why:'can’t wait for + 名词（the holiday）；can’t wait to + 动词原形（meet）。前后结构不能互换。'});
+refine('p19-v',{why:'Saturday 是名词，用 can’t wait for Saturday；play 是动词，用 can’t wait to play。'});
+refine('p20',{why:'take a nap / have a nap 都是小睡；before going back to class 表示回教室前。have a nap 本身正确，但该选项的 because 后直接接 going 不符合本句逻辑和结构。'});
+refine('p20-v',{why:'take a nap 表示短时间睡一觉，没有“睡很久”或“熬夜”的意思。'});
+refine('p21',{prompt:'They played volleyball ___ the beach, with their feet on the sand, and later swam ___ the sea.',replace:{'at; on':'to; on'},why:'on the beach 强调在沙滩表面，in the sea 指在水里游泳。at the beach 表示在海滩这一地点，在其他语境也可以使用，本题不把 at the beach 设为干扰项。'});
+refine('p21-v',{prompt:'We spent the morning ___ the beach, building a sandcastle on the sand, and then went ___ the water for a swim.',why:'建沙堡是在沙滩上，用 on；go into the water 强调进入水中的动作。at the beach 也可表示地点，但选项中不与 on 竞争。'});
+refine('p22',{prompt:'Starting at the foot of the mountain, we decided to walk up to the top instead of taking a cable car. We decided to ___ the mountain.',why:'从山脚到山顶明确表示向上登山，climb the mountain；climb down 指下山，与方向相反。'});
+refine('p22-v',{why:'climb to the top of the mountain 表登上山顶；down、around 分别表示向下、绕行。'});
+refine('p23-v',{why:'enjoy doing sth. 表示喜欢做某事；enjoy 后接动名词 doing，不接 to do。'});
+refine('p24',{prompt:'The town has many public services. Schools and hospitals are listed as examples. The town has services ___ schools and hospitals.',why:'schools and hospitals 是 services 的例子，故用 such as；instead of 表替代而非举例，because of 表原因。'});
+refine('p24-v',{prompt:'Climbing mountains and ice skating are two examples of the outdoor activities I enjoy. I enjoy outdoor activities ___ climbing mountains and ice skating.',why:'两个活动是例子，故用 such as；instead of 则表示不做这些活动、改做其他活动。'});
+refine('p25-v',{why:'water 是不可数名词，there is；trees 是复数名词，there are；lots of 可修饰不可数名词。'});
+refine('p26',{prompt:'We wanted to know facts about Shenzhen, so we read books to learn ___ the city. Our experienced neighbours taught us how to travel around it; we learned ___ them.',why:'learn about 后接想了解的事物（the city）；learn from 后接教给我们知识的来源（them = neighbours）。'});
+refine('p26-v',{why:'from classmates 表学习来源；about their hometowns 表学习的内容。learn from sb. 与 learn about sth. 不能互换。'});
+// Grammar: explicit temporal/semantic cues, natural sentences and separate variant explanations.
+refine('g01-v',{why:'two years ago 给出过去时间，live → lived；now 表现有居住状态，we + live。'});
+refine('g02',{prompt:'We still live in Shenyang. These days, we usually ___ ice skating every winter. Last winter we ___ skiing there too.',why:'these days / usually 说明现在的习惯，we + go；last winter 是明确的过去，go → went。'});
+refine('g02-v',{prompt:'These days I usually ___ to the park on Sundays, but last Sunday I ___ to the beach.',why:'these days / usually 用一般现在时 go；last Sunday 用过去式 went。'});
+refine('g03-v',{why:'yesterday 说明两个动作都发生在过去；get → got，make → made，不规则过去式不能加 -ed。'});
+refine('g04-v',{prompt:'Last week, when we first ___ our new classmates, we ___ a little shy.',why:'last week 表示过去；meet → met，feel → felt，不能用两者的现在时。'});
+refine('g05-v',{why:'last month 与 yesterday 都是过去时间；move → moved（规则），meet → met（不规则）。'});
+refine('g06-v',{prompt:'When I was younger, there ___ a small park near my old house, but there ___ a big park near my new house now.',why:'when I was younger 表过去；now 表现在；a small / big park 是单数，所以分别用 was、is。'});
+refine('g07',{why:'there be 由后面的 two new students 决定复数，last week 用 were；both of them 是复数，描述当时的情况用 were（were from Shenyang）。'});
+refine('g07-v',{why:'yesterday 是过去时间；my new classmates 是复数，用 were；I 用 was。'});
+refine('g08-v',{why:'didn’t 已表示过去，后接原形 meet；but 后独立的过去肯定动作使用 sent（send → sent）。'});
+refine('g09-v',{why:'last month 使用 Did + 主语 + move，过去时的否定简答是 No, she didn’t。'});
+refine('g10',{prompt:'My sister usually ___ a coat when she visits Shenyang in winter, but she ___ a T-shirt yesterday in Shenzhen.',why:'usually 表示现在的习惯，she + wears；yesterday 发生在过去，wear → wore。'});
+refine('g10-v',{why:'every week now 表目前的习惯，he + calls；last month 是过去，call → called。'});
+refine('g11-v',{why:'much 可以修饰比较级 warmer；very 通常修饰原级 warm；不需要重复加 more。than 连接比较对象。'});
+refine('g12-v',{prompt:'She was delighted to meet her new classmates. She felt ___ and spoke to them ___ about the coming holiday.',why:'felt 后用形容词 excited（感到兴奋的）；spoke 是动作，用副词 excitedly 修饰。exciting 通常描述令人兴奋的人或事。'});
+refine('g13',{why:'make + 宾语（宾格 them）+ 形容词 happy 作宾补，说明他们的状态；they 是主格，happily 是副词。'});
+refine('g13-v',{why:'The concert made her excited 是主谓宾宾补；She felt very happy 是主系表；She played the piano 是主谓宾；He gave her a postcard 是主谓双宾语。'});
+refine('g14-v',{why:'she 为第三人称单数，肯定句用 needs；need to do 必须保留 to。doesn’t 后才还原 need。'});
+refine('g15-v',{why:'last Friday 是过去，play → played；tomorrow 是计划中的将来，is going to play，to 后用动词原形。'});
+refine('g16-v',{why:'can 和 can’t 后均直接接动词原形 play / ski，不加 to、不加 -s 或 -ing。'});
+refine('g17',{prompt:'I knew nobody in my new city. This made me feel lonely, and my solution was to join the school band. I felt lonely ___ I knew nobody, ___ I joined the school band to make friends.',why:'无人认识是感到孤独的原因，because 引原因；加入乐队是因此采取的行动，so 引结果。'});
+refine('g17-v',{why:'寒冷导致穿外套，用 so；深圳更暖解释为何不用外套，用 because。注意逻辑方向，不只看词的位置。'});
+refine('g18',{why:'这里 or 连接两个并列的衣物，否定范围为两种都不需要。注意不能概括成所有否定句都绝对不能使用 and。'});
+refine('g18-v',{prompt:'I can do neither of those winter sports: I can’t ski ___ skate.',replace:{'and then':'and so'},why:'neither 明确两种都不会；I can’t ski or skate = I can’t ski and I can’t skate。and 并非在所有否定句里都错误，但会改变否定范围。'});
+refine('g19-v',{why:'last winter 用 lived；now 描述现在，Lily 是第三人称单数，用 lives。'});
+refine('g20-v',{prompt:'Last month, my parents ___ a new sofa after they ___ their old one.',why:'last month 明确整件事发生在过去；buy → bought，sell → sold。加 -ed 的 buyed/selled 都不是正确过去式。'});
+refine('g21',{prompt:'选出与中文含义一致的连接词：当我看你的照片时，我感到很开心；我想念你，因为我们现在住得很远。 ___ I look at your photo, I feel happy; I miss you ___ we live far apart now.',why:'when 表示“当……时”，修饰 feel happy；because 表示“因为”，引出想念的原因。题干中文明确两个从句功能。'});
+refine('g21-v',{prompt:'On my first day I felt lonely. That changed only after I made new friends. I felt lonely ___ I first moved here, but I felt better ___ I made new friends.',why:'when 表示刚搬来时；after 表示交到新朋友之后，前文 only after 明确时间先后，不能选 before。'});
+refine('g22-v',{why:'wanted to + 动词原形；wanted 是过去式，但 to 后仍用 join。'});
+// Text comprehension: give required context, retain textbook wording verbatim.
+refine('s01',{prompt:'课文原句：We moved here to Shenzhen yesterday. 如果只保留主语和谓语，句子主干是哪一部分？',why:'We 是主语，moved 是不及物动词作谓语，here to Shenzhen 和 yesterday 分别补充地点与时间；本题按小学五大句型的主谓主干分析。'});
+refine('s02',{prompt:'课文原句：We moved here to Shenzhen yesterday. My parents have new jobs here. Which question does the second sentence answer in the postcard?',why:'第一句说搬到深圳，第二句说明父母在当地有新工作，回答为什么搬家（Why...?）。new jobs 是 have 的宾语。'});
+refine('s02-v',{why:'My parents 是主语，have 是谓语，new jobs 是 have 的对象，即宾语；here 是地点状语。'});
+refine('s04',{prompt:"课文原句：It was cold in Shenyang. It's much warmer in Shenzhen! 根据这两句，哪句话意思正确？",why:'前句讲沈阳寒冷，后句用 much warmer 比较深圳更暖和，因此 Shenzhen is warmer than Shenyang。'});
+refine('s04-v',{why:'比较关系可以反过来表达：深圳比沈阳暖和得多 = 沈阳比深圳冷得多。不能交换地名而不交换 warmer/colder。'});
+refine('s05',{prompt:"课文原句：I don't need to wear a coat or a sweater. 这里的 or 与 don't need 表达的意思是什么？",why:'在这个具体否定句中，a coat or a sweater 都在 don’t need 的否定范围内，说明两种都不需要。and 并非在所有否定句中都不能用，但本句用 or 最清楚。'});
+refine('s05-v',{why:'either item 在否定句里表示两者中的任何一个都不需要；与 doesn’t need ... or ... 含义相同。'});
+refine('s06',{prompt:'课文原句：I feel lonely. 下列哪一句与原句属于相同的基本句型，而且括号中的句型判断正确？'});
+refine('s06-v',{why:'The children 是主语，look 是系动词，excited 描述主语的状态，作表语。没有动作宾语。'});
+refine('s09',{prompt:"课文原句：School has started and it's going OK. Which statement about school is NOT supported by these words?",replace:{'She is the best student in the school.':'The writer is the best student in the school.','She describes the situation at school.':'The writer says how things at school are going.'},why:'has started 表示已经开学，going OK 表示情况还不错；原句没有说明成绩，更没有说是全校第一。'});
+refine('s09-v',{why:'has started 是已经开始；going OK 意为事情进展尚可，既不表示还没开学，也不代表成绩第一。'});
+refine('s10',{replace:{"I'm quite busy because I joined both the school band and the volleyball team.":"I'm quite busy because I joined both the school band and the volleyball team last week."},why:'原句 A（加入两个团体）so B（很忙）；改写为 B because A，保留 last week 和原因结果方向。'});
+refine('s10-v',{why:'原句是交朋友（原因）→更快乐（结果），改用 because 时结果放前面，原因放后面，不能倒置。'});
+refine('s11-v',{why:'from the school band 紧跟 Two girls，修饰两个女孩；不是修饰 me 或 Happy Valley。'});
+refine('s12',{prompt:"课文原句：Ningning and Yuanyuan from the band invited me to Happy Valley this weekend. I'm so excited! 结合上下文，Rongrong 为什么这样说？",why:'前句明确说宁宁、圆圆邀请她周末去欢乐谷，后句 excited 表达对这个邀请的兴奋和期待。'});
+refine('s13-v',{why:'be going to 后接两个并列动作 play in a concert（演奏）和 raise money（筹款），and 连接两个动词短语。'});
+refine('s14',{prompt:'课文原句：On Saturday, Ningning, Yuanyuan and I are going to play in a concert and raise money for homeless animals. I feel so happy that I can help them. them 指的是谁？',why:'前句末尾 homeless animals 是筹款的帮助对象；后句 help them 指帮助这些无家可归的动物，而非同伴。'});
+refine('s14-v',{why:'前句 for homeless dogs 指为流浪狗筹款；help them 中 them 指这些狗，是复数且符合语义。'});
+refine('s15-v',{why:'so I can visit Grandma 表作者期待假期的目的：去看奶奶/外婆。can’t wait for 表迫不及待等待。'});
+// Good-volume items: leave the source passage and original single-choice item unchanged;
+// revise only original practice variants and provide answer-specific explanations.
+refine('r01-v',{why:'last year 表过去；Mei’s family 原先住在 Beijing、后来搬到 Shenzhen。move to 表迁居，过去式 moved。'});
+refine('r02',{why:'Before that 表搬家之前，过去居住在 Shenyang：live in + 地点，过去式 lived。'});
+refine('r02-v',{why:'now 表现在住深圳；Before that 和 for six years 表过去一段居住时间，live → lived。'});
+refine('r03-v',{prompt:'My sister felt lonely at first, but now she ___ new friends at school and often plays with them.',why:'but now 与 at first 对比；make new friends 表结交新人，she 是第三人称单数，make → makes。'});
+refine('r04',{why:'Lily 喜欢绘画，因为绘画可以表达情感。express feelings 是固定搭配；can 后接原形 express。'});
+refine('r04-v',{replace:{'listen to':'expressed'},why:'when I cannot find the right words 提示用绘画表达感情：express feelings。can 后只能用动词原形 express，不能用 expresses/expressed。'});
+refine('r05-v',{why:'who creates beautiful pictures 明确说明职业是画家，a famous 后接单数职业名词 artist；art 是艺术，不是人。'});
+refine('r06-v',{why:'three months ago 表过去；整家人因新工作搬迁并且现在仍居住那里，用 moved。'});
+// The following passage is our original practice text, not a textbook/Good-volume quotation.
+const auditedReadingText='When Alice moved to a new city last September, she missed her old neighbours. Her new school was close to a park. On her first day at school, a girl named Lucy invited her to play volleyball after class. Alice joined the school team a week later. The following Saturday, the two girls went to a pet centre and helped homeless dogs. Now Alice has many new friends, but she still writes postcards to her old friends every month.';
+for(const q of revised.filter(q=>q.key==='r'&&Number(q.id.slice(4,6))>=7))refine(q.id.slice(3),{passage:auditedReadingText});
+refine('r07-v',{why:'第一句 moved to a new city last September 和 missed her old neighbours 表明去年九月搬来之前住在别处。'});
+refine('r08',{why:'时间线由 first day at school → a week later → the following Saturday 明确给出；先搬家，再认识 Lucy，接着加入球队，最后两人帮助狗。'});
+refine('r08-v',{why:'第三句说开学第一天认识 Lucy；第四句 a week later 说明约一周后加入球队。'});
+refine('r09',{why:'第五句 the following Saturday, the two girls ... helped homeless dogs 明确给出时间、地点及活动，没有提音乐会、筹款或领养。'});
+refine('r09-v',{why:'第五句给出什么时候（the following Saturday）、地点（a pet centre）、帮助对象（homeless dogs）；没有交代筹到多少钱，甚至未说筹款。'});
+refine('r10-v',{why:'but she still writes postcards to her old friends every month 表示虽然交了新朋友，却仍珍惜旧友情。不能推断她将搬走或不喜欢旧朋友。'});
+refine('r11-v',{why:'首句初到新地方时想念邻居，后文加入球队、帮助动物，末句有新朋友仍给旧友写明信片。综合这些信息才能得到主旨。'});
+
+// Final pass: remove leftover explanations that refer to the sibling question's context.
+refine('w10',{why:'no place to live（没有住所）和 find homes（寻找住所）指 homeless。lonely 表孤独，careless 表粗心，helpless 表无助。'});
+refine('w13-v',{why:'终于得知假期可以见到最好的朋友，这是期待已久的好消息，所以最符合的感受是 excited（兴奋的）。'});
+refine('p01',{prompt:'We used to live in Shenyang. My parents got new jobs in Shenzhen, so we left our old home and moved ___ Shenyang ___ Shenzhen.',why:'used to live in Shenyang 表原居住地；new jobs in Shenzhen 表搬往目的地。move from A to B，from 接出发地、to 接目的地。'});
+refine('p18',{why:'find homes for homeless animals = 为无家可归的动物寻找住所。for 接受益对象；这里不是 look for，因此题中只有一个 for。'});
+refine('g01',{why:'last year 是整个过去事件的时间标志；find → found（不规则过去式），move → moved（以 e 结尾直接加 d）。'});
+refine('g03',{why:'It was great fun 提示事情已经发生；make → made，throw → threw，两个过去式都是不规则变化。'});
+refine('g04',{why:'yesterday 与 Before that 均指过去；meet → met，know → knew。'});
+refine('g05',{why:'last week 明确过去时间；join → joined（规则），have → had（不规则）。'});
+refine('g19',{why:'Before we moved 指搬到深圳之前，live → lived；now 表现在，主语 we 用原形 live。'});
+refine('r03',{why:'at first 与 but now 对比；make new friends 是结交新朋友。当前主语 she，用第三人称单数 makes。'});
+refine('s15',{prompt:"课文 Rongrong 写给 Feifei 的明信片：I can't wait for the holiday so I can meet you! Which inference is supported?",why:'Rongrong 写给老朋友 Feifei；can’t wait for 表迫不及待，so I can meet you 说明期待假期是为了见朋友。'});
+// Preserve already-scored historical questions while keeping future attempts on the reviewed bank.
 const scored=(()=>{try{return window.HongrenRewards?.get()?.unit1ReviewScores||{}}catch{return {}}})();
 const legacyOrigins=(()=>{
   const storageKey='hongren.unit1-review.v2.legacy-origins';
@@ -288,10 +447,23 @@ const legacyOrigins=(()=>{
     const saved=snapshot();window.localStorage.setItem(storageKey,JSON.stringify(saved));return new Set(saved);
   }catch{return new Set(snapshot())}
 })();
+const historicalV3Ids=(()=>{
+  const storageKey='hongren.unit1-review.v3.historical-ids';
+  const snapshot=()=>Object.keys(scored);
+  try {
+    const raw=window.localStorage.getItem(storageKey);
+    if(raw!==null){const saved=JSON.parse(raw);if(Array.isArray(saved))return new Set(saved);}
+    const saved=snapshot();window.localStorage.setItem(storageKey,JSON.stringify(saved));return new Set(saved);
+  }catch{return new Set(snapshot())}
+})();
 const upgradedById=Object.fromEntries(revised.map(q=>[q.id,q]));
 for(let i=0;i<questions.length;i++){
- const old=questions[i],origin=old.origin;
- if(!legacyOrigins.has(origin)) questions[i]=upgradedById[old.id]||old;
+ const old=questions[i],id=old.id;
+ // The original or v2 answer index is only meaningful against the question actually answered.
+ if(historicalV3Ids.has(id)&&Object.hasOwn(scored,id)){
+   const historical=legacyOrigins.has(old.origin)?old:v2ById[id];
+   questions[i]={...historical,historyNotice:auditChanges.has(id)||legacyOrigins.has(old.origin)?'本题为已作答的历史版本，原评分保留；本轮已审核新版题目。':''};
+ }else questions[i]=upgradedById[id]||old;
 }
 stations[0].description='语境选词 · 易混词辨析';
 stations[1].description='词组搭配 · 介词辨析';
