@@ -84,13 +84,19 @@ function renderSteps(){
  $("prevStep").disabled=step===0&&!expanded;$("nextStep").textContent=step===0?"开始讲解":step===4?"再看一遍":"下一步";
  $("pitfall").innerHTML=expanded||step===4?"<b>易错提醒：</b>"+esc(q.pit):"<b>讲课提示：</b>先说理由，再写结论。";
 }
+function alignExampleToStep(){
+ // At the proof of an extremum or a completed rotation, show that exact configuration.
+ if(current===54&&(expanded||step===4)){state.e54=6-2*Math.sqrt(3);syncSlider("e54")}
+ if(current===65&&(expanded||step>=3)){state.rot65=60;syncSlider("rot65")}
+ if(current===77&&(expanded||step===4)){state.f77=0;syncSlider("f77")}
+}
 function setStep(s){
- expanded=false;step=Math.max(0,Math.min(4,s));if(step===4){revealed=true;updateAnswers()}renderSteps();draw();
+ expanded=false;step=Math.max(0,Math.min(4,s));alignExampleToStep();if(step===4){revealed=true;updateAnswers()}renderSteps();draw();
 }
 $("showAnswer").addEventListener("click",()=>{revealed=!revealed;if(!revealed)selected="";updateAnswers()});
 $("prevStep").addEventListener("click",()=>setStep(expanded?0:step-1));
 $("nextStep").addEventListener("click",()=>setStep(step===4?0:step+1));
-$("allSteps").addEventListener("click",()=>{expanded=!expanded;if(expanded){revealed=true;updateAnswers()}renderSteps();draw()});
+$("allSteps").addEventListener("click",()=>{expanded=!expanded;if(expanded){alignExampleToStep();revealed=true;updateAnswers()}renderSteps();draw()});
 document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
  filter=b.dataset.filter;if(filter==="all")sortDifficulty=false;document.querySelectorAll(".filter").forEach(e=>e.classList.toggle("active",e===b));const v=visible();if(!v.some(x=>x.n===current))choose(v[0].n);else drawList()
 }));
@@ -156,6 +162,7 @@ function draw(){
   if(s>=1){circ("F",dist(p.F,p.E),s===1?C.orange:C.gray);seg("A","G",C.green);right("A","G","E",C.green);note("FA=FE=FG",p.F,-58,-33)}
   if(s>=2){circ("M",2,s===2?C.orange:C.green);seg("M","G",C.green,true,3.2);note("r=2",mid(p.M,p.G),20,-10)}else hide.add("M");
   if(s>=3){seg("C","M",s===3?C.orange:C.green,true,4);right("A","M","C");note("CM=2√3",[4,.60],83,0)}
+  if(s===4&&Math.abs(state.e54-(6-2*r3))<1e-7){hi("C","G",4);note("CG 最小",mid(p.C,p.G),-65,0)}
   note("AD=4",[5,2*r3],18,-22);angle("A","B","C","60°",C.blue);
   metric=[["BE",state.e54.toFixed(3)],["当前 CG",dist(p.C,p.G).toFixed(3)],["最小值（理论）",s===4?"2√3−2 ≈ 1.464":"移动 E 观察"]];
  }else if(n===55){
@@ -182,8 +189,8 @@ function draw(){
  }else if(n===60){
   assign({A:[0,0],B:[2,0],C:[2,2*Math.SQRT2],D:[0,2*Math.SQRT2],E:[2,2],K:[Math.SQRT2,Math.SQRT2]});
   poly("A B C D");seg("A","E");seg("D","E");note("2",mid(p.A,p.B),0,25);
-  if(s>=1){poly("A B E",s===1?C.orange:C.green,s===1?C.focus:null);angle("B","A","E","45°");note("2",mid(p.B,p.E),28,0)}
-  if(s>=2){hi("D","K",2);right("D","K","A");right("D","C","E");hi("D","C",2);note("2",mid(p.D,p.K),-25,-15)}else hide.add("K");
+  if(s>=1){poly("A B E",s===1?C.orange:C.green,s===1?C.focus:null);angle("B","A","E","45°");angle("E","A","D","45°");note("2",mid(p.B,p.E),28,0)}
+  if(s>=2){hi("D","K",2);right("D","K","A");right("D","C","E");hi("D","C",2);angle("A","E","D","α",C.blue);angle("D","E","C","α",C.blue);note("2",mid(p.D,p.K),-25,-15)}else hide.add("K");
   if(s>=3){poly("A D K",s===3?C.orange:C.green,s===3?C.focus:null);note("2√2",mid(p.A,p.D),-37,0)}
   if(s===4)poly("A D E",C.orange,C.focus)
  }else if(n===62){
@@ -191,7 +198,7 @@ function draw(){
   poly("A B C D",s>=2?C.green:C.ink);seg("A","C");seg("B","D");poly("C O D P",s===4?C.orange:C.ink,s===4?C.focus:null);note("6",mid(p.A,p.D),-28,0);
   if(s>=1){poly("A O B",s===1?C.orange:C.green,s===1?C.focus:null);angle("A","O","D","2α");angle("O","A","B","α")}
   if(s>=2){hi("A","O",2);hi("O","B",2)}
-  if(s>=3){note("8",mid(p.A,p.B),0,-23);right("A","D","C");note("AC=10",mid(p.O,p.C),35,-18)}
+  if(s>=3){note("8",mid(p.A,p.B),0,-23);right("A","D","C");note("AC 全长=10",mid(p.A,p.C),92,16)}
   if(s>=4){poly("C O D",C.orange,C.focus);seg("C","D",C.orange);note("12",[(p.C[0]+p.O[0]+p.D[0])/3,1],0,0);note("12",[4,-1],0,0)}
  }else if(n===63){
   assign({A:[0,3],B:[6,3],C:[6,0],D:[0,0],O:[3,1.5],E:[3.75,3],F:[2.25,0]});
@@ -226,6 +233,9 @@ function draw(){
   metric=[["示例 BE",dist(p.B,p.E).toFixed(3)],["示例 DG",dist(p.D,p.G).toFixed(3)],["差",Math.abs(dist(p.B,p.E)-dist(p.D,p.G)).toFixed(3)]];
  }else if(n===74){
   const D=[Math.cos(40*Math.PI/180),Math.sin(40*Math.PI/180)];assign({A:[0,0],B:[1,0],C:[1+D[0],D[1]],D});
+  if(s===0)fixedBounds=[-.35,2.15,-1.10,1.75];
+  // Both congruent radius-one circles pass through the two intersections A and C.
+  if(s===0){circ("B",1,C.gray,true);circ("D",1,C.green,true)}
   poly("A B C D",s>=1?C.orange:C.ink,s===2?C.focus:null);angle("B","A","D","40°",C.blue);note("1",mid(p.A,p.B),0,25);
   if(s>=1){note("1",mid(p.A,p.D),-14,-17);note("1",mid(p.D,p.C),0,-23);note("1",mid(p.C,p.B),16,18)}
   if(s>=2)angle("A","D","C","140°",C.green);
@@ -236,14 +246,17 @@ function draw(){
   if(s>=1)seg("B","F",s===1?C.orange:C.blue,false,4.1);
   if(s>=2){poly("B E F",C.green,C.fill);seg("G","H",C.orange,false,4.5)}
   if(s>=3){seg("B","D",C.green,true,3);poly("B C F",s===3?C.orange:C.blue,C.focus);note("CF="+(8-state.f77).toFixed(2),mid(p.C,p.F),0,28)}
-  if(s===4)note("最长 BD=10",mid(p.B,p.D),0,-20);
+  if(s===4){note("最长 BD=10",mid(p.B,p.D),0,-20);if(Math.abs(state.f77)<1e-8)note("GH=5（最大）",mid(p.G,p.H),35,28)}
   metric=[["BF",dist(p.B,p.F).toFixed(3)],["GH",dist(p.G,p.H).toFixed(3)],["BF / 2",(dist(p.B,p.F)/2).toFixed(3)]];
  }else if(n===81){
   const F=[state.f81,0],Hpt=[7.4-state.f81,3];assign({A:[0,0],B:[6,0],C:[7.4,3],D:[1.4,3],E:[.7,1.5],G:[6.7,1.5],F,H:Hpt,X:[F[0],1.5],Y:[Hpt[0],1.5]});
   poly("A B C D");poly("E F G H",C.blue,"rgba(40,106,189,.13)");seg("E","G",s>=1?C.orange:C.green,true,4);hide.add("X");hide.add("Y");
   if(s>=1){hi("A","E",1);hi("B","G",1)}
   if(s>=2){hi("A","B",2);hi("D","C",2);note("EG 固定",mid(p.E,p.G),0,-18)}
-  if(s>=3){seg("F","X",C.orange,true,3.5);seg("H","Y",C.orange,true,3.5);right("F","X","E");right("H","Y","G");poly("E F G",C.orange,"rgba(226,123,25,.13)");poly("E H G",C.green,C.fill);note("h/2",mid(p.F,p.X),25,0);note("h/2",mid(p.H,p.Y),25,0)}
+  if(s>=3){
+   // The perpendicular feet may lie on the extension of EG, not on segment EG.
+   for(const k of ["X","Y"]){if(p[k][0]<p.E[0]-1e-8)seg(k,"E",C.green,true,3);else if(p[k][0]>p.G[0]+1e-8)seg("G",k,C.green,true,3)}
+   seg("F","X",C.orange,true,3.5);seg("H","Y",C.orange,true,3.5);right("F","X",Math.abs(p.X[0]-p.E[0])<1e-8?"G":"E");right("H","Y",Math.abs(p.Y[0]-p.G[0])<1e-8?"E":"G");poly("E F G",C.orange,"rgba(226,123,25,.13)");poly("E H G",C.green,C.fill);note("h/2",mid(p.F,p.X),25,0);note("h/2",mid(p.H,p.Y),25,0)}
   const a=[p.E[0]-p.F[0],p.E[1]-p.F[1]],b=[p.G[0]-p.F[0],p.G[1]-p.F[1]];
   const ang=Math.acos(Math.max(-1,Math.min(1,(a[0]*b[0]+a[1]*b[1])/(Math.hypot(...a)*Math.hypot(...b)))))*180/Math.PI;
   metric=[["示例面积","9.000（不变）"],["周长",(dist(p.E,p.F)+dist(p.F,p.G)+dist(p.G,p.H)+dist(p.H,p.E)).toFixed(2)],["∠EFG",ang.toFixed(1)+"°"],["FH",dist(p.F,p.H).toFixed(2)]];
@@ -274,8 +287,13 @@ function draw(){
  }
  const labelOffsets={53:{A:[-20,-18],B:[-23,18],C:[22,22],D:[21,-9],E:[18,-20],F:[-12,-24]},54:{A:[-22,-14],B:[-20,20],C:[19,22],D:[20,-10],E:[0,23],F:[-21,-9],G:[20,-10],M:[0,-24]},55:{A:[-22,20],B:[20,24],C:[21,-7],D:[-23,-15],E:[-22,-14],F:[-18,-19],G:[19,-20],K:[24,7]},56:{A:[-20,20],B:[20,20],C:[20,-17],D:[-20,-17],E:[23,0],F:[3,-24],G:[-25,0],H:[-5,23],K:[16,24],L:[16,-22]},60:{A:[-22,22],B:[19,22],C:[22,-18],D:[-22,-19],E:[22,0],K:[-18,18]},62:{A:[-20,-18],B:[20,-18],C:[23,14],D:[-23,14],O:[0,-24],P:[18,22]},63:{A:[-20,-16],B:[20,-15],C:[20,20],D:[-20,20],O:[-25,-14],E:[0,-21],F:[0,23]},65:{A:[-23,22],B:[22,19],C:[19,-18],D:[-23,-15],E:[21,-13],F:[0,-22],"B′":[20,-20],"E′":[15,-18]},66:{A:[-20,-20],B:[19,22],C:[-20,22],D:[2,-25],E:[-4,22],F:[18,-20]},69:{A:[-19,22],B:[20,16],C:[20,-20],D:[-20,-20],E:[4,24],F:[21,-10],G:[-21,-7]},74:{A:[-20,20],B:[9,24],C:[19,-18],D:[-15,-20]},77:{A:[-22,-18],B:[22,-18],C:[22,22],D:[-22,22],E:[-22,0],F:[0,25],G:[0,-23],H:[-20,15]},81:{A:[-20,22],B:[20,22],C:[20,-20],D:[-20,-20],E:[-24,0],G:[24,0],F:[0,24],H:[0,-23]}}[n]||{};
  let points=Object.keys(p).filter(k=>!hide.has(k));let groups=[];
- for(const k of points){let existing=groups.find(g=>dist(get(g[0]),get(k))<10);if(existing)existing.push(k);else groups.push([k])}
- for(const grp of groups){const k=grp[0],v=get(k),off=labelOffsets[k]||[16,-15];ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(v[0],v[1],4.5,0,Math.PI*2);ctx.fill();text(grp.join("="),v[0]+off[0],v[1]+off[1],C.ink,22)}
+ for(const k of points){let existing=groups.find(g=>dist(p[g[0]],p[k])<1e-8);if(existing)existing.push(k);else groups.push([k])}
+ const placed=[];
+ for(const grp of groups){const k=grp[0],v=get(k),off=labelOffsets[k]||[16,-15],label=grp.join("=");ctx.fillStyle=C.ink;ctx.beginPath();ctx.arc(v[0],v[1],4.5,0,Math.PI*2);ctx.fill();
+  // Never equate merely nearby moving points. Separate overlapping label boxes.
+  const candidates=[off,[off[0],off[1]-23],[off[0],off[1]+23],[-off[0]-15,off[1]],[-off[0]-15,off[1]-23],[0,-38],[0,38]];
+  const w=label.length*15+6,h=25;let choice=candidates.find(([dx,dy])=>{const x=v[0]+dx,y=v[1]+dy;return x-w/2>4&&x+w/2<W-4&&y-h/2>4&&y+h/2<H-4&&!placed.some(b=>Math.abs(x-b.x)<(w+b.w)/2&&Math.abs(y-b.y)<(h+b.h)/2)})||off;
+  const x=v[0]+choice[0],y=v[1]+choice[1];placed.push({x,y,w,h});text(label,x,y,C.ink,22)}
  for(const m of numeric){const [x,y]=T(m.where);text(m.label,x+m.dx,y+m.dy,m.color,21,"600")}
  showMetric(metric);
 }
