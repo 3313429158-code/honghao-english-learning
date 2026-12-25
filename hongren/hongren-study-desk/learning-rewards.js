@@ -278,6 +278,21 @@ window.HongrenRewards = (() => {
       return changed;
     });
   }
+  // Word Champion: one settlement per attempt; replay is a new attempt.
+  // Keep the same locked wallet and emit the standard reward-change event.
+  function recordWordChampionAnswer(id, delta) {
+    if (typeof id !== 'string' ||
+        !/^wc-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[0-9]{1,3}$/.test(id) ||
+        ![2, 0, -10].includes(delta)) return false;
+    return update((state) => {
+      const ledger = state.wordChampionScores ??= {};
+      if (Object.hasOwn(ledger, id)) return ledger[id];
+      const before = Number.isFinite(state.points) ? Math.max(0, state.points) : 0;
+      state.points = Math.max(0, before + delta);
+      ledger[id] = { requestedDelta: delta, delta: state.points - before, date: dayKey() };
+      return ledger[id];
+    });
+  }
   // Unit 1 final review: settle each unique question (including its variant) once.
   function recordUnit1ReviewAnswer(id, choice, correct) {
     if (typeof id !== 'string' || !/^u1-(w|p|g|s|r)\d{2}(?:-v)?$/.test(id) ||
@@ -445,6 +460,7 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordUnit1ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
+
