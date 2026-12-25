@@ -283,12 +283,14 @@ window.HongrenRewards = (() => {
   function recordWordChampionAnswer(id, delta) {
     if (typeof id !== 'string' ||
         !/^wc-[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}-[0-9]{1,3}$/.test(id) ||
-        ![2, 0, -10].includes(delta)) return false;
+        ![2, 0, -5, -10].includes(delta)) return false;
+    // Older tabs still request -10. Charge the current penalty and preserve the receipt format.
+    const appliedDelta = delta === -10 ? -5 : delta;
     return update((state) => {
       const ledger = state.wordChampionScores ??= {};
       if (Object.hasOwn(ledger, id)) return ledger[id];
       const before = Number.isFinite(state.points) ? Math.max(0, state.points) : 0;
-      state.points = Math.max(0, before + delta);
+      state.points = Math.max(0, before + appliedDelta);
       ledger[id] = { requestedDelta: delta, delta: state.points - before, date: dayKey() };
       return ledger[id];
     });

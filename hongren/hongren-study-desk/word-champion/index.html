@@ -52,7 +52,7 @@
 .pair-finish .btn{margin-top:8px}.pair-legend{color:#536f7a;font-size:13px;margin-top:8px}
 @media(max-width:700px){.arcade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.arcade-card{min-height:103px}.arcade-card .art{width:58px;height:54px}.arcade-card strong{font-size:16px}.pair-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:2px}.pair-tile{min-height:64px;font-size:15px}.pair-banner .art{width:55px;height:50px}.pair-banner strong{font-size:18px}.pair-banner small{font-size:12px}.pair-board{padding:14px 10px}.link-field{gap:38px}.link-col .pair-tile{font-size:15px;min-height:56px;padding:8px 5px}.pair-info .pill{font-size:12px}}
 </style>
-<link rel="stylesheet" href="adventure-art.css?v=2"></head><body><header><div class="bar"><button class="brand" onclick="goHome()"><span class="brandmark">★</span> 单词夺冠赛</button><div class="stats" aria-live="polite"><span class="stat">灵兽园 <b id="points">…</b> 积分</span><span class="stat">已掌握 <b id="mastered">0/51</b></span></div></div></header><main><nav class="desk-nav" aria-label="学习工作台"><a href="../">返回宏仁工作台</a><a href="../spirit-garden/">打开灵兽园</a><button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true">音效开启</button></nav><div id="wallet-error" class="wallet-error" role="alert" hidden></div><div id="app"></div><div id="audio-status" class="audio-status" role="status" aria-live="polite"></div></main><script src="adventure-sound.js?v=2"></script><script src="pronunciation-audio.js?v=20261225"></script><script src="../learning-rewards.js?v=word-champion-20261225"></script><script>
+<link rel="stylesheet" href="adventure-art.css?v=2"></head><body><header><div class="bar"><button class="brand" onclick="goHome()"><span class="brandmark">★</span> 单词夺冠赛</button><div class="stats" aria-live="polite"><span class="stat">灵兽园 <b id="points">…</b> 积分</span><span class="stat">已掌握 <b id="mastered">0/51</b></span></div></div></header><main><nav class="desk-nav" aria-label="学习工作台"><a href="../">返回宏仁工作台</a><a href="../spirit-garden/">打开灵兽园</a><button type="button" id="sound-toggle" class="sound-toggle" aria-pressed="true">音效开启</button></nav><div id="wallet-error" class="wallet-error" role="alert" hidden></div><div id="app"></div><div id="audio-status" class="audio-status" role="status" aria-live="polite"></div></main><script src="adventure-sound.js?v=2"></script><script src="pronunciation-audio.js?v=20261225"></script><script src="../learning-rewards.js?v=word-champion-penalty-5"></script><script>
 "use strict";
 const entries={
 4:[["push","推"],["pull","拉"],["heavy","重的"],["light","轻的"],["easy","容易的"],["difficult","难的"],["win","获胜"],["force","力"],["movement","移动"],["towards","向；朝"],["cause","起因；引起"],["speed","速度"],["tortoise","陆龟；龟"],["yourself","你自己"]],
@@ -90,6 +90,7 @@ const unitWords=u=>words.filter(w=>w.unit===String(u));
 const pct=(a,b)=>Math.round(a/Math.max(b,1)*100);
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){}renderHeader()}
 const wallet=window.HongrenRewards;
+const wrongAnswerPoints=-5;
 function walletMessage(message=""){const el=document.getElementById("wallet-error");el.textContent=message;el.hidden=!message}
 function renderHeader(){
   try{if(!wallet?.recordWordChampionAnswer)throw Error("积分接口未连接");const points=wallet.get().points;if(!Number.isFinite(points))throw Error("积分读取异常");document.getElementById("points").textContent=points;walletMessage()}
@@ -137,7 +138,7 @@ function pick(btn){if(session.answered)return;const w=session.qs[session.i].w;fi
 function answerSkip(){if(!session.answered)finishAnswer(false,"不会")}
 async function finishAnswer(ok,answer,btn){
   const s=session;if(!s||s.answered||s.pending||s.finished)return;if(s.deadline&&remainingMs(s)<=0){s.timedOut=true;finishSession();return}
-  const {w,type}=s.qs[s.i],independent=ok&&!s.hint,requested=independent?2:ok?0:-10;
+  const {w,type}=s.qs[s.i],independent=ok&&!s.hint,requested=independent?2:ok?0:wrongAnswerPoints;
   adventureSound.ready();
   const controls=[...document.querySelectorAll("#board button,#board input")];
   const disabled=controls.map(el=>el.disabled);s.pending=true;controls.forEach(el=>el.disabled=true);
@@ -280,7 +281,7 @@ function arcadeMenu(mode){
  const g=arcadeModes[mode];if(!g)return;
  const choices=[["all","全范围混合",core],...["4","5","6"].map(u=>[u,"Unit "+u,unitWords(u)])];
  const tip=mode==="match"?"点击一张英文和一张中文，匹配后两张牌消失。":mode==="connect"?"左右两列随机排列，连对后画出彩色连接线。":mode==="listen"?"先听录音，再选正确中文。仅使用有录音的词汇。":mode==="balloon"?"看英文，选择正确中文。":"看中文，挑出正确英文。";
- menu(g.name,'<p class="muted">'+tip+'</p><div class="challenge-modes">'+choices.map(([scope,name,pool])=>{const n=mode==="listen"?pool.filter(w=>pronunciation[w.id]).length:pool.length;return '<button class="btn '+(scope==="all"?"primary":"soft")+'" '+(n?"":"disabled")+' onclick="startArcade(\''+mode+'\',\''+scope+'\')"><b>'+name+'</b><small>'+n+' 个可练词汇'+(!n?" · 暂无录音":"")+'</small></button>'}).join("")+'</div><p class="muted">首次独立答对 +2；首次答错 -10。消消乐、连连看错后订正不重复计分。</p>')
+ menu(g.name,'<p class="muted">'+tip+'</p><div class="challenge-modes">'+choices.map(([scope,name,pool])=>{const n=mode==="listen"?pool.filter(w=>pronunciation[w.id]).length:pool.length;return '<button class="btn '+(scope==="all"?"primary":"soft")+'" '+(n?"":"disabled")+' onclick="startArcade(\''+mode+'\',\''+scope+'\')"><b>'+name+'</b><small>'+n+' 个可练词汇'+(!n?" · 暂无录音":"")+'</small></button>'}).join("")+'</div><p class="muted">首次独立答对 +2；首次答错 '+wrongAnswerPoints+'。消消乐、连连看错后订正不重复计分。</p>')
 }
 function startArcade(mode,scope){
  if(session?.pending)return;
@@ -329,7 +330,7 @@ async function pairPick(id,side){
  const w=s.pool.find(v=>v.id===id);if(!w)return;
  adventureSound.ready();
  s.justMatched=null;if(!s.selected||s.selected.side===side){s.selected=s.selected?.w.id===id&&s.selected.side===side?null:{w,side};s.flash=[];s.status="";s.message=s.selected?"现在选对应的"+(side==="en"?"中文":"英文")+"。":"先选择一张卡片。";adventureSound.play("piece");renderPair();return}
- const en=side==="en"?w:s.selected.w,cn=side==="cn"?w:s.selected.w,ok=en.id===cn.id,first=!Object.hasOwn(s.first,en.id),requested=first?(ok?2:-10):0;
+ const en=side==="en"?w:s.selected.w,cn=side==="cn"?w:s.selected.w,ok=en.id===cn.id,first=!Object.hasOwn(s.first,en.id),requested=first?(ok?2:wrongAnswerPoints):0;
  s.pending=true;renderPair();let delta=0;
  if(first){
    try{const ix=s.pool.findIndex(v=>v.id===en.id);const result=await wallet?.recordWordChampionAnswer("wc-"+s.runId+"-"+ix,requested);if(!result||result.requestedDelta!==requested||!Number.isFinite(result.delta))throw Error("积分未确认");delta=result.delta;walletMessage()}
