@@ -306,7 +306,7 @@ window.HongrenRewards = (() => {
       const ledger = state.unit2ReviewScores ??= {};
       if (Object.hasOwn(ledger, id)) return false;
       const before = state.points;
-      state.points = Math.max(0, before + (correct ? 2 : -10));
+      state.points = Math.max(0, before + (correct ? 2 : -5));
       return ledger[id] = { answer, correct, delta: state.points - before, date: dayKey() };
     });
   }
