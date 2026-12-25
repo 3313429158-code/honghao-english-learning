@@ -294,6 +294,20 @@ window.HongrenRewards = (() => {
     });
   }
   // Unit 1 final review: settle each unique question (including its variant) once.
+  // Unit 2 classroom review: first independent response per question; repeat corrections are practice only.
+  function recordUnit2ReviewAnswer(id, answer, correct) {
+    const match = typeof id === 'string' && /^u2-(w|p|g|s|r)(\d{2})$/.exec(id);
+    const sizes = { w: 40, p: 26, g: 26, s: 18, r: 14 };
+    if (!match || +match[2] < 1 || +match[2] > sizes[match[1]] ||
+      typeof answer !== 'string' || answer.length > 300 || typeof correct !== 'boolean') return false;
+    return update(state => {
+      const ledger = state.unit2ReviewScores ??= {};
+      if (Object.hasOwn(ledger, id)) return false;
+      const before = state.points;
+      state.points = Math.max(0, before + (correct ? 2 : -10));
+      return ledger[id] = { answer, correct, delta: state.points - before, date: dayKey() };
+    });
+  }
   function recordUnit1ReviewAnswer(id, choice, correct) {
     if (typeof id !== 'string' || !/^u1-(w|p|g|s|r)\d{2}(?:-v)?$/.test(id) ||
         !Number.isInteger(choice) || choice < 0 || choice > 3 || typeof correct !== 'boolean') return false;
@@ -460,7 +474,7 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
 
