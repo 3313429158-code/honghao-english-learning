@@ -297,7 +297,7 @@ window.HongrenRewards = (() => {
   // Unit 2 classroom review: first independent response per question; repeat corrections are practice only.
   function recordUnit2ReviewAnswer(id, answer, correct) {
     const match = typeof id === 'string' && /^u2-(w|p|g|s|r)(\d{2})$/.exec(id);
-    const sizes = { w: 27, p: 14, g: 18, s: 10, r: 10 };
+    const sizes = { w: 40, p: 26, g: 26, s: 18, r: 14 };
     if (!match || +match[2] < 1 || +match[2] > sizes[match[1]] ||
       typeof answer !== 'string' || answer.length > 300 || typeof correct !== 'boolean') return false;
     return update(state => {
