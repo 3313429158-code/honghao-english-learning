@@ -27,6 +27,7 @@ const lessons = {
   location: {subject: 'math', title: '位置探险队', detail: '确定观测点、方向角和距离', url: classroom + 'hongren-position-20261124/'},
   circle: {subject: 'math', title: '圆的周长与面积', detail: '描外轮廓，分解组合图形', url: classroom + 'circle-boundary-classroom/'},
   semester: {subject: 'math', title: '六上全册应用题', detail: '按单元和考点选题练习', url: classroom + 'percent-detective/semester-problems.html'},
+  wordChampion: {subject:'english', title:'Unit 4–6 单词夺冠赛', detail:'63 项课本词汇 · 翻卡、词义、拼写、模拟赛 · 答对 +2 / 答错 −10 灵兽园积分', url:'word-champion/?v=20261225'},
   unitOneFinal: {subject:'english', title:'Unit 1 期末复习 · 新生活探险', detail:'五站闯关 · 词汇、词组、过去时、课文与好卷 · 答题积分同步灵兽园', url:'unit1-final-review/?v=20261224'},
   unitSixWriting: {subject:'english', title:'Unit 6 城市作文闯关 · 广州与南京', detail:'好卷 A、B 卷原题 · 94 道词句与改错 · 哈尔滨任务型阅读 · 两篇独立作文', url:'unit6-writing/'},
   unitSixMetro: {subject:'english', title:'Unit 6 城市地铁大调度', detail:'单词与词组消消乐 · 配错就按页码和行号翻书做笔记', url:'unit6-metro/'},
@@ -43,7 +44,7 @@ const lessons = {
   review: {subject: 'english', title: 'Unit 1–3 复习', detail: '单词配对、短语辨析和语法回练', url: classroom + 'hongren-u1-u3-review/'}
 };
 
-const recentLessons = [lessons.unitOneFinal, lessons.unitSixWriting, lessons.mathThinkingLab, lessons.unitSixMetro, lessons.unitSixCity, lessons.haojuanWritten, lessons.dialogueDesk, lessons.englishDaily, lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
+const recentLessons = [lessons.wordChampion, lessons.unitOneFinal, lessons.unitSixWriting, lessons.mathThinkingLab, lessons.unitSixMetro, lessons.unitSixCity, lessons.haojuanWritten, lessons.dialogueDesk, lessons.englishDaily, lessons.stationeryShop, lessons.unitFivePaper, lessons.wordPost, lessons.conversion, lessons.balance];
 
 const reviewTopics = {
   chinese: [
@@ -145,3 +146,4 @@ const sampleQuestions = [
     variant: ['A push can make the door ___ (open).', 'open', 'make the door open 表示“让门打开”，open 用原形。']
   }
 ];
+
