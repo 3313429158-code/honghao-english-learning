@@ -128,6 +128,75 @@
 #caseTask{background:#fff5d9;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 15px;font-size:15px;color:#614817}#caseTask button{flex-shrink:0;background:white}
 @media(min-width:851px){.caseRail{max-height:clamp(225px,calc(91dvh - 380px),380px)}}
 @media(max-width:600px){.qNav{gap:4px}.qNav button{padding:5px 7px;font-size:13px}}
+dialog:has(.calcArea){width:min(1190px,96vw);max-height:94dvh}
+.calcArea{font-size:16px;line-height:1.65}
+.cxTabs,.cxTools{padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.cxTabs small{margin-left:auto}
+.cxTools button,.cxTabs button{font-size:15px}
+.cxGrid,.cxSplit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.cxGrid>section{border:1px solid #dde5e4;border-radius:16px;overflow:hidden}
+.cxGrid h3{display:flex;align-items:center;gap:12px;padding:12px 15px;background:#eef5f3}
+.cxGrid h3 span{font-size:14px;font-weight:650;padding:2px 8px;background:var(--ink);color:#ffdd7c;border-radius:7px}
+.cxItem{display:grid;grid-template-columns:30px 1fr auto;text-align:left;padding:11px 16px;gap:8px;align-items:center;border-radius:0;width:100%;border-top:1px solid #eaf0f2}
+.cxItem:hover{background:#fff6d9}
+.cxItem strong{color:var(--teal);font-variant-numeric:tabular-nums}
+.cxItem small,.cxTrail em{font-size:13px;display:block;font-weight:400}
+.cxTrail em{color:#b87508;font-style:normal;letter-spacing:2px}
+.cxTrail{text-align:right;color:var(--dim);font-size:13px}
+.cxTrap{display:flex;flex-direction:column}
+.cxTrap p,.cxTrap>div{margin:12px 16px 0}
+.cxTrap p{color:#a63b1f;font-weight:650}
+.cxTrap .line{margin-top:auto;padding:15px 0;gap:6px;font-size:14px}
+.cxErrors{margin-bottom:20px}
+.cxQuestion .qa{line-height:1.82;font-size:17px}
+.cxQuestion .qa p{margin-bottom:10px}
+.cxQuestion .qa table{font-size:15px}
+#cxWork{padding:20px 22px;background:#f3f7f7;border-radius:16px;align-self:start;scroll-margin:74px}
+#cxWork h2{font-size:21px;line-height:1.5;margin:6px 0 14px}
+.cxRail{display:flex;gap:5px;margin-bottom:18px}
+.cxRail button{background:#e0e9eb;flex:1;padding:6px 2px;font-size:14px;border-radius:7px}
+.cxRail .cxHere{background:var(--ink);color:#ffdf77}
+.cxRail .cxPast{background:#daf2eb;color:#07594d}
+.cxRail button:disabled{opacity:1;color:#536976}
+.cxLabel{color:var(--teal);font-size:14px;font-weight:650;letter-spacing:.05em}
+.cxOpts{display:grid;gap:9px;margin:12px 0}
+.cxOpts button{display:flex;align-items:center;gap:12px;text-align:left;font-size:17px;padding:11px 14px;background:white;border:1px solid #d1dedf;line-height:1.5}
+.cxOpts button:not(:disabled):hover{border-color:var(--teal);box-shadow:none}
+.cxOpts span{width:28px;height:28px;display:grid;place-items:center;background:#eff3f5;border-radius:7px;flex-shrink:0;font-size:15px}
+.cxOpts button:disabled{opacity:.68}
+.cxOpts button.cxRight{opacity:1;border-color:var(--teal);background:#e5f9f0}
+.cxRight span{background:var(--teal);color:white}
+.cxOpts button.cxWrong{background:#fff2e8;border-color:#d16435}
+.cxWrong span{background:#a43c19;color:white}
+.cxFb{background:#fff1e1;color:#87350e;border-left:4px solid #ee9553;padding:12px 14px;margin:14px 0;border-radius:3px 10px 10px 3px;scroll-margin:78px;animation:cxIn .21s ease-out}
+.cxFb.good{background:#def2ea;color:#07594d;border-color:var(--teal)}
+.cxFb b{display:block;font-size:14px;margin-bottom:4px}
+.cxFb p{color:#7d3618;margin:6px 0 0;font-size:15px}
+.cxBoard{padding-left:24px;margin:10px 0}
+.cxBoard li{padding:6px 0}
+.cxBoard li::marker,.cxBoard b{color:var(--teal);font-weight:650}
+@keyframes cxIn{from{opacity:.5;transform:translateY(5px)}}
+@media(prefers-reduced-motion:reduce){.cxFb{animation:none}}
+@media(max-width:1100px){nav{gap:2px}nav button{padding:7px 8px}}
+@media(max-width:820px){.cxGrid,.cxSplit{grid-template-columns:minmax(0,1fr);gap:14px}.cxTools .grow{display:none}.cxTabs,.cxTools{gap:5px}.cxTabs button,.cxTools button{font-size:14px;padding:7px}.cxTabs small{margin-left:0}.cxQuestion .qa{font-size:16px}.cxQuestion .qa table{font-size:13px}#cxWork{padding:14px}#cxWork h2{font-size:18px}.cxOpts button{font-size:16px}.cxRail button{font-size:13px}.cxItem{padding:10px}.cxQuestion .drawing{overflow:auto}}
+@media(max-width:480px){nav button{font-size:13px;padding:7px 3px}.cxTabs button,.cxTools button{font-size:13px;padding:7px 5px}.cxRail{flex-wrap:wrap}.cxRail button{min-width:48px}.cxTools{margin-bottom:10px;padding-bottom:10px}.cxTools button:nth-child(3){display:none}}
+.cxDemo{padding:10px 12px;background:#f2f6f7;border-radius:12px;margin:10px 0 14px;font-size:14px}
+.cxDemo button{font-size:14px;padding:5px 10px}
+.cxDemo .line{gap:6px;margin-bottom:7px}
+#cxRead{font-size:clamp(13px,1.35vw,16px);text-align:center;background:white;padding:6px 0;border-radius:8px}
+#cxRead b{display:inline-block}#cxRead b:first-child{color:#2456b2}#cxRead b:nth-child(2){color:#087669}#cxRead b:nth-child(3){color:#ad4c06}
+.cxFlow{stroke-dasharray:6 10;animation:cxCurrent .85s linear infinite}
+.cxRes{stroke:#cc5c13;opacity:0;animation-duration:1.35s}.cxOn .cxRes{opacity:1}
+.cxMain{stroke:#407ef3}.cxLamp{stroke:#06aa91}
+@keyframes cxCurrent{to{stroke-dashoffset:-32}}
+.cxLimit{display:grid;grid-template-columns:3.4em auto 7.5em 2.3em;gap:7px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.cxLimit div{height:7px;background:#d9e3e5;border-radius:7px;overflow:hidden}
+.cxLimit b{color:#087669}
+.cxLimit i{display:block;background:#189480;height:100%;transition:width .12s ease}
+.cxOver i{background:#d9552a}
+.cxOver b{color:#b03810}
+#cxOhm{min-width:3em;text-align:right}
+@media(prefers-reduced-motion:reduce){.cxFlow{animation:none}.cxLimit i{transition:none}}
 </style></head>
 <body><header><div class="brand"><svg viewBox="0 0 40 40" width="39"><rect x="0" y="0" width="40" height="40" rx="12" fill="#ffce49"/><g fill="none" stroke="#172d3a" stroke-width="1.7" transform="translate(20 20)"><ellipse rx="15" ry="5.8" transform="rotate(35)"/><ellipse rx="15" ry="5.8" transform="rotate(-35)"/><circle r="2.6" fill="#172d3a"/></g></svg>物理研习室</div><nav id="nav"></nav><div class="time"><button id="clock" onclick="timer()">▶　45:00</button><button onclick="restart()" title="重置计时" aria-label="重置计时">↺</button></div></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div><dialog id="modal"></dialog>
@@ -146,7 +215,7 @@ function tick(){let left=2700-Math.floor((elapsed+(timerStart?Date.now()-timerSt
 function timer(){if(timerStart){elapsed+=Date.now()-timerStart;timerStart=0}else{if(elapsed>=2700000)elapsed=0;timerStart=Date.now()}tick()}
 function restart(){elapsed=timerStart=0;tick();toast('已重置 45 分钟计时，学习记录保留')}
 setInterval(tick,450)
-function tabs(){let a=['课堂串讲','自由复习','题库 85','错题本'];$('nav').innerHTML=a.map((x,i)=>btn(x,'openTab('+i+')',(['class','free','bank','errors'][i]===mode?'on':''))).join('')}
+function tabs(){let a=['课堂串讲','自由复习','题库 85','错题本'];$('nav').innerHTML=a.map((x,i)=>btn(x,'openTab('+i+')',(['class','free','bank','errors'][i]===mode?'on':''))).join('')+btn('计算拆解','calcHome()','pale')}
 function openTab(i){stop();closePop();if(i===0)go(path[focus]);if(i===1)mapView();if(i===2){search='';sortG=-1;catalog()}if(i===3)errorsView()}
 function challenge(i){
  let v=G[i].test,x=db.diagnose[i],done=x!=null,ok=+v[4];
@@ -504,7 +573,7 @@ function movingHeat(t,p,temp,eta,energy){
 
 function catalog(){
  mode='bank';sidebar();window.scrollTo(0,0);
- $('main').innerHTML=head('广东中考与模拟　/　2022—2026','85 题随堂题库','<div class="line">'+btn('实验题怎么考','methodHome()','dark')+btn('六组易混题','mapView()')+'</div>')+'<div class="line" style="margin-bottom:16px"><input class="grow" placeholder="题号或关键词，例如 50、滑片" aria-label="搜索" id="find" oninput="search=this.value;listBank()"><select aria-label="筛选" onchange="sortG=+this.value;listBank()"><option value="-1">全部考点</option>'+G.map((v,k)=>'<option value="'+k+'">'+v.title+'</option>').join('')+'</select></div><div class="grid" id="bk"></div>';
+ $('main').innerHTML=head('广东中考与模拟　/　2022—2026','85 题随堂题库','<div class="line">'+btn('实验题怎么考','methodHome()','dark')+btn('计算题拆解','calcHome()','gold')+btn('六组易混题','mapView()')+'</div>')+'<div class="line" style="margin-bottom:16px"><input class="grow" placeholder="题号或关键词，例如 50、滑片" aria-label="搜索" id="find" oninput="search=this.value;listBank()"><select aria-label="筛选" onchange="sortG=+this.value;listBank()"><option value="-1">全部考点</option>'+G.map((v,k)=>'<option value="'+k+'">'+v.title+'</option>').join('')+'</select></div><div class="grid" id="bk"></div>';
  listBank()
 }
 const groupN=n=>G.findIndex(v=>v.nums.includes(n)),qitem=n=>item(pad(n)+'　'+Q[n].t,points[n][1]+'　'+'★'.repeat(Q[n].star)+'　'+Q[n].src,'question('+n+')');
@@ -527,7 +596,7 @@ const tests=[
 function errorsView(){mode='errors';sidebar();window.scrollTo(0,0);$('main').innerHTML=head('课堂记录　/　仅本机','错题本',btn('查看 24 个易错点','errorList()','gold'))+'<div id="errs"></div>';errList()}
 function errList(){let ids=Object.keys(db.marks),wrong=Object.keys(db.wrong);
  let missed=Object.keys(db.missed);
- $('errs').innerHTML='<h3>考点辨错　'+missed.length+'</h3><div class="grid" style="margin:12px 0 22px">'+(missed.map(n=>item(G[n].test[0],G[n].title+' · 重新判断','redoPoint('+n+')')).join('')||info('24 个考点的辨错练习答错后会记录在这里。'))+'</div><h3>课堂检测错题　'+wrong.length+'</h3><div class="grid" style="margin:12px 0 22px">'+(wrong.map(n=>item(tests[n][1],G[tests[n][0]].title+'　·　点此重答','retry('+n+')')).join('')||info('课堂检测中答错的题会出现在这里，重答正确后移出。'))+'</div><h3>手动标记的例题　'+ids.length+'</h3><div class="grid" style="margin-top:12px">'+(ids.map(n=>qitem(+n)).join('')||info('打开题库，在题目右上角选择“加入错题”。'))+'</div>'}
+ $('errs').innerHTML=calcErrors()+'<h3>考点辨错　'+missed.length+'</h3><div class="grid" style="margin:12px 0 22px">'+(missed.map(n=>item(G[n].test[0],G[n].title+' · 重新判断','redoPoint('+n+')')).join('')||info('24 个考点的辨错练习答错后会记录在这里。'))+'</div><h3>课堂检测错题　'+wrong.length+'</h3><div class="grid" style="margin:12px 0 22px">'+(wrong.map(n=>item(tests[n][1],G[tests[n][0]].title+'　·　点此重答','retry('+n+')')).join('')||info('课堂检测中答错的题会出现在这里，重答正确后移出。'))+'</div><h3>手动标记的例题　'+ids.length+'</h3><div class="grid" style="margin-top:12px">'+(ids.map(n=>qitem(+n)).join('')||info('打开题库，在题目右上角选择“加入错题”。'))+'</div>'}
 function redoPoint(n){delete db.diagnose[n];save();go(n,true);$('diagnose').scrollIntoView({block:'center'})}
 function retry(n){delete db.ans[n];save();shownQuiz=n;go(24)}
 function answer(i){let t=tests[shownQuiz];db.ans[shownQuiz]=i;if(i!==t[3])db.wrong[shownQuiz]=true;else delete db.wrong[shownQuiz];save();quiz()}
@@ -545,9 +614,9 @@ function quiz(){
  }
  $('main').innerHTML=h+'</div>'
 }
-function scratch(n=0){
+function scratch(n=0,fromCalc=false){
  let id=n?'q'+n:'g'+idx;let paths=db.scratch[id]??=[],color=ink;
- popup('草稿板　·　'+(n?'第 '+n+' 题':idx===24?'课堂检测':g().title),(n?det('展开题目',Q[n].q):'')+'<div class="line" style="margin-bottom:10px"><button id="pen1" class="pale">墨蓝笔</button><button id="pen2" style="color:#c43522">红笔</button><button id="undo" class="outline">撤销</button><button id="clear" class="outline">清空</button>'+(n?btn('返回例题','question('+n+')','dark'):'')+'</div><canvas class="sheet" id="canvas" width="1440" height="900"></canvas><p class="note">支持触控笔、手指和鼠标。草稿按题目或考点分别保留在当前浏览器。</p>')
+ popup('草稿板　·　'+(n?'第 '+n+' 题':idx===24?'课堂检测':g().title),(n?det('展开题目',Q[n].q):'')+'<div class="line" style="margin-bottom:10px"><button id="pen1" class="pale">墨蓝笔</button><button id="pen2" style="color:#c43522">红笔</button><button id="undo" class="outline">撤销</button><button id="clear" class="outline">清空</button>'+(fromCalc?btn('返回拆解','calcRender()','dark'):n?btn('返回例题','question('+n+')','dark'):'')+'</div><canvas class="sheet" id="canvas" width="1440" height="900"></canvas><p class="note">支持触控笔、手指和鼠标。草稿按题目或考点分别保留在当前浏览器。</p>')
  let c=$('canvas'),x=c.getContext('2d'),lineNow;
  const xy=e=>{let r=c.getBoundingClientRect();return [(e.clientX-r.left)*1440/r.width,(e.clientY-r.top)*900/r.height]};
  function paint(){x.clearRect(0,0,1440,900);for(let [col,...ps] of paths){x.strokeStyle=col;x.lineWidth=4;x.lineCap='round';x.lineJoin='round';x.beginPath();x.moveTo(...ps[0]);for(let p of ps)x.lineTo(...p);x.stroke()}}
@@ -657,7 +726,7 @@ function lesson(){
  let here=document.querySelector('.journey .here');if(here)here.parentElement.scrollLeft=here.offsetLeft-42
 }
 function chapters(){popup('45 分钟课堂路线',tracks.map((tr,k)=>'<h3>'+start[k]+'–'+(start[k]+mins[k])+' 分钟　'+secs[k]+'</h3>'+tr.map(i=>item(i<0?intro.title:i===24?'8 题检测':G[i].title,plan[path.indexOf(i)]+' 分钟','go('+i+')')).join('')).join(''))}
-function toolsMenu(){popup('课堂工具',[['实验题怎么考','methodHome()'],['课堂路线','chapters()'],['知识导图','mapView()'],['草稿板','scratch()'],['公式速查','formulas()'],['实验记录','logs()'],['易错点清单','errorList()']].map(a=>item(a[0],'',a[1])).join(''))}
+function toolsMenu(){popup('课堂工具',[['计算题拆解','calcHome()'],['计算题易错点','calcHome(2)'],['实验题怎么考','methodHome()'],['课堂路线','chapters()'],['知识导图','mapView()'],['草稿板','scratch()'],['公式速查','formulas()'],['实验记录','logs()'],['易错点清单','errorList()']].map(a=>item(a[0],'',a[1])).join(''))}
 async function project(){
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('compact');toast('已切换紧凑视图')}
 }
@@ -735,7 +804,7 @@ function exercise(){
  $('exam').innerHTML=(idx<0?'': '<small>合订版 P'+q.page+'　'+'★'.repeat(q.star)+'　<a href="'+q.url+'" target="_blank" rel="noopener">'+q.src+' ↗</a></small>')+'<div class="qa">'+content+'</div>'+(special?'<div id="clueText" class="hint">点击题中带下划线的数字，看看它能用在哪一步。</div><div id="mathlog"></div>':'');
  if(special){let prev=selectedData;selectedData=[];prev.forEach(clue)}
  let work=idx<0?det('先想能量传给谁',v.way)+det('核对结果',v.sol):special?'<div id="walk">'+breakDown()+'</div>':'<div class="eyeline">先独立想一想</div>'+det('从哪里入手？',v.way)+det('看关键步骤',v.work)+(idx===13?btn('对照三次读数','three()','pale'):'')+det('再做一道辨错题','<div id="diagnose">'+challenge(idx)+'</div>');
- $('guide').innerHTML=work+'<div class="line">'+btn(idx<0?'延伸 · 第 22 题':'完整解析与出处','question('+ex+','+(idx+1)+')','pale')+btn('草稿板','scratch('+(idx<0?0:ex)+')','outline')+'</div>'+det('同类练习',jumps(v.nums))+btn('逐题看考法','walkPoints('+(idx+1)+')','pale')
+ $('guide').innerHTML=(idx>=0?calcEntry(ex):'')+work+'<div class="line">'+btn(idx<0?'延伸 · 第 22 题':'完整解析与出处','question('+ex+','+(idx+1)+')','pale')+btn('草稿板','scratch('+(idx<0?0:ex)+')','outline')+'</div>'+det('同类练习',jumps(v.nums))+btn('逐题看考法','walkPoints('+(idx+1)+')','pale')
 }
 function pens(){return '<div id="pens">'+btn('标注','penToggle()','penbtn')+'</div>'}
 function penUI(){
@@ -759,7 +828,7 @@ function penToggle(){
 }
 function reInk(){if($('canvasLayer'))$('canvasLayer').innerHTML=marks.map(m=>'<path d="'+m.d+'" fill="none" stroke="'+m.color+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>').join('');penUI()}
 function startPage(){
- if($('modal').open)closePop();if(startGuide())return;
+ if($('modal').open)closePop();if(calcLink()||startGuide())return;
  const link={'#q22':[4,3],'#q50':[13,0],'#slider':[10,0],'#heat':[0,0]}[location.hash];
  go(link?link[0]:-1);
  if(link?.[1])showPhase(link[1])
@@ -809,7 +878,7 @@ function walkPoints(id,n){
  let next=j+1<list.length?btn('下一考点　›','walkPoints('+id+','+list[j+1]+')','pale'):btn('全部考法','methodHome()','pale');
  popup((fromMethod?'实验题怎么考':'考点与题目')+'　/　'+guideName(id),
  '<div class="walk"><div class="fieldTitle">'+(fromMethod?'审题思路':'看完演示，先说一遍')+'</div><h2>'+ask+'</h2><p>'+watch+'</p>'+det('怎样把结论说完整？','<div class="firstLook">'+answer+'</div>')+
- '<div class="walkBody"><div class="caseRail">'+nav+'</div><div class="pointMain"><div class="row"><b>'+focusTitle(n)+'</b><small>'+ (j+1)+' / '+list.length+'</small></div><h3>'+aim+'</h3><p>'+prompt+'</p><div class="line">'+btn('打开第 '+n+' 题　↗','question('+n+','+id+')','gold')+sceneButton(n,id)+'</div>'+tellPoint(n)+'</div></div><div class="row walkFoot">'+back+next+'</div></div>');
+ '<div class="walkBody"><div class="caseRail">'+nav+'</div><div class="pointMain"><div class="row"><b>'+focusTitle(n)+'</b><small>'+ (j+1)+' / '+list.length+'</small></div><h3>'+aim+'</h3><p>'+prompt+'</p><div class="line">'+btn('打开第 '+n+' 题　↗','question('+n+','+id+')','gold')+calcEntry(n)+sceneButton(n,id)+'</div>'+tellPoint(n)+'</div></div><div class="row walkFoot">'+back+next+'</div></div>');
  let node=$('modal').querySelector('.activeCase');if(node){let parent=node.parentElement;parent.scrollLeft=node.offsetLeft-4;parent.scrollTop=node.offsetTop-6}
 }
 function labFor(k){
@@ -818,7 +887,7 @@ function labFor(k){
 }
 function qBridge(n,id){
  let [sub,aim,prompt]=points[n],back=id!=null?btn('‹ 回到考点讲解','walkPoints('+id+','+n+')','outline'):'';
- return '<div class="row qNav">'+back+(atLab()?btn('回到当前演示','closePop()','pale'):'')+sceneButton(n,id)+'</div>'+
+ return '<div class="row qNav">'+back+calcEntry(n)+(atLab()?btn('回到当前演示','closePop()','pale'):'')+sceneButton(n,id)+'</div>'+
  '<div class="pointIntro"><b>'+focusTitle(n)+'　·　'+aim+'</b></div>'
 }
 function startGuide(){
@@ -876,6 +945,132 @@ function recreate(n,id){
  let root=inClass()?document.querySelector('.theatre'):$('director').parentElement;
  root.insertAdjacentHTML('afterbegin','<div id="caseTask"><span><b>第 '+n+' 题</b>　'+tip+'</span>'+btn('返回题目','question('+n+','+id+')','outline')+'</div>');
  root.scrollIntoView({block:'start'})
+}
+
+const calcData={"11": {"check": "把结果再除以 4 kg 和 100 ℃，应回到题给比热容。", "steps": [["审题", "“升高了 100 ℃”给的是什么？", "温差 100 ℃", "末温 100 ℃", "“升高到”才表示末温。", "还缺初温", "升高了多少就已经说明变化量。", "题中直接给出 ΔT＝100 ℃，油的质量 m＝4 kg。"], ["公式", "求油吸热，用哪一式？", "Q吸＝cmΔT", "Q吸＝mq", "q 表示燃料热值，油汀里的油受热，没有燃烧。", "Q吸＝cΔT", "这只能算出每千克吸热量，题目有 4 kg。", "Q吸＝2.1×10³×4×100＝8.4×10⁵ J。比热容乘质量和温差后，单位只剩 J。"]]}, "12": {"check": "390 J/(kg·℃) 乘 2 kg 和 1 ℃ 应得到 780 J。", "steps": [["公式", "把整块金属的吸热量折算到每千克、每摄氏度，怎么列式？", "780÷(2×1)", "780×2×1", "总热量已包括 2 kg，应按质量平均。", "2×1÷780", "由 Q＝cmΔT 解 c，Q 要放在分子。", "c＝Q吸/(mΔT)＝780÷(2×1)＝390 J/(kg·℃)。"], ["单位", "这个结果应怎样解释？", "1 kg 升高 1 ℃ 吸热 390 J", "整块升高 1 ℃ 吸热 390 J", "整块有 2 kg，升高 1 ℃ 共吸热 780 J。", "每秒吸热 390 J", "每秒吸热描述功率，题中没有给时间。", "在题给温度附近，每千克这种金属温度升高 1 ℃ 需要吸收 390 J 热量。"]]}, "13": {"check": "100 kg 燃油放热应是 1 kg 的 100 倍。", "steps": [["审题", "题目问“完全燃烧释放的热量”，需要哪组条件？", "燃油质量和热值", "发动机功率和时间", "这样求的是输出功，燃料放热还有其他去向。", "燃油质量、热值和效率", "只有把燃料放热换算成有用功时才乘效率。", "热值 q＝4.3×10⁷ J/kg，每千克燃油完全燃烧放出 4.3×10⁷ J。"], ["单位", "100 kg 完全燃烧共放热多少？", "4.3×10⁹ J", "4.3×10⁵ J", "100 kg 包含 100 份 1 kg，不能除以 100。", "4.3×10⁹ W", "J/kg 乘 kg 得 J，W 表示每秒的能量。", "Q放＝mq＝100×4.3×10⁷＝4.3×10⁹ J。"]]}, "14": {"check": "飞轮每转一圈活塞走两个冲程，40×10×2＝800，与循环法相符。", "steps": [["单位", "2400 r/min 换成每秒多少转？", "40 转", "2400 转", "题给每分钟，1 min 有 60 s。", "144000 转", "每秒的转数应该更少。", "2400÷60＝40，飞轮每秒转 40 圈。"], ["模型", "单缸四冲程汽油机每秒对外做功几次？", "20 次", "40 次", "一个循环飞轮要转两圈才对外做功一次。", "10 次", "四个冲程对应两圈，别把冲程数当圈数。", "一个循环有四个冲程，飞轮转两圈，做功一次。每秒做功 40÷2＝20 次。"], ["审题", "10 s 内完成的是多少个冲程？", "800 个", "200 个", "200 是循环总数，每个循环有四个冲程。", "400 个", "400 是飞轮总圈数，一圈对应两个冲程。", "10 s 内完成 20×10＝200 个循环，共 200×4＝800 个冲程。"]]}, "15": {"check": "水只吸收一部分燃烧热。两者之差为 2.5×10⁵ J，不能是负数。", "steps": [["对象", "Q放＝mq 中用哪一个质量？", "0.01 kg", "0.02 kg", "总共 0.02 kg，只烧掉一半。", "2 kg", "这是水的质量，应放在吸热公式里。", "m燃＝0.02÷2＝0.01 kg，Q放＝0.01×4.6×10⁷＝4.6×10⁵ J。"], ["对象", "水实际吸收的热量怎么算？", "4200×2×25", "4.6×10⁵ J 全部给水", "还有容器和空气吸热，题目没有说全部传给水。", "4200×0.01×25", "0.01 kg 是汽油质量，和水的比热容不能配对。", "Q吸＝cm水ΔT＝4200×2×25＝2.1×10⁵ J。"], ["模型", "烧剩一半，剩余汽油的热值怎样变？", "仍为 4.6×10⁷ J/kg", "减半", "质量减半会使可释放的总热量减半。", "变成水的吸热量", "吸热量单位是 J，热值单位是 J/kg。", "同种汽油的热值不变。其余 4.6×10⁵−2.1×10⁵＝2.5×10⁵ J 可传给容器、空气等。"]]}, "16": {"check": "0.042 m³ 乘热值恰好给出水所需热量。若有散热，用气量只会更多。", "steps": [["审题", "从 15 ℃ 升到 95 ℃，哪一个数放入吸热公式？", "80 ℃", "95 ℃", "这是终点，温差还要扣掉起点。", "15 ℃", "这是起点，要求的是升温幅度。", "ΔT＝95−15＝80 ℃，Q吸＝4200×5×80＝1.68×10⁶ J。"], ["效率", "“至少”对应什么情况？", "燃气放热全部传给水", "只能用一半燃烧热", "题目没给 50% 的效率，这样求不出理论最低用量。", "燃气放热小于水吸热", "若只有燃气供热，水得到的能量不能超过燃气放热。", "理想条件下效率取 100%，Q放＝Q吸＝1.68×10⁶ J。"], ["单位", "热值为 4.0×10⁷ J/m³，怎样求所需体积？", "Q放÷q，得 0.042 m³", "Q放÷q，得 0.042 kg", "本题热值按立方米给出。", "Q放×q", "1 m³ 就可放出 4.0×10⁷ J，所需体积应小于 1 m³。", "V最小＝Q放/q＝1.68×10⁶÷(4.0×10⁷)＝0.042 m³。"]]}, "17": {"check": "用 20 ℃ 反算，水吸热 1.68×10⁵ J，正好是燃气放热量的 40%。", "steps": [["对象", "先求水的体积，选哪一式？", "2÷1000", "2×1000", "由 ρ＝m/V 可得 V＝m/ρ。", "直接用 1.0×10⁻²", "这是燃气的体积，不能当成水量。", "V水＝m水/ρ水＝2÷1000＝2.0×10⁻³ m³。"], ["对象", "求天然气完全燃烧放热，用哪个体积？", "1.0×10⁻² m³", "2.0×10⁻³ m³", "刚算的是水的体积。", "2 m³", "2 是水的质量数值，单位 kg。", "Q放＝qV气＝4.2×10⁷×1.0×10⁻²＝4.2×10⁵ J。"], ["效率", "求水温升，分子取哪个量？", "1.68×10⁵ J", "4.2×10⁵ J", "燃气释放的能量只部分给了水。", "2.52×10⁵ J", "这是没有传给水的能量。", "ΔT＝Q吸/(cm)＝1.68×10⁵÷(4200×2)＝20 ℃。"]]}, "18": {"check": "题目给的是全部吸收。800 kg 水温升 62.5 ℃，再加初温才得到沸点。", "steps": [["审题", "按题设，可燃冰的热值是多少？", "4.2×10⁸ J/kg", "4.2×10⁷ J/kg", "这是题设天然气热值，还要乘 10。", "4.2×10⁶ J/kg", "“取天然气的 10 倍”应乘 10。", "q＝10×4.2×10⁷＝4.2×10⁸ J/kg，Q放＝0.50×q＝2.1×10⁸ J。"], ["公式", "给 800 kg 的水，先能算出什么？", "温升 62.5 ℃", "沸点 62.5 ℃", "Q/(cm) 给出的是温度变化量。", "温升 55 ℃", "55 ℃ 是先假设沸点 100 ℃ 得出的，题目没有给标准大气压。", "全部吸收时，ΔT＝2.1×10⁸÷(4200×800)＝62.5 ℃。"], ["模型", "水恰好沸腾，水面气压如何？", "大于标准大气压", "等于标准大气压", "算出末温后再和 100 ℃ 比较。", "小于标准大气压", "气压越低沸点越低，先把初温加回。", "沸点为 45＋62.5＝107.5 ℃，高于 100 ℃，水面气压高于标准大气压。"]]}, "19": {"check": "用比热容反推，480×0.5×25＝6000 J，等于加热片消耗的电能。", "steps": [["单位", "20 W 工作 5 min，电能怎样算？", "20×300 J", "20×5 J", "瓦特表示每秒消耗的焦耳数，须把分钟化为秒。", "20×300 W", "W 乘 s 得 J，这一步求的是电能。", "t＝5×60＝300 s，W电＝Pt＝20×300＝6000 J。"], ["审题", "加热片温度由 10 ℃ 升至 35 ℃，温升为多少？", "25 ℃", "35 ℃", "35 ℃ 是末温。", "45 ℃", "升高的幅度要用末温减去初温。", "ΔT＝35−10＝25 ℃。电能全部用于加热该片，Q吸＝6000 J。"], ["公式", "怎样求材料比热容？", "6000÷(0.5×25)", "6000÷0.5×25", "漏了括号，温差被乘到了分子上。", "6000÷25", "这只算出整片升高 1 ℃ 需要的热量，还没折算为 1 kg。", "c＝Q吸/(mΔT)＝6000÷(0.5×25)＝480 J/(kg·℃)。"]]}, "20": {"check": "36 kg 煤完全燃烧放出的能量为 1.08×10⁹ J。第 24 题问实际发电耗煤，条件不同。", "steps": [["单位", "300 kW 工作 1 h，输出多少电能？", "300 kW·h", "300 kW", "这是功率，还缺时间单位。", "300 J", "只有瓦乘秒直接得到焦耳。", "W电＝Pt＝300 kW×1 h＝300 kW·h。"], ["单位", "1 kW·h 换算成焦耳，两个因数是什么？", "1000×3600", "1000×60", "1 h 有 3600 s，60 是分钟数。", "1×3600", "还要将 kW 换成 W。", "1 kW·h＝3.6×10⁶ J，300 kW·h＝1.08×10⁹ J。"], ["效率", "“相当于多少煤放出的热量”怎么列式？", "m＝W电/q", "m＝W电/(0.4q)", "本题只比较两份能量，没有给发电效率。", "m＝q/W电", "每千克放热 q，所需质量应由总热量除以 q。", "令 mq＝W电，m＝1.08×10⁹÷(3.0×10⁷)＝36 kg。"]]}, "21": {"check": "盐水质量较大、放热量却较少，同样降温 1 ℃，比热容应小于水。", "steps": [["对象", "等体积的两杯液体，盐水与水的质量比是多少？", "11∶10", "1∶1", "体积相同，密度不同，质量也不同。", "10∶11", "题目把盐水放前，盐水密度更大。", "由 m＝ρV，m盐∶m水＝1.1∶1.0＝11∶10。"], ["模型", "两杯在同一温度区间平均散热功率相同，放热量之比是多少？", "11∶12", "12∶11", "盐水用时更短，放出的热量应更少。", "1∶1", "降温相同还不能推出放热相同，质量和比热容都可能不同。", "Q放＝Pt，Q盐∶Q水＝110∶120＝11∶12。"], ["公式", "温降相同，怎样求 c盐/c水？", "(11/12)÷(11/10)", "(11/12)×(11/10)", "c＝Q/(mΔT)，质量比在分母。", "直接用 11/12", "两杯质量不同，不能约掉质量。", "c盐/c水＝(11/12)÷(11/10)＝5/6，c盐＝4200×5/6＝3500 J/(kg·℃)。"]]}, "22": {"check": "理想无损耗用时 2520 s，实际效率 80%，所以 3150 s 应更长。再用 1600×3150 验算。", "steps": [["对象", "额定电压下求电流，用哪个功率？", "2000 W", "1600 W", "1600 W 只表示每秒传给水的能量，电路仍按额定功率用电。", "400 W", "这是损失的功率，不能代表输入功率。", "由 P＝UI，I＝P/U＝2000÷220≈9.09 A。"], ["审题", "40 L 的水从 20 ℃ 到 50 ℃，代入哪组量？", "40 kg、30 ℃", "40 kg、50 ℃", "末温不等于温升，应减去 20 ℃。", "0.040 kg、30 ℃", "0.040 是用 m³ 表示的体积，题给密度用 kg/L。", "m＝ρV＝1.0×40＝40 kg，ΔT＝50−20＝30 ℃，Q吸＝4200×40×30＝5.04×10⁶ J。"], ["效率", "每秒传给水多少能量？", "1600 J", "2000 J", "只传给水其中的 80%。", "2500 J", "用输入量求有用量要乘效率，给水的能量应更少。", "P有效＝ηP＝0.80×2000＝1600 W，每秒给水 1600 J。"], ["单位", "把水吸收的热量换成加热时间，用哪一式？", "5.04×10⁶÷1600", "5.04×10⁶÷2000", "分子是水吸热量，分母也要用传给水的功率。", "5.04×10⁶×1600", "总能量除以每秒的能量才得到秒。", "t＝Q吸/P有效＝5.04×10⁶÷1600＝3150 s＝52.5 min。"]]}, "23": {"check": "25 L 柴油的质量应小于 25 kg。排放的二氧化碳还包含来自空气的氧。", "steps": [["单位", "密度用 kg/m³ 表示，25 L 要换成多少 m³？", "0.025", "25", "1 L 只有千分之一立方米。", "0.25", "小数点应向左移三位。", "V＝0.025 m³，m＝ρV＝800×0.025＝20 kg。"], ["对象", "10⁷ J/kg 这一类单位要和哪个量相乘？", "20 kg", "25 L", "按每千克给出的热值不能直接乘升数。", "0.025 m³", "还须乘密度换成质量，不能把质量热值当体积热值。", "Q放＝mq＝20×4.3×10⁷＝8.6×10⁸ J。"], ["审题", "每消耗 1 kg 柴油排放约 3 kg 二氧化碳，行驶阶段少排多少？", "60 kg", "75 kg", "把升数直接当成千克数了。", "20 kg", "燃料质量和二氧化碳质量不同，别漏排放系数。", "柴油车每 100 km 排放约 20×3＝60 kg。按题给行驶条件，改用氢燃料电池车可少排约 60 kg。"]]}, "24": {"check": "若只算等热量会得到 240 t。发电效率为 40% 时，实际需要的煤更多。", "steps": [["单位", "200 万度电换成焦耳怎么写？", "2×10⁶×3.6×10⁶", "2×10⁶×3600", "一度是 1 kW·h，还要把千瓦换成瓦。", "200×3.6×10⁶", "漏了“万”，先把 200 万写成科学记数法。", "W电＝2×10⁶ kW·h＝7.2×10¹² J。"], ["效率", "已知电站输出电能，反推燃煤放热要怎样处理效率？", "W电÷0.40", "W电×0.40", "电能只占燃料放热的 40%，反推总量应更大。", "直接等于 W电", "这样假定了能量全部转化为电能。", "η＝W电/Q放，Q放＝7.2×10¹²÷0.40＝1.8×10¹³ J。"], ["单位", "用热值求得 6×10⁵ kg，相当于多少吨？", "600 t", "600000 t", "热值单位是 J/kg，除完先得千克。", "60 t", "1 t＝1000 kg，除以 1000。", "m＝Q放/q＝1.8×10¹³÷(3×10⁷)＝6×10⁵ kg＝600 t。"]]}, "25": {"check": "0.60 kg 燃油释放 2.7×10⁷ J，乘 40% 正好是本次牵引功。", "steps": [["单位", "18 m/s 行驶 10 min，路程是多少？", "10800 m", "180 m", "速度按每秒给出，10 min 需先化为秒。", "600 m", "600 是经过的秒数，还要乘每秒路程。", "t＝600 s，s＝vt＝18×600＝10800 m。"], ["公式", "已知牵引力和路程，求牵引功用什么？", "Fs", "Fv", "力乘速度得功率，单位是 W。", "Ft", "力乘时间得不到功，做功要有力方向上的距离。", "牵引力与运动方向相同，W有＝Fs＝1000×10800＝1.08×10⁷ J。"], ["效率", "用有用功求燃油完全燃烧放热，选哪一式？", "W有÷0.40", "W有×0.40", "燃料放热比有用功多。", "W有÷0.60", "60% 是损失比例，牵引功对应 40%。", "Q放＝W有/η＝1.08×10⁷÷0.40＝2.7×10⁷ J。"], ["对象", "求本次耗油量，用哪个能量除以热值？", "2.7×10⁷ J", "1.08×10⁷ J", "热值对应完全燃烧放热，牵引功只是其中一部分。", "1.62×10⁷ J", "这是损失掉的能量。", "m＝Q放/q＝2.7×10⁷÷(4.5×10⁷)＝0.60 kg。"]]}, "26": {"check": "用阻力乘路程 75×1200 m，也应得到 2.7×10¹⁰ J 的推进功。", "steps": [["单位", "1.35 t 燃油，热值按 J/kg 给出。质量代入多少？", "1350 kg", "1.35 kg", "吨换成千克应乘 1000。", "135 kg", "每吨是 1000 kg。", "m＝1350 kg，Q放＝mq＝1350×4.0×10⁷＝5.4×10¹⁰ J。"], ["模型", "水平匀速飞行，阻力怎样由推进功率算出？", "P÷75", "P÷270", "270 是 km/h，公式中要用 m/s。", "P×75", "匀速时推力等于阻力，由 P＝Fv 变形。", "v＝270÷3.6＝75 m/s，f＝F＝P/v＝2.25×10⁷÷75＝3.0×10⁵ N。"], ["单位", "算推进效率，分子应填什么？", "2.25×10⁷×1200 J", "2.25×10⁷ W", "功率和热量不同单位，不能直接作比。", "2.25×10⁷×20 J", "给的是 20 min，不能当 20 s 用。", "W有＝Pt＝2.25×10⁷×1200＝2.7×10¹⁰ J，η＝W有/Q放＝50%。"]]}, "27": {"check": "6300 W×120 s＝756000 J。效率只比较两份能量，结果应小于 100%。", "steps": [["对象", "从密度和体积求重力，先求什么？", "质量 5400 kg", "质量 5400 N", "质量单位是 kg，牛顿是力的单位。", "重力 5400 N", "ρV 只给出质量，还少乘 g。", "m＝ρV＝2700×2＝5400 kg，G＝mg＝5400×10＝5.4×10⁴ N。"], ["公式", "匀速提升 14 m，提升的有用功是哪一个？", "Gh", "mh", "质量需乘 g 才是重力。", "Gh÷t", "除以时间得到的是功率。", "W有＝Gh＝5.4×10⁴×14＝7.56×10⁵ J。"], ["单位", "用时 2 min，平均有用功率是多少？", "6300 W", "6300 J", "功除以秒，单位是 J/s，即 W。", "378000 W", "把 2 min 当成了 2 s。", "t＝120 s，P有＝W有/t＝756000÷120＝6300 W。"], ["效率", "提升效率的分子用哪一个？", "7.56×10⁵ J", "6300 W", "分母是燃料放热量，分子也得是能量。", "5.4×10⁴ N", "重力还需乘提升高度才是提升功。", "Q放＝0.10×4.2×10⁷＝4.2×10⁶ J，η＝W有/Q放＝18%。"]]}, "28": {"check": "用估算热值乘用气量，再乘 50%，应等于水实际吸收的 6.72×10⁵ J。", "steps": [["审题", "从 20 ℃ 加热到标准大气压下刚沸腾，温升是多少？", "80 ℃", "100 ℃", "100 ℃ 是这个气压下的沸点。", "20 ℃", "20 ℃ 是初温。", "ΔT＝100−20＝80 ℃，Q吸＝4200×2×80＝6.72×10⁵ J。"], ["读表", "燃气表累计示数从 125.360 到 125.400，本次用气量是多少？", "0.040 m³", "125.400 m³", "这是用气后的累计数，含之前的用量。", "0.400 m³", "两次读数的小数点要对齐，再相减。", "V气＝125.400−125.360＝0.040 m³。"], ["效率", "用水的吸热量和用气量反求热值，怎样列式？", "Q吸÷(ηV)", "Q吸×η÷V", "已知水得到的部分，先除以效率还原总放热。", "Q吸÷V", "漏了有些能量没传给水。", "Q吸＝ηqV，q估＝6.72×10⁵÷(0.50×0.040)＝3.36×10⁷ J/m³。"], ["模型", "若实际效率只有 42%，上一步估出的热值怎样？", "偏小", "偏大", "估计的效率偏大，它在分母，商会偏小。", "相等", "固定吸热量和用气量，反推出的热值受效率影响。", "q实＝6.72×10⁵÷(0.42×0.040)＝4.0×10⁷ J/m³，估算值偏小。"]]}, "29": {"check": "用 Pt＝20000×40＝8×10⁵ J 复核牵引功。效率的分子、分母都对应 1 km。", "steps": [["对象", "10 L 燃油放出 3.2×10⁸ J，按质量求热值时除以什么？", "8 kg", "10 kg", "先乘密度 0.80 kg/L。", "0.08 kg", "这是 1 km 的耗油量，分子却用了百公里能量。", "m＝0.80×10＝8 kg，q＝3.2×10⁸÷8＝4×10⁷ J/kg。"], ["公式", "速度 25 m/s，牵引力 800 N，哪组式子求功率和时间？", "P＝Fv，t＝s/v", "P＝Fs，t＝s/v", "Fs 是牵引功。", "P＝Fv，t＝sv", "每秒走 25 m，求秒数要用路程除以速度。", "P＝800×25＝20000 W，t＝1000÷25＝40 s。W有＝800×1000＝8×10⁵ J。"], ["状态", "测试距离只有 1000 m，应配哪份燃料放热量？", "3.2×10⁶ J", "3.2×10⁸ J", "这是 100 km 的热量，测试只跑了 1 km。", "3.2×10⁵ J", "公里和米先统一，1000 m 相当于百公里的百分之一。", "Q放＝3.2×10⁸÷100＝3.2×10⁶ J，η＝8×10⁵÷(3.2×10⁶)＝25%。"]]}, "30": {"check": "最快方案的阻力更大，最慢方案辅助设备工作时间长。只比较表中三种方案。", "steps": [["效率", "三次各用 10 kg 油，能分配给推进和辅助设备的总能量是多少？", "1.62×10⁸ J", "4.5×10⁸ J", "这是总放热，还要乘发动机效率。", "1.25×10⁹ J", "已知总放热求输出应乘效率。", "W出＝ηmq＝0.36×10×4.5×10⁷＝1.62×10⁸ J。"], ["对象", "比较飞行时间时，总输出功率包括哪些？", "fv＋50000", "仅 fv", "辅助设备也一直在消耗能量。", "fv−50000", "推进与辅助功率要相加。", "P总＝fv＋50000，三种速度下依次为 68000 W、100000 W、122000 W。"], ["公式", "总输出能量相同，航程用哪一式？", "s＝vW出/P总", "s＝W出/P总", "能量除以功率只得到时间。", "s＝vP总/W出", "时间应为总能量除以功率。", "先算 t＝W出/P总，再算 s＝vt。对应航程约为 14294 m、16200 m、15934 m。"], ["读表", "三种方案中选哪一种？", "10 m/s", "6 m/s", "最省功率不代表走得最远，还要考虑速度。", "12 m/s", "最快时总功率也最高，能飞的时间缩短。", "三者中最大航程为 16200 m＝16.2 km，对应 10 m/s。"]]}, "66": {"check": "a 端两段分压 10 V＋2 V＝12 V。到 b 端总阻减小，电流应超过 0.10 A。", "steps": [["对象", "已知 R₂ 的功率 1 W、电流 0.10 A，怎样先求它的分压？", "1÷0.10", "直接用 12 V", "12 V 加在整个串联电路上。", "1×0.10", "P＝UI，求 U 要用功率除以电流。", "U₂＝P₂/I＝1÷0.10＝10 V，R₂＝U₂/I＝10÷0.10＝100 Ω。"], ["模型", "同一状态下，R₁ 两端是多少伏？", "2 V", "10 V", "这是 R₂ 的分压。", "12 V", "串联中电源电压要分给两个电阻。", "U₁＝12−10＝2 V，R₁＝2÷0.10＝20 Ω。"], ["状态", "滑到 b 端，R₂ 接入为零，此时怎样算电流？", "12÷20", "2÷20", "2 V 是 a 端时的分压，b 端 R₁ 得到全电压。", "12÷120", "R₂ 原来的 100 Ω 已不接入。", "I′＝U/R₁＝12÷20＝0.60 A。"]]}, "67": {"check": "并联总阻 4.8 Ω 小于任一支路电阻。总耗电比加热支路多出 3600 J，正好等于灯的耗电。", "steps": [["模型", "两支路分别单独工作时，各自分得多少电压？", "都为 12 V", "各为 6 V", "两条支路都直接接在电源两端。", "灯为 6 V，电阻为 12 V", "灯上 6 W 写的是功率。", "I热＝12÷6＝2 A，I灯＝6÷12＝0.50 A，R灯＝12÷0.50＝24 Ω。"], ["公式", "两支路同时接通，怎样求总电阻？", "12÷(2＋0.50)", "24＋6", "这是串联电阻相加。", "12÷(2−0.50)", "两支路电流汇合，应相加。", "I总＝2＋0.50＝2.50 A，R总＝12÷2.50＝4.8 Ω。"], ["对象", "10 min 内，只算加热电阻产生的热量，电流用多少？", "2 A", "2.50 A", "干路电流还包括灯泡支路。", "0.50 A", "这是灯泡电流。", "t＝600 s。纯电阻产生的热量 Q热＝UI热t＝12×2×600＝14400 J。"], ["对象", "同一段时间全电路消耗多少电能？", "18000 J", "14400 J", "漏算灯泡支路。", "300 J", "10 分钟要化为 600 秒，不能直接用 10。", "W总＝UI总t＝12×2.50×600＝18000 J。"]]}, "68": {"check": "把 R＝60 Ω 代回去，6÷60＋0.50＝0.60 A。总功率比单灯多 0.60 W。", "steps": [["审题", "只闭合 S₁，灯恰好正常发光，电源电压和灯电流是多少？", "6 V、0.50 A", "6 V、2 A", "求电流用 P/U，不能把分子分母写反。", "3 V、0.50 A", "3 W 是灯的额定功率。", "此时灯直接接在电源两端。U＝6 V，I灯＝P额/U额＝3÷6＝0.50 A。"], ["模型", "再闭合 S₂，灯的电流是多少？", "仍为 0.50 A", "变为 0.60 A", "0.60 A 是干路读数。", "变为 0.30 A", "并联支路只保证电压相等，电流未必平分。", "电源电压恒定，灯与 R 并联，灯两端仍为 6 V，灯电流不变。"], ["对象", "求 R，应该用哪个电流？", "0.60−0.50＝0.10 A", "0.60 A", "6÷0.60 求出的是整个并联电路的总电阻。", "0.50 A", "它流过灯泡，不能与 R 的电压配对求 R。", "I电阻＝I总−I灯＝0.10 A，R＝U/I电阻＝6÷0.10＝60 Ω。"], ["对象", "两开关都闭合后，求总功率用哪组数据？", "6 V 和 0.60 A", "6 V 和 0.10 A", "只算出了新增支路的功率。", "6 V 和 0.50 A", "只算出了灯泡的功率。", "P总＝UI总＝6×0.60＝3.6 W。"]]}, "69": {"check": "两支路电流 0.20 A＋0.80 A＝1 A。全电路 10 s 耗电 40 J，包含灯泡的 32 J。", "steps": [["读表", "两表指针都偏转 10 格，哪块表用 3 A 量程？", "干路表 A", "电阻支路表 A₁", "两支路都有电流，干路电流更大。", "两表都用 3 A", "题给两种量程各用一个。偏角相同只代表占满量程的比例相同。", "A 测干路，I总＝3×10/30＝1 A。A₁ 测电阻支路，I电阻＝0.6×10/30＝0.20 A。"], ["对象", "灯电流是多少？怎样求公共电压？", "0.80 A，0.20×20", "0.80 A，0.80×20", "20 Ω 是电阻支路的阻值，灯电流不能配它。", "1.20 A，1×20", "已知干路求支路要减，干路电流也不能配单支路电阻。", "I灯＝1−0.20＝0.80 A，U＝I电阻R＝0.20×20＝4 V。"], ["对象", "算灯功率和全电路耗电，两次分别用哪个电流？", "0.80 A、1 A", "1 A、0.80 A", "把灯泡支路和干路的对象对调了。", "都用 0.80 A", "算全电路耗电还要包括另一支路。", "P灯＝4×0.80＝3.2 W，W总＝4×1×10＝40 J。"]]}, "70": {"check": "三种开关状态始终共用 9 V。末状态两段分压 3.6 V 和 5.4 V，相加仍为 9 V。", "steps": [["状态", "只闭合 S₃，沿闭合路径能通过谁？", "只有 R₁", "只有 R₂", "R₂ 所在路径还被断开的开关截断。", "R₁、R₂ 串联", "串联路径还需要 S₁ 导通。", "只有 R₁ 工作，U＝0.45×20＝9 V。"], ["模型", "S₂、S₃ 闭合后，0.75 A 是干路电流，R₂ 电流是多少？", "0.30 A", "0.75 A", "干路还含原来 R₁ 的电流。", "0.45 A", "这是 R₁ 的电流，支路阻值不一定相同。", "两电阻并联，I₂＝0.75−0.45＝0.30 A，R₂＝9÷0.30＝30 Ω。"], ["状态", "只闭合 S₁，怎样列式求电流？", "9÷(20＋30)", "9÷20", "这相当于只闭合 S₃。", "0.45＋0.30", "这是上一种并联状态的电流。", "电流依次经过两个电阻，I＝9÷50＝0.18 A，U₁＝0.18×20＝3.6 V。"]]}, "71": {"check": "只闭合 S₁ 时灯阻为 7.5 Ω，两个开关都闭合时灯阻为 10 Ω。不能把后一次灯阻抄到前一次。", "steps": [["模型", "闭合 S₂ 后，新增导线连接了 R 的两端。此时怎样？", "R 被短接，灯单独工作", "R 和灯并联", "新增路径没有用电器，是一根直接跨接 R 的导线。", "灯被短接", "检查导线跨的是哪个元件的两端。", "R 两端等电势，电流不经过 R。灯直接接在电源两端。"], ["状态", "用哪一组数据确定电源电压？", "0.25 A 对应 2.5 V", "0.20 A 对应 1.5 V", "0.20 A 时 R 仍分走一部分电压。", "两组灯压相加", "两次数据属于先后两种状态，不是同一时刻的两段分压。", "两开关都闭合，电流 0.25 A。按图中对应关系，U源＝U灯＝2.5 V。"], ["状态", "回到只闭合 S₁，求灯的实际功率用哪一式？", "1.5×0.20", "2.5×0.20", "2.5 V 是整个电路电压，灯只分得 1.5 V。", "2.5×0.25", "算的是两开关都闭合时的灯功率。", "只闭合 S₁ 时，I＝0.20 A，U灯＝1.5 V，P灯＝1.5×0.20＝0.30 W。"], ["对象", "同一状态下怎样求 R？", "(2.5−1.5)÷0.20", "1.5÷0.20", "这个商是该状态下的灯丝电阻。", "(2.5−1.5)÷0.25", "0.25 A 来自 R 被短接后的状态。", "U电阻＝2.5−1.5＝1.0 V，R＝1.0÷0.20＝5 Ω。"]]}, "72": {"check": "增加电阻支路后，灯仍为 0.50 A。电阻支路 0.40 W 连续工作一分钟，耗电 24 J。", "steps": [["读表", "只接灯时读 0.50 A，应查哪行、哪列？", "灯泡一行，2 V 列", "电阻一行，2 V 列", "已知读数来自灯泡，先用灯泡行找电源电压。", "灯泡一行，3 V 列", "3 V 对应灯电流 0.60 A。", "由灯电流 0.50 A 查得 U＝2 V。同列电阻电流 0.20 A，R＝2÷0.20＝10 Ω。"], ["模型", "再闭合 S₂ 后，干路电流如何算？", "0.50＋0.20", "0.50−0.20", "已知两条支路，要合成干路电流。", "仍为 0.50", "不变的是灯电流，干路多出一条支路的电流。", "灯与电阻并联，I总＝0.50＋0.20＝0.70 A。"], ["对象", "求 1 min 内电流通过 R 做的功，用哪一式？", "2×0.20×60", "2×0.70×60", "用了干路电流，得到全电路电能。", "2×0.20×1", "时间要化成秒。", "W电阻＝UI电阻t＝2×0.20×60＝24 J。"]]}, "73": {"check": "两次读数分别为 9÷0.30 和 6÷0.20，结果相同。检查哪一个电阻始终被测。", "steps": [["状态", "S₂ 闭合时哪个电阻被短接？", "R₁", "R₂", "旁路两端跨在 R₁ 上，电压表仍测 R₂。", "两个都没有", "理想导线把 R₁ 两端直接连通了。", "R₁ 被短接，R₂ 单独接入。I＝9÷30＝0.30 A，U₂＝9 V。"], ["状态", "断开 S₂ 后，两表现在读多少？", "0.20 A、6 V", "0.20 A、9 V", "串联后 R₁ 也分走电压。", "0.10 A、3 V", "这是两表示数的减少量，不是断开后的读数。", "I′＝9÷(15＋30)＝0.20 A，U₂′＝0.20×30＝6 V。电流减小 0.10 A，电压减小 3 V。"], ["对象", "两表示数之比 U₂/I 怎样变化？", "始终为 30 Ω", "从 30 Ω 变到 45 Ω", "45 Ω 是第二次的总电阻，电压表只测 R₂。", "从 30 Ω 变到 15 Ω", "15 Ω 对应 R₁，表并未改接。", "两次电压、电流都属于 R₂，所以 U₂/I＝R₂＝30 Ω。"]]}, "74": {"check": "把两行重新相加，6＋4＝2＋8＝10 V。若两次不同，先查有没有抄错行。", "steps": [["读表", "甲、乙两次 R₁ 分别怎样算？", "6÷0.20，2÷0.40", "6÷0.40，2÷0.20", "甲的电压和乙的电流串行了。", "0.20÷6，0.40÷2", "电阻用电压除以电流。", "R₁甲＝6÷0.20＝30 Ω，R₁乙＝2÷0.40＝5 Ω。"], ["模型", "V₁ 从 6 V 降到 2 V，V₂ 会怎样？", "增加 4 V", "减小 4 V", "两段电压之和固定，一段减少另一段要增加。", "增加 2 V", "2 V 是 V₁ 的末读数，求变化量要作差。", "U源不变，ΔU₂＝6−2＝4 V，ΔI＝0.40−0.20＝0.20 A。"], ["公式", "怎样由两次的变化量求不变的 R₂？", "4÷(0.40−0.20)", "4÷0.40", "4 V 是电压的增量，要配电流增量。", "2÷0.40", "2 V 是乙状态变阻器的分压，求出的是 R₁乙。", "U₂乙−U₂甲＝(I乙−I甲)R₂，所以 R₂＝4÷0.20＝20 Ω。"], ["对象", "补全两行后，哪个比值保持不变？", "V₂ 示数除以电流", "V₁ 示数除以电流", "V₁ 测变阻器，它已从 30 Ω 变成 5 Ω。", "总电压除以电流", "电源电压固定，电流已改变，总电阻也改变。", "U₂甲＝0.20×20＝4 V，U₂乙＝0.40×20＝8 V。U源＝10 V，U₂/I 恒为 20 Ω。"]]}, "75": {"check": "第二次干路电流增大，恒压下总阻一定减小。并联总阻每次都应小于任一支路电阻。", "steps": [["对象", "第一次干路 0.40 A，定值支路 0.16 A，变阻器支路是多少？", "0.24 A", "0.40 A", "干路包含两条支路。", "0.56 A", "0.16 A 已经算在干路里，应从中扣掉。", "R＝2.40÷0.16＝15 Ω，I滑甲＝0.40−0.16＝0.24 A，R滑甲＝2.40÷0.24＝10 Ω。"], ["模型", "滑片移动后，A₁ 示数怎样变化？", "仍为 0.16 A", "增至 0.64 A", "0.64 A 是干路电流。", "增至 0.32 A", "定值支路两端仍为 2.40 V，阻值也没有变。", "I定不变，I滑乙＝0.64−0.16＝0.48 A，R滑乙＝2.40÷0.48＝5 Ω。"], ["对象", "两次求总电阻，用哪对电流？", "0.40 A、0.64 A", "0.24 A、0.48 A", "只选了变阻器的支路电流。", "0.16 A、0.16 A", "只选了定值支路的电流。", "R总甲＝2.40÷0.40＝6 Ω，R总乙＝2.40÷0.64＝3.75 Ω，总阻减小。"]]}, "76": {"check": "代回两个端点，R₂ 为 10 Ω、20 Ω 时，电压表分别读 3 V、2 V，电流均未超过各元件的限制。", "steps": [["范围", "电压表跨在 R₁ 上，先把 3 V 换成电流限制。哪条限制最严？", "电压表对应的 0.30 A", "R₁ 标出的 0.50 A", "此时 R₁ 两端已有 5 V，电压表先超量程。", "电流表允许的 0.60 A", "电流表安全，其他元件未必安全。此时 R₁ 也超过 0.50 A。", "I≤3÷10＝0.30 A。和 0.50 A、1 A、0.60 A 比较，取最小上限 0.30 A。"], ["范围", "要让电流最小，变阻器应怎样接入？", "接入全部 20 Ω", "接入 10 Ω", "两个 10 Ω 串联时电流是 0.30 A，恰好是允许的最大值。", "接入 0 Ω", "总阻最小，电流反而最大，且会超限。", "串联电路中 I＝U/(R₁＋R₂)。I最小＝6÷(10＋20)＝0.20 A。"], ["对象", "最大电流下算出 6÷0.30＝20 Ω，接下来怎么求 R₂ 的下限？", "减去 10 Ω", "直接取 20 Ω", "6 V 是电源电压，除以电流得到两只电阻之和。", "再加 10 Ω", "这会把 R₁ 算两次，结果还超过变阻器的铭牌值。", "R₂最小＝U/I最大−R₁＝20−10＝10 Ω，允许接入 10～20 Ω。"], ["公式", "求 R₁ 的功率范围，哪种算法两端都能用？", "两个电流分别平方再乘 10 Ω", "都用 6²÷10", "6 V 加在整个电路上。", "两个电流分别乘 6 V", "算出的是全电路的功率。", "P₁＝I²R₁。0.20²×10＝0.40 W，0.30²×10＝0.90 W。范围为 0.40～0.90 W。"]]}, "77": {"check": "右端时 R₁ 分得 2 V，R₂ 分得 5 V，灯只分得 2 V。灯的实际电阻为 20 Ω，不能沿用额定状态的 25 Ω。", "steps": [["状态", "滑到左端，灯正常发光，R₁ 两端是多少伏？", "4 V", "5 V", "5 V 是灯的额定电压。", "9 V", "R₂ 接入为零，但灯仍参与分压。", "I左＝P额/U额＝1÷5＝0.20 A，R灯额＝5÷0.20＝25 Ω。R₁＝(9−5)÷0.20＝20 Ω。"], ["公式", "左右两端 R₁ 的功率比是 4∶1，电流之比是多少？", "2∶1", "4∶1", "R₁ 不变，功率与电流的平方成正比，要开平方。", "1∶2", "左端功率更大，同一电阻中的电流也更大。", "由 P₁＝I²R₁，I左/I右＝√4＝2，I右＝0.20÷2＝0.10 A。"], ["对象", "题给右端时 R₂ 分得 5 V，求它的最大阻值用哪一式？", "5÷0.10", "9÷0.10", "9 V 对应整个串联电路。", "5÷0.20", "0.20 A 是左端状态，两个量必须取自同一时刻。", "R₂最大＝U₂右/I右＝5÷0.10＝50 Ω。"], ["范围", "灯被短接，R₂ 可降到零，此时最大电流是多少？", "0.45 A", "0.60 A", "这是安全上限。只剩 20 Ω，9 V 电源也推不到 0.60 A。", "0.20 A", "灯被短接后电流不再受灯的额定值约束。", "I最大＝9÷20＝0.45 A，低于 0.60 A。P总最大＝UI最大＝9×0.45＝4.05 W。"]]}, "78": {"check": "乙接入 20 Ω 时，干路为 0.50＋0.30＝0.80 A。接入 6 Ω 时，干路为 0.50＋1＝1.50 A。两个端点都吻合。", "steps": [["模型", "R₁ 与变阻器并联，哪组数据可以求 R₁？", "6 V 和 0.50 A", "6 V 和 0.80 A", "0.80 A 来自位置待定的 A₂。", "3 V 和 0.50 A", "并联时每条支路都得到完整电源电压。", "R₁＝6÷0.50＝12 Ω。电压和电阻都不变，I₁ 始终是 0.50 A。"], ["审题", "如果 A₂ 在变阻器支路，全接入时可能读到什么？", "0.30 A 或 0.12 A", "0.80 A 或 0.62 A", "把 0.50 A 也加上了，这是假设 A₂ 在干路。", "1 A 或 1.5 A", "铭牌电流给的是上限，全部接入时电流最小。", "6÷20＝0.30 A，6÷50＝0.12 A，均不等于 0.80 A，所以 A₂ 在干路。"], ["范围", "从干路的两个端点扣掉固定支路，哪只变阻器符合？", "乙，20 Ω、1 A", "甲，20 Ω、1.5 A", "1.50 A 包括定值支路。若选甲，干路最大能达到 2 A。", "丙，50 Ω、1 A", "全部接入 50 Ω 时，干路只有 0.62 A。", "I₂ 的范围是 (0.80−0.50)～(1.50−0.50) A，即 0.30～1 A。R₂最大＝6÷0.30＝20 Ω，R₂最小＝6÷1＝6 Ω。选乙，允许 6～20 Ω。"]]}, "79": {"check": "34 ℃ 时两表读 6.67 mA、4 V，42 ℃ 时读 12 mA、2.4 V。两端各有一只表恰好满偏。", "steps": [["读表", "40 ℃ 时 6÷0.010 得 600 Ω，这是哪个电阻？", "串联总电阻", "热敏电阻 R", "表中 40 ℃ 对应 300 Ω。", "定值电阻 R₀", "6 V 是整个串联电路的电压，要扣掉热敏电阻。", "R₀＝600−300＝300 Ω。电压表跨在 R 上，U示＝0.010×300＝3 V。"], ["范围", "升温时 R 变小，哪只表先达到上限？", "电流表达到 12 mA", "电压表达到 4 V", "R 减小，分得的电压反而下降。", "两只表同时达到上限", "此时电流增大，R₀ 分压上升，留给 R 的电压在下降。", "I最大＝0.012 A。R最小＝6÷0.012−300＝200 Ω，查表得最高 42 ℃。"], ["范围", "降温到 R 分得 4 V 时，怎样算它的阻值？", "4÷2×300", "2÷4×300", "串联时分压多的电阻更大，4 V 对应的 R 应大于 300 Ω。", "4÷0.012", "把低温端的电压和高温端的电流配在了一起。", "R₀ 分得 6−4＝2 V。R/R₀＝4/2，R最大＝600 Ω，查表得最低 34 ℃。范围为 34～42 ℃。"]]}, "80": {"check": "指数为 100 时，两段分压 1.2 V＋1.8 V＝3 V。两次用 U₀ 除以 I 都是 10 Ω。", "steps": [["对象", "电压表显示 1.5 V，用哪个已知电阻直接求电流？", "R₀＝10 Ω", "查指数 100 得 15 Ω", "指数 100 是第二问的条件。", "先认定传感器是 25 Ω", "读数对应的指数还未知，电压表又跨在 R₀ 上。", "I＝U₀/R₀＝1.5÷10＝0.15 A。R 分得 3−1.5＝1.5 V，R＝1.5÷0.15＝10 Ω，查表得指数 150。"], ["读表", "指数降至 100，两表分别显示什么？", "0.12 A、1.2 V", "0.12 A、1.8 V", "1.8 V 是传感器分得的电压，表测 R₀。", "0.20 A、2 V", "直接用 3 V 除以 15 Ω，漏掉串联的 10 Ω。", "查表 R＝15 Ω，I′＝3÷(10＋15)＝0.12 A，U₀′＝0.12×10＝1.2 V。"], ["公式", "两表示数都变了，U₀/I 怎样变化？", "不变，仍为 10 Ω", "变成 15 Ω", "只有用传感器电压除以电流才得到 15 Ω。", "变成 25 Ω", "求总电阻要用电源电压。", "U₀ 和 I 都对应 R₀，所以 U₀/I＝R₀＝10 Ω。"]]}, "81": {"check": "在 37.3 ℃ 代回 12÷(800＋400)＝0.010 A，正好报警。升到 38 ℃，电流应略高于 10 mA。", "steps": [["单位", "用 12 V 除以临界电流得到欧姆，10 mA 要写成多少安？", "0.010 A", "0.10 A", "1 A＝1000 mA，0.10 A 已经是 100 mA。", "10 A", "漏掉了毫安到安的换算，算出的总阻甚至小于热敏电阻。", "R总＝12÷0.010＝1200 Ω。37.3 ℃ 时 R＝400 Ω，所以 R₀＝1200−400＝800 Ω。"], ["读表", "到 38 ℃ 时，哪一项要换掉？", "把 400 Ω 改成 300 Ω", "把 800 Ω 改成 300 Ω", "800 Ω 是固定的保护电阻。", "让电流仍为 10 mA", "10 mA 只表示报警临界值，升温后总阻减小。", "I＝12÷(800＋300) A≈0.01091 A≈10.9 mA。先换成毫安，再保留一位小数。"], ["范围", "全电路功率最大时，温度是多少？", "40 ℃", "36 ℃", "低温时热敏电阻更大，恒压下总功率更小。", "37.3 ℃", "报警临界点并非功率最大点。", "P总＝U²/R总。40 ℃ 时总阻最小，P最大＝12²÷(800＋200)＝0.144 W。"]]}, "82": {"check": "60 km/h 时传感器分得 9 V，固定电阻分得 3 V，电压之比 3∶1 和电阻之比相同。", "steps": [["对象", "车速 120 km/h，定值电阻 R 分得多少电压？", "2 V", "10 V", "电压表跨在传感器上。", "12 V", "这包括传感器分得的电压。", "U定＝12−10＝2 V，I＝2÷10＝0.20 A，Rᵥ＝10÷0.20＝50 Ω。"], ["模型", "速度正好过半，哪一个量可以取两端的平均值？", "传感器电阻", "电压表示数", "分压比例为 Rᵥ/(10＋Rᵥ)，分母也在变，不能把 6 V 和 10 V 直接平均。", "电路电流", "I＝12/(10＋Rᵥ)，电流随总阻变化并不均匀。", "Rᵥ＝(10＋50)÷2＝30 Ω，I＝12÷(10＋30)＝0.30 A。U示＝0.30×30＝9 V。"], ["状态", "车静止时，求定值电阻功率用哪个电流？", "0.60 A", "0.30 A", "这是车速 60 km/h 时的电流。", "0 A", "车速是零，传感器仍有 10 Ω，电路仍闭合。", "静止时 I＝12÷(10＋10)＝0.60 A，P定＝I²R＝0.60²×10＝3.6 W。"]]}, "83": {"check": "R₀ 增加 5 Ω，而触发电流仍为 0.40 A，所以电源应提高 0.40×5＝2 V。", "steps": [["读表", "280 km/h 时，触发电流由哪个电阻决定？", "串联总阻 30 Ω", "传感器的 10 Ω", "12 V 没有全部加在传感器上。", "保护电阻的 20 Ω", "线圈电阻可忽略，传感器仍串联在电路里。", "查表得 R＝10 Ω。I触发＝12÷(20＋10)＝0.40 A。P传感器＝0.40²×10＝1.6 W。"], ["状态", "保护电阻变成 25 Ω，原电源下同样车速能触发吗？", "不能，电流低于阈值", "能，车速相同", "车速相同只保证传感器电阻相同，总阻已经增大。", "能，电流变大", "电源不变，串联总阻增加，电流会减小。", "I′＝12÷(25＋10)≈0.343 A，小于 0.40 A，不能触发。"], ["对象", "保持触发速度，要用哪组量求新电源电压？", "0.40 A、35 Ω", "0.343 A、35 Ω", "这是改电源前的实际电流，未达到触发值。", "0.40 A、25 Ω", "只算出了保护电阻分得的电压。", "R 仍为 10 Ω，I 需恢复到 0.40 A，U′＝I触发R总′＝0.40×35＝14 V。"]]}, "84": {"check": "乙电路中，200 N 时干路正好是 0.60 A。若换成 300 N，干路为 0.30＋0.60＝0.90 A，超过量程。", "steps": [["读表", "甲电路推力从 0 增到 300 N，传感器电阻如何变化？", "40 Ω 降至 10 Ω", "0 Ω 增至 10 Ω", "零推力并不等于零电阻。", "40 Ω 降至 20 Ω", "20 Ω 对应 200 N，注意表头与下方数值对齐。", "甲为串联。300 N 时 I＝6÷(20＋10)＝0.20 A，P₀＝0.20²×20＝0.80 W。"], ["模型", "换成并联的乙，传感器支路最多能分到多少电流？", "0.30 A", "0.60 A", "电流表在干路，定值支路还要占用一部分。", "0.40 A", "减掉的 0.20 A 来自甲电路，改成并联后 R₀ 两端为 6 V。", "I₀＝6÷20＝0.30 A，I传最大＝0.60−0.30＝0.30 A。"], ["范围", "传感器电流不能超过 0.30 A，允许的最大推力是多少？", "200 N", "300 N", "此时传感器本身已通过 0.60 A，还没加定值支路。", "0 N", "零推力对应最大电阻、最小电流，尚有调节余量。", "R最小＝6÷0.30＝20 Ω。推力越大电阻越小，查表得最大推力为 200 N。"]]}, "85": {"check": "18÷30＋18÷45＝1 A。图线上 45 Ω 介于 80 Ω 和 30 Ω 之间，875 Pa 也在对应的压强区间内。", "steps": [["对象", "定值支路的 30 Ω 应与哪个电流配对？", "电流表的 0.60 A", "干路的 1 A", "1 A 还包括压敏支路的电流。", "剩下的 0.40 A", "电流表装在定值支路，剩下的才流过压敏电阻。", "U＝I₀R₀＝0.60×30＝18 V。两支路并联，压敏电阻两端也是 18 V。"], ["模型", "求压敏电阻，应怎样算？", "18÷(1−0.60)", "18÷1", "用干路电流求出的是并联总阻。", "18÷0.60", "又算了一次定值电阻。", "Iɡ＝1−0.60＝0.40 A，Rɡ＝18÷0.40＝45 Ω。"], ["读表", "图线起点为 80 Ω，下降到 45 Ω，占整个下降量的几分之几？", "35/50", "45/50", "45 Ω 是读数，变化量要用起点减读数。", "35/80", "全段只从 80 Ω 降到 30 Ω，分母要用全段的变化量。", "p＝1250×(80−45)/(80−30)＝875 Pa。"], ["审题", "气压再升高，定值支路的电流表怎样变？", "示数减小", "示数不变", "题给恒流电源，保持不变的是干路电流，公共电压会变化。", "示数增大", "电阻变小后分到更多电流的是压敏支路，表装在另一条支路。", "气压升高，Rɡ 减小，压敏支路分流增多。I₀＝1 A−Iɡ，所以电流表示数减小。"]]}}, calcOrder={"11": [[1, 0, 2], [0, 2, 1]], "12": [[1, 2, 0], [0, 2, 1]], "13": [[1, 0, 2], [0, 1, 2]], "14": [[1, 2, 0], [0, 2, 1], [2, 0, 1]], "15": [[1, 0, 2], [0, 1, 2], [0, 1, 2]], "16": [[2, 0, 1], [2, 0, 1], [2, 1, 0]], "17": [[0, 2, 1], [0, 2, 1], [1, 0, 2]], "18": [[0, 1, 2], [2, 1, 0], [2, 1, 0]], "19": [[0, 2, 1], [1, 0, 2], [2, 1, 0]], "20": [[0, 2, 1], [2, 0, 1], [1, 0, 2]], "21": [[0, 1, 2], [1, 0, 2], [1, 0, 2]], "22": [[0, 1, 2], [1, 2, 0], [2, 0, 1], [1, 0, 2]], "23": [[1, 0, 2], [2, 0, 1], [2, 1, 0]], "24": [[1, 0, 2], [0, 2, 1], [1, 0, 2]], "25": [[0, 2, 1], [1, 0, 2], [0, 2, 1], [1, 2, 0]], "26": [[0, 1, 2], [0, 1, 2], [0, 2, 1]], "27": [[2, 1, 0], [0, 2, 1], [2, 0, 1], [2, 1, 0]], "28": [[2, 0, 1], [0, 2, 1], [0, 1, 2], [2, 1, 0]], "29": [[0, 2, 1], [2, 0, 1], [2, 0, 1]], "30": [[1, 0, 2], [2, 0, 1], [0, 1, 2], [1, 2, 0]], "66": [[2, 0, 1], [1, 2, 0], [2, 0, 1]], "67": [[2, 0, 1], [2, 0, 1], [1, 0, 2], [2, 1, 0]], "68": [[2, 0, 1], [1, 0, 2], [2, 1, 0], [1, 2, 0]], "69": [[1, 0, 2], [2, 0, 1], [2, 1, 0]], "70": [[0, 2, 1], [2, 0, 1], [2, 1, 0]], "71": [[2, 0, 1], [1, 0, 2], [1, 2, 0], [0, 1, 2]], "72": [[1, 0, 2], [1, 2, 0], [0, 2, 1]], "73": [[1, 2, 0], [0, 2, 1], [2, 1, 0]], "74": [[0, 1, 2], [2, 1, 0], [1, 0, 2], [2, 1, 0]], "75": [[1, 2, 0], [2, 0, 1], [1, 2, 0]], "76": [[1, 2, 0], [2, 1, 0], [0, 1, 2], [2, 0, 1]], "77": [[1, 0, 2], [0, 1, 2], [0, 1, 2], [1, 2, 0]], "78": [[1, 0, 2], [2, 0, 1], [2, 0, 1]], "79": [[2, 0, 1], [2, 0, 1], [1, 2, 0]], "80": [[1, 2, 0], [1, 0, 2], [0, 2, 1]], "81": [[2, 1, 0], [2, 1, 0], [1, 2, 0]], "82": [[0, 1, 2], [2, 1, 0], [2, 1, 0]], "83": [[0, 2, 1], [2, 0, 1], [2, 0, 1]], "84": [[1, 2, 0], [2, 0, 1], [0, 1, 2]], "85": [[1, 0, 2], [1, 0, 2], [0, 2, 1], [2, 0, 1]]};
+const calcGroups=[
+ [['看清质量和温差',[11,12,16,17,18,19,21]],['燃料的质量、体积和热值',[13,15,23,28]],['从有用能量反推输入',[20,22,24]],['做功、功率和效率',[14,25,26,27,29,30]]],
+ [['辨认电表和用电器',[66,67,68,69]],['切换开关或移动滑片',[70,71,72,73,74,75]],['确定安全范围',[76,77,78]],['传感器与临界条件',[79,80,81,82,83,84,85]]]
+];
+const calcTraps=[
+ [19,1,'温升和末温','把 35 ℃ 直接代进 Q＝cmΔT','35 ℃ 指加热后的温度。先看是“升高了”还是“升高到”，这里要减去初温 10 ℃。',11],
+ [27,2,'焦耳和瓦特','有用功率写成 6300 J','先问求的是总共做了多少功，还是每秒做多少功。总功用 J，除以秒后单位是 J/s，也就是 W。',19],
+ [24,1,'效率乘还是除','发电量乘 40% 得燃煤放热','画出方向，燃料放热 × 40% → 电能。沿箭头乘，逆着箭头除。第 20 题只把两份能量换成同一单位来比较。',20],
+ [68,2,'干路和支路','6÷0.60＝10 Ω 就是 R','电压相同，电流要分清。0.60 A 还包括灯的 0.50 A，先扣掉它，才是通过 R 的电流。',75],
+ [71,2,'开关前后','把 2.5 V 和 0.20 A 相乘求灯功率','按开关状态分两行写。电流 0.20 A 对应灯压 1.5 V，灯丝温度变了，电阻也会变。',70],
+ [76,0,'取最严格的限制','电流表量程到 0.60 A，就能取 0.60 A','把每个上限都换成电流再比较。3 V 的电压表跨在 10 Ω 上，电流达到 0.30 A 时已满偏。',79],
+ [81,0,'毫安和安','用 12÷10 求总电阻','10 后面的单位是 mA。电压取 V、电阻要得 Ω，先把 10 mA 换成 0.010 A。',79],
+ [82,1,'看谁均匀变化','车速过半，电压就取两端的平均值','题目只说电阻随速度均匀增大。先平均电阻，再用串联分压求示数。',80],
+ [85,3,'恒流和恒压','并联时定值支路电流总不变','先圈出电源条件。此处固定的是总电流，另一支路分得越多，定值支路分得越少。',75]
+];
+let cw=null;
+db.calcBad??={};db.calcPass??={};
+const calcKeys=n=>calcData[n].steps.map((s,i)=>n+'-'+i),calcMiss=()=>Object.keys(db.calcBad).filter(key=>{let [n,i]=key.split('-');return calcData[n]?.steps[i]&&key===Number(n)+'-'+Number(i)}),
+ calcEntry=n=>calcData[n]?btn('分步拆解','calcRun('+n+')','gold'):'';
+function calcErrors(){
+ const keys=calcMiss();
+ return '<div class="cxErrors"><div class="line"><h3>计算题待重练　'+keys.length+' 步</h3>'+btn('看常见易错点','calcHome(2)','pale')+'</div>'+(keys.length?'<p class="small">点进错的那一步，独立一次答对就会移出。'+(volatile?'当前仅在本次打开期间保留。':'记录保存在这台设备的当前浏览器。')+'</p><div class="grid">'+keys.map(key=>{
+ let [n,i]=key.split('-').map(Number),s=calcData[n].steps[i];
+ return item('第 '+n+' 题 · '+s[0]+'　'+s[1],'上次误选「'+esc(s[db.calcBad[key]===1?3:5])+'」 · 重练第 '+(i+1)+' 步','calcRun('+n+','+i+',true)')
+ }).join('')+'</div>':info('分步练习中选错的步骤会记在这里。'))+'</div>'
+}
+function calcHome(t=0){
+ let seen=Object.keys(calcData).filter(n=>calcKeys(n).every(k=>db.calcPass[k])).length;
+ let content='<section class="calcArea"><div class="cxTabs line">'+['热学 20','电学 20','易错点','待重练 '+calcMiss().length].map((s,i)=>btn(s,'calcHome('+i+')',i===t?'dark':'outline')).join('')+'<small>已练完 '+seen+' / 40 题</small></div>';
+ if(t<2)content+='<div class="cxGrid">'+calcGroups[t].map(([label,list],i)=>'<section><h3><span>0'+(i+1)+'</span>'+label+'</h3>'+list.map(n=>{
+ let keys=calcKeys(n),d=keys.filter(k=>db.calcPass[k]).length,b=keys.filter(k=>db.calcBad[k]).length;
+ return '<button class="cxItem" onclick="calcRun('+n+')"><strong>'+n+'</strong><span>'+points[n][1]+'<small>'+Q[n].t+'</small></span><span class="cxTrail"><em>'+'★'.repeat(Q[n].star)+'</em>'+(b?b+' 步待练':d===keys.length?'已练完':d+' / '+keys.length+' 步')+'</span></button>'
+ }).join('')+'</section>').join('')+'</div>';
+ else if(t===2)content+='<div class="cxGrid">'+calcTraps.map(([n,i,t,w,a,m])=>'<section class="cxTrap"><h3><span>'+n+'</span>'+t+'</h3><p>误区　'+w+'</p><div>'+a+'</div><div class="line">'+btn('重做第 '+n+' 题这一步','calcRun('+n+','+i+',true,true)','pale')+btn('对照第 '+m+' 题','calcRun('+m+')','outline')+'</div></section>').join('')+'</div>';
+ else content+=calcErrors();
+ popup('计算题拆解',content+'</section>')
+}
+function calcRun(n,i=0,review=false,trap=false){
+ cw={n,i,review,trap,choice:null,miss:false,solved:{},log:{}};calcRender()
+}
+function calcRender(){
+ let {n,i,review}=cw,q=Q[n];
+ popup('计算题拆解　/　第 '+n+' 题','<div class="calcArea"><div class="line cxTools">'+btn('‹ 计算题目录','calcHome('+(n>=66?1:0)+')')+btn('易错点','calcHome(2)')+btn('待重练 '+calcMiss().length,'calcHome(3)','pale')+'<div class="grow"></div>'+btn('草稿板','scratch('+n+',true)','outline')+btn('原题与考点','question('+n+')','outline')+'</div><div class="cxSplit"><section class="cxQuestion"><small>合订版 P'+q.page+'　'+'★'.repeat(q.star)+'　<a target="_blank" rel="noopener" href="'+q.url+'">'+q.src+' ↗</a></small><h2>'+q.t+'</h2><div class="qa">'+q.q+'</div>'+det('查看原题完整解析',q.a+'<div class="tip">'+q.note+'</div>')+'</section><section id="cxWork"></section></div></div>');cxPicture();calcStep(false)
+}
+function calcStep(scroll=true){
+ let {n,i,review,solved,choice,miss,log}=cw,{steps,check}=calcData[n],s=steps[i],ok=!!solved[i],done=!s;
+ let stepsBar='<div class="cxRail">'+steps.map((v,k)=>'<button '+(k>i&&!solved[k]?'disabled':'onclick="calcAt('+k+')"')+' class="'+(k===i?'cxHere':solved[k]?'cxPast':'')+'">'+(solved[k]?'✓':k+1)+' '+v[0]+'</button>').join('')+'</div>';
+ let html=stepsBar,prior=steps.map((v,k)=>k<i&&(solved[k]||review)?'<li><b>'+v[0]+'</b>　'+v[7]+'</li>':'').join('');
+ if(done){
+ let list=calcGroups[n>=66?1:0].find(a=>a[1].includes(n))[1],other=list[(list.indexOf(n)+1)%list.length];
+ html+='<h2>把这道题连起来写</h2><ol class="cxBoard">'+prior+'</ol><div class="cxFb good"><b>算完怎么检查</b>'+check+'</div><div class="cxFb"><b>易错提醒</b>'+Q[n].note+'</div><div class="line">'+btn('重新做','calcRun('+n+')','outline')+btn('同类第 '+other+' 题　›','calcRun('+other+')','gold')+'</div>'
+ }else{
+ let opts=calcOrder[n][i],fb=choice==null?'':ok?s[7]:s[choice===1?4:6];
+ if(prior)html+=det(review?'本步可以用的结果':'前面算到了什么？','<ol class="cxBoard">'+prior+'</ol>',review);
+ html+='<div class="cxLabel">'+(review?'单步重练':'第 '+(i+1)+' / '+steps.length+' 步')+'　·　'+s[0]+'</div><h2>'+s[1]+'</h2><div class="cxOpts">'+opts.map((x,j)=>'<button class="'+(choice===x?(ok?'cxRight':'cxWrong'):'')+'" '+(ok?'disabled':'onclick="calcPick('+x+')"')+'><span>'+'ABC'[j]+'</span>'+s[[2,3,5][x]]+'</button>').join('')+'</div><div aria-live="polite">'+(fb?'<div class="cxFb '+(ok?'good':'')+'"><b>'+(ok?'这一步怎么写':'再想一想')+'</b>'+fb+(ok&&log[i]?'<p>刚才容易错在这里　'+s[log[i]===1?4:6]+'</p>':'')+'</div>':'')+'</div>';
+ html+='<div class="line">'+(review?btn('从头做全题','calcRun('+n+')','outline'):i?btn('上一步','calcAt('+(i-1)+')','outline'):'')+(ok?review?btn(cw.trap?'返回易错点':'返回待重练',cw.trap?'calcHome(2)':'calcHome(3)','dark'):btn(i===steps.length-1?'查看本题小结':'下一步　›','calcAt('+(i+1)+')','gold'):'')+'</div>';
+ if(ok&&db.calcBad[n+'-'+i])html+='<p class="small">已订正，保留在待重练里。下次独立一次答对即可移出。</p>';
+ if(ok&&review&&!db.calcBad[n+'-'+i])html+='<div class="cxFb"><b>易错提醒</b>'+Q[n].note+'</div>'
+ }
+ $('cxWork').innerHTML=html;cxRefresh();
+ if(scroll){if(matchMedia('(max-width:820px)').matches)$('cxWork').scrollIntoView({block:'start'});else $('modal').scrollTop=0}
+}
+function calcAt(i){
+ if(cw.review&&!cw.solved[i]){calcRun(cw.n,i,true,cw.trap);return}
+ cw.i=i;cw.choice=cw.solved[i]?0:null;cw.miss=!!cw.log[i];calcStep()
+}
+function calcPick(x){
+ let {n,i}=cw,key=n+'-'+i;
+ if(cw.solved[i])return;
+ cw.choice=x;
+ if(x){db.calcBad[key]=x;cw.log[i]=x;cw.miss=true}
+ else{db.calcPass[key]=1;cw.solved[i]=true;if(!cw.miss)delete db.calcBad[key]}
+ save();if(mode==='errors'&&$('errs'))errList();
+ $('modal').querySelector('.cxTools .pale').textContent='待重练 '+calcMiss().length;
+ calcStep(false);
+ document.querySelector('#cxWork .cxFb').scrollIntoView({block:'nearest'})
+}
+function calcLink(){
+ const m=location.hash.match(/^#(calc|traps)(?:-(\d+))?$/);
+ if(!m)return false;
+ if(!$('main').children.length)go(-1);
+ if(calcData[+m[2]])calcRun(+m[2]);else calcHome(m[1]==='traps'?2:0);
+ return true
+}
+function cxPicture(){
+ let {n,i}=cw;
+ if(n===68||n===72){
+  const box=document.querySelector('.cxQuestion .drawing');
+  let svg=box.querySelector('svg');
+  svg.querySelector('[d="M254 115l37 -17"]').setAttribute('d','M254 115h37');
+  svg.querySelector('[d="M132 74l37 -17"]').id='cxBlade';
+  svg.querySelector('[cx="192"]').setAttribute('fill','#ffdc66');
+  const wire=(path,kind)=>'<path class="cxFlow '+kind+'" d="'+path+'" fill="none" stroke-linecap="round" stroke-width="3"/>';
+  svg.insertAdjacentHTML('beforeend',wire('M190 115H16V94 M16 58V32H69 M328 32H386V115H206','cxMain')+wire('M69 32H178 M206 32H328','cxLamp')+wire('M69 32V74H215 M270 74H328V32','cxRes'));
+  box.insertAdjacentHTML('afterend','<div class="cxDemo"><div class="line">'+btn('只合 S₁','cxCircuit(false)','outline')+btn('两开关都合','cxCircuit(true)','outline')+'<small>虚线表示电流方向</small></div><div id="cxRead"></div></div>');
+ }
+ if(n===76)document.querySelector('.cxQuestion .drawing').insertAdjacentHTML('afterend','<div class="cxDemo"><label class="line" for="cxRange">试调 R₂ <input id="cxRange" type="range" min="0" max="20" step="1" value="20" oninput="cxLimits()"><b id="cxOhm"></b></label><div id="cxLevels"></div></div>');
+}
+function cxLimits(){
+ const r=+$('cxRange').value,I=6/(10+r);
+ const svg=document.querySelector('.cxQuestion .drawing svg'),pos=275+2.6*r;
+ svg.querySelector('path').setAttribute('d','M194 116H19V35H275 M'+pos+' 26V6H381V116H202');
+ svg.querySelector('[d^="M301 26l"]').setAttribute('transform','translate('+(pos-301)+' 0)');
+ if(!$('cxFill'))svg.querySelector('[x="275"]').insertAdjacentHTML('afterend','<rect id="cxFill" x="276" y="27" height="16" fill="#ffe18a"/>');
+ $('cxFill').setAttribute('width',Math.max(0,(pos-275)*50/52));
+ svg.querySelector('[cx="143"]').setAttribute('fill',r<10?'#ffb999':'white');
+ $('cxOhm').innerText=r+' Ω';
+ const data=[['电流表',I,.6,'A'],['R₁',I,.5,'A'],['R₂',I,1,'A'],['电压表',10*I,3,'V']];
+ $('cxLevels').innerHTML=data.map(([name,v,cap,u])=>'<div class="cxLimit '+(v>cap?'cxOver':'')+'"><span>'+name+'</span><div><i style="width:'+Math.min(100,v/cap*100)+'%"></i></div><span>'+v.toFixed(u==='V'?2:3)+' / '+cap+' '+u+'</span><b>'+(v>cap?'超限':v===cap?'到顶':'允许')+'</b></div>').join('')+'<small>模拟读数 / 允许上限　·　拖动滑片，看谁先超限。</small>'
+}
+function cxCircuit(on){
+ let {n,i,solved,review}=cw;
+ const shown=k=>solved[k]||review&&i>k;
+ let box=document.querySelector('.cxQuestion .drawing'),sg=box.querySelector('svg');
+ sg.classList.toggle('cxOn',on);
+ $('cxBlade').setAttribute('d',on?'M132 74h37':'M132 74l37 -17');
+ document.querySelectorAll('.cxDemo button').forEach((b,j)=>{b.className=j===+on?'dark':'outline';b.setAttribute('aria-pressed',j===+on)});
+ let lamp=(!on&&n===72||shown(on?1:0))?'0.50':'？',r=on?(shown(n===68?2:0)?n===68?'0.10':'0.20':'？'):'0',total=on?n===68?'0.60':shown(1)?'0.70':'？':lamp;
+ $('cxRead').innerHTML='<b>干路 '+total+' A</b> ＝ <b>灯 '+lamp+' A</b> ＋ <b>R '+r+' A</b>'
+}
+function cxRefresh(){
+ if($('cxBlade'))cxCircuit(cw.i>0);
+ if($('cxRange'))cxLimits();
 }
 
 startPage()
