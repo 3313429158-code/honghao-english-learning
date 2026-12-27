@@ -10,9 +10,20 @@ dialog{width:min(530px,95vw);max-height:93svh;overflow:auto;border:1px solid var
 @media(max-width:720px){main{padding:0 6px 10px}header{min-height:56px;padding:0 4px}header .logo{width:31px;height:31px}.row,.tools{gap:5px}.tools .pill{font-size:13px;min-height:36px;padding:5px 10px}.count{font-size:13px}.board{border-radius:14px}.pin span{font-size:12px;padding:2px 6px 2px 2px;gap:3px}.pin b{font-size:12px}footer{font-size:13px;gap:5px}.box{padding:15px}.model{padding:10px 12px}.opt{font-size:15px}.links button{font-size:13px}}
 @media(max-width:590px){h1{font-size:16px}header .logo,.hideName,.pin em{display:none}.pin span,.pin.tree span{border:1px solid #fff5c8;background:#fff4cc;padding:2px;box-shadow:0 1px 5px #0006}.tree b{background:#006367}.pin b{font-size:13px}.pin{align-items:center}.mobile.grid{display:grid}.tools .pill{padding:5px 8px}.tools{gap:5px}footer{padding-top:10px}.grid small{font-size:11px}.board{margin-top:3px}.grid button{padding:9px 2px}.unit{gap:4px}.grid{gap:6px}}
 em{font-style:normal}@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+#world{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pin span{transition:opacity .22s,transform .22s,background .2s}
+.travel .pin span{opacity:0}.travel .pin:focus-visible span{opacity:1}
+.travel .pin.to span{opacity:1;transform:translateY(100%);background:#ffdc81}
+.pin.here span{transform:translateY(84%)}.pin.here:hover span{transform:translateY(95%)}
+.clean .pin:not(:focus-visible) span{opacity:0}.still .bg{transition:none}
+#guide{flex:1}footer button{flex-shrink:0}
+@media(max-width:900px){.pin span{font-size:12px;padding:2px 6px 2px 3px;gap:3px}.pin.here span,.travel .pin.to span{transform:translateY(85%)}}
+@media(max-width:590px){header{flex-wrap:wrap;gap:2px;padding:6px 2px}.tools{font-size:12px;gap:4px}.tools .pill{font-size:12px;padding:4px 6px}.count{font-size:12px}.pin.here span,.travel .pin.to span{transform:translateY(80%)}.pin.tree{height:23%}footer{align-items:flex-start}}
+@media(max-width:395px){header{justify-content:center;gap:5px}h1{width:100%;text-align:center}}
 </style></head>
-<body><main><header><div class="row"><svg class="logo" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2 48 14 48 40 27 52 6 40 6 14Z" fill="#145678" stroke="#f3b954" stroke-width="2"/><path d="M26 42V27M26 32l-9-7M26 31l10-10" fill="none" stroke="#f5ce77" stroke-width="4" stroke-linecap="round"/><path fill="#56d9bd" d="M26 29Q9 31 12 17Q26 17 26 29M27 28Q27 12 42 13Q44 28 27 28"/><circle cx="23" cy="14" r="5" fill="#ffdc6a"/></svg><h1><span class="hideName">宏仁的</span>数学浮岛</h1></div><div class="tools"><span class="count" id="prog" aria-live="polite"></span><button id="labels" class="pill">收起标记</button><button class="pill" id="time">☾ 夜晚</button></div></header>
-<div class="board"><img class="bg" src="day.webp" alt="小白狐站在通往知识树的桥上，周围有九座藏着数学任务的浮岛"><img class="bg moon" src="night.webp" alt=""><div class="fx" aria-hidden="true"></div><div class="pinlayer"></div></div>
+<body><main><header><div class="row"><svg class="logo" viewBox="0 0 54 54" aria-hidden="true"><path d="M27 2 48 14 48 40 27 52 6 40 6 14Z" fill="#145678" stroke="#f3b954" stroke-width="2"/><path d="M26 42V27M26 32l-9-7M26 31l10-10" fill="none" stroke="#f5ce77" stroke-width="4" stroke-linecap="round"/><path fill="#56d9bd" d="M26 29Q9 31 12 17Q26 17 26 29M27 28Q27 12 42 13Q44 28 27 28"/><circle cx="23" cy="14" r="5" fill="#ffdc6a"/></svg><h1><span class="hideName">宏仁的</span>数学浮岛</h1></div><div class="tools"><span class="count" id="prog" aria-live="polite"></span><button class="pill" id="motion">暂停动画</button><button id="labels" class="pill">收起标记</button><button class="pill" id="time">☾ 夜晚</button></div></header>
+<div class="board"><img class="bg" src="sunlit.webp" alt="九座数学浮岛环绕知识树，小白狐在桥上巡游"><img class="bg moon" src="moonlit.webp" alt=""><canvas id="world" aria-hidden="true"></canvas><div class="pinlayer"></div></div>
 <footer><span id="guide">点建筑去探险，点知识树看各单元的联系。</span><button id="directory">知识树与目录 ↗</button></footer><div class="mobile grid"></div>
 </main><dialog aria-labelledby="title"><div class="box"><div class="row split"><div><div class="tag" id="tag"></div><h2 id="title"></h2></div><button class="close" aria-label="返回地图">×</button></div><div id="panel"></div></div></dialog>
 <script>
@@ -33,7 +44,7 @@ const areas=[
 function theme(){document.body.classList.toggle('dark',night);$('#time').textContent=night?'☀ 白天':'☾ 夜晚';save()}
 $('#time').onclick=()=>{night=!night;theme()};theme();
 $('#labels').onclick=()=>{$('#labels').textContent=$('.board').classList.toggle('clean')?'显示标记':'收起标记'};
-function bind(el){el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>openArea(+b.dataset.i))}
+function bind(el){el.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>(window.visitIsland||openArea)(+b.dataset.i))}
 function grid(){return areas.map(([name,u],i)=>'<button data-i="'+i+'"><b>'+(done.has(i)?'✓ 已点亮':'第 '+(i+1)+' 单元')+'</b>'+name+'<small>'+['分数除法','圆','用字母表示','分数的应用','比的认识','确定位置','百分数','观察物体','数据分析'][i]+'</small></button>').join('')}
 function redraw(){
 $('#prog').textContent='✦ '+done.size+' / 9';
@@ -43,7 +54,6 @@ if(done.size===9)$('#guide').textContent='九座岛都亮了！去知识树试�
 }
 redraw();$('#directory').onclick=()=>openArea(9);$('.close').onclick=()=>dlg.close();dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
 dlg.onclose=()=>{document.body.style.overflow='';$('.pin[data-i="'+current+'"]').focus({preventScroll:true})};
-const fx=$('.fx');for(let j=0;j<33;j++){const a=document.createElement('i'),drop=j>=21;a.className=drop?'droplet':'spark';a.style.cssText='left:'+(drop?[31.65,62.7,94][j%3]+Math.random()*.99:34+Math.random()*29)+'%;top:'+(drop?[58,58,49][j%3]:25+Math.random()*34)+'%;animation-delay:-'+Math.random()*4+'s';fx.append(a)}
 const cyan='#208d99',gold='#efab42',gray='#a0b9c6',repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const line=(x,y,u,v,c='currentColor',w=2)=>'<path d="M'+x+' '+y+' L'+u+' '+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>',rect=(x,y,w,h,c,r=5)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+r+'" fill="'+c+'"/>',txt=(x,y,t,c='currentColor',z=15)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+z+'" fill="'+c+'">'+t+'</text>',circle=(x,y,r,c,w=0)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+(w?'stroke="'+c+'" stroke-width="'+w+'" fill="none"':'fill="'+c+'"')+'/>';
 function bar(y,n,c,s=44,off=84){return repeat(n,k=>rect(off+k*s,y,s-3,25,c,4))}
@@ -73,4 +83,4 @@ if(slider){$('.control input').oninput=e=>{$('output').textContent=e.target.valu
 else{const tabs=panel.querySelectorAll('.tab');tabs.forEach((b,k)=>b.onclick=()=>{tabs.forEach(t=>t.setAttribute('aria-pressed',t===b));paint(k)})}
 if(!tree){let opts=panel.querySelectorAll('.opt');opts.forEach((b,k)=>b.onclick=()=>{let ok=k===a[8],msg=$('.reply');opts.forEach(t=>t.classList.remove('bad'));b.classList.add(ok?'good':'bad');msg.textContent=ok?'✦ '+a[9]:a[10];if(ok){msg.classList.add('win');done.add(i);save();redraw();opts.forEach(t=>t.disabled=true);if(slider&&i!==4){const t=$('.control input');t.value=i===5?45:c[3];$('output').textContent=t.value;paint(+t.value)}if(i===3){paint(2);panel.querySelectorAll('.tab').forEach((t,k)=>t.setAttribute('aria-pressed',k===1))}}msg.scrollIntoView({block:'nearest'})})}
 if(!dlg.open){dlg.showModal();document.body.style.overflow='hidden'}dlg.scrollTop=0;$('.close').focus({preventScroll:true})}
-</script></body></html>
+</script><script src="island.js?v=fox1"></script></body></html>
