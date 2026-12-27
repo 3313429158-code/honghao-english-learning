@@ -97,6 +97,37 @@
 
 @media(min-width:801px){.p3 .coach{align-self:start;position:sticky;top:12px}.p3 .theatre{align-self:start}}
 .vista .stage:has(#carafe) svg{background:transparent}
+.afterLab{background:#fff;border:1px solid #d2e3df;border-radius:17px;padding:17px 21px;margin:15px 0 0;box-shadow:0 6px 18px #21445106}
+.afterLab h2,.walk h2{font-size:clamp(19px,1.7vw,25px);line-height:1.45;margin:6px 0}
+.afterLab p,.methods p,.walk>p{font-size:16px;color:#486370;margin:5px 0 14px}
+.fieldTitle{color:#087061;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
+.fieldTitle:before{content:"";display:inline-block;width:16px;height:4px;border-radius:3px;background:#f8b942}
+.relList,.methodGrid,.walkBody{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.relList.shortList,.methodGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.focusLink,.methodCard{display:flex;flex-direction:column;background:#f5f9f8;text-align:left;border:1px solid #dce8e4;position:relative;padding:12px 32px 12px 15px;gap:3px;border-radius:12px;min-width:0}
+.focusLink i{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-size:22px;font-style:normal;color:#0a7466}
+.focusLink span,.methodCard small{font-size:14px;color:#096b62;font-weight:600}
+.focusLink b,.methodCard b{font-size:17px;line-height:1.5}.focusLink:hover,.methodCard:hover{background:#e7f6f0}
+.methodCard span{font-size:15px;color:#465f69;font-weight:400}
+.linkBottom{display:flex;align-items:start;gap:12px;margin-top:12px;flex-wrap:wrap}
+.linkBottom .dark{font-size:15px}.linkBottom details{margin:0;flex:auto;padding:8px 12px;background:#fff;border:1px solid var(--line)}
+.linkBottom details[open]{flex:1 0 100%;min-width:0}.linkBottom summary{font-size:15px}.linkBottom .relList{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:10px}
+.toolstrip .labOpener{font-size:14px;padding:5px 11px;color:#076457;background:#e5f5ee;white-space:nowrap}.toolstrip #pens{margin-left:2px}.toolstrip>b{margin-right:auto}
+.walkBody{grid-template-columns:minmax(190px,32%) minmax(0,1fr);gap:20px;margin:19px 0 12px;align-items:start}
+.caseRail{position:relative;display:flex;flex-direction:column;gap:6px;max-height:390px;overflow:auto;padding:2px 5px 2px 1px;scrollbar-width:thin}
+.caseRail button{display:flex;align-items:center;text-align:left;background:#f4f7f7;gap:11px;color:#325262;padding:11px 12px;font-size:15px}
+.caseRail span{font:600 14px Arial,sans-serif;color:#197469}.caseRail .activeCase{background:#0c7065;color:white}.caseRail .activeCase span{color:#ffdd80}
+.pointMain{min-width:0;border-left:1px solid var(--line);padding-left:20px}
+.pointMain .row b,.pointIntro b{color:#107469;font-size:15px}.pointMain h3{font-size:22px;line-height:1.48;margin:9px 0}.pointMain p{font-size:18px;line-height:1.65}
+.pointMain .line{margin:14px 0}.pointSteps details{background:#eff5f5;margin:8px 0;padding:11px 13px}
+.firstLook,.answerSample,.warningNote{font-size:16px;line-height:1.78;margin:10px 0 2px;color:#243f4b}
+.warningNote{padding:10px 13px;background:#fff1df;border-radius:9px;color:#853f18}.warningNote b{display:block;color:#9c3d11;font-size:14px}
+.miniTable td{font-size:14px;padding:5px;white-space:nowrap}.miniTable tr:first-child{background:#d6e9e6}.miniTable{max-width:100%}.walkFoot{border-top:1px solid var(--line);padding-top:14px}.qNav{margin:12px 0;flex-wrap:wrap;justify-content:flex-start}.pointIntro{border-left:4px solid #138375;padding:9px 14px;border-radius:4px 10px 10px 4px;background:#ebf6f1}.pointIntro p{font-size:17px;margin:4px 0}
+@media(max-width:850px){.relList,.relList.shortList{grid-template-columns:1fr}.walkBody{grid-template-columns:1fr;gap:10px}.caseRail{flex-direction:row;flex-wrap:nowrap;padding-bottom:9px}.caseRail button{white-space:nowrap;flex-shrink:0}.pointMain{padding-left:0;border:0}.afterLab{padding:14px}.pointMain h3{font-size:20px}.pointMain p{font-size:17px}.toolstrip .labOpener{font-size:13px;padding:5px 8px}}
+@media(max-width:600px){.methodGrid{grid-template-columns:1fr}.methodCard{padding:10px 13px}.focusLink{padding:9px 26px 9px 11px}.focusLink b{font-size:16px}.pointSteps details{padding:10px}.afterLab .titlelink{font-size:14px}.linkBottom .dark{font-size:14px}.walk .line button{font-size:14px}.walkBody{margin-top:10px}.pointIntro p,.firstLook,.answerSample,.warningNote{font-size:16px}}
+#caseTask{background:#fff5d9;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:10px 15px;font-size:15px;color:#614817}#caseTask button{flex-shrink:0;background:white}
+@media(min-width:851px){.caseRail{max-height:clamp(225px,calc(91dvh - 380px),380px)}}
+@media(max-width:600px){.qNav{gap:4px}.qNav button{padding:5px 7px;font-size:13px}}
 </style></head>
 <body><header><div class="brand"><svg viewBox="0 0 40 40" width="39"><rect x="0" y="0" width="40" height="40" rx="12" fill="#ffce49"/><g fill="none" stroke="#172d3a" stroke-width="1.7" transform="translate(20 20)"><ellipse rx="15" ry="5.8" transform="rotate(35)"/><ellipse rx="15" ry="5.8" transform="rotate(-35)"/><circle r="2.6" fill="#172d3a"/></g></svg>物理研习室</div><nav id="nav"></nav><div class="time"><button id="clock" onclick="timer()">▶　45:00</button><button onclick="restart()" title="重置计时" aria-label="重置计时">↺</button></div></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div><dialog id="modal"></dialog>
@@ -124,7 +155,7 @@ function challenge(i){
 function judge(i,j){if(j===-1)delete db.diagnose[i];else{db.diagnose[i]=j;if(j!==+G[i].test[4])db.missed[i]=1;else delete db.missed[i]}save();$('diagnose').innerHTML=challenge(i)}
 function sidebar(){
  document.body.classList.toggle("lesson",mode==="class"&&idx!==24);eraseBoard();
- tabs();let tools=[['知识导图','mapView()','24'],['草稿板','scratch()','✎'],['公式速查','formulas()','ƒ'],['实验记录','logs()','↗'],['易错点清单','errorList()','!']];
+ tabs();let tools=[['实验题怎么考','methodHome()','8'],['知识导图','mapView()','24'],['草稿板','scratch()','✎'],['公式速查','formulas()','ƒ'],['实验记录','logs()','↗'],['易错点清单','errorList()','!']];
  $('side').innerHTML='<div class="sidetitle"><b>热学与电学</b><small>九年级物理　·　45 分钟</small></div><div class="rail">'+secs.map((s,i)=>'<button class="stepbtn '+(mode==='class'&&part===i?'on':'')+'" onclick="go('+tracks[i][0]+')"><i>'+pad(i+1)+'</i><div class="grow"><b>'+s+'</b><small>'+start[i]+'–'+(start[i]+mins[i])+' 分钟</small></div></button>').join('')+'</div><div class="sidetools">'+tools.map(a=>btn(a[0]+'<span>'+a[2]+'</span>',a[1],'tool')).join('')+'<div class="note">人教版 · 2013 版页码<br>题号沿用 85 题合订版</div></div><div class="mobileTools">'+tools.map(a=>btn(a[0],a[1])).join('')+'</div>';
  let at=document.querySelector('.stepbtn.on');if(at)at.parentElement.scrollLeft=at.offsetLeft-20
 }
@@ -140,8 +171,8 @@ function go(i,free=false){
  let tablist=free?G.map((v,k)=>k).filter(k=>phase(k)===part):tracks[part];
  let lab='<div class="card work"><div class="workhead"><div class="row"><b>'+v.cue+'</b></div><small>'+v.do+'</small></div><div id="director"></div><div id="sim"></div><div class="footlab"><div class="line">'+btn('↺ 重置','resetLab()')+btn('记录当前实验','record()','pale')+'</div><button onclick="inlineLog()" id="rc"></button></div><div id="inlineLog"></div></div>';
  let extra=idx<0?'<div class="flowgrid">'+[0,8,13,21].map((n,k)=>btn(Titles[k]+' ↗<small>'+['能量传给谁？','电流走哪条路？','哪个量不能变？','哪个上限先到？'][k]+'</small>','go('+n+')','')).join('')+'</div>':'';
- let teach='<div class="teach">'+mistake(v,free)+'<div class="card">'+tag(idx<0?'今天的四个问题':'讲解与推导')+extra+'<div class="law">'+v.law+'</div>'+det('解题思路','<p>'+v.way+'</p>',free)+det('例 '+pad(v.ex)+'　分步讲解',v.work+'<p>'+btn('打开例题','question('+v.ex+')','pale')+'</p>')+det('换个条件再问',v.ask+det('查看答案',v.sol))+'<div class="row" style="margin-top:15px"><b>关联例题</b><small>先做，再看解析</small></div>'+jumps(v.nums)+'</div></div>';
- $('main').innerHTML=head((free?'自由复习　/　'+Titles[part-1]:'第 '+pad(part+1)+' 站　/　'+secs[part]+'　·　建议 '+plan[pos]+' 分钟'),v.title,btn('▤　人教版 2013　P'+v.book+' ↗','book()','book'))+(tablist.length>1?'<div class="tabrow">'+tablist.map(n=>btn(G[n].title,'go('+n+','+free+')',n===idx?'on':'')).join('')+'</div>':'')+'<div class="board"><div style="min-width:0">'+lab+(idx>=0?'<div id="diagnose">'+challenge(idx)+'</div>':'')+'<div class="note">模拟实验　·　'+(idx<0?'点右上角开始计时。电脑可用 ← → 翻页。':'数据用于课堂推演。'+(free?'打开讲解后可切回课堂串讲。':'可暂停讲解，再点下一步。'))+'</div></div>'+teach+'</div><div class="actions">'+btn(j?'‹ 上一步':'知识导图',j?'go('+route[j-1]+','+free+')':'mapView()')+'<span>'+pad(j+1)+' / '+route.length+'</span>'+btn(j===route.length-1?'回到导图':'下一步　›',j===route.length-1?'mapView()':'go('+route[j+1]+','+free+')','gold')+'</div>';
+ let teach='<div class="teach">'+mistake(v,free)+'<div class="card">'+tag(idx<0?'今天的四个问题':'讲解与推导')+extra+'<div class="law">'+v.law+'</div>'+det('解题思路','<p>'+v.way+'</p>',free)+det('例 '+pad(v.ex)+'　分步讲解',v.work+'<p>'+btn('打开例题','question('+v.ex+','+(idx+1)+')','pale')+'</p>')+det('换个条件再问',v.ask+det('查看答案',v.sol))+'<div class="row" style="margin-top:15px"><b>关联例题</b><small>先做，再看解析</small></div>'+jumps(v.nums)+'</div></div>';
+ $('main').innerHTML=head((free?'自由复习　/　'+Titles[part-1]:'第 '+pad(part+1)+' 站　/　'+secs[part]+'　·　建议 '+plan[pos]+' 分钟'),v.title,btn('▤　人教版 2013　P'+v.book+' ↗','book()','book'))+(tablist.length>1?'<div class="tabrow">'+tablist.map(n=>btn(G[n].title,'go('+n+','+free+')',n===idx?'on':'')).join('')+'</div>':'')+'<div class="board"><div style="min-width:0">'+lab+exampleLinks(idx+1,true)+(idx>=0?'<div id="diagnose">'+challenge(idx)+'</div>':'')+'<div class="note">模拟实验　·　'+(idx<0?'点右上角开始计时。电脑可用 ← → 翻页。':'数据用于课堂推演。'+(free?'打开讲解后可切回课堂串讲。':'可暂停讲解，再点下一步。'))+'</div></div>'+teach+'</div><div class="actions">'+btn(j?'‹ 上一步':'知识导图',j?'go('+route[j-1]+','+free+')':'mapView()')+'<span>'+pad(j+1)+' / '+route.length+'</span>'+btn(j===route.length-1?'回到导图':'下一步　›',j===route.length-1?'mapView()':'go('+route[j+1]+','+free+')','gold')+'</div>';
  model=db.lab[idx]||{};draw();controls();countRec()
 }
 function mapView(){
@@ -311,9 +342,9 @@ function ohm(){
  z=plot(85,40,454,158,iv?.2:32,.4,iv?[[0,0],[.2,.4]]:Array.from({length:109},(_,n)=>[5+n/4,2/(5+n/4)]),iv?'电阻倒数 / Ω⁻¹':'电阻 / Ω','电流 / A',[iv?1/r:r,I]);
  a=[['电阻',r+' Ω'],['理论电流',fmt(I,4)+' A'],['乘积 IR','2 V']];b=opts('横轴','iv',['R','1/R'])+opts('电阻','rec',['5 Ω','10 Ω','15 Ω','20 Ω','30 Ω']);note='图中各点均为理论值。若 15 Ω 时测得 0.70 A，先算乘积，再考虑如何复查。'
  }else if(idx===16){
- let lamp=val('lamp',0),n=val('trial',0),rs=[49,48,50],is=[.14,.27,.3],us=[1,2,2.5],r=lamp?us[n]/is[n]:rs[n],I=lamp?is[n]:[.2,.22,.24][n],u=lamp?us[n]:r*I;
+ let lamp=val('lamp',0),n=val('trial',0),rs=[49,48,50],is=[.14,.27,.3],us=[1,2,2.5],r=lamp?us[n]/is[n]:rs[n],I=lamp?is[n]:[.1,.2,.24][n],u=lamp?us[n]:r*I;
  z=(lamp?bulb(113,107,I):res(113,107,'R'))+txt(113,172,lamp?'灯丝温度改变':'同一只电阻')+many(3,j=>{let v=lamp?us[j]/is[j]:rs[j];return rect(230+118*j,194-v*(lamp?18:3),68,v*(lamp?18:3),j===n?teal:'#bbdcd6')+txt(264+j*118,183-v*(lamp?18:3),fmt(v)+' Ω')+txt(264+j*118,221,'第 '+(j+1)+' 次')});
- a=[['电压',fmt(u)+' V'],['电流',I+' A'],['本次阻值',fmt(r)+' Ω']];b=opts('元件','lamp',['定值电阻','小灯泡'])+opts('测量','trial',['第 1 次','第 2 次','第 3 次']);note=lamp?'第 61 题数据。灯泡额定电压 2.5 V。':'阻值取自第 60 题，前两次电流为演示设定。平均值为 49 Ω。'
+ a=[['电压',fmt(u)+' V'],['电流',I+' A'],['本次阻值',fmt(r)+' Ω']];b=opts('元件','lamp',['定值电阻','小灯泡'])+opts('测量','trial',['第 1 次','第 2 次','第 3 次']);note=lamp?'第 61 题数据。灯泡额定电压 2.5 V。':'第 60 题数据。每次先用本次的电压和电流求阻值，再比较三次结果。'
  }else{
  let sc=val('sc',0),I=3/(sc?20:30),u=20*I;
  z=series(3,'Rₓ','10 Ω',I,u,sc?'已被短接':'已知电阻').replace('M300 205H65V60H535V205H300','M300 205H65V60H535V205H300')+(sc?wire('M340 60V88H462V60',I):'');a=[['电源','3 V'],['电压表',u+' V'],['由已知量推算',sc?'U源＝3 V':'I＝0.10 A']];z=z.replace(meter(65,133,'A'),'');b=opts('已知电阻','sc',['串入','短接']);note='缺电流表。用第一次的已知电阻分压求电流。第二次只读电源电压。'
@@ -473,15 +504,15 @@ function movingHeat(t,p,temp,eta,energy){
 
 function catalog(){
  mode='bank';sidebar();window.scrollTo(0,0);
- $('main').innerHTML=head('广东中考与模拟　/　2022—2026','85 题随堂题库',btn('六组易混题','mapView()'))+'<div class="line" style="margin-bottom:16px"><input class="grow" placeholder="题号或关键词，例如 50、滑片" aria-label="搜索" id="find" oninput="search=this.value;listBank()"><select aria-label="筛选" onchange="sortG=+this.value;listBank()"><option value="-1">全部考点</option>'+G.map((v,k)=>'<option value="'+k+'">'+v.title+'</option>').join('')+'</select></div><div class="grid" id="bk"></div>';
+ $('main').innerHTML=head('广东中考与模拟　/　2022—2026','85 题随堂题库','<div class="line">'+btn('实验题怎么考','methodHome()','dark')+btn('六组易混题','mapView()')+'</div>')+'<div class="line" style="margin-bottom:16px"><input class="grow" placeholder="题号或关键词，例如 50、滑片" aria-label="搜索" id="find" oninput="search=this.value;listBank()"><select aria-label="筛选" onchange="sortG=+this.value;listBank()"><option value="-1">全部考点</option>'+G.map((v,k)=>'<option value="'+k+'">'+v.title+'</option>').join('')+'</select></div><div class="grid" id="bk"></div>';
  listBank()
 }
-const groupN=n=>G.findIndex(v=>v.nums.includes(n)),qitem=n=>item(pad(n)+'　'+Q[n].t,'★'.repeat(Q[n].star)+'　'+Q[n].src,'question('+n+')');
-function listBank(){let t=search.trim();$('bk').innerHTML=Q.slice(1).filter(d=>(sortG<0||G[sortG].nums.includes(d.n))&&(!t||(/^\d+$/.test(t)?+t===d.n:(d.t+d.src+d.q.replace(/<[^>]+>/g,'')+G[groupN(d.n)].title).includes(t)))).map(d=>qitem(d.n)).join('')||info('没有找到，请更换关键词或筛选条件。')}
+const groupN=n=>G.findIndex(v=>v.nums.includes(n)),qitem=n=>item(pad(n)+'　'+Q[n].t,points[n][1]+'　'+'★'.repeat(Q[n].star)+'　'+Q[n].src,'question('+n+')');
+function listBank(){let t=search.trim();$('bk').innerHTML=Q.slice(1).filter(d=>(sortG<0||G[sortG].nums.includes(d.n))&&(!t||(/^\d+$/.test(t)?+t===d.n:(d.t+d.src+points[d.n][1]+points[d.n][2]+d.q.replace(/<[^>]+>/g,'')+G[groupN(d.n)].title).includes(t)))).map(d=>qitem(d.n)).join('')||info('没有找到，请更换关键词或筛选条件。')}
 function mark(n){if(db.marks[n])delete db.marks[n];else db.marks[n]=1;save();$('pin').textContent=db.marks[n]?'移出错题':'加入错题';if(mode==='errors')errList()}
-function question(n){
+function question(n,id=null){
  let q=Q[n],k=groupN(n),v=G[k];
- popup('第 '+pad(n)+' 题　·　'+v.title,'<div class="row"><div class="small">合订版 P'+q.page+'　'+'★'.repeat(q.star)+'　<a target="_blank" rel="noopener" href="'+q.url+'">'+q.src+' ↗</a></div><button id="pin" class="pale" onclick="mark('+n+')">'+(db.marks[n]?'移出错题':'加入错题')+'</button></div><h2>'+q.t+'</h2><div class="qa">'+q.q+'</div>'+det('提示 · 先检查哪一步',v.way)+det('展开完整解析',q.a+'<div class="tip"><b>本题易错点　</b>'+q.note+'</div>')+det('这类题为什么会错',mistake(v,true))+'<div class="actions">'+btn('回到此考点','go('+k+',true)','pale')+btn('打开草稿板','scratch('+n+')')+'</div><div class="small">同考点练习</div>'+jumps(v.nums,'question',n))
+ popup('第 '+pad(n)+' 题　·　'+v.title,'<div class="row"><div class="small">合订版 P'+q.page+'　'+'★'.repeat(q.star)+'　<a target="_blank" rel="noopener" href="'+q.url+'">'+q.src+' ↗</a></div><button id="pin" class="pale" onclick="mark('+n+')">'+(db.marks[n]?'移出错题':'加入错题')+'</button></div>'+qBridge(n,id)+'<h2>'+q.t+'</h2><div class="qa">'+q.q+'</div>'+tellPoint(n,true)+det('展开完整解析',q.a+'<div class="tip"><b>本题易错点　</b>'+q.note+'</div>')+det('这类题为什么会错',mistake(v,true))+'<div class="actions">'+(id!=null?btn('回到考点讲解','walkPoints('+id+','+n+')','pale'):btn('回到此考点','labFor('+k+')','pale'))+btn('打开草稿板','scratch('+n+')')+'</div><div class="small">同考点练习</div>'+jumps(v.nums,'question',n))
 }
 const tests=[
 [0,'两杯质量相同的液体，吸收相同热量且都没有发生物态变化。哪杯比热容更大？',['升温较快、温升大的','温升小的','两杯一定相同'],1,'由 c＝Q/(mΔT)，分子和质量相同，温升越小，c 越大。'],
@@ -626,7 +657,7 @@ function lesson(){
  let here=document.querySelector('.journey .here');if(here)here.parentElement.scrollLeft=here.offsetLeft-42
 }
 function chapters(){popup('45 分钟课堂路线',tracks.map((tr,k)=>'<h3>'+start[k]+'–'+(start[k]+mins[k])+' 分钟　'+secs[k]+'</h3>'+tr.map(i=>item(i<0?intro.title:i===24?'8 题检测':G[i].title,plan[path.indexOf(i)]+' 分钟','go('+i+')')).join('')).join(''))}
-function toolsMenu(){popup('课堂工具',[['课堂路线','chapters()'],['知识导图','mapView()'],['草稿板','scratch()'],['公式速查','formulas()'],['实验记录','logs()'],['易错点清单','errorList()']].map(a=>item(a[0],'',a[1])).join(''))}
+function toolsMenu(){popup('课堂工具',[['实验题怎么考','methodHome()'],['课堂路线','chapters()'],['知识导图','mapView()'],['草稿板','scratch()'],['公式速查','formulas()'],['实验记录','logs()'],['易错点清单','errorList()']].map(a=>item(a[0],'',a[1])).join(''))}
 async function project(){
  try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('compact');toast('已切换紧凑视图')}
 }
@@ -644,8 +675,8 @@ function showPhase(n,playNow=false){
  stepNo=n;
  if(!n&&idx===8)model.par=1;
  let panel='<section class="coach"><div class="phasebar">'+stages.map((s,i)=>btn((i+1)+' '+s,'showPhase('+i+')',i===n?'on':'')).join('')+'</div><div id="guide"></div><div class="move">'+btn('‹','phaseStep(-1)','back')+btn(['播放验证','讲讲为什么','用到例题','下一页'][n]+'　→',n===0?'showPhase(1,true)':'phaseStep(1)','gold grow')+'</div></section>';
- let lab='<section class="theatre"><div class="toolstrip"><b>'+(n===3&&idx<0?'随堂变式':n===3?'例 '+pad(g().ex)+'　·　'+Q[g().ex].t:n===0?'观察情境':'互动实验')+'</b>'+pens()+'</div><div id="paper">'+(n===3?'<div id="exam"></div>':'<div id="sim"></div>')+'</div>'+(n===2?'<div class="lawrow"><b>'+vLaw()+'</b>'+btn('换个条件再问','variation()','outline')+'</div>':'')+(n===1?'<div id="director"></div><div class="labFoot">'+btn('↺ 重置','resetLab()')+btn('记录当前实验','record()','pale')+'<button id="rc" onclick="inlineLog()"></button></div><div id="inlineLog"></div>':'')+'</section>';
- $('room').innerHTML='<div class="pair p'+n+'">'+lab+panel+'</div><div class="traverse">'+btn(focus?'‹ 上个考点':'全部考点',focus?'go(path[focus-1])':'chapters()')+btn('下一页　'+(G[path[focus+1]]?.title||'课堂检测')+'　›','nextTopic()')+'</div>';
+ let lab='<section class="theatre"><div class="toolstrip"><b>'+(n===3&&idx<0?'随堂变式':n===3?'例 '+pad(g().ex)+'　·　'+Q[g().ex].t:n===0?'观察情境':'互动实验')+'</b>'+(n?btn('考点与题目','walkPoints('+(idx+1)+')','labOpener'):'')+pens()+'</div><div id="paper">'+(n===3?'<div id="exam"></div>':'<div id="sim"></div>')+'</div>'+(n===2?'<div class="lawrow"><b>'+vLaw()+'</b>'+btn('换个条件再问','variation()','outline')+'</div>':'')+(n===1?'<div id="director"></div><div class="labFoot">'+btn('↺ 重置','resetLab()')+btn('记录当前实验','record()','pale')+'<button id="rc" onclick="inlineLog()"></button></div><div id="inlineLog"></div>':'')+'</section>';
+ $('room').innerHTML='<div class="pair p'+n+'">'+lab+panel+'</div>'+(n?exampleLinks(idx+1):'')+'<div class="traverse">'+btn(focus?'‹ 上个考点':'全部考点',focus?'go(path[focus-1])':'chapters()')+btn('下一页　'+(G[path[focus+1]]?.title||'课堂检测')+'　›','nextTopic()')+'</div>';
  if(n!==3){if(idx===-1||idx===0&&!n)$('paper').classList.add('vista');if(idx===13||idx===21)$('paper').classList.add('meterScene');draw();if(n===1){controls();countRec()}}
  guide();if(playNow)toggleReel();
  if(window.innerWidth<801&&n!==0)$('room').scrollIntoView({block:'start'});else window.scrollTo(0,0)
@@ -704,7 +735,7 @@ function exercise(){
  $('exam').innerHTML=(idx<0?'': '<small>合订版 P'+q.page+'　'+'★'.repeat(q.star)+'　<a href="'+q.url+'" target="_blank" rel="noopener">'+q.src+' ↗</a></small>')+'<div class="qa">'+content+'</div>'+(special?'<div id="clueText" class="hint">点击题中带下划线的数字，看看它能用在哪一步。</div><div id="mathlog"></div>':'');
  if(special){let prev=selectedData;selectedData=[];prev.forEach(clue)}
  let work=idx<0?det('先想能量传给谁',v.way)+det('核对结果',v.sol):special?'<div id="walk">'+breakDown()+'</div>':'<div class="eyeline">先独立想一想</div>'+det('从哪里入手？',v.way)+det('看关键步骤',v.work)+(idx===13?btn('对照三次读数','three()','pale'):'')+det('再做一道辨错题','<div id="diagnose">'+challenge(idx)+'</div>');
- $('guide').innerHTML=work+'<div class="line">'+btn(idx<0?'延伸 · 第 22 题':'完整解析与出处','question('+ex+')','pale')+btn('草稿板','scratch('+(idx<0?0:ex)+')','outline')+'</div>'+det('同类练习',jumps(v.nums))
+ $('guide').innerHTML=work+'<div class="line">'+btn(idx<0?'延伸 · 第 22 题':'完整解析与出处','question('+ex+','+(idx+1)+')','pale')+btn('草稿板','scratch('+(idx<0?0:ex)+')','outline')+'</div>'+det('同类练习',jumps(v.nums))+btn('逐题看考法','walkPoints('+(idx+1)+')','pale')
 }
 function pens(){return '<div id="pens">'+btn('标注','penToggle()','penbtn')+'</div>'}
 function penUI(){
@@ -728,11 +759,124 @@ function penToggle(){
 }
 function reInk(){if($('canvasLayer'))$('canvasLayer').innerHTML=marks.map(m=>'<path d="'+m.d+'" fill="none" stroke="'+m.color+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>').join('');penUI()}
 function startPage(){
+ if($('modal').open)closePop();if(startGuide())return;
  const link={'#q22':[4,3],'#q50':[13,0],'#slider':[10,0],'#heat':[0,0]}[location.hash];
  go(link?link[0]:-1);
  if(link?.[1])showPhase(link[1])
 }
 window.addEventListener('hashchange',startPage);
+
+const [points,pathsByLab,methods]=[[null, ["1–3", "转换法与吸热能力", "温度计能读温度，吸收的热量该看什么？", "两杯各 200 g，都从 25 ℃ 升到 40 ℃。先确认功率相同、忽略损失，再比时间。", "由 Q＝Pt，用加热时间反映吸热量，属于转换法。质量和温升相同，水用时 12 min，煤油用时 7.5 min，吸热量之比为 8∶5，所以水的吸热能力更强。"], ["1–2", "等质量控制", "水量了 200 mL，煤油也量 200 mL 行吗？", "先用 m＝ρV 算出水的质量，再反求煤油的体积。", "两种液体的密度不同，要控制质量相同。水有 200 g，煤油应取 200÷0.8＝250 mL。等质量、吸热相同时，煤油比热容小，温升大。"], ["1–2", "温度曲线的两种读法", "怎样从同一张图看出等时温升和等温升用时？", "在第 4 min 处竖着看两条线，再在 30 ℃ 处横着看。两杯都从 20 ℃ 起步。", "同样加热 4 min，两杯吸热相同，水升高 10 ℃，煤油升高 20 ℃。同样升高 10 ℃，水用 4 min，煤油用 2 min。由此可知水的比热容是煤油的 2 倍。"], ["1、3", "排除其他变量", "黑纸瓶水温高，能说明里面水的比热容变小了吗？", "两瓶装的都是水。找出主动改变的条件，再看接收的太阳辐射是否相同。", "只改变纸的颜色，保持水的质量、初温、日照时间等相同。黑纸瓶中水升温更多，说明水净吸热更多。两瓶水的比热容相同。"], ["1、3", "异常数据与保温", "没有加热，哪条记录与降温趋势矛盾？", "先比较室温 25 ℃ 和初温 61 ℃，再把甲瓶第 40 min 放回前后的读数中。", "甲在 40 min 记录为 62.5 ℃，比初温还高，应核查。有效数据表明甲降温慢。夹层中相对静止的空气减慢传热，换成冰也会熔化得慢些。"], ["1–3", "沸腾平台与分段计算", "第 2 min 后曲线变平，为什么还要继续计时？", "把 0～2 min 的升温段与 2～12 min 的汽化段分开，用前段标定每分钟吸热量。", "水在 98 ℃ 沸腾，说明上方气压低于标准大气压。沸腾时温度不变，仍继续吸热。每分钟吸热 4200×0.1×2＝840 J，后 10 min 汽化 4 g，平均每克吸热 2100 J。"], ["2–3", "间接测量吸热量", "只画了水温曲线，怎样知道哪袋吸热更快？", "圈出同一段时间，比较等质量水的温降。算总热量和算每克吸热量时，用的是不同物体的质量。", "忽略其他热交换，袋子吸热等于水放热。前段①中水降温更多，A 平均吸热更快。后段用 0.5 kg 水算出 21000 J，再除以 100 g，得到 210 J/g。"], ["1、3", "选择对照组与热损失", "同一套器材，比较燃料和比较液体时各要固定谁？", "列出每组的燃料、液体种类。研究哪个因素，就让它单独变化。", "甲乙液体相同、燃料不同，用来比热值。甲丙燃料相同、液体不同，用来比比热容。只用液体吸热量除以燃料质量，会漏掉给容器和环境的热量，结果偏小。"], ["1、3", "隔热与误差方向", "发生散热，测出来的比热容偏大还是偏小？", "在 c＝Q吸/(mΔT) 中圈出 Q吸。比较实际给金属的热量和代入的 UIt。", "应用隔热棉减少散热。实际 Q吸 小于 UIt，仍把全部 990 J 当作金属吸热量，在相同实测温升下，分子取大，测得的比热容偏大。"], ["1–3", "设计效率测量实验", "给量筒、温度计和计时器，怎样写出别人能重复的步骤？", "从 η＝Q吸/W电 倒推要测的量。先列水量、初末温和时间，再明确启停时刻。", "用 300 mL 量筒量取 250 mL 四次。测初温 t₁，通电时计时，刚沸腾时停表并读 t₂。用时 τ，效率为 cρV(t₂−t₁)/(Pτ)×100%。比较时控制水量、初温和终点等条件相同。"], ["", "辨别温差", "“升高了 100 ℃”还要减初温吗？", "把“升高了”和“升高到”分别换成温差和末温。", "题目已给出温差 100 ℃，Q吸＝2100×4×100＝8.4×10⁵ J。"], ["", "比热容的意义", "为什么整块金属吸热 780 J，比热容却不能填 780？", "把这份热量分到每千克，再看温度升高多少。", "c＝780÷(2×1)＝390 J/(kg·℃)。在该温度附近，每千克这种金属升温 1 ℃ 需吸热 390 J。"], ["", "燃烧放热", "只问燃油完全燃烧放出的热量，要用效率吗？", "辨认热值单位中的 kg，找到实际燃烧的质量。", "每千克完全燃烧放出 4.3×10⁷ J，100 kg 共放出 4.3×10⁹ J，尚未涉及能量利用。"], ["", "四冲程计数", "飞轮每转一圈就对外做功一次吗？", "把转速化成每秒转数，再用两圈、四冲程、一次做功配对。", "2400 r/min＝40 r/s。单缸四冲程汽油机每秒完成 20 个循环，做功 20 次，10 s 共完成 800 个冲程。"], ["1–2", "热值与总热量", "汽油只烧一半，哪些量减半？", "分开记录燃烧质量、单位质量放热量、水吸热量。", "实际燃烧 0.01 kg，放热 4.6×10⁵ J，水吸热 2.1×10⁵ J。剩余汽油的热值仍为 4.6×10⁷ J/kg。"], ["2", "最少燃料用量", "“至少”对应怎样的能量转化条件？", "先算水升温 80 ℃ 所需的热量，再看天然气热值单位。", "理想情况下没有热损失，Q放＝Q吸＝1.68×10⁶ J。热值按体积给出，V最小＝Q放/q＝0.042 m³。"], ["2–3", "区分放热与吸热", "水的温升该用哪一份能量？", "分别在两处能量旁写上“燃气放出”和“水吸收”。", "燃气放热 4.2×10⁵ J，水只得到 1.68×10⁵ J。用水的吸热量除以 cm，水升温 20 ℃。"], ["2", "沸点与气压", "能否先把沸点填成 100 ℃？", "由题给热量先算升温值，再加初温。", "温升为 62.5 ℃，刚沸腾时温度为 45＋62.5＝107.5 ℃。沸点高于 100 ℃，水面气压高于标准大气压。"], ["", "电能与比热容", "20 W、5 min、35 ℃，哪两个数要先处理？", "把时间换成秒，用末温减初温，再依据全部电能用于加热的条件列式。", "5 min＝300 s，温升为 35−10＝25 ℃。Q吸＝Pt＝6000 J，c＝6000÷(0.5×25)＝480 J/(kg·℃)。"], ["", "等能量换算", "“相当于多少煤放热”要额外除以发电效率吗？", "先看题目是比较能量大小，还是要实际发出这份电。", "300 kW·h＝1.08×10⁹ J。按相等的能量换算，m＝W电/q＝36 kg。"], ["1–2", "降温时间与质量比", "两杯体积相同，能直接按降温时间比求比热容之比吗？", "分别写出质量比和放热量比。平均散热功率相同是题给条件。", "盐水和水质量之比为 11∶10，降温相同，放热量之比为 11∶12。比热容之比为 5∶6，盐水的比热容约 3500 J/(kg·℃)。"], ["1–3", "输入功率与有效功率", "算电流和算加热时间，能直接用同一个功率吗？", "把 2000 W 和效率 80% 写在能量传递的两侧，先求水需要多少热量。", "电流用输入功率求，I≈9.09 A。40 kg 水升高 30 ℃ 需要 5.04×10⁶ J。每秒传给水 1600 J，加热需 3150 s。"], ["1–2", "体积换质量", "热值以 J/kg 给出，25 L 柴油应怎样代入？", "把升换成立方米，再根据密度求质量。", "25 L＝0.025 m³，柴油质量 20 kg，放热 8.6×10⁸ J。按题中排放系数，行驶阶段可少排约 60 kg 二氧化碳。"], ["2–3", "由产出反推投入", "已知发出的电能，求燃煤放热量应该乘还是除？", "把有用能量写在效率式的分子，再变形。", "发电效率为 40%，Q放＝7.2×10¹²÷0.40＝1.8×10¹³ J，折合煤 600 t。"], ["1–2", "牵引功与油耗", "匀速行驶时，怎样把路程和油耗连起来？", "依次求路程、牵引功、总放热量和燃油质量。", "s＝18×600＝10800 m。牵引功为 1.08×10⁷ J，除以 40% 得放热量 2.7×10⁷ J，再除以热值得 0.60 kg。"], ["2–3", "功率与推进效率", "能把推进功率直接除以燃料放热量吗？", "先看单位。阻力用匀速条件和 P＝Fv，效率用同一时段的能量。", "速度为 75 m/s，阻力为 3×10⁵ N。推进功为 2.25×10⁷×1200＝2.7×10¹⁰ J，除以放热量得 50%。"], ["2–3", "有用功与功率单位", "效率的分子选 6300 W 还是 7.56×10⁵ J？", "寻找与燃料放热量同单位、同一过程的量。", "提升功为 Gh＝7.56×10⁵ J，平均功率为 6300 W。用提升功除以柴油放热量 4.2×10⁶ J，得效率 18%。"], ["2–3", "燃气表差值与估算偏差", "把 42% 的实际效率估成 50%，反推热值会怎样？", "先用两次累计读数作差，再看效率在 q＝Q吸/(ηV) 的什么位置。", "用气 0.040 m³。吸热量和用气量相同，估计的效率偏大，分母偏大，所以热值估算偏小。"], ["3", "统一路程再算效率", "1000 m 的有用功能直接和百公里燃油热量相比吗？", "把测试路程换成千米，再取对应的燃烧热。", "1 km 只占 100 km 的 1%。对应放热为 3.2×10⁶ J，牵引功为 8×10⁵ J，效率为 25%。"], ["2–3", "功率分配与航程", "耗油一样，速度最快就能飞最远吗？", "辅助功率一直存在。先求总功率，再用相同的输出能量求工作时间。", "三种总功率依次为 68、100、122 kW。用 s＝vW出/P总 逐一比较，10 m/s 时飞 16200 m，在三个方案中最远。"], ["1–3", "实物图转电路图", "怎么确定元件顺序？开关搬到另一端还管用吗？", "从正极开始，沿导线逐个指认元件，标出开关原来的状态。", "电动机用圆圈内的 M 表示。图中开关断开，闭合后电流从正极经开关、电动机回到负极。串联只有一条路径，开关串在任一位置都能控制电动机。"], ["1–3", "接线、量程与分度值", "同一个指针为什么有人读 0.40 A，有人读 2 A？", "先找导线实际接入的两个接线柱，圈定刻度，再数小格。", "断开开关，电流表串联，电流从正接线柱流入。本题接“−”和“0.6”，每格 0.02 A，20 格是 0.40 A。2 A 是错读了大量程。调电阻两端电压时要看电压表。"], ["2–3", "现象与证据", "灯不亮就能判灯丝断了？换位置测电流能同时调滑片吗？", "找出看不见光时的电流读数，再比较两次实验是不是同一状态。", "两次看不见光时仍有 0.16 A、0.05 A，说明灯丝还导通，只是实际功率小。比较串联各处电流时须保持滑片位置不变，否则电路状态已改变。"], ["1–3", "独立控制的验证", "怎样操作，才能证明两个按钮各管一盏灯？", "先找到分流点和汇合点，判断哪些导线只属于一条支路。", "每个按钮与对应灯串联，两支路并联。同时按下两灯亮，只松开前门按钮时甲灭乙亮。再反过来单独测试另一支路。总开关放在干路。"], ["1–2", "从特殊数据到普遍规律", "0.16 A 和 0.16 A 能证明并联支路电流总相等吗？", "先看 C 是否位于分流前，再找实验选材和测量次数各有什么局限。", "C 测干路，0.32 A＝0.16 A＋0.16 A。两灯规格相同，支路电流恰好相等。应换用不同规格的灯，改变组合多测几组，检验干路电流是否都等于各支路电流之和。"], ["1–2", "支路电流与故障", "两块电流表能直接相加吗？另一盏灯亮能排除 LED 支路断路吗？", "先画分流点，两表都在支路上才相加。把 LED 所在支路暂时遮住，再看另一条路。", "干路电流为 0.20＋0.06＝0.26 A，两灯并联，电压都为 2.0 V。另一支路可独立工作，不能排除 LED 支路断路，还要核对 LED 极性。"], ["1–3", "串联电压规律", "怎样证明总电压等于各段电压之和，怎样再验证一次？", "先按 0～3 V 量程读数，再逐行检验三列数据，找到还能改变的条件。", "每格 0.1 V，第 12 格为 1.2 V。三行均满足 UAB＋UBC＝UAC。可在允许范围内换不同电压的电源复测。若另一灯断路，完好的灯无电流，分压约为零。"], ["2–3", "改线后的极性", "只挪一根表线，为什么已经跨在灯两端却仍读不对？", "标出电源正极一侧，再沿主回路判定各点电势高低。", "原来接 D 的是负接线柱，移到 A 后极性接反。改测 L₁ 时应断开开关，正接 A、负接 B 或 C。若把电流表跨在 C、D 间，L₂ 会被短接，仅作纸面分析。"], ["1–3", "控制变量法与转换法", "一张表里怎样选出只改变长度的一对电阻丝？电流又能说明什么？", "以甲为基准，把材料、长度、横截面积逐列比对，还要控制温度。", "甲乙比长度，甲丙比横截面积，甲丁比材料。每次只改变研究的量，其余条件保持不变，这是控制变量法。同一电源、其余电阻不变时，以电流大小反映电阻大小，这是转换法。"], ["1–3", "有效长度与温度干扰", "导线夹右边还有铅笔芯，为什么不计入？持续通电有什么影响？", "只描出电流从 K 到 M 的那一段。比较前后有没有另一个因素也改变了。", "M 右移使 KM 变长，电阻增大，电流减小。测电压要跨接 K、M，正接 K。电流的热效应会改变温度，干扰对长度的研究，应缩短通电时间并待冷却后复测。"], ["1–3", "接线与闭合前保护", "要求最右端电阻最大，X 连哪里？怎样调到正常发光？", "上接线柱已定，找离最右端最远的下接线柱。再圈出灯的额定电压。", "X 接左下端 A，接入 AP。闭合前 P 放最右端，电阻最大、电流最小。若电流很小，灯可能看不出发光。向左慢调，观察灯两端的电压表，到 2.5 V 停止。"], ["1–3", "滑片失效的两种接法", "移动滑片两表示数都不变，怎样分清接了两上端还是两下端？", "圈出“很小、非零、不变”三个条件。分别判断电阻丝全部接入和几乎没接入时的电流。", "两下端使整段电阻丝接入，电阻大且固定，符合题设。两上端只接金属杆，阻值近零，不能解释小电流。若希望右移增流，应接右下 B 和任一上端。"], ["1–3", "按节点纠正接线", "不动两块表，只改一根线，怎样让电流表串联、电压表并联？", "先写出每个元件接在哪两个节点。跨同一对节点就是并联。", "原来电流表和 R 都跨在 X、Y，电压表却串在干路。删去 R 左端到 X 的线，改接 Z。电流从 R 右端流入，电压表正接 Y、负接 Z。"], ["1、3", "故障的限定条件", "电流表有示数、电压表为零，删掉“只有 R 故障”会怎样？", "先用电流表判断主回路，再看电压表跨接的两点和题目允许的故障范围。", "仅 R 故障时，电流仍通过主回路，排除 R 断路。R 两端电压为零，判断 R 短路。若表线也可能脱落，应先断开开关，检查并接牢表线后复测。"], ["1、3、4", "电流表指零的反例", "同样是电流表不偏转，电压表读 4.5 V 和 1.5 V，结论一样吗？", "把电压表跨的 B、C 两点圈出来。先和电源电压比较，再用 R 两端电压反算流过 R 的电流。", "本题只有一处故障。读 4.5 V 时，R 两端接近电源电压，符合 R 断路。读 1.5 V 时，R 中有 1.5÷10＝0.15 A，电流绕过了被短接的电流表。指针不动只能说明通过这块表的电流很小或为零。"], ["1–3", "探究 I 与 U 的关系", "为什么选定值电阻？变阻器有什么作用？怎样证明成正比？", "圈出需要不变的量，算几组 U/I。观察 I–U 图像是否为过原点的直线。", "选定值电阻，以免灯丝发热使阻值改变。移动滑片改变被测电阻两端的电压。各组 U/I 都为 5 Ω，说明电阻一定时，电流与导体两端电压成正比。同电压下电流更小的那组电阻更大。"], ["1、3", "同一元件的数据配对", "I 变大而 U₂ 变小，可以说它们成反比吗？", "先确认研究的是 R₁，再看 U₂ 对应的阻值是否恒定，并核对乘积。", "选 U₁ 作横轴，U₁/I 始终为 10 Ω。R₂ 在变化，且 U₂I 依次为 3.2、3.6、3.2 W，乘积不恒定，仅凭一增一减不能判为反比。"], ["1–3", "滑片移动与两表联动", "电流减小，电压表为什么反而变大？测到的 4 V 属于谁？", "沿导线确定甲在主回路，乙跨变阻器。先推定值电阻的分压，再用总压减去它。", "甲填 A、乙填 V。右移使接入电阻增大，总电流减小，定值电阻分压减小，变阻器分压增大。定值电阻分得 6−4＝2 V，故 R＝2÷0.20＝10 Ω。"], ["1–2", "接错电压表后的数据还原", "电压表测成了变阻器，还能画出定值电阻的 I–U 图吗？", "给表头补上 U滑 和 U定。对每列用同一个电源电压扣掉 U滑，再配原来的电流。", "U定＝3 V−U滑，依次为 0.5、1.0、1.5、2.0 V。横轴取 U定，纵轴取 I，描点得到过原点的直线。电阻一定，I 与 U定 成正比，R＝2.0÷0.20＝10 Ω。"], ["1–3", "换电阻后恢复控制电压", "换成 10 Ω 后，表上明明有 0.20 A，为什么还不能记？", "把原来、换好未调、调好后三个时刻分开。每次先核对 IR，再决定能否比较。", "原来 5×0.30＝1.5 V。断开开关换成 10 Ω，滑片未动，重新闭合后电流为 3÷15＝0.20 A，定值电阻分得 2 V。向 B 端移动 P，增大变阻器阻值，观察电压表示数稳定在 1.5 V，再记录 0.15 A。"], ["1–3", "I–R 图像的矩形面积", "曲线下画出的矩形表示什么？最后一组为何可能测不到？", "先把两个轴的单位相乘，再用串联分压检查设备能否达到要求。", "矩形面积对应 IR＝2 V。换成 10 Ω 时电流 0.20 A，矩形面积相同。换成 30 Ω 时需要变阻器接入 37.5 Ω，超过铭牌 30 Ω，最后一组做不了。"], ["1–3", "辨别异常与正常取舍", "2.10 V 和 10.5 V 都不等于 2 V，为什么只质疑其中一组？", "对每组检查 IR，再把理论电流按照题意保留到 0.01 A。", "30 Ω 时理论电流约 0.0667 A，记作 0.07 A 合理。15 Ω 时 0.70 A 对应 10.5 V，明显异常，应检查接线和读数后重测，预期约 0.13 A。不能把实测值直接改成理论值。"], ["1–3", "全程选档与局部精读", "只用一个量程要看哪次？单独复测 0.24 A 时呢？", "先核对 IR＝6 V，再从整表找最大电流。区分全程安全与单次分辨率。", "最大电流 1.20 A，全程应选 0～3 A。已确认这一组约 0.24 A，可断开开关，换 0～0.6 A 量程复测，分度值更小，读数更精细。"], ["1–3", "识别倒数坐标轴", "图线过原点，为什么还说电流和电阻成反比？", "把横轴连同单位读一遍。若用 15 Ω 描点，横坐标究竟填几？", "横轴为 1/R。电压一定，I 与 1/R 成正比，即 I 与 R 成反比。15 Ω 时横坐标约为 0.067 Ω⁻¹，纵坐标为 0.20 A。"], ["1–3", "漏调滑片的上下界", "未调就读数，为什么一定在 0.15 A 和 0.20 A 之间？", "一边和更换前比较总电阻，另一边和正确调节后比较定值电阻分压。", "30 Ω 换成 40 Ω，滑片未动，总阻变大，电流小于 0.20 A。40 Ω 分压高于 6 V，电流又大于 0.15 A。只有 0.17 A 合适，应增大变阻器接入阻值。"], ["1–3", "变阻器的调节极限", "目标电压降低了，为什么反而调不回来？", "电源仍是 6 V。把分压要求写成 R滑/R定＝U滑/U定，和铭牌上限比较。", "目标为 2 V 时，变阻器分 4 V，需接入 2R定。目标降到 1.5 V 时需接入 3R定。换成 20 Ω 就需要 60 Ω，超过上限 50 Ω。调到最大也只能降到约 1.71 V。"], ["1–3", "电源选择与极端条件", "怎样用两次计算检查四组实验能不能都做完？", "用最小定值电阻检查电流上限，用最大定值电阻检查变阻器能分去多少电压。", "5 Ω 时电流最大，为 0.60 A，小于 1 A。20 Ω 时电流为 0.15 A，变阻器最多分去 3 V，电源最多 6 V。可选 4.5 V 或 6 V。"], ["1–3", "伏安法接线与排故", "从“右移电流减小”能反推接线吗？电压表指零怎样排查？", "先连主回路，再跨接测量支路。将方向要求翻译成接入长度变化。", "电压表正接 M、负接 N，X 连左下 A。闭合前 P 放最右，限流保护。若 A 有示数而 V 指零，先断开开关换完好表线复测。恢复说明表线有问题，仍指零则按题设判断 R 被短接。"], ["1–3", "测阻与控制变量的区别", "先测出 5 Ω，再换成 10 Ω，为什么电流没有减半？", "对照电流表量程和定值电阻分压。换阻后变阻器仍串在电路中。", "小量程第 15 格读 0.30 A，R＝1.5÷0.30＝5 Ω。变阻器也是 5 Ω。换后电流为 3÷15＝0.20 A，定值电阻分压升到 2 V，没有保持 1.5 V，不能套用反比结论。"], ["1–3", "定值电阻多次测量", "三次阻值略有不同，求最终结果是平均哪个量？", "确认同一只电阻温度基本不变。按列用 U/I 计算，先排除异常值。", "第三次为 12.0÷0.24＝50 Ω。三次测的是同一阻值，取 (49＋48＋50)÷3＝49 Ω，可减小随机误差。不能只挑最后一组。"], ["1–3", "灯丝电阻不能直接平均", "同样用伏安法，换成小灯泡为什么不能照搬上一题的平均法？", "先查题目要的是哪种工作状态，再找额定电压对应的一列。", "灯丝温度随工作状态改变，三次阻值 7.14、7.41、8.33 Ω 的差异包含真实变化。正常发光时取 2.5 V 和 0.30 A，阻值约 8.33 Ω。该灯也不能保证探究 I 与 U 时电阻不变。"], ["1–3", "器材选择与微调", "能调到目标值的两只变阻器，选哪只更合适？", "先算正常工作电流和所需阻值，检查两个上限，再比较每移动相同距离的阻值变化。", "需要约 0.38 A 和 5.8 Ω，乙只允许 0.25 A，排除。甲和丙都够用，同样行程下甲的阻值变化更细，选甲。3.8 V 超过 3 V，电压表选 0～15 V。"], ["2–3", "用分度值判断能否区分", "电流表已到允许上限，怎样让两次电压读数明显分开？", "算出最大允许电流下两个电压相差多少，再换成仪表格数。", "两电压约 24 mV 和 19.2 mV，差 4.8 mV，远小于原表一格 0.1 V。可换用 0～50 mV、分度值 1 mV 的电压表，此时相差约 5 格。"], ["1–3", "缺电流表测电阻", "没有电流表，怎样在第一次串联状态下算出电流？", "第二次短接已知电阻只为测电源电压。回到第一次，先求 R₀ 的分压。", "第一次 U₀＝3−2＝1 V，I＝1÷10＝0.10 A。串联时电流相等，Rₓ＝2÷0.10＝20 Ω。通式为 Rₓ＝UₓR₀/(U−Uₓ)。"], ["1–3", "缺电压表测电阻", "先单独接入哪只电阻才不会超量程？怎样借到电源电压？", "先按约 15 V 估算电流。两次电流不同，保持不变的是电源电压。", "先单接 20 Ω 的 R₀，电流 0.75 A，若单接约 10 Ω 的 Rₓ 则约 1.5 A，会超量程。由 U＝I₁R₀ 得 15 V。第二次总阻值 30 Ω，减去 R₀，Rₓ＝10 Ω。"], ["1–2", "功率反推分压", "变阻器的 1 W 能和 12 V 直接配对吗？", "先找通过变阻器的电流，用它自己的功率求分压。", "U₂＝1÷0.10＝10 V，R₂＝100 Ω。定值电阻只分得 2 V，R₁＝20 Ω。滑到 b 端只剩 R₁，电流为 0.60 A。"], ["2–3", "局部功率与总电能", "电热丝产生的热量能直接等于整个电路消耗的电能吗？", "把 2 A 标在电热丝支路，把 2.5 A 标在干路。", "并联各支路电压都是 12 V。600 s 内，电热丝产热 12×2×600＝14400 J，全电路耗电 12×2.5×600＝18000 J。"], ["1–2", "并联支路分流", "0.60 A 是谁的电流？算电阻 R 能直接用它吗？", "从灯泡铭牌求正常工作电流。并联后灯压不变，所以灯电流不变。", "I灯＝3÷6＝0.50 A，I电阻＝0.60−0.50＝0.10 A。R＝6÷0.10＝60 Ω。若用 0.60 A，算出的是总电阻。"], ["1", "同偏角不同量程", "两个表针都指第 10 格，谁接大量程？", "数分支，确定电流大小关系，再用满量程乘偏转格数占比。", "两支路均有电流，干路电流较大。干路表接 3 A 量程，读 1 A，支路表接 0.6 A 量程，读 0.20 A。灯电流为 0.80 A。"], ["1–3", "三种开关状态", "每换一次开关，哪些元件真正接入？", "按题目顺序画三张简图，分别标上已知量，始终保留同一电源电压。", "只闭合 S₃ 时 R₁ 单独工作，电源 9 V。再闭合 S₂ 后并联，R₂ 支路电流 0.30 A，R₂＝30 Ω。只闭合 S₁ 时串联，电流 0.18 A。"], ["1–2", "短接与灯泡工作点", "开关闭合后电流增大，是多了一条用电支路吗？", "看新导线是否直接连通 R 两端。两种电流分别查对应的灯压。", "S₂ 闭合短接 R，0.25 A 对应灯压 2.5 V，即电源电压。原来串联时 0.20 A 对应 1.5 V，R 分得 1.0 V，故 R＝5 Ω。"], ["1–2", "新增并联支路", "接入新支路，灯的电流和干路电流分别怎样变？", "用灯泡数据找公共电压，再沿同一列读取电阻支路电流。", "灯电流 0.50 A 对应 2 V。闭合后灯电压不变，灯电流仍为 0.50 A，干路增加 0.20 A，变为 0.70 A。"], ["2", "变化量和不变量", "两表读数都变了，示数之比为什么还相同？", "两次都标出电压表跨接的对象和电流表测量的路径。", "R₂ 的电压从 9 V 降到 6 V，电流从 0.30 A 降至 0.20 A。两次 U₂/I 都表示同一个定值电阻，均为 30 Ω。"], ["2–3", "利用电压变化量", "只有变阻器的两次电压，怎么反推另一个电阻？", "电源不变，串联两段分压此消彼长。把定值电阻的电压变化和电流变化配对。", "变阻器分压减少 4 V，定值电阻分压增加 4 V。R₂＝4÷(0.40−0.20)＝20 Ω。两次总电压均为 10 V。"], ["1–3", "并联滑动前后", "移动滑片后，哪块表保持不变？", "定值支路的电压和电阻都没变。分别从两次干路示数中减去它的电流。", "定值支路仍为 0.16 A。变阻器电流由 0.24 A 增至 0.48 A，阻值由 10 Ω 降至 5 Ω。总电阻由 6 Ω 降至 3.75 Ω。"], ["1–2", "多重限制求交集", "电流表可到 0.6 A，为什么电路只能到 0.30 A？", "先把电压表限制换成电流限制，再与两个铭牌和电流表上限比较。", "定值电阻最多分得 3 V，电流最多 3÷10＝0.30 A，比其他上限都小。总阻至少 20 Ω，扣掉定值电阻，变阻器允许接入 10～20 Ω。"], ["2", "由功率比求电流比", "哪个电阻能用功率比开平方求电流比？", "找两种状态下阻值相同的元件。灯泡的工作状态已变。", "对定值电阻 R₁ 用 P＝I²R。功率之比为 4∶1，电流之比为 2∶1。右端电流 0.10 A，变阻器最大阻值 5÷0.10＝50 Ω。"], ["1–2", "由两端读数选铭牌", "为什么干路最大 1.50 A，却应选允许 1 A 的变阻器？", "先假设 A₂ 在支路，算满阻时能否得到 0.80 A。再从干路减去定值支路。", "支路最小值只可能是 0.30 A 或 0.12 A，故 A₂ 测干路。扣除 0.50 A 后，变阻器电流为 0.30～1 A，选乙，允许接入 6～20 Ω。"], ["2", "两表共同限制测量范围", "高温、低温分别是哪块表先到上限？", "温度升高时热敏电阻减小。追踪总电流和热敏电阻分压的相反变化。", "高温端电流达到 12 mA，对应热敏电阻 200 Ω、42 ℃。低温端热敏电阻分压达到 4 V，对应 600 Ω、34 ℃。可测范围为 34～42 ℃。"], ["1–2", "传感器刻度换算", "电压表读数能直接拿去查污染指数吗？", "先看表跨的是 R₀ 还是传感器，再还原传感器阻值。", "电压表测 R₀。由 1.5 V 和 10 Ω 得 0.15 A。传感器分得 1.5 V，阻值 10 Ω，查表得到指数 150。"], ["1–3", "刚好触发的临界条件", "“刚好启动”给了哪两个可配对的量？", "按 37.3 ℃ 查热敏电阻，再把 10 mA 化为安培。", "临界总阻值 12÷0.010＝1200 Ω，减去热敏电阻 400 Ω，R₀＝800 Ω。温度越高，总阻越小，恒压下功率越大。"], ["2", "线性变化的对象", "车速在中点，电压也一定在中点吗？", "题目说随车速均匀变化的是阻值。只对阻值取中间值。", "60 km/h 时传感器电阻为 (10＋50)÷2＝30 Ω。电流为 12÷40＝0.30 A，传感器分压为 9 V。"], ["2", "保持触发条件", "换了保护电阻，要保持触发速度，哪些量不变？", "相同速度对应相同传感器阻值，报警条件又给出同一临界电流。", "原临界电流 0.40 A。保护电阻增至 25 Ω 后，原电源只能提供约 0.343 A。要维持 0.40 A，电压应改为 0.40×35＝14 V。"], ["1–2", "串并联与允许推力", "推力相同，串联和并联的电流限制能照搬吗？", "先画出甲、乙两种电路中电流表的位置。并联时要先扣掉定值支路电流。", "乙电路中定值支路占 0.30 A，传感器最多分到 0.30 A，故 R 至少为 20 Ω。查表可知允许推力最大为 200 N。"], ["1–2", "恒流源下重新分流", "气压升高，为什么定值电阻的电流也跟着变？", "标出恒定的是总电流 1 A。用定值支路反推两端公共电压，再求另一支路。", "4 h 后公共电压为 18 V，压敏支路电流 0.40 A，阻值 45 Ω。气压升高时压敏电阻减小，分到更多电流，所以定值支路电流减小。"]], [["给水的热量怎么测？", "先测水量和初温。以通电为起点、刚沸腾为终点，测时长和末温。", "用温升算水吸热，用功率和时间算耗电，再算两者之比。水壶演示按 5 分钟停，第 10 题则按刚沸腾停。", [10, 22, 19, 9, 28]], ["比较吸热能力，哪些条件要一样？", "用等质量、同初温的液体，保持单位时间吸热相同。先同时间看温升，再同温升看时间。", "同样吸热，温升小的比热容大。同样升温，用时长的吸热多。第 1 题和第 3 题的数据独立，各自按题设计算。", [3, 1, 2, 4, 8, 21]], ["温度不变，能量还在传递吗？", "找出曲线开始变平的时刻。对照温度、累计吸热和汽化质量。", "升温段用 cmΔT 求热量，沸腾段用单位时间吸热量乘时间。保温题则在相同时间内比较温降。", [6, 5, 7, 18]], ["比热容实验怎样减少误差？", "量总质量、初末温、时间和功率，给受热体保温。", "先确认有多少能量传给受热体，再除以质量和温升。若散热却照搬输入电能，算出的比热容会偏大。", [9, 19, 11, 12, 21, 3]], ["怎样用水温比较燃料热值？", "把等质量燃料分别完全燃烧，给同种等质量液体加热，保持传热比例相同。", "液体温升越大，吸收的热量越多，燃料热值越大。估算绝对热值时还要考虑传热损失。", [8, 16, 15, 13, 17, 18, 23, 28]], ["效率是乘还是除？", "画出输入能量、传给水的能量和损失。把加热效率调低，比较水吸热量和用时。", "水量和温升固定时，水吸热量固定。已知输入求有用量乘效率，反推输入除以效率。", [22, 10, 28, 20, 24, 9]], ["哪些量能放进同一个效率式？", "圈出测试的起止时刻，统一路程、时间和燃料消耗量。", "同一过程的有用功除以燃料放热量。若给的是功率，先乘工作时间变成焦耳。", [25, 26, 27, 29, 30, 14]], ["开关到底控制谁？", "分别只断开一个支路开关，再断开总开关。沿导线追踪还能闭合的路径。", "支路开关只影响该支路。一个开关能同时控制两灯，可能是串联，也可能是并联干路开关。", [34, 31, 35, 36, 70]], ["读数之前要确认哪三件事？", "圈接线柱，认量程和分度值，再沿导线判断电表测谁。", "电流表串入被测路径，电压表跨接被测元件。接线时断开开关，注意极性。读数必须写单位。", [32, 38, 43, 37, 53, 59, 69]], ["只测一组数据，能得出普遍规律吗？", "把同规格灯换成不同规格灯，多测几组。同一次比较中保持电源和电路状态不变。", "串联各处电流相同、各段电压相加。并联各支路电压相同、支路电流相加。支路电流不一定相等。", [35, 33, 36, 37, 34, 69]], ["如何证明是长度改变了电阻？", "只改接入长度，保持材料、横截面积、温度、电源及其余元件不变。", "通过电流表示数间接比较电阻，属于转换法。只改变一个因素、控制其余因素，属于控制变量法。", [39, 40, 2, 8, 63]], ["滑片移动后，如何判断电表示数变化？", "先圈下接线柱，沿着实际接入的电阻丝描到 P，再判断接入长度。", "长度变化决定接入电阻。恒压串联中，再依次推总电阻、电流和各段分压。最后看电压表究竟跨在哪一段。", [41, 42, 40, 48, 50, 58]], ["能用一次读数锁定故障吗？", "先找题目限定的故障范围，接着分别查主回路和电压表跨接的两点。", "用两表示数逐项排除，再提出复测方案。电流表指针不动，还可能是电流绕过了这块表。", [44, 45, 58, 33, 36, 42]], ["探究 I 与 U，滑动变阻器要改变谁？", "保持被测电阻不变。滑动变阻器既限流保护，又改变被测电阻两端的电压。", "逐组核对 U定/I 是否近似不变。横轴为 U定、纵轴为 I 时，过原点的直线支持正比关系。", [46, 47, 48, 49, 61, 50]], ["探究 I 与 R，换阻以后为什么还得调？", "断开开关换电阻。再次闭合后看电压表，调回原来的定值电阻分压，稳定后再记录电流。", "控制的是每次被测电阻两端的电压。比较有效数据，若 IR 近似不变，则电压一定时 I 与 R 成反比。", [50, 55, 56, 59, 51, 52, 53, 54, 57, 46]], ["怎样从图表判断反比和异常值？", "先读两轴的量和单位，再核对 IR 的乘积是否相近，留意题目要求保留几位小数。", "I–R 图中矩形面积对应电压。横轴改成 1/R 时，同一规律画成过原点的直线。异常值要复测。", [52, 51, 54, 55, 46]], ["怎样判断器材能否完成所有测量？", "最大定值电阻检查分压够不够，最小定值电阻检查电流是否超限，再考虑分度值。", "串联分压比等于电阻比。所需阻值不能超过铭牌，电流不能超过允许值，读数还要能分辨。", [56, 57, 53, 62, 63, 51, 76]], ["同样多测几次，哪些数据能平均？", "先问测量对象是否稳定，再区分测一个定值、探究规律、观察状态变化三个目的。", "定值电阻可分别求阻值后平均。小灯泡应取指定状态。探究规律时要比较多组数据，不能把变化抹掉。", [60, 61, 58, 59, 62, 35, 46, 64, 65]], ["少一块表，怎样补出缺失的物理量？", "把开关的两种状态分开画，找出共同的电源电压，用已知电阻当桥梁。", "缺电流表时用已知电阻分压算串联电流。缺电压表时先测已知电阻单独工作时的电流，反推电源电压。", [64, 65, 43, 59, 73]], ["总读数怎样还原局部量？", "先认串并联，再把每块表的读数写到对应元件或路径上。", "串联用总电压减去已知分压，并联用干路电流减去已知支路电流。R＝U/I 必须用同一状态、同一对象的数据。", [68, 66, 67, 69, 35, 75]], ["闭合开关后是短接还是多一条支路？", "闭合前后分别描一遍，从接点出发看新路径里有没有用电器。", "理想导线直接跨接电阻两端会短接它。恒压并联新增支路时，原有支路的电压保持不变。", [71, 72, 70, 73, 34, 45]], ["滑动前后，哪些量可以共用？", "给甲、乙各列一行，按元件标注电压和电流。将数据按行配对。", "恒压串联的两段分压变化量大小相等、方向相反。恒压并联中，未改变的定值支路电流不变。", [74, 75, 47, 48, 73]], ["最大允许电流由谁决定？", "列全电表量程和铭牌。将同一条路径上的限制统一换成电流上限。", "取最严格的上限，反求最小总阻值。变阻器范围还要受自身最大阻值限制。并联时先分清干路和支路。", [76, 77, 78, 56, 57, 79, 84]], ["怎么把温度、车速或推力变成电路量？", "先按照触发条件查表找到对应的传感器阻值，确认电表测量的对象。", "把临界状态单独列一行，用同一时刻的电压、电流和电阻列式。中间值能否平均取决于哪个量均匀变化。", [81, 79, 80, 82, 83, 84, 76]], ["并联电路里，什么量始终不变？", "先圈恒压源或恒流源，调节传感器阻值，分别观察公共电压和总电流。", "并联只保证同一时刻各支路电压相同。恒流源固定总电流，公共电压可以改变，定值支路电流也会改变。", [85, 84, 75, 68]]], [["设计实验与选对照组", "改变什么，其他哪些条件要相同？", "先找题目要探究的因素，用手遮住这一列，检查两组其余条件是否一致。", "写出主动改变的量、具体保持相同的量、测量的量。只写“控制变量”没有交代操作。", [39, 2, 4, 8, 40, 10, 46, 50]], ["转换法与间接测量", "看得见的读数如何反映要比较的量？", "说清楚什么不容易直接测、用什么替代、成立的前提，再判断变化方向。", "同功率且忽略损失时，用时间反映吸热量。同一电源、串联其余电阻不变时，用电流大小反映接入电阻大小。", [1, 7, 39, 21, 64, 65]], ["接线、读表与保护", "线该接哪儿，为什么读这排刻度？", "先断开开关，按节点识别主回路与测量支路。看接线柱定量程，两个标数的差除以间隔数得到分度值。", "写清测量对象、电表接法和正负极。变阻器用于串联保护时，闭合开关前接入阻值最大。", [32, 31, 34, 38, 43, 58, 37, 59, 69]], ["滑片调节与控制变量", "调的是滑片，眼睛该盯谁？", "先读实验目的。探究 I 与 U 要改变被测电压，探究 I 与 R 要恢复被测电压，测灯正常发光电阻要调到额定电压。", "写出滑片方向及接入电阻变化、观察哪块表、目标读数和何时记录。先确认下接线柱再说左右。", [50, 55, 59, 46, 41, 42, 48, 56, 62]], ["故障判断与排查", "同一个现象，有几种可能？", "圈出故障范围。由电流表看电流经过哪里，再查电压表两端。用全部现象检验每种可能。", "写出可能故障、支持证据、排除理由。若信息不足，提出断电检查或改接复测方案，并说明不同结果分别意味着什么。", [44, 45, 58, 33, 36, 42, 37]], ["数据、图像与结论", "图线能证明哪种关系？", "读轴名、单位和刻度，选两组以上有效数据检验比值或乘积。离群数据先检查精度，再决定是否重测。", "结论要带条件。写出在什么量一定时，哪两个量成什么关系，并用数据支持。只写“越来越大”不能证明正比。", [52, 3, 6, 47, 49, 51, 54, 5, 46]], ["多次测量与误差", "为什么多测，结果能否平均？", "先区分测同一个稳定量、寻找普遍规律、观察真实变化。分析偏差时找出公式中哪个量取大或取小。", "测定值电阻可取平均减小随机误差。探究规律要换条件验证。灯丝升温后阻值改变，取平均会混淆不同状态。", [35, 60, 61, 9, 8, 28, 37]], ["量程、器材与改进", "能不能测全，读数够不够清楚？", "先算需要的最大电流、最大分压和最大阻值，再看分度值和调节精细程度。", "逐项写出所需值和器材上限，用不等关系解释能否完成。改进方案应说明能让读数相差多少格或满足哪个限制。", [56, 57, 53, 62, 63, 51, 76]]]];
+// Cases use the existing bank numbers. A separate practice path can span several chapters.
+const focusTitle=n=>points[n][0]?'第 '+n+' 题（'+points[n][0]+'）':'第 '+n+' 题';
+const focusLink=(n,pathId=null)=>btn('<span>'+focusTitle(n)+'</span><b>'+points[n][1]+'</b><i>›</i>','question('+n+','+pathId+')','focusLink');
+const guideName=id=>id>=25?methods[id-25][0]:id===0?intro.title:G[id-1].title;
+const guideData=id=>id>=25?methods[id-25].slice(1):pathsByLab[id];
+const atLab=()=>idx>=-1&&idx<24&&$('sim')&&['free','class'].includes(mode);
+function exampleLinks(id,free=false){
+ const [ask,watch,answer,list]=guideData(id);
+ const first=list.slice(0,free?2:3),more=list.slice(first.length);
+ return '<section class="afterLab"><div class="row"><b class="fieldTitle">考点与题目</b>'+btn('按考法找题','methodHome()','titlelink')+'</div><h2>'+ask+'</h2><p>'+watch+'</p><div class="relList '+(free?'shortList':'')+'">'+first.map(n=>focusLink(n,id)).join('')+'</div><div class="linkBottom">'+btn('逐题讲解　'+list.length+' 题 →','walkPoints('+id+')','dark')+(more.length?'<details><summary>其余 '+more.length+' 题</summary><div class="relList">'+more.map(n=>focusLink(n,id)).join('')+'</div></details>':'')+'</div></section>'
+}
+function methodHome(){
+ popup('实验题怎么考','<div class="methods"><div class="fieldTitle">先判断题目要你做什么</div><p>看到“为什么”“说明理由”，先找证据，再把条件和结论一起说出来。</p><div class="methodGrid">'+methods.map(([label,ask,watch,answer,nums],i)=>btn('<small>'+pad(i+1)+'　·　'+nums.length+' 题</small><b>'+label+'　›</b><span>'+ask+'</span>','walkPoints('+(i+25)+')','methodCard')).join('')+'</div></div>')
+}
+function tellPoint(n,full=false){
+ const [part,aim,prompt,clue,reply]=points[n];
+ const explain='<div class="answerSample">'+reply+'</div>'+pointIllustration(n)+'<div class="warningNote"><b>易错提醒</b>'+Q[n].note+'</div>';
+ return '<div class="pointSteps">'+det('①　找证据 · 先看哪里？','<div class="firstLook">'+(full?'<b>'+prompt+'</b><br>':'')+clue+'</div>')+det('②　核对答法与易错点',explain)+'</div>'
+}
+function pointIllustration(n){
+ let rows={
+ 1:[['比较方式','固定条件','用来判断的量'],['第 1 题','质量、温升相同','时间越长，吸热越多'],['第 3 题','质量、吸热量相同','温升越小，比热容越大']],
+ 35:[['多测的目的','怎样处理'],['第 35 题 · 检验规律','更换灯泡组合，比较每组关系'],['第 60 题 · 测定值','先逐组算 R，再对有效值取平均'],['第 61 题 · 观察变化','按要求找工作状态，不混在一起平均']],
+ 45:[['A 表','R 两端电压','本题中的故障'],['指针不动','约 4.5 V','R 断路'],['指针不动','1.5 V','电流表被短接，R 中仍有电流']],
+ 46:[['目的','保持不变','移动滑片的目的'],['第 46 题 · 探究 I 与 U','定值电阻阻值','改变被测电阻的分压'],['第 50 题 · 探究 I 与 R','被测电阻的分压','恢复原来的电压']],
+ 50:[['时刻','R / Ω','R滑 / Ω','U定 / V','I / A','能否记录'],['更换前','5','5','1.5','0.30','能'],['只换 R','10','5','2.0','0.20','不能'],['调好后','10','10','1.5','0.15','能']],
+ 52:[['电阻','按 2 V 预期','实测','如何处理'],['30 Ω','约 0.07 A','0.07 A','保留'],['15 Ω','约 0.13 A','0.70 A','核查并重测']],
+ 56:[['定值电阻','5 Ω','10 Ω','15 Ω','20 Ω'],['目标 2 V 所需 R滑','10 Ω','20 Ω','30 Ω','40 Ω'],['目标 1.5 V 所需 R滑','15 Ω','30 Ω','45 Ω','60 Ω，超限']]
+ };
+ let key=({3:1,61:35,60:35,59:50})[n]||n;
+ return rows[key]?'<div class="miniTable">'+(key===50&&n===59?'<small>与第 50 题对照，最后一行是补调后的状态。</small>':'')+tbl(rows[key])+'</div>':''
+}
+function walkPoints(id,n){
+ let [ask,watch,answer,list]=guideData(id);
+ if(!list.includes(n))n=list[0];
+ const j=list.indexOf(n),[sub,aim,prompt]=points[n];
+ const fromMethod=id>=25;
+ let nav=list.map((x,k)=>btn('<span>'+pad(x)+'</span><b>'+points[x][1]+'</b>','walkPoints('+id+','+x+')',n===x?'activeCase':'')).join('');
+ let back=fromMethod?btn('‹ 全部考法','methodHome()','outline'):btn('‹ 回到演示','closePop()','outline');
+ let next=j+1<list.length?btn('下一考点　›','walkPoints('+id+','+list[j+1]+')','pale'):btn('全部考法','methodHome()','pale');
+ popup((fromMethod?'实验题怎么考':'考点与题目')+'　/　'+guideName(id),
+ '<div class="walk"><div class="fieldTitle">'+(fromMethod?'审题思路':'看完演示，先说一遍')+'</div><h2>'+ask+'</h2><p>'+watch+'</p>'+det('怎样把结论说完整？','<div class="firstLook">'+answer+'</div>')+
+ '<div class="walkBody"><div class="caseRail">'+nav+'</div><div class="pointMain"><div class="row"><b>'+focusTitle(n)+'</b><small>'+ (j+1)+' / '+list.length+'</small></div><h3>'+aim+'</h3><p>'+prompt+'</p><div class="line">'+btn('打开第 '+n+' 题　↗','question('+n+','+id+')','gold')+sceneButton(n,id)+'</div>'+tellPoint(n)+'</div></div><div class="row walkFoot">'+back+next+'</div></div>');
+ let node=$('modal').querySelector('.activeCase');if(node){let parent=node.parentElement;parent.scrollLeft=node.offsetLeft-4;parent.scrollTop=node.offsetTop-6}
+}
+function labFor(k){
+ if(atLab()&&idx===k){closePop();$('stage').scrollIntoView({block:'center'});return}
+ go(k,true)
+}
+function qBridge(n,id){
+ let [sub,aim,prompt]=points[n],back=id!=null?btn('‹ 回到考点讲解','walkPoints('+id+','+n+')','outline'):'';
+ return '<div class="row qNav">'+back+(atLab()?btn('回到当前演示','closePop()','pale'):'')+sceneButton(n,id)+'</div>'+
+ '<div class="pointIntro"><b>'+focusTitle(n)+'　·　'+aim+'</b></div>'
+}
+function startGuide(){
+ let m=location.hash.match(/^#(methods|case|lab|question)(?:-(\d+))?$/);
+ if(!m)return false;
+ let key=m[1],v=Number(m[2]);
+ if(key==='methods'){if(!$('main').children.length)go(-1);methodHome();return true}
+ if(key==='lab'&&v>=1&&v<=24){go(v-1,true);return true}
+ if((key==='case'||key==='question')&&points[v]){
+  let k=groupN(v);go(k,!path.includes(k));
+  if(inClass())showPhase(1);
+  if(key==='case')walkPoints(k+1,v);else question(v,k+1);
+  return true
+ }
+ return false
+}
+// [topic, paused step, observation]. Other questions use the related principle.
+const examples={
+ 3:[0,2,'在 4 min 处比较两杯温升，再拖回 2 min 看煤油的温度。'],
+ 6:[1,1,'刚开始沸腾，点继续。比较温度和累计吸热量。'],
+ 16:[3,0,'从没有损失开始，再降低效率，看至少用气多少。'],
+ 19:[2,3,'5 分钟已到，先用末温减去初温。'],
+ 22:[4,1,'观察效率为 80% 时，每秒真正传给水多少能量。'],
+ 25:[5,0,'牵引功不变，试着降低效率，再比较油耗。'],
+ 32:[7,1,'先看小量程第 20 格。只切换量程，读数会变成多少？'],
+ 34:[6,1,'把 S₁ 和 S₂ 当作两个按钮，先只松开前门按钮。'],
+ 44:[11,1,'先看 R 短路，再点继续，比较电压表线脱落时的两表示数。'],
+ 50:[13,1,'只换了电阻，还没调滑片。请亲手调回 1.5 V。'],
+ 51:[14,0,'横轴为 R，纵轴为 I。换成 10 Ω，核对两个点的 IR。'],
+ 56:[15,2,'20 Ω 电阻，目标 1.5 V。看看 50 Ω 的变阻器够不够。'],
+ 59:[13,1,'电阻刚从 5 Ω 换到 10 Ω，先看电压是否保持不变。'],
+ 60:[16,0,'依次点三次测量，用同一组电压和电流计算每次的 R。'],
+ 61:[16,2,'从低电压开始，比较三次阻值，找出正常发光的一组。'],
+ 64:[17,0,'先测待测电阻的分压，再把已知电阻短接，比较两种状态。'],
+ 68:[18,1,'刚接入第二条支路，断开 S₂ 再看灯泡支路电流。'],
+ 71:[19,1,'S₂ 刚闭合。沿旁路追踪电流，检查是否经过 R。'],
+ 72:[19,3,'S₂ 接入新支路。把这个状态与第 71 题的短接对照。'],
+ 74:[20,0,'先看甲状态，切到乙，核对两段分压之和。'],
+ 76:[21,1,'此时恰好到达上限。说说是哪一个量先限制了电流。'],
+ 81:[22,1,'刚好报警，先读热敏电阻和电流。'],
+ 82:[22,{sense:1,v:60},'车速为 60 km/h，比较传感器阻值与分压。'],
+ 84:[22,{sense:2,force:300},'这里只复现第（1）问的甲电路。并联接法要另画支路。'],
+ 85:[23,2,'恒流源的总电流不变。试着减小传感器电阻。']
+};
+function sceneButton(n,id){
+ return examples[n]?btn('复现题中状态','recreate('+n+','+id+')','pale'):btn('同考点演示','labFor('+groupN(n)+')','outline')
+}
+function recreate(n,id){
+ const [k,at,tip]=examples[n];
+ closePop();
+ if(!atLab()||idx!==k)go(k,!path.includes(k));
+ if(inClass()&&stepNo!==1)showPhase(1);
+ if(typeof at==='number')seekTo(at);else{stop();model={...at};draw();controls()}
+ $('caseTask')?.remove();
+ let root=inClass()?document.querySelector('.theatre'):$('director').parentElement;
+ root.insertAdjacentHTML('afterbegin','<div id="caseTask"><span><b>第 '+n+' 题</b>　'+tip+'</span>'+btn('返回题目','question('+n+','+id+')','outline')+'</div>');
+ root.scrollIntoView({block:'start'})
+}
 
 startPage()
 
