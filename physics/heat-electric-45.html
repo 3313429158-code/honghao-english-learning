@@ -13,6 +13,90 @@
 @media(max-width:1150px){.transport{flex-wrap:wrap}.beats{order:3;width:100%;flex-basis:100%;justify-content:flex-start}.beats button{padding:4px 6px}.transport .play{min-width:90px}.labels{gap:3px}.labels b,.labels span{font-size:12px}}
 @media(max-width:600px){#director{padding:10px 11px}.stage{padding:8px 0}.beats{display:grid;grid-template-columns:repeat(2,1fr)}.beats button{text-align:left;background:#edf3f3}.labels b,.labels span{font-size:11px}.dividerLab{padding:10px}.transport .play{padding:6px}.workhead{padding:11px 12px}.ctrl{padding:10px}.time #clock{font-size:15px}.card:not(.work){padding:11px}}
 @media(prefers-reduced-motion:reduce){.steamDot,.flow,.alarm{animation:none!important}}
+.lesson{--ink:#123746;--dim:#506b75;--line:#d7e4e3;background:linear-gradient(126deg,#eff6f4,#f7f6ef 65%,#f3f3ec);min-height:100dvh}
+.lesson header{height:62px;background:#fffffdf5;padding-inline:max(3vw,(100vw - 1430px)/2)}
+.lesson .wrap{display:block;padding:12px 3vw 20px;max-width:1530px}.lesson aside{display:none}
+.journey,.topic,.toolstrip,.traverse,.labFoot,.phasebar,.move,#pens{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.journey{border-bottom:1px solid #cbdedb;gap:0}.journey button{flex:1;display:flex;justify-content:center;align-items:center;gap:8px;font-size:15px;color:#526e79;border-radius:0;border-bottom:3px solid transparent;padding:8px 4px 11px}
+.journey button.here{color:#066e65;border-color:#138c79}
+.journey em{font:600 12px/26px Arial,sans-serif;text-align:center;width:26px;border-radius:50%;background:#e0eae8}.journey .here em{color:white;background:#13796f}
+.journey small{font-weight:400}
+.topic{padding:16px 0}.topic h1{font-size:clamp(23px,2.2vw,34px);letter-spacing:.01em}.topic .outline,.contentsBtn,.penbtn{background:#fff;border:1px solid #d6e2dd;font-size:14px;color:#305365;padding:6px 12px}
+.contentsBtn{font-size:13px;letter-spacing:.04em;color:var(--teal)}.topic small{margin-left:6px}
+.pair{display:grid;grid-template-columns:minmax(0,1.93fr) minmax(342px,1fr);gap:clamp(12px,1.6vw,26px);align-items:start}
+.theatre,.coach{border:1px solid #d8e4de;border-radius:20px;overflow:hidden;background:white;box-shadow:0 8px 26px #20413909,0 2px 3px #1c333904;min-width:0}
+.coach{padding:clamp(16px,1.65vw,26px);display:flex;flex-direction:column;align-self:stretch}
+.phasebar{padding:4px;border-radius:12px;background:#edf3f1;gap:2px}.phasebar button{flex:1;white-space:nowrap;padding:7px 2px;font-size:14px;color:#526b71}.phasebar .on{color:#fff;background:#116c63;box-shadow:0 2px 4px #14463e1a}
+.toolstrip{padding:10px 17px;min-height:50px;gap:10px}.toolstrip>b{font-size:15px;color:#36535e}.toolstrip>b:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#15917b;margin:0 10px 2px 0}
+#pens{margin-left:auto;flex:none;gap:2px}#pens button{padding:5px 8px;font-size:14px}
+#paper{position:relative;isolation:isolate}#canvasLayer{position:absolute;inset:0;width:100%;height:100%;z-index:4;touch-action:none;cursor:crosshair}
+.pair .stage{padding:0;background:#f6fbfb;background-image:radial-gradient(#45716a22 .9px,transparent .9px);background-size:18px 18px;overflow:hidden}
+.pair .stage svg{max-height:clamp(290px,48dvh,535px);width:100%;min-height:245px}
+.pair:not(.p1) .stage svg{max-height:clamp(315px,56dvh,540px)}
+.p0 .stage{pointer-events:none}
+.p0 #ctrl,.p2 #ctrl{display:none}
+.pair .stat{border:0;padding:16px 0}.pair .stat small{font-size:15px}.pair .stat b{font-size:clamp(20px,1.85vw,29px);line-height:1.4}
+.pair .stat div:nth-child(2) b{color:#147974}.pair .stat div:last-child b{color:#b2541c}
+#director{padding:10px 16px 0;border-top:1px solid var(--line)}.pair #stopText{font-size:14px;color:#4b686f}.pair #director:has(.picked) #stopText{font-weight:600;color:#086558}
+.pair .dividerLab{max-width:85%}.pair .labels{gap:5px}.pair .split{height:14px}
+.labFoot{padding:7px 14px;justify-content:flex-start}.labFoot button{font-size:14px}.labFoot #rc{margin-left:auto}
+#guide{flex:1;animation:slideGuide .32s ease-out;line-height:1.65;font-size:clamp(16px,1.28vw,20px);overflow-wrap:anywhere}
+#guide h2,#exam h2{font-size:clamp(21px,1.78vw,29px);line-height:1.45;letter-spacing:.005em}
+#guide p{margin:12px 0;color:#405964}.eyeline{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;color:#14776d;letter-spacing:.08em;margin:22px 0 8px}.eyeline:before{content:'';width:17px;height:3px;border-radius:4px;background:#f1bb40}
+#guide .asideText{font-size:14px;color:#5a7477}
+.guess{width:100%;border:1.4px solid #d8e3e2;padding:11px 14px;margin:5px 0;border-radius:12px;display:flex;align-items:center;text-align:left;gap:12px;font-weight:550}
+.guess i{font:650 14px/28px Arial,sans-serif;width:28px;border-radius:9px;background:#eef3f4;text-align:center;flex-shrink:0}
+.guess.chosen{background:#e5f7ef;color:#075e56;border-color:#168073}.chosen i{color:white;background:#168073}.retryPick{background:#fff0e9;color:#ab401f}
+.move{margin-top:14px;gap:10px}.move button{height:48px;border-radius:12px;font-size:17px}.move .back{font:24px/1 Arial,sans-serif;border:1px solid var(--line);width:48px}.move .gold{background:#ffcf54;font-weight:700}
+.traverse{padding-top:10px}.traverse button{color:#466474;font-size:14px}
+.p1 #guide h2{font-size:clamp(17px,1.42vw,22px)}
+#tuning .ctrl{padding:12px 0 0;gap:13px}#tuning .control{gap:6px}#tuning label{font-size:15px}#tuning output{font-size:16px}
+#tuning .pill{padding:6px 9px}#tuning .control:has(.pill) label{width:100%;font-size:14px}
+#tuning .hint,#guide .hint{background:#f1f6f6;font-size:15px}#live:not(:empty),.rulebox{background:#e4f5ed;color:#095b54;padding:12px 15px;border-radius:11px;font-size:16px;margin-top:14px;font-weight:550}
+.rulebox{margin:14px 0;font-size:19px}.coach .mistake{box-shadow:none;padding:13px;font-size:16px}.coach .mistake p{margin:6px 0}.coach .explain{font-size:16px}
+#exam{border-top:1px solid var(--line);padding:18px 24px 24px;font-size:clamp(17px,1.42vw,22px);line-height:1.85;min-height:350px}#exam .drawing svg{max-height:320px}#exam .qa{margin-top:16px}#exam .qa p{margin-bottom:15px}
+.p3 .theatre{align-self:stretch}#guide .line{margin:12px 0}#guide .check{padding:14px;margin:16px 0;box-shadow:none}#guide .check .choice{display:flex;width:100%;font-size:16px}#guide .check .rec{font-size:16px}.clue{padding:0 3px;color:#086d62;background:#eaf6f2;border-radius:4px;border-bottom:2px solid #269b89;line-height:1.35}.clue.picked{background:#ffe49d;color:#684106;border-color:#efb749}#clueText{font-size:17px;margin-top:22px}.mutedPart{opacity:.23}
+.heatPearl{animation:upHeat 2s linear infinite}.drift{animation:drift 15s ease-in-out alternate infinite}.floaty{animation:floaty 3s ease-in-out alternate infinite}
+@keyframes floaty{to{transform:translate(4px,-2px)}}@keyframes drift{to{transform:translateX(15px)}}@keyframes upHeat{0%{transform:translateY(0);opacity:0}25%{opacity:.55}100%{transform:translateY(-90px);opacity:0}}@keyframes slideGuide{from{opacity:.3;transform:translateY(5px)}}
+@media(min-width:801px) and (max-height:850px){
+.lesson header{height:52px}.lesson .wrap{padding-top:4px}.topic{padding:10px 0}.topic h1{font-size:25px}.journey button{padding:6px 0}.pair .coach{padding:16px 18px}.eyeline{margin-top:14px}.guess{padding:8px 12px;margin:4px 0}.pair .stat{padding:9px 0}.toolstrip{padding:7px 14px;min-height:40px}.pair .stage svg{max-height:40dvh}.pair:not(.p1) .stage svg{max-height:50dvh}.pair .stat b{font-size:22px}#guide p{margin:8px 0}.p1 .move{margin-top:10px}#guide{font-size:16px}.pair .dividerLab{padding:8px 12px}.pair .move button{height:43px}}
+@media(max-width:1150px){.lesson .wrap{padding-inline:2vw}.pair{grid-template-columns:minmax(0,1.7fr) minmax(316px,1fr)}.journey small,.topic small{display:none}.pair .transport{flex-wrap:nowrap}.pair .beats{order:0;flex-basis:auto;justify-content:center}.pair .beats button{font-size:12px}.phasebar button{font-size:13px}.pair .stage svg{min-height:210px}.topic .line{gap:6px}.topic h1{font-size:23px}}
+@media(max-width:800px){
+.lesson header{height:auto;padding:8px 12px;flex-wrap:wrap;gap:6px}.lesson .wrap{padding:6px 10px 24px}.lesson nav{order:3;width:100%;justify-content:space-between}.lesson .brand{font-size:18px}
+.pair{display:flex;flex-direction:column;gap:12px}.pair>*{width:100%}.journey{overflow-x:auto;justify-content:flex-start}.journey button{white-space:nowrap;padding:6px 12px}.topic{flex-wrap:wrap;gap:7px;padding:10px 0}.topic h1{font-size:20px}.topic .outline,.contentsBtn{font-size:12px;padding:5px 7px}.topic .cast{display:none}.pair .stage svg{min-height:0;max-height:none}.pair .stat small{font-size:12px}.pair .stat b{font-size:17px}.pair .stat{padding:8px 0}.pair .dividerLab{max-width:96%;padding:6px}.pair .labels b{font-size:11px}.coach{padding:14px}.eyeline{margin:12px 0 4px}.guess{padding:7px 9px}#guide h2{font-size:20px}.toolstrip{flex-wrap:wrap;padding:8px 10px;min-height:36px}.toolstrip>b{font-size:14px}#pens button{font-size:13px;padding:4px 6px}.pair .transport{flex-wrap:wrap}.pair .beats{flex-basis:100%;order:3;display:grid;grid-template-columns:repeat(2,1fr)}.pair .beats button{font-size:13px}.pair #stopText{font-size:13px}#exam{font-size:16px;min-height:0;padding:14px}.traverse button{font-size:13px;padding:5px}#exam td{padding:3px;font-size:14px}.p3 .theatre{position:static}
+}
+@media(prefers-reduced-motion:reduce){.heatPearl,.drift,.floaty,#guide{animation:none!important}.heatPearl{opacity:0}}
+.compact header,.compact .journey{display:none}
+.clarify{background:#fff5e9;border:1px solid #ffdbb6;padding:4px 15px 14px;border-radius:12px;line-height:1.55;font-size:clamp(16px,1.24vw,19px)}
+.clarify strong{display:block;color:#aa3f17;font-size:.92em;margin:9px 0 2px}.clarify strong:last-child{color:#006a5f}
+.lawrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 17px;background:#e7f6ef;color:#065f59;font-size:clamp(16px,1.5vw,22px)}.lawrow button{background:white;flex:none}
+#mathlog{color:#075d58;font-size:17px;line-height:1.7;font-variant-numeric:tabular-nums}
+#mathlog div{margin-top:5px;animation:slideGuide .3s ease-out}
+.vista .stage{background:linear-gradient(#fff6de 0 4%,#c9e9ed 4% 65%,#fff8e6 65% 70%,#e8bd89 70%);isolation:isolate;position:relative}
+.vista .stage svg{overflow:hidden}.vista .stage:has(#carafe){background:linear-gradient(to right,#bae3ea 0 48%,#efe5cf 48%)}
+.vista .stage:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff4dd55,transparent 12%,transparent 90%,#fff4dd33);z-index:-1}
+.vista .stage:before{content:'';position:absolute;inset:0;background:linear-gradient(transparent 0 65.15%,#fff8e6 65.15% 70%,#cd9d70 70% 72.12%,#e8bd89 72.12%);z-index:-2}
+.vista .stage:has(#carafe) svg{background:#efe5cf}
+.vista .stage:not(:has(#carafe)){background:#d2eef0}
+.vista .stage:not(:has(#carafe)):before{background:linear-gradient(transparent 0 48%,#44b7bc 48%,#89e2dd 95%)}
+@media(min-width:801px){
+.pair.p0 .vista .stage svg{max-height:min(59dvh,545px)}
+.pair .pGrip{touch-action:none}
+.pair.p1 .meterScene .stage svg{max-height:clamp(228px,33dvh,390px)}
+.pair.p2 .meterScene .stage svg{max-height:clamp(250px,42dvh,455px)}
+.pair.p1 #tuning .ctrl{gap:9px}
+.pair.p1 #tuning .ctrl .line:has(button:only-child){margin:0}
+.pair.p1 #tuning .ctrl .line{margin:0}
+.pair.p2 #guide h2{font-size:clamp(20px,1.68vw,26px)}
+.p2 .eyeline{margin:12px 0 6px}.p2 #guide p{margin:9px 0}
+.pair.p3 .move{margin-top:9px}
+}
+@media(max-width:800px){.lawrow{padding:10px;flex-wrap:wrap}#mathlog{font-size:15px}}
+@media(min-width:801px) and (max-height:850px){.pair .stage svg{min-height:180px}.p2 .clarify{font-size:16px;line-height:1.48}.p2 #guide,.p2 #guide p{line-height:1.52}.p2 .clarify strong{margin-top:7px}.p3 #guide .line{margin:7px 0}.p1 #guide .eyeline{margin-top:10px}.p1 #tuning .ctrl .hint{font-size:14px}.p1 #live:not(:empty){padding:8px 12px;margin-top:10px}}
+@media(min-width:801px) and (max-width:1100px){.p2 #guide .clarify{font-size:15px;padding:4px 10px 10px}.pair.p1 #tuning .ctrl{gap:7px}}
+
+@media(min-width:801px){.p3 .coach{align-self:start;position:sticky;top:12px}.p3 .theatre{align-self:start}}
+.vista .stage:has(#carafe) svg{background:transparent}
 </style></head>
 <body><header><div class="brand"><svg viewBox="0 0 40 40" width="39"><rect x="0" y="0" width="40" height="40" rx="12" fill="#ffce49"/><g fill="none" stroke="#172d3a" stroke-width="1.7" transform="translate(20 20)"><ellipse rx="15" ry="5.8" transform="rotate(35)"/><ellipse rx="15" ry="5.8" transform="rotate(-35)"/><circle r="2.6" fill="#172d3a"/></g></svg>物理研习室</div><nav id="nav"></nav><div class="time"><button id="clock" onclick="timer()">▶　45:00</button><button onclick="restart()" title="重置计时" aria-label="重置计时">↺</button></div></header>
 <div class="wrap"><aside id="side"></aside><main id="main"></main></div><dialog id="modal"></dialog>
@@ -24,7 +108,7 @@ const secs=['课堂导入','热量与效率','电路与电表','欧姆定律实�
 const intro={title:'一壶水，串起热学与电学',cue:'电水壶标着 1000 W，烧 5 分钟，水吸收了多少热量？',book:'91 电功率',do:'先估一估，再拖动时间。水有 1 kg，初温 20 ℃，加热效率 84%。',law:'电能 Pt → 水吸热 ηPt → 温升 Q吸/(cm)',wrong:'电水壶标着 1000 W，烧一次水就用了 1000 J。',why:'瓦特描述能量转化的快慢。这里每秒消耗 1000 J，累计电能还取决于通电时间。',fix:'5 min＝300 s，输入 300000 J。水吸收其中 84%，即 252000 J，升高 60 ℃，最终为 80 ℃。',way:'先看功率和时间，再找传给水的那部分能量，最后求温升。今天用同一套思路读电路、做实验、解计算题。',nums:[19,22,27],ex:22,work:'第 22 题的水更多，功率更大。先求水吸收的热，再除以有效功率。',ask:'如果效率降到 70%，同样烧 5 分钟，水能到多少度？',sol:'水吸收 210000 J。温升为 210000÷4200＝50 ℃，末温为 70 ℃。'};
 let mode='class',idx=-1,part=0,focus=0,active=0,model,labTimer=null,anim=true,frame='',timerStart=0,elapsed=0,toastId,shownQuiz=0,sortG=-1,search='',returnTo=null;
 const g=()=>idx===-1?intro:G[idx], phase=i=>i===-1?0:i===24?5:1+Math.floor(i/6), buttons=(label,call,cls='outline')=>'<button class="'+cls+'" onclick="'+call+'">'+label+'</button>',btn=buttons, tag=(label)=>'<div class="tag">'+label+'</div>', det=(t,v,op=false)=>'<details '+(op?'open':'')+'><summary>'+t+'</summary>'+v+'</details>',info=s=>'<div class="hint">'+s+'</div>', item=(t,s,call)=>'<button class="item" onclick="'+call+'"><div><b>'+t+'</b><small>'+s+'</small></div><span>›</span></button>';
-function popup(title,body){if(reel?.run)toggleReel();let m=$('modal');m.innerHTML='<div class="bar"><b>'+title+'</b><button onclick="closePop()">关闭 ×</button></div><div class="content">'+body+'</div>';if(!m.open)m.showModal();m.scrollTop=0}
+function popup(title,body){if($('canvasLayer'))eraseBoard();if(reel?.run)toggleReel();let m=$('modal');m.innerHTML='<div class="bar"><b>'+title+'</b><button onclick="closePop()">关闭 ×</button></div><div class="content">'+body+'</div>';if(!m.open)m.showModal();m.scrollTop=0}
 function closePop(){$('modal').close()}
 function toast(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastId);toastId=setTimeout(()=>$('toast').style.display='none',1800)}
 function tick(){let left=2700-Math.floor((elapsed+(timerStart?Date.now()-timerStart:0))/1000);if(left<=0){elapsed=2700000;timerStart=0;left=0} $('clock').innerText=(timerStart?'Ⅱ  ':'▶  ')+pad(Math.floor(left/60))+':'+pad(left%60)}
@@ -39,6 +123,7 @@ function challenge(i){
 }
 function judge(i,j){if(j===-1)delete db.diagnose[i];else{db.diagnose[i]=j;if(j!==+G[i].test[4])db.missed[i]=1;else delete db.missed[i]}save();$('diagnose').innerHTML=challenge(i)}
 function sidebar(){
+ document.body.classList.toggle("lesson",mode==="class"&&idx!==24);eraseBoard();
  tabs();let tools=[['知识导图','mapView()','24'],['草稿板','scratch()','✎'],['公式速查','formulas()','ƒ'],['实验记录','logs()','↗'],['易错点清单','errorList()','!']];
  $('side').innerHTML='<div class="sidetitle"><b>热学与电学</b><small>九年级物理　·　45 分钟</small></div><div class="rail">'+secs.map((s,i)=>'<button class="stepbtn '+(mode==='class'&&part===i?'on':'')+'" onclick="go('+tracks[i][0]+')"><i>'+pad(i+1)+'</i><div class="grow"><b>'+s+'</b><small>'+start[i]+'–'+(start[i]+mins[i])+' 分钟</small></div></button>').join('')+'</div><div class="sidetools">'+tools.map(a=>btn(a[0]+'<span>'+a[2]+'</span>',a[1],'tool')).join('')+'<div class="note">人教版 · 2013 版页码<br>题号沿用 85 题合订版</div></div><div class="mobileTools">'+tools.map(a=>btn(a[0],a[1])).join('')+'</div>';
  let at=document.querySelector('.stepbtn.on');if(at)at.parentElement.scrollLeft=at.offsetLeft-20
@@ -50,6 +135,7 @@ function jumps(nums,fn='question',on=0){return '<div class="qbuttons">'+nums.map
 function go(i,free=false){
  closePop();stop();idx=i;part=phase(idx);mode=free?'free':'class';if(!free)focus=path.indexOf(idx);sidebar();window.scrollTo(0,0);
  if(idx===24){quiz();return}
+ if(!free){lesson();return}
  const v=g(),route=free?G.map((x,i)=>i):path,j=route.indexOf(idx),pos=free?idx:focus;
  let tablist=free?G.map((v,k)=>k).filter(k=>phase(k)===part):tracks[part];
  let lab='<div class="card work"><div class="workhead"><div class="row"><b>'+v.cue+'</b></div><small>'+v.do+'</small></div><div id="director"></div><div id="sim"></div><div class="footlab"><div class="line">'+btn('↺ 重置','resetLab()')+btn('记录当前实验','record()','pale')+'</div><button onclick="inlineLog()" id="rc"></button></div><div id="inlineLog"></div></div>';
@@ -65,6 +151,10 @@ function mapView(){
 function compare(i){let p=Pairs[i];popup('两题放在一起讲','<h2>'+p[0]+'</h2>'+p[3]+det('第 '+p[1]+' 题',p[4])+det('第 '+p[2]+' 题',p[5])+det('比较后归纳',p[6])+jumps([p[1],p[2]]))}
 function formulas(){popup('公式速查 · 先看条件，再列式',info('1 W＝1 J/s　　1 kW·h＝3.6×10⁶ J　　1 A＝1000 mA　　1 min＝60 s')+['热量　Q＝cmΔT（无物态变化）｜燃料完全燃烧　Q＝mq 或 Vq｜效率　η＝有用能量/输入能量｜机械功　W＝Fs（力与位移同向）','串联　I 相同，U 和 R 分别相加｜并联　U 相同，I 相加，1/R总＝1/R₁＋1/R₂','欧姆定律　I＝U/R｜伏安法　R＝U/I｜定值电阻两端分压　U定＝U源R定/(R定＋R滑)','功率　P＝W/t＝UI｜恒功率时电能　W＝Pt｜恒定电流时焦耳热　Q＝I²Rt｜纯电阻电路　P＝I²R＝U²/R'].map((s,i)=>det(['热学','串并联','欧姆定律','电能与电功率'][i],s.split('｜').join('<br>'),true)).join(''))}
 document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||$('modal').open||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)||!['class','free'].includes(mode))return;
+ if(document.body.classList.contains('lesson')){
+ if(e.key==='ArrowLeft')phaseStep(-1);
+ if(e.key==='ArrowRight')phaseStep(1);return
+ }
  if(!$('sim')&&idx!==24)return;let r=mode==='class'?path:G.map((v,i)=>i),i=r.indexOf(idx);
  if(i<0)return;
  if(e.key==='ArrowLeft'&&i>0)go(r[i-1],mode==='free');
@@ -72,7 +162,7 @@ document.addEventListener('keydown',e=>{if(e.repeat||e.ctrlKey||e.altKey||e.meta
 });
 function errorList(){popup('24 个易错点 · 先解释为什么',G.map((v,i)=>det(pad(i+1)+'　'+v.title,mistake(v,true)+btn('去实验验证','go('+i+',true)','dark'))).join(''))}
 function countRec(){if($('rc'))$('rc').innerText='记录 '+(db.records[idx]?.length||0)+' 条 ▾'}
-function record(){if(reel?.run)toggleReel();let arr=db.records[idx]??=[];arr.push({params:frame,obs:''});save();countRec();inlineLog(true);toast(volatile?'已记录，本次会话有效':'已保存当前读数')}
+function record(){if(reel?.run)toggleReel();if(inClass()&&idx===13&&model.s!==[5,10,15][model.r]){toast('电压未回到 1.5 V，先调滑片，再记录。');return}let arr=db.records[idx]??=[];arr.push({params:frame,obs:''});save();countRec();inlineLog(true);toast(volatile?'已记录，本次会话有效':'已保存当前读数')}
 function note(i){return '<textarea placeholder="哪两组只改了一个量？写下你观察到的规律。" oninput="db.notes['+i+']=this.value;save()">'+esc(db.notes[i])+'</textarea>'}
 function rows(i){return (db.records[i]||[]).map((a,j)=>'<div class="rec"><b>第 '+(j+1)+' 次</b>'+a.params+'<input placeholder="我观察到……" value="'+esc(a.obs)+'" oninput="db.records['+i+']['+j+'].obs=this.value;save()"></div>').join('')+'<p class="small">实验结论</p>'+note(i)}
 function inlineLog(force=false){let n=$('inlineLog');n.innerHTML=n.innerHTML&&!force?'':'<div style="padding:0 16px 12px">'+rows(idx)+'</div>'}
@@ -89,7 +179,7 @@ grad=(name,a,b,c)=>`<linearGradient id="${name}" x2="1" y2="0"><stop stop-color=
 svg=(s,h=285)=>`<svg viewBox="0 0 600 ${h}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${g().title}模拟演示"><defs>${grad('metal','#9babb6','#f6fbff','#96a8b4')+grad('glass','#c6e1e6','#fff','#b7d5dd')+grad('water','#5ec8cf','#99e2dc','#47b6c4')+grad('oil','#f6a639','#ffe294','#f49f47')}</defs>${s}</svg>`,
 badge=(x,y,t,c=teal)=>rect(x-61,y-19,122,29,'#fff',8,'#cbdce0')+txt(x,y+1,t,c,16,650),
 tbl=(a)=>'<div class="xt"><table>'+a.map(x=>'<tr>'+x.map(t=>'<td>'+t+'</td>').join('')+'</tr>').join('')+'</table></div>',
-set=(key,value,keep=false)=>{if(!keep)stop();model[key]=value;draw()},
+set=(key,value,keep=false)=>{if(!keep&&key!=='look')stop();model[key]=value;draw()},
 val=(k,d)=>model[k]??=d,
 opts=(label,k,names,init=0)=>`<div class="control"><label>${label}</label>${names.map((n,i)=>btn(n,"set('"+k+"',"+i+")",val(k,init)===i?'pill on':'pill')).join('')}</div>`,
 range=(s,k,min,max,step,init,u='')=>`<div class="control"><label for="r${k}">${s}</label><input id="r${k}" aria-label="${s}" type="range" min="${min}" max="${max}" step="${step}" value="${val(k,init)}" oninput="slide('${k}',+this.value)"><output id="o${k}">${model[k]} ${u}</output></div>`,
@@ -97,10 +187,10 @@ play=()=>'',pause=()=>btn(anim?'Ⅱ 暂停流动':'▶ 继续流动','if(reel?.r
 function stop(){leaveReel()}
 function slide(k,v){stop();model[k]=v;draw(true)}
 let dragging=false;
-function sliderPos(e){let sv=$('stage')?.querySelector('svg');if(!sv)return;let p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let x=p.matrixTransform(sv.getScreenCTM().inverse()).x;slide('pos',Math.min(100,Math.max(0,Math.round((x-100)/4))))}
-document.addEventListener('pointerdown',e=>{if(idx===10&&e.target.closest('#stage svg')){dragging=true;$('stage').setPointerCapture(e.pointerId);sliderPos(e)}});
+function sliderPos(e){let sv=$('stage')?.querySelector('svg');if(!sv)return;let p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;let x=p.matrixTransform(sv.getScreenCTM().inverse()).x;if(idx===13){slide('s',Math.min(20,Math.max(0,Math.round((x-359)*20/84))));return}slide('pos',Math.min(100,Math.max(0,Math.round((x-100)/4))))}
+document.addEventListener('pointerdown',e=>{if((idx===10||idx===13&&e.target.closest('.pGrip'))&&e.target.closest('#stage svg')&&(!inClass()||stepNo>0)){dragging=true;$('stage').setPointerCapture(e.pointerId);sliderPos(e)}});
 document.addEventListener('pointermove',e=>{if(dragging)sliderPos(e)});for(let k of ['pointerup','pointercancel'])document.addEventListener(k,()=>{if(dragging)save();dragging=false});
-function resetLab(){stop();model={};anim=true;draw();controls()}
+function resetLab(){stop();model=inClass()?snap(0):{};anim=true;draw();controls()}
 function draw(partial=false){
  let [graph,stats,ctrl,note='']=idx<6?heat():idx<12?basic():idx<18?ohm():applied();
  if([13,15,17,20,21,22,23].includes(idx))ctrl+='<div class="line">'+pause()+'</div>'
@@ -113,12 +203,13 @@ function draw(partial=false){
  let old=[...$('ctrl').children],nu=[...tmp.querySelector('#ctrl').children];if(old.length!==nu.length)$('ctrl').innerHTML=tmp.querySelector('#ctrl').innerHTML;else old.forEach((o,i)=>{let a=o.querySelector('input'),b=nu[i].querySelector('input');if(a&&b&&a.id===b.id){a.value=b.value;o.querySelector('output').textContent=nu[i].querySelector('output').textContent}else if(o.outerHTML!==nu[i].outerHTML)o.replaceWith(nu[i])})
  }else s.innerHTML=out;
  frame=[...$('ctrl').querySelectorAll('.control')].map(z=>[z.querySelector('label')?.textContent,z.querySelector('output,.on')?.textContent].join(' ')).join('　')+'<br>'+stats.map(v=>v.join(' ')).join('　');
- db.lab[idx]={...model};if(!reel?.run&&!dragging)save();
+ if(!inClass())db.lab[idx]={...model};if(!inClass()&&!reel?.run&&!dragging)save();
  let st=$('stage');switchMotion(st,previous);
  if(idx===17&&model.sc){let f=st.querySelector('.flow');if(f)f.setAttribute('d','M300 205H65V60H340V88H462V60H535V205H300')}
  if(idx===10){
   let sv=st.querySelector('svg');sv.style.cursor='ew-resize';sv.style.touchAction='none'
  }
+ if(inClass())liveFeedback();
  if(idx===6||idx===8||idx===18||idx===19){
   let sv=st.querySelector('svg');
   let add=(x,y,k)=>{let q=document.createElementNS('http://www.w3.org/2000/svg','rect');for(let [a,v] of Object.entries({x:x-12,y:y-31,width:72,height:52,fill:'transparent',cursor:'pointer'}))q.setAttribute(a,v);q.classList.add('tapZone');q.onclick=()=>set(k,1-model[k]);sv.appendChild(q)};
@@ -132,6 +223,7 @@ function plot(x,y,w,h,xmax,ymax,points,xlab,ylab,cur,c=teal){
 }
 function heat(){
  let v=idx,z='',ctl='',a=[],hint='';
+ if(v===-1&&inClass())return morning();
  if(v===-1||v===2||v===4||v===3||v===5){
  let eta=val('eta',v===-1?84:v===4?80:v===3?100:v===5?40:100),t=val('t',v===2?300:120),p=v===2?20:v===4?2000:1000,input=p*t,e=input*eta/100,temp=v===2?10+e/240:20+e/4200;
  if(v===4){e=5040000;input=e*100/eta;t=input/p;temp=50}
@@ -144,7 +236,7 @@ function heat(){
  z=txt(300,38,'座椅加热片　20 W',ink,21,700)+rect(92,65,416,125,'url(#metal)',17,grey)+rect(102,75,396,105,'#294354',12)+many(6,i=>line('M'+(132+i*59)+' 95v62h28V95',t?'rgb(255,'+Math.round(222-118*t/300)+',78)':grey,8))+txt(300,225,'0.5 kg　·　从 10 ℃ 开始加热',ink,16);
  return [svg(z,249),[['时间',t+' s'],['消耗的电能',input+' J'],['材料温度',fmt(temp,1)+' ℃']],range('时间','t',0,300,1,300,'s')+'<div class="line">'+play('t',300,3)+btn('1 秒',"set('t',1)")+btn('5 分钟',"set('t',300)")+'</div>',info('忽略热损失。Q吸＝20 W × 时间。根据 5 min 后的温升反推比热容。')]
  }
- z=movingHeat(t,p,temp,eta,e);
+ z=v===4&&inClass()?heaterTank(p,t,eta):movingHeat(t,p,temp,eta,e);
  ctl=(v===-1?range('加热时间','t',0,300,1,t,'s'):'')+range('加热效率','eta',20,100,1,eta,'%')+(v===-1?'<div class="line">'+play('t',300,4)+btn('回到起点',"set('t',0)")+btn('加热 5 分钟',"set('t',300)")+'</div>':'');
  return [svg(z,280),[['输入电能',fmt(input/1000,1)+' kJ'],['水吸热',fmt(e/1000,1)+' kJ'],[v===4?'所需时间':'水温',v===4?fmt(t/60,2)+' min':fmt(temp,1)+' ℃']],ctl,info(v===4?'水温由 20 ℃ 升至 50 ℃。功率 2000 W，水的比热容取 4200 J/(kg·℃)。':'1 kJ＝1000 J　·　水的比热容取 4200 J/(kg·℃)，不考虑沸腾。')]
  }
@@ -155,6 +247,10 @@ function heat(){
  }
  let q=boil?840*t:p*t*60;
  z=cup(boil?123:69,4200,boil?'水 100 g':'水','url(#water)')+(boil?'':cup(204,c,c===4200?'水':'煤油',c===4200?'url(#water)':'url(#oil)'))+plot(321,51,244,150,end,boil?8:80,[[0,boil?2:20],[boil?Math.min(t,2):t,T(t,4200)-(boil?92:0)],[t,T(t,4200)-(boil?92:0)]],'时间 / min','温度 / ℃',[t,T(t,4200)-(boil?92:0)])+(boil?'':line(`M321 ${201-150*20/80}L${321+244*t/end} ${201-150*T(t,c)/80}`,red,2.5)+circle(321+244*t/end,201-150*T(t,c)/80,5,red,'white'))+txt(320,266,boil?'2 min 后保持 98 ℃':'绿色为左杯　橙色为右杯',ink,14);
+ if(!boil&&inClass()){
+ if(!stepNo)return [shore(),[['场景','晴天中午'],['观察','干沙面更烫'],['对照','海水较凉']],''];
+ z+=equalHeat(q)
+ }
  if(boil)z=z.replace(/(<text x="312"[^>]*>)([0-9.]+)(<\/text>)/g,(_,a,n,b)=>a+(92+Number(n))+b);
  return [svg(z,278),boil?[['时间',t+' min'],['水温',T(t,1)+' ℃'],['累计吸热',fmt(q)+' J']]:[['每杯吸热',fmt(q)+' J'],['左杯温升',fmt(T(t,4200)-20,1)+' ℃'],['右杯温升',fmt(T(t,c)-20,1)+' ℃']],range('加热时间','t',0,end,.1,t,'min')+(boil?'':range('每杯质量','m',200,300,10,200,'g')+range('每杯功率','p',15,50,5,35,'W')+opts('右杯液体','c',['煤油','水']))+'<div class="line">'+play('t',end,.1)+'</div>',info(boil?'按第 6 题，水从 94 ℃ 开始，每分钟吸热 840 J。':'同功率，忽略热损失。水与演示用煤油的比热容分别取 4200、2100 J/(kg·℃)。')]
 }
@@ -182,6 +278,7 @@ function basic(){
  w=txt(300,50,['材料甲','材料乙'][mat]+'　长度 '+len+' m',ink,19)+line('M62 125H550',ink,3)+rect(65,125-10*x,len*78,20*x,'url(#metal)',10,grey)+circle(65+len*78,125,10*x,'#758e9a',ink)+txt(300,199,'横截面积 '+x+' mm²',ink,17)+txt(300,232,'温度不变　·　两端电压 1 V',grey);
  a=[['电阻率',(1+mat)+' Ω·mm²/m'],['电阻',fmt(r)+' Ω'],['电流',fmt(1/r,3)+' A']];b=range('长度','len',1,6,1,2,'m')+range('横截面积','x',1,3,1,1,'mm²')+opts('材料','mat',['甲','乙']);note='使用理想材料参数。观察同一材料的长度和面积对电阻的影响。'
  }else if(idx===10){
+ if(inClass())return rheostat();
  let pos=val('pos',60),j=val('joint',0),L=100+4*pos,k=[pos,100-pos,100,0][j],r=.3*k;
  w=rect(48,191,505,36,'url(#metal)',8)+rect(65,75,28,128,ink)+rect(507,75,28,128,ink)+rect(92,122,416,49,'url(#metal)',8,grey)+line('M80 77H521',grey,9)+many(80,i=>line(`M${101+i*5} 122l3 48`,(j===0&&i<pos*.8)||(j===1&&i>=pos*.8)||j===2?red:grey,3))+rect(L-22,58,44,32,ink)+line(`M${L} 90v30`,ink,6)+circle(L,120,6,gold,ink)+txt(L,44,'P',ink,19)+[[79,77,'C'],[521,77,'D'],[79,207,'A'],[521,207,'B']].map(([x,y,s],i)=>circle(x,y,10,[[0,2],[1,3],[2,3],[0,1]][j].includes(i)?gold:'#fff',ink)+txt(x<100?40:560,y+6,s)).join('')+txt(300,251,'接入 '+['AP','PB','AB','CD'][j],teal,18);
  a=[['接入比例',k+'%'],['变阻器',fmt(r)+' Ω'],['串联电流',fmt(3/(10+r),3)+' A']];b=opts('接线','joint',['左下 A、C','右下 B、D','两下端 A、B','两上端 C、D'])+range('滑片 P','pos',0,100,1,60,'%');note='可在图上直接拖动 P。黄色接线柱已接入，橙色为有效电阻丝。3 V 电源另串联 10 Ω。错误接法仅看模拟。'
@@ -204,7 +301,7 @@ function ohm(){
  if(i||k){
  let px=359+84*s/(i?20:50);
  z=z.replace(txt(401,28,'串联元件',grey,15),'').replace(wire('M300 205H65V60H535V205H300',I),wire('M300 205H65V60H359',I)+wire('M'+px+' 45V22H535V205H300',I));
- z+=line('M'+px+' 46l-6 -9h12z',red,1.5,red)+circle(px,22,4,red)+txt(px-15,24,'P',red,15,700)+line('M359 79H'+px,red,4)
+ z+=line('M'+px+' 46l-6 -9h12z',red,1.5,red)+circle(px,22,4,red)+txt(px-15,24,'P',red,15,700)+line('M359 79H'+px,red,4)+txt(353,103,'A',ink,14)+txt(451,103,'B',ink,14)+(i?'<rect class="pGrip" x="350" y="0" width="104" height="86" fill="transparent" style="touch-action:none;cursor:ew-resize"/>':'')
  }
  a=[['定值电阻',r+' Ω'],['定值电阻分压',fmt(ur,3)+' V'],['串联电流',fmt(I,3)+' A']];
  b=(i||k?opts('换入电阻','r',k?['5 Ω','10 Ω','15 Ω','20 Ω']:['5 Ω','10 Ω','15 Ω'],k?3:0):'')+(k?opts('目标分压','ut',['2 V','1.5 V']):range('变阻器','s',0,i?20:50,1,s,'Ω'))+(i?'<div class="line">'+btn('调回 1.5 V',"set('s',"+r+")",'pale')+btn('三种状态对照','three()')+'</div>':'');
@@ -305,10 +402,10 @@ function speed(){rate=rate===1?.5:rate===.5?1.5:1;document.documentElement.style
 function progressFrame(){if($('fill'))$('fill').style.width=(reel?(reel.i+reel.f)*100/filmSteps().length:0)+'%'}
 function quiet(){cancelAnimationFrame(raf);if(reel)reel.run=false;anim=false;$('stage')?.classList.add('motionOff')}
 function leaveReel(){cancelAnimationFrame(raf);reel=null;anim=true;controls()}
-function seekTo(i){stop();reel={i,f:1,run:false,done:i===filmSteps().length-1};model=snap(i);quiet();draw();controls()}
+function seekTo(i){stop();reel={i,f:1,run:false,done:i===filmSteps().length-1};model={...((idx===10&&inClass())?{look:model.look}:{}),...snap(i)};quiet();draw();controls()}
 function toggleReel(){
  if(reel?.run){quiet();draw();controls();return}
- if(!reel||reel.done){stop();reel={i:0,f:0};model=snap(0)}
+ if(!reel||reel.done){stop();reel={i:0,f:0};model={...((idx===10&&inClass())?{look:model.look}:{}),...snap(0)}}
  if(reel.f>=1){reel.i++;reel.f=0}
  anim=true;reel.run=true;reel.hold=false;reel.last=performance.now();reel.key='';draw();controls();raf=requestAnimationFrame(advance)
 }
@@ -426,6 +523,217 @@ function scratch(n=0){
  $('pen1').onclick=()=>color=ink;$('pen2').onclick=()=>color='#d23922';$('undo').onclick=()=>{paths.pop();paint();save()};$('clear').onclick=()=>{if(paths.length&&confirm('清空当前这张草稿？')){paths.length=0;paint();save()}};
  c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);lineNow=[color,xy(e)];paths.push(lineNow);paint()};c.onpointermove=e=>{if(lineNow){lineNow.push(xy(e));paint()}};c.onpointercancel=c.onpointerup=()=>{lineNow=null;save()};paint()
 }
-go(-1)
+const wash=(id,a,b)=>`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`,
+oval=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`,
+group=(content,transform='',cls='')=>`<g transform="${transform}" class="${cls}">${content}</g>`;
+function bay(){
+ return '<defs>'+wash('dawn','#89d5ec','#fff1c9')+wash('sea','#36b5bb','#94ebe3')+'</defs>'+rect(0,0,600,196,'url(#dawn)',0)+circle(115,72,47,'#fff9c845')+circle(115,72,32,'#fff5bb')+
+ group(line('M0 93h82a15 15 0 0 0-19-13a23 23 0 0 0-43-3Q6 75 0 93M224 66h87q-5-14-22-11q-13-30-40-7q-17-1-25 18','#fff',1,'#fffcf1'),'','drift')+
+ line('M0 152Q61 105 119 145Q170 168 228 117Q284 70 357 123L427 159H0Z','#86b5bc',1,'#86b5bc')+
+ line('M0 154L72 136L128 158Q216 165 269 135T410 155H600V187H0Z','#478c97',0,'#478c97')+
+ rect(0,158,600,172,'url(#sea)',0)+many(36,i=>line('M'+(i*151%565)+' '+(164+i*17%111)+'h'+(10+i*4%21),'#ffffff82',1.6))+
+ group(line('M82 181h52l-7 7H90Z',ink,0,ink)+line('M109 176v-49l-23 49Z','#fff',1,'#fffbeb')+line('M114 140v36h17Z','#ed8551',1,'#ed8551'),'','floaty')+
+ line('M161 70q7 -3 12 4q4 -9 12 -8M188 51q5 -2 8 3q3 -7 8 -6','#376979',1.8)
+}
+function shore(){
+ return svg(bay()+line('M0 304Q190 250 218 210T420 140Q530 101 608 130V332H0Z','#efffff',9,'#f7cf8c')+
+ line('M0 329Q184 285 249 224T600 139V331Z','#ffe8b1',1,'#ffe0a7')+
+ many(65,i=>circle(300+i*61%297,224+i*19%102,i%3*.55+.45,'#d3a0658a'))+
+ oval(442,269,112,14,'#d0955060')+group(line('M0 0v181','#9b6842',6)+line('M-104 57Q0 -68 104 57Q80 45 53 57Q28 46 0 57Q-29 46 -53 57Q-81 45 -104 57','#f17d47',1,'#f17d47')+line('M0 -5Q-37 5 -53 57Q-28 46 0 57ZM0 -5Q39 7 53 57Q83 45 104 57Z','#fff7de',1,'#fff7de')+circle(0,-5,5,ink),'translate(470 82) rotate(12)')+
+ group(circle(0,0,26,'#f77e51')+line('M-25 -3Q4 0 6 -25A26 26 0 0 0 -25 -3M-1 1Q26 8 25 -6A26 26 0 0 1 0 26Z','#fff',1,'#fffbdf')+circle(0,0,5,ink),'translate(500 264)')+badge(119,238,'海水较凉')+badge(338,204,'干沙面更烫',red),330)
+}
+function morning(){
+ let t=val('t',0),eta=val('eta',84),power=10*eta,heat=t*power,T=20+heat/4200,f=(T-20)/80,level=211-102*f;
+ let bg=bay()+rect(0,0,600,330,'#fff9ec24',0)+rect(0,0,600,12,'#fff6de',0)+rect(307,0,14,222,'#fff8e8',0)+rect(354,0,246,235,'#efe5cf',0)+rect(343,0,12,226,'#fffdf1',0)+many(4,i=>line('M356 '+(i*60+25)+'H600','#fff6e3',3))+rect(0,215,600,19,'#fff8e6',0)+rect(0,231,600,99,'#e8bd89',0)+rect(0,231,600,7,'#cd9d70',0)+line('M0 238H302L164 331H0Z','#f5dbaa',0,'#f5dbaa')+many(13,i=>line('M'+(i*107%541)+' '+(243+i*13%82)+'h'+(21+i%5*7),'#b06e3c35',1.5))+
+ oval(51,275,41,6,'#84644940')+many(9,i=>group(line('M0 0Q-27 -36 0 -66Q23 -45 0 0',i%2?'#1c796b':'#489070',1,i%2?'#1c796b':'#489070')+line('M0 0V-45','#b6d697',1),'translate('+(41+i%3*8)+' 229) rotate('+(i*18-75)+') scale('+(i%3*.16+.68)+')'))+
+ line('M20 228H79L72 270Q50 280 28 270Z','#cf7451',1,'#db7752')+rect(17,224,65,11,'#ff976c',4)+many(5,i=>line('M'+(33+8*i)+' 242v19','#f8996d',2));
+ let pot='<defs>'+wash('tea','#83e3eb','#39aabc')+wash('warm','#ffe685','#fe8e4a')+grad('edge','#336076','#224355','#112d3d')+'<clipPath id="carafe"><path d="M142 106H261L283 249Q284 263 264 263H139Q119 261 121 249Z"/></clipPath></defs>'+
+ oval(220,298,151,13,'#76553348')+line('M277 289C360 296 338 260 411 264','#223847',6)+line('M250 105Q339 74 322 169Q312 216 273 235','url(#edge)',19)+line('M275 99Q347 80 310 188','#739398',3)+
+ line('M144 121L87 94L127 169L151 175','#648b97',2,'url(#glass)')+line('M93 97L137 117','white',4)+line('M137 96H266L290 251Q293 272 267 274H136Q109 272 114 247Z','#587d88',2,'#f6ffffc9')+
+ '<g clip-path="url(#carafe)">'+rect(113,153,182,121,'url(#tea)',0)+'<g opacity="'+f*.87+'">'+rect(113,153,182,121,'url(#warm)',0)+'</g>'+oval(201,153,76,5,'#e3fff9ba')+(t>0?many(12,i=>`<circle class="heatPearl" cx="${137+i*29%131}" cy="251" r="${1+i%3}" fill="#fff" style="animation-delay:-${i*.32}s;animation-duration:${3.1-f*1.85}s"/>`):'')+'</g>'+
+ line('M148 113L131 237M257 159L268 230','#ffffffae',6)+rect(130,85,143,19,'url(#edge)',9)+rect(178,73,46,13,'url(#metal)',5)+rect(113,260,177,19,'url(#edge)',9)+rect(94,278,215,20,'url(#edge)',10)+rect(180,285,43,6,t?'#ffa854':'#84a2aa',3)+
+ rect(149,109,12,111,'white',6,'#b3cfd5')+rect(152,level,6,214-level,'#e55b33',3)+circle(155,215,7,'#eb673c')+many(5,j=>line('M164 '+(211-j*25.5)+'h6','#436573',1.2))+
+ txt(215,139,'1 kg',ink,15)+txt(216,202,fmt(T,1)+' ℃',ink,21,750)+txt(214,243,'1000 W',ink,14,650);
+ let dial=rect(372,36,208,261,'#55310921',18)+rect(370,30,208,261,'#fffcf5',18)+txt(394,62,'加热时间','#456578',15,600,'start')+
+ txt(474,109,pad(Math.floor(t/60))+' : '+pad(t%60),ink,36,700)+rect(393,129,162,7,'#e2e9e6',4)+rect(393,129,162*t/300,7,teal,3)+txt(393,169,'效率',ink,16,600,'start')+txt(554,169,eta+'%',teal,19,700,'end')+rect(394,186,161,13,'#ffb568',5)+rect(394,186,161*eta/100,13,teal,5)+circle(399,225,5,teal)+txt(412,230,'水吸收',ink,14,550,'start')+circle(487,225,5,'#f8a756')+txt(499,230,'损失',ink,14,550,'start')+txt(474,268,stepNo?'每秒给水 '+power+' J':'计划加热 5 分钟',teal,16,650);
+ return [svg(bg+pot+dial,330),[['消耗电能',t+' kJ'],['水吸收的热量',fmt(heat/1000,2)+' kJ'],['水温',fmt(T,1)+' ℃']],range('加热时间','t',0,300,1,t,'s')+range('加热效率','eta',20,100,1,eta,'%')]
+}
+function equalHeat(q){
+ return [69,204].map(x=>rect(x-54,5,108,7,'#dde7e7',3)+rect(x-54,5,108*q/24000,7,'#ea8940',3)+many(6,i=>line('M'+(x-54+i*18)+' 5v7','white',1))).join('')
+}
+function rheostat(){
+ let pos=val('pos',25),j=val('joint',0),x=100+4*pos,k=[pos,100-pos,100,0][j],r=k*.3,I=3/(10+r),pair=['AP','PB','AB','CD'][j],v=val('look',0),u=I/.3;
+ let route=[`M80 207V147H${x}V76H80`,`M520 207V147H${x}V76H520`,'M80 207V147H520V207','M80 76H520'][j],ends=[[0,2],[1,3],[2,3],[0,1]][j];
+ let detail=rect(47,191,506,34,'url(#metal)',9,grey)+rect(62,72,35,128,ink)+rect(503,72,35,128,ink)+rect(92,122,416,50,'url(#metal)',9,grey);
+ let coil=many(80,i=>line('M'+(101+i*5)+' 124l3 46',(j===0&&i<pos*.8)||(j===1&&i>=pos*.8)||j===2?red:grey,3));
+ let rod=line('M80 76H520','#557b8a',11)+line('M80 74H520','#ccdbdd',3);
+ let handle=rect(x-22,56,44,34,ink,6)+many(3,i=>line('M'+(x-7+7*i)+' 64v18','#81a2ac',2))+line('M'+x+' 90V119',ink,6)+circle(x,122,6,gold,ink)+txt(x,44,'P',ink,18,700);
+ let terminals=[[80,76,'C'],[520,76,'D'],[80,207,'A'],[520,207,'B']].map(([a,b,s],i)=>circle(a,b,11,ends.includes(i)?gold:'#fff',ink)+circle(a,b,4,ink)+txt(a<100?39:560,b+6,s)).join('');
+ let w=v===0?detail+rod+coil+handle+terminals:
+ v===1?group(detail+rod+coil+handle,'','mutedPart')+line(route,'#b45221',8)+`<path class="flow" d="${route}" stroke="#ffdf84" stroke-width="4" fill="none"/>`+terminals+txt(x,42,'P',ink,18,700):
+ '';
+ if(v===2){
+ let left=j===0?100:500;
+ let branch=j<2?wire('M300 218H'+(j?555:45)+'V131H'+left,I)+wire('M'+x+' 107V58H'+(j?45:555)+'V218H300',I)+line('M'+x+' 115l-6 -10h12z',ink,2,ink)+txt(x,40,'P'):
+ wire('M300 218H45V131H100M500 131H555V218H300',I);
+ if(j===1)branch=wire('M300 218H45V58H'+x+'V107M500 131H555V218H300',I)+line('M'+x+' 115l-6 -10h12z',ink,2,ink)+txt(x,40,'P');
+ w=branch+rect(100,117,400,28,'#fff8e0',2,ink)+rect(j===1?x:100,119,4*k,24,'#ffbe76',0)+
+ (j===3?wire('M100 131V64H500V131',I)+txt(300,48,'上端金属杆近似为导线',ink,15):'')+
+ txt(100,164,j===3?'C':'A')+txt(500,164,j===3?'D':'B')+bat(300,218,3)+circle(168,218,25+18*u,'rgba(255,181,16,'+u*u*.45+')')+bulb(168,218,I,10)+txt(168,266,'定阻灯 10 Ω',ink,14)+txt(406,204,fmt(I,3)+' A',teal,17,700)
+ }else w+=txt(300,262,j===3?'接入金属杆 CD':'接入电阻丝 '+pair,teal,17,650);
+ return [svg(w,281),[['有效长度',k+'%'],['变阻器',fmt(r)+' Ω'],['串联电流',fmt(I,3)+' A']],opts('视图','look',['看实物','追路径','看电路'])+opts('接线','joint',['左下 A、C','右下 B、D','两下 A、B','两上 C、D'])+range('滑片 P','pos',0,100,1,25,'%')]
+}
+function heaterTank(p,t,eta){
+ const drawTank=rect(27,42,262,159,'url(#metal)',51,'#75909c')+rect(39,53,235,136,'#f8fbfb',45,'#acbfc3')+
+ rect(50,63,214,116,'url(#warmTank)',40,'#ffc16a')+rect(83,35,144,15,ink,7)+rect(129,29,52,7,grey,2)+
+ line('M100 197V228H69',blue,9)+line('M207 197V228H237',red,9)+
+ line('M81 132h153v12H81v12h153','#ba591e',5)+line('M81 132h153v12H81v12h153','#ffe57e',2)+
+ txt(156,93,'40 L · 40 kg',ink,17,650)+txt(156,119,'20 ℃ → 50 ℃',ink,18,700)+txt(88,254,'冷水',blue,15)+txt(221,254,'热水',red,15);
+ return '<defs>'+wash('warmTank','#ffe697','#ffae59')+'</defs>'+drawTank+
+ rect(311,19,274,236,'#fff',15,'#bdced0')+txt(333,53,'输入功率',ink,16,550,'start')+txt(562,53,p+' W',ink,21,700,'end')+
+ rect(335,74,226,19,'#f6ab60',6)+rect(335,74,226*eta/100,19,teal,6)+
+ txt(335,126,'传给水',teal,16,550,'start')+txt(560,126,fmt(p*eta/100)+' W',teal,18,650,'end')+
+ txt(335,159,'其余部分',red,16,550,'start')+txt(560,159,fmt(p*(100-eta)/100)+' W',red,18,650,'end')+
+ rect(329,183,238,54,'#e6f5ef',11)+txt(448,218,'需要 '+fmt(t,1)+' 秒',teal,20,650)
+}
+
+const inClass=()=>document.body.classList.contains('lesson');
+let stepNo=0,pred=-1,marks=[],inkOn=false,strokeNow=null,inkColor='#d5472d',selectedData=[],solveAt=0,solveChoice=-1;
+const hooks={
+ '-1':['烧 5 分钟，水吸收了多少热量？','1 kg 水从 20 ℃ 开始加热。水壶功率 1000 W，效率是 84%。',['1 000 J','252 000 J','300 000 J'],1,'5 min＝300 s。电能是 300 kJ，传给水的是其中的 84%。','看时间和能量一起增加。动画停在 5 分钟时，先说说剩下的能量去了哪里。'],
+ 0:['干沙更烫，能说明它吸热更多吗？','晴天中午，脚踩沙面发烫，走进海水却很凉。',['能，温度高就吸热多','不能，只凭温度不够'],1,'沙和水的质量、初温、散热条件都没控制。用等质量的水和煤油做对照，比较它们的温升。','看杯口上方的橙条。两杯得到相同的热量，哪条温度曲线更陡？'],
+ 2:['20 W 加热 5 分钟，消耗多少电能？','座椅加热片从通电开始计时，忽略热损失。',['100 J','6 000 W','6 000 J'],2,'20 W 表示每秒 20 J。5 分钟有 300 秒，累计消耗 6000 J。','分别停在 1 秒和 5 分钟。再用材料的温升反求比热容。'],
+ 4:['效率降低，烧到同样热要多久？','40 kg 水从 20 ℃ 升至 50 ℃，输入功率保持 2000 W。',['更久','一样久','更快'],0,'水需要的热量不变，每秒得到的热量减少，时间就变长。','把效率从 100% 降到 80%。找一找，三个读数里哪个没变？'],
+ 8:['两灯并联，电流一定相等吗？','先看两只 15 Ω 的灯。再把其中一只换成 30 Ω，电源电压不变。',['一定相等','电阻越大，电流越大','电阻越大，电流越小'],2,'并联时两支路电压相同，电阻变为两倍，这条支路的电流减半。','先从串联切换到并联，换一只灯，再断开 S₂。盯住灯 1 的电流。'],
+ 10:['滑片向右，灯一定变暗吗？','电源 3 V，串联一只 10 Ω 定阻灯。可以换接不同的下端接线柱。',['一定变暗','要看接了哪个下端','一定变亮'],1,'接 A 时向右，AP 变长，总电阻变大，电流变小，灯变暗。接 B 时 PB 变短，灯反而变亮。','拖动 P，依次看实物、路径和电路。再改接右下端 B，重复刚才的动作。'],
+ 11:['电压表指零，能断定 R 短路吗？','电流表仍有示数。允许发生一处故障，包括电表接线松脱。',['能','不能'],1,'R 短路和电压表线脱落都可能指零。比较主回路的电流，再检查表线。','切换 R 短路和表线脱落，读两块表。再试 R 断路，找出差异。'],
+ 12:['电流变为两倍，哪段电压也加倍？','用 6 V 恒压电源研究 10 Ω 定值电阻中电流和电压的关系。',['电源电压','变阻器两端电压','定值电阻两端电压'],2,'同一只定值电阻的 U 和 I 成正比。变阻器分去的是余下的电压。','从图上找 2 V 和 3 V 两点。说说横轴标的电压属于谁。'],
+ 13:['把 5 Ω 换成 10 Ω，电压表怎么变？','研究电流与电阻的关系。电源 3 V，原来电压表读 1.5 V。断开开关换电阻，滑片不动，再闭合。',['低于 1.5 V','仍是 1.5 V','高于 1.5 V'],2,'电流虽然变小，但定值电阻分到的电压从一半变为三分之二，即 2 V。','动画暂停后，亲手拖滑片把电压调回 1.5 V，读出电流并记录。'],
+ 16:['换成小灯泡，三次阻值还能平均吗？','三次测量的电压不同，目标是求灯正常发光时的电阻。',['能，平均可以减小误差','不能，要选额定电压那组'],1,'灯丝温度会变，三次测到的是不同工作状态的阻值。','先看定值电阻，再切换小灯泡。比较 1 V 和 2.5 V 的测量结果。'],
+ 18:['接通并联支路，原来的灯会变暗吗？','6 V 恒压电源，灯正常发光。闭合 S₂ 接入一个 60 Ω 电阻。',['不变','变暗','变亮'],0,'灯两端仍为 6 V，亮度不变。新增支路有电流，干路电流增加。','点击 S₂。用闭合前后的干路电流之差，找出流过电阻的电流。'],
+ 19:['开关闭合，灯的电流一定增大吗？','两道题的干路电流都增大了。观察开关的两个接点。',['一定增大','不一定，看电路结构'],1,'第 71 题电阻被短接，灯的电压增大。第 72 题只增加并联支路，灯的电压不变。','看 S₂ 两端连到哪里。分别画出两题闭合前后的电流路径。'],
+ 21:['能把变阻器一直调到 0 Ω 吗？','电源 6 V。10 Ω 电阻两端的电压表量程是 0～3 V。',['能，电流表未超量程就行','不能，要同时满足各个上限'],1,'电压表只能承受 3 V，折算成电流不超过 0.30 A。此时变阻器至少要接入 10 Ω。','从 20 Ω 逐渐减小。哪一项最先达到上限？超量程仅作模拟。'],
+ 22:['超过报警温度，电流会怎样变？','热敏电阻与定值电阻串联，电源恒为 12 V。升温时热敏电阻变小。',['减小','不变','增大'],2,'总电阻变小，电流增大。注意把临界电流 10 mA 换成 0.010 A。','把温度从 36.6 ℃ 调到 37.3 ℃，记下刚触发时的电阻与电流。']
+};
+const stages=['先猜','验证','讲透','练一题'];
+function lesson(){
+ stepNo=0;pred=-1;selectedData=[];solveAt=0;solveChoice=-1;model=snap(0);
+ let v=g();
+ $('main').innerHTML='<div class="journey">'+secs.map((s,i)=>btn('<em>'+pad(i+1)+'</em>'+s+'<small>'+mins[i]+'′</small>','go('+tracks[i][0]+')',part===i?'here':'')).join('')+'</div>'+
+ '<div class="topic"><div class="line">'+btn('☰　'+pad(focus+1)+' / 15','chapters()','contentsBtn')+'<h1>'+v.title+'</h1><small>约 '+plan[focus]+' 分钟</small></div><div class="line">'+btn('课本 P'+v.book.split(' ')[0],'book()','outline')+btn('课堂工具','toolsMenu()','outline')+btn('全屏授课','project()','outline cast')+'</div></div>'+
+ '<div id="room"></div>';
+ showPhase(0);
+ let here=document.querySelector('.journey .here');if(here)here.parentElement.scrollLeft=here.offsetLeft-42
+}
+function chapters(){popup('45 分钟课堂路线',tracks.map((tr,k)=>'<h3>'+start[k]+'–'+(start[k]+mins[k])+' 分钟　'+secs[k]+'</h3>'+tr.map(i=>item(i<0?intro.title:i===24?'8 题检测':G[i].title,plan[path.indexOf(i)]+' 分钟','go('+i+')')).join('')).join(''))}
+function toolsMenu(){popup('课堂工具',[['课堂路线','chapters()'],['知识导图','mapView()'],['草稿板','scratch()'],['公式速查','formulas()'],['实验记录','logs()'],['易错点清单','errorList()']].map(a=>item(a[0],'',a[1])).join(''))}
+async function project(){
+ try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{document.body.classList.toggle('compact');toast('已切换紧凑视图')}
+}
+function phaseStep(delta){
+ let n=stepNo+delta;
+ if(n<0&&focus===0){chapters();return}
+ if(n<0||n>3){go(path[focus+delta]);return}
+ showPhase(n,n===1&&stepNo===0)
+}
+const nextTopic=()=>go(path[focus+1]);
+function showPhase(n,playNow=false){
+ eraseBoard();if(reel?.run)toggleReel();
+ if(n===0||stepNo===0&&n===1){stop();model=snap(0)}
+ if(n===2&&stepNo===0){model=snap(({'-1':2,13:1,8:2,21:1,22:1})[idx]??filmSteps().length-1);anim=false}
+ stepNo=n;
+ if(!n&&idx===8)model.par=1;
+ let panel='<section class="coach"><div class="phasebar">'+stages.map((s,i)=>btn((i+1)+' '+s,'showPhase('+i+')',i===n?'on':'')).join('')+'</div><div id="guide"></div><div class="move">'+btn('‹','phaseStep(-1)','back')+btn(['播放验证','讲讲为什么','用到例题','下一页'][n]+'　→',n===0?'showPhase(1,true)':'phaseStep(1)','gold grow')+'</div></section>';
+ let lab='<section class="theatre"><div class="toolstrip"><b>'+(n===3&&idx<0?'随堂变式':n===3?'例 '+pad(g().ex)+'　·　'+Q[g().ex].t:n===0?'观察情境':'互动实验')+'</b>'+pens()+'</div><div id="paper">'+(n===3?'<div id="exam"></div>':'<div id="sim"></div>')+'</div>'+(n===2?'<div class="lawrow"><b>'+vLaw()+'</b>'+btn('换个条件再问','variation()','outline')+'</div>':'')+(n===1?'<div id="director"></div><div class="labFoot">'+btn('↺ 重置','resetLab()')+btn('记录当前实验','record()','pale')+'<button id="rc" onclick="inlineLog()"></button></div><div id="inlineLog"></div>':'')+'</section>';
+ $('room').innerHTML='<div class="pair p'+n+'">'+lab+panel+'</div><div class="traverse">'+btn(focus?'‹ 上个考点':'全部考点',focus?'go(path[focus-1])':'chapters()')+btn('下一页　'+(G[path[focus+1]]?.title||'课堂检测')+'　›','nextTopic()')+'</div>';
+ if(n!==3){if(idx===-1||idx===0&&!n)$('paper').classList.add('vista');if(idx===13||idx===21)$('paper').classList.add('meterScene');draw();if(n===1){controls();countRec()}}
+ guide();if(playNow)toggleReel();
+ if(window.innerWidth<801&&n!==0)$('room').scrollIntoView({block:'start'});else window.scrollTo(0,0)
+}
+function guide(){
+ let v=g(),[ask,context,choices,ok,reason,task]=hooks[idx],s='';
+ if(stepNo===0)s='<div class="eyeline">想一想</div><h2>'+ask+'</h2><p>'+context+'</p>'+choices.map((c,i)=>btn('<i>'+'ABC'[i]+'</i>'+c,'guess('+i+')','guess '+(pred===i?'chosen':''))).join('')+'<p class="asideText">'+(pred<0?'可以先口答，再播放验证。':'已选 '+ 'ABC'[pred]+'。说说你是怎么想的。')+'</p>';
+ if(stepNo===1)s='<div class="eyeline">观察任务</div><h2>'+task+'</h2><div id="live" aria-live="polite"></div><div id="tuning"></div>';
+ if(stepNo===2)s='<div class="eyeline">'+(pred<0?'回看预测':pred===ok?'预测正确':'再想一步，你选了 '+'ABC'[pred])+'</div><h2>'+'ABC'[ok]+'　'+choices[ok]+'</h2><p>'+reason+'</p><div class="clarify"><strong>易错说法</strong>“'+v.wrong+'”<strong>为什么错？</strong>'+v.why+'<strong>应该怎样做？</strong>'+v.fix+'</div>';
+ if(stepNo===3){exercise();return}
+ $('guide').innerHTML=s;
+ if(stepNo===1){$('tuning').appendChild($('ctrl'));liveFeedback()}
+}
+function vLaw(){return g().law}
+function variation(){popup('换个条件再问','<h2>'+g().ask+'</h2>'+det('看答案',g().sol))}
+function guess(i){pred=i;guide()}
+function liveFeedback(){
+ if(!$('live'))return;
+ let s='';
+ if(idx===13){
+ let R=[5,10,15][model.r],u=3*R/(R+model.s);
+ s=R===5&&model.s===5?'起点 · 5 Ω × 0.30 A＝1.5 V':Math.abs(u-1.5)<.001?'已对准 1.5 V，可以记录 '+(1.5/R).toFixed(2)+' A。':u>1.5?'分压偏高，先别记录。怎样让变阻器多分一点电压？':'分压偏低，往 A 端回调，观察电压表。'
+ }else if(idx===10){
+ let j=model.joint,r=[model.pos,100-model.pos,100,0][j]*.3;
+ s=['接 A，右移时 AP 变长，灯变暗。','接 B，右移时 PB 变短，灯变亮。','整段电阻丝接入，移动 P 无效。','只接了金属杆，移动 P 无效。'][j]+'<br>3 V ÷ (10 Ω ＋ '+fmt(r)+' Ω) ≈ '+(3/(10+r)).toFixed(3)+' A'
+ }else if(idx===0)s='每杯吸热 '+fmt(model.p*model.t*60)+' J。橙条每格 4 kJ，忽略热损失。';
+ else if(idx===-1)s='1000 J/s × '+model.t+' s ＝ '+model.t*1000+' J<br>其中 '+model.eta+'% 传给水。';
+ if(s!==$('live').innerHTML)$('live').innerHTML=s;
+}
+const skills22=[
+ ['电流用哪个功率求？',['2000 W ÷ 220 V','1600 W ÷ 220 V','220 V ÷ 2000 W'],0,'额定电压下，电路输入功率为 2000 W。I＝P/U≈9.09 A。',['','1600 W 只算传给水的部分。电路仍按 2000 W 用电。','P＝UI，两边同除以 U。看看 W/V 才是 A。']],
+ ['求水吸热，温差用多少？',['50 ℃','30 ℃','20 ℃'],1,'m＝ρV＝40 kg。ΔT＝50−20＝30 ℃。Q吸＝4200×40×30＝5 040 000 J。',['50 ℃ 是末温。要算水从起点升高了多少度。','','20 ℃ 是起点。从末温减去初温。']],
+ ['求时间，每秒有多少能量传给水？',['2000 J','2500 J','1600 J'],2,'ηP＝0.80×2000 W＝1600 W，每秒有 1600 J 传给水。',['每秒输入的 2000 J 里还包含损失。','效率低于 100%，水吸收的热量应小于输入的电能。','']],
+ ['时间该用哪一个式子？',['5 040 000 ÷ 2000','5 040 000 ÷ 1600','5 040 000 × 1600'],1,'t＝Q吸/(ηP)＝3150 s＝52.5 min。用 J 除以 J/s，得到秒。',['分子是水吸收的热量，分母也要用传给水的功率。','','每秒传给水 1600 J。想想总共要多少个这样的 1600 J。']]
+];
+const clueData=[['40 L','质量','乘以密度 1.0 kg/L，得到 40 kg。'],['220 V','电流','用它和输入功率求工作电流。'],['2000 W','输入功率','每秒消耗 2000 J 电能。'],['20 ℃','初温','求温升时要减去这个起点。'],['50 ℃','末温','减去初温才是升高的度数。'],['80%','效率','每 100 J 电能，水得到 80 J。'],['4.2×10³','比热容','单位是 J/(kg·℃)，先把水量化成 kg。']];
+function clue(i){
+ let b=$('clue'+i),p=selectedData.indexOf(i);
+ if(p>=0)selectedData.splice(p,1);else selectedData.push(i);
+ b.classList.toggle('picked',p<0);b.setAttribute('aria-pressed',p<0);
+ $('clueText').textContent=p<0?clueData[i].slice(1).join('　'):'还可以点其他数据。';
+}
+function breakDown(){
+ let a=skills22[solveAt],done=solveChoice===a[2];
+ if($('mathlog'))$('mathlog').innerHTML=['I ＝ 2000 ÷ 220 ≈ 9.09 A','Q吸 ＝ 4200 × 40 × (50 − 20) ＝ 5 040 000 J','ηP ＝ 80% × 2000 ＝ 1600 W','t ＝ 5 040 000 ÷ 1600 ＝ 3150 s ＝ 52.5 min'].slice(0,solveAt+Number(done)).map(v=>'<div>'+v+'</div>').join('');
+ return '<div class="eyeline">拆题练习　'+(solveAt+1)+' / 4</div><h2>'+a[0]+'</h2>'+a[1].map((s,i)=>btn('<i>'+'ABC'[i]+'</i>'+s,'solvePick('+i+')','guess '+(solveChoice===i?done?'chosen':'retryPick':''))).join('')+
+ (solveChoice<0?'<p class="asideText">先看题目求什么，再找对应的数据。</p>':info(done?a[3]:a[4][solveChoice]+' 再选一次。'))+
+ '<div class="line">'+(solveAt?btn('上一步','solveMove(-1)','outline'):'')+(done?solveAt<3?btn('继续拆题 →','solveMove(1)','dark'):btn('再做一次','solveMove(-3)','pale'):'')+'</div>'
+}
+function solvePick(i){solveChoice=i;$('walk').innerHTML=breakDown()}
+function solveMove(i){solveAt+=i;solvePick(-1)}
+function exercise(){
+ let v=g(),q=Q[v.ex],content=q.q,special=idx===4,ex=v.ex;
+ if(special)clueData.forEach(([word],i)=>content=content.replace(word,'<button id="clue'+i+'" aria-pressed="false" class="clue" onclick="clue('+i+')">'+word+'</button>'));
+ if(idx===-1)content='<h2>'+v.ask+'</h2><p>仍用 1000 W 的电水壶，加热 1 kg 初温 20 ℃ 的水。水的比热容为 4200 J/(kg·℃)。</p>';
+ $('exam').innerHTML=(idx<0?'': '<small>合订版 P'+q.page+'　'+'★'.repeat(q.star)+'　<a href="'+q.url+'" target="_blank" rel="noopener">'+q.src+' ↗</a></small>')+'<div class="qa">'+content+'</div>'+(special?'<div id="clueText" class="hint">点击题中带下划线的数字，看看它能用在哪一步。</div><div id="mathlog"></div>':'');
+ if(special){let prev=selectedData;selectedData=[];prev.forEach(clue)}
+ let work=idx<0?det('先想能量传给谁',v.way)+det('核对结果',v.sol):special?'<div id="walk">'+breakDown()+'</div>':'<div class="eyeline">先独立想一想</div>'+det('从哪里入手？',v.way)+det('看关键步骤',v.work)+(idx===13?btn('对照三次读数','three()','pale'):'')+det('再做一道辨错题','<div id="diagnose">'+challenge(idx)+'</div>');
+ $('guide').innerHTML=work+'<div class="line">'+btn(idx<0?'延伸 · 第 22 题':'完整解析与出处','question('+ex+')','pale')+btn('草稿板','scratch('+(idx<0?0:ex)+')','outline')+'</div>'+det('同类练习',jumps(v.nums))
+}
+function pens(){return '<div id="pens">'+btn('标注','penToggle()','penbtn')+'</div>'}
+function penUI(){
+ if(!$('pens'))return;
+ $('pens').innerHTML=btn(inkOn?'收笔':'标注','penToggle()',inkOn?'pale':'penbtn')+(inkOn||marks.length?btn(inkColor===ink?'换红笔':'换蓝笔','inkColor=inkColor===ink?"#d5472d":ink;penUI()'.replaceAll('"',"'"))+btn('撤销','marks.pop();reInk()')+btn('清空','marks=[];reInk()'):'')
+}
+function eraseBoard(){
+ $('canvasLayer')?.remove();inkOn=false;marks=[];strokeNow=null;penUI()
+}
+function penToggle(){
+ let p=$("exam")?.querySelector(".qa")||$("paper");if(!p)return;p.style.position="relative";
+ if(reel?.run)toggleReel();inkOn=!inkOn;penUI();
+ if(!$('canvasLayer')){
+ p.insertAdjacentHTML('beforeend','<svg id="canvasLayer" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="本页临时标注"></svg>');
+ let c=$('canvasLayer'),pt=e=>{let r=c.getBoundingClientRect();return Math.round((e.clientX-r.left)*1000/r.width)+','+Math.round((e.clientY-r.top)*1000/r.height)};
+ c.onpointerdown=e=>{if(!inkOn||strokeNow)return;e.preventDefault();c.setPointerCapture(e.pointerId);strokeNow={id:e.pointerId,d:'M'+pt(e)+' L'+pt(e),color:inkColor};marks.push(strokeNow);reInk()};
+ c.onpointermove=e=>{if(strokeNow&&strokeNow.id===e.pointerId){strokeNow.d+=' L'+pt(e);c.lastElementChild.setAttribute('d',strokeNow.d)}};
+ c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(strokeNow?.id===e.pointerId)strokeNow=null}
+ }
+ $('canvasLayer').style.pointerEvents=inkOn?'auto':'none'
+}
+function reInk(){if($('canvasLayer'))$('canvasLayer').innerHTML=marks.map(m=>'<path d="'+m.d+'" fill="none" stroke="'+m.color+'" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>').join('');penUI()}
+function startPage(){
+ const link={'#q22':[4,3],'#q50':[13,0],'#slider':[10,0],'#heat':[0,0]}[location.hash];
+ go(link?link[0]:-1);
+ if(link?.[1])showPhase(link[1])
+}
+window.addEventListener('hashchange',startPage);
+
+startPage()
 
 </script></body></html>
