@@ -36,9 +36,9 @@ ${Array.from({length:38},(_,i)=>`<i class="spark" style="--x:${(i*37+2)%98}%;--y
 function page(title,h,back='home()',label='地图'){show(`<div class="page"><div class="bar"><button class="row" onclick="${back}">${ic('map','mini')}${label}</button><h2>${title}</h2><button onclick="book()" class="row">${ic('book','mini')}图鉴</button></div><div class="panel">${h}</div></div>`)}
 function select(z){
 zone=db.last=z;save()
-page('选择关卡',`<div class="poster" style="--pos:${[0,50,100,100,50,0][z]}% ${z<3?17:77}%"><h2>${islands[z]}</h2><p>${desc[z]}</p><div class="row">${ic('star')}${earned(z)} / 21</div></div><div class="row between wrap" style="margin-bottom:18px"><b>任选一关出发</b><div class="row">${['引导练习','独立作答'].map((t,i)=>`<button class="${db.guide===i?'active':'quiet'}" onclick="db.guide=${i};select(zone)">${t}</button>`).join('')}</div></div><button class="row tour" onclick="tour()">${ic("logo")}情景连练 <small>读条件、选公式、算结果</small></button><div class="modes">${levels.map((l,i)=>`<button class="mode" onclick="start(${i})"><b>${i+1}</b><span>${l}<small style="display:block">${i===6?chains[z][0]:['认符号和名称','区分物理量和单位','圈出题干线索','选出直接可用的公式','换一个未知量','换算后再代入'][i]}</small></span>${stars(db.stars[z+'-'+i]||0)}</button>`).join('')}</div><p class="tip">${db.guide?'独立作答不标关键词。综合题先独立求出最终结果，再逐步核对。':'引导练习会标出已知数值，综合题逐步记录结果。'} 正确率达到 60%、80%、100% 各得一颗星，保留最高成绩。</p>`)
+page('选择关卡',`<div class="poster" style="--pos:${[0,50,100,100,50,0][z]}% ${z<3?17:77}%"><h2>${islands[z]}</h2><p>${desc[z]}</p><div class="row">${ic('star')}${earned(z)} / 21</div></div><div class="row between wrap" style="margin-bottom:18px"><b>任选一关出发</b><div class="row">${['引导练习','独立作答'].map((t,i)=>`<button class="${db.guide===i?'active':'quiet'}" onclick="db.guide=${i};select(zone)">${t}</button>`).join('')}</div></div>${z===3?meterLink():''}<button class="row tour" onclick="tour()">${ic("logo")}情景连练 <small>读条件、选公式、算结果</small></button><div class="modes">${levels.map((l,i)=>`<button class="mode" onclick="start(${i})"><b>${i+1}</b><span>${l}<small style="display:block">${i===6?chains[z][0]:['认符号和名称','区分物理量和单位','圈出题干线索','选出直接可用的公式','换一个未知量','换算后再代入'][i]}</small></span>${stars(db.stars[z+'-'+i]||0)}</button>`).join('')}</div><p class="tip">${db.guide?'独立作答不标关键词。综合题先独立求出最终结果，再逐步核对。':'引导练习会标出已知数值，综合题逐步记录结果。'} 正确率达到 60%、80%、100% 各得一颗星，保留最高成绩。</p>`)
 }
-function book(tab=0){dialog('公式图鉴',`<div class="row wrap end">${['字母与单位','热学','电路','电功与电热'].map((s,i)=>`<button class="${tab===i?'blue':'quiet'}" onclick="book(${i})">${s}</button>`).join('')}</div>`+(tab===0?`<table class="book"><tr><th>符号</th><th>物理量</th><th>常用单位</th></tr>${units.map(([s,n,u,c])=>`<tr><td><b>${s}</b></td><td>${n}</td><td>${u} · ${c}</td></tr>`).join('')}</table><p>W = Pt 中，左边 W 是电功。1000 W 中，右边 W 是瓦特。热学的 Δt 是温差，电学的 t 是时间。燃气按体积计的热值单位为 J/m³。</p>`:rules.map(([f,w],i)=>(tab===1?i<5:tab===2?i>=5&&i<16:i>=16)?`<div class="entry"><b>${f}</b><p>${w}</p></div>`:'').join('')))}
+function book(tab=0){dialog('公式图鉴',`<div class="row wrap end">${['字母与单位','热学','电路','电功与电热'].map((s,i)=>`<button class="${tab===i?'blue':'quiet'}" onclick="book(${i})">${s}</button>`).join('')}</div>`+(tab===3?meterLink():'')+(tab===0?`<table class="book"><tr><th>符号</th><th>物理量</th><th>常用单位</th></tr>${units.map(([s,n,u,c])=>`<tr><td><b>${s}</b></td><td>${n}</td><td>${u} · ${c}</td></tr>`).join('')}</table><p>W = Pt 中，左边 W 是电功。1000 W 中，右边 W 是瓦特。热学的 Δt 是温差，电学的 t 是时间。燃气按体积计的热值单位为 J/m³。</p>`:rules.map(([f,w],i)=>(tab===1?i<5:tab===2?i>=5&&i<16:i>=16)?`<div class="entry"><b>${f}</b><p>${w}</p></div>`:'').join('')))}
 function stats(){dialog('学习记录',`<p class="tip">${local?'进度仅保存在当前浏览器。':'当前浏览器无法保存，关闭后进度会丢失。'} 闪电挑战最高答对 ${db.best} 题。</p><table class="book"><tr><th>岛屿</th><th>闯关答对 / 已答</th><th>星星</th></tr>${islands.map((s,i)=>{let a=levels.map((l,j)=>db.stat[i+'-'+j]||[0,0]);return `<tr><td>${s}</td><td>${sum(a.map(x=>x[0]))} / ${sum(a.map(x=>x[1]))}</td><td>${earned(i)} / 21</td></tr>`}).join('')}</table>${location.protocol==="file:"?"":'<button class="quiet" style="margin-bottom:20px" onclick="offline(this)">下载离线版</button>'}<h3>各项正确率</h3>${levels.map((l,j)=>{let a=islands.map((s,i)=>db.stat[i+'-'+j]||[0,0]),n=sum(a.map(x=>x[1])),p=n?Math.round(sum(a.map(x=>x[0]))*100/n):0;return `<div class="row between">${l}<b>${n?p+'%':'未练习'}</b></div><div class="track"><i style="width:${p}%"></i></div>`}).join('')}<button class="blue" onclick="wrong()">复习错题 · ${mistakes().length}</button>`)}
 function make(id,q,a,b,why,extra={}){return {id,q,a,opts:[a,...b],why,...extra}}
 function bank(z,l){
@@ -79,12 +79,17 @@ else stage=`<rect x="13" y="40" width="174" height="75" rx="16" fill="#18476a"/>
 return `<svg class="visual" aria-hidden="true" viewBox="0 0 200 132">${stage}</svg>`
 }
 const current=()=>game.a[game.i]
+function meterFor(x){
+  if(x.name==='电能表闪灯')return 3200
+  if(x.name==='查电能表'||x.topic==='0.5 kW·h')return 3000
+}
 function render(){
 let g=game,x=current(),speed=g.type==='speed',normal=g.type==='normal'||g.type==='trip',chain=g.l===6
 g.locked=false;g.order=shuffle(x.opts)
 let guide=!db.guide&&normal,notes=chain&&guide?g.log.map(({x},i)=>'<span class="note">'+(i+1)+' · '+x.a+'</span>').join(''):''
 page(normal?islands[zone]+' · '+g.title:g.title,`<div class="row between"><b class="badge">${speed?'<span id="time">60</span> 秒':(chain?'步骤 ':'第 ')+(g.i+1)+' / '+g.a.length}</b><b id="score">答对 ${g.score} 题</b></div><div class="track"><i id="fill" style="width:${speed?100:g.i/g.a.length*100}%"></i></div>
 ${x.scene?`<div class="scene">${visual(x)}<div><strong>${x.name}</strong>${guide?x.scene.replace(/\d+(?:\.\d+)?(?:×10⁷)?\s*(?:kW·h|kW|kJ|kg|mA|Ω|℃|m³|J\/\(kg·℃\)|J\/kg|J\/m³|J|W|V|A|s|min|h|g)?/g,v=>'<mark>'+v+'</mark>'):x.scene}</div></div>`:''}
+${!speed && guide && meterFor(x)?meterLink(meterFor(x),true):''}
 ${notes?'<div class="notes">'+notes+'</div>':''}
 ${x.symbol?'<div class="symbol" style="font-size:'+(x.symbol.length>3?'29':'52')+'px">'+x.symbol+'</div>':''}
 <h2 class="question">${x.q}</h2><div class="opts ${g.order.some(v=>v.length>8)?'long':''}">${g.order.map((v,i)=>`<button class="opt" onclick="pick(${i})"><b>${'ABCD'[i]}</b><span>${v}</span></button>`).join('')}</div><div id="result" aria-live="polite"></div>
@@ -141,6 +146,7 @@ if(!ok&&diagnose(x,v))extra='<p>'+diagnose(x,v)+'</p>'+extra
 let monster=g.type==='review'?'<p>'+ (db.wrong[x.id]?'怪兽剩余挑战次数 '+(3-db.wrong[x.id].n):'已消灭这只怪兽！')+'</p>':''
 document.querySelector('#result').innerHTML=`<div class="feedback ${ok?'':'bad'}"><h3>${ok?'答对了':'再看一遍'} · ${x.a}</h3>${g.type==='trip'&&g.i===0?'':connect(x)}<p>${x.why}</p>${extra}${monster}</div>`
 document.querySelector('#fill').style.width=(g.i+1)*100/g.a.length+'%'
+if(meterFor(x)&&!document.querySelector('.meter-mini'))document.querySelector('#result').insertAdjacentHTML('beforeend',meterLink(meterFor(x),true))
 let f=document.querySelector('#foot');f.innerHTML=`<small>${ok?'本题已掌握':'已加入错题怪兽'}</small><button class="blue" onclick="next()">${g.i===g.a.length-1?'查看战绩':g.l===6?'下一步':'下一题'}</button>`
 f.scrollIntoView({block:'nearest',behavior:'smooth'})
 }
@@ -174,12 +180,21 @@ document.querySelectorAll('#slot button,#tokens button').forEach(b=>b.disabled=t
 document.querySelector('#check').innerHTML=`<div class="feedback ${ok?'':'bad'}"><h3>${ok?'拼对了':'再看一遍'} · ${x.a}</h3>${x.why}</div><button class="blue end" onclick="++game.i===game.a.length?finish():assemble()">${g.i===g.a.length-1?'查看战绩':'下一题'}</button>`
 }
 home()
+function enterMeter(){
+  if(location.hash==='#meter'&&!document.querySelector('#meter-lab')){
+    select(3)
+    openMeter()
+  }
+}
+window.addEventListener('hashchange',enterMeter)
+enterMeter()
 async function offline(btn){
 btn.disabled=true;btn.textContent='正在打包…'
 try{
-let [css,bank,js,img]=await Promise.all(['style.css','data.js','game.js','sky.webp'].map(async f=>{let r=await fetch(f);if(!r.ok)throw Error();return f==='sky.webp'?r.blob():r.text()}))
+let [css,bank,meter,js,img]=await Promise.all(['style.css?v=imp1','data.js','meter.js?v=imp1','game.js?v=imp1','sky.webp'].map(async f=>{let r=await fetch(f);if(!r.ok)throw Error();return f==='sky.webp'?r.blob():r.text()}))
 let pic=await new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(img)})
-let html='<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理奇航 · 离线版</title><style>'+css.replaceAll('sky.webp',()=>pic)+'</style><body><main id="app"></main><dialog id="box"></dialog><script>'+bank+'\n'+js+'<\/script></body></html>'
+let html='<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>物理奇航 · 离线版</title><style>'+css.replaceAll('sky.webp',()=>pic)+'</style><body><main id="app"></main><dialog id="box"></dialog><script>'+bank+'\n'+meter+'\n'+js+'<\/script></body></html>'
 let link=document.createElement('a');link.href=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));link.download='物理奇航_九年级热学与电学.html';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000);btn.textContent='再次下载离线版'
 }catch{btn.textContent='下载失败，点此重试'}btn.disabled=false
 }
+
