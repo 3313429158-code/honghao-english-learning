@@ -77,17 +77,56 @@ const sprites=[
 ".bb.............|.bgb.bbbbb......|.bgbbrrrrrbb....|.bgooooorrrobbb.|.bgoooooorrrrb..|.bgbrrooorrrb...|.bgbbbrrroorrb..|.bgb..bbbrroorb.|.bgb.....bbbbbb.|.bgb............|.bgb............|.bgb............|.bgb............|.bbb............"
 ]
 function art(i){let a=sprites[i].split('|'),color={b:'#243943',y:'#ffcc43',o:'#ff8b34',w:'#fffdf2',l:'#a4dc54',g:'#36a578',s:'#869ca9',r:'#e9573d',a:'#80e7ff',c:'#438fef',p:'#aa85fa'};return '<svg aria-hidden="true" class="pixel p'+i+'" viewBox="0 0 '+Math.max(...a.map(l=>l.length))+' '+a.length+'" shape-rendering="crispEdges">'+Object.entries(color).map(([k,c])=>'<path fill="'+c+'" d="'+a.map((l,y)=>[...l].map((z,x)=>z==k?'M'+x+' '+y+'h1v1h-1z':'').join('')).join('')+'"/>').join('')+'</svg>'}
-</script><script>const $=s=>document.querySelector(s), app=$('#app'), pop=$('#pop'),K='trek-six-2026-v1', units=['Moving to a new place','The power of art','Protecting ourselves','Forces and movement','Simple machines','City life'],zh=['搬到新地方','艺术与表达','自我保护','力与运动','发明与简单机械','城市生活'],poses={a:'adj.',v:'v.',n:'n.',d:'adv.',p:'词组',i:'pron.',name:'专有名词',r:'prep.'}
+</script><script src="../hongren/hongren-study-desk/learning-rewards.js?v=wordtrek-autograde-20261230"></script><script>const $=s=>document.querySelector(s), app=$('#app'), pop=$('#pop'),K='trek-six-2026-v1', units=['Moving to a new place','The power of art','Protecting ourselves','Forces and movement','Simple machines','City life'],zh=['搬到新地方','艺术与表达','自我保护','力与运动','发明与简单机械','城市生活'],poses={a:'adj.',v:'v.',n:'n.',d:'adv.',p:'词组',i:'pron.',name:'专有名词',r:'prep.'}
 const clean=s=>s.replace(/[\[\]]/g,''),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'), core=bank.filter(x=>!x.extra),by=id=>bank.find(w=>w.id===id),only=(u,a=bank)=>a.filter(x=>!u||x.u==u),ph=x=>x.pos=='p',blank=()=>({rec:{},pts:0,u:1,sound:true}),shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let real=blank(),demo=false,db=real,screen='home',u=1,filter='all',group=0,mode='card',tab='all',unitFilter=0,query='',run,ctx,token,storeOk=true
 try{real=JSON.parse(localStorage.getItem(K))||real;db=real;localStorage.setItem(K,JSON.stringify(db))}catch{storeOk=false}
 const save=()=>{if(!demo)try{localStorage.setItem(K,JSON.stringify(db))}catch{storeOk=false}},record=w=>db.rec[w.id]||{},known=w=>!!record(w).done,errors=()=>bank.filter(w=>record(w).err),due=()=>bank.filter(w=>record(w).due<=Date.now()&&!record(w).err),done=a=>a.filter(known).length,bar=(n,total)=>'<div class="bar"><i style="width:'+100*n/total+'%"></i></div>'
+const garden=window.HongrenRewards, gardenURL='../hongren/hongren-study-desk/spirit-garden/';
+let walletChain=Promise.resolve(),walletReady=false,settling=0;
+function walletPoints(){if(demo)return db.pts;try{return garden.get().points}catch{return null}}
+function walletText(){let p=walletPoints();return p===null?'待同步':String(p)}
+function walletPending(){return !demo&&(!walletReady||(real.walletQueue||[]).length>0)}
+function refreshWallet(){const el=$('#gardenBalance');if(el)el.textContent=walletText();const label=$('#walletStatus');if(label)label.textContent=walletPending()?' · 待同步':''}
+function openGarden(){if(demo)return note('老师试做不会修改灵兽园积分');location.href=gardenURL}
+function saveReal(){try{localStorage.setItem(K,JSON.stringify(real))}catch{storeOk=false}}
+function flushWallet(){
+ const work=async()=>{
+  if(!garden?.recordWordTrekBatch)return null;
+  let pending=(real.walletQueue||[]).slice();
+  const batch=pending.slice(0,500);
+  let result=await garden.recordWordTrekBatch(Math.max(0,Math.floor(Number(real.pts)||0)),batch);
+  if(!result)return null;
+  walletReady=true;
+  real.walletQueue=(real.walletQueue||[]).filter(x=>!Object.hasOwn(result.receipts,x.id));
+  saveReal();refreshWallet();
+  if(real.walletQueue.length&&batch.length===500)queueMicrotask(()=>flushWallet());
+  return result.receipts;
+ };
+ walletChain=walletChain.then(work,work).catch(()=>null);
+ return walletChain;
+}
+function newReceiptId(){return 'wt-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2)}
+async function awardPoints(delta){
+ if(delta===0){save();return 0}
+ if(demo){let old=db.pts;db.pts=Math.max(0,old+delta);return db.pts-old}
+ const entry={id:newReceiptId(),delta};
+ (real.walletQueue??=[]).push(entry);saveReal();settling++;
+ try{
+  const receipts=await flushWallet();
+  if(!receipts||!Object.hasOwn(receipts,entry.id)){note('积分待同步，答题记录已保留');return 0}
+  return receipts[entry.id];
+ }finally{settling--;refreshWallet()}
+}
+if(garden)window.addEventListener(garden.event,refreshWallet);
+window.addEventListener('pageshow',()=>{if(!demo)flushWallet()});
+window.addEventListener('online',()=>{if(!demo)flushWallet()});
 function note(msg){clearTimeout(token);$('#toast').textContent=msg;$('#toast').classList.add('show');token=setTimeout(()=>$('#toast').classList.remove('show'),2300)}
 function ding(ok){if(!db.sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();ctx.resume();let o=ctx.createOscillator(),g=ctx.createGain(),t=ctx.currentTime;o.type=ok?'sine':'triangle';o.frequency.value=ok?680:245;o.frequency.setValueAtTime(ok?950:156,t+.09);g.gain.setValueAtTime(.065,t);g.gain.exponentialRampToValueAtTime(.0001,t+.27);o.connect(g).connect(ctx.destination);o.start();o.stop(t+.28)}catch{}}
 function say(t){try{speechSynthesis.cancel();let a=new SpeechSynthesisUtterance(t.replace(/\.\.\./g,', '));a.lang='en-GB';a.rate=.85;a.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))note('未找到可用的英语语音，请换用系统浏览器。')};speechSynthesis.speak(a)}catch{note('此浏览器不支持朗读，可用系统浏览器打开。')}}
 function sound(w,full=false){return '<button class="ic" aria-label="朗读'+(full?'例句':'词条')+'" onclick="say('+(full?'clean(':'')+'by(\''+w.id+'\').'+(full?'eg)':'e')+')">'+icon('sound')+'</button>'}
 function head(){
- $('#head').innerHTML=`<button class="brand" onclick="home()">${art(0)}单词远征队</button><nav>${['单元闯关','词汇手册','错题本'].map((s,i)=>`<button class="${(i==1?screen=='book':i==2?screen=='errors':!['book','errors'].includes(screen))?'active':''}" onclick="${['home()','openBook()','wrong()'][i]}">${icon(['map','book','err'][i])}${s}${i==2&&errors().length+specialBad(0).length+specialBad(1).length+storyMiss().length?'<sup>'+(errors().length+specialBad(0).length+specialBad(1).length+storyMiss().length)+'</sup>':''}</button>`).join('')}</nav><div class="row tools"><button class="score" onclick="settings()">${art(9)} ${db.pts} <span>积分</span></button><button class="ic" aria-label="切换答题音效" onclick="db.sound=!db.sound;save();head();note(db.sound?'答题音效已开启':'答题音效已关闭')">${icon(db.sound?'sound':'mute')}</button><button class="ic" aria-label="练习设置" onclick="settings()">${icon('gear')}</button></div>`
+ $('#head').innerHTML=`<button class="brand" onclick="home()">${art(0)}单词远征队</button><nav>${['单元闯关','词汇手册','错题本'].map((s,i)=>`<button class="${(i==1?screen=='book':i==2?screen=='errors':!['book','errors'].includes(screen))?'active':''}" onclick="${['home()','openBook()','wrong()'][i]}">${icon(['map','book','err'][i])}${s}${i==2&&errors().length+specialBad(0).length+specialBad(1).length+storyMiss().length?'<sup>'+(errors().length+specialBad(0).length+specialBad(1).length+storyMiss().length)+'</sup>':''}</button>`).join('')}</nav><div class="row tools"><button class="score" onclick="openGarden()" aria-label="打开灵兽园">${art(9)} <span id="gardenBalance">${walletText()}</span> <span>${demo?'试做积分':'灵兽积分'}</span><small id="walletStatus">${walletPending()?' · 待同步':''}</small></button><button class="ic" aria-label="切换答题音效" onclick="db.sound=!db.sound;save();head();note(db.sound?'答题音效已开启':'答题音效已关闭')">${icon(db.sound?'sound':'mute')}</button><button class="ic" aria-label="练习设置" onclick="settings()">${icon('gear')}</button></div>`
 }
 function view(s,html){pop.close();screen=s;head();app.innerHTML=(demo?'<div class="notice">试做中 · 不影响学习记录 <button onclick="trial()">退出试做</button></div>':'')+(!storeOk?'<p>浏览器未允许本地存储，本次进度仅在页面内有效。</p>':'')+html;window.scrollTo(0,0)}
 if(typeof pop.showModal!='function'){
@@ -96,13 +135,13 @@ pop.showModal=function(){this.style.display='block';this.setAttribute('open','')
 pop.close=function(){this.style.display='none';this.removeAttribute('open');this.open=false}
 }
 function modal(title,c){pop.innerHTML=`<div class="row between"><h2>${title}</h2><button class="ic" onclick="pop.close()" aria-label="关闭">${icon('cross')}</button></div>${c}`;pop.showModal()}
-function settings(){modal('练习设置',`<p>答对 +2 分，答错或选“暂时不会”扣 5 分。翻卡不计分，使用提示后答对只作练习。总分最低为 0。手写答案未匹配时可选“待核对”，暂不计分。由老师在同一浏览器的错题本确认。连对次数和星星单独记录，不额外加分。</p><p>词条连续答对两次，且至少一次是默写、拼组或填空，才算掌握。＊ 表示课标二级词，也参加拼写。答错后进入错题本，重新掌握后移出。故事探险、介词和过去式专项另计，重做答对即可移出。</p><p>掌握后隔 1、3、7 天安排回顾。进度只保存在当前设备的这个浏览器里。</p><button class="primary wide" onclick="trial()">${demo?'退出试做':'进入老师试做'}</button><p class="muted">试做从空白进度开始，退出后恢复原记录。</p>`)}
-function trial(){island=0;demo=!demo;db=demo?blank():real;home()}
+function settings(){modal('练习设置',`<p>答对 +2 分，答错或选“暂时不会”扣 5 分。翻卡不计分，使用提示后答对只作练习。总分最低为 0。默写和填空提交后自动批改，认可已整理的正确变体。积分与宏仁的灵兽园共用，原来独立积累的余额仅转入一次。未同步的积分会在本机保留并重试。连对次数和星星单独记录，不额外加分。</p><p>词条连续答对两次，且至少一次是默写、拼组或填空，才算掌握。＊ 表示课标二级词，也参加拼写。答错后进入错题本，重新掌握后移出。故事探险、介词和过去式专项另计，重做答对即可移出。</p><p>掌握后隔 1、3、7 天安排回顾。进度只保存在当前设备的这个浏览器里。</p><button class="primary wide" onclick="trial()">${demo?'退出试做':'进入老师试做'}</button><p class="muted">试做从空白进度开始，退出后恢复原记录。</p>`)}
+function trial(){if(settling)return note('请等待积分同步');island=0;demo=!demo;db=demo?blank():real;home()}
 function home(){let n=done(core),curr=only(db.u,core).some(w=>!known(w))?db.u:(core.find(w=>!known(w))||{}).u||1
 view('home',`<section class="hero"><div class="inner"><div class="tag">${icon('book')} 沪教版 · 六年级上册</div><h1>单词大冒险</h1><p>6 个单元 <b>·</b> 66 个单词 <b>·</b> 27 个词组与表达</p>
 <div class="row actions"><button class="primary" onclick="unit(${curr})">${icon('game')}${Object.keys(db.rec).length?'继续闯关':'开始闯关'}</button><button class="plain" onclick="mix()">${icon('shuffle')}混合练习</button></div></div></section>
 ${errors().length+due().length?`<div class="review row between"><b>待回顾 ${due().length} 项 · 错题 ${errors().length} 项</b><button onclick="revisit()">复习一组</button></div>`:''}
-${holds().length?'<div class="review row between"><b>有 '+holds().length+' 项手写答案待核对</b><button onclick="wrong()">去错题本</button></div>':''}${storyDoor(island||curr)}${lobby(island||curr)}<div class="boost"><button onclick="special(0)">${art(7)}<section>介词与搭配<small>情境练习 · 50 题</small></section></button><button onclick="special(1)">${art(2)}<section>不规则动词<small>过去式 · 68 组</small></section></button><button onclick="openBook(0,'extra')">${art(4)}<section>课文搭配<small>分单元 · 200 条</small></section></button></div>
+${holds().length?'<div class="review row between"><b>有 '+holds().length+' 项历史默写答案待批改</b><button onclick="wrong()">去错题本</button></div>':''}${storyDoor(island||curr)}${lobby(island||curr)}<div class="boost"><button onclick="special(0)">${art(7)}<section>介词与搭配<small>情境练习 · 50 题</small></section></button><button onclick="special(1)">${art(2)}<section>不规则动词<small>过去式 · 68 组</small></section></button><button onclick="openBook(0,'extra')">${art(4)}<section>课文搭配<small>分单元 · 200 条</small></section></button></div>
 <div class="row between title"><h2>${art(10)}单元关卡</h2><div class="overall">词表已掌握 <strong>${n}</strong> / 93 ${bar(n,93)}</div></div>
 <div class="grid">${units.map((name,i)=>{let a=only(i+1,core),j=done(a);return `<button class="unit c${i+1} ${curr==i+1&&j<a.length?'current':''}" onclick="unit(${i+1})"><div class="row between"><span class="level">UNIT 0${i+1}</span>${art([3,7,8,2,1,5][i])}</div><h3>${name}</h3><div class="sub">${zh[i]}</div><div class="supp">另有 ${only(i+1).filter(w=>w.extra===1).length} 条课文搭配</div><div class="row between counts"><span>${a.filter(w=>!ph(w)).length} 单词${a.some(ph)?' · '+a.filter(ph).length+' 词组':''}</span><b>${j===a.length?'已通关':j+' / '+a.length}</b></div>${bar(j,a.length)}</button>`}).join('')}</div>
 <footer>词表第 78–79 页 · 另收录 200 条课文搭配、16 个专有名词 <button onclick="settings()">规则与试做</button></footer>`)}
@@ -136,7 +175,7 @@ function tabTo(f){tab=f;book();$('input').value=query}
 function list(a){return a.map(w=>`<div class="entry"><button onclick="detail('${w.id}')"><span><strong>${w.e}</strong> ${w.s?'＊':''}<small>U${w.u} · p.${w.p} · ${label(w)}${known(w)?' · 已掌握':record(w).err?' · 待巩固':''}</small></span><span>${w.z}</span></button>${sound(w)}</div>`).join('')}
 function rows(){let a=only(unitFilter).filter(w=>accepts(w,tab)&&norm(w.e+' '+w.z).includes(norm(query)));$('#rows').innerHTML=`<div class="row between"><span class="muted">共 ${a.length} 项 · 点词条看例句</span>${a.length?'<button class="text" onclick="studyRows()">翻卡复习</button>':''}</div>${list(a)}`;window.filtered=a}
 function studyRows(){let a=window.filtered;if(a.length<=8)return begin(a,'card','book');modal('选择一组翻卡', '<p>按当前筛选结果分组，每组最多 8 项。</p><div class="sets">'+groups(a).map((g,i)=>`<button onclick="begin(groups(window.filtered)[${i}],'card','book')">第 ${i+1} 组 · ${g.length} 项</button>`).join('')+'</div>')}
-function detail(id){let w=by(id);modal(w.e,`<div class="row">${sound(w)} ${meta(w)}</div><h3>${w.z}</h3>${example(w)}<p>Unit ${w.u} · 课本第 ${w.p} 页 · ${label(w)}</p><button class="primary wide" onclick="unit(${w.u})">进入本单元</button>`)}
+function detail(id){let w=by(id);modal(w.e,`<div class="row">${sound(w)} ${meta(w)}</div><h3>${w.z}</h3>${record(w).err&&record(w).missEntry?'<div class="feedback no"><small>上次填写</small><div>'+esc(record(w).missEntry)+'</div><small>课本写法</small><div>'+esc(w.e)+'</div></div>':''}${example(w)}<p>Unit ${w.u} · 课本第 ${w.p} 页 · ${label(w)}</p><button class="primary wide" onclick="unit(${w.u})">进入本单元</button>`)}
 function wrong(){let a=errors(),b=due();view('errors',`<div class="row title between"><h2>${icon('err')} 错题本</h2><button class="plain" onclick="home()">返回地图</button></div><div class="panel">${reviewBlock()}${showTasks()}<div class="row between"><h3>词汇待巩固 · ${a.length} 项</h3>${a.length?'<button class="primary" onclick="begin(errors().sort((x,y)=>record(x).last-record(y).last).slice(0,8),\'retry\',\'errors\')">重练错题</button>':''}</div>${a.length?list(a):'<div class="empty">'+art(4)+'<h3>暂无词汇错题</h3><p>答错或标为“再学”的词会留在这里。</p></div>'}<hr><div class="pills"><button class="pill" onclick="special(0)">搭配错题 · ${specialBad(0).length}</button><button class="pill" onclick="special(1)">过去式错题 · ${specialBad(1).length}</button></div><div class="row between"><h3>到期复习 · ${b.length} 项</h3>${b.length?'<button class="plain" onclick="begin(due().slice(0,8),\'retry\',\'errors\')">开始回顾</button>':''}</div>${b.length?list(b):'<p>掌握过的词条会在下一次复习时回来，间隔依次为 1、3、7 天。</p>'}</div>`)}
 function meta(w){return (w.extra==2?'专有名词':w.ipa?poses[w.pos]+' /'+w.ipa+'/':'词组')+(w.s?' · ＊课标二级词':'')}
 function example(w){return `<div class="example"><span>${w.eg.split('[').join('<mark>').split(']').join('</mark>')}</span>${sound(w,true)}</div>`}
@@ -350,7 +389,7 @@ function pastAnswer(x,ans){
  return parts.length===allowed.length&&new Set(parts).size===parts.length&&parts.every(p=>allowed.includes(p))
 }
 function blockOrder(x,key){
- return x===key||key==='put out the fire'&&x==='put the fire out'||key==='up and down'&&x==='down and up'
+ return norm(x)===norm(key)||typedAnswer(x,key)
 }
 function fillOK(r,x){
  const t=norm(x)
@@ -365,48 +404,34 @@ function fillOK(r,x){
  return typedAnswer(x,r.w.e)
 }
 function holds(){return db.vocabCheck||(db.vocabCheck=[])}
-function manualBox(r,x){
- r.judging=true;r.entry=x
- document.querySelectorAll('.question button:not(.ic),.question input').forEach(e=>e.disabled=true)
- $('.skip').hidden=true
- $('#feedback').innerHTML=`<section class="toReview"><b>写法不同，先不扣分</b><p>你填的是　<strong>${esc(x)}</strong></p><p>课本写法　<strong>${esc(r.w.e)}</strong></p><p>${esc(studyCue(r.w,r.kind))}</p><small>如果你觉得自己的写法也对，可以留给老师核对。</small><div class="checkbuttons"><button class="plain" onclick="decideEntry(false)">我写错了 −5</button><button class="primary" onclick="decideEntry(true)">待核对 · 不扣分</button></div></section>`
- $('#feedback').scrollIntoView({block:'nearest'})
-}
-function decideEntry(hold){
- let r=run
- if(screen!=='quiz'||r.lock||!r.judging)return
- r.judging=false
- if(!hold)return finish(false)
- let queue=holds(),dupe=queue.some(v=>v.wid===r.w.id&&v.kind===r.kind&&v.slot===r.slot&&norm(v.text)===norm(r.entry))
- if(!dupe){
-  db.vocabSeq=(db.vocabSeq||0)+1
-  queue.push({id:db.vocabSeq,wid:r.w.id,kind:r.kind,slot:r.slot,ans:r.ans,text:r.entry,hint:r.hint,at:Date.now()})
- }
- r.held.push(r.w);r.lock=true;save();head();next()
-}
 function reviewBlock(){
- if(!holds().length)return ''
- return `<div class="toReview"><div class="row between"><b>待核对 · ${holds().length} 项</b><button class="plain" onclick="checkOne(holds()[0].id)">老师核对</button></div><small>待核对的答案暂不计分，也不算错题。请老师在这台设备上逐条确认。</small></div>`
+ if(!holds().length)return '';
+ return `<div class="toReview"><div class="row between"><b>旧版未批改 · ${holds().length} 项</b><button class="primary" onclick="autoResolveHistory()">自动批改</button></div><small>这些是旧版暂未计分的答案。点击后按本次规则自动批改并计分，已练习过的新掌握记录保留。</small></div>`
 }
-function checkOne(id){
- let h=holds().find(q=>q.id===id);if(!h)return
- let w=by(h.wid)
- let prompt=h.kind==='type'?'':h.kind==='gap'?w.e.slice(0,h.slot)+'____'+w.e.slice(h.slot+h.ans.length):w.e.split(' ').map((v,i)=>i===h.slot?'____':v).join(' ')
- modal('老师核对',`<div class="toReview"><small>第 1 / ${holds().length} 项 · U${w.u} · ${modes[h.kind][0]}</small><p><b>${esc(studyCue(w,h.kind))}</b></p>${prompt?'<p>'+esc(prompt)+'</p>':''}<p>学生填写　<strong>${esc(h.text)}</strong></p><p>课本写法　<strong>${esc(w.e)}</strong></p><small>${h.hint?'这题用过提示，答对不加分。':''}确认后更新积分。${record(w).last>=h.at?'这条词汇之后练过，保留较新的掌握记录。':''}</small><div class="checkbuttons"><button class="primary" onclick="resolveEntry(${id},true)">答对了${h.hint?'':' +2'}</button><button class="plain" onclick="resolveEntry(${id},false)">写错了 −5</button></div></div>`)
-}
-function resolveEntry(id,ok){
- const items=holds(),i=items.findIndex(h=>h.id===id)
- if(i<0||screen!=='errors')return
- let h=items.splice(i,1)[0],w=by(h.wid)
- if(record(w).last>=h.at){db.pts=Math.max(0,db.pts+(ok?(h.hint?0:2):-5));save()}
- else grade(w,h.kind,ok,h.hint)
- wrong();note(ok?'已确认正确':'已确认写错')
+let historicBusy=false;
+async function autoResolveHistory(){
+ if(historicBusy||screen!=='errors')return;
+ historicBusy=true;
+ let items=holds().slice(),count=0;
+ try{
+  for(let h of items){
+   let w=by(h.wid);if(!w)continue;
+   let i=holds().findIndex(x=>x.id===h.id);if(i<0)continue;
+   let ok=fillOK({w,kind:h.kind,slot:h.slot,ans:h.ans},h.text);
+   holds().splice(i,1);
+   if(record(w).last>=h.at)await awardPoints(ok?(h.hint?0:2):-5);
+   else await grade(w,h.kind,ok,h.hint,h.text);
+   if(ok)count++;
+   save();
+  }
+  if(screen==='errors'){wrong();note('历史答案已批改，答对 '+count+' 项')}
+ }finally{historicBusy=false}
 }
 function uniqueDraw(a){let seen=new Set();return a.filter(w=>{let key=norm(w.e);if(seen.has(key))return false;seen.add(key);return true})}
 function studyCue(w,m){
  let text=w.z.replace(/（用 [a-z]+）/gi,'')
  if(m==='type'){
- let cues={'ago':'以前（放在一段时间之后）','once':'曾经（一度）','wait for':'等待……（后面可接等待的人或物）','look at':'看……（后面可接所看的事物）','away from':'远离……（表示方向）','ask someone for help':'向某人求助（写出“某人”）','everyday':'日常的（形容词，修饰名词）','do sport':'做运动','take photos':'拍照','make new friends':'交新朋友（朋友用复数）','throw snowballs':'扔雪球（雪球用复数）','share ... with ...':'与某人分享某物','more than':'超过（表示数量）','over 600 years':'超过六百年','in the world':'在世界上','around the world':'在世界各地','lots of':'许多（表示数量）','make ... from ...':'用某种材料制作某物','tell stories':'讲故事','play in a concert':'在音乐会上演奏','go ice skating':'去滑冰','every day':'每天（作时间状语）','break':w.z+'（写动词原形）','take off':'脱下（衣物）','simple machines':'简单机械（复数）'}
+ let cues={'call for help':'呼救；求助（完整的三个词）','ago':'以前（放在一段时间之后）','once':'曾经（一度）','wait for':'等待……（后面可接等待的人或物）','look at':'看……（后面可接所看的事物）','away from':'远离……（表示方向）','ask someone for help':'向某人求助（写出“某人”）','everyday':'日常的（形容词，修饰名词）','do sport':'做运动','take photos':'拍照','make new friends':'交新朋友（朋友用复数）','throw snowballs':'扔雪球（雪球用复数）','share ... with ...':'与某人分享某物','more than':'超过（表示数量）','over 600 years':'超过六百年','in the world':'在世界上','around the world':'在世界各地','lots of':'许多（表示数量）','make ... from ...':'用某种材料制作某物','tell stories':'讲故事','play in a concert':'在音乐会上演奏','go ice skating':'去滑冰','every day':'每天（作时间状语）','break':w.z+'（写动词原形）','take off':'脱下（衣物）','simple machines':'简单机械（复数）'}
  if(cues[w.e])return cues[w.e]
 }
 if(m==='prep'||m==='scene'||m==='link')return text
@@ -426,7 +451,7 @@ function question(){
  let opts=[w],avoid=['learn about|look at','daily|everyday','in the air|in the sky','every day|everyday','move fast|more quickly','get hurt|break','emergency worker|call an ambulance','a big force|a small force','go over|cross a bridge','look like|look real','lots of|hundreds of','everyday|basic','someone|anyone','take a trip|go to school','call for help|ask someone for help','movement|in movement','artist painter','raise money|raise money for','a drop of|a drop of water','get into|get into the zoo','in the world|around the world','on one side|on the other side','take a look at|look at','make ... from ...|make art from anything','go ice skating|ski','be good at|be famous for','simple easy','in the morning|in the afternoon','meet the neighbours|make new friends','with a small force|a small force','take the underground|by underground','nobody anyone','push|push down','break|break one\'s arm','make life easier|make our lives easier','wear a helmet|put on the helmet','one month ago|a long time ago','go over|go up']
  let pool=shuffle(bank).filter(x=>w.extra==2?x.extra==2:ph(w)==ph(x)&&x.u==w.u&&x.extra!=2).sort((x,y)=>(x.pos!=w.pos)-(y.pos!=w.pos))
  for(let x of pool.concat(shuffle(core).filter(x=>x.pos==w.pos),shuffle(core).filter(x=>ph(w)==ph(x)))){
- if(opts.some(t=>t.e==x.e||t.e.includes(' '+x.e+' ')||t.z==x.z||norm(studyCue(x,m))===norm(studyCue(t,m))||norm(out(x))==norm(out(t))||avoid.some(s=>{let a=s.split(s.includes('|')?'|':' ');return a.includes(x.e)&&a.includes(t.e)})))continue
+ if(opts.some(t=>t.e==x.e||t.e.includes(' '+x.e+' ')||t.z==x.z||norm(studyCue(x,m))===norm(studyCue(t,m))||norm(out(x))==norm(out(t))||typedAnswer(out(x),out(t))||typedAnswer(out(t),out(x))||avoid.some(s=>{let a=s.split(s.includes('|')?'|':' ');return a.includes(x.e)&&a.includes(t.e)})))continue
  opts.push(x);if(opts.length==4)break}
  r.opts=shuffle(opts.map(out))
  html=(m=='en'?eng:m=='cn'?cn:'<div class="scene">'+w.eg.replace(/\[.*?\]/g,'<i>_____</i>')+'</div><p>'+studyCue(w,m)+'</p>')+`<div class="opts">${r.opts.map((v,i)=>`<button onclick="choose(${i})"><small>${'ABCD'[i]}</small>${v}</button>`).join('')}</div>`
@@ -438,7 +463,7 @@ function question(){
  if(m=='gap'){let a=w.e, n=a.length<5?1:a.length<9?2:3,starts=[...a].map((v,i)=>i).filter(i=>i>0&&/^[a-z]+$/i.test(a.slice(i,i+n))&&i+n<=a.length);let index=shuffle(starts)[0];r.slot=index;r.ans=a.slice(index,index+n);html+='<div class="term">'+a.slice(0,index)+'<em>'+'_'.repeat(n)+'</em>'+a.slice(index+n)+'</div>'}
  if(m=='prep'){let a=w.e.split(' '),ind=a.map((v,i)=>i).filter(i=>/^(of|to|at|from|by|on|out|in|after|over|through|up|off|back|with|into|away|for|upon|about|down|across|as|than|rather|around|instead|against|still|mind|across|under|before|forward|ahead|behind|well)$/.test(a[i]));let j=ind.length?ind[ind.length-1]:a.length-1;while(['...','something','somebody','oneself'].includes(a[j]))j--;if(['below the bridge','outside the city','inside an old clock','at the mouth of'].includes(w.e))j=0
  r.slot=j;r.ans=a[j].replace(/!$/,'');a[j]='<em>____</em>'+(a[j].endsWith('!')?'!':'');html+='<div class="term">'+a.join(' ')+'</div>'}
- if(m=='type')html+='<p>'+(w.extra==2?'按课本写出专有名词。':ph(w)?'可用 sb. 或 sth.，省略号可不填。':'按课本拼写英文。')+'</p>'
+ if(m=='type')html+='<p>'+(w.extra==2?'按课本写出专有名词。':ph(w)?'写出完整词组。可用 sb. 或 sth.，省略号可不填。':'按课本拼写英文。')+'</p>'
  html+='<form onsubmit="event.preventDefault();submitIt()"><input id="answer" maxlength="150" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" aria-label="输入答案" placeholder="'+(m=='type'?'输入英文':m=='gap'?'填缺少的字母或完整单词':'填空缺部分或完整词组')+'"><div class="row center"><button class="plain" type="button" onclick="hint()">提示</button><button id="submit" class="primary">核对答案</button></div></form><div id="hint"></div>'
  }
  view('quiz',`<div class="play"><div class="row between title"><button class="plain" onclick="back()">退出本轮</button><b>${modes[m][0]}</b><b>${r.i+1} / ${r.a.length}</b></div>${bar(r.i,r.a.length)}<section class="panel question"><div class="meta">UNIT ${w.u} · p.${w.p} · ${label(w)}</div>${html}<div id="feedback" aria-live="polite"></div>${m!='card'?'<button class="skip" onclick="finish(false)">暂时不会</button>':''}</section></div>`)
@@ -450,27 +475,26 @@ function pieces(){let r=run,bit=(i,selected)=>`<button class="tile" onclick="til
 function tile(i){let r=run;if(r.lock)return;if(r.taken.includes(i))r.taken.splice(r.taken.indexOf(i),1);else r.taken.push(i);pieces()}
 function submitIt(){let r=run;if(screen!='quiz'||r.lock||r.judging)return;let link=r.kind=='link',x=link?r.taken.map(i=>r.bits[i]).join(' '):$('#answer').value;if(!x.trim()||link&&r.taken.length<r.bits.length)return note(link?'还有词块没有用到':'请先填写答案');if(!link&&!tidy(x))return note('请填写英文答案')
  let ok=fillOK(r,x)
- if(!ok&&!link)return manualBox(r,x.trim())
- if(ok&&!link)r.entry=x.trim()
+ r.entry=x.trim()
  finish(ok)}
 function choose(i){if(run.lock||i<0||i>=run.opts.length)return;document.querySelectorAll('.opts button').forEach((b,j)=>{if(run.opts[j]==run.ans)b.classList.add('yes');else if(i==j)b.classList.add('no')});finish(run.opts[i]==run.ans)}
-function grade(w,m,ok,hint){
+async function grade(w,m,ok,hint,entry=''){
  let o=db.rec[w.id]||(db.rec[w.id]={});o.last=Date.now();let pts=m=='card'?0:!ok?-5:hint?0:2
- if(!ok){Object.assign(o,{missMode:m,err:true,done:false,n:0,write:false,stage:0,due:null});delete o.due}
+ if(!ok){Object.assign(o,{missMode:m,missEntry:entry,err:true,done:false,n:0,write:false,stage:0,due:null});delete o.due}
  else if(m!='card'&&!hint){o.n=(o.n||0)+1;if(['type','gap','prep','link'].includes(m))o.write=true
  if(o.n>=2&&o.write){if(!o.done||o.due<=Date.now()){o.stage=o.done?Math.min(o.stage+1,3):0;o.due=o.stage<3?Date.now()+[1,3,7][o.stage]*86400000:undefined}o.done=true;o.err=false}}
- let old=db.pts;db.pts=Math.max(0,old+pts);save();return db.pts-old
+ save();return awardPoints(pts)
 }
-function finish(ok){let r=run;if(screen!='quiz'||r.lock||r.judging)return;r.lock=true;let w=r.w,pts=grade(w,r.kind,ok,r.hint);r.pts+=pts;if(!ok)r.bad.push(w);else if(r.hint)r.hints++
+async function finish(ok){let r=run;if(screen!='quiz'||r.lock||r.judging||settling)return;r.lock=true;let w=r.w,pts=await grade(w,r.kind,ok,r.hint,r.entry);r.pts+=pts;if(!ok)r.bad.push(w);else if(r.hint)r.hints++;if(screen!=='quiz'||run!==r)return;
  if(r.kind=='card')return next()
  head();ding(ok);document.querySelectorAll('.question button:not(.ic),.question input').forEach(b=>b.disabled=true);$('.skip').hidden=true;
- $('#feedback').innerHTML=`<div class="feedback ${ok?'yes':'no'}"><b>${ok?(r.hint?'提示后答对':record(w).err?(record(w).write?'答对了，再独立答对一次移出错题本':'答对了，再练拼写、填空或拼组来巩固'):'答对了'):'已加入错题本'}${pts>0?' +'+pts:pts<0?' '+pts:''}</b>${r.entry&&tidy(r.entry)!==tidy(r.ans)?'<div class="myVariant">你的答案　'+esc(r.entry)+'</div><small>课本写法</small>':''}<div>${w.e} ${sound(w)}</div><span>${w.z}</span>${example(w)}</div><button class="primary wide" onclick="next()">${r.i+1==r.a.length?'查看本轮结果':'下一题'}</button>`;$('#feedback').scrollIntoView({block:'nearest',behavior:'smooth'})}
-function next(){let r=run;if(screen!='quiz'||!r.lock)return;if(++r.i<r.a.length)return question();let card=r.m=='card',a=r.a,weak=a.filter(w=>!known(w)&&!r.held.includes(w)),isUnit=r.from=='unit',advance=isUnit&&group+1<slices().length
+ $('#feedback').innerHTML=`<div class="feedback ${ok?'yes':'no'}"><b>${ok?(r.hint?'提示后答对':record(w).err?(record(w).write?'答对了，再独立答对一次移出错题本':'答对了，再练拼写、填空或拼组来巩固'):'答对了'):'答错了 · 已加入错题本'}${pts>0?' +'+pts:pts<0?' '+pts:walletPending()?' · 积分待同步':!ok?' · 积分最低为 0':''}</b>${r.entry&&(!ok||tidy(r.entry)!==tidy(r.ans))?'<div class="myVariant">你的答案　'+esc(r.entry)+'</div>':''}${!ok&&w.e==='call for help'?'<p>help 只是“帮助”。这里要写完整的呼救搭配 call for help。</p>':''}${!ok&&['gap','prep'].includes(r.kind)?'<p>空格答案　<strong>'+esc(r.ans)+'</strong></p>':''}<small>${ok?'课本写法':'正确答案'}</small><div>${w.e} ${sound(w)}</div><span>${w.z}</span>${example(w)}</div><button class="primary wide" onclick="next()">${r.i+1==r.a.length?'查看本轮结果':'下一题'}</button>`;$('#feedback').scrollIntoView({block:'nearest',behavior:'smooth'})}
+function next(){let r=run;if(screen!='quiz'||!r.lock||settling)return;if(++r.i<r.a.length)return question();let card=r.m=='card',a=r.a,weak=a.filter(w=>!known(w)&&!r.held.includes(w)),isUnit=r.from=='unit',advance=isUnit&&group+1<slices().length
  view('end',`<section class="panel end play">${art(9)}<h2>${card?'翻卡完成':'本轮完成'}</h2><h1>${r.held.length===a.length?'待核对':(a.length-r.bad.length-r.held.length)+' / '+(a.length-r.held.length)}</h1><p>${card?'自评认识':(r.held.length===a.length?'本轮积分 ':'答对 · 本轮积分 ')+(r.pts>0?'+':'')+r.pts}${r.hints?' · 提示后答对 '+r.hints+' 项':''}${r.held.length?' · 待核对 '+r.held.length+' 项':''} · 已掌握 ${done(a)} 项</p>
  <div class="row center results">${r.bad.length?'<button class="primary" onclick="begin(run.bad.slice(0,8),\'retry\',run.from)">重练本轮错题</button>':''}
  ${card?'<button class="primary" onclick="begin(run.a.slice(0,8),\'en\',run.from)">看英选中</button>':weak.length>r.bad.length?'<button class="primary" onclick="begin(run.a.filter(w=>!known(w)&&!run.held.includes(w)).slice(0,8),\'retry\',run.from)">巩固未掌握词</button>':''}
  ${advance?'<button class="plain" onclick="group++;setup()">下一关</button>':''}<button class="plain" onclick="back()">返回</button></div>${list(r.bad)}</section>`)}
-document.addEventListener('keydown',e=>{if(screen!='quiz'||pop.open||e.repeat||e.isComposing||e.keyCode===229)return;if(e.key=='Enter'&&run.lock){e.preventDefault();next()}else if(e.key=='Enter'&&run.kind=='card'&&!run.flip){e.preventDefault();flip()}else if('1234'.includes(e.key)&&$('.opts'))choose(+e.key-1)})
+document.addEventListener('keydown',e=>{if(screen!='quiz'||settling||pop.open||e.repeat||e.isComposing||e.keyCode===229)return;if(e.key=='Enter'&&run.lock){e.preventDefault();next()}else if(e.key=='Enter'&&run.kind=='card'&&!run.flip){e.preventDefault();flip()}else if('1234'.includes(e.key)&&$('.opts'))choose(+e.key-1)})
 let sp
 const hints='在早上|在那之前|在沈阳|具体到星期六|搬去某地|公园附近|在树下|为了更多空间|用旧物制成|欣赏作品|擅长|举例说明|因某事出名|画在石头表面|看起来像|穿过客厅|给你的建议|滑过小石头|呼救|为了拍片|在家|等待列车|在黄线后|使用之前|推开，远离我们|拉近，朝向我们|物体的速度|两者作比较|持续一段时间|用同样的力|掉进河里|在我们下方|在陆地上|在天空中|钟表里面|从高处到低处|进出大楼|在工作|在叶片边缘|世界各地|去学校|乘坐地铁|因购物的人而热闹|新旧交融|了解历史|在故宫博物院|参观某地|没有尝试就……|下午四点半之后|在城外'.split('|')
 function specialBad(t){return Object.keys(db['practice'+t]||{}).filter(i=>db['practice'+t][i]<0).map(Number)}
@@ -489,22 +513,21 @@ function specialQ(){
  view('specialQ',`<div class="play"><div class="row between title"><button class="plain" onclick="special(sp.t)">退出本轮</button><b>${t?'过去式':'介词与搭配'}</b><b>${i+1} / ${ids.length}</b></div>${bar(i,ids.length)}<div class="panel question">${prompt}${t?'<form onsubmit="event.preventDefault();specialA()"><input id="answer" placeholder="输入过去式" aria-label="输入过去式" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false"><button class="primary wide">核对答案</button></form>':'<div class="opts prepOpts">'+sp.opts.map((v,j)=>'<button onclick="specialA('+j+')"><small>'+'ABC'[j]+'</small>'+v+'</button>').join('')+'</div>'}<button class="skip" onclick="specialA(-1)">暂时不会</button><div id="feedback" aria-live="polite"></div></div></div>`)
  if(t&&innerWidth>700)$('#answer').focus()
 }
-function specialA(j){
- if(screen!=='specialQ'||sp.lock)return
+async function specialA(j){
+ if(screen!=='specialQ'||sp.lock||settling)return
  let {t,i,ids,stat}=sp,k=ids[i],a=t?verbs[k]:drills[k],val=j==-1?'':t?$('#answer').value.trim().toLowerCase():sp.opts[j],ans=t?a[1]:a[2]
  if(!val&&j!=-1)return note('请先输入过去式')
- if(t&&j!==-1&&!/^[a-z]+$/.test(tidy(val))&&!pastAnswer(val,ans))return note('请只写一个过去式。有两种写法时，任选一种即可。')
  let ok=t?pastAnswer(val,ans):val===ans
  sp.lock=true;stat[k]=ok?1:-1;if(!ok)sp.miss.push(k)
- let old=db.pts;db.pts=Math.max(0,db.pts+(ok?2:-5));save();head();ding(ok)
+ let active=sp,delta=await awardPoints(ok?2:-5);if(screen!=='specialQ'||sp!==active)return;save();head();ding(ok)
  document.querySelectorAll('.question button,.question input').forEach(el=>el.disabled=true)
  document.querySelectorAll('.opts button').forEach((b,l)=>{if(sp.opts[l]==ans)b.classList.add('yes');else if(l==j)b.classList.add('no')})
  let why=t?(k==0?'I / he / she / it 用 was，you / we / they 用 were。':a[0]=='read'?'过去式拼写不变，读作 /red/。':a[0]===a[1]?'原形和过去式拼写相同。':ans.includes('/')?'两种写法都正确。':'原形是 '+a[0]+'，意思是“'+a[2]+'”。'):a[4]
- $('#feedback').innerHTML=`<div class="feedback ${ok?'yes':'no'}"><b>${ok?'答对了 +2':'已收进专项错题'+(db.pts<old?' '+(db.pts-old):'')}</b><div class="explain"><strong>${t?a[0]+' → ':''}${ans}</strong><br>${why}</div></div><button class="primary wide" onclick="specialNext()">${i+1<ids.length?'下一题':'查看结果'}</button>`
+ $('#feedback').innerHTML=`<div class="feedback ${ok?'yes':'no'}"><b>${ok?'答对了':'答错了 · 已收进专项错题'}${delta>0?' +'+delta:delta?' '+delta:walletPending()?' · 积分待同步':''}</b><div class="explain"><strong>${t?a[0]+' → ':''}${ans}</strong><br>${why}</div></div><button class="primary wide" onclick="specialNext()">${i+1<ids.length?'下一题':'查看结果'}</button>`
  $('#feedback').scrollIntoView({block:'nearest'})
 }
 function specialNext(){
- if(screen!='specialQ'||!sp.lock)return;if(++sp.i<sp.ids.length)return specialQ()
+ if(screen!='specialQ'||!sp.lock||settling)return;if(++sp.i<sp.ids.length)return specialQ()
  view('specialEnd',`<div class="panel play end">${art(9)}<h2>本轮完成</h2><h1>${sp.ids.length-sp.miss.length} / ${sp.ids.length}</h1><div class="row center pills">${sp.miss.length?'<button class="primary" onclick="practice(sp.miss)">重练本轮错题</button>':''}<button class="plain" onclick="special(sp.t)">返回专项</button><button class="plain" onclick="home()">单元闯关</button></div></div>`)
 }
 
@@ -560,7 +583,10 @@ function launch(n,i){
 function round(){
  let g=game,w=g.w=g.items[g.j]
  g.lock=false;g.chosen=[];g.kind=g.i===4?(ph(w)?3:1):g.i
- if(g.kind===2)g.tag=g.flips[g.j]?w:shuffle(only(g.n,core).filter(x=>x!==w&&x.z!==w.z&&!(x.e==='painter'&&w.e==='artist'||x.e==='artist'&&w.e==='painter')))[0]
+ if(g.kind===2){
+ const wrongTags=only(g.n,core).filter(x=>x!==w&&x.z!==w.z&&!typedAnswer(x.e,w.e)&&!typedAnswer(w.e,x.e)&&!(x.e==='painter'&&w.e==='artist'||x.e==='artist'&&w.e==='painter'));
+ g.tag=g.flips[g.j]||!wrongTags.length?w:shuffle(wrongTags)[0]
+}
  if([1,3].includes(g.kind)){
  let a=g.kind===1?[...w.e]:w.e.split(' ')
  g.bits=shuffle(a)
@@ -596,18 +622,18 @@ function submitGame(){
  const x=g.chosen.map(i=>g.bits[i]).join(g.kind===1?'':' ');resultGame(g.kind===1?x===g.w.e:fillOK({kind:'link',w:g.w},x))
 }
 function judge(v){resultGame(!!v===(game.tag===game.w))}
-function scoreGame(w,ok){
+async function scoreGame(w,ok){
  let g=game
  if(!ok)g.bad.push(w)
- let pts=grade(w,['en','gap','en','link'][g.kind],ok,false)
+ let pts=await grade(w,['en','gap','en','link'][g.kind],ok,false)
  g.points+=pts;g.streak=ok?g.streak+1:0;g.best=Math.max(g.best,g.streak)
- head();ding(ok)
+ if(screen!=='arcade'||game!==g)return pts;head();ding(ok)
  $('#gstreak').innerHTML=g.streak>=3?'🔥 '+g.streak+' 连对':'连对 '+g.streak+' 次'
  if(g.streak>=3)$('#gstreak').classList.add('golden')
  else $('#gstreak').classList.remove('golden')
  return pts
 }
-function pairPick(side,j){
+async function pairPick(side,j){
  let g=game
  if(g.lock||screen!=='arcade')return
  let w=(side?g.right:g.items)[j]
@@ -620,8 +646,8 @@ function pairPick(side,j){
  if(!g.sel)return note('先选左边的英文')
  let a=g.sel,b=left[g.items.indexOf(a)],ok=a===w,pts=0
  b.classList.remove('picked');g.sel=null
- if(!g.bad.includes(a))pts=scoreGame(a,ok);else ding(ok)
- if(!ok){g.streak=0;$('#gstreak').textContent='连对 0 次';$('#gstreak').classList.remove('golden');msg.textContent=a.e+' 的意思是「'+a.z+'」，再试一次。';msg.style.color='#ac3c28';return}
+ g.lock=true;if(!g.bad.includes(a))pts=await scoreGame(a,ok);else ding(ok);if(screen!=='arcade'||game!==g)return;g.lock=false
+ if(!ok){g.streak=0;$('#gstreak').textContent='连对 0 次';$('#gstreak').classList.remove('golden');msg.textContent=a.e+' 的意思是「'+a.z+'」。'+(pts<0?' '+pts+' 分。':'')+' 再试一次。';msg.style.color='#ac3c28';return}
  g.seen.push(w);g.j++
  for(let card of [b,right[j]]){card.classList.add('vanish');card.disabled=true}
  $('#gcount').textContent=g.j+' / '+g.items.length
@@ -629,17 +655,17 @@ function pairPick(side,j){
  msg.style.color='#107550';msg.textContent=a.e+' · '+a.z+(pts?'　+2':'　配对成功')
  if(g.j===g.items.length){g.lock=true;gameEnd()}
 }
-function resultGame(ok){
+async function resultGame(ok){
  let g=game
  if(g.lock)return
  g.lock=true
- let w=g.w,pts=scoreGame(w,ok),boss=g.i===4
+ let w=g.w,pts=await scoreGame(w,ok),boss=g.i===4;if(screen!=='arcade'||game!==g)return;
  $('.scenery').outerHTML=landscape(g)
  $('.scenery').classList.add(ok?'hit':'miss')
  $('#gprompt').hidden=true
  $('#gfeedback').innerHTML=`<div class="gresult ${ok?'ok':'bad'}"><strong>${ok?(boss?(g.j-g.bad.length>=4?'争星成功！':g.j-g.bad.length===3?'击败守卫！':'击中守卫！'):g.kind===2?'包裹处理正确！':g.kind===3?'发车成功！':'宝箱打开了！'):'记住这一组，下次再来'} ${pts>0?'+'+pts:pts||''}</strong><h2>${w.e} ${sound(w)}</h2>${w.z}${example(w)}</div><button class="primary wide" onclick="advanceGame()">${g.j+1===g.items.length?'查看战绩':'继续挑战'}</button>`
 }
-function advanceGame(){let g=game;if(!g.lock||screen!=='arcade'||g.kind===0)return;if(++g.j===g.items.length)gameEnd();else round()}
+function advanceGame(){let g=game;if(!g.lock||screen!=='arcade'||g.kind===0||settling)return;if(++g.j===g.items.length)gameEnd();else round()}
 function rewardFX(win){
  if(!win||!db.sound||!ctx)return
  try{
@@ -705,7 +731,6 @@ function pastText(s){
 function checkPast(v,q){
  const a=pastText(v)
  if(a===pastText(q[2])||a===pastText(q[0].replace('___',q[2])))return true
- if(!a||/[^a-z]/.test(a))return null
  return false
 }
 const trailNames=['介词搭桥','时光回溯','对话接力','句子工坊','阅读侦探'], trailDesc=['选出合适的介词或小词','写出所给动词的过去式','选出最合适的回应','按中文意思组句，系统自动补标点和句首大写','读短文，找出答案和线索'], trailIcon=[4,2,13,14,1], storyIcon=[3,7,8,12,2,5]
@@ -774,13 +799,12 @@ function taleTiles(){
  $('#phrases').innerHTML=`<div class="gtray">${t.taken.map(j=>tile(j,true)).join('')||'<small>依次点选词块，再点一次可撤回</small>'}</div><div class="gpool">${t.bits.map((v,j)=>tile(j,false)).join('')}</div>`
 }
 function addChunk(j){let t=trip;if(t.lock||t.r!==3||!t.bits[j])return;let i=t.taken.indexOf(j);if(i===-1)t.taken.push(j);else t.taken.splice(i,1);taleTiles()}
-function markTale(i){
- let t=trip;if(screen!=='storyQ'||t.lock)return
+async function markTale(i){
+ let t=trip;if(screen!=='storyQ'||t.lock||settling)return
  let q=t.q,r=t.r,v=i===-1?'':r===3?t.taken.map(k=>t.bits[k]).join(' '):r===1?$('#tpast').value.trim():t.options[i]
  if(i!==-1&&(!v||r===3&&t.taken.length!==t.bits.length))return note(r===3?'还有词块没有使用':'请先填写答案')
  const found=i!==-1&&r===3?matchOrder(t,t.taken.map(k=>t.bits[k])):null
  let ok=i!==-1&&(r===1?checkPast(v,q):r===3?!!found:v===t.key)
- if(ok===null){note('请只填一个过去式单词，再核对一次。这次不扣分。');$('#tpast').focus();return}
  let orderTip=''
  if(r===3){
   let alternatives=t.solutions.filter(s=>s!==found)
@@ -791,7 +815,7 @@ function markTale(i){
  if(!ok)t.miss.push(t.id)
  if(!db.taleAnswers)db.taleAnswers={}
  db.taleAnswers[t.id]=ok?1:-1
- let before=db.pts;db.pts=Math.max(0,before+(ok?2:-5));let delta=db.pts-before;t.gain+=delta
+ let delta=await awardPoints(ok?2:-5);t.gain+=delta;if(screen!=='storyQ'||trip!==t)return;
  save();head();ding(ok)
  let full=r===0||r===1?q[0].replace('___',t.key):found?found.line:t.key
  $('#tfield').hidden=true
@@ -801,7 +825,7 @@ function markTale(i){
 }
 function seeClue(){let m=$('#tStory mark');if(m)m.scrollIntoView({block:'center',behavior:'smooth'})}
 function nextTale(){
- let t=trip;if(!t.lock||screen!=='storyQ')return
+ let t=trip;if(!t.lock||screen!=='storyQ'||settling)return
  if(++t.j<t.ids.length)return taleQ()
  let count=t.ids.length-t.miss.length,rank=Math.max(0,count-2),regular=t.k>=0
  if(regular){
@@ -818,5 +842,5 @@ function nextTale(){
  ${regular?'<button class="plain" onclick="startTale(trip.k)">再玩一局</button>':''}<button class="plain" onclick="trailExit()">${!regular&&!t.origin?'返回错题本':'返回故事地图'}</button></div>${t.miss.map(j=>{let x=stories[Math.floor(j/25)][3+j%25];return '<div class="tRecap">'+x[0]+'<b>'+x[Math.floor(j/5)%5===1?2:1].split('/').join(' ')+'</b></div>'}).join('')}</section>`)
 }
 
-home()
+home();flushWallet().then(refreshWallet)
 </script></body></html>
