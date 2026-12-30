@@ -27,7 +27,7 @@ const lessons = {
   location: {subject: 'math', title: '位置探险队', detail: '确定观测点、方向角和距离', url: classroom + 'hongren-position-20261124/'},
   circle: {subject: 'math', title: '圆的周长与面积', detail: '描外轮廓，分解组合图形', url: classroom + 'circle-boundary-classroom/'},
   semester: {subject: 'math', title: '六上全册应用题', detail: '按单元和考点选题练习', url: classroom + 'percent-detective/semester-problems.html'},
-  unitFiveSixFinal: {subject:'english', title:'Unit 5 和 6 · 发明与城市奇遇记', detail:'知识手册 · 课堂必练 50 题 · 好卷专项 42 题 · 灵兽园积分', url:'unit56-final-review/?v=u56-20261230a'},
+  unitFiveSixFinal: {subject:'english', title:'Unit 5 和 6 · 发明与城市奇遇记', detail:'知识手册 · 课堂必练 50 题 · 好卷专项 42 题 · 灵兽园积分', url:'unit56-final-review/?v=u56-20261230b'},
   unitTwoFinal: {subject:'english', title:'Unit 2 期末复习 · 艺术奇遇记', detail:'45 分钟五站 · 124 道正式题和 124 道变式 · 完整知识库 · 积分同步灵兽园', url:'unit2-final-review/?v=20261225-recall-v2'},
   wordChampion: {subject:'english', title:'Unit 4–6 单词夺冠赛 · 冒险岛', detail:'三座词汇岛 · 七关闯关、双向翻译、消消乐、连连看、听音寻宝 · 积分同步灵兽园', url:'word-champion/?v=arcade-20261225-v3'},
   unitOneFinal: {subject:'english', title:'Unit 1 期末复习 · 新生活探险', detail:'五站闯关 · 词汇、词组、过去时、课文与好卷 · 答题积分同步灵兽园', url:'unit1-final-review/?v=20261224'},

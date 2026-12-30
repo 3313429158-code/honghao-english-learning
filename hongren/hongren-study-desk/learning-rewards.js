@@ -312,7 +312,7 @@ window.HongrenRewards = (() => {
   }
   // Units 5 and 6 share one stable ledger across the route and workbook.
   function recordUnit56ReviewAnswer(id, correct) {
-    if (!Number.isInteger(id) || id < 0 || id >= 219 || typeof correct !== 'boolean') return false;
+    if (!Number.isInteger(id) || id < 0 || id >= 365 || typeof correct !== 'boolean') return false;
     return update(state => {
       const ledger = state.unit56ReviewScores ??= {};
       if (Object.hasOwn(ledger, id)) return false;
