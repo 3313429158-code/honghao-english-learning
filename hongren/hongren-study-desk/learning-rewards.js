@@ -278,6 +278,30 @@ window.HongrenRewards = (() => {
       return changed;
     });
   }
+  // The six-unit Word Trek used an isolated wallet. Migrate that balance once,
+  // then settle durable per-attempt receipts in the shared garden wallet.
+  function recordWordTrekBatch(legacy, moves) {
+    if (!Number.isSafeInteger(legacy) || legacy < 0 || !Array.isArray(moves) || moves.length > 500 ||
+        !moves.every(m => m && typeof m.id === 'string' && /^wt-[0-9a-z]+-[0-9a-z]+-[0-9a-z]+$/.test(m.id) &&
+          m.id.length <= 100 && [2,-5].includes(m.delta))) return false;
+    return update(state => {
+      if (!state.wordTrekLegacyTransferred) {
+        state.points += legacy;
+        state.wordTrekLegacyTransferred = true;
+      }
+      const ledger = state.wordTrekScores ??= {};
+      const receipts = {};
+      for (const {id,delta} of moves) {
+        if (!Object.hasOwn(ledger,id)) {
+          const before=state.points;
+          state.points=Math.max(0,before+delta);
+          ledger[id]={delta:state.points-before,requestedDelta:delta,date:dayKey()};
+        }
+        receipts[id]=ledger[id].delta;
+      }
+      return {points:state.points,receipts};
+    });
+  }
   // Word Champion: one settlement per attempt; replay is a new attempt.
   // Keep the same locked wallet and emit the standard reward-change event.
   function recordWordChampionAnswer(id, delta) {
@@ -487,6 +511,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit56ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordTrekBatch, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit56ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
