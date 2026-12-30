@@ -310,6 +310,17 @@ window.HongrenRewards = (() => {
       return ledger[id] = { answer, correct, delta: state.points - before, date: dayKey() };
     });
   }
+  // Units 5 and 6 share one stable ledger across the route and workbook.
+  function recordUnit56ReviewAnswer(id, correct) {
+    if (!Number.isInteger(id) || id < 0 || id >= 219 || typeof correct !== 'boolean') return false;
+    return update(state => {
+      const ledger = state.unit56ReviewScores ??= {};
+      if (Object.hasOwn(ledger, id)) return false;
+      const before = state.points;
+      state.points = Math.max(0, before + (correct ? 2 : -5));
+      return ledger[id] = { correct, delta: state.points - before, date: dayKey() };
+    });
+  }
   function recordUnit1ReviewAnswer(id, choice, correct) {
     if (typeof id !== 'string' || !/^u1-(w|p|g|s|r)\d{2}(?:-v)?$/.test(id) ||
         !Number.isInteger(choice) || choice < 0 || choice > 3 || typeof correct !== 'boolean') return false;
@@ -476,7 +487,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit56ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
-
