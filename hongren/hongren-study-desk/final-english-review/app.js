@@ -7,7 +7,7 @@ const descriptions=['听词、问答、对话与短文','辨认划线字母的�
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=s=>esc(s).replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>');
 const plain=s=>String(s??'').replace(/<\/?u>/g,'');
-function norm(s){return plain(s).normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。！？]+$/g,'').replace(/[,，]/g,' ').replace(/\s+/g,' ').trim()}
+function norm(s){return plain(s).normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。！？]+$/g,'').replace(/[,，]/g,' ').replace(/\s+/g,' ').trim()}
 const state=()=>{try{return R.get()}catch{return {points:0,finalEnglishScores:{}}}};
 const ledger=()=>state().finalEnglishScores||{};
 const storageKey='hongren.final.english.20261231';

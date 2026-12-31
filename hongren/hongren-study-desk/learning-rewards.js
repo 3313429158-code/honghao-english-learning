@@ -348,7 +348,7 @@ window.HongrenRewards = (() => {
   // Final English exam training: once per stable item, shared with spirit garden.
   function recordFinalEnglishAnswer(id, answer, correct) {
     if (typeof id !== 'string' || !/^final26-\d{3}$/.test(id) || +id.slice(-3) < 1 ||
-        +id.slice(-3) > 100 || typeof answer !== 'string' || !answer.trim() ||
+        +id.slice(-3) > 117 || typeof answer !== 'string' || !answer.trim() ||
         answer.length > 5000 || typeof correct !== 'boolean') return false;
     return update(state => {
       const ledger = state.finalEnglishScores ??= {};
