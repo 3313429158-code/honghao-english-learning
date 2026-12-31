@@ -50,7 +50,7 @@ function render(keep=false){const q=list[pos];if(!q){finish();return}if(!keep){s
  else html+='<input class="answerbox" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="输入英文答案" value="'+esc(selected)+'" '+(result?'readonly':'')+'>';
  if(result){html+='<div class="feedback '+(result.correct?'':'bad')+'"><b>'+(result.correct?'✓ 正确':'还需要订正')+' · '+(mode==='wrong'?'本次订正不计分':(result.delta>=0?'+':'')+result.delta+' 分')+'</b><p>参考答案：'+q.answers.map(fmt).join(' / ')+'</p><p>'+esc(q.tip)+'</p></div>';}
  else if(teacher){html+='<details class="teacherNote"><summary>教师查看答案与解析</summary><p>'+q.answers.map(fmt).join(' / ')+'</p><p>'+esc(q.tip)+'</p></details>'}
- if(!result&&q.kind==='manual'&&teacher){html+='<div class="actions"><button class="primary" id="manualRight">教师确认正确 +2</button><button id="manualWrong">教师确认需订正 −2</button></div>'}
+ if(!result&&q.kind==='manual'&&teacher){html+='<div class="actions"><button class="primary" id="manualRight">教师确认正确 +2</button><button id="manualWrong">教师确认需订正 −5</button></div>'}
  html+='<div class="actions"><button id="prev" '+(pos===0?'disabled':'')+'>上一题</button>'+(result?'<button class="primary" id="next">'+(pos===list.length-1?'完成本轮':'下一题 →')+'</button>':q.kind==='manual'?'<button id="draft">保存草稿 / 跳过</button>':'<button class="primary" id="submit" '+(!selected?'disabled':'')+'>提交答案</button><button id="skip">稍后做 →</button>')+'</div>';
  $('question').innerHTML=html;
  if(q.listen)$('play').onclick=()=>play(q.listen);

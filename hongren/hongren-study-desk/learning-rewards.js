@@ -354,7 +354,7 @@ window.HongrenRewards = (() => {
       const ledger = state.finalEnglishScores ??= {};
       if (Object.hasOwn(ledger, id)) return false;
       const before = state.points;
-      state.points = Math.max(0, before + (correct ? 2 : -2));
+      state.points = Math.max(0, before + (correct ? 2 : -5));
       const day = dayKey();
       const record = state.days[day] ??= { tasks: [], checked: false };
       if (!record.tasks.includes('paper')) record.tasks.push('paper');
