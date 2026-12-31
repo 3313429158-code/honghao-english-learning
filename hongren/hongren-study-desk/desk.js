@@ -452,7 +452,7 @@ function englishClassPanel() {
   const counts = paperErrorCounts();
   return '<section class="panel english-class">'+heading('英语期末复习与好卷练习','book')
     + '<div class="lesson-grid">'
-    + '<a class="lesson-entry" href="final-english-review/"><strong>期末全题型挑战 →</strong><span class="muted">117 道 · 45 分钟课堂路线 · 灵兽园积分</span></a>'
+    + '<a class="lesson-entry" href="final-english-review/"><strong>期末全题型挑战 →</strong><span class="muted">290 道笔试 · 17 类题型 · 灵兽园积分</span></a>'
     + '<a class="lesson-entry" href="unit5-paper/?view=grammar"><strong>先复习第五单元语法 →</strong><span class="muted">词形、课本原句与作文句型</span></a>'
     + '<a class="lesson-entry" href="unit5-paper/?paper=A&amp;resume=1"><strong>继续五单元 A 卷 →</strong><span class="muted">从上次进度接着做，做完一大题即可提交</span></a>'
     + '<a class="lesson-entry" href="unit5-paper/?paper=B&amp;section=1"><strong>B 卷 · 素养培优 →</strong><span class="muted">12 道大题，按卷面顺序边讲边练</span></a>'
