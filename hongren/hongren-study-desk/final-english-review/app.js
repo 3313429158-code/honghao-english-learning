@@ -10,6 +10,8 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=s=>esc(s).replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>');
 const plain=s=>String(s??'').replace(/<\/?u>/g,'');
 function norm(s){return plain(s).normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。！？]+$/g,'').replace(/[,，]/g,' ').replace(/\s+/g,' ').trim()}
+function wordset(s){return Array.from(new Set(norm(s).split(/[\s,，、;；/。！？.!?]+/).filter(Boolean))).sort().join(' ')}
+function isCorrect(q,answer){return q.answers.some(a=>q.answerMode==='wordset'?wordset(a)===wordset(answer):norm(a)===norm(answer))}
 const state=()=>{try{return R.get()}catch{return {points:0,finalEnglishScores:{}}}};
 const ledger=()=>state().finalEnglishScores||{};
 const storageKey='hongren.final.english.20261231';
@@ -28,9 +30,11 @@ function refresh(){const st=state();$('balance').textContent='灵兽园 · '+st.
  $('teacher').textContent=teacher?'退出教师模式':'教师模式';
 }
 function start(arr,name,m){if(!arr.length){alert('暂时没有待练题目。');return}list=arr;mode=m;label=name;session={};pos=0;if(m!=='wrong'){const n=arr.findIndex(q=>!ledger()[q.id]);if(n>=0)pos=n}show('run');render()}
-function tonight(){const ids=[]; const take=(cat,n,group)=>{const a=Q.filter(q=>q.cat===cat&&(!group||q.group===group));ids.push(...a.slice(0,n))};
- take('语音辨析',2);take('看图首字母',2);take('看图写单词',1);take('英文释义选词',1);take('词形填空',2);take('单项选择',2);take('图文匹配',1);take('图文判断',1);take('补全对话',2,'dialog1');take('选词变形填空',3);take('完形填空',2);take('阅读选择',2,'rock');take('阅读判断',2);take('任务型阅读·思维导图',2,'taiji');take('语法与语境专项',2);take('句型与连词成句',2);take('书面表达',1);return ids}
-$('tonight').onclick=()=>start(tonight(),'今晚课堂','tonight');
+const firstThree=()=>cats.slice(0,3).flatMap(c=>Q.filter(q=>q.cat===c).sort((a,b)=>Number(b.source.startsWith('好卷'))-Number(a.source.startsWith('好卷'))));
+const lessonIds=["final26-313", "final26-328", "final26-338", "final26-364", "final26-403", "final26-396", "final26-342", "final26-356", "final26-375", "final26-384", "final26-385", "final26-451", "final26-318", "final26-320", "final26-323", "final26-334", "final26-336", "final26-360", "final26-379", "final26-382", "final26-391", "final26-394", "final26-395", "final26-399", "final26-343", "final26-347", "final26-351", "final26-352", "final26-353", "final26-369", "final26-373", "final26-387", "final26-427", "final26-435", "final26-437", "final26-438"];
+function tonight(){return lessonIds.map(id=>byId[id]).filter(Boolean)}
+$('tonight').onclick=()=>start(tonight(),'今晚专项 · 前三题型','tonight');
+$('focusall').onclick=()=>start(firstThree(),'前三题型 · 全部练习','focus');
 $('all').onclick=()=>start(cats.flatMap(c=>Q.filter(q=>q.cat===c)),'全题型练习','all');
 $('wrong').onclick=()=>start(Q.filter(q=>ledger()[q.id]&&!ledger()[q.id].correct&&!corrected[q.id]),'错题再挑战','wrong');
 $('back').onclick=()=>{show('home');refresh()};
@@ -42,11 +46,11 @@ function render(keep=false){const q=list[pos];if(!q){finish();return}if(!keep){s
  $('routename').textContent=label;$('position').textContent=(pos+1)+' / '+list.length;$('runprogress').style.width=((pos+1)/list.length*100)+'%';
  const group=q.group&&G[q.group];$('workspace').classList.toggle('solo',!group||!(group.passage||group.image||group.bank));$('reading').classList.toggle('hidden',!group||!(group.passage||group.image||group.bank));
  if(group){$('reading').innerHTML='<h2>'+esc(group.title)+'</h2><span class="source">'+esc(group.source)+'</span>'+(group.bank?'<div class="bank">'+group.bank.map(w=>'<span>'+esc(w)+'</span>').join('')+'</div>':'')+(group.passage?'<div class="passage">'+esc(group.passage)+'</div>':'')+(group.image?'<img class="qimg" src="'+group.image+'" alt="原卷配图选项">':'');}
- let instruction=q.cat==='语音辨析'?(q.options?.includes('True')?'判断划线部分的发音是否相同。':'选出划线部分发音不同的一项。'):q.cat==='看图首字母'?'根据图片和首字母，输入完整单词。':q.cat==='看图写单词'?'根据图片和句子，输入完整单词或词组。':q.cat==='图文判断'?'观察图片，判断句子描述是否相符。':q.cat==='英文释义选词'?'理解英文释义后，在词库中选择对应单词。':q.kind==='manual'?'用英文回答，教师确认正确后计分。':q.kind==='input'?'输入完整答案（不需要填写空格符号）。':q.cat.includes('阅读')||q.cat==='完形填空'?'先通读原文，在文中找到依据再答题。':'先读完整句子，再选择答案。';
+ let instruction=q.instruction|| (q.cat==='语音辨析'?(q.options?.includes('True')?'判断划线部分的发音是否相同。':'选出划线部分发音不同的一项。'):q.cat==='看图首字母'?'结合图片、首字母和上下文，输入完整单词或词组。':q.cat==='看图写单词'?'根据图片和句子，输入完整单词或词组。':q.cat==='图文判断'?'观察图片，判断句子描述是否相符。':q.cat==='英文释义选词'?'理解英文释义后，在词库中选择对应单词。':q.kind==='manual'?'用英文回答，教师确认正确后计分。':q.kind==='input'?'输入完整答案（不需要填写空格符号）。':q.cat.includes('阅读')||q.cat==='完形填空'?'先通读原文，在文中找到依据再答题。':'先读完整句子，再选择答案。');
  if(mode==='tonight'&&q.kind==='manual'&&q.cat==='书面表达')instruction='课堂可先列英文提纲，课后完成正文；未完成的提纲不计分。';
  let html='<span class="source">'+esc(q.cat)+' · '+esc(q.source)+'</span><h2>'+fmt(q.prompt)+'</h2><p class="instruction">'+instruction+'</p>';
  if(q.image)html+='<img class="qimg" src="'+q.image+'" alt="原卷题目图片">';
- if(q.options){html+='<div class="options">'+q.options.map((o,i)=>{const cl=result?(q.answers.includes(o)?' good':selected===o?' bad':''):selected===o?' selected':'';return '<button class="option'+cl+'" data-option="'+i+'" '+(result?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+fmt(o)+'</span></button>'}).join('')+'</div>'}
+ if(q.options){html+='<div class="options">'+q.options.map((o,i)=>{const cl=result?(q.answers.includes(o)?' good':selected===o?' bad':''):selected===o?' selected':'';return '<button class="option'+cl+'" data-option="'+i+'" '+(result?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+fmt(o==='True'?(q.cat==='语音辨析'?'T · 相同':'T · 正确'):o==='False'?(q.cat==='语音辨析'?'F · 不同':'F · 错误'):o)+'</span></button>'}).join('')+'</div>'}
  else if(q.kind==='manual'){html+='<textarea class="answerbox" id="answer" maxlength="5000" placeholder="在这里写英文答案…" '+(result?'readonly':'')+'>'+esc(selected)+'</textarea><div id="wordcount" class="wordcount"></div><p class="teacherNote">开放题需要教师确认；保存草稿不会加扣分。</p>'}
  else html+='<input class="answerbox" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="输入英文答案" value="'+esc(selected)+'" '+(result?'readonly':'')+'>';
  if(result){html+='<div class="feedback '+(result.correct?'':'bad')+'"><b>'+(result.correct?'✓ 正确':'还需要订正')+' · '+(mode==='wrong'?'本次订正不计分':(result.delta>=0?'+':'')+result.delta+' 分')+'</b><p>参考答案：'+q.answers.map(fmt).join(' / ')+'</p><p>'+esc(q.tip)+'</p></div>';}
@@ -66,7 +70,7 @@ function render(keep=false){const q=list[pos];if(!q){finish();return}if(!keep){s
 }
 function wordCount(){if($('wordcount'))$('wordcount').textContent='已输入 '+(selected.trim().split(/\s+/).filter(Boolean).length)+' 个词'}
 function go(step){pos+=step;if(pos>=list.length){finish();return}pos=Math.max(0,pos);render();if(innerWidth<801)$('workspace').scrollIntoView({block:'start'});}
-async function submit(manual){if(busy||result||!selected.trim())return;busy=true;const q=list[pos];const correct=q.kind==='manual'?manual===true:q.answers.some(a=>norm(a)===norm(selected));try{
+async function submit(manual){if(busy||result||!selected.trim())return;busy=true;const q=list[pos];const correct=q.kind==='manual'?manual===true:isCorrect(q,selected);try{
  if(mode==='wrong'){result={answer:selected,correct,delta:0};if(correct){corrected[q.id]=true;save()}}
  else {if(!R?.recordFinalEnglishAnswer)throw Error('积分接口未加载，请刷新网页。');const receipt=await R.recordFinalEnglishAnswer(q.id,selected,correct);result=receipt||ledger()[q.id];if(!result)throw Error('积分记录未写入，请重试。');selected=result.answer}
  session[q.id]=result;sound(result.correct);refresh();render(true);
