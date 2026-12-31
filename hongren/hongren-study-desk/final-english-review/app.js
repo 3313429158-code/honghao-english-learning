@@ -1,0 +1,76 @@
+'use strict';
+const {questions:Q,groups:G}=window.FINAL_ENGLISH;
+const $=id=>document.getElementById(id), R=window.HongrenRewards;
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const cats=['听力模拟','语音辨析','看图首字母','词形填空','单项选择','图文匹配','补全对话','选词变形填空','完形填空','阅读选择','阅读判断','任务型阅读·思维导图','语法与语境专项','句型与连词成句','书面表达'];
+const descriptions=['听词、问答、对话与短文','辨认划线字母的读音','图义 + 完整拼写','时态、比较级、最高级','介词、语法与语境','理解整个句子再看图片','根据上下句推断','词义 + 词形双重判断','上下文、搭配与时态','原文定位、推断、主旨','警惕 only、否定及偷换词','信息提取、配图与开放问答','薄弱点集中练习','主干、语序、句型转换','信息齐全、句子通顺'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>esc(s).replace(/&lt;u&gt;/g,'<u>').replace(/&lt;\/u&gt;/g,'</u>');
+const plain=s=>String(s??'').replace(/<\/?u>/g,'');
+function norm(s){return plain(s).normalize('NFKC').trim().toLowerCase().replace(/[’‘]/g,"'").replace(/[.!?。！？]+$/g,'').replace(/[,，]/g,' ').replace(/\s+/g,' ').trim()}
+const state=()=>{try{return R.get()}catch{return {points:0,finalEnglishScores:{}}}};
+const ledger=()=>state().finalEnglishScores||{};
+const storageKey='hongren.final.english.20261231';
+let saved={};try{saved=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}}catch{}
+let drafts=saved.drafts||{}, corrected=saved.corrected||{}, muted=!!saved.muted, teacher=false;
+let list=[],pos=0,mode='all',label='',selected='',result=null,busy=false,session={};
+function save(){try{localStorage.setItem(storageKey,JSON.stringify({drafts,corrected,muted}))}catch{}}
+function show(id){['home','run','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
+function refresh(){const st=state();$('balance').textContent='灵兽园 · '+st.points+' 分';const l=ledger(),items=Q.filter(q=>l[q.id]),right=items.filter(q=>l[q.id].correct).length,wrong=items.length-right,done=items.length;
+ $('stats').innerHTML=[['完成度',done+'/'+Q.length],['首答正确',right],['错题',wrong],['已订正',Object.keys(corrected).filter(k=>corrected[k]).length]].map(([a,b])=>'<div class="stat"><strong>'+b+'</strong><small>'+a+'</small></div>').join('');
+ $('catalog').innerHTML=cats.map((c,i)=>{let a=Q.filter(q=>q.cat===c),n=a.filter(q=>l[q.id]).length;return '<button class="cat" data-cat="'+esc(c)+'"><div class="cathead"><b>'+esc(c)+'</b><span>'+n+'/'+a.length+'</span></div><div class="progress"><i style="width:'+Math.round(n/a.length*100)+'%"></i></div><small>'+descriptions[i]+'</small></button>'}).join('');
+ document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>start(Q.filter(q=>q.cat===b.dataset.cat),b.dataset.cat,'cat'));
+ $('sound').textContent=muted?'音效关':'音效开';
+ $('teacher').textContent=teacher?'退出教师模式':'教师模式';
+}
+function start(arr,name,m){if(!arr.length){alert('暂时没有待练题目。');return}list=arr;mode=m;label=name;session={};pos=0;if(m!=='wrong'){const n=arr.findIndex(q=>!ledger()[q.id]);if(n>=0)pos=n}show('run');render()}
+function tonight(){const ids=[]; const take=(cat,n,group)=>{const a=Q.filter(q=>q.cat===cat&&(!group||q.group===group));ids.push(...a.slice(0,n))};
+ take('听力模拟',2);take('语音辨析',1);take('看图首字母',2);take('词形填空',2);take('单项选择',2);take('图文匹配',1);take('补全对话',3,'dialog1');take('选词变形填空',3);take('完形填空',3);take('阅读选择',3,'rock');take('阅读判断',2);take('任务型阅读·思维导图',2,'taiji');take('语法与语境专项',2);take('句型与连词成句',1);take('书面表达',1);return ids}
+$('tonight').onclick=()=>start(tonight(),'今晚课堂','tonight');
+$('all').onclick=()=>start(cats.flatMap(c=>Q.filter(q=>q.cat===c)),'全题型练习','all');
+$('wrong').onclick=()=>start(Q.filter(q=>ledger()[q.id]&&!ledger()[q.id].correct&&!corrected[q.id]),'错题再挑战','wrong');
+$('back').onclick=()=>{speechSynthesisSafe();show('home');refresh()};
+$('sound').onclick=()=>{muted=!muted;save();refresh()};
+$('teacher').onclick=()=>{teacher=!teacher;refresh();if(!$('run').classList.contains('hidden'))render(true)};
+function speechSynthesisSafe(){try{window.speechSynthesis?.cancel()}catch{}}
+let audioCtx;
+function sound(ok){if(muted)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audioCtx ||= new C();audioCtx.resume();const a=audioCtx.createOscillator(),v=audioCtx.createGain();a.type='sine';a.frequency.setValueAtTime(ok?620:260,audioCtx.currentTime);a.frequency.setValueAtTime(ok?820:200,audioCtx.currentTime+.095);v.gain.setValueAtTime(.075,audioCtx.currentTime);v.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.24);a.connect(v);v.connect(audioCtx.destination);a.start();a.stop(audioCtx.currentTime+.25)}catch{}}
+function play(text){if(!('speechSynthesis' in window)){alert('当前浏览器不支持朗读，可请老师点击原文并朗读。');return}try{speechSynthesisSafe();const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=.83;const voices=speechSynthesis.getVoices();const eng=voices.find(v=>v.lang==='en-GB')||voices.find(v=>v.lang.startsWith('en'));if(eng)u.voice=eng;u.onerror=()=>{$('audio-status').textContent='朗读失败，请用教师模式查看文本后朗读。'};u.onend=()=>{const e=$('audio-status');if(e)e.textContent='播放完毕，可再听一遍。'};speechSynthesis.speak(u);$('audio-status').textContent='正在播放…'}catch{alert('朗读失败，请老师朗读。')}}
+function render(keep=false){const q=list[pos];if(!q){finish();return}if(!keep){selected='';result=mode==='wrong'?null:(ledger()[q.id]||null);if(result)selected=result.answer||'';else if(q.kind==='manual')selected=drafts[q.id]||'';busy=false}
+ $('routename').textContent=label;$('position').textContent=(pos+1)+' / '+list.length;$('runprogress').style.width=((pos+1)/list.length*100)+'%';
+ const group=q.group&&G[q.group];$('workspace').classList.toggle('solo',!group||!(group.passage||group.image||group.bank));$('reading').classList.toggle('hidden',!group||!(group.passage||group.image||group.bank));
+ if(group){$('reading').innerHTML='<h2>'+esc(group.title)+'</h2><span class="source">'+esc(group.source)+'</span>'+(group.bank?'<div class="bank">'+group.bank.map(w=>'<span>'+esc(w)+'</span>').join('')+'</div>':'')+(group.passage?'<div class="passage">'+esc(group.passage)+'</div>':'')+(group.image?'<img class="qimg" src="'+group.image+'" alt="原卷配图选项">':'');}
+ let instruction=q.cat==='语音辨析'?'选出划线部分发音不同的一项。':q.cat==='看图首字母'?'根据图片和首字母，输入完整单词。':q.kind==='input'?'输入完整答案（不需要填写空格符号）。':q.cat.includes('阅读')||q.cat==='完形填空'?'先通读原文，在文中找到依据再答题。':'先读完整句子，再选择答案。';
+ if(mode==='tonight'&&q.kind==='manual'&&q.cat==='书面表达')instruction='课堂可先列英文提纲，课后完成正文；未完成的提纲不计分。';
+ let html='<span class="source">'+esc(q.cat)+' · '+esc(q.source)+'</span><h2>'+fmt(q.prompt)+'</h2><p class="instruction">'+instruction+'</p>';
+ if(q.image)html+='<img class="qimg" src="'+q.image+'" alt="原卷题目图片">';
+ if(q.listen){html+='<div class="audio"><button id="play" type="button">▶ 播放英文</button><span id="audio-status">可反复播放 · 模拟听力</span></div>';if(teacher)html+='<details><summary>教师用听力原文</summary><p>'+esc(q.listen)+'</p></details>'}
+ if(q.options){html+='<div class="options">'+q.options.map((o,i)=>{const cl=result?(q.answers.includes(o)?' good':selected===o?' bad':''):selected===o?' selected':'';return '<button class="option'+cl+'" data-option="'+i+'" '+(result?'disabled':'')+'><span class="letter">'+String.fromCharCode(65+i)+'</span><span>'+fmt(o)+'</span></button>'}).join('')+'</div>'}
+ else if(q.kind==='manual'){html+='<textarea class="answerbox" id="answer" maxlength="5000" placeholder="在这里写英文答案…" '+(result?'readonly':'')+'>'+esc(selected)+'</textarea><div id="wordcount" class="wordcount"></div><p class="teacherNote">开放题需要教师确认；保存草稿不会加扣分。</p>'}
+ else html+='<input class="answerbox" id="answer" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="输入英文答案" value="'+esc(selected)+'" '+(result?'readonly':'')+'>';
+ if(result){html+='<div class="feedback '+(result.correct?'':'bad')+'"><b>'+(result.correct?'✓ 正确':'还需要订正')+' · '+(mode==='wrong'?'本次订正不计分':(result.delta>=0?'+':'')+result.delta+' 分')+'</b><p>参考答案：'+q.answers.map(fmt).join(' / ')+'</p><p>'+esc(q.tip)+'</p></div>';}
+ else if(teacher){html+='<details class="teacherNote"><summary>教师查看答案与解析</summary><p>'+q.answers.map(fmt).join(' / ')+'</p><p>'+esc(q.tip)+'</p></details>'}
+ if(!result&&q.kind==='manual'&&teacher){html+='<div class="actions"><button class="primary" id="manualRight">教师确认正确 +2</button><button id="manualWrong">教师确认需订正 −2</button></div>'}
+ html+='<div class="actions"><button id="prev" '+(pos===0?'disabled':'')+'>上一题</button>'+(result?'<button class="primary" id="next">'+(pos===list.length-1?'完成本轮':'下一题 →')+'</button>':q.kind==='manual'?'<button id="draft">保存草稿 / 跳过</button>':'<button class="primary" id="submit" '+(!selected?'disabled':'')+'>提交答案</button><button id="skip">稍后做 →</button>')+'</div>';
+ $('question').innerHTML=html;
+ if(q.listen)$('play').onclick=()=>play(q.listen);
+ if(q.options)document.querySelectorAll('[data-option]').forEach(b=>b.onclick=()=>{selected=q.options[Number(b.dataset.option)];document.querySelectorAll('[data-option]').forEach(x=>x.classList.toggle('selected',x===b));$('submit').disabled=false});
+ if($('answer')){$('answer').addEventListener('input',e=>{selected=e.target.value;if(q.kind==='manual'){drafts[q.id]=selected;save();wordCount()}else $('submit').disabled=!selected.trim()});if(q.kind==='manual')wordCount();else $('answer').addEventListener('keydown',e=>{if(e.key==='Enter'&&selected.trim()&&!result)submit()})}
+ $('prev').onclick=()=>go(-1);
+ if($('next'))$('next').onclick=()=>go(1);
+ if($('skip'))$('skip').onclick=()=>go(1);
+ if($('submit'))$('submit').onclick=()=>submit();
+ if($('draft'))$('draft').onclick=()=>{drafts[q.id]=selected;save();go(1)};
+ if($('manualRight'))$('manualRight').onclick=()=>submit(true);
+ if($('manualWrong'))$('manualWrong').onclick=()=>submit(false);
+}
+function wordCount(){if($('wordcount'))$('wordcount').textContent='已输入 '+(selected.trim().split(/\s+/).filter(Boolean).length)+' 个词'}
+function go(step){speechSynthesisSafe();pos+=step;if(pos>=list.length){finish();return}pos=Math.max(0,pos);render();if(innerWidth<801)$('workspace').scrollIntoView({block:'start'});}
+async function submit(manual){if(busy||result||!selected.trim())return;busy=true;const q=list[pos];const correct=q.kind==='manual'?manual===true:q.answers.some(a=>norm(a)===norm(selected));try{
+ if(mode==='wrong'){result={answer:selected,correct,delta:0};if(correct){corrected[q.id]=true;save()}}
+ else {if(!R?.recordFinalEnglishAnswer)throw Error('积分接口未加载，请刷新网页。');const receipt=await R.recordFinalEnglishAnswer(q.id,selected,correct);result=receipt||ledger()[q.id];if(!result)throw Error('积分记录未写入，请重试。');selected=result.answer}
+ session[q.id]=result;sound(result.correct);refresh();render(true);
+ }catch(e){alert('本题未提交：'+e.message)}finally{busy=false}}
+function finish(){speechSynthesisSafe();refresh();const rec=mode==='wrong'?session:ledger(),attempts=list.filter(q=>rec[q.id]),right=attempts.filter(q=>rec[q.id].correct).length;const wrong=attempts.filter(q=>!rec[q.id].correct);show('result');$('result').innerHTML='<div class="hero"><div><div class="eyebrow">本轮完成</div><h1>'+esc(label)+'</h1><p>已作答 '+attempts.length+' / '+list.length+' · 正确 '+right+' · 需订正 '+wrong.length+'</p></div></div><div class="actions"><button class="primary" id="homeagain">返回题型首页</button><button id="retry">重练本轮错题</button><a href="../spirit-garden/" style="padding:12px">前往灵兽园 ↗</a></div><div class="sectiontop"><h2>本轮题型诊断</h2></div><div class="resultlist">'+cats.filter(c=>list.some(q=>q.cat===c)).map(c=>{let a=list.filter(q=>q.cat===c),n=a.filter(q=>rec[q.id]),r=n.filter(q=>rec[q.id].correct).length;return '<div class="resultline"><div><b>'+esc(c)+'</b><small>已答 '+n.length+'/'+a.length+' · 正确 '+r+'</small></div><b>'+(n.length?Math.round(r/n.length*100)+'%':'未完成')+'</b></div>'}).join('')+'</div>'; $('homeagain').onclick=()=>{show('home');refresh()};$('retry').onclick=()=>start(wrong,'本轮错题','wrong')}
+window.addEventListener(R?.event||'hongren-rewards-change',refresh);
+refresh();

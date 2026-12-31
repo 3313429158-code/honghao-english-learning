@@ -345,6 +345,22 @@ window.HongrenRewards = (() => {
       return ledger[id] = { correct, delta: state.points - before, date: dayKey() };
     });
   }
+  // Final English exam training: once per stable item, shared with spirit garden.
+  function recordFinalEnglishAnswer(id, answer, correct) {
+    if (typeof id !== 'string' || !/^final26-\d{3}$/.test(id) || +id.slice(-3) < 1 ||
+        +id.slice(-3) > 117 || typeof answer !== 'string' || !answer.trim() ||
+        answer.length > 5000 || typeof correct !== 'boolean') return false;
+    return update(state => {
+      const ledger = state.finalEnglishScores ??= {};
+      if (Object.hasOwn(ledger, id)) return false;
+      const before = state.points;
+      state.points = Math.max(0, before + (correct ? 2 : -2));
+      const day = dayKey();
+      const record = state.days[day] ??= { tasks: [], checked: false };
+      if (!record.tasks.includes('paper')) record.tasks.push('paper');
+      return ledger[id] = { answer, correct, delta: state.points - before, date: day };
+    });
+  }
   function recordUnit1ReviewAnswer(id, choice, correct) {
     if (typeof id !== 'string' || !/^u1-(w|p|g|s|r)\d{2}(?:-v)?$/.test(id) ||
         !Number.isInteger(choice) || choice < 0 || choice > 3 || typeof correct !== 'boolean') return false;
@@ -511,6 +527,6 @@ window.HongrenRewards = (() => {
   }
   return {
     event, dayKey, shiftDay, get, streak, stages, stageIndex, tasks, foods, pets, petBadges, earnedPetBadges, activePet, petProgress, selectPet, decorations, dailyPoints,
-    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordTrekBatch, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit56ReviewAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
+    diamondInterval, perfectMathReward, mathRewardRecord, awardMath, awardStationeryQuestion, awardSwapXQuestion, recordEnglishDailyAnswer, recordDialogueDeskAnswers, recordDialogueBalloonAnswer, awardUnit6CityQuestion, deductUnit6GrammarPoint, recordMetroPoints, recordWordTrekBatch, recordWordChampionAnswer, recordUnit1ReviewAnswer, recordUnit2ReviewAnswer, recordUnit56ReviewAnswer, recordFinalEnglishAnswer, recordUnit6WritingAnswers, awardPaperQuestions, markTask, checkIn, buy, feed, buyDecoration, toggleDecoration, rename
   };
 })();
