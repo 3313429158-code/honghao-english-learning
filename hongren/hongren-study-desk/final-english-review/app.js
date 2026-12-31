@@ -23,7 +23,7 @@ function save(){try{localStorage.setItem(storageKey,JSON.stringify({drafts,corre
 function show(id){['home','tips','run','result'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo(0,0)}
 function refresh(){const st=state();$('balance').textContent='灵兽园 · '+st.points+' 分';const l=ledger(),items=Q.filter(q=>l[q.id]),right=items.filter(q=>l[q.id].correct).length,wrong=items.length-right,done=items.length;
  $('stats').innerHTML=[['完成度',done+'/'+Q.length],['首答正确',right],['错题',wrong],['已订正',Object.keys(corrected).filter(k=>corrected[k]&&byId[k]).length]].map(([a,b])=>'<div class="stat"><strong>'+b+'</strong><small>'+a+'</small></div>').join('');
- $('catalog').innerHTML=cats.map((c,i)=>{let a=Q.filter(q=>q.cat===c),n=a.filter(q=>l[q.id]).length;return '<button class="cat" data-cat="'+esc(c)+'"><div class="cathead"><b>'+esc(c)+'</b><span>'+n+'/'+a.length+'</span></div><div class="progress"><i style="width:'+Math.round(n/a.length*100)+'%"></i></div><small>'+descriptions[i]+'</small></button>'}).join('');
+ $('catalog').innerHTML=cats.map((c,i)=>{let a=Q.filter(q=>q.cat===c),n=a.filter(q=>l[q.id]).length;return '<button class="cat'+(i<3?' focus-'+i:'')+'" data-cat="'+esc(c)+'">'+(i<3?'<span class="cat-icon" aria-hidden="true">'+['Aa','m_','win'][i]+'</span>':'')+'<div class="cathead"><b>'+esc(c)+'</b><span>'+n+'/'+a.length+'</span></div><div class="progress"><i style="width:'+Math.round(n/a.length*100)+'%"></i></div><small>'+descriptions[i]+'</small></button>'}).join('');
  document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{const c=b.dataset.cat,a=Q.filter(q=>q.cat===c);TIPS[c]?openTips(a,c,'cat',[c]):start(a,c,'cat')});
  $('papers').innerHTML=papers.map((p,i)=>{const a=paperQuestions(p),n=a.filter(q=>l[q.id]).length;return '<button class="cat" data-paper="'+i+'"><div class="cathead"><b>'+esc(p)+'</b><span>'+n+'/'+a.length+'</span></div><div class="progress"><i style="width:'+Math.round(n/a.length*100)+'%"></i></div><small>原卷笔试 · p'+(41+i*2)+'–'+(42+i*2)+'</small></button>'}).join('');
  document.querySelectorAll('[data-paper]').forEach(b=>b.onclick=()=>{const p=papers[Number(b.dataset.paper)];start(paperQuestions(p),p,'paper')});
@@ -35,39 +35,91 @@ const firstThree=()=>cats.slice(0,3).flatMap(c=>Q.filter(q=>q.cat===c).sort((a,b
 const lessonIds=["final26-313", "final26-328", "final26-338", "final26-364", "final26-403", "final26-396", "final26-342", "final26-356", "final26-375", "final26-384", "final26-385", "final26-451", "final26-318", "final26-320", "final26-323", "final26-334", "final26-336", "final26-360", "final26-379", "final26-382", "final26-391", "final26-394", "final26-395", "final26-399", "final26-343", "final26-347", "final26-351", "final26-352", "final26-353", "final26-369", "final26-373", "final26-387", "final26-427", "final26-435", "final26-437", "final26-438"];
 function tonight(){return lessonIds.map(id=>byId[id]).filter(Boolean)}
 
-let guideQueue=[],guidePos=0,guideTarget=null;
+// Technique pages are short, interactive, and entirely separate from the score ledger.
+let guideQueue=[],guidePos=0,guideTarget=null,guideStage=0,guideRules={},guideChoices={};
+const stageNames=['怎么做','记规律','试试看'];
+const chapterEmblems=['<span>ai</span>','<span>m_</span>','win'];
+const ruleNames={
+ '语音辨析':['六组核心音','开音节与闭音节','元音组合','辅音组合','-s / -es','-ed'],
+ '看图首字母':['动词','名词单复数','形容词和副词','常见变形'],
+ '看图写单词':['高频变形','词性辨别']
+};
+// Answer choices extend the original examples as low-stakes demonstrations.
+const warmupOptions={
+ 'final26-313':['A. rain','B. wait','C. said'],
+ 'final26-328':['A. today','B. joy'],
+ 'final26-403':['T（相同）','F（不同）'],
+ 'final26-396':['dear, near, hear, clear, ear','dear, wear, near, hear, ear','wear, near, hear, clear, ear'],
+ 'final26-320':['miss','missed','misses'],
+ 'final26-323':['meet','met','meets'],
+ 'final26-336':['paintbrush','paintbrushes','paintbrushs'],
+ 'final26-212':['Luck','Lucky','Luckily'],
+ 'final26-373':['win','won','wins'],
+ 'final26-343':['warming up','warmed up','warm up'],
+ 'final26-439':['simple machine','simple machines','simply machines'],
+ 'final26-469':['light','lighter','lightest']
+};
+const emphasize=s=>esc(s).replace(/(\/[^\/\s]+\/)/g,'<mark>$1</mark>');
 function openTips(arr,name,m,scope){
- guideQueue=scope.filter(c=>TIPS[c]);guidePos=0;guideTarget=arr?{arr,name,m}:null;
+ guideQueue=scope.filter(c=>TIPS[c]);guidePos=0;guideStage=0;guideRules={};guideChoices={};guideTarget=arr?{arr,name,m}:null;
  if(!guideQueue.length){if(guideTarget)start(arr,name,m);return}
  show('tips');renderTips();
 }
-function renderTips(){
- const cat=guideQueue[guidePos],t=TIPS[cat];
+function chooseRule(n){guideRules[guideQueue[guidePos]]=n;renderTips(false)}
+function chooseWarmup(i,j){
+ const v=TIPS[guideQueue[guidePos]].examples[i];
+ if(!v||guideChoices[v.id]!==undefined)return;
+ const options=warmupOptions[v.id]||[v.answer];
+ if(j<0||j>=options.length)return;
+ guideChoices[v.id]=j;renderTips(false);
+ // Restore keyboard focus to the next useful control without scrolling the page.
+ const next=$('tip-next');if(next&&typeof next.focus==='function'&&typeof document.activeElement!=='undefined'&&document.activeElement===document.body)next.focus({preventScroll:true});
+}
+function renderTips(scroll=true){
+ const cat=guideQueue[guidePos],t=TIPS[cat],chapter=cats.indexOf(cat);
+ $('tips').setAttribute?.('data-chapter',String(chapter));
  $('tip-progress').textContent=(guidePos+1)+' / '+guideQueue.length;
- $('tip-nav').innerHTML=guideQueue.map((c,i)=>'<span class="tip-chip '+(i===guidePos?'current':i<guidePos?'read':'')+'">'+(i<guidePos?'✓ ':'')+esc(c)+'</span>').join('');
- const tbl=(v)=>'<div class="tiptable-wrap"><table class="tiptable"><thead><tr>'+v.headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+v.rows.map(row=>'<tr>'+row.map((cell,i)=>'<td data-label="'+esc(v.headers[i])+'">'+esc(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
- const tables=t.tables.map((v,i)=>{
-  const body=(v.note?'<p class="tip-note">'+esc(v.note)+'</p>':'')+tbl(v);
-  return cat==='语音辨析'&&i>0?'<details class="tip-accordion"><summary>'+esc(v.title)+'</summary>'+body+'</details>':'<section class="tip-section"><h3>'+esc(v.title)+'</h3>'+body+'</section>';
- }).join('');
- const examples=t.examples.map(v=>{
-  const q=byId[v.id],img=v.image&&q?.image?'<img class="tip-example-img" src="'+q.image+'" alt="原卷配图">':'';
-  return '<article class="tip-example"><h4>'+esc(v.name)+'</h4><small>'+esc(q?.source||'课堂例题')+'</small><div class="tip-example-content"><div><p class="tip-en">'+fmt(v.prompt)+'</p><p class="tip-answer"><b>答案：</b>'+fmt(v.answer)+'</p><p>'+esc(v.why)+'</p></div>'+img+'</div></article>';
- }).join('');
- $('tip-body').innerHTML='<div class="tip-title"><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p></div><h2>做题步骤</h2><ol class="tip-steps">'+t.steps.map(([a,b])=>'<li><b>'+esc(a)+'</b><p>'+esc(b)+'</p></li>').join('')+'</ol><h2>考点与判断线索</h2>'+tables+'<h2>《好卷》例题与变式</h2><div class="tip-examples">'+examples+'</div><div class="tip-check"><b>答题前最后提醒</b><p>'+esc(t.reminder)+'</p></div>';
- $('tip-prev').disabled=guidePos===0;
- $('tip-next').textContent=guidePos<guideQueue.length-1?'我看懂了，下一类技巧 →':guideTarget?'技巧已回顾，开始做题 →':'技巧已回顾，返回首页';
- window.scrollTo(0,0);
+ $('tip-track-fill').style.width=((guidePos*3+guideStage+1)/(guideQueue.length*3)*100)+'%';
+ $('tip-nav').innerHTML=guideQueue.map((c,i)=>'<span class="tip-chip '+(i===guidePos?'current':i<guidePos?'read':'')+'" '+(i===guidePos?'aria-current="step"':'')+'><span class="chapter-num">'+(i<guidePos?'✓':i+1)+'</span>'+esc(c)+'</span>').join('');
+ const title='<div class="lesson-hero"><div><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p></div><div class="lesson-emblem" aria-hidden="true">'+chapterEmblems[chapter]+'</div></div>';
+ const tabs='<div class="lesson-tabs" role="group" aria-label="技巧学习环节">'+stageNames.map((name,i)=>'<button class="lesson-tab '+(guideStage===i?'active':'')+'" data-stage="'+i+'" aria-pressed="'+(guideStage===i)+'">'+(i+1)+'. '+name+'</button>').join('')+'</div>';
+ const note='<div class="lesson-note"><b>记住</b><span>'+esc(t.reminder)+'</span></div>';
+ let body='';
+ if(guideStage===0){
+  body='<div class="stage-heading"><h2>做题时，按这个顺序来</h2><small>'+t.steps.length+' 个步骤</small></div><div class="step-cards '+(t.steps.length===3?'three':'')+'">'+t.steps.map(([a,b],i)=>'<article class="step-card"><span class="step-num">'+(i+1)+'</span><div><h3>'+esc(a)+'</h3><p>'+esc(b)+'</p></div></article>').join('')+'</div>'+note;
+ }else if(guideStage===1){
+  const n=guideRules[cat]||0,v=t.tables[n],labels=ruleNames[cat]||t.tables.map(x=>x.title);
+  body='<div class="stage-heading"><h2>把规律分组记</h2><small>点击切换知识卡片</small></div><div class="rule-tabs" role="group" aria-label="知识点分组">'+t.tables.map((x,i)=>'<button class="rule-tab '+(i===n?'active':'')+'" data-rule="'+i+'" aria-pressed="'+(i===n)+'">'+esc(labels[i])+(cat==='语音辨析'&&i>0?' · 拓展':'')+'</button>').join('')+'</div><div class="rule-title"><h3>'+esc(v.title)+'</h3><span>'+v.rows.length+' 张知识卡</span></div>'+(v.note?'<p class="rule-note">'+esc(v.note)+'</p>':'')+'<div class="rule-grid">'+v.rows.map(row=>'<article class="rule-card '+(cat==='语音辨析'?'phonics':'')+'"><h4>'+emphasize(row[0])+'</h4><div class="rule-main"><span class="rule-label">'+esc(v.headers[1])+'</span>'+emphasize(row[1])+'</div><div class="rule-extra"><b>'+esc(v.headers[2])+'</b>'+emphasize(row[2])+'</div></article>').join('')+'</div>'+note;
+ }else{
+  const answered=t.examples.filter(v=>guideChoices[v.id]!==undefined).length;
+  body='<div class="stage-heading"><h2>用刚学的技巧试一试</h2><small>'+answered+' / '+t.examples.length+' 已尝试 · 不计分</small></div><div class="challenge-grid">'+t.examples.map((v,i)=>{
+   const q=byId[v.id],img=v.image&&q?.image?'<img class="challenge-image" src="'+q.image+'" alt="例题配图">':'';
+   const options=warmupOptions[v.id]||[v.answer],pick=guideChoices[v.id],done=pick!==undefined,correct=done&&options[pick]===v.answer;
+   const promptGuide=cat==='语音辨析'?['找出划线部分读音不同的一项','找出与题干划线部分读音相同的一项','判断三个划线部分读音是否相同','选出与 year 字母组合和读音相同的一组'][i]:'选出空格中正确的词形';
+   const feedback=done?'<div class="challenge-feedback '+(correct?'':'try')+'" role="status"><strong>'+(correct?'✓ 答对了！':'再看一下关键线索')+' · '+esc(v.name)+'</strong><p>答案：<b>'+fmt(v.answer)+'</b></p><p>'+esc(v.why)+'</p></div>':'';
+   const wide=options.some(o=>o.length>30);
+   return '<article class="challenge-card"><div class="challenge-meta"><span class="challenge-number">'+(i+1)+'</span><span>'+esc(q?.source||'课堂例题')+'</span></div><div class="challenge-instruction">'+esc(promptGuide)+'</div><p class="challenge-prompt">'+fmt(v.prompt)+'</p>'+img+'<div class="challenge-options '+(wide?'wide':'')+'">'+options.map((o,j)=>'<button class="challenge-choice '+(done?(o===v.answer?'correct':j===pick?'incorrect':''):'')+'" data-warmup="'+i+'" data-choice="'+j+'" '+(done?'disabled':'')+'>'+fmt(o)+'</button>').join('')+'</div>'+feedback+'</article>';
+  }).join('')+'</div>'+note;
+ }
+ $('tip-body').innerHTML=title+tabs+body;
+ document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{guideStage=Number(b.dataset.stage);renderTips()});
+ document.querySelectorAll('[data-rule]').forEach(b=>b.onclick=()=>chooseRule(Number(b.dataset.rule)));
+ document.querySelectorAll('[data-warmup]').forEach(b=>b.onclick=()=>chooseWarmup(Number(b.dataset.warmup),Number(b.dataset.choice)));
+ $('tip-prev').disabled=guidePos===0&&guideStage===0;
+ $('tip-next').textContent=guideStage===0?'下一步：记规律 →':guideStage===1?'下一步：试试看 →':guidePos<guideQueue.length-1?'下一种题型 →':guideTarget?'开始正式练习 →':'技巧已回顾，返回首页';
+ if(scroll)window.scrollTo(0,0);
 }
 $('tip-next').onclick=()=>{
- if(guidePos<guideQueue.length-1){guidePos++;renderTips();return}
+ if(guideStage<2){guideStage++;renderTips();return}
+ if(guidePos<guideQueue.length-1){guidePos++;guideStage=0;renderTips();return}
  if(guideTarget){const t=guideTarget;guideTarget=null;start(t.arr,t.name,t.m)}
  else {show('home');refresh()}
 };
-$('tip-prev').onclick=()=>{if(guidePos>0){guidePos--;renderTips()}};
+$('tip-prev').onclick=()=>{if(guideStage>0){guideStage--;renderTips()}else if(guidePos>0){guidePos--;guideStage=2;renderTips()}};
 $('tip-back').onclick=()=>{guideTarget=null;show('home');refresh()};
 $('tipsonly').onclick=()=>openTips(null,'','',cats.slice(0,3));
 $('tonight').onclick=()=>openTips(tonight(),'今晚专项 · 前三题型','tonight',cats.slice(0,3));
+$('hero-start').onclick=$('tonight').onclick;
 $('focusall').onclick=()=>openTips(firstThree(),'前三题型 · 全部练习','focus',cats.slice(0,3));
 $('all').onclick=()=>openTips(cats.flatMap(c=>Q.filter(q=>q.cat===c)),'全题型练习','all',cats.slice(0,3));
 $('wrong').onclick=()=>start(Q.filter(q=>ledger()[q.id]&&!ledger()[q.id].correct&&!corrected[q.id]),'错题再挑战','wrong');
